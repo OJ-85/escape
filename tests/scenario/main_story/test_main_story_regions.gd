@@ -84,7 +84,8 @@ func _marker(type: StringName, key: String, value: StringName) -> MapMarker:
 
 
 func _put(marker: MapMarker) -> void:
-	var at: Vector2 = marker.global_position()
+	# A step aside, since nobody comes home to a spot that the player stands on.
+	var at: Vector2 = marker.global_position() + Vector2(0, 4)
 	WorldStreamer.current(get_tree()).load_now(at)
 	_bot.player.call(&"place", at, marker.level)
 	await _bot.frames(5)
@@ -148,6 +149,8 @@ func _call_wren(wanted: Array[String] = []) -> void:
 ## Gives the wanted answers where they are offered, and otherwise the last one.
 func _say(wanted: Array[String]) -> void:
 	var stage: DialogueStage = DialogueStage.current(get_tree())
+	if stage == null and GameFlow.state == GameFlow.State.ENDING:
+		return
 	var left: Array[String] = wanted.duplicate()
 	for _step: int in 800:
 		if not stage.is_open():
@@ -201,3 +204,43 @@ func test_the_buffer() -> void:
 	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 3)
 	_expect("way_out", "plan")
 	await _call_wren(["main.wren.hub_c1"])
+
+
+func test_the_stacks() -> void:
+	await _open(&"region.stacks", &"quest.main.toll")
+	assert_eq(_quests.state_of(&"quest.main.air_stacks_in"), QuestLog.COMPLETED, "Wren calls")
+	await _put(_marker(&"marker", "id", &"stacks.dock.hall"))
+	_expect("toll", "brandt")
+	await _talk(&"npc.main.brandt")
+	_expect("toll", "pay")
+	InventoryComponent.of(_bot.player).give(ItemStack.create(&"item.fuel", 3))
+	await _talk(&"npc.main.brandt")
+	_expect("toll", "hear")
+	await _talk(&"npc.main.brandt")
+	_expect("campus", "search")
+	await _use(&"stacks.campus.archive")
+	_expect_unseen("the archive")
+	await _use(&"stacks.campus.lab")
+	_expect_unseen("the laboratory")
+	_expect("campus", "call")
+	await _talk(&"npc.main.kowal")
+	_expect("fuel", "drain")
+	await _use(&"stacks.yard.fuel")
+	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 4)
+	await _talk(&"npc.main.kowal")
+	await _call_wren(["main.wren_count.ew_c2"])
+	_expect("north", "wheel")
+	await _talk(&"npc.main.brandt")
+	await _use(&"stacks.crossing.gate")
+	await _expect_way_on(&"crossing.stacks_coldwater", &"region.coldwater")
+
+
+## The gate opens the way, or ends the run while the region behind it is not in the game.
+func _expect_way_on(crossing: StringName, region: StringName) -> void:
+	if is_failing():
+		return
+	if RegionDef.exists(region):
+		assert_true(RegionService.current().is_open(crossing), "%s is open" % crossing)
+		return
+	var is_over: Callable = func() -> bool: return GameFlow.state == GameFlow.State.ENDING
+	assert_true(await _bot.wait_until(is_over, 60.0), "the run ends at the gate")

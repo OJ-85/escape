@@ -112,7 +112,7 @@ Add jobs to them with `topic` conversations.
 ## Checks
 
 - `tests/scenario/main_story`: a bot plays both acts on the field in the sandbox, once with each set of answers, and once through a save.
-- `test_main_story_regions.gd` there plays the real regions: so far the Buffer. It also checks that no armed person notices the player where the story makes them stand still.
+- `test_main_story_regions.gd` there plays the real regions: so far The Stacks and the Buffer. It also checks that no armed person notices the player where the story makes them stand still.
 - `tests/unit/main_story`: every line fits on the screen, and every region that is in the game has the places and people above in a landmark or at a crossing. A region that does not exist yet is passed over.
 
 ## Known gaps
