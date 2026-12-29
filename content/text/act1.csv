@@ -49,7 +49,7 @@ act1.wren_first.out_c1,Where is a good door?
 act1.wren_first.out_c2,Why are you helping me?
 act1.wren_first.why_1,Because you answered.
 act1.wren_first.where_1,"Engine House 3. Brick walls, real doors, a generator. It is a few blocks from you."
-act1.wren_first.where_2,Take a torch first. A line depot has torches in the lockers.
+act1.wren_first.where_2,Take a flashlight first. A line depot has flashlights in the lockers.
 act1.wren_first.where_c1,I am on my way.
 act1.wren_board.a_1,"That is your own set. Good. Sit down, this takes a minute."
 act1.wren_board.a_2,"I keep a board here, with every way out that anybody has tried. You should have one too."
@@ -70,7 +70,7 @@ act1.wren_board.first_c1,Yes. I trust you.
 act1.wren_board.first_c2,I will decide that when it happens.
 act1.wren_board.yes_1,Then I will try to deserve it.
 act1.wren_board.no_1,Good. That is what I would say.
-act1.wren.early_1,"Find that torch, then get to Engine House 3. We can talk when you have a door to shut."
+act1.wren.early_1,"Find that flashlight, then get to Engine House 3. We can talk when you have a door to shut."
 act1.wren.hub_1,Wren here. Go ahead.
 act1.wren.hub_c1,"Where are you, Wren?"
 act1.wren.hub_c2,How do you know about the timer on the gate?
@@ -116,7 +116,7 @@ act1.marsh.hub_c4,You can come down now.
 act1.marsh.hub_c5,"Stay safe, Lyle."
 act1.marsh.she_1,"I do not know who she was. One of the sixty. The others lie down around her, like children."
 act1.marsh.how_1,"She hardly sees. She goes by sound, and she runs straight at it. So step aside."
-act1.marsh.how_2,In the dark nothing you do will hurt her. The gym lamps make her soft. A torch does not.
+act1.marsh.how_2,In the dark nothing you do will hurt her. The gym lamps make her soft. A flashlight does not.
 act1.marsh.how_3,"There are three breakers. Each one lights its part of the floor for a short while, and each one is loud."
 act1.marsh.how_4,"The growths in the gym are her nests. Cut them down first, and she has nobody to call."
 act1.marsh.how_5,"The air is foul down there. Bring a respirator. And do not leave halfway, or she mends."
@@ -173,7 +173,7 @@ act1.job_letters_done.a_1,All of them. Even the wet ones.
 act1.job_letters_done.a_2,"There is one for this hall, for Noor. I will let her read it first."
 act1.job_letters_done.a_3,Take the firecrackers. I used to throw them behind me.
 act1.band.radio,Answer the radio in the bunk room
-act1.band.light,Find a torch in the lockers
+act1.band.light,Find a flashlight in the lockers
 act1.band.there,Go to Engine House 3
 act1.band.title,The utility band
 act1.band.summary,Somebody is calling on the depot radio.
@@ -243,3 +243,18 @@ act1.item.courier_bag.desc,"Forty letters, some of them wet. None of them opened
 act1.use.relay,Splice the relay
 act1.use.gate,Unlock the gate
 act1.use.bag,Take the bag
+act1.wren_first.where_north,"Go north, two blocks or so. Look for wide bay doors. I'd mark it on your map."
+act1.wren_first.where_east,"Go east, two blocks or so. Look for wide bay doors. I'd mark it on your map."
+act1.wren_first.where_south,"Go south, two blocks or so. Look for wide bay doors. I'd mark it on your map."
+act1.wren_first.where_west,"Go west, two blocks or so. Look for wide bay doors. I'd mark it on your map."
+act1.bitten.a_1,"You sound wrong. Were you bitten? Sorry. I mean, sit down first. Then tell me."
+act1.bitten.a_2,"It's called Pallor. Every bite leaves more of it in you. So does the air where they sleep."
+act1.bitten.a_3,"At a quarter you start to hear them through walls. At a half, they take you for one of them."
+act1.bitten.a_4,"I don't want to know about a hundred. Suppressant pushes it back. Look in clinics and pharmacies."
+act1.fell.a_1,"There you are. I lost you around three. I'd started on the form."
+act1.fell.a_2,"They leave you when you stop moving. Mostly. Don't count on it twice."
+act1.fell.a_3,"You still owe that house one whole night. Boards first this time."
+act1.wren.hub_c6,What is this doing to me?
+act1.wren.pallor_1,"Pallor. Your tag counts it, up to a hundred. Bites add to it, and bad air, and bad meat."
+act1.wren.pallor_2,"It gives you things on the way up. That's the worst part, people start to like it."
+act1.wren.pallor_3,Suppressant takes it down. So does sleeping under a violet lamp. Write that in your journal.

@@ -28,8 +28,17 @@ viral.choice.title,Something in you is changing
 viral.choice.hint,"Pick one. It works while your Viral Load is {percent}% or higher."
 viral.choice.later,Hold it back until tomorrow
 viral.mutation.long_sense.name,Long sense
-viral.mutation.long_sense.desc,You feel the Pale through walls from 5 metres further away.
+viral.mutation.long_sense.desc,You feel the Pale through walls from 16 feet further away.
 viral.mutation.knitting_flesh.name,Knitting flesh
 viral.mutation.knitting_flesh.desc,Your cuts close by themselves after 5 seconds.
 viral.mutation.cold_stride.name,Cold stride
 viral.mutation.cold_stride.desc,You move 8% faster.
+viral.notes.title,Viral Load
+viral.notes.now,Viral Load {percent}%
+viral.notes.about,"How much Pallor is in you. Bites raise it, and so do den air, gas and tainted food. A blow you block never breaks the skin."
+viral.notes.attuned,"{percent}%  Attuned. You feel the Pale through walls, and you may let one change happen in you. Some of what you hear isn't there."
+viral.notes.kin,"{percent}%  Kin. Common ones leave you alone until you hurt them. Daylight glares, and traders charge more."
+viral.notes.turning,"{percent}%  Turning. You see in the dark and hit harder. You have less health, the sun burns, and most traders send you away."
+viral.notes.lost,"{percent}%  Lost. You have seconds to take a suppressant, or there's no you left."
+viral.notes.cure_title,What helps
+viral.notes.cure,"A suppressant pushes it back a long way. Clinics and pharmacies had them, and Noor Haddad knows how to use one. A full night under a violet lamp takes off {points}."

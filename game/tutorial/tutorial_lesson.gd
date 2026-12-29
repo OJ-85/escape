@@ -15,6 +15,9 @@ var situation: StringName = &""
 var goal: StringName = &""
 ## Lessons that have to be over first.
 var after: Array[StringName] = []
+## When it may be said: `calm` while nobody hunts the player, `hunted` also then, but not
+## during an attack on the home, and `any`.
+var moment: StringName = &"calm"
 ## How long the situation has to last before the hint appears.
 var wait_seconds: float = 0.0
 
@@ -37,6 +40,7 @@ func extension_setup(params: Dictionary) -> void:
 	text_key = StringName(params["text_key"] as String)
 	situation = StringName(params["situation"] as String)
 	goal = StringName(params.get("goal", "") as String)
+	moment = StringName(params.get("moment", "calm") as String)
 	wait_seconds = params.get("wait_seconds", 0.0) as float
 	for action: String in params.get("actions", []):
 		actions.append(StringName(action))

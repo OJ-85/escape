@@ -1,16 +1,16 @@
 keys,en
 arsenal.screwdriver.name,Screwdriver
-arsenal.screwdriver.desc,"A flat head and a good grip. Short, quick, and it goes in deep."
+arsenal.screwdriver.desc,"A flathead with a good grip. Short, quick, and it goes in deep."
 arsenal.frying_pan.name,Frying pan
 arsenal.frying_pan.desc,"Cast iron. It rings like a bell, and so do they."
 arsenal.table_leg.name,Table leg
 arsenal.table_leg.desc,"Oak, with a screw still in the end."
 arsenal.hockey_stick.name,Hockey stick
-arsenal.hockey_stick.desc,Keeps them at a distance. It will not last long.
+arsenal.hockey_stick.desc,Keeps them at a distance. It won't last long.
 arsenal.crowbar.name,Crowbar
 arsenal.crowbar.desc,Nobody has ever managed to break one.
 arsenal.hatchet.name,Hatchet
-arsenal.hatchet.desc,"A camping axe. Quicker than its big brother, with a shorter reach."
+arsenal.hatchet.desc,"A camping ax. Quicker than its big brother, with a shorter reach."
 arsenal.nail_bat.name,Nail bat
 arsenal.nail_bat.desc,Somebody spent an evening on this. The wounds keep bleeding.
 arsenal.hunting_knife.name,Hunting knife
@@ -29,11 +29,11 @@ arsenal.halligan_bar.name,Halligan bar
 arsenal.halligan_bar.desc,"Pick, wedge and fork in one bar of steel. Firefighters get through anything with it."
 arsenal.combat_knife.name,Combat knife
 arsenal.combat_knife.desc,"Army issue, blackened. The fastest way to end a fight you started from behind."
-arsenal.saw_axe.name,Buzzsaw axe
-arsenal.saw_axe.desc,A saw blade from the mill on an axe handle. Not subtle.
+arsenal.saw_axe.name,Buzzsaw ax
+arsenal.saw_axe.desc,A saw blade from the mill on an ax handle. Not subtle.
 arsenal.rebar_maul.name,Rebar maul
 arsenal.rebar_maul.desc,"A lump of the interstate on a steel rod. One swing, then breathe."
-arsenal.sabre.name,Cavalry sabre
+arsenal.sabre.name,Cavalry saber
 arsenal.sabre.desc,It hung over a fireplace for a hundred years. Somebody kept it sharp.
 arsenal.sign_glaive.name,Road sign glaive
 arsenal.sign_glaive.desc,"EXIT 14, ground to an edge and bolted to its own post. Clears a circle."
@@ -46,7 +46,7 @@ arsenal.reinforced_core.desc,Splints and clamps along the handle. The weapon las
 arsenal.barbed_wire.name,Barbed wire
 arsenal.barbed_wire.desc,Wound around the end. It tears.
 arsenal.caustic_edge.name,Caustic edge
-arsenal.caustic_edge.desc,Vials of drain acid that break a little with every blow. Armour does not help against it.
+arsenal.caustic_edge.desc,Vials of drain acid that break a little with every blow. Armor does not help against it.
 arsenal.suppressor.name,Suppressor
 arsenal.suppressor.desc,Oil filters in a steel tube. A shot carries only a third as far.
 arsenal.laser_sight.name,Laser sight
@@ -129,7 +129,7 @@ arsenal.perk.night_eyes,Night eyes
 arsenal.perk.night_eyes.desc,"You see a little further in the dark, without any light."
 arsenal.perk.lookout,Lookout
 arsenal.perk.lookout.desc,You see 20% further in the light.
-arsenal.perk.grey_man,Grey man
+arsenal.perk.grey_man,Gray man
 arsenal.perk.grey_man.desc,Everyone notices you 20% less easily.
 arsenal.perk.quick_kill,Quick kill
 arsenal.perk.quick_kill.desc,A takedown takes half the time and works from a wider angle.
@@ -146,7 +146,7 @@ arsenal.perk.death_from_above.desc,"Landing on somebody does 60% more damage, fr
 arsenal.perk.workhorse,Workhorse
 arsenal.perk.workhorse.desc,"Everything you make is done in two thirds of the time, and leaves one of its main material over."
 arsenal.perk.sixth_sense,Sixth sense
-arsenal.perk.sixth_sense.desc,"You feel the infected within 6 metres, also through walls."
+arsenal.perk.sixth_sense.desc,"You feel the infected within 20 feet, even through walls."
 arsenal.perk.quiet_house,Quiet house
 arsenal.perk.quiet_house.desc,"Your hideouts gather half as much Heat from noise and kills. With less than 30 Heat at nightfall, the first wave does not come."
 arsenal.mutation.shaded_eyes.name,Shaded eyes
@@ -156,7 +156,7 @@ arsenal.mutation.one_of_them.desc,"When you hurt one of the Pale, the others for
 arsenal.mutation.red_hunger.name,Red hunger
 arsenal.mutation.red_hunger.desc,Every infected you kill gives you back 5 health.
 arsenal.mutation.ash_skin.name,Ash skin
-arsenal.mutation.ash_skin.desc,Your skin turns grey and dry. The sun does not burn you any more.
+arsenal.mutation.ash_skin.desc,Your skin turns gray and dry. The sun no longer burns you.
 arsenal.mutation.pale_carapace.name,Pale carapace
 arsenal.mutation.pale_carapace.desc,Plates harden under your skin and give you back the health that the change took.
 arsenal.mutation.rending_hands.name,Rending hands
@@ -169,7 +169,7 @@ arsenal.night_goggles.desc,"Army issue. The dark turns green and readable, and t
 arsenal.kevlar_vest.name,Kevlar vest
 arsenal.kevlar_vest.desc,25% less damage. Everything you do in it costs 12% more stamina.
 arsenal.ghillie_cloak.name,Ghillie cloak
-arsenal.ghillie_cloak.desc,Strips of sacking and pine. You are noticed 25% less easily and heard 10% less far.
+arsenal.ghillie_cloak.desc,Strips of burlap and pine. You are noticed 25% less easily and heard 10% less far.
 arsenal.handler_jacket.name,Dog handler's jacket
 arsenal.handler_jacket.desc,"Made for teeth. 10% less damage, and what bites you infects you 40% less."
 arsenal.binoculars.name,Binoculars
@@ -179,8 +179,8 @@ arsenal.lock_gun.desc,"A locksmith's tool. Pins are easier to catch, and a lockp
 arsenal.multitool.name,Multitool
 arsenal.multitool.desc,"For the small repairs on the way. Your weapons wear 20% less, and you search 15% faster."
 arsenal.headlamp.name,Headlamp
-arsenal.headlamp.desc,"A wider light that does not shine back in your face, so you are harder to see behind it. A battery lasts five minutes."
-arsenal.uv_torch.name,Ultraviolet torch
+arsenal.headlamp.desc,"A wider light that doesn't shine back in your face, so you are harder to see behind it. A battery lasts five minutes."
+arsenal.uv_torch.name,Ultraviolet flashlight
 arsenal.uv_torch.desc,A narrow violet beam that burns the Pale and drives them off. The battery lasts 12 seconds and fills up while it is off.
 arsenal.adrenaline_shot.name,Adrenaline shot
 arsenal.adrenaline_shot.desc,"Full stamina at once. For 20 seconds you are faster, tougher and hardly tire."
@@ -201,8 +201,8 @@ arsenal.trauma_kit.desc,"Everything an ambulance would do for you. Heals you ful
 arsenal.blueprint_bladesmith.name,Bladesmith's notebook
 arsenal.blueprint_bladesmith.desc,"Edges, tempers and handles, drawn by somebody who made knives for a living."
 arsenal.blueprint_heavy_tools.name,Foreman's sketchbook
-arsenal.blueprint_heavy_tools.desc,Things a wrecking crew built when the hire shop was closed.
-arsenal.blueprint_gunsmith.name,Gunsmith's catalogue
+arsenal.blueprint_heavy_tools.desc,Things a wrecking crew built when the rental place was closed.
+arsenal.blueprint_gunsmith.name,Gunsmith's catalog
 arsenal.blueprint_gunsmith.desc,"Parts for guns, with measurements in the margins."
 arsenal.blueprint_field_medicine.name,Field medic's manual
 arsenal.blueprint_field_medicine.desc,"Issued to the Guard. The pages on infection are new, and stapled in."

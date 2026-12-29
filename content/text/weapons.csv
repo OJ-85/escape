@@ -1,6 +1,6 @@
 keys,en
 weapons.pistol.name,Pistol
-weapons.pistol.desc,A police nine millimetre. Everything within forty metres will know you own it.
+weapons.pistol.desc,A police nine-millimeter. The whole block will know you own it.
 weapons.shotgun.name,Pump shotgun
 weapons.shotgun.desc,"Clears a doorway once. Four shells, then a long wait."
 weapons.rifle.name,Hunting rifle
@@ -8,9 +8,9 @@ weapons.rifle.desc,"For deer, once. Goes through one body and into the next."
 weapons.crossbow.name,Crossbow
 weapons.crossbow.desc,"Slow, quiet, and most bolts can be pulled out again."
 weapons.pistol_rounds.name,Pistol rounds
-weapons.pistol_rounds.desc,"Nine millimetre, loose in a pocket."
+weapons.pistol_rounds.desc,"Nine-millimeter, loose in a pocket."
 weapons.shells.name,Shotgun shells
-weapons.shells.desc,Twelve gauge buckshot.
+weapons.shells.desc,Twelve-gauge buckshot.
 weapons.rifle_rounds.name,Rifle rounds
 weapons.rifle_rounds.desc,Heavy hunting cartridges.
 weapons.bolts.name,Crossbow bolts
@@ -26,11 +26,11 @@ weapons.uv_flare.desc,Burns violet for a quarter of a minute. The Pale burn with
 weapons.shock_coil.name,Shock coil
 weapons.shock_coil.desc,A stun gun taken apart and wound around a handle. Jolts whatever it touches off balance.
 weapons.burn_wrap.name,Burn wrap
-weapons.burn_wrap.desc,Wire and soaked rags that smoulder. Every hit burns.
+weapons.burn_wrap.desc,Wire and soaked rags that smolder. Every hit burns.
 weapons.serrated_edge.name,Serrated edge
 weapons.serrated_edge.desc,Saw teeth bolted on. Cuts that keep bleeding.
 weapons.uv_strip.name,UV strip
-weapons.uv_strip.desc,"A strip of violet diodes with a battery. The Pale cannot stand it, and everyone can see you."
+weapons.uv_strip.desc,"A strip of violet diodes with a battery. The Pale can't stand it, and everyone can see you."
 weapons.no_ammo,No {item} left
 weapons.broke,{item} broke
 weapons.broken,{item} is broken
@@ -40,7 +40,7 @@ weapons.hud.jammed,Jammed
 weapons.hud.reloading,Reloading
 weapons.hud.worn,Worn
 weapons.bench.title,Weapons
-weapons.bench.none,You carry no weapons
+weapons.bench.none,You aren't carrying any weapons
 weapons.bench.weapon,{item}   {condition}%
 weapons.bench.condition,Condition
 weapons.bench.repair,Repair: {cost}

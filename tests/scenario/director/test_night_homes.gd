@@ -90,6 +90,82 @@ func test_a_shut_inner_door_does_not_hold_till_dawn() -> void:
 	assert_true(await _bot.wait_until(is_reached, REACH_SECONDS), "they get to the player")
 
 
+## Shut in on day 4 with nothing on the windows.
+func _shut_in(day: int, boarded: bool) -> Array[int]:
+	await _open(&"region.millrace")
+	GameClock.set_time(day, 23.1)
+	GameClock.running = false
+	var home: Hideout = await _move_in(_homes()[0])
+	(HealthComponent.of(_bot.player) as HealthComponent).invulnerable = true
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		node.queue_free()
+	for place: HideoutBarricade in HideoutSystem.current(get_tree()).barricades(home.area.id):
+		if boarded or place.host is MapDoor:
+			place.load_state({"built": true, "health": 100000.0})
+	# How many windows were broken, and how many came in.
+	var count: Array[int] = [0, 0]
+	var smashed: Callable = func(_window: Node) -> void: count[0] += 1
+	(Events.domain(&"world_map") as WorldMapEvents).window_smashed.connect(smashed)
+	var director: NightDirector = NightDirector.current(get_tree())
+	director.begin_night(NightPlan.new())
+	var side: float = home.night_home_rect().size.y / 2.0 + Units.m(4.0)
+	for index: int in 8:
+		director.spawn(
+			&"enemy.husk",
+			home.global_position + Vector2(Units.m(index - 4.0), side),
+			Layers.Level.STREET
+		)
+	var is_in: Callable = func() -> bool:
+		count[1] = 0
+		for infected: Infected in director.living():
+			count[1] += int(home.night_home_rect().has_point(infected.global_position))
+		return count[1] > 0
+	await _bot.wait_until(is_in, 45.0)
+	(Events.domain(&"world_map") as WorldMapEvents).window_smashed.disconnect(smashed)
+	GameFlow.change_to(GameFlow.State.LOADING)
+	GameFlow.change_to(GameFlow.State.MENU)
+	return count
+
+
+func test_bare_windows_let_them_in_from_day_four() -> void:
+	var early: Array[int] = await _shut_in(3, false)
+	assert_eq(early, [0, 0] as Array[int], "not before that")
+	var late: Array[int] = await _shut_in(4, false)
+	assert_gt(late[0], 0, "glass breaks")
+	assert_gt(late[1], 0, "somebody climbs in")
+
+
+func test_a_blow_throws_a_climber_back_out() -> void:
+	await _open(&"region.millrace")
+	GameClock.set_time(2, 12.0)
+	var home: Hideout = await _move_in(_homes()[0])
+	var window: MapWindow = home.night_windows()[0]
+	var room: Rect2 = home.night_home_rect()
+	var out: Vector2 = window.global_position.direction_to(room.get_center()) * -Units.m(2.0)
+	var husk: Infected = InfectedSystem.current(get_tree()).spawn(
+		&"enemy.husk", window.global_position + out, Layers.Level.STREET
+	)
+	await _bot.frames(5)
+	NightIntruder.send(husk, window, room)
+	var climbs: Callable = func() -> bool:
+		var order: NightIntruder = NightIntruder.of(husk)
+		return order != null and order.step == NightIntruder.Step.CLIMB
+	assert_true(await _bot.wait_until(climbs, 15.0))
+	assert_true(window.is_smashed)
+	await _bot.frames(60)
+	HealthComponent.of(husk).apply_damage(DamageInfo.create(2.0, DamageInfo.BLUNT))
+	await _bot.frames(5)
+	assert_null(NightIntruder.of(husk))
+	assert_false(husk.has_hands_full)
+	assert_false(room.has_point(husk.global_position), "back in the street")
+	GameFlow.change_to(GameFlow.State.LOADING)
+	GameFlow.change_to(GameFlow.State.MENU)
+
+
+func test_boards_keep_climbers_out() -> void:
+	assert_eq(await _shut_in(4, true), [0, 0] as Array[int])
+
+
 ## Someone who waits on a roof is hunted: by a climbing Sprinter first, by a Nightjar later.
 func test_a_roof_is_no_shelter() -> void:
 	Content.tuning(&"director").override("roof.hunter_after_s", 5.0)

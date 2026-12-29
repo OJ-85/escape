@@ -1,6 +1,10 @@
 {
   "entries": [
     {
+      "id": "way_to", "script": "res://game/tutorial/story/act_rules.gd",
+      "params": {"fields": {"location": "location", "side": "one_of:north|east|south|west"}}
+    },
+    {
       "id": "region", "script": "res://game/tutorial/story/act_rules.gd",
       "params": {"fields": {"region": "string"}}
     },
