@@ -2,7 +2,6 @@ class_name HideoutPanel
 extends PanelContainer
 ## The state of the hideout in the top left corner, while the player is at home.
 
-const MARGIN: float = 40.0
 const BAR_SIZE: Vector2 = Vector2(150.0, 10.0)
 
 var _heat: ProgressBar = null
@@ -16,7 +15,6 @@ var _heat_text: Label = null
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme_type_variation = &"HudPanel"
-	position = Vector2(MARGIN, MARGIN)
 	visible = false
 	var rows: GridContainer = GridContainer.new()
 	rows.columns = 3

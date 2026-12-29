@@ -69,7 +69,7 @@ func _prepare() -> void:
 	assert_true(await bot.use(_thing("Radio")))
 	await seconds(0.5)
 	assert_eq(escape.state_of(ROUTE), EscapeSystem.READY)
-	assert_eq(escape.clock.day(), 42)
+	assert_eq(escape.clock.day(), 32)
 
 
 func _set_out() -> void:

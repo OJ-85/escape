@@ -66,7 +66,7 @@ Infected sent by the night are removed near the bed, and all others forget the p
 | --- | --- |
 | Story | less damage, more loot, smaller nights, and a death costs only the backpack |
 | Standard | nothing |
-| Harsh | more damage, less loot, larger nights, and a death cannot be undone |
+| Harsh | rules of its own: no sleep from dusk to dawn, one more wave each night, most traders restock every 72 hours instead of 48, the strike can be delayed by 3 days at most, and a death cannot be undone. Also more damage, less loot and larger nights. |
 | One Life | as Standard, but the first death deletes the save, at once and not when the screen closes |
 
 With the **open clock** the state is never burned: it switches off `cauterize.enabled` of the escape feature. Texts that speak of the deadline can ask with the condition `open_clock`.

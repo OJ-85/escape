@@ -42,6 +42,7 @@ func _menu_page() -> Control:
 	var page: VBoxContainer = UiKit.column(2)
 	page.alignment = BoxContainer.ALIGNMENT_CENTER
 	page.add_child(UiKit.label("ui.pause.title", UiKit.HEADING))
+	page.add_child(UiKit.plain_label(UiClock.text(), UiKit.CAPTION))
 	_add(page, "ui.pause.resume", close)
 	_add(page, "ui.menu.settings", func() -> void: push(UiSettingsScreen.new()))
 	var leave: Button = _add(page, "ui.pause.menu", _ask.bind(&"ui.pause.menu", UiRun.open_menu))

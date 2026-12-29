@@ -65,14 +65,14 @@ The game uses its own world, names, creatures, maps and art. It shares a genre w
 
 ## World, story and escape routes
 
-The game is set in Calder, a fictional US state sealed behind a 600-kilometre cordon called the Line. The player starts 41 days after a lab leak and has about 40 in-game days before the state is burned.
+The game is set in Calder, a fictional US state sealed behind a 600-kilometre cordon called the Line. The player starts 41 days after a lab leak and has about 30 in-game days before the state is burned.
 
 ### The situation
 
 - **The pathogen** is Pallor, lab name PX-4, engineered at Ostrander Biologics. It strips pigment from its hosts and makes them violently sensitive to light. The infected are called the Pale.
 - **Light rules everything.** By day the Pale shelter in dark interiors called dens and are slow outdoors. At night they roam, hunt and climb. Ultraviolet light burns them.
 - **The Federal Containment Authority (FCA)** sealed Calder on day 6 of the outbreak. The official story is that nobody inside is alive.
-- **Operation Cauterize** is the FCA plan to firebomb the state. On standard difficulty it falls on game day 40. The player learns the date in region 2 and can delay it by up to 10 days through story actions.
+- **Operation Cauterize** is the FCA plan to firebomb the state. On standard difficulty it falls on game day 30. The player learns the date in region 2 and can delay it by up to 6 days through story actions.
 - **If Cauterize lands**, the run ends with the Ash ending. It is a written ending, and the player can then resume from a weekly keepsake save.
 
 ### Regions
@@ -103,8 +103,8 @@ Each faction tracks reputation from -100 to 100. Reputation sets prices, access,
 ### Story spine
 
 1. **Act 1, Millrace, days 1 to 6.** The player is trapped and alone. A radio voice called Wren teaches the rules of light and points toward Brennock.
-2. **Act 2, Brennock to Coldwater, days 6 to 30.** The player learns the Cauterize date and picks an escape route. The Ostrander campus reveals that the FCA knew survivors remained and wrote them off.
-3. **Act 3, the Buffer, days 30 to 40.** The player carries out the chosen route. Wren turns out to be an FCA signals officer inside the Line, and must choose a side.
+2. **Act 2, Brennock to Coldwater, days 6 to 22.** The player learns the Cauterize date and picks an escape route. The Ostrander campus reveals that the FCA knew survivors remained and wrote them off.
+3. **Act 3, the Buffer, days 22 to 30.** The player carries out the chosen route. Wren turns out to be an FCA signals officer inside the Line, and must choose a side.
 
 Named characters carry each faction: Dr. Imre Solvay of Ostrander, Ferrymen boss Tobias “Toll” Brandt, Holdout leader Marguerite Osei, FCA Captain Dana Reyes and the Choir’s Mother Aurel. Six named survivors can join an escape.
 
@@ -128,7 +128,7 @@ Paper, Under and Signal are the minimum for version 1.0. They cover social steal
 
 ## Core loop and systems
 
-One in-game day lasts 24 real minutes: 14 of daylight, 2 of dusk, 7 of night and 1 of dawn. A 40-day run is therefore about 16 hours of play. All numbers below are starting values for balancing, kept in data files.
+One in-game day lasts 24 real minutes: 14 of daylight, 2 of dusk, 7 of night and 1 of dawn. A 30-day run is therefore about 12 hours of play. All numbers below are starting values for balancing, kept in data files.
 
 ### The day loop
 

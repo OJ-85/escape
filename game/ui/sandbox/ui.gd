@@ -15,4 +15,9 @@ func _ready() -> void:
 ## Also draws at the size of the real game, which stretches 1080 lines to any screen.
 func golden_setup(params: Dictionary) -> void:
 	UiGallery.stretch(get_viewport())
+	Settings.set_value(UiLayer.SCALE, params.get("scale", 1.0))
 	super.golden_setup(params)
+
+
+func _exit_tree() -> void:
+	Settings.reset_to_default(UiLayer.SCALE)

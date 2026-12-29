@@ -1,14 +1,4 @@
-{
-  "entries": [
-    {
-      "id": "item_hotbar",
-      "script": "res://game/items/ui/item_hotbar.gd",
-      "order": 30
-    },
-    {
-      "id": "inventory_screen",
-      "script": "res://game/items/ui/inventory_screen.gd",
-      "order": 90
-    }
-  ]
-}
+{"entries": [
+  {"id": "item_hotbar", "script": "res://game/items/ui/item_hotbar.gd", "order": 30},
+  {"id": "inventory_screen", "script": "res://game/items/ui/inventory_screen.gd", "order": 90, "params": {"in_menus": true}}
+]}

@@ -16,6 +16,19 @@ func _hud(type_name: String) -> Control:
 	return null
 
 
+## The prompt is close to the thing it is about, and hides neither it nor the player.
+func _covers_nothing(prompt: UiInteractPrompt) -> bool:
+	var target: Vector2 = prompt.target.get_global_transform_with_canvas().origin
+	var player: Node2D = get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
+	var box: Rect2 = prompt.get_global_rect()
+	var near: Vector2 = target.clamp(box.position, box.end)
+	return (
+		not box.has_point(target)
+		and not box.has_point(player.get_global_transform_with_canvas().origin)
+		and near.distance_to(target) < 80.0
+	)
+
+
 func test_status_tag_shows_when_hurt_and_fades() -> void:
 	await open_sandbox("ui/ui")
 	var tag: UiStatusTag = _hud("UiStatusTag") as UiStatusTag
@@ -33,14 +46,10 @@ func test_prompt_follows_the_target_and_the_device() -> void:
 	await open_sandbox("ui/ui")
 	var prompt: UiInteractPrompt = _hud("UiInteractPrompt") as UiInteractPrompt
 	assert_true(prompt.visible)
-	var target: Vector2 = prompt.target.get_global_transform_with_canvas().origin
-	var centre: Vector2 = prompt.get_global_rect().get_center()
-	assert_almost_eq(centre.x, target.x, 2.0)
-	assert_lt(centre.y, target.y)
+	assert_true(_covers_nothing(prompt))
 	Settings.set_value(UiLayer.SCALE, 1.4)
 	await seconds(0.1)
-	centre = prompt.get_global_rect().get_center()
-	assert_almost_eq(centre.x, target.x, 2.0, "at every interface size")
+	assert_true(_covers_nothing(prompt), "at every interface size")
 	Settings.set_value(UiInteractPrompt.SETTING, false)
 	await seconds(0.1)
 	assert_false(prompt.visible)
@@ -71,3 +80,46 @@ func test_subtitles_can_be_turned_off() -> void:
 	Settings.set_value(UiSubtitles.ENABLED, false)
 	Debug.execute("subtitle ui.sandbox.speaker ui.sandbox.subtitle")
 	assert_eq(_hud("UiSubtitles").get_child_count(), 0)
+
+
+func test_the_display_leaves_while_paused_and_messages_stay() -> void:
+	await open_sandbox("ui/ui")
+	assert_true(_hud("UiStatusTag").is_visible_in_tree())
+	var before: GameFlow.State = GameFlow.state
+	GameFlow.force(GameFlow.State.PLAYING)
+	GameFlow.change_to(GameFlow.State.PAUSED)
+	assert_false(_hud("UiStatusTag").is_visible_in_tree())
+	assert_true(_hud("UiToasts").is_visible_in_tree())
+	GameFlow.change_to(GameFlow.State.PLAYING)
+	GameFlow.force(before)
+	assert_true(_hud("UiStatusTag").is_visible_in_tree())
+
+
+func test_the_corners_never_cover_the_bar_in_the_middle() -> void:
+	await open_sandbox("ui/ui")
+	var shell: UiHudShell = null
+	for layer: Node in sandbox.get_children():
+		shell = layer as UiHudShell if layer is UiHudShell else shell
+	Settings.set_value(UiLayer.SCALE, 1.4)
+	for id: String in ["left", "centre", "right"]:
+		var block: Control = Control.new()
+		block.custom_minimum_size = Vector2(600.0, 60.0)
+		shell.areas[id].add_child(block)
+	await seconds(0.1)
+	var centre: Rect2 = shell.areas["centre"].get_rect()
+	assert_gt(centre.size.y, 0.0)
+	for id: String in ["left", "right"]:
+		assert_false(shell.areas[id].get_rect().intersects(centre), id)
+
+
+func test_the_clock_warns_before_dusk() -> void:
+	await open_sandbox("ui/ui")
+	watch_signals(Events.ui)
+	var dusk: int = roundi(Content.tuning(&"clock").number(GameClock.PHASE_KEYS[GameClock.DUSK]))
+	var hours: int = Content.tuning(&"ui").integer("clock.warn_hours")
+	Events.world.hour_passed.emit(1, dusk - hours - 1)
+	assert_signal_not_emitted(Events.ui, "toast_requested")
+	Events.world.hour_passed.emit(1, dusk - hours)
+	assert_signal_emitted_with_parameters(
+		Events.ui, "toast_requested", [&"ui.clock.warning", {"hours": hours}]
+	)

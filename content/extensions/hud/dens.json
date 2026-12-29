@@ -1,9 +1,3 @@
-{
-  "entries": [
-    {
-      "id": "den_panel",
-      "script": "res://game/dens/den_panel.gd",
-      "order": 26
-    }
-  ]
-}
+{"entries": [
+  {"id": "den_panel", "script": "res://game/dens/den_panel.gd", "order": 26, "params": {"area": "left"}}
+]}

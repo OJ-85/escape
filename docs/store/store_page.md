@@ -12,7 +12,7 @@ Drafts in English. Check every number against the finished game before publishin
 
 **About this game**
 
-> **The state of Calder is sealed.** Officially, nobody inside is alive. You are a lineworker with a torch, a radio and about forty days.
+> **The state of Calder is sealed.** Officially, nobody inside is alive. You are a lineworker with a torch, a radio and about thirty days.
 >
 > **By day, you search.** The infected hide from the light, in cellars and dark rooms. The daylight hours are yours: search houses, climb to the roofs, trade with the people who are left, and be home before dark.
 >

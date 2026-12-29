@@ -15,6 +15,7 @@ var shown: Array[Dictionary] = []
 
 
 func _ready() -> void:
+	add_to_group(UiHudShell.CORNER)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
