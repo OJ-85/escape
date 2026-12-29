@@ -85,9 +85,19 @@ func _locked_door(key: String) -> MapDoor:
 	return null
 
 
+## Goes to a thing and uses it, and turns to fight what comes after the player on the way.
+func _reach(thing: Node2D) -> bool:
+	for _leg: int in 40:
+		if not await _clear_hunters():
+			return false
+		if await _bot.use(thing, 1.5):
+			return true
+	return false
+
+
 ## Goes to a container, searches it, takes everything and closes the screen again.
 func _loot(loot: String) -> bool:
-	if not await _bot.use(_container(loot), 60.0):
+	if not await _reach(_container(loot)):
 		return false
 	var screen: InventoryScreen = (
 		get_tree().get_first_node_in_group(InventoryScreen.GROUP) as InventoryScreen
@@ -151,7 +161,7 @@ func test_the_whole_room_from_start_to_finish() -> void:
 			assert_true(await _clear_hunters(), "alive on the way to the %s" % goal)
 			var door: MapDoor = _locked_door("item.shop_key")
 			if goal == "office" and door.is_locked:
-				await _bot.use(door, 30.0)
+				await _reach(door)
 			arrived = await _loot(goal)
 			if arrived:
 				break
@@ -164,7 +174,7 @@ func test_the_whole_room_from_start_to_finish() -> void:
 			fail_test("died on the way to the gate")
 			return
 		if _locked_door("item.gate_key").is_locked:
-			await _bot.use(_locked_door("item.gate_key"), 40.0)
+			await _reach(_locked_door("item.gate_key"))
 		else:
 			await _bot.go_to(_cell(46, 15), 8.0, 30.0)
 		if GameFlow.state == GameFlow.State.ENDING:

@@ -6,8 +6,10 @@ const STRIKE_EVERY: int = 24
 const GUARD_FRAMES: int = 45
 const REPATH_FRAMES: int = 15
 ## Shares of full stamina at which the bot stops striking, and starts again.
-const TIRED: float = 0.2
-const RESTED: float = 0.5
+const TIRED: float = 0.1
+const RESTED: float = 0.4
+## The share it needs to block. A guard that breaks costs all breath, and the hit lands whole.
+const GUARD_BREATH: float = 0.3
 
 var _bot: Bot = null
 var _enemy: Node2D = null
@@ -78,13 +80,15 @@ func _next_point(frame: int, here: Vector2, there: Vector2) -> Vector2:
 
 
 func _update_breath() -> void:
+	_tired = _breath() < (RESTED if _tired else TIRED)
+
+
+## The share of stamina that is left.
+func _breath() -> float:
 	var stamina: MeterComponent = MeterComponent.of(_bot.player, MeterComponent.STAMINA)
-	if stamina == null:
-		return
-	var share: float = stamina.value / stamina.maximum
-	_tired = share < (RESTED if _tired else TIRED)
+	return stamina.value / stamina.maximum if stamina != null else 1.0
 
 
 func _on_attack_started(attacker: Node, _kind: StringName) -> void:
-	if attacker == _enemy and _random.randf() < _skill:
+	if attacker == _enemy and _random.randf() < _skill and _breath() >= GUARD_BREATH:
 		_guard = GUARD_FRAMES
