@@ -8,7 +8,7 @@ import numpy as np
 from .. import palette as p
 from ..bodies import arm, leg, pale_arm, skin, spine, torn
 from ..noise import smooth
-from ..registry import sprite
+from ..registry import icon, sprite
 from ..shapes import box, circle, ellipse, polygon, segment
 
 
@@ -181,6 +181,7 @@ def pipe(c):
     c.finish(outline=0.6)
 
 
+@icon("items.pipe_wrench", turn=-45, zoom=1.1)
 @sprite("weapons.pipe_wrench", 128, 32, pivot=(22, 16))
 def pipe_wrench(c):
     c.paint(segment(c.x, c.y, -56, 0, 36, 0, 4.8), p.STEEL, lift=6, bevel=4, grain=0.3, shine=0.6)
@@ -191,6 +192,7 @@ def pipe_wrench(c):
     c.finish(outline=0.6)
 
 
+@icon("items.baseball_bat", turn=-45, zoom=1.12)
 @sprite("weapons.baseball_bat", 128, 24, pivot=(22, 12))
 def baseball_bat(c):
     c.paint(segment(c.x, c.y, -50, 0, 50, 0, 3.2, 8.4), p.WOOD, lift=9, bevel=7, grain=0.3, shine=0.3)
@@ -199,6 +201,7 @@ def baseball_bat(c):
     c.finish(outline=0.6)
 
 
+@icon("items.claw_hammer", turn=-45, zoom=1.35)
 @sprite("weapons.claw_hammer", 88, 48, pivot=(20, 24))
 def claw_hammer(c):
     c.paint(segment(c.x, c.y, -38, 0, 26, 0, 4.2), p.WOOD, lift=5, bevel=4, grain=0.3)
@@ -207,6 +210,7 @@ def claw_hammer(c):
     c.finish(outline=0.6)
 
 
+@icon("items.kitchen_knife", turn=-45, zoom=1.5)
 @sprite("weapons.kitchen_knife", 80, 20, pivot=(18, 10))
 def kitchen_knife(c):
     c.paint(polygon(c.x, c.y, [(-12, -4), (24, -5), (37, 3), (30, 5), (-12, 5)]), p.STEEL, lift=3,
@@ -215,6 +219,7 @@ def kitchen_knife(c):
     c.finish(outline=0.6)
 
 
+@icon("items.fire_axe", turn=-45, zoom=1.05, shift=(-4, -4))
 @sprite("weapons.fire_axe", 136, 56, pivot=(26, 28))
 def fire_axe(c):
     c.paint(segment(c.x, c.y, -62, 0, 60, 0, 4.4), p.WOOD, lift=6, bevel=4, grain=0.3)
@@ -225,6 +230,7 @@ def fire_axe(c):
     c.finish(outline=0.6)
 
 
+@icon("items.torch", turn=-45, zoom=1.7)
 @sprite("weapons.torch", 64, 24, pivot=(18, 12))
 def torch(c):
     c.paint(segment(c.x, c.y, -24, 0, 10, 0, 4.4), p.STEEL_DARK, lift=6, bevel=4, shine=0.6)

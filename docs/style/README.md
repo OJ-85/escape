@@ -47,6 +47,8 @@ def crate(c):
     c.finish(shadow=0.7)
 ```
 
+- `@icon("items.crate", turn=-45, zoom=1.2)` on the same function makes an inventory picture of 128 by 128 pixels, turned, scaled and with light painted in.
+- Medical things carry a green or white cross. A red cross on white and a white cross on red are emblems protected by law, and games are not allowed to use them.
 - The ID becomes `sprite.world.crate`. Several decorators on one function draw variants with different options.
 - `lift` is the height in pixels and `bevel` the width of the rounded edge. Together they make the relief.
 - `tools/artgen/run.sh --only crate` draws just that one. Finish with `make art`, `make import`, and look at the sheet.
