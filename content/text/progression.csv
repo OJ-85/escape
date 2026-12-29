@@ -42,3 +42,25 @@ progression.perk.caretaker,Caretaker
 progression.perk.caretaker.desc,Worn weapons keep more of their strength and jam half as often.
 progression.perk.field_medic,Field medic
 progression.perk.field_medic.desc,Healing items give back 35% more health.
+progression.backpack.take,Take your backpack back
+progression.backpack.taken,You have your things back.
+progression.backpack.full,Some of it does not fit.
+progression.backpack.note,My backpack
+progression.death.title.again,You fell
+progression.death.text.again,"You will wake at the next dawn, where you last slept. Your backpack stays where you fell until you go back for it, or fall again."
+progression.death.title.over,The end
+progression.death.text.over,"One life, and it lasted until day {day}. This run is over and its save is gone."
+progression.death.wake,Wake at dawn
+progression.death.menu,Main menu
+progression.mode,Difficulty
+progression.mode.story,Story
+progression.mode.story.about,"Harm is mild, supplies are plentiful and the nights are quieter."
+progression.mode.standard,Standard
+progression.mode.standard.about,The game as it is meant to be played.
+progression.mode.harsh,Harsh
+progression.mode.harsh.about,"Harm is severe, supplies are scarce and the nights are crowded."
+progression.mode.one_life,One Life
+progression.mode.one_life.about,"Standard, but the first death ends the run and deletes its save."
+progression.clock,Deadline
+progression.clock.on,Counts down
+progression.clock.open,Open clock

@@ -1,1 +1,4 @@
-{"entries": [{"id": "progression", "script": "res://game/progression/progression_system.gd", "order": 5}]}
+{"entries": [
+  {"id": "progression", "script": "res://game/progression/progression_system.gd", "order": 5},
+  {"id": "death", "script": "res://game/progression/death_system.gd", "order": 70}
+]}

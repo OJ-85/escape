@@ -1,0 +1,15 @@
+{
+  "id": "route.samples.culvert",
+  "tags": ["sample"],
+  "name_key": "escape.samples.culvert.name",
+  "plan_key": "escape.samples.culvert.plan",
+  "known_when": [{"if": "flag", "flag": "samples.escape.known"}],
+  "finale": "quest.samples.escape_finale",
+  "ending": "ending.samples.culvert",
+  "requirements": [
+    {"id": "tape", "kind": "gear", "text_key": "escape.samples.culvert.tape", "hint_key": "escape.samples.culvert.tape_hint", "item": "item.tape", "count": 2},
+    {"id": "survey", "kind": "knowledge", "text_key": "escape.samples.culvert.survey", "hint_key": "escape.samples.culvert.survey_hint", "when": [{"if": "flag", "flag": "samples.escape.survey"}]},
+    {"id": "lookout", "kind": "ally", "text_key": "escape.samples.culvert.lookout", "hint_key": "escape.samples.culvert.lookout_hint", "faction": "faction.holdouts", "when": [{"if": "flag", "flag": "samples.escape.lookout"}]},
+    {"id": "clean", "kind": "condition", "text_key": "escape.samples.culvert.clean", "hint_key": "escape.samples.culvert.clean_hint", "when": [{"if": "viral_load", "max": 75}]}
+  ]
+}
