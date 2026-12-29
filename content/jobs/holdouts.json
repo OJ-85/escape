@@ -48,7 +48,7 @@
     ],
     "rewards": [
       {"do": "give_item", "item": "item.pistol_rounds", "count": 8},
-      {"do": "give_item", "item": "item.bandage", "count": 2}
+      {"do": "give_item", "item": "item.bandage", "count": 4}
     ],
     "reputation": 5,
     "rest_hours": 48
@@ -86,7 +86,7 @@
     ],
     "rewards": [
       {"do": "give_item", "item": "item.painkillers", "count": 2},
-      {"do": "give_item", "item": "item.lockpick", "count": 2}
+      {"do": "give_item", "item": "item.bandage", "count": 2}
     ],
     "reputation": 4,
     "rest_hours": 60
@@ -130,7 +130,7 @@
         "cell": [5, 17]
       }
     ],
-    "rewards": [{"do": "give_item", "item": "item.hot_meal"}, {"do": "give_item", "item": "item.bandage"}],
+    "rewards": [{"do": "give_item", "item": "item.hot_meal"}, {"do": "give_item", "item": "item.bandage", "count": 2}],
     "reputation": 4,
     "rest_hours": 48,
     "prop": "sprite.world.suitcase"

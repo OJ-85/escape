@@ -4,7 +4,7 @@
   {"id": "item.reinforced_core", "name_key": "arsenal.reinforced_core.name", "desc_key": "arsenal.reinforced_core.desc", "icon": "icon.arsenal.reinforced_core", "category": "material", "stack_max": 3, "value": 18, "tags": ["weapon_mod"]},
   {"id": "item.barbed_wire", "name_key": "arsenal.barbed_wire.name", "desc_key": "arsenal.barbed_wire.desc", "icon": "icon.arsenal.barbed_wire", "category": "material", "stack_max": 3, "value": 12, "tags": ["weapon_mod"]},
   {"id": "item.caustic_edge", "name_key": "arsenal.caustic_edge.name", "desc_key": "arsenal.caustic_edge.desc", "icon": "icon.arsenal.caustic_edge", "category": "material", "stack_max": 3, "value": 26, "tags": ["weapon_mod"]},
-  {"id": "item.suppressor", "name_key": "arsenal.suppressor.name", "desc_key": "arsenal.suppressor.desc", "icon": "icon.arsenal.suppressor", "category": "material", "stack_max": 3, "value": 45, "tags": ["weapon_mod"]},
+  {"id": "item.suppressor", "name_key": "arsenal.suppressor.name", "desc_key": "arsenal.suppressor.desc", "icon": "icon.arsenal.suppressor", "category": "material", "stack_max": 3, "value": 36, "tags": ["weapon_mod"]},
   {"id": "item.laser_sight", "name_key": "arsenal.laser_sight.name", "desc_key": "arsenal.laser_sight.desc", "icon": "icon.arsenal.laser_sight", "category": "material", "stack_max": 3, "value": 32, "tags": ["weapon_mod"]},
   {"id": "item.extended_magazine", "name_key": "arsenal.extended_magazine.name", "desc_key": "arsenal.extended_magazine.desc", "icon": "icon.arsenal.extended_magazine", "category": "material", "stack_max": 3, "value": 30, "tags": ["weapon_mod"]}
 ]

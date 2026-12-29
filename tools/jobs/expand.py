@@ -69,6 +69,17 @@ def short(template: dict) -> str:
     return template["id"].removeprefix("job.").replace(".", "_")
 
 
+def first_reward(template: dict) -> list[dict]:
+    """What the player gets once in a run, whichever target comes first."""
+    if "first_reward" not in template:
+        return []
+    return [{
+        "do": "job_first_reward",
+        "flag": f"jobs.{short(template)}.first_reward",
+        "item": template["first_reward"],
+    }]
+
+
 def expand(faction: str, templates: list[dict]) -> tuple[list, list, list]:
     """The quests, conversations and texts of the one who gives the jobs of a faction."""
     board = next(each for each in templates if each["kind"] == "board")
@@ -112,7 +123,8 @@ def expand(faction: str, templates: list[dict]) -> tuple[list, list, list]:
                         "faction": board["faction"],
                         "amount": template["reputation"],
                     },
-                    *template["rewards"],
+                    *target.get("rewards", template["rewards"]),
+                    *first_reward(template),
                 ],
                 "stages": stages,
             })
