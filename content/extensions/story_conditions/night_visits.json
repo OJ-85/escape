@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "night_guest",
+      "script": "res://game/night_visits/night_visits_rules.gd",
+      "params": {"fields": {"event": "ref:night_events"}}
+    }
+  ]
+}

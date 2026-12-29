@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "night_guest_leaves",
+      "script": "res://game/night_visits/night_visits_rules.gd",
+      "params": {"fields": {}}
+    },
+    {
+      "id": "night_guest_draws",
+      "script": "res://game/night_visits/night_visits_rules.gd",
+      "params": {"fields": {}}
+    }
+  ]
+}

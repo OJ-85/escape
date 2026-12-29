@@ -1,0 +1,215 @@
+[
+  {
+    "id": "dialogue.night_visits.bitten_neighbour",
+    "npc": "npc.night_visits.neighbour",
+    "when": [{"if": "night_guest", "event": "night_event.bitten_neighbour"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "night_visits.bitten_neighbour.a_1"}, {"text_key": "night_visits.bitten_neighbour.a_2"}],
+        "choices": [
+          {
+            "text_key": "night_visits.bitten_neighbour.a_c1",
+            "to": "dose",
+            "when": [{"if": "item", "item": "item.suppressant"}],
+            "effects": [
+              {"do": "take_item", "item": "item.suppressant"},
+              {"do": "give_item", "item": "item.first_aid_kit"},
+              {"do": "experience", "tree": "wits", "amount": 70},
+              {"do": "night_guest_leaves"}
+            ]
+          },
+          {
+            "text_key": "night_visits.bitten_neighbour.a_c2",
+            "to": "cloth",
+            "when": [{"if": "item", "item": "item.bandage"}],
+            "effects": [
+              {"do": "take_item", "item": "item.bandage"},
+              {"do": "give_item", "item": "item.canned_food", "count": 2},
+              {"do": "experience", "tree": "wits", "amount": 30},
+              {"do": "night_guest_leaves"}
+            ]
+          },
+          {"text_key": "night_visits.bitten_neighbour.a_c3", "to": "truth", "effects": [{"do": "experience", "tree": "wits", "amount": 20}, {"do": "night_guest_leaves"}]},
+          {"text_key": "night_visits.bitten_neighbour.a_c4", "to": "away", "effects": [{"do": "night_guest_leaves"}]}
+        ]
+      },
+      {
+        "id": "dose",
+        "lines": [{"text_key": "night_visits.bitten_neighbour.dose_1", "narration": true}, {"text_key": "night_visits.bitten_neighbour.dose_2"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "cloth",
+        "lines": [{"text_key": "night_visits.bitten_neighbour.cloth_1", "narration": true}, {"text_key": "night_visits.bitten_neighbour.cloth_2"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "truth",
+        "lines": [{"text_key": "night_visits.bitten_neighbour.truth_1", "narration": true}, {"text_key": "night_visits.bitten_neighbour.truth_2"}],
+        "next": [{"to": "end"}]
+      },
+      {"id": "away", "lines": [{"text_key": "night_visits.bitten_neighbour.away_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.night_visits.crate_until_dawn",
+    "npc": "npc.night_visits.smuggler",
+    "when": [{"if": "night_guest", "event": "night_event.crate_until_dawn"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "night_visits.crate_until_dawn.a_1"}],
+        "choices": [
+          {
+            "text_key": "night_visits.crate_until_dawn.a_c1",
+            "to": "deal",
+            "effects": [
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": 8},
+              {"do": "give_item", "item": "item.shells", "count": 6},
+              {"do": "give_item", "item": "item.fuel"},
+              {"do": "night_guest_draws"},
+              {"do": "night_guest_leaves"}
+            ]
+          },
+          {"text_key": "night_visits.crate_until_dawn.a_c2", "to": "what"},
+          {"text_key": "night_visits.crate_until_dawn.a_c3", "to": "no", "effects": [{"do": "night_guest_leaves"}]}
+        ]
+      },
+      {
+        "id": "what",
+        "lines": [{"text_key": "night_visits.crate_until_dawn.what_1"}],
+        "choices": [
+          {
+            "text_key": "night_visits.crate_until_dawn.what_c1",
+            "to": "deal",
+            "effects": [
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": 8},
+              {"do": "give_item", "item": "item.shells", "count": 6},
+              {"do": "give_item", "item": "item.fuel"},
+              {"do": "night_guest_draws"},
+              {"do": "night_guest_leaves"}
+            ]
+          },
+          {"text_key": "night_visits.crate_until_dawn.what_c2", "to": "no", "effects": [{"do": "night_guest_leaves"}]}
+        ]
+      },
+      {"id": "deal", "lines": [{"text_key": "night_visits.crate_until_dawn.deal_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "no", "lines": [{"text_key": "night_visits.crate_until_dawn.no_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.night_visits.choir_guest",
+    "npc": "npc.night_visits.sister",
+    "when": [{"if": "night_guest", "event": "night_event.choir_guest"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "night_visits.choir_guest.a_1"}],
+        "choices": [
+          {
+            "text_key": "night_visits.choir_guest.a_c1",
+            "to": "hum",
+            "effects": [
+              {"do": "viral_load", "amount": 5},
+              {"do": "reputation", "faction": "faction.choir", "amount": 7},
+              {"do": "experience", "tree": "wits", "amount": 40},
+              {"do": "night_guest_leaves"}
+            ]
+          },
+          {
+            "text_key": "night_visits.choir_guest.a_c2",
+            "to": "sit",
+            "effects": [{"do": "reputation", "faction": "faction.choir", "amount": 2}, {"do": "night_guest_leaves"}]
+          },
+          {
+            "text_key": "night_visits.choir_guest.a_c3",
+            "to": "off",
+            "effects": [{"do": "reputation", "faction": "faction.choir", "amount": -3}, {"do": "night_guest_leaves"}]
+          }
+        ]
+      },
+      {"id": "hum", "lines": [{"text_key": "night_visits.choir_guest.hum_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "sit", "lines": [{"text_key": "night_visits.choir_guest.sit_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "off", "lines": [{"text_key": "night_visits.choir_guest.off_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.night_visits.night_inspection",
+    "npc": "npc.night_visits.private",
+    "when": [{"if": "night_guest", "event": "night_event.night_inspection"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "night_visits.night_inspection.a_1"}],
+        "choices": [
+          {"text_key": "night_visits.night_inspection.a_c1", "to": "list"},
+          {
+            "text_key": "night_visits.night_inspection.a_c2",
+            "to": "food",
+            "when": [{"if": "item", "item": "item.canned_food"}],
+            "effects": [
+              {"do": "take_item", "item": "item.canned_food"},
+              {"do": "give_item", "item": "item.rifle_rounds", "count": 8},
+              {"do": "reputation", "faction": "faction.fca", "amount": 4},
+              {"do": "night_guest_leaves"}
+            ]
+          },
+          {"text_key": "night_visits.night_inspection.a_c3", "to": "empty", "effects": [{"do": "experience", "tree": "wits", "amount": 25}, {"do": "night_guest_leaves"}]},
+          {"text_key": "night_visits.night_inspection.a_c4", "to": "bye", "effects": [{"do": "night_guest_leaves"}]}
+        ]
+      },
+      {
+        "id": "list",
+        "lines": [{"text_key": "night_visits.night_inspection.list_1"}],
+        "choices": [
+          {
+            "text_key": "night_visits.night_inspection.list_c1",
+            "to": "empty",
+            "effects": [{"do": "experience", "tree": "wits", "amount": 25}, {"do": "night_guest_leaves"}]
+          },
+          {"text_key": "night_visits.night_inspection.list_c2", "to": "bye", "effects": [{"do": "night_guest_leaves"}]}
+        ]
+      },
+      {
+        "id": "food",
+        "lines": [{"text_key": "night_visits.night_inspection.food_1", "narration": true}, {"text_key": "night_visits.night_inspection.food_2"}],
+        "next": [{"to": "end"}]
+      },
+      {"id": "empty", "lines": [{"text_key": "night_visits.night_inspection.empty_1"}], "next": [{"to": "end"}]},
+      {"id": "bye", "lines": [{"text_key": "night_visits.night_inspection.bye_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.night_visits.fisherman",
+    "npc": "npc.night_visits.band",
+    "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "night_visits.fisherman.a_1"}, {"text_key": "night_visits.fisherman.a_2"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.night_visits.bedtime",
+    "npc": "npc.night_visits.band",
+    "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "night_visits.bedtime.a_1"}, {"text_key": "night_visits.bedtime.a_2"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.night_visits.numbers",
+    "npc": "npc.night_visits.band",
+    "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "night_visits.numbers.a_1"}, {"text_key": "night_visits.numbers.a_2"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.night_visits.switchboard",
+    "npc": "npc.night_visits.band",
+    "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "night_visits.switchboard.a_1"}], "next": [{"to": "end"}]}]
+  }
+]

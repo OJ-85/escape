@@ -1,0 +1,283 @@
+[
+  {
+    "id": "night_event.bitten_neighbour",
+    "script": "res://game/night_visits/night_guest.gd",
+    "cost": 3,
+    "needs_home": true,
+    "from_hour": 23.3,
+    "to_hour": 3.5,
+    "min_day": 3,
+    "params": {
+      "npc": "npc.night_visits.neighbour",
+      "dialogue": "dialogue.night_visits.bitten_neighbour",
+      "knock_key": "night_visits.bitten_neighbour.knock",
+      "knocks": 6,
+      "every_seconds": 9,
+      "line_seconds": 4,
+      "patience_seconds": 45,
+      "leaving_seconds": 30
+    }
+  },
+  {
+    "id": "night_event.crate_until_dawn",
+    "script": "res://game/night_visits/night_guest.gd",
+    "cost": 7,
+    "needs_home": true,
+    "from_hour": 23.3,
+    "to_hour": 3.5,
+    "min_day": 9,
+    "regions": ["brennock", "stacks"],
+    "elsewhere_from_day": 18,
+    "params": {
+      "npc": "npc.night_visits.smuggler",
+      "dialogue": "dialogue.night_visits.crate_until_dawn",
+      "knock_key": "night_visits.crate_until_dawn.knock",
+      "knocks": 6,
+      "every_seconds": 9,
+      "line_seconds": 4,
+      "patience_seconds": 45,
+      "leaving_seconds": 30,
+      "enemies": ["enemy.scavenger", "enemy.scavenger_gunman"]
+    }
+  },
+  {
+    "id": "night_event.choir_guest",
+    "script": "res://game/night_visits/night_guest.gd",
+    "cost": 2,
+    "needs_home": true,
+    "from_hour": 23.3,
+    "to_hour": 3.5,
+    "min_day": 17,
+    "regions": ["coldwater"],
+    "elsewhere_from_day": 28,
+    "params": {
+      "npc": "npc.night_visits.sister",
+      "dialogue": "dialogue.night_visits.choir_guest",
+      "knock_key": "night_visits.choir_guest.knock",
+      "knocks": 6,
+      "every_seconds": 9,
+      "line_seconds": 4,
+      "patience_seconds": 45,
+      "leaving_seconds": 30
+    }
+  },
+  {
+    "id": "night_event.night_inspection",
+    "script": "res://game/night_visits/night_guest.gd",
+    "cost": 2,
+    "needs_home": true,
+    "from_hour": 23.3,
+    "to_hour": 3.5,
+    "min_day": 20,
+    "regions": ["buffer", "coldwater"],
+    "params": {
+      "npc": "npc.night_visits.private",
+      "dialogue": "dialogue.night_visits.night_inspection",
+      "knock_key": "night_visits.night_inspection.knock",
+      "knocks": 6,
+      "every_seconds": 9,
+      "line_seconds": 4,
+      "patience_seconds": 45,
+      "leaving_seconds": 30
+    }
+  },
+  {
+    "id": "night_event.distant_gunfight",
+    "script": "res://game/night_visits/night_sounds.gd",
+    "cost": 1,
+    "weight": 2,
+    "min_day": 3,
+    "params": {
+      "sounds": ["sfx.world.distant_shots"],
+      "times": 6,
+      "every_seconds": 7,
+      "away_m": 60,
+      "lures": true,
+      "hold_minutes": 45,
+      "latest_minute": 380,
+      "line_key": "night_visits.distant_gunfight.line"
+    }
+  },
+  {
+    "id": "night_event.church_bell",
+    "script": "res://game/night_visits/night_sounds.gd",
+    "cost": 1,
+    "weight": 2,
+    "min_day": 2,
+    "params": {
+      "sounds": ["sfx.world.distant_bell"],
+      "times": 8,
+      "every_seconds": 6,
+      "away_m": 55,
+      "lures": true,
+      "hold_minutes": 30,
+      "latest_minute": 380,
+      "line_key": "night_visits.church_bell.line"
+    }
+  },
+  {
+    "id": "night_event.dead_calm",
+    "script": "res://game/night_visits/night_sounds.gd",
+    "cost": 5,
+    "weight": 2,
+    "min_day": 7,
+    "params": {
+      "sounds": [],
+      "times": 1,
+      "every_seconds": 70,
+      "away_m": 20,
+      "hold_minutes": 80,
+      "latest_minute": 380,
+      "enemies": ["enemy.sprinter", "enemy.sprinter", "enemy.sprinter"],
+      "line_key": "night_visits.dead_calm.line"
+    }
+  },
+  {
+    "id": "night_event.on_the_roof",
+    "script": "res://game/night_visits/night_sounds.gd",
+    "cost": 0,
+    "weight": 2,
+    "needs_home": true,
+    "params": {
+      "sounds": ["sfx.world.creak", "sfx.world.stairs", "sfx.world.creak", "sfx.world.distant_metal"],
+      "times": 4,
+      "every_seconds": 6,
+      "away_m": 3,
+      "line_key": "night_visits.on_the_roof.line"
+    }
+  },
+  {
+    "id": "night_event.car_alarm",
+    "script": "res://game/night_visits/night_sounds.gd",
+    "cost": 4,
+    "weight": 3,
+    "min_day": 4,
+    "params": {
+      "sounds": ["sfx.world.distant_siren"],
+      "times": 7,
+      "every_seconds": 4,
+      "away_m": 18,
+      "noise": "noise.industrial.load",
+      "enemies": ["enemy.husk", "enemy.husk", "enemy.husk"],
+      "line_key": "night_visits.car_alarm.line"
+    }
+  },
+  {
+    "id": "night_event.supply_drop",
+    "script": "res://game/night_visits/night_delivery.gd",
+    "cost": 5,
+    "min_day": 6,
+    "weight": 3,
+    "params": {
+      "items": {"item.canned_food": 3, "item.first_aid_kit": 1, "item.rifle_rounds": 10, "item.battery": 1},
+      "line_key": "night_visits.supply_drop.line",
+      "sound": "sfx.world.distant_helicopter",
+      "light_m": 9,
+      "light_colour": "#ff5a3c",
+      "burns_seconds": 70,
+      "enemies": ["enemy.husk", "enemy.husk", "enemy.husk", "enemy.husk"]
+    }
+  },
+  {
+    "id": "night_event.lantern_left",
+    "script": "res://game/night_visits/night_delivery.gd",
+    "cost": 0,
+    "needs_home": true,
+    "min_day": 2,
+    "weight": 2,
+    "params": {
+      "items": {"item.hot_meal": 1, "item.bandage": 1},
+      "line_key": "night_visits.lantern_left.line",
+      "sound": "sfx.items.drop",
+      "light_m": 5,
+      "light_colour": "#ffcf80",
+      "burns_seconds": 120,
+      "at_door": true
+    }
+  },
+  {
+    "id": "night_event.scavenger_raid",
+    "script": "res://game/night_visits/night_march.gd",
+    "cost": 8,
+    "needs_home": true,
+    "min_day": 6,
+    "weight": 3,
+    "params": {
+      "enemies": ["enemy.scavenger", "enemy.scavenger", "enemy.scavenger_gunman"],
+      "line_key": "night_visits.scavenger_raid.line",
+      "lasts_seconds": 120,
+      "to_home": true
+    }
+  },
+  {
+    "id": "night_event.lost_patrol",
+    "script": "res://game/night_visits/night_march.gd",
+    "cost": 4,
+    "min_day": 16,
+    "regions": ["buffer", "coldwater"],
+    "elsewhere_from_day": 24,
+    "weight": 3,
+    "params": {
+      "enemies": ["enemy.fca_trooper", "enemy.fca_trooper", "enemy.fca_trooper"],
+      "line_key": "night_visits.lost_patrol.line",
+      "lasts_seconds": 120,
+      "pass_m": 7
+    }
+  },
+  {
+    "id": "night_event.choir_walk",
+    "script": "res://game/night_visits/night_march.gd",
+    "cost": 3,
+    "min_day": 15,
+    "regions": ["coldwater"],
+    "elsewhere_from_day": 22,
+    "weight": 3,
+    "params": {
+      "enemies": ["enemy.choir_acolyte", "enemy.choir_acolyte", "enemy.choir_acolyte"],
+      "line_key": "night_visits.choir_walk.line",
+      "lasts_seconds": 120,
+      "pass_m": 7
+    }
+  },
+  {
+    "id": "night_event.old_tenant",
+    "script": "res://game/night_visits/night_tenant.gd",
+    "cost": 2,
+    "needs_home": true,
+    "min_day": 2,
+    "weight": 3,
+    "from_hour": 23.3,
+    "to_hour": 3.5,
+    "params": {
+      "enemy": "enemy.husk",
+      "items": {"item.lockpick": 2, "item.painkillers": 1},
+      "every_seconds": 14,
+      "lasts_seconds": 150,
+      "line_key": "night_visits.old_tenant.line"
+    }
+  },
+  {
+    "id": "night_event.radio_voices",
+    "script": "res://game/night_visits/night_radio.gd",
+    "cost": 0,
+    "needs_home": true,
+    "weight": 3,
+    "params": {
+      "messages": [
+        "dialogue.night_visits.fisherman",
+        "dialogue.night_visits.bedtime",
+        "dialogue.night_visits.numbers",
+        "dialogue.night_visits.switchboard"
+      ]
+    }
+  },
+  {
+    "id": "night_event.generator_stalls",
+    "script": "res://game/night_visits/night_stall.gd",
+    "cost": 2,
+    "needs_home": true,
+    "min_day": 3,
+    "weight": 3,
+    "params": {"line_key": "night_visits.generator_stalls.line"}
+  }
+]
