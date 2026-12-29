@@ -7,6 +7,7 @@ const MARKER_SLOT: StringName = &"map_markers"
 const GROUND_Z: int = -50
 const TOP_Z: int = -30
 const PROP_Z: int = -20
+const PROPS_IN_A_STEP: int = 12
 
 var location: MapLocation = null
 var part: MapPart = null
@@ -29,9 +30,10 @@ func _init(owner_location: MapLocation, source: MapPart) -> void:
 		_add_tiles.bind(part.top, TOP_Z),
 		_add_bodies,
 		_add_shadows,
-		_add_walkable_area,
-		_add_props
+		_add_walkable_area
 	]
+	for first: int in range(0, part.prop_cells.size(), PROPS_IN_A_STEP):
+		_steps.append(_add_props.bind(first))
 	for data: Dictionary in part.markers:
 		var marker: MapMarker = MapMarker.from_data(data, part, location)
 		markers.append(marker)
@@ -145,8 +147,8 @@ func _add_walkable_area() -> void:
 	add_child(region)
 
 
-func _add_props() -> void:
-	for index: int in part.prop_cells.size():
+func _add_props(first: int) -> void:
+	for index: int in range(first, mini(first + PROPS_IN_A_STEP, part.prop_cells.size())):
 		var sprite: Sprite2D = Assets.sprite(StringName(part.prop_assets[index]))
 		sprite.position = Units.PER_METRE * (Vector2(part.prop_cells[index]) + Vector2.ONE * 0.5)
 		if index < part.prop_angles.size():
