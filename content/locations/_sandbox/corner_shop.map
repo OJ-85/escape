@@ -1,0 +1,31 @@
+// One street level with every base character: doors, windows, cover and containers.
+@location location.sandbox.corner_shop
+@name world.sandbox.corner_shop
+@size 24 16
+@tags shop
+
+@legend
+C container kind=shelf loot=loot.sandbox.shop
+F container kind=fridge loot=loot.sandbox.food
+S spawn enemy=enemy.husk state=dormant
+L light colour=#ffd9a0 radius_m=6
+D door lock=simple key=item.shop_key
+T prop asset=sprite.world.table physics=low
+
+@level street
+........................
+........................
+...################.....
+...#C.C.C.#..F.F..#..~~.
+...#......#.......#..~~.
+...#..L...+...S...#..~~.
+...#......#.......#.....
+...#.TT...#####D###.....
+...=......#.......#.....
+...=......+...L...#..%..
+...#......#.......#..%..
+...####+######=####..%..
+........................
+........................
+............S...........
+E.....................E.
