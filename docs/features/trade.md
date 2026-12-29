@@ -23,10 +23,10 @@ A conversation opens the trade with the effect `{"do": "trade", "trader": "trade
 ## Rules
 
 - **Worth** is the `value` of the item. Wear lowers it, and mods and loaded rounds add to it.
-- **They ask** more than that, times the price factor of the standing with their faction. **They give** less than that, times how much they want it, and never more than they would ask. No change is given.
+- **They ask** more than that, times the price factors of the standing with their faction and of the player's Viral Load. **They give** less than that, times how much they want it, and never more than they would ask. No change is given.
 - **A deal** moves everything or nothing. Things stay where they are until then, so leaving loses nothing. What is worn cannot be offered, and quest items are not for sale.
 - **Deliveries** come at fixed times and replace the whole stock, also what the player sold. The same run always brings the same goods.
-- **Refusals:** a hostile faction, a dead trader, and a Viral Load from which people step back.
+- **Refusals:** a hostile faction, a dead trader, and a player so infected that `ViralLoad.is_trade_refused()` says so.
 - The stock is saved, but not a deal that is still open.
 
 ## Parts
@@ -49,7 +49,6 @@ A conversation opens the trade with the effect `{"do": "trade", "trader": "trade
 | `broken_value` | what is left of the worth of a broken weapon |
 | `points_per_value` | points for one of `value`, so that cheap things do not round to nothing |
 | `restock_hours` | time between deliveries for a trader that does not set it |
-| `viral_load_limit` | from here on they refuse |
 | `stock` | size of the stock. It grows when the player sells more. |
 
 ## Debug

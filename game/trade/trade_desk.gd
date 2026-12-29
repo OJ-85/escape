@@ -48,8 +48,8 @@ func refusal(trader_id: StringName, player: Node) -> StringName:
 	var factions: Factions = Factions.current(get_tree())
 	if factions != null and trader.faction() != &"" and factions.is_hostile(trader.faction()):
 		return &"trade.refuse.hostile"
-	var viral: MeterComponent = MeterComponent.of(player, &"viral_load")
-	if viral != null and viral.value >= Content.tuning(&"trade").number("viral_load_limit"):
+	var viral: ViralLoad = ViralLoad.of(player)
+	if viral != null and viral.is_trade_refused():
 		return &"trade.refuse.infected"
 	return &""
 
@@ -60,7 +60,7 @@ func begin(trader_id: StringName, player: Node) -> TradeDeal:
 	if inventory == null or refusal(trader_id, player) != &"":
 		return null
 	var trader: TraderDef = TraderDef.find(trader_id)
-	return TradeDeal.create(trader, stock_of(trader_id), inventory, _price_factor(trader))
+	return TradeDeal.create(trader, stock_of(trader_id), inventory, _price_factor(trader, player))
 
 
 func save_state() -> Dictionary:
@@ -83,11 +83,16 @@ func load_state(state: Dictionary) -> void:
 		_deliveries[StringName(id)] = int(data["delivery"] as float)
 
 
-func _price_factor(trader: TraderDef) -> float:
+## What their faction thinks of the player, and how infected the player looks.
+func _price_factor(trader: TraderDef, player: Node) -> float:
+	var result: float = 1.0
 	var factions: Factions = Factions.current(get_tree())
-	if factions == null or trader.faction() == &"":
-		return 1.0
-	return factions.price_factor(trader.faction())
+	if factions != null and trader.faction() != &"":
+		result *= factions.price_factor(trader.faction())
+	var viral: ViralLoad = ViralLoad.of(player)
+	if viral != null:
+		result *= viral.price_factor()
+	return result
 
 
 ## Drawn like loot, so the same run always brings the same goods.

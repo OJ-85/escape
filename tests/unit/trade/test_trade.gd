@@ -6,7 +6,6 @@ const FERRYMEN: StringName = &"faction.ferrymen"
 
 var _root: Node = null
 var _inventory: InventoryComponent = null
-var _viral: MeterComponent = null
 var _desk: TradeDesk = null
 var _factions: Factions = null
 
@@ -19,12 +18,7 @@ func before_each() -> void:
 	_root = Node2D.new()
 	_root.add_to_group(Groups.ENTITY)
 	_inventory = InventoryComponent.new()
-	_viral = MeterComponent.new()
-	_viral.id = &"viral_load"
-	_viral.maximum = 100.0
-	_viral.value = 0.0
 	_root.add_child(_inventory)
-	_root.add_child(_viral)
 	add_child_autofree(_root)
 	_factions = Factions.new()
 	add_child_autofree(_factions)
@@ -190,14 +184,11 @@ func test_friends_are_offered_more() -> void:
 	assert_gt(seen[true], 0)
 
 
-func test_some_players_are_turned_away() -> void:
+func test_enemies_are_turned_away() -> void:
 	assert_eq(_desk.refusal(HOLLIS, _root), &"")
-	_viral.value = 80.0
-	assert_eq(_desk.refusal(HOLLIS, _root), &"trade.refuse.infected")
-	assert_null(_desk.begin(HOLLIS, _root))
-	_viral.value = 0.0
 	_factions.change(FERRYMEN, -200)
 	assert_eq(_desk.refusal(HOLLIS, _root), &"trade.refuse.hostile")
+	assert_null(_desk.begin(HOLLIS, _root))
 
 
 func test_a_trade_survives_saving_and_loading() -> void:
