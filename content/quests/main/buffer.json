@@ -29,7 +29,7 @@
         "objectives": [{"id": "face", "type": "talk", "text_key": "main.wren.face", "npc": "npc.main.wren"}]
       },
       {
-        "id": "beacon", "on_done": [{"do": "delay_cauterize", "action": "main.beacon", "days": 3}],
+        "id": "beacon", "on_done": [{"do": "delay_cauterize", "action": "main.beacon", "days": 2}],
         "objectives": [
           {
             "id": "beacon", "type": "interact", "text_key": "main.wren.beacon",

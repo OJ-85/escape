@@ -65,8 +65,8 @@ All in `content/quests/brennock/jobs.json`, from the start of the region, for th
 | `job_morgue` | Priya Raman | break the hospital den | suppressant, filters |
 | `job_records` | Priya Raman | donor cards from the hospital | first aid kit, painkillers |
 | `job_dressings` | Priya Raman | bandages and a splint | suppressant, energy drinks |
-| `job_parts` | Walt Pike | scrap and electronics | shock trap, UV lamp |
-| `job_platforms` | Walt Pike | break the subway den | fuel, shock coil |
+| `job_parts` | Roy Sadler | scrap and electronics | shock trap, UV lamp |
+| `job_platforms` | Roy Sadler | break the subway den | fuel, shock coil |
 | `job_marks` | Bex Alvarado | paint arrows on three roofs | grapple line, energy drinks |
 | `job_roost` | Bex Alvarado | break the Roost | flare gun, flares |
 
