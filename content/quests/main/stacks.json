@@ -1,0 +1,145 @@
+[
+  {
+    "id": "quest.main.toll", "title_key": "main.toll.title", "summary_key": "main.toll.summary",
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 10},
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "start_quest", "quest": "quest.main.campus"},
+      {"do": "start_quest", "quest": "quest.main.fuel"}
+    ],
+    "stages": [
+      {
+        "id": "dock",
+        "objectives": [
+          {
+            "id": "there", "type": "reach", "text_key": "main.toll.there",
+            "place": "stacks.dock.hall", "radius_m": 8
+          }
+        ]
+      },
+      {
+        "id": "brandt",
+        "objectives": [{"id": "toll", "type": "talk", "text_key": "main.toll.toll", "npc": "npc.main.brandt"}]
+      },
+      {
+        "id": "pay", "need": "any",
+        "objectives": [
+          {
+            "id": "fuel", "type": "deliver", "text_key": "main.toll.fuel", "item": "item.fuel",
+            "count": 3, "npc": "npc.main.brandt"
+          },
+          {
+            "id": "owe", "type": "meet", "text_key": "main.toll.owe",
+            "when": [{"if": "flag", "flag": "main.owes_brandt"}]
+          }
+        ]
+      },
+      {
+        "id": "hear",
+        "objectives": [
+          {
+            "id": "campus", "type": "meet", "text_key": "main.toll.campus",
+            "when": [{"if": "flag", "flag": "main.toll_heard"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.campus", "title_key": "main.campus.title",
+    "summary_key": "main.campus.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 100},
+      {"do": "start_quest", "quest": "quest.main.north"}
+    ],
+    "stages": [
+      {
+        "id": "search",
+        "objectives": [
+          {
+            "id": "archive", "type": "interact", "text_key": "main.campus.archive",
+            "place": "stacks.campus.archive",
+            "on_done": [
+              {"do": "give_item", "item": "item.evidence_ledger", "count": 1},
+              {"do": "talk", "dialogue": "dialogue.main.archive"}
+            ]
+          },
+          {
+            "id": "lab", "type": "interact", "text_key": "main.campus.lab",
+            "place": "stacks.campus.lab",
+            "on_done": [{"do": "talk", "dialogue": "dialogue.main.lab"}]
+          }
+        ]
+      },
+      {
+        "id": "call",
+        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.campus.wren", "npc": "npc.act1.wren"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.fuel", "title_key": "main.fuel.title", "summary_key": "main.fuel.summary",
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 10},
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "give_item", "item": "item.fuel", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [{"id": "kowal", "type": "talk", "text_key": "main.fuel.kowal", "npc": "npc.main.kowal"}]
+      },
+      {
+        "id": "drain",
+        "on_done": [
+          {"do": "delay_cauterize", "action": "main.fuel", "days": 4},
+          {"do": "radio", "dialogue": "dialogue.main.drained"}
+        ],
+        "objectives": [
+          {
+            "id": "valve", "type": "interact", "text_key": "main.fuel.valve",
+            "place": "stacks.yard.fuel"
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "objectives": [
+          {
+            "id": "kowal_back", "type": "talk", "text_key": "main.fuel.kowal_back",
+            "npc": "npc.main.kowal"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.north", "title_key": "main.north.title", "summary_key": "main.north.summary",
+    "on_complete": [
+      {"do": "radio", "dialogue": "dialogue.main.dam_open"},
+      {"do": "experience", "tree": "agility", "amount": 60},
+      {"do": "start_quest", "quest": "quest.main.valley"},
+      {"do": "open_crossing", "crossing": "crossing.stacks_coldwater", "ending": "main_pause"}
+    ],
+    "stages": [
+      {
+        "id": "wheel",
+        "objectives": [
+          {
+            "id": "brandt", "type": "talk", "text_key": "main.north.brandt",
+            "npc": "npc.main.brandt"
+          }
+        ]
+      },
+      {
+        "id": "gate",
+        "objectives": [
+          {
+            "id": "gate", "type": "interact", "text_key": "main.north.gate",
+            "place": "stacks.crossing.gate"
+          }
+        ]
+      }
+    ]
+  }
+]

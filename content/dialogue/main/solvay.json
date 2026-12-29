@@ -1,0 +1,88 @@
+[
+  {
+    "id": "dialogue.main.solvay_first", "npc": "npc.main.solvay",
+    "when": [{"if": "stage", "quest": "quest.main.doctor", "stage": "talk"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.solvay_first.a_1", "narration": true},
+          {"text_key": "main.solvay_first.a_2"},
+          {"text_key": "main.solvay_first.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.solvay_first.a_c1", "to": "knew"},
+          {"text_key": "main.solvay_first.a_c2", "to": "say"}
+        ]
+      },
+      {"id": "knew", "lines": [{"text_key": "main.solvay_first.knew_1"}], "next": [{"to": "say"}]},
+      {
+        "id": "say",
+        "lines": [{"text_key": "main.solvay_first.say_1"}, {"text_key": "main.solvay_first.say_2"}],
+        "choices": [{"text_key": "main.solvay_first.say_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.solvay_tape", "npc": "npc.main.solvay",
+    "when": [{"if": "stage", "quest": "quest.main.doctor", "stage": "tape"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.solvay_tape.a_1", "narration": true},
+          {"text_key": "main.solvay_tape.a_2"},
+          {"text_key": "main.solvay_tape.a_3"},
+          {"text_key": "main.solvay_tape.a_4"}
+        ],
+        "choices": [
+          {
+            "text_key": "main.solvay_tape.a_c1", "to": "send",
+            "effects": [
+              {"do": "delay_cauterize", "action": "main.reading", "days": 3},
+              {"do": "set_flag", "flag": "main.false_reading"},
+              {"do": "reputation", "faction": "faction.choir", "amount": -10}
+            ]
+          },
+          {
+            "text_key": "main.solvay_tape.a_c2", "to": "hide",
+            "effects": [{"do": "set_flag", "flag": "main.solvay_hidden"}]
+          }
+        ]
+      },
+      {
+        "id": "send",
+        "lines": [{"text_key": "main.solvay_tape.send_1"}, {"text_key": "main.solvay_tape.send_2"}],
+        "next": [{"to": "air"}]
+      },
+      {"id": "hide", "lines": [{"text_key": "main.solvay_tape.hide_1"}], "next": [{"to": "air"}]},
+      {
+        "id": "air", "effects": [{"do": "set_flag", "flag": "main.air_lead"}],
+        "lines": [{"text_key": "main.solvay_tape.air_1"}, {"text_key": "main.solvay_tape.air_2"}],
+        "choices": [{"text_key": "main.solvay_tape.air_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.solvay", "npc": "npc.main.solvay", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "main.solvay.hub_1"}],
+        "choices": [
+          {"text_key": "main.solvay.hub_c1", "to": "cure", "once": true},
+          {"text_key": "main.solvay.hub_c2", "to": "choir", "once": true},
+          {"text_key": "main.solvay.hub_c3", "to": "air"},
+          {"text_key": "main.solvay.hub_c4", "to": "end"}
+        ]
+      },
+      {"id": "cure", "lines": [{"text_key": "main.solvay.cure_1"}], "next": [{"to": "hub"}]},
+      {"id": "choir", "lines": [{"text_key": "main.solvay.choir_1"}], "next": [{"to": "hub"}]},
+      {
+        "id": "air", "effects": [{"do": "set_flag", "flag": "main.air_lead"}],
+        "lines": [{"text_key": "main.solvay.air_1"}], "next": [{"to": "hub"}]
+      }
+    ]
+  }
+]

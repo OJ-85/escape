@@ -1,0 +1,115 @@
+[
+  {
+    "id": "quest.main.valley", "title_key": "main.valley.title",
+    "summary_key": "main.valley.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "start_quest", "quest": "quest.main.choir"}
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [
+          {
+            "id": "lindqvist", "type": "talk", "text_key": "main.valley.lindqvist",
+            "npc": "npc.main.lindqvist"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.ribbon", "hidden": true, "auto_start": true, "repeat_after_hours": 0,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [
+      {"if": "flag", "flag": "main.ribbon"},
+      {"if": "quest", "quest": "quest.main.road", "state": "completed", "not": true},
+      {"if": "reputation", "faction": "faction.choir", "max": -40}
+    ],
+    "on_complete": [{"do": "reputation", "faction": "faction.choir", "amount": 30}],
+    "stages": [
+      {
+        "id": "worn",
+        "objectives": [
+          {
+            "id": "worn", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "flag", "flag": "main.ribbon"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.choir", "title_key": "main.choir.title", "summary_key": "main.choir.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "start_quest", "quest": "quest.main.doctor"}
+    ],
+    "stages": [
+      {
+        "id": "hall",
+        "objectives": [{"id": "aurel", "type": "talk", "text_key": "main.choir.aurel", "npc": "npc.main.aurel"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.doctor", "title_key": "main.doctor.title",
+    "summary_key": "main.doctor.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 100},
+      {"do": "start_quest", "quest": "quest.main.road"}
+    ],
+    "stages": [
+      {
+        "id": "talk",
+        "objectives": [
+          {
+            "id": "solvay", "type": "talk", "text_key": "main.doctor.solvay",
+            "npc": "npc.main.solvay"
+          }
+        ]
+      },
+      {
+        "id": "notes",
+        "objectives": [
+          {
+            "id": "notes", "type": "interact", "text_key": "main.doctor.notes",
+            "place": "coldwater.solvay.notes"
+          }
+        ]
+      },
+      {
+        "id": "tape", "on_done": [{"do": "give_item", "item": "item.evidence_tape", "count": 1}],
+        "objectives": [
+          {
+            "id": "solvay_back", "type": "talk", "text_key": "main.doctor.solvay_back",
+            "npc": "npc.main.solvay"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.road", "title_key": "main.road.title", "summary_key": "main.road.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "agility", "amount": 60},
+      {"do": "start_quest", "quest": "quest.main.line"},
+      {"do": "open_crossing", "crossing": "crossing.coldwater_buffer", "ending": "main_pause"}
+    ],
+    "stages": [
+      {
+        "id": "call",
+        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.road.wren", "npc": "npc.act1.wren"}]
+      },
+      {
+        "id": "gate",
+        "objectives": [
+          {
+            "id": "gate", "type": "interact", "text_key": "main.road.gate",
+            "place": "coldwater.crossing.gate"
+          }
+        ]
+      }
+    ]
+  }
+]

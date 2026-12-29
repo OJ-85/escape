@@ -4,6 +4,64 @@ Sixteen steps from the Brennock terminal to the last night in front of the Line.
 
 `make run ARGS="--sandbox=main_story"` opens a field with every place and person, a row for each region, so the story can be played without the regions.
 
+## The steps
+
+| Quest | From | The player |
+| --- | --- | --- |
+| `terminal` | arriving in Brennock | finds the bus terminal and Marguerite Osei |
+| `rooftops` | `terminal` | takes the flight recorder from a crashed helicopter |
+| `date` | `rooftops` | plays it to Wren, learns of Cauterize, and tells Osei |
+| `ways` | `date` | hears of the Paper and Signal routes, and that proof is missing |
+| `tunnel` | `ways` | powers the freight tunnel to The Stacks |
+| `toll` | `tunnel` | pays Toll Brandt in fuel, or owes him a favour |
+| `campus` | `toll` | finds the head count and the name of Dr. Solvay at Ostrander |
+| `fuel` | `toll` | drains the Authority's fuel train. Nothing waits for it. |
+| `north` | `campus` | opens the gate to Coldwater |
+| `valley` | `north` | meets Ruth Lindqvist and gets a ribbon that the Choir respects |
+| `choir` | `valley` | speaks with Mother Aurel, and breathes with the Choir or does not |
+| `doctor` | `choir` | records Solvay's testimony |
+| `road` | `doctor` | opens the logging road to the Buffer |
+| `line` | `road` | meets Hale and Captain Reyes, and learns who Wren is |
+| `wren` | `line` | finds Wren in the relay station and switches off the beacon |
+| `way_out` | `wren` | chooses a route, readies it and sets out |
+
+The finale of the chosen route comes after that. A route can be taken earlier, and then the rest of the story stays untold.
+
+The quests `air_*` are hidden and only send a radio message at their moment. `ribbon` is hidden too: once the player has it, a Choir that would shoot on sight thinks better of them, until `road` is done.
+
+## Pushing Cauterize back
+
+| Action | Where | Days |
+| --- | --- | --- |
+| `main.fuel` | the fuel train | 4 |
+| `main.reading` | Solvay sends a false reading, if the player lets him | 3 |
+| `main.beacon` | the relay station | 3 |
+
+Together that is the ten days that are possible. With the open clock the same things happen, and the lines about days change.
+
+## Flags for the routes and endings
+
+| Flag | Set when |
+| --- | --- |
+| `main.paper_lead` | Sayre has explained Checkpoint 9 |
+| `main.river_lead` | Brandt has talked of the river |
+| `main.under_lead` | Lindqvist has talked of the mine |
+| `main.air_lead` | Solvay has talked of Tanner Field |
+| `main.aurel_offer` | Aurel has said that one can stay |
+| `main.told_terminal`, `main.kept_quiet` | what the player advised Osei |
+| `main.owes_brandt` | the player owes Brandt a favour, which nobody has called in yet |
+| `main.choir_rite` | the player breathed with the Choir |
+| `main.false_reading`, `main.solvay_hidden` | what Solvay did |
+| `main.reyes_ally`, `main.reyes_looks_away` | what the player asked of Reyes |
+| `main.knows_wren` | the player knows that Wren is an officer |
+| `main.wren_ally`, `main.wren_speaks`, `main.wren_unforgiven` | how the talk with Wren ended. `wren_speaks` comes with `wren_ally`. |
+
+Use the `*_lead` flags in `known_when` of a route. Every answer to Wren in person also sets `act1.wren_trust`, so nobody is shut out of the Signal route.
+
+## The condition `any_route`
+
+`{"if": "any_route", "state": "chosen"}` is met when any route has got that far or further: `chosen`, `ready` or `underway`. So the story does not name the routes, and a new one needs no change here.
+
 ## What a region provides
 
 The story knows nothing about maps except these names. Put each marker in a place that is always there, and never behind a lock or a boss. A `use` marker works only while the story asks for it.
@@ -50,3 +108,14 @@ Add jobs to them with `topic` conversations.
 ## Evidence
 
 `item.evidence_orders`, `item.evidence_ledger` and `item.evidence_tape`, all tagged `evidence`. The story hands them out in Brennock, The Stacks and Coldwater.
+
+## Checks
+
+- `tests/scenario/main_story`: a bot plays both acts on the field in the sandbox, once with each set of answers, and once through a save.
+- `tests/unit/main_story`: every line fits on the screen, and every region that is in the game has the places and people above in a landmark or at a crossing. A region that does not exist yet is passed over.
+
+## Known gaps
+
+- While a region is not in the game, its crossing ends the run with `ending.main_pause`.
+- Days of the outbreak are not days of the run. The run starts on day 41 of the outbreak, so papers and people of the Authority say day 80 where the player reads day 40.
+- Nothing is spoken aloud, and nobody has played it through.

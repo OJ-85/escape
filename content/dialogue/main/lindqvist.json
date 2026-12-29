@@ -1,0 +1,56 @@
+[
+  {
+    "id": "dialogue.main.lindqvist_first", "npc": "npc.main.lindqvist",
+    "when": [{"if": "stage", "quest": "quest.main.valley", "stage": "ask"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.lindqvist_first.a_1", "narration": true},
+          {"text_key": "main.lindqvist_first.a_2"},
+          {"text_key": "main.lindqvist_first.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.lindqvist_first.a_c1", "to": "doc"},
+          {"text_key": "main.lindqvist_first.a_c2", "to": "mine"}
+        ]
+      },
+      {
+        "id": "mine", "effects": [{"do": "set_flag", "flag": "main.under_lead"}],
+        "lines": [{"text_key": "main.lindqvist_first.mine_1"}, {"text_key": "main.lindqvist_first.mine_2"}],
+        "next": [{"to": "b"}]
+      },
+      {"id": "b", "choices": [{"text_key": "main.lindqvist_first.b_c1", "to": "doc"}]},
+      {
+        "id": "doc",
+        "effects": [{"do": "set_flag", "flag": "main.ribbon"}, {"do": "set_flag", "flag": "main.under_lead"}],
+        "lines": [
+          {"text_key": "main.lindqvist_first.doc_1"},
+          {"text_key": "main.lindqvist_first.doc_2"},
+          {"text_key": "main.lindqvist_first.doc_3"}
+        ],
+        "choices": [{"text_key": "main.lindqvist_first.doc_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.lindqvist", "npc": "npc.main.lindqvist", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "main.lindqvist.hub_1"}],
+        "choices": [
+          {"text_key": "main.lindqvist.hub_c1", "to": "six"},
+          {"text_key": "main.lindqvist.hub_c2", "to": "him", "once": true},
+          {"text_key": "main.lindqvist.hub_c3", "to": "end"}
+        ]
+      },
+      {
+        "id": "six", "effects": [{"do": "set_flag", "flag": "main.under_lead"}],
+        "lines": [{"text_key": "main.lindqvist.six_1"}, {"text_key": "main.lindqvist.six_2"}],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "him", "lines": [{"text_key": "main.lindqvist.him_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]
