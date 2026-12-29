@@ -1,7 +1,8 @@
 class_name HumanDrone
 extends HumanMachine
 ## Flies its round over fences and cars, and hangs above whoever it finds. It has no weapon:
-## its lamp and its radio bring those who do.
+## its lamp and its radio bring those who do. It stays under the open sky, so a building is a
+## place to get rid of it.
 
 var mover: HumanMover = null
 
@@ -30,8 +31,17 @@ func is_calm() -> bool:
 
 ## Comes to look at a noise.
 func hear(noise: NoiseEvent, _loudness: float) -> void:
-	if is_powered and alert == Alert.CALM:
+	if is_powered and alert == Alert.CALM and not is_blind_to(noise.position):
 		_go_and_search(noise.position)
+
+
+## A roof hides whoever is below it, unless the drone is indoors itself, such as on guard there.
+func is_blind_to(place: Vector2) -> bool:
+	return _is_indoors(place) and not _is_indoors(global_position)
+
+
+func _is_indoors(place: Vector2) -> bool:
+	return InteriorShade.is_over(get_tree(), place, level())
 
 
 func _work(delta: float) -> void:
@@ -52,6 +62,10 @@ func _work(delta: float) -> void:
 func _follow() -> void:
 	_search = _tuning.number("machine.search_s")
 	mover.face(senses.last_known)
+	if is_blind_to(senses.last_known):
+		mover.stop()
+		mover.face(senses.last_known)
+		return
 	var near: float = _tuning.number("machine.hover_m")
 	mover.go_to(senses.last_known, def.chase_speed_mps, near if senses.sees_target else -1.0)
 
@@ -69,6 +83,8 @@ func _go_on(delta: float) -> void:
 		var random: RandomNumberGenerator = Rng.stream(&"humans")
 		var way: Vector2 = Vector2.from_angle(random.randf_range(0.0, TAU))
 		stop = home + way * Units.m(_tuning.number("machine.roam_m")) * random.randf()
+	if is_blind_to(stop):
+		return
 	mover.go_to(stop, def.wander_speed_mps)
 
 

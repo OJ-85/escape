@@ -143,3 +143,8 @@ func _on_died(_info: DamageInfo) -> void:
 
 func _to_vector(pair: Array) -> Vector2:
 	return Vector2(pair[0] as float, pair[1] as float)
+
+
+## Whether something about a place hides everybody there from it, whatever its eyes say.
+func is_blind_to(_place: Vector2) -> bool:
+	return false

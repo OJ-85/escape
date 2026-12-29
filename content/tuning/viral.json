@@ -34,7 +34,7 @@
   "air": {"cough_seconds": 7,
     "filter_seconds": 300, "filter_low_share": 0.2, "haze": 0.3},
   "uv_sleep": {"points": 3, "full_hours": 7, "least_uv": 0.2},
-  "unnoticed": {"provoked_seconds": 20, "provoked_m": 8},
+  "unnoticed": {"provoked_seconds": 20, "provoked_m": 8, "arm_m": 3, "loud_m": 5, "points_per_night": 2},
   "daylight": {"tick_seconds": 2, "least_sun": 0.5, "leaves_health": 15},
   "lost": {"seconds": 20, "ally": "faction.choir", "ending": "stay", "load_after_respawn": 70},
   "visions": {

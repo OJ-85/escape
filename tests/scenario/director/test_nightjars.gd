@@ -106,3 +106,58 @@ func test_one_that_stands_close_with_its_back_turned_turns_and_strikes() -> void
 	hunter.set_state(Infected.State.CHASE)
 	var strikes: Callable = func() -> bool: return hunter.state == Infected.State.ATTACK
 	assert_true(await wait_until(strikes, 3.0), "it does not stand there with its back turned")
+
+
+## One hunter a step away from the player, in the street and in the middle of its hunt.
+func _alone() -> Infected:
+	var hunter: Infected = (await _open())[0]
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		if node != hunter:
+			node.queue_free()
+	(sandbox.player as PlayerController).place(Vector2(100, -368), Layers.Level.STREET)
+	WorldRoot.current(get_tree()).change_level(hunter, Layers.Level.STREET)
+	await seconds(0.2)
+	hunter.global_position = sandbox.player.global_position + Vector2(Units.m(1.4), 0.0)
+	_mind(hunter).pack.spot(sandbox.player)
+	return hunter
+
+
+func _blow(damage: float, move: StringName = MeleeMoveset.LIGHT) -> DamageInfo:
+	var info: DamageInfo = DamageInfo.create(damage, DamageInfo.BLUNT, sandbox.player, &"player")
+	info.meta[CombatDamage.META_MOVE] = move
+	return info
+
+
+func test_one_alone_slips_away_when_hit_and_comes_back() -> void:
+	var hunter: Infected = await _alone()
+	HealthComponent.of(hunter).apply_damage(_blow(20.0))
+	var is_away: Callable = func() -> bool: return _distance(hunter) > 3.5
+	assert_true(await bot.wait_until(is_away, 4.0), "it does not stand and trade blows")
+	var strikes: Callable = func() -> bool: return hunter.state == Infected.State.ATTACK
+	assert_true(await bot.wait_until(strikes, 6.0), "it is not done yet")
+
+
+func test_its_hide_turns_light_blows() -> void:
+	var hunter: Infected = await _alone()
+	var health: HealthComponent = HealthComponent.of(hunter)
+	var costs: Callable = func(info: DamageInfo) -> float:
+		var before: float = health.health
+		health.apply_damage(info)
+		return before - health.health
+	assert_lt(costs.call(_blow(12.0)) as float, 7.0)
+	assert_almost_eq(costs.call(_blow(50.0)) as float, 50.0, 0.1)
+	var shot: DamageInfo = DamageInfo.create(12.0, DamageInfo.BLUNT, sandbox.player, &"player")
+	assert_almost_eq(costs.call(shot) as float, 12.0, 0.1, "only blows by hand")
+
+
+func test_only_a_shove_stops_its_attack() -> void:
+	var hunter: Infected = await _alone()
+	hunter.set_state(Infected.State.ATTACK)
+	var heavy: DamageInfo = _blow(1.0)
+	heavy.stagger = 500.0
+	HealthComponent.of(hunter).apply_damage(heavy)
+	assert_eq(hunter.state, Infected.State.ATTACK)
+	var shove: DamageInfo = _blow(0.0, MeleeMoveset.SHOVE)
+	shove.stagger = 500.0
+	HealthComponent.of(hunter).apply_damage(shove)
+	assert_eq(hunter.state, Infected.State.STAGGER)

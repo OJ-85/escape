@@ -4,10 +4,10 @@ extends GutTest
 const NIGHTS: int = 100
 ## Points and infected of a night that begins as early as it can.
 const BANDS: Dictionary[StringName, Array] = {
-	&"story": [28.0, 85.0, 12, 85],
-	&"standard": [40.0, 118.0, 16, 118],
-	&"harsh": [50.0, 130.0, 20, 130],
-	&"one_life": [40.0, 118.0, 16, 118],
+	&"story": [23.0, 71.0, 10, 71],
+	&"standard": [33.0, 98.0, 13, 98],
+	&"harsh": [41.0, 130.0, 16, 130],
+	&"one_life": [33.0, 98.0, 13, 98],
 }
 
 
