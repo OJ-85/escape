@@ -1,0 +1,17 @@
+[
+  {"id": "sprite.brennock.bus", "type": "sprite", "path": "assets/generated/sprites/brennock/bus.tres", "size": [1344, 384], "pivot": [672, 192], "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.bus.colour", "type": "other", "path": "assets/generated/sprites/brennock/bus.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.brennock.bus", "type": "normal", "path": "assets/generated/sprites/brennock/bus_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.bus.shine", "type": "other", "path": "assets/generated/sprites/brennock/bus_s.png", "origin": "generated", "licence": "project"},
+  {"id": "sprite.brennock.helicopter", "type": "sprite", "path": "assets/generated/sprites/brennock/helicopter.tres", "size": [1152, 640], "pivot": [576, 320], "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.helicopter.colour", "type": "other", "path": "assets/generated/sprites/brennock/helicopter.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.brennock.helicopter", "type": "normal", "path": "assets/generated/sprites/brennock/helicopter_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.helicopter.shine", "type": "other", "path": "assets/generated/sprites/brennock/helicopter_s.png", "origin": "generated", "licence": "project"},
+  {"id": "sprite.brennock.mast", "type": "sprite", "path": "assets/generated/sprites/brennock/mast.tres", "size": [1408, 1408], "pivot": [704, 704], "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.mast.colour", "type": "other", "path": "assets/generated/sprites/brennock/mast.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.brennock.mast", "type": "normal", "path": "assets/generated/sprites/brennock/mast_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.mast.shine", "type": "other", "path": "assets/generated/sprites/brennock/mast_s.png", "origin": "generated", "licence": "project"},
+  {"id": "sprite.brennock.nest", "type": "sprite", "path": "assets/generated/sprites/brennock/nest.tres", "size": [320, 320], "pivot": [160, 160], "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.nest.colour", "type": "other", "path": "assets/generated/sprites/brennock/nest.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.brennock.nest", "type": "normal", "path": "assets/generated/sprites/brennock/nest_n.png", "origin": "generated", "licence": "project"}
+]
