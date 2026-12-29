@@ -3,25 +3,39 @@
     "id": "item.contractor_uniform",
     "name_key": "paper.item.uniform.name",
     "desc_key": "paper.item.uniform.desc",
-    "icon": "icon.items.padded_jacket",
+    "icon": "icon.paper.uniform",
     "category": "gear",
     "tags": ["disguise"],
     "stack_max": 1,
-    "value": 40,
+    "value": 1,
     "equip_slot": "body"
   },
   {
     "id": "item.paper_orders",
     "name_key": "paper.item.orders.name",
     "desc_key": "paper.item.orders.desc",
-    "icon": "icon.items.cloth",
+    "icon": "icon.paper.orders",
     "category": "quest"
   },
   {
     "id": "item.blood_sample",
     "name_key": "paper.item.sample.name",
     "desc_key": "paper.item.sample.desc",
-    "icon": "icon.items.suppressant",
+    "icon": "icon.paper.vial",
+    "category": "quest"
+  },
+  {
+    "id": "item.paper_blank",
+    "name_key": "paper.item.blank.name",
+    "desc_key": "paper.item.blank.desc",
+    "icon": "icon.paper.blank",
+    "category": "quest"
+  },
+  {
+    "id": "item.paper_stamped",
+    "name_key": "paper.item.stamped.name",
+    "desc_key": "paper.item.stamped.desc",
+    "icon": "icon.paper.stamped",
     "category": "quest"
   }
 ]

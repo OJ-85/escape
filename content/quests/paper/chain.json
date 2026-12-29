@@ -1,0 +1,133 @@
+[
+  {
+    "id": "quest.paper.price",
+    "title_key": "paper.price.title",
+    "summary_key": "paper.price.summary",
+    "auto_start": true,
+    "requires": [{"if": "route", "route": "route.paper", "state": "chosen"}],
+    "on_complete": [
+      {"do": "give_item", "item": "item.paper_blank"},
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "start_quest", "quest": "quest.paper.uniform"},
+      {"do": "start_quest", "quest": "quest.paper.stamp"},
+      {"do": "start_quest", "quest": "quest.paper.blood"}
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [
+          {
+            "id": "ask",
+            "type": "meet",
+            "text_key": "paper.price.ask",
+            "when": [{"if": "flag", "flag": "paper.agreed"}]
+          }
+        ]
+      },
+      {
+        "id": "pay",
+        "objectives": [
+          {
+            "id": "pay",
+            "type": "meet",
+            "text_key": "paper.price.pay",
+            "when": [{"if": "flag", "flag": "paper.paid"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.paper.uniform",
+    "title_key": "paper.uniform.title",
+    "summary_key": "paper.uniform.summary",
+    "on_complete": [
+      {"do": "give_item", "item": "item.contractor_uniform"},
+      {"do": "experience", "tree": "wits", "amount": 60}
+    ],
+    "stages": [
+      {
+        "id": "find",
+        "objectives": [
+          {
+            "id": "find",
+            "type": "interact",
+            "text_key": "paper.uniform.find",
+            "place": "buffer.motor_pool.uniform"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.paper.stamp",
+    "title_key": "paper.stamp.title",
+    "summary_key": "paper.stamp.summary",
+    "on_complete": [
+      {"do": "take_item", "item": "item.paper_blank", "count": 1},
+      {"do": "give_item", "item": "item.paper_stamped"},
+      {"do": "experience", "tree": "wits", "amount": 100},
+      {"do": "start_quest", "quest": "quest.paper.name"}
+    ],
+    "stages": [
+      {
+        "id": "press",
+        "objectives": [
+          {
+            "id": "press",
+            "type": "interact",
+            "text_key": "paper.stamp.press",
+            "place": "buffer.checkpoint.office"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.paper.name",
+    "title_key": "paper.name.title",
+    "summary_key": "paper.name.summary",
+    "on_complete": [
+      {"do": "take_item", "item": "item.paper_stamped", "count": 1},
+      {"do": "give_item", "item": "item.paper_orders"},
+      {"do": "experience", "tree": "wits", "amount": 60}
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [
+          {
+            "id": "ask",
+            "type": "meet",
+            "text_key": "paper.name.ask",
+            "when": [{"if": "flag", "flag": "paper.named"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.paper.blood",
+    "title_key": "paper.blood.title",
+    "summary_key": "paper.blood.summary",
+    "repeat_after_hours": 12,
+    "on_start": [{"do": "set_flag", "flag": "paper.vial", "value": false}],
+    "on_complete": [
+      {"do": "give_item", "item": "item.blood_sample"},
+      {"do": "experience", "tree": "wits", "amount": 40}
+    ],
+    "stages": [
+      {
+        "id": "draw",
+        "objectives": [
+          {
+            "id": "draw",
+            "type": "meet",
+            "text_key": "paper.blood.draw",
+            "when": [{"if": "flag", "flag": "paper.vial"}]
+          }
+        ]
+      }
+    ]
+  }
+]

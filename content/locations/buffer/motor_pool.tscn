@@ -96,7 +96,7 @@ walk_polygons = Array[PackedInt32Array]([PackedInt32Array(24, 26, 27, 25), Packe
 prop_cells = Array[Vector2i]([Vector2i(2, 13)])
 prop_assets = PackedStringArray("sprite.buffer.stump")
 prop_angles = PackedFloat32Array(110)
-markers = Array[Dictionary]([{"type": &"container", "cell": Vector2i(33, 16), "props": {"kind": "shelf", "loot": "loot.common.garage"}}, {"type": &"container", "cell": Vector2i(33, 22), "props": {"kind": "locker", "loot": "loot.buffer.soldier"}}, {"type": &"exit", "cell": Vector2i(37, 28), "props": {}}, {"type": &"vault", "cell": Vector2i(34, 29), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(34, 29), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+markers = Array[Dictionary]([{"type": &"container", "cell": Vector2i(33, 16), "props": {"kind": "shelf", "loot": "loot.common.garage"}}, {"type": &"marker", "cell": Vector2i(32, 19), "props": {"hold": "3", "id": "buffer.motor_pool.uniform", "use": "paper.use.uniform"}}, {"type": &"container", "cell": Vector2i(33, 22), "props": {"kind": "locker", "loot": "loot.buffer.soldier"}}, {"type": &"exit", "cell": Vector2i(37, 28), "props": {}}, {"type": &"vault", "cell": Vector2i(34, 29), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(34, 29), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
 
 [sub_resource type="Resource" id="street_0_2"]
 script = ExtResource("2")

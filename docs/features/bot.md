@@ -8,7 +8,7 @@ A player made of code. It presses the same input actions as a person, so it test
 | `tools/bot/bot_scenario.gd` | reads and plays scenario files |
 | `tools/bot/bot_facts.gd` | what a scenario can ask about the game |
 | `tools/bot/performance_probe.gd` | measures frames |
-| `tests/scenario/_harness/` | `ScenarioTest` and `ScenarioFileTest`, the bases of scenario tests |
+| `tests/scenario/_harness/` | `ScenarioTest` and `ScenarioFileTest`, the bases of scenario tests, and `RegionStoryTest` for a story across the real regions |
 
 A longer play, through the whole first act, is in [playthrough](playthrough.md). It sets `interrupted`, which stops a walk as soon as it returns true.
 
