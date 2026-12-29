@@ -38,6 +38,8 @@ On a map: `S spawn enemy=enemy.scavenger`, like infected. A patrol walks or flie
 | `HumanRig` | The player's rig in other clothes |
 | `HumanSystem` | One per world: spawns them and knows who fights whom |
 
+A `spawn` marker with `unless=<flag>` stands empty once the story has set that flag.
+
 ## Rules
 
 - **Sides:** `foes` in the tuning file lists whom each side fights. A side that belongs to a faction attacks the player only while that faction is hostile, or after the player harmed one of them. Scavengers belong to no faction and always attack.

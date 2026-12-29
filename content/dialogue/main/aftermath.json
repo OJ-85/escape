@@ -1,0 +1,502 @@
+[
+  {
+    "id": "dialogue.main.solvay_taken",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "aftermath.solvay_taken.a_1"
+          },
+          {
+            "text_key": "aftermath.solvay_taken.a_2"
+          },
+          {
+            "text_key": "aftermath.solvay_taken.a_3"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.solvay_missed",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "aftermath.solvay_missed.a_1"
+          },
+          {
+            "text_key": "aftermath.solvay_missed.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.drill",
+    "npc": "npc.main.tran",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "aftermath.drill.a_1"
+          },
+          {
+            "text_key": "aftermath.drill.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.found_out",
+    "npc": "npc.main.tran",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "aftermath.found_out.a_1"
+          },
+          {
+            "text_key": "aftermath.found_out.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.list_aired",
+    "npc": "npc.buffer.sorrel",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "aftermath.list_aired.a_1"
+          },
+          {
+            "text_key": "aftermath.list_aired.a_2"
+          },
+          {
+            "text_key": "aftermath.list_aired.a_3",
+            "speaker": "npc.act1.wren"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.inquiry",
+    "npc": "npc.act1.bulletin",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "aftermath.inquiry.a_1"
+          },
+          {
+            "text_key": "aftermath.inquiry.a_2"
+          },
+          {
+            "text_key": "aftermath.inquiry.a_3",
+            "speaker": "npc.act1.wren"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.osei_drill",
+    "npc": "npc.main.osei",
+    "mode": "topic",
+    "topic_key": "aftermath.osei_drill.topic",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "main.told_terminal"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.main.tunnel",
+        "state": "completed"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.osei_drill",
+        "not": true
+      }
+    ],
+    "priority": 8,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.osei_drill"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.osei_drill.a_1"
+          },
+          {
+            "text_key": "aftermath.osei_drill.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.osei_found",
+    "npc": "npc.main.osei",
+    "mode": "topic",
+    "topic_key": "aftermath.osei_found.topic",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "main.terminal_found_out"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.osei_found",
+        "not": true
+      }
+    ],
+    "priority": 16,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.osei_found"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.osei_found.a_1"
+          },
+          {
+            "text_key": "aftermath.osei_found.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "aftermath.osei_found.a_c1",
+            "to": "sorry"
+          },
+          {
+            "text_key": "aftermath.osei_found.a_c2",
+            "to": "nights"
+          }
+        ]
+      },
+      {
+        "id": "sorry",
+        "lines": [
+          {
+            "text_key": "aftermath.osei_found.sorry_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "nights",
+        "lines": [
+          {
+            "text_key": "aftermath.osei_found.nights_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.aurel_mine",
+    "npc": "npc.main.aurel",
+    "mode": "topic",
+    "topic_key": "aftermath.aurel_mine.topic",
+    "when": [
+      {
+        "if": "den_cleared",
+        "den": "den.coldwater.mine"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.aurel_mine",
+        "not": true
+      }
+    ],
+    "priority": 16,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.aurel_mine"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.aurel_mine.a_1",
+            "narration": true
+          },
+          {
+            "text_key": "aftermath.aurel_mine.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "aftermath.aurel_mine.a_c1",
+            "to": "scream"
+          },
+          {
+            "text_key": "aftermath.aurel_mine.a_c2",
+            "to": "knew"
+          }
+        ]
+      },
+      {
+        "id": "scream",
+        "lines": [
+          {
+            "text_key": "aftermath.aurel_mine.scream_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "go"
+          }
+        ]
+      },
+      {
+        "id": "knew",
+        "lines": [
+          {
+            "text_key": "aftermath.aurel_mine.knew_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "go"
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "lines": [
+          {
+            "text_key": "aftermath.aurel_mine.go_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.aurel_solvay",
+    "npc": "npc.main.aurel",
+    "mode": "topic",
+    "topic_key": "aftermath.aurel_solvay.topic",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "main.solvay_taken"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.aurel_solvay",
+        "not": true
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.aurel_solvay"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.aurel_solvay.a_1"
+          },
+          {
+            "text_key": "aftermath.aurel_solvay.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.solvay_after",
+    "npc": "npc.main.solvay",
+    "mode": "topic",
+    "topic_key": "aftermath.solvay_after.topic",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "main.solvay_hidden"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.main.road",
+        "state": "completed"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.solvay_after",
+        "not": true
+      }
+    ],
+    "priority": 9,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.solvay_after"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.solvay_after.a_1"
+          },
+          {
+            "text_key": "aftermath.solvay_after.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]
