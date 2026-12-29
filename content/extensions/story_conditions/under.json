@@ -1,0 +1,4 @@
+{"entries": [
+  {"id": "under_step", "script": "res://game/escape/under/under_rules.gd", "params": {"fields": {"step": "one_of:down|fall_1|fall_2|fall_3|out"}}},
+  {"id": "route_packed", "script": "res://game/escape/under/under_rules.gd", "params": {"fields": {"route": "ref:routes", "need": "string"}}}
+]}

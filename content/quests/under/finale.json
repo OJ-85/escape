@@ -1,0 +1,115 @@
+{
+  "id": "quest.under.finale",
+  "title_key": "under.finale.title",
+  "summary_key": "under.finale.summary",
+  "auto_start": true,
+  "repeat_after_hours": 0,
+  "requires": [
+    {
+      "if": "route",
+      "route": "route.under",
+      "state": "underway"
+    }
+  ],
+  "stages": [
+    {
+      "id": "gate",
+      "objectives": [
+        {
+          "id": "gate",
+          "type": "reach",
+          "place": "coldwater.mine.gate",
+          "radius_m": 6,
+          "text_key": "under.finale.gate"
+        }
+      ]
+    },
+    {
+      "id": "down",
+      "objectives": [
+        {
+          "id": "down",
+          "type": "meet",
+          "when": [
+            {
+              "if": "under_step",
+              "step": "down"
+            }
+          ],
+          "text_key": "under.finale.down"
+        }
+      ],
+      "on_done": [
+        {
+          "do": "muster_companions",
+          "place": "under.landing",
+          "order": "follow"
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "objectives": [
+        {
+          "id": "first",
+          "type": "meet",
+          "when": [
+            {
+              "if": "under_step",
+              "step": "fall_1"
+            }
+          ],
+          "text_key": "under.finale.first"
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "objectives": [
+        {
+          "id": "second",
+          "type": "meet",
+          "when": [
+            {
+              "if": "under_step",
+              "step": "fall_2"
+            }
+          ],
+          "text_key": "under.finale.second"
+        }
+      ]
+    },
+    {
+      "id": "third",
+      "objectives": [
+        {
+          "id": "third",
+          "type": "meet",
+          "when": [
+            {
+              "if": "under_step",
+              "step": "fall_3"
+            }
+          ],
+          "text_key": "under.finale.third"
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "objectives": [
+        {
+          "id": "run",
+          "type": "meet",
+          "when": [
+            {
+              "if": "under_step",
+              "step": "out"
+            }
+          ],
+          "text_key": "under.finale.run"
+        }
+      ]
+    }
+  ]
+}

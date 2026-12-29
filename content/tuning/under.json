@@ -1,0 +1,77 @@
+{
+  "lamps": {
+    "seconds": {
+      "story": 75,
+      "standard": 50,
+      "harsh": 38,
+      "one_life": 50
+    },
+    "turn_shares": [
+      0.8,
+      0.55,
+      0.35
+    ],
+    "repair_bonus": 1.5,
+    "crank_seconds": 1.6,
+    "radius_m": 6,
+    "brightness": 0.8,
+    "flicker_below": 0.35,
+    "flicker": 0.7,
+    "wake_m": 60
+  },
+  "air": {
+    "filter_seconds": {
+      "story": 60,
+      "standard": 45,
+      "harsh": 35,
+      "one_life": 45
+    },
+    "points_per_second": 0.9
+  },
+  "crawl": {
+    "speed": 0.5
+  },
+  "fall": {
+    "set_seconds": 2.5,
+    "fuse_seconds": 6,
+    "blast": {
+      "type": "fire",
+      "amount": 80,
+      "edge": 0.3,
+      "radius_m": 5,
+      "stagger": 120,
+      "knockback_m": 1.8
+    }
+  },
+  "collapse": {
+    "speed_mps": {
+      "story": 3.4,
+      "standard": 4.2,
+      "harsh": 4.8,
+      "one_life": 4.2
+    },
+    "head_start_seconds": {
+      "story": 5,
+      "standard": 3.5,
+      "harsh": 3,
+      "one_life": 3.5
+    },
+    "damage_per_second": 80
+  },
+  "rock": {
+    "notice_m": 3,
+    "seconds": 1.15,
+    "radius_m": 0.8,
+    "blow": {
+      "amount": 9,
+      "stagger": 10
+    }
+  },
+  "hatch": {
+    "hold_seconds": 0.6
+  },
+  "look": {
+    "tint": 0.6,
+    "fade_seconds": 0.9
+  }
+}

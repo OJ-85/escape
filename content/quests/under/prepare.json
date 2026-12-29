@@ -1,0 +1,262 @@
+[
+  {
+    "id": "quest.under.survey",
+    "title_key": "under.survey.title",
+    "summary_key": "under.survey.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.under",
+        "state": "chosen"
+      }
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [
+          {
+            "id": "ask",
+            "type": "meet",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "under.asked"
+              }
+            ],
+            "text_key": "under.survey.ask"
+          }
+        ]
+      },
+      {
+        "id": "sheet",
+        "objectives": [
+          {
+            "id": "sheet",
+            "type": "interact",
+            "place": "under.sheet",
+            "on_done": [
+              {
+                "do": "set_flag",
+                "flag": "under.sheet"
+              }
+            ],
+            "text_key": "under.survey.sheet"
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "objectives": [
+          {
+            "id": "back",
+            "type": "meet",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "under.map"
+              }
+            ],
+            "text_key": "under.survey.back"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.under.charges",
+    "title_key": "under.charges.title",
+    "summary_key": "under.charges.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.under",
+        "state": "chosen"
+      }
+    ],
+    "stages": [
+      {
+        "id": "pike",
+        "objectives": [
+          {
+            "id": "pike",
+            "type": "meet",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "under.pike"
+              }
+            ],
+            "text_key": "under.charges.pike"
+          }
+        ]
+      },
+      {
+        "id": "parts",
+        "objectives": [
+          {
+            "id": "parts",
+            "type": "meet",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "under.caps"
+              }
+            ],
+            "text_key": "under.charges.parts"
+          }
+        ]
+      },
+      {
+        "id": "pack",
+        "objectives": [
+          {
+            "id": "pack",
+            "type": "meet",
+            "when": [
+              {
+                "if": "route_packed",
+                "route": "route.under",
+                "need": "charges"
+              }
+            ],
+            "text_key": "under.charges.pack"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.under.air",
+    "title_key": "under.air.title",
+    "summary_key": "under.air.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.under",
+        "state": "chosen"
+      }
+    ],
+    "stages": [
+      {
+        "id": "mask",
+        "objectives": [
+          {
+            "id": "mask",
+            "type": "meet",
+            "when": [
+              {
+                "if": "route_packed",
+                "route": "route.under",
+                "need": "mask"
+              }
+            ],
+            "text_key": "under.air.mask"
+          },
+          {
+            "id": "filters",
+            "type": "meet",
+            "when": [
+              {
+                "if": "route_packed",
+                "route": "route.under",
+                "need": "filters"
+              }
+            ],
+            "text_key": "under.air.filters"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.under.den",
+    "title_key": "under.den.title",
+    "summary_key": "under.den.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.under",
+        "state": "chosen"
+      }
+    ],
+    "stages": [
+      {
+        "id": "clear",
+        "objectives": [
+          {
+            "id": "clear",
+            "type": "meet",
+            "when": [
+              {
+                "if": "den_cleared",
+                "den": "den.coldwater.mine"
+              }
+            ],
+            "text_key": "under.den.clear"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.under.lamps",
+    "title_key": "under.lamps.title",
+    "summary_key": "under.lamps.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.under",
+        "state": "chosen"
+      },
+      {
+        "if": "flag",
+        "flag": "under.map"
+      },
+      {
+        "if": "den_cleared",
+        "den": "den.coldwater.mine"
+      }
+    ],
+    "stages": [
+      {
+        "id": "fuel",
+        "objectives": [
+          {
+            "id": "fuel",
+            "type": "collect",
+            "item": "item.fuel",
+            "count": 2,
+            "text_key": "under.lamps.fuel"
+          }
+        ]
+      },
+      {
+        "id": "dynamo",
+        "objectives": [
+          {
+            "id": "dynamo",
+            "type": "interact",
+            "place": "under.dynamo",
+            "on_done": [
+              {
+                "do": "take_item",
+                "item": "item.fuel",
+                "count": 2
+              },
+              {
+                "do": "set_flag",
+                "flag": "under.lamps"
+              }
+            ],
+            "text_key": "under.lamps.dynamo"
+          }
+        ]
+      }
+    ]
+  }
+]

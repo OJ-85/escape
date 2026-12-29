@@ -1,0 +1,23 @@
+[
+  {
+    "id": "recipe.blasting_charge",
+    "item": "item.blasting_charge",
+    "needs": [
+      {
+        "item": "item.blasting_cap",
+        "count": 1
+      },
+      {
+        "item": "item.chemicals",
+        "count": 3
+      },
+      {
+        "item": "item.tape",
+        "count": 1
+      }
+    ],
+    "station": "workbench",
+    "tier": 2,
+    "minutes": 30
+  }
+]
