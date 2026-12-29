@@ -15,6 +15,15 @@
           "in_days": "number?"
         }
       }
+    },
+    {
+      "id": "river_night",
+      "script": "res://game/escape/river/river_rules.gd",
+      "params": {
+        "fields": {
+          "was": "one_of:storm|dark"
+        }
+      }
     }
   ]
 }

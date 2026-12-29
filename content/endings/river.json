@@ -1,0 +1,46 @@
+{
+  "id": "ending.river",
+  "title_key": "river.ending.title",
+  "escaped": true,
+  "slides": [
+    {
+      "text_key": "river.ending.storm",
+      "mood": "dark",
+      "when": [
+        {
+          "if": "river_night",
+          "was": "storm"
+        }
+      ],
+      "image": "sprite.story.river_boat"
+    },
+    {
+      "text_key": "river.ending.dark",
+      "mood": "dark",
+      "when": [
+        {
+          "if": "river_night",
+          "was": "dark"
+        },
+        {
+          "if": "river_night",
+          "was": "storm",
+          "not": true
+        }
+      ],
+      "image": "sprite.story.river_boat"
+    },
+    {
+      "text_key": "river.ending.out",
+      "mood": "dawn"
+    },
+    {
+      "text_key": "river.ending.magda",
+      "mood": "dawn"
+    },
+    {
+      "text_key": "river.ending.brandt",
+      "mood": "dark"
+    }
+  ]
+}
