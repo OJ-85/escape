@@ -6,5 +6,13 @@
   {
     "id": "noise.loot.search_loud",
     "radius_m": 6
+  },
+  {
+    "id": "noise.loot.lock_pin",
+    "radius_m": 2
+  },
+  {
+    "id": "noise.loot.lock_slip",
+    "radius_m": 5
   }
 ]
