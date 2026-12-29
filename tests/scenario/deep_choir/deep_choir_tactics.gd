@@ -5,8 +5,12 @@ extends RefCounted
 ## draws breath.
 
 const STRIKE_EVERY: int = 40
+const HEAVY_EVERY: int = 74
+const HEAVY_BREATH: float = 30.0
 const REACH: float = 62.0
 const PEST_REACH: float = 70.0
+## A guard raised this long before its limbs land is a parry.
+const PARRIES_BEFORE: float = 0.13
 const BREATH: float = 25.0
 ## Nearer than the horn carries, so that it is not wasted.
 const HORN_M: float = 6.5
@@ -34,6 +38,8 @@ func run(time_limit: float) -> void:
 	_bot.steer(Vector2.ZERO)
 	_bot.stop_aiming()
 	Input.action_release(&"attack_light")
+	Input.action_release(&"attack_heavy")
+	Input.action_release(&"block")
 	Input.action_release(&"interact")
 
 
@@ -60,12 +66,20 @@ func _answer_choice() -> void:
 func _act(frame: int) -> void:
 	Input.action_release(&"attack_light")
 	Input.action_release(&"quick_heal")
+	Input.action_release(&"attack_heavy")
+	Input.action_release(&"block")
 	_pause -= 1
 	var here: Vector2 = _bot.player.global_position
 	var mind: DeepChoirBehaviour = _choir.behaviour as DeepChoirBehaviour
 	var gap: float = here.distance_to(_choir.global_position)
 	var pest: Infected = _nearest_pest(here)
-	if mind.is_special() and mind.is_singing():
+	var strikes_soon: bool = mind.seconds_to_blow() < PARRIES_BEFORE and not mind.is_special()
+	if strikes_soon and gap < Units.m(3.5):
+		_let_go()
+		_bot.aim_at(_choir.global_position)
+		_bot.steer(Vector2.ZERO)
+		Input.action_press(&"block")
+	elif mind.is_special() and mind.is_singing():
 		_let_go()
 		_take_cover(frame, here, mind)
 	elif not mind.is_singing():
@@ -131,7 +145,14 @@ func _strike(frame: int, here: Vector2, enemy: Infected) -> void:
 		return
 	_bot.steer(Vector2.ZERO)
 	var stamina: float = MeterComponent.of(_bot.player, MeterComponent.STAMINA).value
-	if _pause <= 0 and stamina > BREATH:
+	if _pause > 0 or stamina <= BREATH:
+		return
+	# Heavy blows are for somebody who cannot strike back.
+	var is_helpless: bool = enemy == _choir and enemy.state == Infected.State.STAGGER
+	if is_helpless and stamina > HEAVY_BREATH:
+		_pause = HEAVY_EVERY
+		Input.action_press(&"attack_heavy")
+	else:
 		_pause = STRIKE_EVERY
 		Input.action_press(&"attack_light")
 

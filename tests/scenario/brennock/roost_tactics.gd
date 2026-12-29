@@ -1,9 +1,12 @@
 class_name RoostTactics
 extends RefCounted
 ## Plays the fight the way the player should: wait beside a floodlight, switch it on when the
-## alpha crouches, step aside while it flies, strike while it lies in the light, and parry its claws.
+## alpha crouches, step aside while it flies, strike while it lies in the
+## light, and parry its claws.
 
 const STRIKE_EVERY: int = 40
+const HEAVY_EVERY: int = 74
+const HEAVY_BREATH: float = 30.0
 const REACH: float = 58.0
 const PEST_REACH: float = 90.0
 const BREATH: float = 20.0
@@ -33,6 +36,8 @@ func run(time_limit: float) -> void:
 	_bot.steer(Vector2.ZERO)
 	_bot.stop_aiming()
 	Input.action_release(&"attack_light")
+	Input.action_release(&"attack_heavy")
+	Input.action_release(&"block")
 	Input.action_release(&"interact")
 
 
@@ -59,6 +64,7 @@ func _answer_choice() -> void:
 func _act(frame: int) -> void:
 	Input.action_release(&"attack_light")
 	Input.action_release(&"quick_heal")
+	Input.action_release(&"attack_heavy")
 	Input.action_release(&"block")
 	_pause -= 1
 	var here: Vector2 = _bot.player.global_position
@@ -124,7 +130,14 @@ func _strike(frame: int, here: Vector2, enemy: Infected) -> void:
 		return
 	_bot.steer(Vector2.ZERO)
 	var stamina: float = MeterComponent.of(_bot.player, MeterComponent.STAMINA).value
-	if _pause <= 0 and stamina > BREATH:
+	if _pause > 0 or stamina <= BREATH:
+		return
+	# Heavy blows are for somebody who cannot strike back.
+	var is_helpless: bool = enemy == _alpha and enemy.state == Infected.State.STAGGER
+	if is_helpless and stamina > HEAVY_BREATH:
+		_pause = HEAVY_EVERY
+		Input.action_press(&"attack_heavy")
+	else:
 		_pause = STRIKE_EVERY
 		Input.action_press(&"attack_light")
 
