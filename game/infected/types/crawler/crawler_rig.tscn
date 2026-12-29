@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/infected/types/shared/infected_ambush_rig.gd" id="1"]
+[ext_resource type="Script" path="res://game/infected/types/shared/infected_growth.gd" id="2"]
+
+[node name="Rig" type="Node2D"]
+script = ExtResource("1")
+rig_id = &"rig.crawler"
+state_animations = Array[StringName]([&"sleep", &"", &"search", &"chase", &"attack", &"stagger", &"dead"])
+hint = 0.12
+
+[node name="Stump" type="Node2D" parent="."]
+position = Vector2(-7, 3)
+script = ExtResource("2")
+radius_m = 0.09
+colour = Color(0.42, 0.13, 0.11, 1)
+lumps = 4

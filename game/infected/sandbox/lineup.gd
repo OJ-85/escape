@@ -1,11 +1,14 @@
 extends Sandbox
-## Every type in every state, side by side, to judge how well they read.
+## The drawn placeholder of every type in every state, side by side, to judge how well they
+## read. Types tagged `special` have rigs of their own, shown in `types_lineup`.
 
 
 func _ready() -> void:
 	super()
 	var row: int = 0
 	for content: ContentDef in Content.enemies.all():
+		if content.has_tag(&"special"):
+			continue
 		for state: int in Infected.State.size():
 			var visual: InfectedVisual = InfectedVisual.new(content as EnemyDef)
 			visual.position = Vector2(60 + state * 60, 50 + row * 70)
