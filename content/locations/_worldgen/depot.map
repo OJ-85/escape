@@ -1,0 +1,44 @@
+// Two blocks wide, so it swallows a road.
+@location location.worldgen.depot
+@name worldgen.place.depot
+@size 72 30
+@tags landmark work
+
+@legend
+v tile asset=tile.world.gravel
+S spawn enemy=enemy.husk state=dormant
+C container kind=crate loot=loot.sandbox.tools
+K container kind=shelf loot=loot.sandbox.shop
+L light colour=#ffd9a0 radius_m=6
+
+@level street
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvv##############################vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvv#............................#vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvv#............................#vvvvvv##########################vvvvvv
+vvvv#...C...C....................#vvvvvv#........................#vvvvvv
+vvvv#............................#vvvvvv#........................#vvvvvv
+vvvv#...................S........#vvvvvv#...................K....#vvvvvv
+vvvv#............................#vvvvvv#........................#vvvvvv
+vvvv#............................#vvvvvv#........................#vvvvvv
+Evvv=.............L..............+vvvvvv+...........L............#vvvvvE
+vvvv#............................#vvvvvv#........................#vvvvvv
+vvvv#............................#vvvvvv#........................#vvvvvv
+vvvv#............................#vvvvvv#.................S......#vvvvvv
+vvvv#.....S......................#vvvvvv#........................#vvvvvv
+vvvv#.......................K....#vvvvvv#........................#vvvvvv
+vvvv#............................#vvvvvv#........................#vvvvvv
+vvvv#............................#vvvvvv############+#############vvvvvv
+vvvv#............................#vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvv############+#################vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvEvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvEvvvvvvvvvvvvvvvvvvv

@@ -1,0 +1,40 @@
+{
+  "id": "region.sandbox.field",
+  "name_key": "worldgen.region.sandbox_field",
+  "origin_m": [400, 0],
+  "blocks": [2, 2],
+  "block_cells": 40,
+  "road_cells": 7,
+  "start": "location.worldgen.hut",
+  "landmarks": [{"location": "location.worldgen.barn"}, {"location": "location.worldgen.hut"}],
+  "sites": {"pool": [], "min": 0, "max": 0},
+  "crossings": [
+    {
+      "id": "crossing.sandbox_bridge",
+      "to": "region.sandbox.town",
+      "side": "west",
+      "location": "location.worldgen.bridge_far",
+      "open": true
+    }
+  ],
+  "ground": {
+    "road": "tile.world.dirt",
+    "verge": "tile.world.grass",
+    "path": "tile.world.gravel",
+    "border": "tile.world.wall_block"
+  },
+  "roads": {"verge_cells": 1},
+  "yards": [
+    {
+      "weight": 3,
+      "tile": "tile.world.grass",
+      "clutter": [
+        {"asset": "sprite.world.tree_dead", "per_hectare": 60, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.bush", "per_hectare": 60, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.world.leaves", "per_hectare": 60, "turn": "any"}
+      ],
+      "fence": {"asset": "sprite.world.fence_wood", "length_cells": 4, "share": 0.7}
+    }
+  ],
+  "population": {"types": [{"enemy": "enemy.husk", "count": 6}]}
+}

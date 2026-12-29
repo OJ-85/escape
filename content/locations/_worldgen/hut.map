@@ -1,0 +1,27 @@
+// A small site in the second test region.
+@location location.worldgen.hut
+@name worldgen.place.hut
+@size 18 14
+@tags home
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+C container kind=crate loot=loot.sandbox.tools
+A start
+
+@level street
+gggggggggggggggggg
+gggggggggggggggggg
+gggggggggggggggggg
+gggg##########gggg
+gggg#wwwwwwww#gggg
+gggg#wCwwwAww#gggg
+gggg#wwwwwwww#gggg
+gggg#wwwwwwww#gggg
+gggg#wwwwwwww#gggg
+gggg####+#####gggg
+gggggggggggggggggg
+gggggggggggggggggg
+gggggggggggggggggg
+ggggggggEggggggggg

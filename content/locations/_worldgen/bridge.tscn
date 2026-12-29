@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3]
+
+; Compiled from bridge.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "obstacle", "tile.world.asphalt")
+ground = PackedStringArray("0000000000000000", "0000000000000000", "0000000000000000", "1111111111111111", "3333333333333333", "3333333333333333", "3333333333333333", "3333333333333333", "3333333333333333", "3333333333333333", "1111111111111111", "0000000000000000", "0000000000000000", "0000000000000000", "................", "................")
+top = PackedStringArray("................", "................", "................", "2222222222222222", "................", "................", "................", "................", "................", "................", "2222222222222222", "................", "................", "................", "................", "................")
+low = PackedInt32Array(0, 3, 16, 1, 0, 10, 16, 1)
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 140, 0, 308, 0, 364, 0, 448, 512, 0, 512, 84, 512, 140, 512, 308, 512, 364, 512, 448)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 6, 7, 1), PackedInt32Array(2, 8, 9, 3), PackedInt32Array(4, 10, 11, 5)])
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(0, 6), "props": {}}, {"type": &"exit", "cell": Vector2i(4, 7), "props": {}}, {"type": &"vault", "cell": Vector2i(0, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 499, -12, 499, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(0, 10), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 499, -12, 499, 44, 13, 44)}])
+
+[sub_resource type="Resource" id="street_1_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(1, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "obstacle", "tile.world.asphalt")
+ground = PackedStringArray("0000000000000000", "0000000000000000", "0000000000000000", "1111111111111111", "3333333333333333", "3333333333333333", "3333333333333333", "3333333333333333", "3333333333333333", "3333333333333333", "1111111111111111", "0000000000000000", "0000000000000000", "0000000000000000", "................", "................")
+top = PackedStringArray("................", "................", "................", "2222222222222222", "................", "................", "................", "................", "................", "................", "2222222222222222", "................", "................", "................", "................", "................")
+low = PackedInt32Array(0, 3, 16, 1, 0, 10, 16, 1)
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 140, 0, 308, 0, 364, 0, 448, 512, 0, 512, 84, 512, 140, 512, 308, 512, 364, 512, 448)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 6, 7, 1), PackedInt32Array(2, 8, 9, 3), PackedInt32Array(4, 10, 11, 5)])
+markers = Array[Dictionary]([{"type": &"crossing", "cell": Vector2i(29, 6), "props": {"id": "crossing.sandbox_bridge"}}, {"type": &"vault", "cell": Vector2i(16, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 499, -12, 499, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(16, 10), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 499, -12, 499, 44, 13, 44)}])
+
+[node name="Bridge" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.worldgen.bridge"
+name_key = &"worldgen.place.bridge"
+tags = PackedStringArray("crossing")
+size_cells = Vector2i(32, 14)
+parts = Array[ExtResource("2")]([SubResource("street_0_0"), SubResource("street_1_0")])

@@ -1,0 +1,26 @@
+// The other end of the bridge.
+@location location.worldgen.bridge_far
+@name worldgen.place.bridge_far
+@size 32 14
+@tags crossing
+
+@legend
+g tile asset=tile.world.grass
+a tile asset=tile.world.asphalt
+X crossing id=crossing.sandbox_bridge
+
+@level street
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaXaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggg

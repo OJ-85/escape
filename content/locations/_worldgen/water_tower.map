@@ -1,0 +1,57 @@
+// A landmark with a roof that can be reached.
+@location location.worldgen.water_tower
+@name worldgen.place.water_tower
+@size 20 20
+@tags landmark
+
+@legend
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+S spawn enemy=enemy.husk state=dormant
+C container kind=crate loot=loot.sandbox.tools
+L light colour=#ffd9a0 radius_m=6
+^ link to=roof kind=ladder
+
+@level street
+gggggggggggggggggggg
+gggggggggggggggggggg
+gggggggggggggggggggg
+gggggggggggggggggggg
+gggggggggggggggggggg
+ggggg##########ggggg
+ggggg#........#ggggg
+ggggg#.^......#ggggg
+ggggg#......S.#ggggg
+ggggg#....L...#ggggg
+ggggg#........#ggggg
+ggggg#........#ggggg
+ggggg#........#ggggg
+ggggg#####+####ggggg
+ggggggggggvggggggggg
+ggggggggggvggggggggg
+ggggggggggvggggggggg
+ggggggggggvggggggggg
+ggggggggggvggggggggg
+ggggggggggEggggggggg
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,__________,,,,,
+,,,,,_........_,,,,,
+,,,,,_.^......_,,,,,
+,,,,,_........_,,,,,
+,,,,,_........_,,,,,
+,,,,,_........_,,,,,
+,,,,,_......C._,,,,,
+,,,,,_........_,,,,,
+,,,,,__________,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,

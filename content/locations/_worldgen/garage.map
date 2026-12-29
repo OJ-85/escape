@@ -1,0 +1,30 @@
+// A garage with an exit on two sides.
+@location location.worldgen.garage
+@name worldgen.place.garage
+@size 24 16
+@tags work
+
+@legend
+v tile asset=tile.world.gravel
+S spawn enemy=enemy.husk state=dormant
+C container kind=crate loot=loot.sandbox.tools
+K container kind=shelf loot=loot.sandbox.shop
+L light colour=#ffd9a0 radius_m=6
+
+@level street
+vvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvv
+vvvv################vvvv
+vvvv#.K...........C#vvvv
+vvvv#..............#vvvv
+vvvv#......L.......#vvvv
+Evvv+..............#vvvv
+vvvv#..........S...#vvvv
+vvvv#..............#vvvv
+vvvv#..............#vvvv
+vvvv########+#######vvvv
+vvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvEvvvvvvvvvvv
