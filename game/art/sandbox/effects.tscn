@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/art/sandbox/effects.gd" id="2"]
+
+[node name="Effects" instance=ExtResource("1")]
+script = ExtResource("2")
+spawn_player = false
+show_hud = false
+
+[node name="Camera" type="Camera2D" parent="."]
+zoom = Vector2(2, 2)

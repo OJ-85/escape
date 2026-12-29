@@ -1,0 +1,87 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/art/sandbox/art_walker.gd" id="2"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="3"]
+[ext_resource type="PackedScene" path="res://game/art/rig/player_rig.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://game/art/rig/husk_rig.tscn" id="husk"]
+[ext_resource type="PackedScene" path="res://game/art/rig/sprinter_rig.tscn" id="sprinter"]
+
+[node name="Rigs" instance=ExtResource("1")]
+player_position = Vector2(-170, 0)
+
+[node name="Player" type="Node2D" parent="." groups=["entity"]]
+position = Vector2(-80, -108)
+script = ExtResource("2")
+rig_scene = ExtResource("player")
+speed_mps = 1.6
+act = &"attack_light"
+held = &"sprite.weapons.pipe"
+
+[node name="LevelBody" type="Node" parent="Player"]
+script = ExtResource("3")
+
+[node name="PlayerRun" type="Node2D" parent="." groups=["entity"]]
+position = Vector2(-80, -72)
+script = ExtResource("2")
+rig_scene = ExtResource("player")
+speed_mps = 6.0
+act = &"attack_heavy"
+held = &"sprite.weapons.pipe"
+
+[node name="LevelBody" type="Node" parent="PlayerRun"]
+script = ExtResource("3")
+
+[node name="Husk" type="Node2D" parent="." groups=["entity"]]
+position = Vector2(-80, -36)
+script = ExtResource("2")
+rig_scene = ExtResource("husk")
+speed_mps = 1.0
+act = &"attack"
+
+[node name="LevelBody" type="Node" parent="Husk"]
+script = ExtResource("3")
+
+[node name="HuskChase" type="Node2D" parent="." groups=["entity"]]
+position = Vector2(-80, 0)
+script = ExtResource("2")
+rig_scene = ExtResource("husk")
+speed_mps = 2.4
+act = &"stagger"
+stance = &"chase"
+
+[node name="LevelBody" type="Node" parent="HuskChase"]
+script = ExtResource("3")
+
+[node name="Sprinter" type="Node2D" parent="." groups=["entity"]]
+position = Vector2(-80, 36)
+script = ExtResource("2")
+rig_scene = ExtResource("sprinter")
+speed_mps = 1.4
+act = &"attack"
+stance = &"search"
+
+[node name="LevelBody" type="Node" parent="Sprinter"]
+script = ExtResource("3")
+
+[node name="SprinterRun" type="Node2D" parent="." groups=["entity"]]
+position = Vector2(-80, 72)
+script = ExtResource("2")
+rig_scene = ExtResource("sprinter")
+speed_mps = 6.2
+act = &"attack"
+stance = &"chase"
+
+[node name="LevelBody" type="Node" parent="SprinterRun"]
+script = ExtResource("3")
+
+[node name="HuskDies" type="Node2D" parent="." groups=["entity"]]
+position = Vector2(-80, 108)
+script = ExtResource("2")
+rig_scene = ExtResource("husk")
+speed_mps = 1.2
+act = &"dead"
+pause_seconds = 1000.0
+
+[node name="LevelBody" type="Node" parent="HuskDies"]
+script = ExtResource("3")

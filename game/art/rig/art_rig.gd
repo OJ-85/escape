@@ -1,0 +1,293 @@
+class_name ArtRig
+extends Node2D
+## A character made of cut-out parts. Put it under an entity that turns to face its aim: it
+## reads how the entity moves by itself. See docs/style/rigs.md.
+
+const TORSO: StringName = &"torso"
+
+## The tuning values, looked up once per frame for all rigs together.
+static var _numbers: Dictionary[StringName, float] = {}
+static var _numbers_frame: int = -1
+
+@export var rig_id: StringName = &""
+## What `show_state(index)` plays, for callers that only know a state number.
+@export var state_animations: Array[StringName] = []
+
+var def: ArtRigDef = null
+## Speed that is shown, in world units per second. Read from the parent's movement.
+var velocity: Vector2 = Vector2.ZERO
+
+var _body: Node2D = null
+var _parts: Dictionary[StringName, Node2D] = {}
+var _rest: Dictionary[StringName, Vector2] = {}
+var _legs: Array[StringName] = []
+var _arms: Dictionary[StringName, ArtRigArm] = {}
+var _held: Dictionary[StringName, Sprite2D] = {}
+var _shadow: Sprite2D = null
+var _notifier: VisibleOnScreenNotifier2D = null
+
+var _pose: PackedVector3Array = []
+var _clock: float = 0.0
+var _phase: float = 0.0
+var _shown_speed: float = 0.0
+var _heading: float = 0.0
+var _stance: StringName = &""
+## Stances that are fading in or out, with their weights.
+var _stances: Dictionary[StringName, float] = {}
+var _action: StringName = &""
+var _action_time: float = 0.0
+var _action_seconds: float = 1.0
+var _flinch: Vector2 = Vector2.ZERO
+var _flinch_speed: Vector2 = Vector2.ZERO
+var _last_position: Vector2 = Vector2.INF
+
+
+func _ready() -> void:
+	def = Content.registry(&"rigs").get_def(rig_id) as ArtRigDef
+	if def == null:
+		set_process(false)
+		return
+	_build()
+	LevelBody.follow(self, _apply_level)
+	advance(0.0)
+
+
+func _process(delta: float) -> void:
+	_read_motion(delta)
+	if _notifier.is_on_screen() and is_visible_in_tree():
+		advance(delta)
+
+
+## Plays an action once, or a hold until `release`. `seconds` stretches it to fit.
+func play(animation: StringName, seconds: float = 0.0) -> void:
+	var clip: ArtRigAnimation = _clip(animation)
+	if clip == null or clip.loops():
+		return
+	_action = animation
+	_action_time = 0.0
+	_action_seconds = seconds if seconds > 0.0 else clip.seconds
+
+
+## Ends an action or a hold at once.
+func release() -> void:
+	_action = &""
+
+
+## The posture on top of walking, such as &"aim". Empty for none.
+func set_stance(animation: StringName) -> void:
+	if animation == &"" or (_clip(animation) != null and _clip(animation).loops()):
+		_stance = animation
+
+
+## Shows entry `state` of `state_animations`, whether it is a stance or an action.
+func show_state(state: int) -> void:
+	var animation: StringName = state_animations[state] if state < state_animations.size() else &""
+	if animation != &"" and not _clip(animation).loops():
+		set_stance(&"")
+		play(animation)
+	else:
+		release()
+		set_stance(animation)
+
+
+## Jerks the body away from a hit. The direction is global.
+func flinch(direction: Vector2) -> void:
+	_refresh_numbers()
+	var push: float = Units.m(_numbers[&"flinch_m"])
+	var pull: float = sqrt(_numbers[&"flinch_stiffness"])
+	_flinch_speed += direction.rotated(-global_rotation).normalized() * push * pull * 2.0
+
+
+## Puts a sprite into a hand. An empty ID takes it away.
+func hold(hand: StringName, sprite_id: StringName) -> void:
+	if _held.has(hand):
+		_held[hand].queue_free()
+		_held.erase(hand)
+	if sprite_id == &"" or not _arms.has(hand):
+		return
+	var sprite: Sprite2D = Assets.sprite(sprite_id)
+	sprite.light_mask = _shadow.light_mask
+	_arms[hand].hand.add_child(sprite)
+	_held[hand] = sprite
+
+
+## A node that follows a hand or a part, for lights and muzzle flashes.
+func socket(piece: StringName) -> Node2D:
+	return _arms[piece].hand if _arms.has(piece) else _parts.get(piece)
+
+
+## Moves the animation on. Called every frame; tests call it themselves.
+func advance(delta: float) -> void:
+	_refresh_numbers()
+	_clock += delta
+	_pose.fill(Vector3.ZERO)
+	_add_gait(delta)
+	_add_stances(delta)
+	_add_action(delta)
+	_add_physics(delta)
+	_apply_pose()
+
+
+func _build() -> void:
+	_pose.resize(def.targets.size())
+	_body = Node2D.new()
+	_notifier = VisibleOnScreenNotifier2D.new()
+	_shadow = Assets.sprite(&"sprite.fx.shadow_body")
+	_shadow.scale *= def.shadow_m
+	add_child(_shadow)
+	# Everybody who is out of sight stands still, which is most of a horde.
+	_notifier.rect = Rect2(-Vector2.ONE, Vector2.ONE * 2.0).grow(Units.m(1.0))
+	add_child(_notifier)
+	add_child(_body)
+	for piece: Dictionary in def.parts:
+		if piece.get("layer", "body") == "leg":
+			_add_part(piece)
+			_legs.append(StringName(piece["name"] as String))
+	for arm: Dictionary in def.arms:
+		_arms[StringName(arm["name"] as String)] = ArtRigArm.new(arm, _body)
+	for piece: Dictionary in def.parts:
+		if piece.get("layer", "body") == "body":
+			_add_part(piece)
+
+
+func _add_part(piece: Dictionary) -> void:
+	var part_name: StringName = StringName(piece["name"] as String)
+	var at: Array = piece["at_m"]
+	var sprite: Sprite2D = Assets.sprite(StringName(piece["sprite"] as String))
+	_rest[part_name] = Vector2(Units.m(at[0] as float), Units.m(at[1] as float))
+	_parts[part_name] = sprite
+	_body.add_child(sprite)
+
+
+func _read_motion(delta: float) -> void:
+	if _last_position != Vector2.INF and delta > 0.0:
+		# A jump further than any stride is a teleport, not a step.
+		var step: Vector2 = global_position - _last_position
+		velocity = step / delta if step.length() < Units.PER_METRE else Vector2.ZERO
+	_last_position = global_position
+
+
+func _add_gait(delta: float) -> void:
+	var blend: float = _ease(_numbers[&"blend_rate"], delta)
+	_shown_speed = lerpf(_shown_speed, velocity.length(), blend)
+	var speed: float = Units.to_metres(_shown_speed)
+	if speed > _numbers[&"moving_mps"]:
+		# Walking backwards is walking forwards with the legs in reverse.
+		var towards: float = angle_difference(global_rotation, velocity.angle())
+		var backwards: bool = absf(towards) > PI * 0.5
+		var wanted: float = wrapf(towards + PI, -PI, PI) if backwards else towards
+		if velocity != Vector2.ZERO:
+			var turn: float = _ease(_numbers[&"turn_rate"], delta)
+			_heading = lerp_angle(_heading, wanted, turn)
+		var gait: Dictionary = def.gait_at(speed)
+		var stride: float = lerpf(
+			maxf(def.clips[gait["low"]].stride, 1.0),
+			def.clips[gait["high"]].stride,
+			gait["share"] as float
+		)
+		if def.clips[gait["low"]].stride == 0.0:
+			stride = def.clips[gait["high"]].stride
+		_phase = fposmod(_phase + _shown_speed * delta / stride * (-1.0 if backwards else 1.0), 1.0)
+	var shown: Dictionary = def.gait_at(speed)
+	var share: float = shown["share"]
+	_add_clip(shown["low"] as StringName, 1.0 - share)
+	_add_clip(shown["high"] as StringName, share)
+
+
+func _add_clip(animation: StringName, weight: float) -> void:
+	var clip: ArtRigAnimation = def.clips[animation]
+	clip.add_to(_pose, _phase if clip.stride > 0.0 else fposmod(_clock / clip.seconds, 1.0), weight)
+
+
+func _add_stances(delta: float) -> void:
+	if _stance != &"" and not _stances.has(_stance):
+		_stances[_stance] = 0.0
+	for animation: StringName in _stances.keys():
+		var goal: float = 1.0 if animation == _stance else 0.0
+		var step: float = delta * _numbers[&"blend_rate"] * 0.5
+		_stances[animation] = move_toward(_stances[animation], goal, step)
+		if _stances[animation] == 0.0 and goal == 0.0:
+			_stances.erase(animation)
+		else:
+			_add_clip(animation, smoothstep(0.0, 1.0, _stances[animation]))
+
+
+func _add_action(delta: float) -> void:
+	if _action == &"":
+		return
+	_action_time += delta
+	var clip: ArtRigAnimation = def.clips[_action]
+	clip.add_to(_pose, _action_time / _action_seconds, 1.0)
+	if _action_time >= _action_seconds and clip.mode == ArtRigAnimation.Mode.ACTION:
+		_action = &""
+
+
+## Leaning into movement and swaying back from hits.
+func _add_physics(delta: float) -> void:
+	if _flinch != Vector2.ZERO or _flinch_speed != Vector2.ZERO:
+		_step_flinch(delta)
+	var lean: Vector2 = velocity.limit_length(_shown_speed).rotated(-global_rotation) * def.lean
+	var push: Vector2 = _flinch + lean
+	_pose[def.targets[TORSO]] += Vector3(push.x, push.y, 0.0)
+	if def.targets.has(&"head"):
+		_pose[def.targets[&"head"]] += Vector3(push.x, push.y, 0.0) * 1.6
+
+
+func _step_flinch(delta: float) -> void:
+	# Small steps keep the spring stable when a frame takes long.
+	var steps: int = ceili(delta / 0.01)
+	for _step: int in steps:
+		var share: float = delta / steps
+		_flinch_speed -= _flinch * _numbers[&"flinch_stiffness"] * share
+		_flinch_speed *= maxf(1.0 - _numbers[&"flinch_damping"] * share, 0.0)
+		_flinch += _flinch_speed * share
+	if _flinch.length() < 0.01 and _flinch_speed.length() < 0.1:
+		_flinch = Vector2.ZERO
+		_flinch_speed = Vector2.ZERO
+
+
+func _apply_pose() -> void:
+	var body: Vector3 = _pose[0]
+	_body.position = Vector2(body.x, body.y)
+	_body.rotation = body.z
+	var torso: Transform2D = Transform2D.IDENTITY
+	for part: StringName in _parts:
+		var offset: Vector3 = _pose[def.targets[part]]
+		var shift: Vector2 = Vector2(offset.x, offset.y)
+		var node: Node2D = _parts[part]
+		if part in _legs:
+			node.position = _rest[part] + shift.rotated(_heading)
+			node.rotation = _heading * 0.8 + offset.z
+			continue
+		node.position = _rest[part] + shift
+		node.rotation = offset.z
+		if part == TORSO:
+			torso = Transform2D(offset.z, node.position)
+	for arm: StringName in _arms:
+		_arms[arm].reach(torso, _pose[def.targets[arm]])
+
+
+func _apply_level(level: Layers.Level) -> void:
+	for sprite: Node in find_children("*", "Sprite2D", true, false):
+		(sprite as Sprite2D).light_mask = Layers.light_bit(level)
+
+
+func _clip(animation: StringName) -> ArtRigAnimation:
+	if not def.clips.has(animation):
+		push_error("%s has no animation '%s'" % [rig_id, animation])
+		return null
+	return def.clips[animation]
+
+
+## Share to move towards a goal in this frame, the same at any frame rate.
+func _ease(rate: float, delta: float) -> float:
+	return 1.0 - exp(-rate * delta)
+
+
+static func _refresh_numbers() -> void:
+	if _numbers_frame == Engine.get_process_frames():
+		return
+	_numbers_frame = Engine.get_process_frames()
+	var tuning: TuningTable = Content.tuning(&"art")
+	for key: String in tuning.table("rig"):
+		_numbers[StringName(key)] = tuning.number("rig." + key)

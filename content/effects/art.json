@@ -1,0 +1,124 @@
+[
+  {
+    "id": "fx.combat.hit",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_drop",
+        "colour": "#6e1512",
+        "count": 16,
+        "seconds": 0.35,
+        "speed_mps": [2, 7],
+        "size_m": 0.09,
+        "spread_degrees": 32,
+        "damping_mps2": 14,
+        "grow": 0.4,
+        "aligned": true
+      },
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#571311",
+        "count": 5,
+        "seconds": 0.45,
+        "speed_mps": [0.3, 1.4],
+        "size_m": 0.35,
+        "spread_degrees": 60,
+        "damping_mps2": 3,
+        "grow": 1.8,
+        "opacity": 0.4
+      }
+    ],
+    "decal": {
+      "sprites": ["sprite.fx.blood_splat_1", "sprite.fx.blood_splat_2", "sprite.fx.blood_splat_3"],
+      "scale": [0.55, 1],
+      "offset_m": 0.45
+    }
+  },
+  {
+    "id": "fx.combat.block",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_spark",
+        "colour": "#ffc873",
+        "count": 12,
+        "seconds": 0.22,
+        "speed_mps": [3, 9],
+        "size_m": 0.16,
+        "spread_degrees": 70,
+        "damping_mps2": 20,
+        "grow": 0.2,
+        "aligned": true,
+        "glows": true
+      }
+    ],
+    "flash": {"colour": "#ffb45e", "radius_m": 2.0, "seconds": 0.09, "energy": 0.7}
+  },
+  {
+    "id": "fx.blood_pool",
+    "decal": {"sprites": ["sprite.fx.blood_pool"], "scale": [0.55, 0.8], "grow_seconds": 5}
+  },
+  {
+    "id": "fx.dust",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#8a7f6c",
+        "count": 7,
+        "seconds": 0.8,
+        "speed_mps": [0.3, 1.2],
+        "size_m": 0.4,
+        "spread_degrees": 180,
+        "damping_mps2": 1.6,
+        "grow": 2.4,
+        "opacity": 0.4
+      }
+    ]
+  },
+  {
+    "id": "fx.debris",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_chip",
+        "colour": "#7a5f45",
+        "count": 12,
+        "seconds": 0.5,
+        "speed_mps": [1.5, 5],
+        "size_m": 0.09,
+        "spread_degrees": 70,
+        "damping_mps2": 10,
+        "grow": 0.7
+      },
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#8a7f6c",
+        "count": 5,
+        "seconds": 0.7,
+        "speed_mps": [0.3, 1.2],
+        "size_m": 0.45,
+        "spread_degrees": 120,
+        "damping_mps2": 1.6,
+        "grow": 2.0,
+        "opacity": 0.4
+      }
+    ]
+  },
+  {
+    "id": "fx.sparks",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_spark",
+        "colour": "#ffd08a",
+        "count": 20,
+        "seconds": 0.4,
+        "speed_mps": [2, 8],
+        "size_m": 0.2,
+        "spread_degrees": 180,
+        "damping_mps2": 12,
+        "grow": 0.2,
+        "aligned": true,
+        "glows": true
+      }
+    ],
+    "flash": {"colour": "#bcd4ff", "radius_m": 4.0, "seconds": 0.12, "energy": 1.0}
+  },
+  {"id": "fx.scorch", "decal": {"sprites": ["sprite.fx.scorch"], "scale": [0.8, 1.2]}}
+]

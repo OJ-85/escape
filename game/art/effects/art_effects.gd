@@ -1,0 +1,186 @@
+class_name ArtEffects
+extends Node
+## Shows the effects that other features ask for with Events.fx.effect_requested, and keeps
+## the blood and scorch marks on the ground. One per world, from the `world_systems` slot.
+
+const POOL: StringName = &"fx.blood_pool"
+## Marks lie above the ground and below everything that stands on it.
+const DECAL_Z: int = -40
+const PARTICLE_Z: int = 30
+
+## Effects that were asked for but do not exist yet. Shown by the `effects` command.
+var missing: Dictionary[StringName, bool] = {}
+
+var _tuning: TuningTable = Content.tuning(&"art")
+var _decals: Array[Sprite2D] = []
+var _bursts: int = 0
+## Looks only, so it stays out of the run's own randomness.
+var _random: RandomNumberGenerator = RandomNumberGenerator.new()
+var _glow: CanvasItemMaterial = CanvasItemMaterial.new()
+
+
+func _ready() -> void:
+	_random.seed = 1
+	_glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	Events.fx.effect_requested.connect(show_effect)
+	Events.combat.entity_died.connect(_on_entity_died)
+
+
+## `params` may hold a `direction` and a `scale`.
+func show_effect(id: StringName, at: Vector2, level: Layers.Level, params: Dictionary = {}) -> void:
+	var world: WorldRoot = WorldRoot.current(get_tree())
+	if world == null:
+		return
+	if not Content.registry(&"effects").has(id):
+		missing[id] = true
+		return
+	var def: ArtEffectDef = Content.registry(&"effects").get_def(id) as ArtEffectDef
+	var host: Node2D = world.level_container(level)
+	var direction: Vector2 = params.get("direction", Vector2.ZERO)
+	for burst: Dictionary in def.bursts:
+		_add_burst(burst, host, at, level, direction)
+	if not def.decal.is_empty():
+		_add_decal(def.decal, host, at, level, direction, params.get("scale", 1.0) as float)
+	if not def.flash.is_empty():
+		_add_flash(def.flash, host, at, level)
+
+
+func decal_count() -> int:
+	return _decals.size()
+
+
+func clear_decals() -> void:
+	for decal: Sprite2D in _decals:
+		if is_instance_valid(decal):
+			decal.queue_free()
+	_decals.clear()
+
+
+func _add_burst(
+	data: Dictionary, host: Node2D, at: Vector2, level: Layers.Level, direction: Vector2
+) -> void:
+	if _bursts >= _tuning.integer("effects.burst_limit"):
+		return
+	var texture: Texture2D = Assets.texture(StringName(data["sprite"] as String))
+	var particles: CPUParticles2D = CPUParticles2D.new()
+	particles.texture = texture
+	particles.one_shot = true
+	particles.explosiveness = 0.95
+	particles.amount = data["count"] as int
+	particles.lifetime = data["seconds"] as float
+	particles.lifetime_randomness = 0.5
+	particles.use_fixed_seed = true
+	particles.seed = _random.randi()
+	particles.gravity = Vector2.ZERO
+	# Without a direction the burst goes all round.
+	particles.direction = direction if direction != Vector2.ZERO else Vector2.RIGHT
+	particles.spread = (
+		data.get("spread_degrees", 180.0) as float if direction != Vector2.ZERO else 180.0
+	)
+	var speed: Array = data["speed_mps"]
+	particles.initial_velocity_min = Units.m(speed[0] as float)
+	particles.initial_velocity_max = Units.m(speed[1] as float)
+	var damping: float = Units.m(data.get("damping_mps2", 0.0) as float)
+	particles.damping_min = damping
+	particles.damping_max = damping
+	var size: float = Units.m(data["size_m"] as float) / texture.get_height()
+	particles.scale_amount_min = size * 0.6
+	particles.scale_amount_max = size * 1.3
+	particles.scale_amount_curve = _line(1.0, data.get("grow", 1.0) as float)
+	particles.color_ramp = _fading(
+		Color(Color.html(data["colour"] as String), data.get("opacity", 1.0) as float)
+	)
+	particles.particle_flag_align_y = data.get("aligned", false)
+	if data.get("glows", false):
+		particles.material = _glow
+	particles.light_mask = Layers.light_bit(level)
+	particles.z_index = PARTICLE_Z
+	particles.position = at
+	_bursts += 1
+	particles.tree_exited.connect(func() -> void: _bursts -= 1)
+	particles.finished.connect(particles.queue_free)
+	host.add_child(particles)
+	particles.emitting = true
+
+
+func _add_decal(
+	data: Dictionary,
+	host: Node2D,
+	at: Vector2,
+	level: Layers.Level,
+	direction: Vector2,
+	factor: float
+) -> void:
+	var sprites: Array = data["sprites"]
+	var picked: String = sprites[_random.randi() % sprites.size()]
+	var decal: Sprite2D = Assets.sprite(StringName(picked))
+	var size: Array = data["scale"]
+	var angle: float = direction.angle() if direction != Vector2.ZERO else _random.randf() * TAU
+	var full: Vector2 = (
+		decal.scale * _random.randf_range(size[0] as float, size[1] as float) * factor
+	)
+	decal.rotation = angle
+	decal.flip_v = _random.randf() < 0.5
+	decal.position = at + Vector2.from_angle(angle) * Units.m(data.get("offset_m", 0.0) as float)
+	decal.z_index = DECAL_Z
+	decal.light_mask = Layers.light_bit(level)
+	decal.scale = full
+	host.add_child(decal)
+	_decals.append(decal)
+	var grow: float = data.get("grow_seconds", 0.0)
+	if grow > 0.0:
+		decal.scale = full * 0.2
+		var tween: Tween = decal.create_tween()
+		tween.tween_property(decal, ^"scale", full, grow).set_ease(Tween.EASE_OUT).set_trans(
+			Tween.TRANS_QUAD
+		)
+	if _decals.size() > _tuning.integer("effects.decal_limit"):
+		_fade(_decals.pop_front())
+
+
+func _fade(decal: Sprite2D) -> void:
+	if not is_instance_valid(decal):
+		return
+	var tween: Tween = decal.create_tween()
+	tween.tween_property(decal, ^"modulate:a", 0.0, _tuning.number("effects.decal_fade_seconds"))
+	tween.tween_callback(decal.queue_free)
+
+
+func _add_flash(data: Dictionary, host: Node2D, at: Vector2, level: Layers.Level) -> void:
+	var light: PointLight2D = PointLight2D.new()
+	light.texture = Assets.texture(&"sprite.fx.light_round")
+	light.texture_scale = Units.m(data["radius_m"] as float) * 2.0 / light.texture.get_width()
+	light.color = Color.html(data["colour"] as String)
+	light.energy = data["energy"] as float
+	light.range_item_cull_mask = Layers.light_bit(level)
+	light.range_z_min = -4096
+	light.range_z_max = 4096
+	light.position = at
+	host.add_child(light)
+	var tween: Tween = light.create_tween()
+	tween.tween_property(light, ^"energy", 0.0, data["seconds"] as float)
+	tween.tween_callback(light.queue_free)
+
+
+func _on_entity_died(entity: Node, _info: DamageInfo) -> void:
+	var bleeds: bool = false
+	for group: StringName in [Groups.PLAYER, Groups.INFECTED, Groups.HUMAN]:
+		bleeds = bleeds or entity.is_in_group(group)
+	if bleeds and entity is Node2D:
+		show_effect(POOL, (entity as Node2D).global_position, LevelBody.level_of(entity))
+
+
+func _line(from: float, to: float) -> Curve:
+	var curve: Curve = Curve.new()
+	curve.max_value = maxf(from, maxf(to, 1.0))
+	curve.add_point(Vector2(0.0, from))
+	curve.add_point(Vector2(1.0, to))
+	return curve
+
+
+func _fading(colour: Color) -> Gradient:
+	var gradient: Gradient = Gradient.new()
+	gradient.offsets = [0.0, 0.5, 1.0]
+	gradient.colors = [colour, colour, Color(colour, 0.0)]
+	return gradient
