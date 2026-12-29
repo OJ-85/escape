@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/hideout/sandbox/hideout_sandbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://content/locations/_sandbox/hideout.tscn" id="3"]
+
+[node name="HideoutSandbox" instance=ExtResource("1")]
+script = ExtResource("2")
+kit = Dictionary[StringName, int]({
+&"item.wood": 40
+})
+player_position = Vector2(-96, -16)
+
+[node name="Depot" parent="." instance=ExtResource("3")]
+position = Vector2(-448, -320)

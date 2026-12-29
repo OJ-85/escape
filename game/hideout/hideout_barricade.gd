@@ -1,0 +1,185 @@
+class_name HideoutBarricade
+extends StaticBody2D
+## The place for boards across a door or window of a hideout. While they stand, nothing passes
+## and the door behind them takes no harm. Boards are built, repaired and taken down by hand.
+
+const GROUP: StringName = &"hideout_barricade"
+const SCENE: String = "res://game/hideout/hideout_barricade.tscn"
+const MATERIAL_ITEM: StringName = &"item.wood"
+
+## The MapDoor or MapWindow behind it.
+var host: MapThing = null
+var hideout_id: StringName = &""
+var is_built: bool = false
+
+var _tuning: TuningTable = Content.tuning(&"hideout")
+
+@onready var _shape: CollisionShape2D = $Shape
+@onready var _shadow: LightOccluder2D = $Shadow
+@onready var _visual: Node2D = $Visual
+@onready var _health: HealthComponent = $Health
+@onready var _hurtbox: Hurtbox = $Hurtbox
+@onready var _interactable: Interactable = $Interactable
+@onready var _noise: NoiseEmitter = $NoiseEmitter
+
+
+static func create(thing: MapThing, area: HideoutArea) -> HideoutBarricade:
+	var place: HideoutBarricade = (load(SCENE) as PackedScene).instantiate() as HideoutBarricade
+	place.host = thing
+	place.hideout_id = area.id
+	place.position = thing.position
+	place.rotation = PI / 2.0 if area.is_upright(thing.marker) else 0.0
+	(place.get_node("LevelBody") as LevelBody).level = area.level
+	var saveable: Saveable = place.get_node("Saveable") as Saveable
+	saveable.save_id = StringName(String(thing.marker.save_id) + ".barricade")
+	return place
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP)
+
+
+func _ready() -> void:
+	_health.max_health = _tuning.number("barricade.health")
+	_health.modifiers.append(_soften)
+	_health.damaged.connect(func(_info: DamageInfo) -> void: _refresh())
+	_health.died.connect(_on_broken)
+	_interactable.condition = _can_be_worked_on
+	_interactable.interacted.connect(work)
+	var sprite: Sprite2D = Assets.sprite(&"sprite.world.barricade")
+	sprite.light_mask = Layers.light_bit(LevelBody.level_of(self))
+	_visual.add_child(sprite)
+	LevelBody.follow(self, _apply_level)
+	if host != null:
+		host.interactable.condition = _host_can_be_used
+		HealthComponent.of(host).modifiers.append(_shield_host)
+	_refresh()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(host):
+		host.interactable.condition = Callable()
+		HealthComponent.of(host).modifiers.erase(_shield_host)
+
+
+## A door that anyone could walk through.
+func is_way_in() -> bool:
+	var door: MapDoor = host as MapDoor
+	return door != null and door.is_open and not is_built
+
+
+## Does what is most useful now: build, repair, or take down.
+func work(actor: Node) -> void:
+	var inventory: InventoryComponent = InventoryComponent.of(actor)
+	if inventory == null:
+		return
+	if not is_built:
+		_build(inventory)
+	elif _wants_repair():
+		_repair(inventory)
+	else:
+		is_built = false
+		inventory.pick_up(ItemStack.create(MATERIAL_ITEM, _tuning.integer("barricade.returned")))
+		_knock()
+	_refresh()
+
+
+func save_state() -> Dictionary:
+	return {"built": is_built, "health": _health.health}
+
+
+func load_state(state: Dictionary) -> void:
+	is_built = state["built"] as bool
+	_health.health = state["health"] as float
+	_refresh()
+
+
+func _build(inventory: InventoryComponent) -> void:
+	if _is_occupied():
+		Events.ui.toast_requested.emit(&"hideout.barricade.blocked", {})
+	elif _pay(inventory, _tuning.integer("barricade.cost")):
+		is_built = true
+		_health.revive(_health.max_health)
+		_knock()
+
+
+func _repair(inventory: InventoryComponent) -> void:
+	if _pay(inventory, _tuning.integer("barricade.repair_cost")):
+		_health.heal(_tuning.number("barricade.repair_health"))
+		_knock()
+
+
+func _pay(inventory: InventoryComponent, count: int) -> bool:
+	if inventory.spend(MATERIAL_ITEM, count):
+		return true
+	Events.ui.toast_requested.emit(&"hideout.barricade.no_wood", {"count": count})
+	return false
+
+
+func _wants_repair() -> bool:
+	return _health.health < _health.max_health * _tuning.number("barricade.repair_below")
+
+
+## Hammering is heard.
+func _knock() -> void:
+	_noise.emit_noise(&"noise.hideout.hammer")
+	Services.audio.play_at(&"sfx.combat.block", global_position, LevelBody.level_of(self))
+
+
+## Boards hold much longer against hands than against tools, fire and acid.
+func _soften(info: DamageInfo) -> void:
+	var shares: Dictionary = _tuning.table("barricade.damage_share")
+	info.amount *= shares.get(String(info.type), shares["other"]) as float
+
+
+func _shield_host(info: DamageInfo) -> void:
+	if is_built:
+		info.amount = 0.0
+
+
+func _host_can_be_used(_actor: Node) -> bool:
+	return not is_built
+
+
+## An open door has to be shut first. A broken one leaves a hole that boards can close.
+func _can_be_worked_on(_actor: Node) -> bool:
+	var door: MapDoor = host as MapDoor
+	return is_built or door == null or not door.is_open or door.is_broken
+
+
+func _on_broken(_info: DamageInfo) -> void:
+	is_built = false
+	_noise.emit_noise(&"noise.world.door_break")
+	var level: Layers.Level = LevelBody.level_of(self)
+	Events.fx.effect_requested.emit(&"fx.debris", global_position, level, {})
+	Events.ui.toast_requested.emit(&"hideout.barricade.broken", {})
+	_refresh()
+
+
+func _refresh() -> void:
+	if not is_node_ready():
+		return
+	_shape.set_deferred(&"disabled", not is_built)
+	_hurtbox.enabled = is_built
+	_shadow.visible = is_built
+	_visual.visible = is_built
+	var wear: float = 1.0 - _health.health / _health.max_health
+	_visual.modulate = Color.WHITE.lerp(Color(0.5, 0.42, 0.38), wear)
+	var task: String = "build"
+	if is_built:
+		task = "repair" if _wants_repair() else "remove"
+	_interactable.prompt_key = StringName("hideout.barricade." + task)
+	_interactable.hold_seconds = _tuning.number("barricade.%s_seconds" % task)
+
+
+func _apply_level(level: Layers.Level) -> void:
+	_shadow.occluder_light_mask = Layers.light_bit(level)
+
+
+func _is_occupied() -> bool:
+	var level: Layers.Level = LevelBody.level_of(self)
+	var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+	query.shape = _shape.shape
+	query.transform = _shape.global_transform
+	query.collision_mask = Layers.mask([Layers.Category.PLAYER, Layers.Category.NPC], level)
+	return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
