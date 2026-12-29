@@ -1,0 +1,4 @@
+{"entries": [
+  {"id": "route", "script": "res://game/escape/rules/escape_rules.gd", "params": {"fields": {"route": "ref:routes", "state": "one_of:hidden|known|chosen|ready|underway|done|closed"}}},
+  {"id": "cauterize", "script": "res://game/escape/rules/escape_rules.gd", "params": {"fields": {"known": "boolean?", "fate": "one_of:lands|delayed|stopped?", "min": "number?", "max": "number?"}}}
+]}

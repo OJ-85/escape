@@ -1,0 +1,83 @@
+keys,en
+escape.ending.next,Continue
+escape.ending.skip,Skip
+escape.ending.menu,Main menu
+escape.ending.resume,Go back to day {day}
+escape.ending.survivors,People you got out: {count}
+escape.ending.carrier,You carried Pallor out with you.
+escape.ending.clean,You brought no Pallor out.
+escape.ending.fate.lands,Operation Cauterize fell on schedule.
+escape.ending.fate.delayed,Operation Cauterize fell late.
+escape.ending.fate.stopped,Operation Cauterize was stopped.
+escape.board.title,Ways out
+escape.board.open,Look at the escape board
+escape.board.empty,Nothing here yet but pins. Somebody out there must know a way out.
+escape.board.deadline,Operation Cauterize falls on day {day}. Days left: {days}
+escape.board.stopped,Operation Cauterize is off.
+escape.board.needs,What it takes: {done} of {all}
+escape.board.help,{faction} can help
+escape.board.choose,Make this the plan
+escape.board.pack,Pack what you carry
+escape.board.unpack,Take the gear back
+escape.board.begin,Set out
+escape.board.begin_question,This is the last step. Once you are out there is no way back in.
+escape.kind.gear,Gear
+escape.kind.ally,Ally
+escape.kind.knowledge,Knowledge
+escape.kind.condition,You
+escape.state.known,A possible way out
+escape.state.chosen,The plan
+escape.state.ready,The plan. Everything is ready.
+escape.state.underway,Under way
+escape.state.done,Done
+escape.state.closed,No longer possible
+escape.toast.known,New way out: {route}
+escape.toast.ready,Everything is ready: {route}
+escape.toast.closed,No longer possible: {route}
+escape.toast.failed,The escape failed: {route}. You can try again from the board.
+escape.toast.learned,Operation Cauterize falls on day {day}.
+escape.toast.delayed,Operation Cauterize was pushed back. Days won: {days}
+escape.toast.stopped,Operation Cauterize is off.
+escape.cauterize.warning,Days until Calder burns: {days}
+escape.cauterize.today,Calder burns tonight.
+escape.cauterize.speaker,Emergency broadcast
+escape.cauterize.broadcast.12,"All containment personnel, clear Calder airspace and the Buffer by nineteen hundred. This is not a drill."
+escape.cauterize.broadcast.6,Cauterize is go. Six hours. Any unit still inside the Line should make its own way out.
+escape.cauterize.broadcast.2,Aircraft are on station. Two hours.
+escape.cauterize.broadcast.1,One hour. God forgive us.
+escape.samples.culvert.name,The culvert
+escape.samples.culvert.plan,"A storm drain runs under the fence behind the depot. The grate is rusted through. Tape the lamp, know the way, and go while someone watches the road."
+escape.samples.culvert.tape,Tape for the lamp and the knees
+escape.samples.culvert.tape_hint,There were rolls of it lying around the depot.
+escape.samples.culvert.survey,Read the drain survey
+escape.samples.culvert.survey_hint,The county pinned one up by the fence.
+escape.samples.culvert.lookout,Get a lookout on the radio
+escape.samples.culvert.lookout_hint,Mae still answers on the depot radio.
+escape.samples.culvert.clean,Keep Pallor below 75%
+escape.samples.culvert.clean_hint,"Too far gone, and you would not turn back at the light."
+escape.samples.prep.title,What the culvert takes
+escape.samples.prep.summary,Learn the way through the drain and find someone to watch the road.
+escape.samples.finale.title,Through the culvert
+escape.samples.finale.summary,No more waiting. Get under the fence before the patrol comes back.
+escape.samples.finale.grate,Pull the grate off the drain
+escape.samples.finale.hatch,Climb out on the far side
+escape.samples.use.survey,Read the survey
+escape.samples.use.radio,Call Mae
+escape.samples.use.grate,Pull the grate away
+escape.samples.use.hatch,Climb out
+ending.samples.culvert.title,The far side
+ending.samples.culvert.out,The drain lets out in a field nobody has mown since spring. You lie in the grass until you can hear something other than your own breath.
+ending.samples.culvert.mae,"Mae comes out an hour behind you with mud to the elbows. She looks back once, and then not again."
+ending.ash.title,Ash
+ending.ash.planes,"You hear them before you see them. They come in from the east, very high, in a straight line."
+ending.ash.fire,"Millrace goes first. Then the light walks north, one town at a time, and the dark that everyone was afraid of is gone."
+ending.ash.bought,"The days you won were real days. People slept in them, and ate, and said what they had to say."
+ending.ash.after,"It snows for a week in October. It is warm, and it is not snow."
+ending.ash.report,The Authority reports that the operation met its goals. It reports that nobody was inside.
+ending.epilogue.alone,You gave three names at the first roadside phone you found. Nobody had asked about them.
+ending.epilogue.together,You did not come out alone. For a long time that is the only part of it you can talk about.
+ending.epilogue.lands,"Calder burns on the day they said it would. You watch the horizon from a motel car park, with strangers who think it is a wildfire."
+ending.epilogue.delayed,"Calder still burns, but late. In the days you won, others found the holes in the Line. Nobody knows how many."
+ending.epilogue.stopped,"The planes stay on the ground. Someone has to explain why, and once they start explaining they cannot stop."
+ending.epilogue.clean,The doctors keep you for thirty days and find nothing. You ask them to look again.
+ending.epilogue.carrier,"You keep the curtains shut now. The light hurts, and at night you hear the neighbours breathing through the wall."

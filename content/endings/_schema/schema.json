@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slides"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "ending",
+        "epilogue"
+      ],
+      "description": "The slides of an epilogue follow those of every ending that is an escape."
+    },
+    "title_key": {
+      "type": "string",
+      "x-text": true,
+      "description": "Needed for an ending."
+    },
+    "escaped": {
+      "type": "boolean",
+      "description": "Whether the player got out."
+    },
+    "resume": {
+      "type": "boolean",
+      "description": "Offers the weekly saves of the run at the end."
+    },
+    "order": {
+      "type": "integer",
+      "description": "Among epilogues, lowest first."
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "text_key"
+        ],
+        "properties": {
+          "text_key": {
+            "type": "string",
+            "x-text": true
+          },
+          "image": {
+            "type": "string",
+            "x-asset": true
+          },
+          "mood": {
+            "type": "string",
+            "enum": [
+              "dark",
+              "dawn",
+              "fire",
+              "ash"
+            ],
+            "description": "The view behind the text when there is no image."
+          },
+          "carrier": {
+            "type": "boolean",
+            "description": "Only when the player does, or does not, carry Pallor."
+          },
+          "cauterize": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "lands",
+                "delayed",
+                "stopped"
+              ]
+            }
+          },
+          "survivor": {
+            "type": "string",
+            "x-ref": "npcs",
+            "description": "Only when this person was saved."
+          },
+          "survivors_min": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "survivors_max": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "when": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "if"
+              ],
+              "properties": {
+                "if": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Any story conditions, looked at when the run ends."
+          }
+        }
+      }
+    }
+  }
+}

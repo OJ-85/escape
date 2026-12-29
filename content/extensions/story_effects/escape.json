@@ -1,0 +1,6 @@
+{"entries": [
+  {"id": "learn_cauterize", "script": "res://game/escape/rules/escape_rules.gd", "params": {"fields": {}}},
+  {"id": "delay_cauterize", "script": "res://game/escape/rules/escape_rules.gd", "params": {"fields": {"action": "string", "days": "number"}}},
+  {"id": "stop_cauterize", "script": "res://game/escape/rules/escape_rules.gd", "params": {"fields": {}}},
+  {"id": "save_survivor", "script": "res://game/escape/rules/escape_rules.gd", "params": {"fields": {"npc": "ref:npcs", "saved": "boolean?"}}}
+]}
