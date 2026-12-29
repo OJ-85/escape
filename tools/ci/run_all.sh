@@ -69,32 +69,48 @@ stage_unit() { run_gut unit; }
 
 # A fixed frame rate makes headless scenarios run faster than real time and
 # gives the same result on every machine.
-# Split over several runs side by side, because one run does not fit in the time limit.
-# When a part comes near the limit again, raise SCENARIO_PARTS.
-SCENARIO_PARTS=4
+# Several runs side by side, because one does not fit in the time limit. In CI every part has a
+# machine of its own, which sets SCENARIO_PART to "1/2" for the first of two. Without it the
+# parts run here, one after the other. tools/ci/scenario_parts.py deals out the folders and
+# holds the number of machines.
 stage_scenario() {
 	if [[ -n "$FEATURE" ]]; then
 		run_gut scenario --fixed-fps 60
 		return
 	fi
-	local parts=() pids=() index=0 failed=0 dir part
 	if compgen -G 'tests/scenario/test_*.gd' >/dev/null; then
 		echo "Move the tests in tests/scenario/ into a folder of their feature, or they do not run." >&2
 		return 1
 	fi
-	for dir in tests/scenario/*/; do
-		has_tests "$dir" || continue
-		part=$((index % SCENARIO_PARTS))
-		parts[part]="${parts[part]:+${parts[part]},}res://${dir%/}"
-		index=$((index + 1))
+	local failed=0 part parts
+	rm -f "$BUILD"/scenario_part_*
+	parts="${SCENARIO_PART:-$(python3 tools/ci/scenario_parts.py machines | tr -d '[]",')}"
+	[[ -n "$parts" ]] || return 1
+	for part in $parts; do
+		run_scenario_part "$part" || failed=1
 	done
-	for part in "${!parts[@]}"; do
-		run_gut_dirs "scenario_part_$part" "${parts[part]}" --fixed-fps 60 >"$BUILD/scenario_part_$part.out" 2>&1 &
-		pids[part]="$!"
+	return $failed
+}
+
+run_scenario_part() { # part, such as 1/2
+	local dealt runs=() pids=() failed=0 run name
+	dealt="$(python3 tools/ci/scenario_parts.py deal "$1")" || return 1
+	mapfile -t runs <<<"$dealt"
+	for run in "${!runs[@]}"; do
+		[[ -n "${runs[run]}" ]] || continue
+		name="scenario_part_${1%/*}_$run"
+		(
+			start=$SECONDS status=0
+			run_gut_dirs "$name" "${runs[run]}" --fixed-fps 60 || status=1
+			echo "Run $run of part $1 took $((SECONDS - start))s: ${runs[run]//res:\/\/tests\/scenario\//}"
+			exit $status
+		) >"$BUILD/$name.out" 2>&1 &
+		pids[run]="$!"
 	done
-	for part in "${!parts[@]}"; do
-		wait "${pids[part]}" || failed=1
-		cat "$BUILD/scenario_part_$part.out"
+	[[ ${#pids[@]} -gt 0 ]] || return 1
+	for run in "${!pids[@]}"; do
+		wait "${pids[run]}" || failed=1
+		cat "$BUILD/scenario_part_${1%/*}_$run.out"
 	done
 	return $failed
 }
