@@ -1,4 +1,4 @@
-"""The contact sheet in docs/style: every asset at a quarter of its size, in ID order."""
+"""The contact sheets in docs/style/sheets: every asset at a quarter of its size, in ID order."""
 
 import struct
 import zlib

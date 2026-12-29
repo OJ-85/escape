@@ -22,6 +22,7 @@ class Asset:
     seed: int
     draw: Callable[[Canvas], None]
     lit: bool = True
+    module: str = ""  # the file in generators/ that draws it
 
     @property
     def id(self) -> str:
@@ -36,8 +37,9 @@ class Asset:
 ASSETS: dict[str, Asset] = {}
 
 
-def _add(kind, name, width, height, pivot, lit, draw):
-    asset = Asset(kind, name, width, height, pivot, zlib.crc32(name.encode()), draw, lit)
+def _add(kind, name, width, height, pivot, lit, draw, source):
+    module = source.__module__.rpartition(".")[2]
+    asset = Asset(kind, name, width, height, pivot, zlib.crc32(name.encode()), draw, lit, module)
     if asset.id in ASSETS:
         raise ValueError(f"{asset.id} is drawn twice")
     if width % 2 or height % 2:
@@ -50,7 +52,7 @@ def sprite(name: str, width: int, height: int, pivot=None, lit=True, **options):
 
     def register(draw):
         at = pivot or (width // 2, height // 2)
-        _add("sprite", name, width, height, at, lit, lambda canvas: draw(canvas, **options))
+        _add("sprite", name, width, height, at, lit, lambda canvas: draw(canvas, **options), draw)
         return draw
 
     return register
@@ -61,7 +63,7 @@ def tile(name: str, metres: int = 4, **options):
 
     def register(draw):
         size = metres * PIXELS_PER_METRE
-        _add("tile", name, size, size, (0, 0), True, lambda canvas: draw(canvas, **options))
+        _add("tile", name, size, size, (0, 0), True, lambda canvas: draw(canvas, **options), draw)
         return draw
 
     return register
@@ -80,7 +82,7 @@ def icon(name: str, turn: float = 0.0, zoom: float = 1.0, shift=(0, 0), **option
             draw(canvas, **options)
             canvas.bake()
 
-        _add("icon", name, 128, 128, (64, 64), False, paint)
+        _add("icon", name, 128, 128, (64, 64), False, paint, draw)
         return draw
 
     return register

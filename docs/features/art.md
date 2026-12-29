@@ -4,7 +4,7 @@ Generated art, character rigs, short visual effects and the screen effects. The 
 
 | Part | Where |
 | --- | --- |
-| Generator and pictures | `tools/artgen/`, `assets/generated/sprites/`, `assets/manifest/art.json` |
+| Generator and pictures | `tools/artgen/`, `assets/generated/sprites/`, `assets/manifest/art_<module>.json` |
 | Rigs | `game/art/rig/`, `content/rigs/`, [rigs.md](../style/rigs.md) |
 | Effects | `game/art/effects/`, `content/effects/` |
 | Screen effects | `game/fx/post/` |
