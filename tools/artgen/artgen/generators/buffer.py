@@ -7,7 +7,7 @@ from ..noise import smooth
 from ..palette import rgb
 from ..registry import sprite, tile
 from ..shapes import box, circle, ellipse, polygon, segment, turned
-from .ground import _base
+from .ground import _base, _cracks
 
 CANVAS = rgb("4f5545")
 CANVAS_DARK = rgb("3a3f34")
@@ -34,17 +34,22 @@ def wall(c):
     c.finish()
 
 
-@tile("buffer.scorched")
+@tile("buffer.scorched", metres=8)
 def scorched(c):
     """Ground that was cleared with fire and tracked vehicles."""
-    _base(c, CLAY, 0.45)
-    c.relief += c.noise(24, 4) * 14 + c.noise(90, 3) * 10
-    c.tint(smooth((c.noise(100, 5) - 0.5) * 5), p.INK, 0.45)
-    c.tint(smooth((c.noise(60, 4) - 0.62) * 8), p.CONCRETE, 0.35)
-    near, second, tag = c.cells(20)
-    stone = np.clip((second - near - 7) / 4, 0, 1) * smooth((c.noise(80, 3) - 0.55) * 8)
-    c.tint(stone, p.GRAVEL, 0.5)
-    c.relief += stone * 5
+    _base(c, CLAY, 0.22, 256)
+    c.relief += c.noise(24, 4) * 12 + c.noise(90, 3) * 7
+    c.shade(0.90 + c.noise(14, 4) * 0.2)
+    # Soft and even: whatever stands out here is seen again every eight metres.
+    c.tint(smooth((c.noise(190, 6) - 0.45) * 3), p.INK, 0.22)
+    c.tint(smooth((c.noise(110, 5) - 0.56) * 5), p.CONCRETE, 0.20)
+    near, _, tag = c.cells(17)
+    stone = np.clip(2.6 - near / (1.2 + tag * 1.6), 0, 1) * (tag > 0.86)
+    c.tint(stone, p.GRAVEL, 0.30)
+    c.relief += stone * 3
+    near, _, tag = c.cells(11)
+    c.tint((tag > 0.80) * np.clip(1.6 - near / 2, 0, 1), p.INK, 0.6)
+    _cracks(c, 12, 26, 1.3, 2.0)
     c.shine[:] = 0.04
     c.finish()
 

@@ -1,7 +1,7 @@
 {
   "id": "ending.main_pause", "title_key": "ending.main_pause.title",
   "slides": [
-    {"text_key": "ending.main_pause.open", "mood": "dawn"},
-    {"text_key": "ending.main_pause.end", "mood": "dark"}
+    {"text_key": "ending.main_pause.open", "mood": "dawn", "image": "sprite.story.line_gate"},
+    {"text_key": "ending.main_pause.end", "mood": "dark", "image": "sprite.story.line_gate"}
   ]
 }
