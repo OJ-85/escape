@@ -8,6 +8,9 @@ const GROUP: StringName = &"human_system"
 const UNITS: StringName = &"human_units"
 
 var voices: HumanVoices = HumanVoices.new()
+## Each is called with (unit: HumanUnit) and returns false to make it leave the player alone,
+## such as one it takes for a colleague. Nothing holds back a unit that the player harmed.
+var player_rules: Array[Callable] = []
 
 var _squads: Array[HumanSquad] = []
 var _tuning: TuningTable = Content.tuning(&"humans")
@@ -115,6 +118,9 @@ func is_foe(unit: HumanUnit, other: Node2D) -> bool:
 func is_against_player(unit: HumanUnit) -> bool:
 	if unit.is_provoked:
 		return true
+	for rule: Callable in player_rules:
+		if not rule.call(unit) as bool:
+			return false
 	var faction: StringName = Factions.of_team(unit.team())
 	var factions: Factions = Factions.current(get_tree())
 	return faction == &"" or factions == null or factions.is_hostile(faction)
