@@ -2,6 +2,17 @@ extends ScenarioTest
 ## Dens: in and out, cleared quietly, woken by noise, and kept by a save.
 
 const CLINIC: StringName = &"den.millrace.clinic"
+const STATION: StringName = &"den.millrace.station"
+const STATION_WAY: Array[Vector2i] = [
+	Vector2i(3, 8),
+	Vector2i(6, 11),
+	Vector2i(8, 13),
+	Vector2i(10, 14),
+	Vector2i(17, 14),
+	Vector2i(19, 16),
+	Vector2i(22, 15),
+	Vector2i(23, 13)
+]
 const QUIET_WAY: Array[Vector2i] = [
 	Vector2i(3, 7),
 	Vector2i(5, 10),
@@ -82,6 +93,16 @@ func _sneak(goal: Vector2, reach: float, time_limit: float) -> bool:
 	return false
 
 
+## Opens the doors that are within reach, as quietly as they go.
+func _open_doors() -> void:
+	for node: Node in get_tree().get_nodes_in_group(Groups.ENTITY):
+		var door: MapDoor = node as MapDoor
+		if door == null or door.is_open or LevelBody.level_of(door) != Layers.Level.BELOW:
+			continue
+		if door.global_position.distance_to(_player().global_position) < Units.m(2.0):
+			await bot.use(door, 3.0)
+
+
 func test_the_way_in_and_out() -> void:
 	await open_sandbox("dens/clinic")
 	var stairs: Vector2 = _player().global_position
@@ -136,6 +157,18 @@ func test_a_den_is_cleared_by_stealth() -> void:
 	assert_eq(HealthComponent.of(_player()).health, 100.0)
 	assert_lt(viral.value, 25.0, "a quiet visit costs less than one threshold")
 	assert_gt(InventoryComponent.of(_player()).count_of(&"item.bloom"), 0)
+
+
+func test_the_station_can_be_cleared_unheard_too() -> void:
+	await open_sandbox("dens/station")
+	await bot.navigation_settled()
+	for cell: Vector2i in STATION_WAY:
+		assert_true(await _sneak(_cell(cell), 14.0, 30.0), "gets to %s" % cell)
+		await _open_doors()
+	assert_eq(_awake(), 0, "unheard")
+	assert_true(await bot.use(_heart()))
+	await seconds(0.5)
+	assert_true(_den().state_of(STATION).is_cleared)
 
 
 func test_noise_wakes_the_den() -> void:

@@ -3,12 +3,13 @@
 from collections.abc import Callable
 
 import numpy as np
-from sounds_infected import CRAWLER, bubbles, burst, heavy_step, throat, thud
+from sounds_infected import CRAWLER, bubbles, burst, heavy_step, swell, throat, thud
 from synth import crackle, curve, decay, drive, filtered, mix, mix_loop, noise, struck, tone, unit
 
 Rng = np.random.Generator
 Recipe = Callable[[Rng], np.ndarray]
 
+MOTHER = [(210, 80, 1.0), (560, 140, 0.8), (1250, 280, 0.4)]
 IRON = [1.0, 2.32, 3.17, 4.61, 6.13]
 
 
@@ -66,7 +67,41 @@ def heart(rng: Rng) -> np.ndarray:
     return mix_loop(2 * beat, *parts)
 
 
+def mother(rng: Rng, seconds: float, pitch: list, loud: list, rough: float = 1.0) -> np.ndarray:
+    """One deep voice with a woman's voice inside it, a little out of step."""
+    high = [(at + 0.04, hertz * 3.1) for at, hertz in pitch]
+    return mix(seconds + 0.1, (0, 1.0, throat(rng, seconds, pitch, loud, MOTHER, rough, 0.6)),
+               (0.05, 0.45, throat(rng, seconds, high, loud, CRAWLER, rough * 0.6, 0.8)))
+
+
+def brood_call(rng: Rng) -> np.ndarray:
+    """A long wail, and wet things that answer it."""
+    wail = mother(rng, 2.4, [(0, 60), (0.7, 150), (1.6, 128), (2.4, 70)], swell(2.4))
+    return mix(2.8, (0, 1.0, wail), (0.8, 0.5, bubbles(rng, 1.8, 16, 200, 700)))
+
+
+def crash(rng: Rng) -> np.ndarray:
+    planks = [(at, rng.uniform(0.3, 0.7), struck(0.3, rng.uniform(180, 420), [1, 1.7, 2.6], 0.05))
+              for at in rng.uniform(0.02, 0.5, 7)]
+    return mix(1.2, (0, 1.0, thud(0.5, 110, 36, 0.1)), (0, 0.6, crackle(rng, 0.6, 120, 0.004)), *planks)
+
+
+VOICE = "infected.den_mother"
+DEN_MOTHER: dict[str, Recipe] = {
+    f"{VOICE}_call": lambda r: mother(r, 2.2, [(0, 48), (1.0, 62), (2.2, 40)], swell(2.2), 0.6),
+    f"{VOICE}_notice": lambda r: mother(r, 1.4, [(0, 58), (0.4, 120), (1.4, 60)], swell(1.4)),
+    f"{VOICE}_special": lambda r: mother(r, 0.9, [(0, 55), (0.8, 140), (0.9, 130)], [(0, 0), (0.7, 1), (0.9, 0)]),
+    f"{VOICE}_attack": lambda r: mother(r, 0.6, [(0, 110), (0.6, 58)], burst(0.6)),
+    f"{VOICE}_hurt": lambda r: mother(r, 0.45, [(0, 125), (0.45, 80)], burst(0.45), 0.8),
+    f"{VOICE}_daze": lambda r: mother(r, 1.5, [(0, 190), (0.3, 230), (1.5, 90)], burst(1.5)),
+    f"{VOICE}_death": lambda r: mix(
+        3.6, (0, 1, mother(r, 3.0, [(0, 170), (1.0, 110), (3.0, 28)], burst(3.0))), (2.6, 0.9, heavy_step(r))),
+    f"{VOICE}_brood": brood_call,
+    "den_mother.crash": crash,
+}
+
 DENS: dict[str, Recipe] = {
+    **DEN_MOTHER,
     "dens.enter": way_in,
     "dens.throw": throw,
     "dens.trip": trip,

@@ -1,0 +1,198 @@
+class_name DenMotherTactics
+extends RefCounted
+## Plays the fight the way the player should: throw a breaker, strike while the light is on her
+## and she is dazed or spent, step aside when she strikes or charges, and move to the next
+## breaker when it goes dark.
+
+const STRIKE_EVERY: int = 40
+const REACH: float = 58.0
+## A husk this near has to be dealt with first.
+const PEST_REACH: float = 70.0
+const BREATH: float = 25.0
+
+var _bot: Bot = null
+var _den: DenSystem = null
+var _mother: Infected = null
+var _pause: int = 0
+var _path: PackedVector2Array = []
+
+
+func _init(bot: Bot, den: DenSystem, mother: Infected) -> void:
+	_bot = bot
+	_den = den
+	_mother = mother
+
+
+func run(time_limit: float) -> void:
+	for frame: int in roundi(time_limit * 60.0):
+		if is_over():
+			break
+		await _answer_choice()
+		_act(frame)
+		await _bot.frames(1)
+	_bot.steer(Vector2.ZERO)
+	_bot.stop_aiming()
+	Input.action_release(&"attack_light")
+	Input.action_release(&"interact")
+
+
+func is_over() -> bool:
+	return (
+		not is_instance_valid(_mother)
+		or _mother.state == Infected.State.DEAD
+		or HealthComponent.of(_bot.player).is_dead()
+	)
+
+
+## Foul air and bites can bring up the choice of a mutation, which pauses the game.
+func _answer_choice() -> void:
+	if not _bot.tree.paused:
+		return
+	for pressed: bool in [true, false]:
+		var event: InputEventAction = InputEventAction.new()
+		event.action = &"ui_accept"
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await _bot.frames(5)
+
+
+func _act(frame: int) -> void:
+	Input.action_release(&"attack_light")
+	Input.action_release(&"quick_heal")
+	_pause -= 1
+	var here: Vector2 = _bot.player.global_position
+	var mind: DenMotherBehaviour = _mother.behaviour as DenMotherBehaviour
+	var away: Vector2 = _mother.global_position.direction_to(here)
+	var is_near: bool = here.distance_to(_mother.global_position) < Units.m(3.5)
+	var strikes: bool = _mother.state == Infected.State.ATTACK and not mind.is_open()
+	if strikes and (mind.is_special() or is_near):
+		_let_go()
+		# A charge goes straight, so the way out is to the side.
+		var places: Array[Vector2] = _ring(here)
+		if mind.is_special():
+			var side: Vector2 = away.orthogonal() * Units.m(3.0)
+			places = [here + side, here - side]
+		_flee(here, places)
+		return
+	var pest: Infected = _nearest_pest(here)
+	var is_chance: bool = mind.is_in_light() and mind.is_open()
+	if pest != null and not is_chance and _gap(here) > Units.m(2.6):
+		_let_go()
+		_strike(frame, here, pest)
+	elif is_chance:
+		_let_go()
+		_strike(frame, here, _mother)
+	elif is_near:
+		_let_go()
+		_flee(here, _ring(here))
+	elif _is_hurt() and _gap(here) > Units.m(7.0) and pest == null:
+		_let_go()
+		_bot.steer(Vector2.ZERO)
+		if frame % 20 == 0:
+			Input.action_press(&"quick_heal")
+	else:
+		_seek_light(frame, here)
+
+
+func _strike(frame: int, here: Vector2, enemy: Infected) -> void:
+	_bot.aim_at(enemy.global_position)
+	var stamina: float = MeterComponent.of(_bot.player, MeterComponent.STAMINA).value
+	if here.distance_to(enemy.global_position) > REACH:
+		_go(frame, here, enemy.global_position)
+		return
+	_bot.steer(Vector2.ZERO)
+	if _pause <= 0 and stamina > BREATH:
+		_pause = STRIKE_EVERY
+		Input.action_press(&"attack_light")
+
+
+func _seek_light(frame: int, here: Vector2) -> void:
+	var breaker: DenBreaker = _next_breaker(here)
+	if breaker == null:
+		_let_go()
+		_bot.steer(Vector2.ZERO)
+		return
+	var target: Interactable = Interactor.of(_bot.player).target
+	if is_instance_valid(target) and Components.entity_of(target) == breaker:
+		_bot.steer(Vector2.ZERO)
+		Input.action_press(&"interact")
+		return
+	_let_go()
+	_bot.aim_at(breaker.global_position)
+	_go(frame, here, breaker.global_position)
+
+
+## To the one of these places that ends up furthest from her.
+## Walls count, so it does not back into a corner.
+func _flee(here: Vector2, places: Array[Vector2]) -> void:
+	var best: Vector2 = here
+	var best_gap: float = -INF
+	var breaker: DenBreaker = _next_breaker(here)
+	for place: Vector2 in places:
+		var path: PackedVector2Array = _bot.path_to(place)
+		if path.size() < 2:
+			continue
+		var on_the_way: Vector2 = here.move_toward(path[1], Units.m(1.0))
+		# Far enough is enough. What counts then is to get nearer to the next light.
+		var gap: float = minf(_gap(path[-1]), Units.m(6.0)) + 2.0 * _gap(on_the_way)
+		if breaker != null:
+			gap -= path[-1].distance_to(breaker.global_position) * 0.7
+		if gap > best_gap:
+			best_gap = gap
+			best = path[1]
+	_bot.steer(here.direction_to(best))
+
+
+func _ring(here: Vector2) -> Array[Vector2]:
+	var places: Array[Vector2] = []
+	for step: int in 12:
+		places.append(here + Vector2.from_angle(TAU * step / 12.0) * Units.m(4.0))
+	return places
+
+
+func _gap(place: Vector2) -> float:
+	return _mother.global_position.distance_to(place)
+
+
+## Whether it is time for a bandage, if there is one left.
+func _is_hurt() -> bool:
+	var has_any: bool = InventoryComponent.of(_bot.player).count_of(&"item.bandage") > 0
+	return has_any and HealthComponent.of(_bot.player).health < 60.0
+
+
+func _let_go() -> void:
+	Input.action_release(&"interact")
+
+
+func _go(frame: int, here: Vector2, there: Vector2) -> void:
+	if frame % 10 == 0 or _path.is_empty():
+		_path = _bot.path_to(there)
+	while not _path.is_empty() and here.distance_to(_path[0]) < Bot.CORNER_REACH:
+		_path.remove_at(0)
+	_bot.steer(here.direction_to(there if _path.is_empty() else _path[0]))
+
+
+## Of those that can be thrown, the one that is far from her and near the player.
+func _next_breaker(here: Vector2) -> DenBreaker:
+	var best: DenBreaker = null
+	var best_score: float = INF
+	for node: Node in _bot.tree.get_nodes_in_group(DenBreaker.GROUP):
+		var breaker: DenBreaker = node as DenBreaker
+		var at: Vector2 = breaker.global_position
+		var score: float = here.distance_to(at) - 0.5 * _mother.global_position.distance_to(at)
+		if _den.power.is_ready(breaker.circuit) and score < best_score:
+			best = breaker
+			best_score = score
+	return best
+
+
+func _nearest_pest(here: Vector2) -> Infected:
+	var best: Infected = null
+	for node: Node in _bot.tree.get_nodes_in_group(Groups.INFECTED):
+		var infected: Infected = node as Infected
+		if infected == null or infected == _mother or infected.state == Infected.State.DORMANT:
+			continue
+		var reach: float = PEST_REACH if best == null else here.distance_to(best.global_position)
+		if here.distance_to(infected.global_position) < reach:
+			best = infected
+	return best

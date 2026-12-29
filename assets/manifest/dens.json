@@ -1,35 +1,5 @@
 [
   {
-    "id": "sprite.dens.growth",
-    "type": "sprite",
-    "path": "assets/generated/dens/growth.svg",
-    "size": [
-      160,
-      160
-    ],
-    "pivot": [
-      80,
-      80
-    ],
-    "origin": "generated",
-    "licence": "project"
-  },
-  {
-    "id": "sprite.dens.growth_cut",
-    "type": "sprite",
-    "path": "assets/generated/dens/growth_cut.svg",
-    "size": [
-      160,
-      160
-    ],
-    "pivot": [
-      80,
-      80
-    ],
-    "origin": "generated",
-    "licence": "project"
-  },
-  {
     "id": "sprite.dens.heart",
     "type": "sprite",
     "path": "assets/generated/dens/heart.svg",

@@ -129,9 +129,30 @@ func test_both_hideouts_can_be_claimed_once_they_are_clear() -> void:
 				home = node as Hideout
 		assert_eq(home.claim_problem(), &"hideout.claim.not_clear", place)
 		await _kill_infected()
+		if place == "radio_shop":
+			assert_eq(home.claim_problem(), &"dens.hideout_shut", "the den in the clinic is near")
+			DenSystem.current(get_tree()).state_of(&"den.millrace.clinic").is_cleared = true
 		assert_eq(home.claim_problem(), &"", place)
 		assert_true(await bot.use(home, 10.0), "%s has a board within reach" % place)
 		assert_true(home.state.is_claimed, place)
+
+
+func test_the_dens_open_below_their_buildings() -> void:
+	await _open()
+	for den_name: String in ["clinic", "station", "school"]:
+		var way_in: MapMarker = _location(den_name).markers(&"den")[0]
+		await _put_player(way_in.global_position() + Vector2(0, Units.m(1)))
+		var entrance: Node2D = null
+		for node: Node in sandbox.find_children("*", "DenEntrance", true, false):
+			if (node as DenEntrance).den_id == StringName("den.millrace.%s" % den_name):
+				entrance = node as Node2D
+		assert_true(await bot.use(entrance, 10.0), "a way into the %s" % den_name)
+		await seconds(0.3)
+		var system: DenSystem = DenSystem.current(get_tree())
+		assert_true(system.is_open(), den_name)
+		assert_eq(LevelBody.level_of(sandbox.player), Layers.Level.BELOW, den_name)
+		Debug.execute("den leave")
+		await seconds(0.3)
 
 
 func test_the_trader_can_be_spoken_to() -> void:

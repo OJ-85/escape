@@ -37,6 +37,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var system: DenSystem = DenSystem.current(get_tree())
 	visible = system != null and system.is_open() and not _is_quiet(system)
+	# A boss has a display of its own, and is most of its pack.
+	visible = visible and system.def.boss == &""
 	if not visible:
 		return
 	_bar.value = system.unrest.value
