@@ -32,6 +32,7 @@
     "refuel_seconds": 1.0,
     "noise_seconds": 4
   },
+  "ceiling_lamp_w": 20,
   "lamp": {
     "radius_m": 5,
     "brightness": 0.9,

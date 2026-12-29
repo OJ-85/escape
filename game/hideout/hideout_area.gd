@@ -38,6 +38,10 @@ func world_rect() -> Rect2:
 	return Rect2(start, Vector2(cells.size) * Units.PER_METRE)
 
 
+func is_inside(marker: MapMarker) -> bool:
+	return marker.level == level and cells.has_point(marker.cell)
+
+
 ## Whether a door or window in this cell leads outside.
 func is_entrance(marker: MapMarker) -> bool:
 	return (

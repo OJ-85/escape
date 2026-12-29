@@ -41,6 +41,7 @@ Answering "I trust you" at the board sets the flag `act1.wren_trust`.
 | Condition | True when |
 | --- | --- |
 | `region`: `region` | the player is in this region |
+| `way_to`: `location`, `side` | the place lies mostly to the `north`, `east`, `south` or `west` of the player. Every run has its own map, so directions in a talk need it. |
 | `hideout_claimed`, `hideout_powered`, `hideout_boarded`: `hideout` | it is ours, its generator runs, it has a barricade. The last one only knows doors near the player. |
 
 | Effect | Does |

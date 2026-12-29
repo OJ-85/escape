@@ -8,7 +8,7 @@ tutorial.weapon,Open the backpack and take a weapon in your hand.
 tutorial.sneak,"Hold to crouch. They sleep by day, and they hear steps."
 tutorial.board,Board up the doors and windows. It takes wood.
 tutorial.walk,Walk
-tutorial.torch,Switch on the torch. Others will see the light too.
+tutorial.torch,Switch on the flashlight. Others will see the light too.
 tutorial.vault,Climb over. Low things never stop you.
 tutorial.jump,Jump the gap.
 tutorial.drop,Hold and climb down. Keep moving to roll as you land.
@@ -16,3 +16,11 @@ tutorial.throw,"Hold to aim, then throw. They go and look at noises."
 tutorial.bandage,You have cloth to spare. Make a bandage by hand.
 tutorial.map,Look at the map. It fills in where you walk.
 tutorial.journal,Look in the journal when you lose the thread.
+tutorial.block,Hold to block. A blocked bite doesn't break the skin.
+tutorial.dodge,Dodge out of the way. It costs stamina.
+tutorial.heavy,"Hold, then let go for a heavy blow. It costs stamina."
+tutorial.infected,Bites raise your Viral Load. The journal says what it does.
+tutorial.first_blow,Strike first. One that sleeps can't hit back.
+tutorial.generator,"Fuel the generator, then start it. It lights the house."
+tutorial.sleep,"Sleep here. It heals you, saves the game and passes time."
+tutorial.interact,Use what is in front of you.

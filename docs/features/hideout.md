@@ -31,6 +31,7 @@ A location has one hideout at most. Its ID is `hideout.<region>.<name>`. Doors a
 - **Claiming** needs no infected inside and every outer door shut or boarded.
 - **Boards** cost wood. They take only a share of each kind of damage, and the door behind them takes none. The action does what is useful: build, repair below 75% if the player has wood, or take down. New boards can only be nailed up from inside the building, so a closed door seen from the street is simply opened.
 - **Power:** a can fills 5 litres. Fuel use is an idle rate plus the load. The generator refuses more than it can carry, and its noise draws the infected.
+- **Ceiling lamps:** a `light` of the map inside the building burns only while the generator runs, and draws a little power.
 - **UV lamps** burn the infected and drive them off for a moment. So does every other light with `uv`. An enemy with the tag `avoids_uv` only takes the damage, because its own behaviour keeps away.
 - **Damage:** when the player dies at home at night, one lamp breaks or one trap is sprung. Two scrap mend a lamp.
 - **Traps** are set off only by the infected. Nail board, jaw trap and fire trap need material after use; the shock plate needs a running generator with 120 W to spare, and uses fuel only when it goes off.

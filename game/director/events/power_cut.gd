@@ -14,6 +14,8 @@ func begin() -> bool:
 		# Only lamps that belong to the map. Torches and fires need no power line.
 		if light == null or not light.get_parent() is MapLight or not light.enabled:
 			continue
+		if (light.get_parent() as MapLight).on_generator:
+			continue
 		if light.global_position.distance_to(centre) <= Units.m(radius):
 			_lights.append(light)
 	NightDirector.events().power_cut.emit(centre, radius, def.param("seconds"))

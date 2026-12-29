@@ -1,15 +1,16 @@
 class_name DeathSystem
 extends Node
-## What death costs, and the way back: the player wakes at the next dawn where they last slept,
-## and the backpack stays where they fell until they die again. A world system, saved as the
-## section `death`.
+## What death costs, and the way back: the player wakes at the next dawn where they last made
+## their bed, and the backpack stays where they fell until they die again. A world system, saved
+## as the section `death`.
 
 const GROUP: StringName = &"death_system"
 const SECTION: StringName = &"death"
 const NOWHERE: Vector2 = Vector2.INF
 const STAMP: StringName = &"loot"
 
-## Where the player wakes: beside the bed slept in last, or where the run began.
+## Where the player wakes: beside the bed slept in last, or before that in the home claimed
+## last, or where the run began.
 var wake_at: Vector2 = NOWHERE
 var wake_level: Layers.Level = Layers.Level.STREET
 ## Empty on maps outside the regions.
@@ -41,6 +42,7 @@ func _ready() -> void:
 	Events.player.spawned.connect(_on_spawned)
 	Events.player.died.connect(_on_died)
 	Events.hideout.slept.connect(_on_slept)
+	Events.hideout.claimed.connect(_on_claimed)
 	Services.save.register_section(SECTION, save_state, load_state)
 
 
@@ -134,6 +136,13 @@ func _on_spawned(_who: Node2D) -> void:
 
 func _on_slept(_hideout_id: StringName, _hours: float) -> void:
 	note_bed()
+
+
+## A new home is where the player wakes, until they have slept somewhere.
+func _on_claimed(_hideout_id: StringName) -> void:
+	var hideouts: HideoutSystem = HideoutSystem.current(get_tree())
+	if _player() != null and hideouts != null and hideouts.last_slept == &"":
+		note_bed()
 
 
 func note_bed() -> void:
