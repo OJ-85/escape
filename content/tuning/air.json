@@ -1,7 +1,8 @@
 {
   "defence": {
     "hull": 500,
-    "work_seconds": 330,
+    "hull_harm": 0.3,
+    "work_seconds": 270,
     "skilled_help": 1.25,
     "away_m": 45,
     "lamp": {"radius_m": 14, "brightness": 1.3},
@@ -10,7 +11,7 @@
     "patch": {"seconds": 4, "health": 70},
     "spool_seconds": 24,
     "hurt_below": 0.5,
-    "wave": {"first_s": 14, "every_s": 32, "budget": 2.5, "growth": 0.45, "last_budget": 9, "living_max": 14},
+    "wave": {"first_s": 14, "every_s": 36, "budget": 2.5, "growth": 0.32, "last_budget": 7, "living_max": 14},
     "kinds": [
       {"enemy": "enemy.husk", "cost": 1, "weight": 6, "from_wave": 0},
       {"enemy": "enemy.sprinter", "cost": 2, "weight": 3, "from_wave": 2},

@@ -16,7 +16,7 @@ h prop asset=sprite.world.shelf physics=low
 i prop asset=sprite.world.workbench physics=low
 j container kind=shelf loot=loot.common.electronics
 k fuse_box
-l marker id=buffer.drone_shed.log
+l marker id=buffer.drone_shed.log use=air.use.avionics hold=3
 m light colour=#cfe0ff radius_m=6
 n spawn enemy=enemy.fca_trooper state=idle
 o container kind=crate loot=loot.common.electronics

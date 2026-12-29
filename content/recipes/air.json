@@ -1,0 +1,19 @@
+[
+  {
+    "id": "recipe.aviation_fuel",
+    "item": "item.aviation_fuel",
+    "needs": [
+      {
+        "item": "item.fouled_fuel",
+        "count": 1
+      },
+      {
+        "item": "item.cloth",
+        "count": 1
+      }
+    ],
+    "station": "workbench",
+    "tier": 1,
+    "minutes": 15
+  }
+]

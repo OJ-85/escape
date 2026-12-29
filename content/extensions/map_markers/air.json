@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "id": "air_helicopter",
+      "scene": "res://game/escape/air/air_helicopter.tscn",
+      "order": 10
+    },
+    {
+      "id": "air_generator",
+      "scene": "res://game/escape/air/air_generator.tscn",
+      "order": 10
+    },
+    {
+      "id": "air_tank",
+      "scene": "res://game/escape/air/air_tank.tscn",
+      "order": 10
+    },
+    {
+      "id": "air_cot",
+      "scene": "res://game/escape/air/air_cot.tscn",
+      "order": 10
+    },
+    {
+      "id": "air_lamp",
+      "script": "res://game/escape/air/air_lamp.gd",
+      "order": 10
+    }
+  ]
+}

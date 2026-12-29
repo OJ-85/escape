@@ -1,0 +1,490 @@
+[
+  {
+    "id": "quest.air.look",
+    "title_key": "air.look.title",
+    "summary_key": "air.look.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "chosen"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "ready"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "underway"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "air.looked",
+        "not": true
+      }
+    ],
+    "stages": [
+      {
+        "id": "look",
+        "objectives": [
+          {
+            "id": "look",
+            "type": "interact",
+            "text_key": "air.look.look",
+            "place": "air.helicopter.look",
+            "on_done": [
+              {
+                "do": "set_flag",
+                "flag": "air.looked"
+              },
+              {
+                "do": "talk",
+                "dialogue": "dialogue.air.look"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.air.pilot",
+    "title_key": "air.pilot.title",
+    "summary_key": "air.pilot.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "chosen"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "ready"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "underway"
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "find",
+        "objectives": [
+          {
+            "id": "find",
+            "type": "meet",
+            "text_key": "air.pilot.find",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "air.met_pilot"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "help",
+        "objectives": [
+          {
+            "id": "help",
+            "type": "meet",
+            "text_key": "air.pilot.help",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "air.pilot"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.air.rotor",
+    "title_key": "air.rotor.title",
+    "summary_key": "air.rotor.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "chosen"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "ready"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "underway"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "air.looked"
+      }
+    ],
+    "stages": [
+      {
+        "id": "take",
+        "objectives": [
+          {
+            "id": "take",
+            "type": "interact",
+            "text_key": "air.rotor.take",
+            "place": "brennock.crash.rotor",
+            "on_done": [
+              {
+                "do": "give_item",
+                "item": "item.rotor_blade"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.air.avionics",
+    "title_key": "air.avionics.title",
+    "summary_key": "air.avionics.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "chosen"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "ready"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "underway"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "air.looked"
+      }
+    ],
+    "stages": [
+      {
+        "id": "take",
+        "objectives": [
+          {
+            "id": "take",
+            "type": "interact",
+            "text_key": "air.avionics.take",
+            "place": "buffer.drone_shed.log",
+            "on_done": [
+              {
+                "do": "give_item",
+                "item": "item.avionics"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.air.fuel",
+    "title_key": "air.fuel.title",
+    "summary_key": "air.fuel.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "chosen"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "ready"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "underway"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "air.looked"
+      }
+    ],
+    "stages": [
+      {
+        "id": "pump",
+        "objectives": [
+          {
+            "id": "pump",
+            "type": "interact",
+            "text_key": "air.fuel.pump",
+            "place": "air.tank.pump",
+            "on_done": [
+              {
+                "do": "give_item",
+                "item": "item.fouled_fuel",
+                "count": 4
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "filter",
+        "objectives": [
+          {
+            "id": "filter",
+            "type": "craft",
+            "text_key": "air.fuel.filter",
+            "item": "item.aviation_fuel",
+            "count": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.air.lights",
+    "title_key": "air.lights.title",
+    "summary_key": "air.lights.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "chosen"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "ready"
+          },
+          {
+            "if": "route",
+            "route": "route.air",
+            "state": "underway"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "air.looked"
+      }
+    ],
+    "stages": [
+      {
+        "id": "parts",
+        "objectives": [
+          {
+            "id": "parts",
+            "type": "collect",
+            "text_key": "air.lights.parts",
+            "item": "item.electronics",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "mend",
+        "objectives": [
+          {
+            "id": "mend",
+            "type": "interact",
+            "text_key": "air.lights.mend",
+            "place": "air.generator.mend",
+            "on_done": [
+              {
+                "do": "take_item",
+                "item": "item.electronics",
+                "count": 2
+              },
+              {
+                "do": "set_flag",
+                "flag": "air.lights"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.air.finale",
+    "title_key": "air.finale.title",
+    "summary_key": "air.finale.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.air",
+        "state": "underway"
+      }
+    ],
+    "repeat_after_hours": 0,
+    "on_start": [
+      {
+        "do": "muster_companions",
+        "place": "coldwater.tanner.plane",
+        "order": "hide"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "set_flag",
+        "flag": "air.flown"
+      },
+      {
+        "do": "save_survivor",
+        "npc": "npc.air.pilot"
+      }
+    ],
+    "stages": [
+      {
+        "id": "arrive",
+        "objectives": [
+          {
+            "id": "arrive",
+            "type": "reach",
+            "text_key": "air.finale.arrive",
+            "place": "coldwater.tanner.plane",
+            "radius_m": 9
+          }
+        ]
+      },
+      {
+        "id": "fit",
+        "objectives": [
+          {
+            "id": "fit",
+            "type": "interact",
+            "text_key": "air.finale.fit",
+            "place": "air.helicopter.fit"
+          }
+        ]
+      },
+      {
+        "id": "dusk",
+        "need": "any",
+        "objectives": [
+          {
+            "id": "dusk",
+            "type": "meet",
+            "text_key": "air.finale.dusk",
+            "when": [
+              {
+                "if": "any",
+                "of": [
+                  {
+                    "if": "phase",
+                    "phase": "dusk"
+                  },
+                  {
+                    "if": "phase",
+                    "phase": "night"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "rest",
+            "type": "interact",
+            "text_key": "air.finale.rest",
+            "place": "air.cot.rest",
+            "on_done": [
+              {
+                "do": "air_rest"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hold",
+        "objectives": [
+          {
+            "id": "hold",
+            "type": "meet",
+            "text_key": "air.finale.hold",
+            "when": [
+              {
+                "if": "air_night",
+                "state": "held"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "board",
+        "objectives": [
+          {
+            "id": "board",
+            "type": "interact",
+            "text_key": "air.finale.board",
+            "place": "air.helicopter.board"
+          }
+        ]
+      },
+      {
+        "id": "fly",
+        "objectives": [
+          {
+            "id": "fly",
+            "type": "meet",
+            "text_key": "air.finale.fly",
+            "when": [
+              {
+                "if": "air_night",
+                "state": "flown"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

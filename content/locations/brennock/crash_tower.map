@@ -62,6 +62,7 @@ Z tile asset=tile.world.floor_grate
 2 tile asset=tile.world.roof_tar physics=low
 3 prop asset=sprite.brennock.helicopter physics=low angle=20
 4 marker id=brennock.crash.recorder use=main.use.recorder hold=3
+α marker id=brennock.crash.rotor use=air.use.rotor hold=4
 5 light colour=#ff5a46 radius_m=6 flicker=0.5
 6 container kind=crate loot=loot.brennock.crash
 7 prop asset=sprite.world.body_bag angle=30
@@ -128,7 +129,7 @@ YZZZ.................................._,,,
 ,,,_.................................._,,,
 ,,,_...............1.................._,,,
 ,,s.......1..........................._,,,
-,,,_....................1............._,,,
+,,,_............α.......1............._,,,
 ,,,_........222222222................._,,,
 ,,,_........222222222................._,,,
 ,,,_........222232222..4.............._,,,
