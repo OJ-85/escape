@@ -106,6 +106,8 @@ Register the play scene with a higher order than the current one, and new runs s
 - `tests/unit/worldgen/`: 200 seeds of the test region, each with every location reachable on foot. All shipped regions with 20 seeds.
 - `tests/scenario/worldgen/`: load time, and real paths from the start to every exit, and a run that crosses to another region and back.
 
+- `tests/scenario/walk_<region>/`: a bot walks from the start to every crossing, den door, person, hideout board and story marker, with three seeds per region. The base is `RegionWalkTest` in `tests/scenario/_harness/`. A new region adds a folder with a test of three lines.
+
 ## Sandbox
 
 `worldgen/region` is the test region. Change `run_seed` for another layout.
