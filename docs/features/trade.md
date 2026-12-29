@@ -1,6 +1,6 @@
 # Trade
 
-Barter with people who keep a stock. There is no currency: both sides put things on the table until the trader agrees. The screen and the conversation effect follow in the next part.
+Barter with people who keep a stock. There is no currency: both sides put things on the table until the trader agrees. Try it with `make run ARGS="--sandbox=trade"`.
 
 ## Adding a trader
 
@@ -17,6 +17,8 @@ Barter with people who keep a stock. There is no currency: both sides put things
 
 - `stock` is drawn like [loot](loot.md), with the same fields and without tiers. `standing` is for goods that only come for a player whom their faction likes that much on the day of the delivery.
 - `wants` names an `item`, a `category` or a `tag`, and what they pay for it. The first that fits counts, and 0 means they do not take it. Everything else counts 1.
+
+A conversation opens the trade with the effect `{"do": "trade", "trader": "trader.osei"}`, once it is over. The condition `can_trade` says whether they would. `content/dialogue/samples/hollis.json` is a complete example. In code, `TradeStage.current(tree).open(id)`.
 
 ## Rules
 
@@ -35,6 +37,7 @@ Barter with people who keep a stock. There is no currency: both sides put things
 | `TradePrices` | `worth`, `ask` and `bid` of a stack, in whole points |
 | `TradeDesk` | World system: `stock_of(id)`, `refusal(id, player)`, `begin(id, player)`. Saved as the section `trade`. |
 | `TradeDeal` | What is on the table: `add`, `asked`, `offered`, `problem`, `close` |
+| `TradeStage`, `TradeScreen` | Open the screen and pause the game. On the screen, `ui_accept` or a click adds one, and `interact` or a right click adds the whole stack or takes it back. |
 
 ## Tuning
 
@@ -51,4 +54,4 @@ Barter with people who keep a stock. There is no currency: both sides put things
 
 ## Debug
 
-`stock` lists the traders and `stock <trader>` what one has.
+`stock` lists the traders and `stock <trader>` what one has. `trade <trader>` opens the screen from anywhere, as in `trade samples.hollis`.

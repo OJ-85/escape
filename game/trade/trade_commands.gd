@@ -4,6 +4,7 @@ extends RefCounted
 
 func _init() -> void:
 	Debug.register(&"stock", "stock [trader]", "List the traders, or what one has now", _stock)
+	Debug.register(&"trade", "trade <trader>", "Trade with somebody from here", _trade)
 
 
 func _stock(words: PackedStringArray) -> String:
@@ -21,6 +22,16 @@ func _stock(words: PackedStringArray) -> String:
 			lines.append("%d %s" % [stack.count, stack.item_id])
 	lines.append("Next delivery in %.1f hours" % desk.hours_to_delivery(StringName(id)))
 	return "\n".join(lines)
+
+
+func _trade(words: PackedStringArray) -> String:
+	var stage: TradeStage = TradeStage.current(Debug.get_tree())
+	if stage == null or words.is_empty():
+		return "Usage: trade <trader>, in a world"
+	if not Content.registry(TraderDef.KIND).has(StringName(_id_of(words))):
+		return "There is no %s" % _id_of(words)
+	stage.open(StringName(_id_of(words)))
+	return "Close the console to trade"
 
 
 func _id_of(words: PackedStringArray) -> String:
