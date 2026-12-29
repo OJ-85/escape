@@ -37,7 +37,7 @@ How the Pale sense, decide and move, plus the first two types: the Husk and the 
 
 Add `content/enemies/<type>.json`. Only `id`, `name_key`, `scene`, `team` and `health` are required, and `scene` is usually `res://game/infected/infected.tscn`. Every field is described in `content/enemies/_schema/schema.json`.
 
-If numbers are not enough, extend `InfectedBehaviour`, override what differs and name the script in `behaviour`. Its own numbers go in `params`. `types/sprinter/` is a short example.
+If numbers are not enough, extend `InfectedBehaviour`, override what differs and name the script in `behaviour`. Its own numbers go in `params`. `types/sprinter/` is a short example. For a second attack, an ambush or a fighter from a distance, start from the bases in [infected_types.md](infected_types.md).
 
 ## Working with other features
 
