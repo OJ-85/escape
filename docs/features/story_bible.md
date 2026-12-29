@@ -73,6 +73,7 @@ A first name and a family name belong to one person, unless two people are relat
 | Marit | the bride | mentioned |
 | Jonah | the groom | mentioned |
 | Lou Fenwick | pilot. "They". | Coldwater, Tanner Field |
+| Deputy Director Strand | runs Calder for the Authority and signs the head count. "She". No first name. | radio, telephone |
 | Dana Reyes | captain, north sector. Never "he" or "she". | Buffer |
 | Corporal Hale | wants out | Buffer |
 | Sergeant Sorrel | leads the deserters | Buffer |
@@ -113,7 +114,7 @@ Families: Alvarado, Bell.
 ## Rules for all text
 
 - American English: gray, neighbor, flashlight, truck, apartment, "Mom".
-- Contractions by default. Only Solvay, Aurel, Amsel at his desk and the Authority on the air leave them out, and it should be heard as a choice.
+- Contractions by default. Only Strand, Solvay, Aurel, Amsel at his desk and the Authority on the air leave them out, and it should be heard as a choice.
 - Do not reach for eleven or forty. When a number is needed, pick one that nobody else has said. Two hundred and six belongs to Osei, four thousand three hundred and six to the head count.
 - Do not end every speech on a neat reversal ("It is not X. It is Y."). One in a conversation is plenty. Let people stop in the middle, answer a different question, or say something practical.
 - No line is longer than two lines on the screen, and no answer longer than one.
@@ -128,6 +129,7 @@ One row to hear each person by. "Says" is a line in the right voice, not a quote
 | Who | How they talk | Says |
 | --- | --- | --- |
 | Wren | Radio procedure when nervous, dry when safe. Corrects themselves out loud. Notices weather and tea. Never says "trust me". | "Copy. Sorry. I mean yes." |
+| Strand | Courteous, complete sentences, no contractions. Thanks people. Never threatens, never raises her voice, and remembers birthdays. | "I am so sorry to ring at this hour. Is it still raining where you are?" |
 | Hale | Young, talks in circles until he gets to the thing. "I guess." Avoids the word "shoot". | "It's a good ditch. I guess. As ditches go." |
 | Reyes | Clipped orders with the subject left out. Asks no questions to which the answer would have to be written down. | "Gate's yours. Four minutes. Go." |
 | Amsel | Files everything, himself included. Lists. Apologizes to paper. | "That would be form nineteen. We are out of form nineteen." |

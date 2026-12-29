@@ -12,9 +12,9 @@ from sounds_infected import ONE_SHOTS as INFECTED
 from sounds_infected import bubbles, burst, heavy_step, swell, throat, wet_step
 from sounds_people import DRIFT, WOMAN, cry, masked, shout
 from sounds_people import ONE_SHOTS as PEOPLE
-from synth import curve, decay, mix, noise, resonant, struck, tone, unit, wobble
+from synth import curve, decay, mix, noise, resonant, space, struck, times, tone, unit, wobble
 
-BROOD = [(980, 200, 1.0), (2100, 340, 0.9), (4300, 800, 0.5)]
+BROOD = [(400, 130, 1.0), (1500, 300, 0.9), (3300, 700, 0.4)]
 KNOWN = {**INFECTED, **PEOPLE, **sounds_coldwater.ONE_SHOTS, **sounds_dens.ONE_SHOTS, **sounds_foreman.ONE_SHOTS}
 
 NIGHTJAR = ("notice", "attack", "hurt", "death", "step_1", "step_2")
@@ -67,8 +67,10 @@ def murmur(rng: Rng, seconds: float, pitch: float) -> np.ndarray:
 
 
 def chirp(rng: Rng, seconds: float, start: float, end: float, loud: list) -> np.ndarray:
-    """The brood: a baby's throat in a body that is too small for it."""
-    return throat(rng, seconds, [(0, start), (seconds * 0.3, start * 1.2), (seconds, end)], loud, BROOD, 0.6, 0.35)
+    """The brood: a baby's throat in a body that is too small for it, and full of water."""
+    path = [(0, start * 0.55), (seconds * 0.3, start * 0.66), (seconds, end * 0.55)]
+    wet = bubbles(rng, max(seconds, 0.2), 6, 240, 700)[: round(seconds * 44100)]
+    return mix(seconds, (0, 1, throat(rng, seconds, path, loud, BROOD, 0.6, 0.35)), (0, 0.8, wet * curve(seconds, *loud)))
 
 
 def patter(rng: Rng) -> np.ndarray:
@@ -86,8 +88,11 @@ def crowd_step(rng: Rng) -> np.ndarray:
 
 
 def sung(rng: Rng, seconds: float, notes: list[tuple[float, float]], loud: list[tuple[float, float]]) -> np.ndarray:
-    """One thin voice that has left the Choir and still sings its part."""
-    return throat(rng, seconds, notes, loud, WOMAN, 0.12, 0.3)
+    """One thin voice that has left the Choir and still sings its part: a boy's, almost a
+    whistle, with nothing of a throat in it."""
+    path = curve(seconds, *notes) * (1 + 0.012 * np.sin(2 * np.pi * 5.6 * times(seconds)) + 0.004 * wobble(rng, seconds, 9))
+    pure = tone(path) + 0.22 * tone(2 * path) + 0.05 * tone(3 * path)
+    return space(rng, (pure + 0.05 * noise(rng, seconds, 2600, 7000)) * curve(seconds, *loud), 0.12, 0.35)
 
 
 def plated_step(rng: Rng) -> np.ndarray:

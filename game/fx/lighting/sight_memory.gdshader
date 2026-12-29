@@ -1,5 +1,6 @@
 shader_type canvas_item;
-// Draws the world outside the player's sight as dim, grey memory, and fog inside it.
+// Draws the world outside the player's sight as dim, grey memory, rooms that were never seen as
+// a roof, and fog over all of it.
 // The two textures hold how far each ray got, in world units (see sight_field.gd).
 render_mode unshaded;
 
@@ -17,6 +18,12 @@ uniform float near_edge;
 uniform float wall_reveal;
 uniform float memory_brightness;
 uniform float memory_colour;
+uniform sampler2D unseen : repeat_disable, filter_linear;
+uniform vec2 unseen_corner;
+uniform float per_metre = 32.0;
+uniform sampler2D roof : source_color, repeat_enable, filter_linear_mipmap;
+uniform float roof_metres = 4.0;
+uniform vec3 roof_light;
 uniform float fog;
 uniform vec3 fog_colour;
 
@@ -74,7 +81,16 @@ void fragment() {
 
 	vec3 now = texture(screen, SCREEN_UV).rgb;
 	float grey = dot(now, vec3(0.299, 0.587, 0.114));
-	vec3 memory = mix(vec3(grey), now, memory_colour) * memory_brightness;
+	vec3 memory = mix(vec3(grey), now, memory_colour);
+
+	vec2 metre = world / per_metre;
+	float hidden = texture(unseen, (metre - unseen_corner) / vec2(textureSize(unseen, 0))).r;
+	vec3 cover = texture(roof, metre / roof_metres).rgb * roof_light;
+	// The line is where a room ends, so its walls stay in view.
+	memory = mix(memory, cover, smoothstep(0.35, 0.5, hidden)) * memory_brightness;
+
+	// What is out of sight is also behind the fog, wherever it is.
+	memory = mix(memory, fog_colour * memory_brightness, fog * 0.92);
 	now = mix(now, fog_colour, fog * smoothstep(0.0, sight_range, distance_here));
 	COLOR = vec4(mix(memory, now, seen), 1.0);
 }

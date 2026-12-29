@@ -1,0 +1,10 @@
+[
+  {
+    "id": "npc.main.strand",
+    "name_key": "strand.name",
+    "essential": true,
+    "barks": [
+      "strand.bark_1"
+    ]
+  }
+]

@@ -1,0 +1,1256 @@
+[
+  {
+    "id": "dialogue.companions.teo_date",
+    "npc": "npc.companions.teo",
+    "mode": "topic",
+    "topic_key": "aftermath.say.date",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.teo",
+        "state": "home"
+      },
+      {
+        "if": "cauterize",
+        "known": true
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.teo.date",
+        "not": true
+      }
+    ],
+    "priority": 4,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.teo.date"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.teo.date_1"
+          },
+          {
+            "text_key": "aftermath.teo.date_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.teo_wren",
+    "npc": "npc.companions.teo",
+    "mode": "topic",
+    "topic_key": "aftermath.say.wren",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.teo",
+        "state": "home"
+      },
+      {
+        "if": "flag",
+        "flag": "main.knows_wren"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.teo.wren",
+        "not": true
+      }
+    ],
+    "priority": 3,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.teo.wren"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.teo.wren_1"
+          },
+          {
+            "text_key": "aftermath.teo.wren_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.teo_other",
+    "npc": "npc.companions.teo",
+    "mode": "topic",
+    "topic_key": "aftermath.say.with_thole",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.teo",
+        "state": "home"
+      },
+      {
+        "if": "companion",
+        "npc": "npc.companions.thole",
+        "state": "with_us"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.teo.other",
+        "not": true
+      }
+    ],
+    "priority": 2,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.teo.other"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.teo.other_1"
+          },
+          {
+            "text_key": "aftermath.teo.other_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.teo_route",
+    "npc": "npc.companions.teo",
+    "mode": "topic",
+    "topic_key": "aftermath.say.route",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.teo",
+        "state": "home"
+      },
+      {
+        "if": "any_route",
+        "state": "chosen"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.teo.route",
+        "not": true
+      }
+    ],
+    "priority": 5,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.teo.route"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.teo.route_1"
+          },
+          {
+            "text_key": "aftermath.teo.route_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.thole_date",
+    "npc": "npc.companions.thole",
+    "mode": "topic",
+    "topic_key": "aftermath.say.date",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.thole",
+        "state": "home"
+      },
+      {
+        "if": "cauterize",
+        "known": true
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.thole.date",
+        "not": true
+      }
+    ],
+    "priority": 4,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.thole.date"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.thole.date_1"
+          },
+          {
+            "text_key": "aftermath.thole.date_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.thole_wren",
+    "npc": "npc.companions.thole",
+    "mode": "topic",
+    "topic_key": "aftermath.say.wren",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.thole",
+        "state": "home"
+      },
+      {
+        "if": "flag",
+        "flag": "main.knows_wren"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.thole.wren",
+        "not": true
+      }
+    ],
+    "priority": 3,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.thole.wren"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.thole.wren_1"
+          },
+          {
+            "text_key": "aftermath.thole.wren_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.thole_other",
+    "npc": "npc.companions.thole",
+    "mode": "topic",
+    "topic_key": "aftermath.say.with_teo",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.thole",
+        "state": "home"
+      },
+      {
+        "if": "companion",
+        "npc": "npc.companions.teo",
+        "state": "with_us"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.thole.other",
+        "not": true
+      }
+    ],
+    "priority": 2,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.thole.other"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.thole.other_1"
+          },
+          {
+            "text_key": "aftermath.thole.other_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.thole_route",
+    "npc": "npc.companions.thole",
+    "mode": "topic",
+    "topic_key": "aftermath.say.route",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.thole",
+        "state": "home"
+      },
+      {
+        "if": "any_route",
+        "state": "chosen"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.thole.route",
+        "not": true
+      }
+    ],
+    "priority": 5,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.thole.route"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.thole.route_1"
+          },
+          {
+            "text_key": "aftermath.thole.route_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.dahl_date",
+    "npc": "npc.companions.dahl",
+    "mode": "topic",
+    "topic_key": "aftermath.say.date",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.dahl",
+        "state": "home"
+      },
+      {
+        "if": "cauterize",
+        "known": true
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.dahl.date",
+        "not": true
+      }
+    ],
+    "priority": 4,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.dahl.date"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.dahl.date_1"
+          },
+          {
+            "text_key": "aftermath.dahl.date_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.dahl_wren",
+    "npc": "npc.companions.dahl",
+    "mode": "topic",
+    "topic_key": "aftermath.say.wren",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.dahl",
+        "state": "home"
+      },
+      {
+        "if": "flag",
+        "flag": "main.knows_wren"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.dahl.wren",
+        "not": true
+      }
+    ],
+    "priority": 3,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.dahl.wren"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.dahl.wren_1"
+          },
+          {
+            "text_key": "aftermath.dahl.wren_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.dahl_other",
+    "npc": "npc.companions.dahl",
+    "mode": "topic",
+    "topic_key": "aftermath.say.with_rusk",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.dahl",
+        "state": "home"
+      },
+      {
+        "if": "companion",
+        "npc": "npc.companions.rusk",
+        "state": "with_us"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.dahl.other",
+        "not": true
+      }
+    ],
+    "priority": 2,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.dahl.other"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.dahl.other_1"
+          },
+          {
+            "text_key": "aftermath.dahl.other_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.dahl_route",
+    "npc": "npc.companions.dahl",
+    "mode": "topic",
+    "topic_key": "aftermath.say.route",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.dahl",
+        "state": "home"
+      },
+      {
+        "if": "any_route",
+        "state": "chosen"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.dahl.route",
+        "not": true
+      }
+    ],
+    "priority": 5,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.dahl.route"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.dahl.route_1"
+          },
+          {
+            "text_key": "aftermath.dahl.route_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.rusk_date",
+    "npc": "npc.companions.rusk",
+    "mode": "topic",
+    "topic_key": "aftermath.say.date",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.rusk",
+        "state": "home"
+      },
+      {
+        "if": "cauterize",
+        "known": true
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.rusk.date",
+        "not": true
+      }
+    ],
+    "priority": 4,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.rusk.date"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.rusk.date_1"
+          },
+          {
+            "text_key": "aftermath.rusk.date_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.rusk_wren",
+    "npc": "npc.companions.rusk",
+    "mode": "topic",
+    "topic_key": "aftermath.say.wren",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.rusk",
+        "state": "home"
+      },
+      {
+        "if": "flag",
+        "flag": "main.knows_wren"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.rusk.wren",
+        "not": true
+      }
+    ],
+    "priority": 3,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.rusk.wren"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.rusk.wren_1"
+          },
+          {
+            "text_key": "aftermath.rusk.wren_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.rusk_other",
+    "npc": "npc.companions.rusk",
+    "mode": "topic",
+    "topic_key": "aftermath.say.with_dahl",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.rusk",
+        "state": "home"
+      },
+      {
+        "if": "companion",
+        "npc": "npc.companions.dahl",
+        "state": "with_us"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.rusk.other",
+        "not": true
+      }
+    ],
+    "priority": 2,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.rusk.other"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.rusk.other_1"
+          },
+          {
+            "text_key": "aftermath.rusk.other_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.rusk_route",
+    "npc": "npc.companions.rusk",
+    "mode": "topic",
+    "topic_key": "aftermath.say.route",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.rusk",
+        "state": "home"
+      },
+      {
+        "if": "any_route",
+        "state": "chosen"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.rusk.route",
+        "not": true
+      }
+    ],
+    "priority": 5,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.rusk.route"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.rusk.route_1"
+          },
+          {
+            "text_key": "aftermath.rusk.route_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.imani_date",
+    "npc": "npc.companions.imani",
+    "mode": "topic",
+    "topic_key": "aftermath.say.date",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.imani",
+        "state": "home"
+      },
+      {
+        "if": "cauterize",
+        "known": true
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.imani.date",
+        "not": true
+      }
+    ],
+    "priority": 4,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.imani.date"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.imani.date_1"
+          },
+          {
+            "text_key": "aftermath.imani.date_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.imani_wren",
+    "npc": "npc.companions.imani",
+    "mode": "topic",
+    "topic_key": "aftermath.say.wren",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.imani",
+        "state": "home"
+      },
+      {
+        "if": "flag",
+        "flag": "main.knows_wren"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.imani.wren",
+        "not": true
+      }
+    ],
+    "priority": 3,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.imani.wren"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.imani.wren_1"
+          },
+          {
+            "text_key": "aftermath.imani.wren_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.imani_other",
+    "npc": "npc.companions.imani",
+    "mode": "topic",
+    "topic_key": "aftermath.say.with_kit",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.imani",
+        "state": "home"
+      },
+      {
+        "if": "companion",
+        "npc": "npc.companions.kit",
+        "state": "with_us"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.imani.other",
+        "not": true
+      }
+    ],
+    "priority": 2,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.imani.other"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.imani.other_1"
+          },
+          {
+            "text_key": "aftermath.imani.other_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.imani_route",
+    "npc": "npc.companions.imani",
+    "mode": "topic",
+    "topic_key": "aftermath.say.route",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.imani",
+        "state": "home"
+      },
+      {
+        "if": "any_route",
+        "state": "chosen"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.imani.route",
+        "not": true
+      }
+    ],
+    "priority": 5,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.imani.route"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.imani.route_1"
+          },
+          {
+            "text_key": "aftermath.imani.route_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.kit_date",
+    "npc": "npc.companions.kit",
+    "mode": "topic",
+    "topic_key": "aftermath.say.date",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.kit",
+        "state": "home"
+      },
+      {
+        "if": "cauterize",
+        "known": true
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.kit.date",
+        "not": true
+      }
+    ],
+    "priority": 4,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.kit.date"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.kit.date_1"
+          },
+          {
+            "text_key": "aftermath.kit.date_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.kit_wren",
+    "npc": "npc.companions.kit",
+    "mode": "topic",
+    "topic_key": "aftermath.say.wren",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.kit",
+        "state": "home"
+      },
+      {
+        "if": "flag",
+        "flag": "main.knows_wren"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.kit.wren",
+        "not": true
+      }
+    ],
+    "priority": 3,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.kit.wren"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.kit.wren_1"
+          },
+          {
+            "text_key": "aftermath.kit.wren_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.kit_other",
+    "npc": "npc.companions.kit",
+    "mode": "topic",
+    "topic_key": "aftermath.say.with_imani",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.kit",
+        "state": "home"
+      },
+      {
+        "if": "companion",
+        "npc": "npc.companions.imani",
+        "state": "with_us"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.kit.other",
+        "not": true
+      }
+    ],
+    "priority": 2,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.kit.other"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.kit.other_1"
+          },
+          {
+            "text_key": "aftermath.kit.other_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.kit_route",
+    "npc": "npc.companions.kit",
+    "mode": "topic",
+    "topic_key": "aftermath.say.route",
+    "when": [
+      {
+        "if": "companion",
+        "npc": "npc.companions.kit",
+        "state": "home"
+      },
+      {
+        "if": "any_route",
+        "state": "chosen"
+      },
+      {
+        "if": "flag",
+        "flag": "aftermath.kit.route",
+        "not": true
+      }
+    ],
+    "priority": 5,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "aftermath.kit.route"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "aftermath.kit.route_1"
+          },
+          {
+            "text_key": "aftermath.kit.route_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

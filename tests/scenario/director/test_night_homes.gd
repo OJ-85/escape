@@ -88,3 +88,35 @@ func test_a_shut_inner_door_does_not_hold_till_dawn() -> void:
 				return true
 		return false
 	assert_true(await _bot.wait_until(is_reached, REACH_SECONDS), "they get to the player")
+
+
+## Someone who waits on a roof is hunted: by a climbing Sprinter first, by a Nightjar later.
+func test_a_roof_is_no_shelter() -> void:
+	Content.tuning(&"director").override("roof.hunter_after_s", 5.0)
+	for day: int in [3, 7]:
+		await _open(&"region.millrace")
+		var player: PlayerController = _bot.player as PlayerController
+		var top: MapMarker = null
+		for location: MapLocation in _homes():
+			for marker: MapMarker in location.markers(&"link"):
+				if marker.level == Layers.Level.ROOF and marker.text("kind") != "zipline":
+					top = marker
+		WorldStreamer.current(get_tree()).load_now(top.global_position())
+		player.place(top.global_position(), Layers.Level.ROOF)
+		GameClock.set_time(day, 23.1)
+		GameClock.running = false
+		var director: NightDirector = NightDirector.current(get_tree())
+		director.begin_night(NightPlan.new())
+		var hits: Array[StringName] = []
+		var note: Callable = func(attacker: Node, _kind: StringName) -> void:
+			var infected: Infected = attacker as Infected
+			if infected != null and infected.perception.target == player:
+				if LevelBody.level_of(infected) == Layers.Level.ROOF:
+					hits.append(infected.def.id)
+		Events.combat.attack_started.connect(note)
+		await _bot.wait_until(func() -> bool: return not hits.is_empty(), 60.0)
+		Events.combat.attack_started.disconnect(note)
+		assert_has(hits, director.roof_watch.hunter_on(day), "on day %d" % day)
+		GameFlow.change_to(GameFlow.State.LOADING)
+		GameFlow.change_to(GameFlow.State.MENU)
+	Content.tuning(&"director").clear_overrides()

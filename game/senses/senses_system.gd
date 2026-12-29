@@ -24,7 +24,9 @@ var sight_scale: float = 1.0
 var _creature_radius: float = 0.0
 var _modifiers: Dictionary[StringName, float] = {}
 var _lighting: LightingSystem = null
+var _shadows: CreatureShadows = CreatureShadows.new()
 var _overlay: SightOverlay = SightOverlay.new()
+var _unseen: UnseenMask = UnseenMask.new()
 var _last_position: Vector2 = Vector2.INF
 var _next_sensor: int = 0
 ## Where from, which way, how far and on which level the rays were last cast.
@@ -52,6 +54,7 @@ static func score(exposure: float, speed_mps: float, scale_by: float = 1.0) -> f
 func _ready() -> void:
 	_lighting = LightingSystem.current(get_tree())
 	add_child(_overlay)
+	add_child(_shadows)
 	_overlay.hide()
 	# After movement in the physics step, and after the lighting in the frame.
 	process_physics_priority = 100
@@ -72,7 +75,9 @@ func _process(delta: float) -> void:
 	var player: Node2D = _player()
 	var presented: bool = _lighting.presented and player != null
 	_overlay.visible = presented and not field.cone_rays.is_empty()
+	_shadows.visible = presented
 	if presented:
+		_shadows.cast(TorchLight.of(player), field.level)
 		_overlay.fill_screen()
 		_show_creatures(delta)
 	elif _was_presented:
@@ -159,7 +164,8 @@ func _look(player: Node2D) -> void:
 		field.cast(self)
 		_last_cast = view
 		_since_cast = 0
-	_overlay.show_field(field, _lighting.fog, _lighting.ambient(field.level))
+		_unseen.look(self, field)
+	_overlay.show_field(field, _unseen, _lighting)
 
 
 func _score_player(player: Node2D, delta: float) -> void:

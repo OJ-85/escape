@@ -8,11 +8,11 @@
     "stages": [
       {
         "id": "hale",
-        "objectives": [{"id": "hale", "type": "talk", "text_key": "main.line.hale", "npc": "npc.main.hale"}]
+        "objectives": [{"id": "hale", "type": "talk", "text_key": "main.line.hale", "at": "location.buffer.treeline", "npc": "npc.main.hale"}]
       },
       {
         "id": "reyes",
-        "objectives": [{"id": "reyes", "type": "talk", "text_key": "main.line.reyes", "npc": "npc.main.reyes"}]
+        "objectives": [{"id": "reyes", "type": "talk", "text_key": "main.line.reyes", "at": "location.buffer.burnt_post", "npc": "npc.main.reyes"}]
       }
     ]
   },
@@ -21,18 +21,19 @@
     "on_complete": [
       {"do": "radio", "dialogue": "dialogue.main.beacon_off"},
       {"do": "experience", "tree": "wits", "amount": 100},
-      {"do": "start_quest", "quest": "quest.main.way_out"}
+      {"do": "start_quest", "quest": "quest.main.way_out"},
+      {"do": "start_quest", "quest": "quest.main.telephone"}
     ],
     "stages": [
       {
         "id": "meet",
-        "objectives": [{"id": "face", "type": "talk", "text_key": "main.wren.face", "npc": "npc.main.wren"}]
+        "objectives": [{"id": "face", "type": "talk", "text_key": "main.wren.face", "at": "location.buffer.relay_station", "npc": "npc.main.wren"}]
       },
       {
         "id": "beacon", "on_done": [{"do": "delay_cauterize", "action": "main.beacon", "days": 2}],
         "objectives": [
           {
-            "id": "beacon", "type": "interact", "text_key": "main.wren.beacon",
+            "id": "beacon", "type": "interact", "text_key": "main.wren.beacon", "at": "location.buffer.relay_station",
             "place": "buffer.relay.beacon"
           }
         ]
@@ -48,7 +49,7 @@
         "id": "plan",
         "objectives": [
           {
-            "id": "choose", "type": "meet", "text_key": "main.way_out.choose",
+            "id": "choose", "type": "meet", "text_key": "main.way_out.choose", "at": "home",
             "when": [{"if": "any_route", "state": "chosen"}]
           }
         ]
@@ -57,7 +58,7 @@
         "id": "ready", "on_done": [{"do": "radio", "dialogue": "dialogue.main.ready"}],
         "objectives": [
           {
-            "id": "gather", "type": "meet", "text_key": "main.way_out.gather",
+            "id": "gather", "type": "meet", "text_key": "main.way_out.gather", "at": "anywhere",
             "when": [{"if": "any_route", "state": "ready"}]
           }
         ]
@@ -66,7 +67,7 @@
         "id": "go",
         "objectives": [
           {
-            "id": "go", "type": "meet", "text_key": "main.way_out.go",
+            "id": "go", "type": "meet", "text_key": "main.way_out.go", "at": "home",
             "when": [{"if": "any_route", "state": "underway"}]
           }
         ]

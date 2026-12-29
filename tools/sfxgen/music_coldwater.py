@@ -8,7 +8,8 @@ import numpy as np
 from band import (
     Rng, Score, anvil, chords, cluster, crowd, fiddle, kick, n, picked, reed, swells, tom,
 )
-from synth import crackle, drive, filtered, noise, decay, space, struck
+from synth import crackle, drive, filtered, noise, decay, struck
+from wide import hall
 
 SECONDS = 96.0
 BEAT = 2.0 / 3.0
@@ -48,7 +49,7 @@ def explore(rng: Rng) -> np.ndarray:
             score.add(start * BEAT, 0.16, reed(rng, n(name), length * BEAT + 0.3, 2000))
         else:
             score.add(start * BEAT, 0.2, fiddle(rng, n(name), length * BEAT + 0.15))
-    return space(rng, score.sound, 1.2, 0.36)
+    return hall(rng, score.sound, 1.2, 0.36)
 
 
 def tension(rng: Rng) -> np.ndarray:
@@ -71,7 +72,7 @@ def tension(rng: Rng) -> np.ndarray:
             wood = filtered(struck(0.4, 210, [1, 1.7, 2.6], 0.03), 0, 1800)
             score.add(bar * BAR + BEAT, 0.15, wood)
             score.add(bar * BAR + 2 * BEAT, 0.1, wood)
-    return space(rng, score.sound, 1.2, 0.4)
+    return hall(rng, score.sound, 1.2, 0.4)
 
 
 def chase(rng: Rng) -> np.ndarray:
@@ -95,7 +96,7 @@ def chase(rng: Rng) -> np.ndarray:
         if bar >= 16 and place in (0, 3, 6):
             for step in (12, 15, 19) if bar // 4 % 3 else (12, 16, 19):
                 score.add(at, 0.1, score.once(reed, rng, root + step, 0.3, 2600))
-    return space(rng, drive(score.sound, 1.5), 0.3, 0.15)
+    return hall(rng, drive(score.sound, 1.5), 0.3, 0.15)
 
 
 def siege(rng: Rng) -> np.ndarray:
@@ -114,7 +115,7 @@ def siege(rng: Rng) -> np.ndarray:
         for octave, gain in ((-24, 0.42), (-12, 0.3), (0, 0.1 if start < 96 else 0.22)):
             score.add(start * BEAT, gain, crowd(rng, n(name) + octave, length * BEAT + 0.9, "a" if start >= 96 else "o"))
     embers = 0.04 * crackle(rng, SECONDS, 5, 0.003)
-    return space(rng, score.sound + embers, 1.4, 0.36)
+    return hall(rng, score.sound + embers, 1.4, 0.36)
 
 
 SUITES = {"coldwater": {"explore": explore, "tension": tension, "chase": chase, "siege": siege}}

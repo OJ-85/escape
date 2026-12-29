@@ -1,0 +1,21 @@
+[
+  {
+    "id": "side_spot.strand_telephone",
+    "location": "location.buffer.relay_station",
+    "cell": [
+      17,
+      9
+    ],
+    "prop": "sprite.world.nightstand",
+    "use_key": "strand.telephone.use",
+    "dialogue": "dialogue.main.strand_call",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.main.telephone",
+        "stage": "answer"
+      }
+    ],
+    "hold": 0.5
+  }
+]

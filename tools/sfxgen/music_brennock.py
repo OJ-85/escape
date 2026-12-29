@@ -9,7 +9,8 @@ from band import (
     Rng, Score, bass, brass, chords, cluster, crowd, hat, keys, kick, muted, n, siren, snare, swells, tom,
 )
 from music import pad
-from synth import drive, space
+from synth import drive
+from wide import hall
 
 SECONDS = 96.0
 BEAT = 0.6
@@ -42,7 +43,7 @@ def explore(rng: Rng) -> np.ndarray:
             score.add(start + rng.uniform(0, 0.05), 0.2, keys(pitch, 5.0, 1.0))
     for beat, length, name in TRUMPET:
         score.add(beat * BEAT, 0.17, muted(rng, n(name), length * BEAT))
-    return space(rng, score.sound, 1.1, 0.42)
+    return hall(rng, score.sound, 1.1, 0.42)
 
 
 def tension(rng: Rng) -> np.ndarray:
@@ -61,7 +62,7 @@ def tension(rng: Rng) -> np.ndarray:
         if index % 2:
             score.add(index * CHORD + 4 * BEAT, 0.09, muted(rng, chord[-1] + 13, 6 * BEAT))
         score.add(index * CHORD, 0.2, keys(chord[0] + 12, 6, 3.0))
-    return space(rng, score.sound, 1.0, 0.38)
+    return hall(rng, score.sound, 1.0, 0.38)
 
 
 def chase(rng: Rng) -> np.ndarray:
@@ -89,7 +90,7 @@ def chase(rng: Rng) -> np.ndarray:
             for beat in (0, 1.5) if bar % 4 else (0, 0.75, 1.5):
                 for pitch in CHORDS[bar // 4][2:]:
                     score.add((bar * 4 + beat) * BEAT, 0.13, score.once(brass, pitch, 0.32, 1900))
-    return space(rng, drive(score.sound, 1.7), 0.25, 0.13)
+    return hall(rng, drive(score.sound, 1.7), 0.25, 0.13)
 
 
 def low_note(pitch: float) -> np.ndarray:
@@ -114,7 +115,7 @@ def siege(rng: Rng) -> np.ndarray:
             # The alarm of a car that somebody ran into.
             score.add(start + 4 * BEAT, 0.05, siren(n("B4"), n("F5"), 1.2))
             score.add(start + 6 * BEAT, 0.05, siren(n("B4"), n("F5"), 1.2))
-    return space(rng, score.sound, 0.8, 0.28)
+    return hall(rng, score.sound, 0.8, 0.28)
 
 
 SUITES = {"brennock": {"explore": explore, "tension": tension, "chase": chase, "siege": siege}}

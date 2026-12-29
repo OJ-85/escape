@@ -56,7 +56,31 @@ Together that is six days. Harder modes allow fewer in all. With the open clock 
 | `main.knows_wren` | the player knows that Wren is an officer |
 | `main.wren_ally`, `main.wren_speaks`, `main.wren_unforgiven` | how the talk with Wren ended. `wren_speaks` comes with `wren_ally`. |
 
+| `act1.wren_promised`, `act1.wren_refused` | what the player answered at the board in Act 1 |
+| `strand.refused` | the player turned down the seat, or hung up. Taking it ends the run. |
+| `strand.sayre_confessed`, `strand.sayre_turned`, `strand.sayre_exposed` | what became of Sayre's letters |
+
 Use the `*_lead` flags in `known_when` of a route. Every answer to Wren in person also sets `act1.wren_trust`, so nobody is shut out of the Signal route.
+
+## What the decisions lead to
+
+Every decision is heard of again before the end, and has a page in `content/endings/epilogue_people.json`. `test_consequences.gd` keeps it that way, so add a new decision there.
+
+| Decision | Later |
+| --- | --- |
+| Osei tells the terminal | They practice the walk to the subway. Josie calls, Osei talks of it. |
+| Osei keeps it quiet | It comes out after the campus (`main.terminal_found_out`), and Osei says what she thinks. |
+| Solvay sends the reading | Trucks take him from the hall once the player has left Coldwater (`main.solvay_taken`). Aurel tells of it. |
+| Solvay stays hidden | They search the wrong house, and he carries water. |
+| Reyes speaks up, or looks away | Strand's order about rumors is met in two ways. |
+| Wren is not forgiven | Wren keeps to the matter from then on. |
+| The list goes to Sorrel | He reads it on the air (`buffer.list_aired`), and a guard of Post Kestrel is gone. |
+| The list goes to Amsel | An inquiry, led by Strand. |
+| The Deep Choir is silenced | Aurel speaks of it, and greets the player in another way. |
+
+## Deputy Director Strand
+
+`npc.main.strand` is only a voice. She speaks on the utility band the first night after the fuel train or the tape, and has orders for her officers after that. When the beacon goes dark, a telephone rings in Wren's room (`quest.main.telephone`, `side_spot.strand_telephone`). She offers one seat for the evidence. Saying yes twice leads to `ending.seat`, which is remembered but is no escape. Whoever refuses learns that Sayre writes to her, and can make him confess, tell Osei, or let him write lies. The lies remove Lieutenant Drost from Checkpoint 9. Sayre makes papers whatever happens, so the Paper route stays open.
 
 ## The condition `any_route`
 

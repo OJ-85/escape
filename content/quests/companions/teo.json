@@ -23,6 +23,7 @@
             "id": "free",
             "type": "meet",
             "text_key": "companions.teo.free",
+            "at": "location.millrace.strip_mall",
             "when": [{"if": "companion", "npc": "npc.companions.teo", "state": "with_us"}]
           }
         ]
@@ -34,6 +35,7 @@
             "id": "home",
             "type": "meet",
             "text_key": "companions.teo.bring_home",
+            "at": "home",
             "when": [{"if": "companion", "npc": "npc.companions.teo", "state": "safe"}]
           }
         ]

@@ -12,6 +12,7 @@ func map_setup(marker: MapMarker) -> void:
 	var shade: InteriorShade = get_node("Shade") as InteriorShade
 	shade.size = size
 	shade.position = middle
+	shade.id = SeenRooms.id_of(marker.save_id, marker.text("size"))
 	shade.daylight = marker.props.get("daylight", shade.daylight) as float
 	var echo: AudioReverbZone = get_node("Echo") as AudioReverbZone
 	echo.size = size

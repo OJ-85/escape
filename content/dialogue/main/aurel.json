@@ -51,7 +51,7 @@
     "id": "dialogue.main.aurel", "npc": "npc.main.aurel", "start": [{"to": "hub"}],
     "nodes": [
       {
-        "id": "hub", "topics": true, "lines": [{"text_key": "main.aurel.hub_1"}],
+        "id": "hub", "topics": true, "lines": [{"text_key": "main.aurel.hub_1", "when": [{"if": "den_cleared", "den": "den.coldwater.mine", "not": true}]}, {"text_key": "aftermath.aurel.hub_quiet", "when": [{"if": "den_cleared", "den": "den.coldwater.mine"}]}],
         "choices": [
           {"text_key": "main.aurel.hub_c1", "to": "stay"},
           {"text_key": "main.aurel.hub_c2", "to": "coming", "once": true},

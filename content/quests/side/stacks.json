@@ -17,6 +17,7 @@
             "id": "lamp",
             "type": "meet",
             "text_key": "side.crane_man.lamp_lamp",
+            "at": "location.stacks.pilot_house",
             "when": [{"if": "flag", "flag": "side.crane_man.lamp"}]
           }
         ]
@@ -29,6 +30,7 @@
             "id": "told",
             "type": "meet",
             "text_key": "side.crane_man.tell_told",
+            "at": "location.stacks.container_port",
             "when": [{"if": "flag", "flag": "side.crane_man.told"}]
           }
         ]
@@ -52,6 +54,7 @@
             "id": "learned",
             "type": "meet",
             "text_key": "side.lot_88.read_learned",
+            "at": "location.stacks.campus",
             "when": [{"if": "flag", "flag": "side.lot_88.learned"}]
           }
         ]
@@ -64,6 +67,7 @@
             "id": "settled",
             "type": "meet",
             "text_key": "side.lot_88.decide_settled",
+            "at": "location.stacks.cold_store",
             "when": [{"if": "flag", "flag": "side.lot_88.settled"}]
           }
         ]
@@ -84,6 +88,7 @@
             "id": "yard",
             "type": "meet",
             "text_key": "side.chalk_marks.first_yard",
+            "at": "location.stacks.rail_yard",
             "when": [{"if": "flag", "flag": "side.chalk_marks.yard"}]
           }
         ]
@@ -96,6 +101,7 @@
             "id": "silos",
             "type": "meet",
             "text_key": "side.chalk_marks.second_silos",
+            "at": "location.stacks.grain_silos",
             "when": [{"if": "flag", "flag": "side.chalk_marks.silos"}]
           }
         ]
@@ -108,6 +114,7 @@
             "id": "cache",
             "type": "meet",
             "text_key": "side.chalk_marks.third_cache",
+            "at": "location.stacks.rail_tunnel",
             "when": [{"if": "flag", "flag": "side.chalk_marks.cache"}]
           }
         ]
@@ -132,6 +139,7 @@
             "id": "parts",
             "type": "meet",
             "text_key": "side.one_street.parts_parts",
+            "at": "location.stacks.substation",
             "when": [{"if": "flag", "flag": "side.one_street.parts"}]
           }
         ]
@@ -144,6 +152,7 @@
             "id": "thrown",
             "type": "meet",
             "text_key": "side.one_street.switch_thrown",
+            "at": "location.stacks.ferry_dock",
             "when": [{"if": "flag", "flag": "side.one_street.thrown"}]
           }
         ]
@@ -156,6 +165,7 @@
             "id": "seen",
             "type": "meet",
             "text_key": "side.one_street.see_seen",
+            "at": "location.stacks.substation",
             "when": [{"if": "flag", "flag": "side.one_street.seen"}]
           }
         ]

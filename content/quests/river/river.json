@@ -20,6 +20,7 @@
             "id": "brandt",
             "type": "talk",
             "text_key": "river.seat.ask",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.main.brandt"
           }
         ]
@@ -31,6 +32,7 @@
             "id": "trust",
             "type": "meet",
             "text_key": "river.seat.trust",
+            "at": "location.stacks.ferry_dock",
             "when": [
               {
                 "if": "standing",
@@ -48,6 +50,7 @@
             "id": "deal",
             "type": "meet",
             "text_key": "river.seat.deal",
+            "at": "location.stacks.ferry_dock",
             "when": [
               {
                 "if": "flag",
@@ -86,6 +89,7 @@
             "id": "magda",
             "type": "talk",
             "text_key": "river.engine.ask",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.main.kowal"
           }
         ]
@@ -97,6 +101,7 @@
             "id": "scrap",
             "type": "deliver",
             "text_key": "river.engine.scrap",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.main.kowal",
             "item": "item.scrap",
             "count": 6
@@ -105,6 +110,7 @@
             "id": "electronics",
             "type": "deliver",
             "text_key": "river.engine.electronics",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.main.kowal",
             "item": "item.electronics",
             "count": 2
@@ -113,6 +119,7 @@
             "id": "tape",
             "type": "deliver",
             "text_key": "river.engine.tape",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.main.kowal",
             "item": "item.tape",
             "count": 2
@@ -126,6 +133,7 @@
             "id": "fit",
             "type": "interact",
             "text_key": "river.engine.fit",
+            "at": "location.stacks.ferry_dock",
             "place": "stacks.dock.boat"
           }
         ]
@@ -156,6 +164,7 @@
             "id": "board",
             "type": "interact",
             "text_key": "river.trial.board",
+            "at": "location.stacks.ferry_dock",
             "place": "stacks.dock.boat"
           }
         ],
@@ -184,6 +193,7 @@
             "id": "round",
             "type": "meet",
             "text_key": "river.trial.round",
+            "at": "location.stacks.ferry_dock",
             "when": [
               {
                 "if": "flag",
@@ -195,6 +205,7 @@
             "id": "lost",
             "type": "meet",
             "text_key": "river.trial.lost",
+            "at": "location.stacks.ferry_dock",
             "when": [
               {
                 "if": "flag",
@@ -233,6 +244,7 @@
             "id": "magda",
             "type": "talk",
             "text_key": "river.trial.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.main.kowal"
           }
         ]
@@ -259,6 +271,7 @@
             "id": "tam",
             "type": "talk",
             "text_key": "river.dark.ask",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.tam"
           }
         ]
@@ -288,6 +301,7 @@
             "id": "wire",
             "type": "interact",
             "text_key": "river.lights.wire",
+            "at": "location.buffer.river_boom",
             "place": "buffer.river.winch"
           }
         ]
@@ -342,6 +356,7 @@
             "id": "night",
             "type": "meet",
             "text_key": "river.finale.night",
+            "at": "location.stacks.ferry_dock",
             "when": [
               {
                 "if": "phase",
@@ -359,6 +374,7 @@
             "id": "board",
             "type": "interact",
             "text_key": "river.finale.board",
+            "at": "location.stacks.ferry_dock",
             "place": "stacks.dock.boat",
             "on_done": [
               {
@@ -376,6 +392,7 @@
             "id": "dawn",
             "type": "meet",
             "text_key": "river.finale.dawn",
+            "at": "anywhere",
             "when": [
               {
                 "if": "phase",
@@ -408,6 +425,7 @@
             "id": "out",
             "type": "meet",
             "text_key": "river.finale.run",
+            "at": "location.buffer.river_boom",
             "when": [
               {
                 "if": "flag",

@@ -25,6 +25,9 @@ var _plan: RegionPlan = null
 var _record: WorldMapRecord = null
 var _player_cell: Vector2 = -Vector2.ONE
 var _sheet: WorldMapSheet = null
+var _goals: Array[WorldMapGoals.Goal] = []
+var _homes: Array[Vector2] = []
+var _dens: Dictionary[StringName, bool] = {}
 var _marks: Control = Control.new()
 var _tuning: TuningTable = Content.tuning(&"worldmap")
 var _pressed_at: Vector2 = Vector2.INF
@@ -62,6 +65,9 @@ func _ready() -> void:
 	if not is_usable:
 		focus_mode = Control.FOCUS_NONE
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_homes = WorldMapGoals.homes(HideoutSystem.current(get_tree()), _plan)
+	_goals = WorldMapGoals.of(QuestLog.current(get_tree()), _plan, _homes)
+	_dens = WorldMapGoals.dens(DenSystem.current(get_tree()), _plan)
 	_place()
 
 
@@ -192,10 +198,14 @@ func _draw_marks() -> void:
 		var middle: Vector2 = Rect2(road["area"] as Rect2i).get_center()
 		if road["piece"] in _plan.closed and _record.is_explored(middle):
 			_draw_cross(to_view(middle), 10.0, _colour(&"ink"), 3.0)
+	# Below the names, which have to stay legible.
+	for goal: WorldMapGoals.Goal in _goals:
+		_draw_circle(goal.area, 4.0 if goal.is_followed else 2.0, goal.is_followed)
 	for place: RegionPlace in _plan.places:
 		_draw_name(place)
 	for crossing: Dictionary in _plan.def.crossings:
 		_draw_crossing(crossing)
+	_draw_known()
 	for note: Dictionary in _record.notes:
 		var at: Vector2 = to_view(note["cell"] as Vector2)
 		draw_stamp(_marks, note["stamp"] as StringName, at, STAMP_RADIUS, _colour(&"pencil"))
@@ -208,10 +218,15 @@ func _draw_marks() -> void:
 		_draw_target(size / 2.0)
 
 
-## Landmarks are printed on the map. The player writes in the other places after a visit.
+## Landmarks are printed on the map. The player writes in the other places after a visit, or in
+## pencil when somebody has sent them there.
 func _draw_name(place: RegionPlace) -> void:
 	var is_printed: bool = place.kind == RegionPlace.LANDMARK
-	if not is_printed and not _record.visited.has(place.location_id):
+	var is_visited: bool = _record.visited.has(place.location_id)
+	var is_goal: bool = _goals.any(
+		func(goal: WorldMapGoals.Goal) -> bool: return goal.location_id == place.location_id
+	)
+	if not is_printed and not is_visited and not is_goal:
 		return
 	var area: Rect2 = Rect2(place.area())
 	var at: Vector2 = to_view(Vector2(area.get_center().x, area.position.y)) - Vector2(0, 8)
@@ -226,6 +241,36 @@ func _draw_name(place: RegionPlace) -> void:
 			)
 		else:
 			_write(text, at, &"hand", _colour(&"ink"), true)
+	elif not is_printed:
+		_write(text, at, &"hand", _colour(&"pencil"), true)
+
+
+## Signs for the player's homes and the dens.
+func _draw_known() -> void:
+	var pencil: Color = _colour(&"pencil")
+	for cell: Vector2 in _homes:
+		draw_stamp(_marks, &"safe", to_view(cell), STAMP_RADIUS, _colour(&"ink"))
+		_write(tr(&"worldmap.home"), to_view(cell) + Vector2(0, 40), &"hand", _colour(&"ink"), true)
+	for location_id: StringName in _dens:
+		var area: Rect2 = Rect2(_plan.place(location_id).area())
+		var at: Vector2 = to_view(area.get_center())
+		draw_stamp(_marks, &"danger", at, STAMP_RADIUS, pencil)
+		_write(tr(&"worldmap.den"), at + Vector2(0, 40), &"hand", pencil, true)
+		if _dens[location_id]:
+			_draw_cross(at, STAMP_RADIUS * 1.5, _colour(&"ink"), 3.0)
+
+
+## An oval drawn in one go, whose ends miss each other. A second round marks the followed quest.
+func _draw_circle(area: Rect2, line: float, is_double: bool) -> void:
+	var middle: Vector2 = to_view(area.get_center())
+	var reach_px: Vector2 = (area.size * zoom / 2.0 * 1.25).max(Vector2.ONE * 34.0)
+	var points: PackedVector2Array = []
+	var rounds: float = 2.0 if is_double else 1.0
+	for step: int in int(48 * rounds) + 5:
+		var turn: float = step / 48.0
+		var wobble: float = 1.0 + 0.035 * sin(turn * TAU * 1.5 + 0.6) + 0.03 * turn
+		points.append(middle + Vector2.from_angle(turn * TAU - 2.2) * reach_px * wobble)
+	_marks.draw_polyline(points, Color(_colour(&"pencil"), 0.85), line, true)
 
 
 func _draw_crossing(crossing: Dictionary) -> void:
