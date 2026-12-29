@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/viral/sandbox/viral.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="3"]
+[ext_resource type="Script" path="res://game/viral/viral_air.gd" id="4"]
+
+[node name="ViralSandbox" instance=ExtResource("1")]
+script = ExtResource("2")
+start_hour = 24.0
+kit = Dictionary[StringName, int]({
+&"item.respirator": 1,
+&"item.respirator_filter": 2,
+&"item.suppressant": 3,
+&"item.tainted_rations": 2,
+&"item.bandage": 3,
+&"item.splint": 1,
+&"item.baseball_bat": 1
+})
+
+[node name="DenAir" type="Node2D" parent="."]
+script = ExtResource("4")
+position = Vector2(256, 0)
+size_m = Vector2(6, 5)
+
+[node name="Wall" parent="." instance=ExtResource("3")]
+position = Vector2(-160, -96)
+size = Vector2(16, 128)
