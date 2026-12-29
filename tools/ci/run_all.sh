@@ -63,29 +63,32 @@ stage_unit() { run_gut unit; }
 
 # A fixed frame rate makes headless scenarios run faster than real time and
 # gives the same result on every machine.
-# Split over two runs side by side, because one run no longer fits in the time limit.
+# Split over several runs side by side, because one run does not fit in the time limit.
+# When a part comes near the limit again, raise SCENARIO_PARTS.
+SCENARIO_PARTS=4
 stage_scenario() {
 	if [[ -n "$FEATURE" ]]; then
 		run_gut scenario --fixed-fps 60
 		return
 	fi
-	local halves=("" "") pids=() index=0 failed=0 dir half
+	local parts=() pids=() index=0 failed=0 dir part
 	if compgen -G 'tests/scenario/test_*.gd' >/dev/null; then
 		echo "Move the tests in tests/scenario/ into a folder of their feature, or they do not run." >&2
 		return 1
 	fi
 	for dir in tests/scenario/*/; do
 		find "$dir" -name 'test_*.gd' | grep -q . || continue
-		halves[index % 2]+="${halves[index % 2]:+,}res://${dir%/}"
+		part=$((index % SCENARIO_PARTS))
+		parts[part]="${parts[part]:+${parts[part]},}res://${dir%/}"
 		index=$((index + 1))
 	done
-	for half in 0 1; do
-		run_gut_dirs "scenario_half_$half" "${halves[half]}" --fixed-fps 60 >"$BUILD/scenario_half_$half.out" 2>&1 &
-		pids+=("$!")
+	for part in "${!parts[@]}"; do
+		run_gut_dirs "scenario_part_$part" "${parts[part]}" --fixed-fps 60 >"$BUILD/scenario_part_$part.out" 2>&1 &
+		pids[part]="$!"
 	done
-	for half in 0 1; do
-		wait "${pids[half]}" || failed=1
-		cat "$BUILD/scenario_half_$half.out"
+	for part in "${!parts[@]}"; do
+		wait "${pids[part]}" || failed=1
+		cat "$BUILD/scenario_part_$part.out"
 	done
 	return $failed
 }

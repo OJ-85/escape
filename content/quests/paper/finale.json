@@ -1,0 +1,75 @@
+[
+  {
+    "id": "quest.paper.finale",
+    "title_key": "paper.finale.title",
+    "summary_key": "paper.finale.summary",
+    "auto_start": true,
+    "repeat_after_hours": 0,
+    "requires": [{"if": "route", "route": "route.paper", "state": "underway"}],
+    "fail_when": [{"if": "flag", "flag": "paper.caught"}],
+    "on_start": [
+      {"do": "set_flag", "flag": "paper.caught", "value": false},
+      {"do": "set_flag", "flag": "paper.papers_ok", "value": false},
+      {"do": "set_flag", "flag": "paper.called", "value": false},
+      {"do": "set_flag", "flag": "paper.tested", "value": false},
+      {"do": "set_flag", "flag": "paper.gave_sample", "value": false},
+      {"do": "set_flag", "flag": "paper.nell_held", "value": false},
+      {"do": "paper_kit", "taken": false}
+    ],
+    "on_fail": [{"do": "paper_kit", "taken": true}, {"do": "toast", "text_key": "paper.toast.failed"}],
+    "on_complete": [{"do": "paper_leave_behind"}],
+    "stages": [
+      {
+        "id": "dress",
+        "objectives": [
+          {"id": "dress", "type": "meet", "text_key": "paper.finale.dress", "when": [{"if": "disguised"}]}
+        ]
+      },
+      {
+        "id": "gate",
+        "objectives": [
+          {
+            "id": "gate",
+            "type": "meet",
+            "text_key": "paper.finale.gate",
+            "when": [{"if": "flag", "flag": "paper.papers_ok"}]
+          }
+        ]
+      },
+      {
+        "id": "line",
+        "objectives": [
+          {
+            "id": "line",
+            "type": "meet",
+            "text_key": "paper.finale.line",
+            "when": [{"if": "flag", "flag": "paper.called"}]
+          }
+        ]
+      },
+      {
+        "id": "blood",
+        "objectives": [
+          {
+            "id": "blood",
+            "type": "meet",
+            "text_key": "paper.finale.blood",
+            "when": [{"if": "flag", "flag": "paper.tested"}]
+          }
+        ]
+      },
+      {
+        "id": "out",
+        "objectives": [
+          {
+            "id": "out",
+            "type": "reach",
+            "text_key": "paper.finale.out",
+            "place": "buffer.checkpoint.gate",
+            "radius_m": 2
+          }
+        ]
+      }
+    ]
+  }
+]

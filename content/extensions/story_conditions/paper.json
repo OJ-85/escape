@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {"id": "disguised", "script": "res://game/escape/paper/paper_rules.gd", "params": {"fields": {}}},
+    {"id": "paper_suspected", "script": "res://game/escape/paper/paper_rules.gd", "params": {"fields": {}}},
+    {
+      "id": "paper_blood",
+      "script": "res://game/escape/paper/paper_rules.gd",
+      "params": {"fields": {"give": "one_of:arm|sample|best"}}
+    }
+  ]
+}

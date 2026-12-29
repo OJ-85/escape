@@ -4,6 +4,17 @@ extends RefCounted
 
 func _init() -> void:
 	Debug.register(&"disguise", "disguise [on|off|blow]", "Wear the uniform", _disguise)
+	Debug.register(&"paper", "paper", "Start the last step of the Paper route", _paper)
+
+
+func _paper(_args: PackedStringArray) -> String:
+	var escape: EscapeSystem = EscapeSystem.current(Engine.get_main_loop() as SceneTree)
+	if escape == null:
+		return "There is no world"
+	escape.reveal(&"route.paper")
+	escape.choose(&"route.paper")
+	escape.fill_bag(&"route.paper")
+	return "On the way" if escape.begin(&"route.paper") else "The route is not ready"
 
 
 func _disguise(args: PackedStringArray) -> String:
