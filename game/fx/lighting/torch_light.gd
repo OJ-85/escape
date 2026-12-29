@@ -1,0 +1,65 @@
+class_name TorchLight
+extends WorldLight
+## The player's torch. Plugged into the `player` slot and switched with the `torch` action.
+
+signal switched(is_on: bool)
+
+## Whatever owns the torch as an item can take it away.
+var available: bool = true:
+	set(value):
+		available = value
+		if not value:
+			switch(false)
+
+var _glow: PointLight2D = PointLight2D.new()
+
+
+static func of(entity: Node) -> TorchLight:
+	for light: Node in entity.find_children("*", "PointLight2D", true, false):
+		if light is TorchLight:
+			return light as TorchLight
+	return null
+
+
+func _ready() -> void:
+	var tuning: TuningTable = Content.tuning(&"senses")
+	radius_m = tuning.number("torch.radius_m")
+	cone_degrees = tuning.number("torch.cone_degrees")
+	edge_degrees = tuning.number("torch.edge_degrees")
+	brightness = tuning.number("torch.brightness")
+	carrier_exposure = tuning.number("torch.carrier_exposure")
+	carrier = Components.entity_of(self)
+	position.x = Units.m(tuning.number("torch.offset_m"))
+	color = Color(1.0, 0.95, 0.84)
+	enabled = false
+	super()
+	_add_glow(tuning)
+
+
+func _physics_process(_delta: float) -> void:
+	if Input.is_action_just_pressed(&"torch"):
+		switch(not enabled)
+
+
+func switch(on: bool) -> void:
+	if on == enabled or (on and not available):
+		return
+	enabled = on
+	_glow.enabled = on
+	switched.emit(on)
+
+
+## Light that spills back on the carrier. Only for the picture: `carrier_exposure` is its
+## counterpart in the rules.
+func _add_glow(tuning: TuningTable) -> void:
+	_glow.texture = LightShape.texture(PI, 0.0)
+	_glow.texture_scale = Units.m(tuning.number("torch.glow_m")) * 2.0 / LightShape.TEXTURE_SIZE
+	_glow.energy = tuning.number("torch.glow")
+	_glow.color = color
+	_glow.position.x = -position.x
+	_glow.enabled = enabled
+	add_child(_glow)
+	LevelBody.follow(
+		self,
+		func(level: Layers.Level) -> void: _glow.range_item_cull_mask = Layers.light_bit(level)
+	)

@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "lighting",
+      "script": "res://game/fx/lighting/lighting_system.gd",
+      "order": 10
+    },
+    {
+      "id": "senses",
+      "script": "res://game/senses/senses_system.gd",
+      "order": 90
+    }
+  ]
+}

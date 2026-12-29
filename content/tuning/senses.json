@@ -1,0 +1,72 @@
+{
+  "sight": {
+    "angle_degrees": 110,
+    "edge_degrees": 6,
+    "range_m": 14,
+    "edge_m": 2,
+    "dark_range_m": 2.5,
+    "near_radius_m": 1.5,
+    "near_edge_m": 0.6,
+    "wall_reveal_m": 0.6,
+    "exposure_dark": 0.15,
+    "exposure_lit": 0.4,
+    "fog_range_scale": 0.35,
+    "rain_range_scale": 0.8,
+    "cone_rays": 384,
+    "near_rays": 96
+  },
+  "memory": {
+    "brightness": 0.4,
+    "colour_kept": 0.1,
+    "creature_fade_seconds": 0.15,
+    "creature_radius_m": 0.35
+  },
+  "exposure": {
+    "sensors_per_tick": 12
+  },
+  "visibility": {
+    "in_darkness": 0.1,
+    "standing_still": 0.7,
+    "full_speed_mps": 4.5,
+    "fog_scale": 0.5,
+    "rain_scale": 0.85
+  },
+  "torch": {
+    "radius_m": 11,
+    "cone_degrees": 64,
+    "edge_degrees": 18,
+    "brightness": 1.1,
+    "carrier_exposure": 0.6,
+    "offset_m": 0.4,
+    "glow_m": 1.6,
+    "glow": 0.4
+  },
+  "lights": {
+    "max_shadows": 12
+  },
+  "ambient": {
+    "below": "#0a0b0f",
+    "fog_scale": 0.75,
+    "rain_scale": 0.8,
+    "dawn": [
+      {"at": 0.0, "colour": "#1a1f2e"},
+      {"at": 0.5, "colour": "#7d6a76"},
+      {"at": 1.0, "colour": "#ffffff"}
+    ],
+    "day": [
+      {"at": 0.0, "colour": "#ffffff"},
+      {"at": 0.85, "colour": "#ffffff"},
+      {"at": 1.0, "colour": "#ffe9cc"}
+    ],
+    "dusk": [
+      {"at": 0.0, "colour": "#ffe9cc"},
+      {"at": 0.5, "colour": "#a0676a"},
+      {"at": 1.0, "colour": "#1a1f2e"}
+    ],
+    "night": [
+      {"at": 0.0, "colour": "#1a1f2e"},
+      {"at": 0.5, "colour": "#161a28"},
+      {"at": 1.0, "colour": "#1a1f2e"}
+    ]
+  }
+}
