@@ -32,8 +32,19 @@ jobs:
             stages: lint import validate unit
           - name: scenario
             stages: scenario
-          - name: golden
+          # tests/golden/_harness/run.sh holds the number of parts and checks that all are here.
+          - name: golden 1
             stages: golden
+            golden_part: 1/4
+          - name: golden 2
+            stages: golden
+            golden_part: 2/4
+          - name: golden 3
+            stages: golden
+            golden_part: 3/4
+          - name: golden 4
+            stages: golden
+            golden_part: 4/4
     name: stages (${{ matrix.name }})
     steps:
       - uses: actions/checkout@v6
@@ -43,6 +54,8 @@ jobs:
           key: tools-${{ hashFiles('tools/get_godot.sh', 'tools/requirements.txt') }}
       - run: make setup
       - run: tools/ci/run_all.sh ${{ matrix.stages }}
+        env:
+          GOLDEN_PART: ${{ matrix.golden_part }}
       - uses: actions/upload-artifact@v6
         if: failure()
         with:

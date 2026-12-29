@@ -47,6 +47,6 @@ A case is `tests/golden/<feature>/<case>.json` with its baseline `<case>.png` be
 
 Only `scene` is required. If the scene's root has a `golden_setup(params: Dictionary)` method, it is called before the frames run. `tolerance` is the share of pixels that may differ.
 
-`make golden-update` writes new baselines. Look at every changed image before committing it. On failure, `build/golden/` holds the actual image and a diff with changed pixels in red. Continuous integration attaches the whole `build/` folder to a failed run.
+`make golden-update` writes new baselines. Look at every changed image before committing it. On failure, `build/golden/` holds a page per part, the actual image and a diff with changed pixels in red. Continuous integration attaches the whole `build/` folder to a failed run.
 
-Scenes must be deterministic: seed all randomness and do not depend on real time. `tests/golden/` is hidden from the Godot importer, so textures for a case belong in the feature's sandbox folder.
+Scenes must be deterministic: seed all randomness and do not depend on real time. The cases are split over several runs, so a picture must not depend on the cases before it. `tests/golden/` is hidden from the Godot importer, so textures for a case belong in the feature's sandbox folder.
