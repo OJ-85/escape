@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/example_feature/example_beacon.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://game/items/item_container.tscn" id="3"]
+
+[node name="Saves" instance=ExtResource("1")]
+clock_running = true
+
+[node name="Lamp" parent="." instance=ExtResource("2")]
+position = Vector2(120, 0)
+
+[node name="Saveable" parent="Lamp"]
+save_id = &"saves.sandbox.lamp"
+
+[node name="Crate" parent="." instance=ExtResource("3")]
+position = Vector2(-120, 0)
+
+[node name="Saveable" parent="Crate"]
+save_id = &"saves.sandbox.crate"
