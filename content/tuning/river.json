@@ -5,7 +5,7 @@
   "line_seconds": 6,
   "current_mps": 0.45,
   "hull_with_repair": 1.25,
-  "ashore": {"health_share": 0.35, "hours": 1},
+  "ashore": {"health_share": 0.35, "hours": 1, "fuel_lost": 2},
   "courses": {
     "night": {"maps": ["narrows", "bend", "boom"], "harmless": false},
     "trial": {"maps": ["backwater"], "harmless": true}
@@ -14,14 +14,40 @@
     "period_days": 3,
     "fog": 0.35,
     "rain": 1.0,
-    "wave_mps": 0.75,
+    "wave_mps": 1.2,
     "wave_seconds": 5,
-    "noise_scale": 0.5
+    "noise_scale": 0.65
+  },
+  "alarm": {
+    "full_seconds": 6,
+    "slow_calm_seconds": 14,
+    "drift_calm_seconds": 6,
+    "bump": 0.1,
+    "over_at": 0.3,
+    "call_m": 150,
+    "craft": 4,
+    "craft_seconds": 10,
+    "craft_ahead_m": 32
+  },
+  "flotsam": {
+    "calm": 16,
+    "storm": 16,
+    "clear_m": 7,
+    "start_m": 22,
+    "things": [
+      {"sprite": "sprite.world.log", "radius_m": 0.8},
+      {"sprite": "sprite.world.pallet", "radius_m": 0.6},
+      {"sprite": "sprite.stacks.fish_crate", "radius_m": 0.6},
+      {"sprite": "sprite.world.barrel_blue", "radius_m": 0.5}
+    ]
   },
   "patrol": {
+    "called_seconds": 1.5,
+    "called_speed": 1.6,
+    "lead_seconds": 5,
     "handling": {
       "slow_mps": 2.4,
-      "full_mps": 5.6,
+      "full_mps": 4.6,
       "acceleration_mps2": 2.2,
       "drift_drag": 0.6,
       "side_drag": 1.8,

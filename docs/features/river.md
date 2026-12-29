@@ -11,13 +11,17 @@
 | `night`: narrows, bend, boom | `river.out` | `river.wrecked` | `river.wrecked` |
 | `trial`: backwater, the hull takes no harm | `river.trialled` | | `river.trial_lost` |
 
-Whoever is wrecked washes up where they set off, hurt and an hour later. A trip that was saved half way begins again at its start.
+Whoever is wrecked washes up where they set off, hurt and an hour later. Two of the packed cans of fuel sink with the boat (`ashore.fuel_lost`). A trip that was saved half way begins again at its start.
 
 ## The night
 
 - **Storm:** one night in every three days, from the seed of the run (`RiverStorms`). Waves push the boat and fog and rain cover it: the engine is heard half as far. All lights are on. It is held through `WeatherSystem`, and in The Stacks it can be seen from dusk on.
 - **Blackout:** the flag `river.blackout`. Every searchlight and turret of the course is dark, and three more patrol craft are out.
 - `RiverRun.has_cover()` is true on such a night. Both can happen together. `river.ran_storm` and `river.ran_dark` remember it for the ending.
+
+- **The shore listens:** `RiverAlarm` fills in about six seconds at full ahead, and a little with every bump. Once full, every craft is told where the boat is, comes faster than the boat can go, and more put out ahead of it. Going slow or drifting calms it. So full ahead is for breaking away. The panel shows it as "Shore".
+- **Wreckage** (`Flotsam`) drifts on the water, in other places every night. It costs hull like a bank does and is shoved aside. A marker `river_clear radius_m=` keeps the gap in the boom free of it.
+- **The craft** begin at another place of their round every night.
 
 `RiverPatrol` is a `HumanMachine` with a lamp and a gun. It follows its round, comes to look at engines, chases, and loses a boat behind barges and reeds. Everybody on the river counts as provoked, whatever the Authority thinks of the player.
 
@@ -55,4 +59,13 @@ Compile with `python3 tools/mapc/mapc.py content/routes/river/*.map`. `tools/val
 
 Sandboxes `river/storm`, `river/blackout`, `river/trial`. Console: `river night`, `river trial`, `river finish`, `river wreck`, `river blackout`, `river storm`.
 
-No person has played it. The numbers are first guesses that a bot gets through.
+## Balance
+
+`tools/river/nightly.sh` sends two test pilots down the river: a careful one, and one at full ahead all the way. Both steer around what they see, a metre off the line. The careful one should arrive with 40 to 70 % of the hull on average, and the other should usually lose the boat. Measured over four nights of each kind:
+
+| Night | Careful, hull left | Full ahead |
+| --- | --- | --- |
+| Storm | 82, 24, 71, 66 % | lost 4 of 4 |
+| Blackout | 86, 75, 58, 42 % | lost 4 of 4 |
+
+No person has played it.
