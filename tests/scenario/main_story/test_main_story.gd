@@ -219,13 +219,13 @@ func test_a_bot_plays_acts_two_and_three() -> void:
 	# The train is beside the way, and can wait until the player comes back.
 	await _talk(&"npc.main.kowal")
 	await _use(&"stacks.yard.fuel")
-	assert_eq(_clock().delay_days(), 4)
+	assert_eq(_clock().delay_days(), 2)
 	await _talk(&"npc.main.kowal")
 	_expect_done("fuel")
 	await _coldwater(true, true)
-	assert_eq(_clock().delay_days(), 7)
+	assert_eq(_clock().delay_days(), 4)
 	await _buffer("main.wren_face.why_c1")
-	assert_eq(_clock().delay_days(), 10)
+	assert_eq(_clock().delay_days(), 6)
 	assert_true(quests.has_flag(&"main.wren_ally"))
 	await _way_out()
 
@@ -235,7 +235,7 @@ func test_the_other_answers_lead_on_as_well() -> void:
 	await _stacks(false)
 	await _coldwater(false, false)
 	await _buffer("main.wren_face.why_c3")
-	assert_eq(_clock().delay_days(), 3, "only the beacon")
+	assert_eq(_clock().delay_days(), 2, "only the beacon")
 	assert_true(quests.has_flag(&"act1.wren_trust"), "the Signal route stays open")
 	_expect("fuel", "ask")
 	# Every named person has something to say between the quests.

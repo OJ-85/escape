@@ -1,6 +1,6 @@
 # The main story: acts 2 and 3
 
-Sixteen steps from the Brennock terminal to the last night in front of the Line. Content for [quests.md](quests.md), [dialogue.md](dialogue.md) and [npc.md](npc.md). It follows [act1.md](act1.md). IDs begin with `main.`, files are named `main_story` or lie in a folder `main`.
+Sixteen steps from the Brennock terminal to the last night in front of the Line. Content for [quests.md](quests.md), [dialogue.md](dialogue.md) and [npc.md](npc.md). It follows [act1.md](act1.md). Dates, names and voices are in [story_bible.md](story_bible.md). IDs begin with `main.`, files are named `main_story` or lie in a folder `main`.
 
 `make run ARGS="--sandbox=main_story"` opens a field with every place and person, a row for each region, so the story can be played without the regions.
 
@@ -33,11 +33,11 @@ The quests `air_*` are hidden and only send a radio message at their moment. `ri
 
 | Action | Where | Days |
 | --- | --- | --- |
-| `main.fuel` | the fuel train | 4 |
-| `main.reading` | Solvay sends a false reading, if the player lets him | 3 |
-| `main.beacon` | the relay station | 3 |
+| `main.fuel` | the fuel train | 2 |
+| `main.reading` | Solvay sends a false reading, if the player lets him | 2 |
+| `main.beacon` | the relay station | 2 |
 
-Together that is the ten days that are possible. With the open clock the same things happen, and the lines about days change.
+Together that is six days. Harder modes allow fewer in all. With the open clock the same things happen, and the lines about days change.
 
 ## Flags for the routes and endings
 
@@ -118,5 +118,5 @@ Add jobs to them with `topic` conversations.
 ## Known gaps
 
 - While a region is not in the game, its crossing ends the run with `ending.main_pause`.
-- Days of the outbreak are not days of the run. The run starts on day 41 of the outbreak, so papers and people of the Authority say day 80 where the player reads day 40.
+- Days of the outbreak are not days of the run. The run starts on day 41 of the outbreak, so papers and people of the Authority say day 70 where the player reads day 30.
 - Nothing is spoken aloud, and nobody has played it through.

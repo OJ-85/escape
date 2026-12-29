@@ -169,7 +169,7 @@ attack_light={
 }
 attack_heavy={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"device":-1,"physical_keycode":82), Object(InputEventJoypadButton,"device":-1,"button_index":10)]
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":84), Object(InputEventJoypadButton,"device":-1,"button_index":10)]
 }
 block={
 "deadzone": 0.5,
@@ -181,7 +181,7 @@ shove={
 }
 reload={
 "deadzone": 0.5,
-"events": [Object(InputEventKey,"device":-1,"physical_keycode":88)]
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":82), Object(InputEventJoypadButton,"device":-1,"button_index":2)]
 }
 use_tool={
 "deadzone": 0.5,

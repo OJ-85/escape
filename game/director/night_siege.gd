@@ -15,13 +15,33 @@ var _tuning: TuningTable = Content.tuning(&"director")
 
 ## The hideout the player is in now, or null.
 static func home_around(player: Node2D) -> Node2D:
-	if player == null:
-		return null
-	for node: Node in player.get_tree().get_nodes_in_group(HOMES):
+	return home_at(player.get_tree(), player.global_position) if player != null else null
+
+
+static func home_at(tree: SceneTree, point: Vector2) -> Node2D:
+	for node: Node in tree.get_nodes_in_group(HOMES):
 		var place: Node2D = node as Node2D
-		if place != null and _covers(place, player.global_position):
+		if place != null and _covers(place, point):
 			return place
 	return null
+
+
+## Whether something, such as a door, is a part of the building.
+static func is_part_of(place: Node2D, point: Vector2) -> bool:
+	if place.has_method(&"night_home_rect"):
+		var walls: Rect2 = place.call(&"night_home_rect") as Rect2
+		return walls.grow(Units.PER_METRE).has_point(point)
+	return _covers(place, point)
+
+
+## Everything in the building that is shut, entrances and inner doors alike.
+static func shut_doors_of(place: Node2D) -> Array[MapDoor]:
+	var result: Array[MapDoor] = []
+	for node: Node in place.get_tree().get_nodes_in_group(Groups.ENTITY):
+		var door: MapDoor = node as MapDoor
+		if door != null and strength_of(door) > 0.0 and is_part_of(place, door.global_position):
+			result.append(door)
+	return result
 
 
 static func id_of(place: Node2D) -> StringName:
@@ -57,21 +77,23 @@ func command(all: Array[Infected], player: Node2D, random: RandomNumberGenerator
 	if not is_instance_valid(home):
 		home = null
 	var entrances: Array[Node2D] = []
+	var shut: Array[MapDoor] = []
+	var goal: Vector2 = player.global_position
 	if home != null:
 		entrances = entrances_of(home)
+		shut = shut_doors_of(home)
+		if not entrances.is_empty() and strength_of(entrances[0]) > 0.0:
+			goal = entrances[0].global_position
 	for infected: Infected in all:
 		if LevelBody.level_of(infected) != Layers.Level.STREET:
 			continue
-		if home != null and _breach(infected, entrances):
+		if home != null and (_breach(infected, entrances) or _go_on(infected, shut, goal)):
 			continue
 		if infected.state != Infected.State.IDLE:
 			continue
-		var goal: Vector2 = player.global_position
 		var error: float = _tuning.number("orders.roam_error_m")
 		if home != null:
 			error = _tuning.number("orders.siege_error_m")
-			if not entrances.is_empty() and strength_of(entrances[0]) > 0.0:
-				goal = entrances[0].global_position
 		var offset: Vector2 = Vector2.from_angle(random.randf() * TAU) * random.randf()
 		infected.behaviour.investigate(goal + offset * Units.m(error))
 
@@ -87,6 +109,22 @@ func _breach(infected: Infected, entrances: Array[Node2D]) -> bool:
 		if strength_of(entrance) <= 0.0:
 			return false
 		infected.perception.alert_to(entrance)
+		infected.set_state(Infected.State.CHASE)
+		return true
+	return false
+
+
+## Lets one that stands at a shut door on its way beat on it, or it would wait there till dawn.
+func _go_on(infected: Infected, shut: Array[MapDoor], goal: Vector2) -> bool:
+	if not infected.state in [Infected.State.IDLE, Infected.State.INVESTIGATE]:
+		return false
+	var reach: float = Units.m(_tuning.number("orders.breach_reach_m"))
+	for door: MapDoor in shut:
+		if infected.global_position.distance_to(door.global_position) > reach:
+			continue
+		if infected.behaviour.barrier_on_way(goal) != door:
+			continue
+		infected.perception.alert_to(door)
 		infected.set_state(Infected.State.CHASE)
 		return true
 	return false

@@ -7,6 +7,8 @@
   },
   "door": {
     "health": 120,
+    "claw_share": 0.22,
+    "heavy_blow": 30,
     "path_cost_closed_m": 4,
     "path_cost_locked_m": 30
   },

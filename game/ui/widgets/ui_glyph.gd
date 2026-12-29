@@ -37,6 +37,10 @@ const KEY_NAMES: Dictionary[Key, String] = {
 const FACE_LETTERS: Dictionary[StringName, String] = {
 	UiService.XBOX: "ABXY", UiService.NINTENDO: "BAYX"
 }
+## Text keys of the PlayStation shapes, in the same order.
+const SHAPES: Array[StringName] = [
+	&"ui.button.cross", &"ui.button.circle", &"ui.button.square", &"ui.button.triangle"
+]
 ## Left shoulder, right shoulder, left trigger, right trigger.
 const SHOULDERS: Dictionary[StringName, Array] = {
 	UiService.XBOX: ["LB", "RB", "LT", "RT"],
@@ -73,6 +77,22 @@ static func key_name(event: InputEventKey) -> String:
 		if not DisplayServer.get_name() in NO_LAYOUT:
 			code = DisplayServer.keyboard_get_keycode_from_physical(code)
 	return KEY_NAMES.get(code, OS.get_keycode_string(code)) as String
+
+
+## The name of an action's key or button on the device in use, for a sentence. Where only a
+## drawing will do, it is the name of the action.
+static func name_of(for_action: StringName) -> String:
+	var service: UiService = UiService.current()
+	var event: InputEvent = UiBindings.event_for(for_action, service.device)
+	if event is InputEventKey:
+		return key_name(event as InputEventKey)
+	var button: InputEventJoypadButton = event as InputEventJoypadButton
+	if button != null and button.button_index <= JOY_BUTTON_Y:
+		var family: StringName = service.glyph_family()
+		if family == UiService.PLAYSTATION:
+			return Localization.text(SHAPES[button.button_index])
+		return FACE_LETTERS[family][button.button_index]
+	return Localization.text(StringName("ui.action." + for_action))
 
 
 func _init() -> void:

@@ -21,7 +21,7 @@
     "icon": "icon.hideout.trap_spikes",
     "category": "tool",
     "stack_max": 4,
-    "value": 6,
+    "value": 8,
     "use_effects": [
       {
         "effect": "place_trap_spikes",
@@ -36,7 +36,7 @@
     "icon": "icon.hideout.trap_jaws",
     "category": "tool",
     "stack_max": 4,
-    "value": 10,
+    "value": 14,
     "use_effects": [
       {
         "effect": "place_trap_jaws",
@@ -51,7 +51,7 @@
     "icon": "icon.hideout.trap_shock",
     "category": "tool",
     "stack_max": 2,
-    "value": 18,
+    "value": 24,
     "use_effects": [
       {
         "effect": "place_trap_shock",
@@ -66,7 +66,7 @@
     "icon": "icon.hideout.trap_fire",
     "category": "tool",
     "stack_max": 3,
-    "value": 12,
+    "value": 16,
     "use_effects": [
       {
         "effect": "place_trap_fire",

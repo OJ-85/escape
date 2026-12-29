@@ -34,18 +34,6 @@
     ]
   },
   {
-    "id": "side_spot.dead_letters_to_relay",
-    "location": "location.buffer.relay_station",
-    "cell": [17, 12],
-    "prop": "sprite.world.papers",
-    "use_key": "side.dead_letters.to_relay_use",
-    "dialogue": "dialogue.side.dead_letters_to_relay",
-    "when": [
-      {"if": "stage", "quest": "quest.side.dead_letters", "stage": "deliver"},
-      {"if": "flag", "flag": "side.dead_letters.relay", "not": true}
-    ]
-  },
-  {
     "id": "side_spot.pen_six_list",
     "location": "location.buffer.quarantine_pens",
     "cell": [13, 20],

@@ -89,7 +89,8 @@ func barricades(id: StringName) -> Array[HideoutBarricade]:
 
 ## Why nobody can sleep here now, as a text key, or empty when it is quiet.
 func rest_problem(at: Vector2, level: Layers.Level) -> StringName:
-	if is_besieged:
+	var director: NightDirector = NightDirector.current(get_tree())
+	if is_besieged or director != null and director.is_attacking():
 		return &"hideout.bed.siege"
 	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		var infected: Infected = node as Infected
@@ -102,6 +103,15 @@ func rest_problem(at: Vector2, level: Layers.Level) -> StringName:
 		if metres <= _tuning.number("sleep.near_m") and LevelBody.level_of(infected) == level:
 			return &"hideout.bed.too_near"
 	return &""
+
+
+## The player lies down. This is where they wake after a death, even if the night cuts it short.
+func note_bed(id: StringName, bed: Vector2) -> void:
+	last_slept = id
+	last_bed = bed
+	var death: DeathSystem = DeathSystem.current(get_tree())
+	if death != null:
+		death.note_bed()
 
 
 func note_sleep(id: StringName, bed: Vector2, hours: float) -> void:

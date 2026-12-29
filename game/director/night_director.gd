@@ -72,6 +72,26 @@ func minute() -> float:
 	return GameClock.total_minutes() - _nightfall
 
 
+## In-game minutes until the next wave or event of this night, or INF when nothing is left.
+func minutes_to_next() -> float:
+	var result: float = INF
+	if plan != null:
+		for planned: Dictionary in plan.waves + plan.events:
+			var ahead: float = (planned["minute"] as float) - minute()
+			if ahead > 0.0:
+				result = minf(result, ahead)
+	return result
+
+
+## A wave is due, on its way in, or still alive. Hordes and hunters that only pass do not count.
+func is_attacking() -> bool:
+	if plan == null:
+		return false
+	var is_due: Callable = func(wave: Dictionary) -> bool:
+		return not wave["done"] as bool and (wave["minute"] as float) <= minute()
+	return plan.waves.any(is_due) or is_waiting_to_spawn() or not attackers().is_empty()
+
+
 func is_waiting_to_spawn() -> bool:
 	return not _queue.is_empty()
 

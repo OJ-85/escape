@@ -100,3 +100,44 @@ func test_story_rules_read_and_reward() -> void:
 	assert_false(StoryRules.is_met({"if": "perk", "perk": "perk.deep_pockets"}))
 	_system.take_perk(&"perk.deep_pockets")
 	assert_true(StoryRules.is_met({"if": "perk", "perk": "perk.deep_pockets"}))
+
+
+func _craft(item: StringName, count: int = 1) -> float:
+	var maker: Node2D = autofree(Node2D.new())
+	maker.add_to_group(Groups.PLAYER)
+	var before: float = _system.experience_in(&"wits")
+	Events.items.crafted.emit(maker, ItemStack.create(item, count))
+	return _system.experience_in(&"wits") - before
+
+
+func test_making_things_teaches_by_their_worth_and_the_first_time_more() -> void:
+	var tuning: TuningTable = ProgressionSystem.tuning()
+	var first: float = tuning.number("experience.wits.craft_first")
+	var least: float = tuning.number("experience.wits.craft_least")
+	var most: float = tuning.number("experience.wits.craft_most")
+	assert_almost_eq(_craft(&"item.lockpick"), first + 1.2, 0.001)
+	assert_almost_eq(_craft(&"item.lockpick"), 1.2, 0.001)
+	_craft(&"item.bandage")
+	assert_almost_eq(_craft(&"item.bandage"), least, 0.001, "never nothing")
+	_craft(&"item.uv_torch")
+	assert_almost_eq(_craft(&"item.uv_torch"), most, 0.001)
+	GameClock.set_time(1, 23.5)
+	assert_almost_eq(_craft(&"item.lockpick"), 1.2, 0.001, "the night is for those outside")
+
+
+func test_the_first_level_cannot_be_had_with_bandages() -> void:
+	var crafts: int = 0
+	while _system.level_of(&"wits") < 1:
+		_craft(&"item.bandage")
+		crafts += 1
+	assert_gt(crafts, 30)
+
+
+func test_what_was_made_before_is_saved_and_old_saves_load() -> void:
+	_craft(&"item.lockpick")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(_system.save_state()))
+	_system.load_state(saved)
+	assert_almost_eq(_craft(&"item.lockpick"), 1.2, 0.001)
+	saved.erase("made")
+	_system.load_state(saved)
+	assert_gt(_craft(&"item.lockpick"), 20.0)

@@ -161,7 +161,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.fca", "amount": 5},
       {"do": "give_item", "item": "item.respirator_filter", "count": 2},
-      {"do": "give_item", "item": "item.rifle_rounds", "count": 8}
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 4}
     ],
     "stages": [
       {
@@ -188,7 +188,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.fca", "amount": 5},
       {"do": "give_item", "item": "item.respirator_filter", "count": 2},
-      {"do": "give_item", "item": "item.rifle_rounds", "count": 8}
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 4}
     ],
     "stages": [
       {
@@ -215,7 +215,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.fca", "amount": 5},
       {"do": "give_item", "item": "item.respirator_filter", "count": 2},
-      {"do": "give_item", "item": "item.rifle_rounds", "count": 8}
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 4}
     ],
     "stages": [
       {
@@ -300,7 +300,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.fca", "amount": 4},
       {"do": "give_item", "item": "item.electronics", "count": 2},
-      {"do": "give_item", "item": "item.suppressant"}
+      {"do": "give_item", "item": "item.painkillers", "count": 2}
     ],
     "stages": [
       {
@@ -333,7 +333,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.fca", "amount": 4},
       {"do": "give_item", "item": "item.electronics", "count": 2},
-      {"do": "give_item", "item": "item.suppressant"}
+      {"do": "give_item", "item": "item.painkillers", "count": 2}
     ],
     "stages": [
       {

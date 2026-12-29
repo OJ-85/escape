@@ -67,7 +67,24 @@
         ],
         "choices": [
           {"text_key": "main.wren_count.b_c1", "to": "ew"},
-          {"text_key": "main.wren_count.b_c2", "to": "ew"}
+          {"text_key": "main.wren_count.b_c2", "to": "day"}
+        ]
+      },
+      {
+        "id": "day",
+        "lines": [
+          {"text_key": "main.wren_count.ew_1", "narration": true},
+          {"text_key": "main.wren_count.day_1"}
+        ],
+        "choices": [
+          {
+            "text_key": "main.wren_count.ew_c1", "to": "press",
+            "effects": [{"do": "set_flag", "flag": "main.pressed_wren"}]
+          },
+          {
+            "text_key": "main.wren_count.ew_c2", "to": "leave",
+            "effects": [{"do": "set_flag", "flag": "main.spared_wren"}]
+          }
         ]
       },
       {

@@ -80,3 +80,19 @@ func _giver_of(job: JobDef) -> StringName:
 		(Content.registry(JobBoard.KIND).get_def(StringName("job.%s.board" % faction)) as JobDef)
 		. giver
 	)
+
+
+func test_the_grapple_line_of_the_scouting_job_is_paid_once() -> void:
+	Services.save.reset()
+	var player: Node2D = ComponentFixture.entity()
+	player.add_to_group(Groups.PLAYER)
+	var inventory: InventoryComponent = InventoryComponent.new()
+	player.add_child(inventory)
+	add_child_autofree(player)
+	add_child_autofree(QuestLog.new())
+	var template: JobDef = Content.registry(JobBoard.KIND).get_def(&"job.terminal.scout") as JobDef
+	for quest: StringName in template.quests():
+		StoryRules.apply_all((Content.quests.get_def(quest) as QuestDef).on_complete)
+	assert_eq(inventory.count_of(&"item.grapple_line"), 1)
+	assert_eq(inventory.count_of(&"item.hot_meal"), template.quests().size(), "the rest each time")
+	Services.save.reset()

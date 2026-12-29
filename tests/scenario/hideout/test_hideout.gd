@@ -225,12 +225,125 @@ func test_a_siege_wakes_the_sleeper() -> void:
 		if to == GameClock.NIGHT:
 			Events.hideout.siege_started.emit(_home.area.id)
 	Events.world.phase_changed.connect(alarm)
+	watch_signals(Events.hideout)
 	assert_true(await bot.use(bed))
 	assert_true(await bot.wait_until(func() -> bool: return not bed.is_sleeping, 10.0))
 	Events.world.phase_changed.disconnect(alarm)
 	assert_almost_eq(GameClock.hour(), 23.0, 0.01)
-	assert_eq(_system().last_slept, &"", "that was no rest")
+	assert_signal_not_emitted(Events.hideout, "slept", "that was no rest")
+	assert_eq(_system().last_slept, _home.area.id, "but a death leads back to this bed")
 	Events.hideout.siege_ended.emit(_home.area.id)
+
+
+func _is_awake(bed: HideoutBed) -> bool:
+	return await bot.wait_until(func() -> bool: return not bed.is_sleeping, 20.0)
+
+
+## Sleep used to jump over the waves, which then counted as missed and never came.
+func test_no_wave_is_slept_through() -> void:
+	Debug.execute("hideout claim")
+	var director: NightDirector = (
+		(load("res://game/director/night_director.tscn") as PackedScene).instantiate()
+	)
+	sandbox.add_child(director)
+	GameClock.set_time(3, 23.0)
+	var plan: NightPlan = NightPlan.new()
+	plan.conditions = NightConditions.create(3, &"", 0.0, 0.0)
+	for minute: float in [100.0, 250.5]:
+		plan.waves.append({"minute": minute, "units": {"night_spawn.husk": 2}, "done": false})
+	director.begin_night(plan)
+	var bed: HideoutBed = _find("HideoutBed") as HideoutBed
+	assert_true(await bot.go_to_node(bed, 30.0))
+	for wave: Dictionary in plan.waves:
+		assert_eq(bed.problem(), &"")
+		assert_true(await bot.use(bed))
+		assert_true(await _is_awake(bed))
+		assert_almost_eq(director.minute(), wave["minute"] as float, 2.0, "awake as it comes")
+		assert_eq(bed.problem(), &"hideout.bed.siege", "no sleep until it is beaten")
+		wave["done"] = true
+		director._queue.clear()
+		for infected: Infected in director.living():
+			infected.free()
+	assert_true(await bot.use(bed))
+	assert_true(await _is_awake(bed))
+	assert_eq(GameClock.phase(), GameClock.DAY, "the rest of the night is quiet")
+
+
+func test_a_mode_can_forbid_sleep_at_night() -> void:
+	Debug.execute("hideout claim")
+	var bed: HideoutBed = _find("HideoutBed") as HideoutBed
+	Content.tuning(&"hideout").override("sleep.at_night", 0.0)
+	assert_eq(bed.problem(), &"", "by day there is no danger")
+	GameClock.set_time(3, 23.5)
+	assert_eq(bed.problem(), &"hideout.bed.not_at_night")
+	Content.tuning(&"hideout").clear_overrides()
+	assert_eq(bed.problem(), &"")
+
+
+func _stash() -> ItemGrid:
+	return ItemStorage.of(_find("HideoutStash")).grid
+
+
+## Dying at home used to be the cheapest way through a night.
+func test_a_home_that_falls_at_night_pays_for_it() -> void:
+	Debug.execute("hideout claim")
+	Debug.execute("hideout board")
+	var broken: HideoutBarricade = _system().barricades(_home.area.id)[0]
+	HealthComponent.of(broken).apply_damage(DamageInfo.create(9999.0, DamageInfo.ACID))
+	assert_false(broken.is_built)
+	var lamp: HideoutLamp = (
+		HideoutFitting.place(_box.world, &"fitting.uv_lamp", Vector2(-150, 60), Layers.Level.STREET)
+		as HideoutLamp
+	)
+	_stash().clear()
+	_stash().add(ItemStack.create(&"item.canned_food", 20))
+	_stash().add(ItemStack.create(&"item.scrap", 20))
+	_stash().add(ItemStack.create(&"item.blueprint_gunsmith", 1))
+	var bat: ItemStack = ItemStack.create(&"item.baseball_bat", 1)
+	_inventory().hotbar.clear()
+	_inventory().hotbar.add(bat)
+	GameClock.set_time(3, 23.5)
+	Debug.execute("die")
+	Debug.execute("wake")
+	await bot.frames(3)
+	var food: int = _stash().count_of(&"item.canned_food")
+	assert_between(food, 11, 16, "a quarter to two fifths, and a little chance")
+	assert_eq(_stash().count_of(&"item.scrap"), 20)
+	assert_eq(_stash().count_of(&"item.blueprint_gunsmith"), 1)
+	assert_false(broken.is_built, "broken boards stay broken")
+	assert_true(lamp.is_broken)
+	assert_false(lamp.switch(true))
+	_inventory().give(ItemStack.create(&"item.scrap", 2))
+	assert_true(lamp.mend(bot.player))
+	var weapon: WeaponStack = WeaponStack.of(_inventory().hotbar.at(0))
+	assert_almost_eq(weapon.condition(), 0.85, 0.001)
+	var health: HealthComponent = HealthComponent.of(bot.player)
+	assert_almost_eq(health.health, health.max_health * 0.5, 0.5)
+
+
+func test_dying_by_day_leaves_the_home_alone() -> void:
+	Debug.execute("hideout claim")
+	_stash().clear()
+	_stash().add(ItemStack.create(&"item.canned_food", 20))
+	GameClock.set_time(3, 12.0)
+	Debug.execute("die")
+	assert_false(DeathSystem.current(get_tree()).is_home_lost())
+	Debug.execute("wake")
+	assert_eq(_stash().count_of(&"item.canned_food"), 20)
+
+
+func test_story_keeps_the_mild_rules_of_death() -> void:
+	RunMode.current().set_mode(&"story")
+	Debug.execute("hideout claim")
+	_stash().clear()
+	_stash().add(ItemStack.create(&"item.canned_food", 20))
+	GameClock.set_time(3, 23.5)
+	Debug.execute("die")
+	Debug.execute("wake")
+	var health: HealthComponent = HealthComponent.of(bot.player)
+	assert_almost_eq(health.health, health.max_health * 0.75, 0.5)
+	assert_eq(_stash().count_of(&"item.canned_food"), 20)
+	RunMode.current().set_mode(RunMode.STANDARD)
 
 
 func test_noise_and_kills_near_home_raise_heat_by_day_only() -> void:

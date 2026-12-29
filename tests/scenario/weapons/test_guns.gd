@@ -136,6 +136,22 @@ func test_a_jam_is_cleared_by_reloading() -> void:
 	assert_false(_hands().is_jammed)
 
 
+func test_a_gamepad_clears_a_jam() -> void:
+	await open_sandbox("weapons/range")
+	await _aim("pistol")
+	_hands().is_jammed = true
+	for down: bool in [true, false]:
+		var event: InputEventJoypadButton = InputEventJoypadButton.new()
+		event.button_index = JOY_BUTTON_X
+		event.pressed = down
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		await wait_physics_frames(2)
+	UiService.current().use_keyboard()
+	await seconds(1.0)
+	assert_false(_hands().is_jammed)
+
+
 func test_a_broken_gun_does_not_fire() -> void:
 	await open_sandbox("weapons/range")
 	await _aim("pistol")

@@ -46,6 +46,11 @@ func is_one_life() -> bool:
 	return _values().get("one_life", false) as bool
 
 
+## Whether a death is saved at once, so that leaving the game does not undo it.
+func keeps_death() -> bool:
+	return _values().get("keeps_death", false) as bool
+
+
 ## Factor on all damage to the player.
 func damage_taken() -> float:
 	return _values()["damage_taken"] as float

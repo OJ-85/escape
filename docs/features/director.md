@@ -16,11 +16,11 @@ Decides what a night brings: how many infected, when and from where, and which e
 1. **Budget.** `(first_night + per_day x days) x region x Heat x Viral Load`, up to a maximum. A Husk costs 1 point.
 2. **Events** take up to `events.budget_share` of it. An event does not come two nights in a row.
 3. **Waves** share the rest and grow towards morning. What one wave cannot spend goes to the next.
-4. **Entry points** are at least 16 metres away, out of sight, not indoors, and not behind a distant closed door. Exits of the map and dark places are preferred.
+4. **Entry points** are at least 16 metres away, out of sight, not indoors, and not behind a distant closed door. The doors of the home that the player is in never count, however far away they are. Exits of the map and dark places are preferred.
 5. **Orders.** Idle infected walk to roughly where the player is. If the player is in a hideout they go to its weakest entrance and beat on it. As soon as one sees the player, its own behaviour takes over.
 6. **Dawn** ends everything. The infected that were sent vanish once the player cannot see it.
 
-The same seed and conditions give the same plan. Waves that were slept through do not come later.
+The same seed and conditions give the same plan. Sleep stops at each wave and event (`minutes_to_next`, `is_attacking`), so none is slept through. A wave that finds no way in for 45 minutes is dropped.
 
 ## Adding an enemy to the nights
 
@@ -73,6 +73,9 @@ A claimed hideout is a `Node2D` in the group `night_home`. These methods are opt
 | `night_home_id() -> StringName` | the node's name |
 | `night_home_radius_m() -> float` | `home.radius_m` |
 | `night_entrances() -> Array[Node2D]` | the map doors within the radius |
+| `night_home_rect() -> Rect2`, the inside of the building | the circle of the radius |
+
+Those who get in beat on every shut door on their way to the player, or to the first entrance while that still holds.
 
 An entrance is a solid entity with a `HealthComponent`. Its health is its strength; 0 health or an open door means anybody can walk in. The director emits `Events.hideout.siege_started` and `siege_ended`, and reads Heat from `heat_changed`.
 
