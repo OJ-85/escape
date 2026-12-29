@@ -24,6 +24,7 @@
     },
     "scene": {
       "type": "string",
+      "description": "Scene with an Infected root. Most types use res://game/infected/infected.tscn",
       "pattern": "^res://.+\\.tscn$"
     },
     "team": {
@@ -32,6 +33,189 @@
     "health": {
       "type": "number",
       "minimum": 1
+    },
+    "behaviour": {
+      "type": "string",
+      "description": "Script that extends InfectedBehaviour",
+      "pattern": "^res://.+\\.gd$"
+    },
+    "params": {
+      "type": "object",
+      "description": "Numbers read only by the behaviour script"
+    },
+    "visual": {
+      "type": "string",
+      "description": "Scene shown instead of the drawn placeholder",
+      "pattern": "^res://.+\\.tscn$"
+    },
+    "colour": {
+      "type": "string",
+      "description": "Tint of the drawn placeholder",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "radius_m": {
+      "type": "number",
+      "description": "Body size",
+      "minimum": 0.1,
+      "maximum": 3
+    },
+    "wander_speed_mps": {
+      "type": "number",
+      "description": "Speed when idle",
+      "minimum": 0
+    },
+    "investigate_speed_mps": {
+      "type": "number",
+      "description": "Speed towards a noise or glimpse",
+      "minimum": 0
+    },
+    "chase_speed_mps": {
+      "type": "number",
+      "description": "Speed when chasing",
+      "minimum": 0
+    },
+    "acceleration_mps2": {
+      "type": "number",
+      "description": "How fast speed changes",
+      "minimum": 0.1
+    },
+    "turn_speed_dps": {
+      "type": "number",
+      "description": "Turning, in degrees per second",
+      "minimum": 1
+    },
+    "daylight_speed": {
+      "type": "number",
+      "description": "Share of speed left in full sunlight",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "dormant_by_day": {
+      "type": "boolean",
+      "description": "Goes home and sleeps while the sun is up"
+    },
+    "sight_range_m": {
+      "type": "number",
+      "description": "How far it sees a fully lit target",
+      "minimum": 0
+    },
+    "sight_angle_deg": {
+      "type": "number",
+      "description": "Full width of the sight cone",
+      "minimum": 1,
+      "maximum": 360
+    },
+    "dark_sight_share": {
+      "type": "number",
+      "description": "Share of the sight range left for a target in the dark",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "notice_seconds": {
+      "type": "number",
+      "description": "Time to notice a lit target at close range",
+      "minimum": 0.01
+    },
+    "memory_seconds": {
+      "type": "number",
+      "description": "How long it keeps chasing without seeing the target",
+      "minimum": 0
+    },
+    "hearing_threshold": {
+      "type": "number",
+      "description": "Quietest loudness it reacts to, from 0 (the whole noise radius) to 1",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "wake_loudness": {
+      "type": "number",
+      "description": "Quietest loudness that wakes it when dormant",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "attack_damage": {
+      "type": "number",
+      "description": "Damage of one hit",
+      "minimum": 0
+    },
+    "attack_type": {
+      "type": "string",
+      "description": "Damage type",
+      "enum": [
+        "blunt",
+        "slash",
+        "pierce",
+        "fire",
+        "shock",
+        "uv",
+        "acid",
+        "bite"
+      ]
+    },
+    "attack_range_m": {
+      "type": "number",
+      "description": "Distance at which it attacks, between body centres",
+      "minimum": 0.3
+    },
+    "attack_windup_s": {
+      "type": "number",
+      "description": "Warning before the hit",
+      "minimum": 0
+    },
+    "attack_active_s": {
+      "type": "number",
+      "description": "Time the hit is dangerous. At least three physics frames.",
+      "minimum": 0.06
+    },
+    "attack_recover_s": {
+      "type": "number",
+      "description": "Pause after the hit",
+      "minimum": 0
+    },
+    "attack_lunge_mps": {
+      "type": "number",
+      "description": "Forward speed while the hit is dangerous",
+      "minimum": 0
+    },
+    "attack_knockback_m": {
+      "type": "number",
+      "description": "Distance the target is pushed",
+      "minimum": 0
+    },
+    "attack_stagger": {
+      "type": "number",
+      "description": "Stagger points dealt",
+      "minimum": 0
+    },
+    "poise": {
+      "type": "number",
+      "description": "Stagger points it takes before it staggers",
+      "minimum": 1
+    },
+    "stagger_seconds": {
+      "type": "number",
+      "description": "Length of a stagger",
+      "minimum": 0
+    },
+    "sound_notice": {
+      "type": "string",
+      "description": "Played when it notices a target",
+      "x-asset": true
+    },
+    "sound_attack": {
+      "type": "string",
+      "description": "Played at the start of an attack",
+      "x-asset": true
+    },
+    "sound_hurt": {
+      "type": "string",
+      "description": "Played when hurt",
+      "x-asset": true
+    },
+    "sound_death": {
+      "type": "string",
+      "description": "Played when it dies",
+      "x-asset": true
     }
   }
 }

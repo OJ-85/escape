@@ -1,0 +1,44 @@
+[
+  {
+    "id": "enemy.sprinter",
+    "tags": [
+      "common",
+      "fast",
+      "vaults"
+    ],
+    "name_key": "infected.sprinter.name",
+    "scene": "res://game/infected/infected.tscn",
+    "team": "infected",
+    "behaviour": "res://game/infected/types/sprinter/sprinter_behaviour.gd",
+    "params": {
+      "burst_seconds": 3.5,
+      "rest_seconds": 1.6,
+      "rest_speed": 0.45
+    },
+    "health": 45,
+    "colour": "#e8c9b4",
+    "radius_m": 0.32,
+    "wander_speed_mps": 1.0,
+    "investigate_speed_mps": 3.0,
+    "chase_speed_mps": 6.2,
+    "acceleration_mps2": 18,
+    "turn_speed_dps": 420,
+    "daylight_speed": 0.6,
+    "sight_range_m": 15,
+    "sight_angle_deg": 130,
+    "notice_seconds": 0.35,
+    "memory_seconds": 7,
+    "attack_damage": 22,
+    "attack_type": "slash",
+    "attack_range_m": 1.3,
+    "attack_windup_s": 0.25,
+    "attack_recover_s": 0.55,
+    "attack_lunge_mps": 4,
+    "poise": 35,
+    "stagger_seconds": 1.0,
+    "sound_notice": "sfx.infected.sprinter_notice",
+    "sound_attack": "sfx.infected.sprinter_attack",
+    "sound_hurt": "sfx.infected.sprinter_hurt",
+    "sound_death": "sfx.infected.sprinter_death"
+  }
+]

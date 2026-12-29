@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/infected/sandbox/infected_sandbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/infected/infected.tscn" id="4"]
+
+[node name="Yard" instance=ExtResource("1")]
+script = ExtResource("2")
+player_position = Vector2(-400, 0)
+start_hour = 23.5
+
+[node name="Wall" parent="." instance=ExtResource("3")]
+position = Vector2(0, 0)
+size = Vector2(32, 384)
+
+[node name="Husk" parent="." instance=ExtResource("4")]
+position = Vector2(200, 0)
+def_id = &"enemy.husk"
+
+[node name="Saveable" parent="Husk"]
+save_id = &"infected.sandbox.husk"

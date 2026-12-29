@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/infected/sandbox/infected_sandbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="3"]
+
+[node name="Crowd" instance=ExtResource("1")]
+script = ExtResource("2")
+player_position = Vector2(-520, 0)
+start_hour = 23.5
+crowd_count = 150
+
+[node name="WallA" parent="." instance=ExtResource("3")]
+position = Vector2(-330, -160)
+size = Vector2(32, 192)
+
+[node name="WallB" parent="." instance=ExtResource("3")]
+position = Vector2(-330, 160)
+size = Vector2(32, 192)
