@@ -9,7 +9,8 @@ from band import (
     Rng, Score, beep, brass, chords, cluster, crowd, glass, hat, kick, n, pulse, siren, snare, swells, tom,
 )
 from music import pad
-from synth import drive, filtered, noise, space
+from synth import drive, filtered, noise
+from wide import hall
 
 SECONDS = 96.0
 BEAT = 60.0 / 140.0
@@ -43,7 +44,7 @@ def explore(rng: Rng) -> np.ndarray:
         score.add(start, 0.1, filtered(brass(n(name), length, 700, 1.2), 150, 900))
     for at, text in ((9, "FCA"), (36, "A"), (57, "FCA"), (79, "SOS")):
         call_sign(score, at, 0.035, text, n("F#5"))
-    return space(rng, score.sound, 1.7, 0.5)
+    return hall(rng, score.sound, 1.7, 0.5)
 
 
 def tension(rng: Rng) -> np.ndarray:
@@ -64,7 +65,7 @@ def tension(rng: Rng) -> np.ndarray:
     for at in (10, 31, 52, 73, 90):
         score.add(at, 0.035, static * np.linspace(1, 0, len(static)))
         call_sign(score, at + 0.4, 0.05, "FA", n("C6"))
-    return space(rng, score.sound, 0.8, 0.3)
+    return hall(rng, score.sound, 0.8, 0.3)
 
 
 def chase(rng: Rng) -> np.ndarray:
@@ -87,7 +88,7 @@ def chase(rng: Rng) -> np.ndarray:
         if bar >= 16 and bar % 4 in (0, 2) and place in (0, 3, 6):
             for pitch in chord[1:]:
                 score.add(at, 0.15, score.once(brass, pitch, 0.28, 1700))
-    return space(rng, drive(score.sound, 1.6), 0.28, 0.13)
+    return hall(rng, drive(score.sound, 1.6), 0.28, 0.13)
 
 
 def siege(rng: Rng) -> np.ndarray:
@@ -109,7 +110,7 @@ def siege(rng: Rng) -> np.ndarray:
             score.add(start, 0.2, brass(chord[2], 6 * BEAT, 900, 1.8))
     for start in (6, 38, 70):
         score.add(start, 0.1, siren(n("F#3"), n("C5"), 9.0))
-    return space(rng, score.sound, 0.9, 0.28)
+    return hall(rng, score.sound, 0.9, 0.28)
 
 
 SUITES = {"buffer": {"explore": explore, "tension": tension, "chase": chase, "siege": siege}}
