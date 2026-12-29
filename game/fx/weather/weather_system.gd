@@ -18,6 +18,10 @@ var _cover: WeatherCover = WeatherCover.new()
 var _held: Variant = null
 var _is_settled: bool = false
 var _seconds: float = 0.0
+## The sky that was worked out last, and for which region and minute.
+var _sky: Vector3 = Vector3.ZERO
+var _sky_region: StringName = &""
+var _sky_minute: int = -1
 var _tuning: TuningTable = Content.tuning(&"weather")
 
 
@@ -111,9 +115,15 @@ func _wanted() -> Variant:
 	if _held != null:
 		return _held
 	var region: StringName = _region()
-	if region != &"" and WeatherSky.has(region):
-		return WeatherSky.at(region, GameClock.total_minutes())
-	return null
+	if region == &"" or not WeatherSky.has(region):
+		return null
+	# The sky changes over hours, so once for each minute of the game is plenty.
+	var minute: int = floori(GameClock.total_minutes())
+	if region != _sky_region or minute != _sky_minute or not _is_settled:
+		_sky = WeatherSky.at(region, minute)
+		_sky_region = region
+		_sky_minute = minute
+	return _sky
 
 
 func _approach(lighting: LightingSystem, wanted: Vector3, delta: float) -> void:
