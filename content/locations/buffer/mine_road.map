@@ -1,0 +1,67 @@
+// A road that was mined behind the last convoy. The van found the first one.
+@location location.buffer.mine_road
+@name buffer.place.mine_road
+@size 38 34
+@tags site minefield
+
+@legend
+a tile asset=tile.buffer.scorched
+b mine chance=0.7
+c prop asset=sprite.world.oil_stain
+d prop asset=sprite.world.papers angle=110
+e prop asset=sprite.buffer.stump physics=low
+f prop asset=sprite.buffer.stump physics=low angle=110
+g prop asset=sprite.world.skid angle=200
+h prop asset=sprite.buffer.crater
+i prop asset=sprite.world.skid angle=75
+j prop asset=sprite.world.oil_stain angle=200
+k spawn enemy=enemy.crawler state=dormant
+l prop asset=sprite.buffer.mine_sign physics=low
+m prop asset=sprite.world.skid angle=110
+n tile asset=tile.world.asphalt
+o tile asset=tile.world.asphalt physics=low
+p prop asset=sprite.world.van physics=low
+q container kind=crate loot=loot.common.car
+r mine chance=0.9
+s prop asset=sprite.world.road_line
+t prop asset=sprite.world.papers
+u prop asset=sprite.world.suitcase physics=low
+v prop asset=sprite.world.puddle
+w container kind=crate loot=loot.buffer.supplies
+x prop asset=sprite.world.leaves_small angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaabaaaaaaaaacbaaaaaaaaaaaabaaaaaaaaa
+aaaaadaaaabaaaaaaaaaaabaaaaaaaaaaabaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaa
+aaafaaaaaaaaaaagaaaaaaaaaaaaaafaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaahaaaaaaaaaaaaaaaaaaaaa
+aaaaaabaaaaaabaaaaaaiaaaaaaaaaaaaaaaaa
+aaaaaaaaaaeaaaaaaaabaaaaabaaaabaaaaaaa
+aaaaaaaaaaaaaaaajaaaaaaaaaaaaakaaaaaaa
+aaalaaaaaaaaaaaaaaaaaaaaaamaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+nnnnnnnnnnnnnnnnooooonnnnnnnnnnnnnnnnn
+nnnnnnnnnnnnnnnnoopoonnqnnnnrnnnnnnnnn
+nnnnnnrnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+EnnnsnnnsnnnsnnnsnnnsnnnsntnsnnnsnnnnE
+nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnrnnnnn
+nnnnnnnnnrnnnnhnnnnnnunnnrnnnnnnnnnnnn
+nnnnnntnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaavaaaaaaaaaaaaaaaaaaaaaaaalaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaabaaaaaabawaaabaaaaabaaaaaaaaaaabaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaacaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaafaaaaaaxaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aiaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaa

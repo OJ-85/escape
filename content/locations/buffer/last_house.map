@@ -1,0 +1,86 @@
+// The last house in the zone. The crews ran out of fuel for the bulldozers one street short of it.
+// The second hideout, with a rose hedge in front and mines behind.
+@location location.buffer.last_house
+@name buffer.place.last_house
+@size 36 34
+@tags landmark hideout home
+
+@legend
+a tile asset=tile.buffer.scorched
+b mine chance=0.9
+c tile asset=tile.world.grass
+d prop asset=sprite.buffer.stump physics=low
+e prop asset=sprite.buffer.mine_sign physics=low
+f prop asset=sprite.world.leaves_small angle=200
+g room size=16x12 daylight=0.4
+h tile asset=tile.world.floor_wood
+i prop asset=sprite.world.nightstand physics=low
+j stash
+k stove
+l container kind=fridge loot=loot.common.kitchen
+m prop asset=sprite.buffer.stump physics=low angle=110
+n rest
+o prop asset=sprite.world.table physics=low
+p light colour=#ffd9a0 radius_m=6
+q workbench tier=2
+r container kind=locker loot=loot.common.bedroom
+s prop asset=sprite.world.barbecue physics=low
+t hideout size=16x12 offset=0x6
+u tile asset=tile.world.floor_wood physics=low
+v prop asset=sprite.world.bookcase physics=low
+w container kind=shelf loot=loot.common.office
+x prop asset=sprite.world.skid angle=200
+y spawn enemy=enemy.husk state=dormant
+z prop asset=sprite.world.sofa physics=low
+A prop asset=sprite.world.rug
+B escape_board
+C marker id=buffer.last_house.radio radio=npc.act1.wren
+D generator
+F tile asset=tile.world.gravel
+G prop asset=sprite.world.puddle angle=200
+H tile asset=tile.world.grass physics=low
+I prop asset=sprite.world.fence_picket physics=low
+J prop asset=sprite.world.skid angle=75
+K prop asset=sprite.world.papers
+L prop asset=sprite.world.bush physics=veil
+M prop asset=sprite.world.puddle
+N prop asset=sprite.world.rubble angle=110
+O prop asset=sprite.world.mailbox physics=low
+P prop asset=sprite.world.car_burnt physics=low
+Q prop asset=sprite.world.papers angle=200
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaabaaabaaaaa
+aaaaabaaaabaaaabaaaaabaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacaaaa
+aaaacccccccccccccccccccccccccccdaaaa
+aaaacccceccccccccccccccdccccecccaaaa
+aaaacccfccccccfcccccccccccccccccaaaa
+aaaaccccccccccccccccccccccccccccaaaa
+aaaaccccc###=#########=####cccccaaaa
+aaaaccccc#ghhihhjh#hkhhhhl#ccmccaaaa
+aaaaccccc#hnhhhhhh#hhhhohh#cccccaaaa
+aaaaccccc=hhhhphhh+hhhhhhh#cccccaaaa
+aaaaccccc#hhhhhhhh#hhphhqh#cccccaaaa
+aaaaccccc#hhhhhhrh#hhhhhhh#cccscaaaa
+aaaaccccc#####+#######+####cccccaaaa
+aaaaccccc#thhhhhhhhuvhhhhw#cccccaaaa
+aaaacccxc#hhhhhhyhhhhhhhhh#ccdccaaaa
+aaaaccccc#hhhuzhhhhhphhhhh#cccccaaaa
+aaaaccccc=hhhhhhhhhAhhhhhh+cccccaaaa
+aaaaccccc#hBhhhChhhhhyhhDh#cccccaaaa
+aaaaccccc#hhhhhhhhhhhhhhhh#cccccaaaa
+aaaaccccc###=####+#####=###cccccaaaa
+aaaaccccccccccccFFFFccccccccccccaGaa
+EaaaccccccccccccFFFFccccccccccccaaaE
+aaaaccHHIHHHIHccFFFFccHHIHHHIHccaJaa
+aaaaccccccccccccFFFFccccKcccccccaaaa
+aaaaccccccccccccFFFFccccccccccccaaaa
+aaaacccLcMLcKLccFFFFcccLccLccLccaaaa
+aaaaccccccccccccFFFFccccccccccccaaaa
+aaaaccccccccccccFFFFccccccccccNcaaaa
+aaaaccccccccccOcFFFFccccHHHHHcccaaaa
+aaaaccccccccccccFFFFccccHHPHHccaaaaa
+aaaaaaaaaaaaaaaaFFFFaaaaaacaaaaQaaaa
+aaaaaaaaaaaaaaaaFFFFaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaFFEFaaaaaaaaaaaaaaaa

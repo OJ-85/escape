@@ -1,0 +1,76 @@
+// The pit where the first ring burned its dead. The tags were never collected.
+@location location.buffer.burn_pit
+@name buffer.place.burn_pit
+@size 36 34
+@tags site
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.papers angle=200
+c prop asset=sprite.world.papers
+d prop asset=sprite.buffer.stump physics=low
+e prop asset=sprite.buffer.stump physics=low angle=110
+f prop asset=sprite.world.skid angle=200
+g prop asset=sprite.world.rubble
+h container kind=locker loot=loot.buffer.soldier
+i prop asset=sprite.world.puddle angle=110
+j tile asset=tile.world.dirt
+k prop asset=sprite.world.barrel physics=low
+l prop asset=sprite.world.leaves_small angle=200
+m spawn enemy=enemy.crawler state=dormant
+n prop asset=sprite.world.leaves_small angle=110
+o spawn enemy=enemy.husk state=dormant
+p tile asset=tile.world.mud
+q tile asset=tile.world.mud physics=low
+r prop asset=sprite.world.body_bag physics=low
+s tile asset=tile.world.dirt physics=low
+t tile asset=tile.buffer.scorched physics=low
+u prop asset=sprite.buffer.crater
+v prop asset=sprite.buffer.fuel_bladder physics=low
+w light colour=#ff7a3a radius_m=6 flicker=0.6
+x prop asset=sprite.world.papers angle=75
+y prop asset=sprite.world.oil_stain
+z prop asset=sprite.world.body_bag physics=low angle=90
+A marker id=buffer.burn_pit.tags use=buffer.use.tags hold=2
+B container kind=crate loot=loot.buffer.fuel
+C prop asset=sprite.world.dumpster physics=low
+D prop asset=sprite.world.skid
+F spawn enemy=enemy.bloater state=dormant chance=0.7
+G prop asset=sprite.world.oil_stain angle=75
+H prop asset=sprite.world.skid angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaabaaaaaaaaaaaaaacaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadaaa
+aaaaaaaaaaaaaaeaaafaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaagaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaahaaaaaaaaaaaaaaaaaaaaaiaaaaaaa
+aaaaaaaaaaaaaaaajajaajaaaaakaaaaaaaa
+aaaalaaaaaaaajjjjjjjjmjjaaaaakaaaaaa
+aaaaaaaaaanjojjjjjjjjjjjjajaaaaaaaaa
+aaaaaaaaaaajjjjjjppppjjjjjaaaaaaaaaa
+aaaaaaaaajjjjjpppppqrppjjjjstttaaaaa
+aaaaaaaaajjjpqrpupppppppjjjssvtaaaaa
+aaaaaaaaajjpppppppwpppppppjstttaaaaa
+aaaaaaaaajjjppppppgppppppjjjjaaaaaaa
+EaaaaaaaxajppqppqrppppqrppjjjaayaaaE
+aaaaaaaaajjjpzppppppppppjjjjaaaaaaaa
+aaaaaaaaajjjjppppppApppjijjjaaaaaaaa
+aaaaaaaaaajjjjjjjjjpjjjjojaaaaBaaaaa
+aaaaaaaaaaaajjjjjjjjjjjjjaaaaaaaaaaa
+aaaaaatCaaaaDajjFjjjjjaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaajaaajjjaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadaa
+aaaaeaaaaaaaaaaGaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaHaaaaaaaaaaaaaaaaaaaaaa
+aaaadaaaaaaaaaaaaaaaadaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaa

@@ -1,0 +1,75 @@
+// The shed the drones come home to. Kill the lights at the fuse box: the drones do not need them, the troopers do.
+@location location.buffer.drone_shed
+@name buffer.place.drone_shed
+@size 36 34
+@tags site military
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.leaves_small angle=200
+c prop asset=sprite.world.rubble angle=110
+d prop asset=sprite.world.leaves_small angle=75
+e tile asset=tile.world.concrete
+f room size=18x10 daylight=0.25
+g tile asset=tile.world.concrete physics=low
+h prop asset=sprite.world.shelf physics=low
+i prop asset=sprite.world.workbench physics=low
+j container kind=shelf loot=loot.common.electronics
+k fuse_box
+l marker id=buffer.drone_shed.log
+m light colour=#cfe0ff radius_m=6
+n spawn enemy=enemy.fca_trooper state=idle
+o container kind=crate loot=loot.common.electronics
+p container kind=locker loot=loot.buffer.soldier
+q prop asset=sprite.buffer.stump physics=low angle=110
+r prop asset=sprite.world.skid angle=200
+s prop asset=sprite.world.rubble angle=200
+t post enemy=enemy.fca_searchlight facing=90
+u marker id=buffer.drone_shed.pad_3 patrol=pad step=3
+v marker id=buffer.drone_shed.pad_4 patrol=pad step=4
+w prop asset=sprite.world.puddle angle=110
+x spawn enemy=enemy.fca_drone state=idle
+y marker id=buffer.drone_shed.pad_1 patrol=pad step=1
+z marker id=buffer.drone_shed.pad_2 patrol=pad step=2
+A prop asset=sprite.world.skid angle=75
+B prop asset=sprite.world.puddle
+C prop asset=sprite.world.sandbags physics=low
+D prop asset=sprite.world.skid
+F prop asset=sprite.world.papers
+G prop asset=sprite.world.puddle angle=200
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabaaaaaaacaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaadaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaaa
+aaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaaa
+aaaaeeee####################eeeeaaaa
+aaaaeeee#feeeeeeeeeeegheeee#eeeeaaaa
+aaaaeeee#eegieegieeeeeeeeej#eeeeaaaa
+aaaaeeke#eeeeeeeeeeeeeeeeee#eeeeaaaa
+aaaaeeee#eeeeeeeeeeeleeeeee=eeeeaaaa
+aaaaeeee+eeeeeeeeeeeeeeeeee#eeeeaaaa
+aaaaeeee#eeeeemeeeeeeemeeee#eeeeaaaa
+aaaaeeee#eeeeeeeeeeeeeeeeee#eeeeaaaa
+aaaaeeee#eeeeeeeeeneeeeeeee#eeeeaaaa
+aaaaeeee#eoeeeeeeeeeeeeeeep#eeeeqaaa
+aaaaeeee#eeeeeeeeeeeeeeeeee#eeeeaaaa
+aaaaeeee####=####++#####=###eeeeaaaa
+aaaaereeeeeeeeeeeeeeeeeeeeeeeeeeaaaa
+aaaaeeeeeeeseeeeeeeeeeeeeeeeeeeeaaaa
+EaaaeeeeeeteeeeeeeeeeeeeeeeeueeeaaaE
+aaaaeeeeveeeeeeeeeeeeeweeeeeeeeeaaaa
+aaaaeeeeeeeeeexeeeeeeeeexeeeeeeeaaaa
+aaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaaa
+aaaaeeeeyeeeeeeeeeeeeeeeeeeezeeeaaaa
+aaaaeeeeeeeeeeeeeeeeeeeeeAeeeeeeaaaa
+aaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaaa
+aaaaeBeweeeeeeeeegCeDeeeeeeeaeeeaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaFaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaGaaaaaaaaqaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaa

@@ -1,0 +1,78 @@
+// A field hospital the Authority left in one night. The medic who stayed behind is not a soldier and talks to anyone.
+// Whoever died in the ward did not stay dead.
+@location location.buffer.field_hospital
+@name buffer.place.field_hospital
+@size 38 36
+@tags landmark military clinic
+
+@legend
+a tile asset=tile.buffer.scorched
+b tile asset=tile.world.gravel
+c tile asset=tile.world.dirt
+d prop asset=sprite.world.oil_stain angle=110
+e prop asset=sprite.world.skid angle=75
+f room size=10x8 daylight=0.45
+g tile asset=tile.world.floor_clinic
+h prop asset=sprite.world.rubble
+i room size=10x10 daylight=0.3
+j light colour=#dff5ff radius_m=6
+k prop asset=sprite.world.medical_cart physics=low
+l tile asset=tile.world.floor_clinic physics=low
+m prop asset=sprite.world.hospital_bed physics=low
+n spawn enemy=enemy.husk state=dormant
+o marker id=buffer.hospital.records use=buffer.use.records hold=2
+p spawn npc=npc.buffer.okafor
+q spawn npc=npc.buffer.amsel
+r light colour=#dff5ff radius_m=6 flicker=0.5
+s container kind=locker loot=loot.common.pharmacy
+t container kind=shelf loot=loot.common.pharmacy
+u spawn enemy=enemy.sprinter state=dormant
+v container kind=locker loot=loot.buffer.medical
+w prop asset=sprite.buffer.stump physics=low
+x tile asset=tile.world.dirt physics=low
+y prop asset=sprite.world.ambulance physics=low
+z prop asset=sprite.buffer.tent physics=low
+A prop asset=sprite.world.leaves_small
+B prop asset=sprite.world.puddle angle=110
+C prop asset=sprite.world.rubble angle=75
+D prop asset=sprite.world.body_bag physics=low
+F prop asset=sprite.buffer.stump physics=low angle=110
+G prop asset=sprite.world.oil_stain
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaacbbbbaaaaaaaaaaaaadaaaa
+aaaacccccccccccebbbbccccccccccccccaaaa
+addaccccccccccccbbbbccccccccccccccaaaa
+aaaac###=####=###bbbc####=###=###caaaa
+aaaac#fggggggggg#hbbc#iggggggggg#caaaa
+aaaac#ggggjgggkg#bbbc#glmgggglmg#caaaa
+aaaac#gggggggggg#bbbc#gggggngggo#caaaa
+aaaac=gggpggggqg#bbbc#gggggggggg#caaaa
+aaaac#gggggggggg+bbbc+glmggrglmg=caaaa
+aaaac#gggggggggg#bbbc#gggggggggg#caaaa
+aaaac#gggggglmgg#bbbc#gggggngggg#caaaa
+aaaac#sggggggggt#bbbc#glmgggglmg#caaaa
+aaaac#####+######bbbc#gggggggggg#caaaa
+aaaaccccccccccccbbbbc#gguggggggv#caaaa
+aaaaccccccccccccbbbbc#####+######caaaa
+Eaaaccecccccccccbbbbccccccccccccccaaaa
+aaawccccccecccccbbbbccxxxxxcccccccaaaa
+aaaaccccccccccccbbbbccxxyxxcccccccaaaE
+aaaaccxxxxxxccccbbbbccccccccccccccaaaa
+aaaaccxxxxxxccccbbbbcccccxxxxxxcccaaaa
+aaaaccxxxzxxccccbbbbcccccxxxxxxcccaaaa
+aaaaccxxxxxxccccbbAbcccccxxxzxxcccaaaa
+aaaaccccccccccccbbbbcccccxxxxxxcccaaaa
+aaaaccccccccccccbbbbccccccccccccccBaaa
+aaaaccccccccccccbbbbcccCcCccccccccaaaa
+aaaaccccccccccccbbbbccccccccccccccaaaa
+aaaacxDccxDccxDcbbbbccccxDccxDcccFaaaa
+aaaaccccccccccccbbbbccccccccccGcccaaaa
+aaaaccccccccccccbbbbccccccccccccccaaaa
+aaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaabbEbaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,86 @@
+// Post Osprey, the forward post in the east. A turret covers the road, and the gap in the wire is behind the trucks.
+@location location.buffer.post_osprey
+@name buffer.place.post_osprey
+@size 38 36
+@tags landmark military post
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.puddle
+c prop asset=sprite.buffer.stump physics=low angle=110
+d tile asset=tile.buffer.scorched physics=low
+e prop asset=sprite.buffer.razor_wire physics=low
+f tile asset=tile.world.gravel
+g container kind=locker loot=loot.buffer.soldier
+h container kind=crate loot=loot.buffer.ammunition
+i tile asset=tile.world.gravel physics=low
+j prop asset=sprite.buffer.razor_wire physics=low angle=90
+k prop asset=sprite.buffer.army_truck physics=low
+l prop asset=sprite.buffer.tent physics=low
+m prop asset=sprite.world.puddle angle=75
+n prop asset=sprite.world.floodlight physics=low
+o spawn enemy=enemy.fca_drone state=idle
+p prop asset=sprite.world.rubble
+q prop asset=sprite.world.skid
+r marker id=buffer.post_osprey.post_1 patrol=post step=1
+s spawn enemy=enemy.fca_trooper state=idle
+t light colour=#dfe8ff radius_m=8
+u marker id=buffer.post_osprey.post_2 patrol=post step=2
+v prop asset=sprite.world.papers angle=75
+w room size=8x6 daylight=0.35
+x tile asset=tile.world.floor_lino
+y container kind=locker loot=loot.buffer.officer
+z light colour=#cfe0ff radius_m=6
+A prop asset=sprite.buffer.crater
+B tile asset=tile.world.floor_lino physics=low
+C prop asset=sprite.world.desk physics=low
+D marker id=buffer.post_osprey.post_4 patrol=post step=4
+F prop asset=sprite.world.skid angle=200
+G fuse_box
+H marker id=buffer.osprey.log
+I container kind=shelf loot=loot.buffer.supplies
+J marker id=buffer.post_osprey.post_3 patrol=post step=3
+K post enemy=enemy.fca_searchlight facing=90
+L post enemy=enemy.fca_turret facing=90
+M prop asset=sprite.buffer.stump physics=low
+N prop asset=sprite.world.sandbags physics=low
+O prop asset=sprite.world.oil_stain angle=110
+P prop asset=sprite.world.skid angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aacaaaaddedddedddedddedddedddedaaaaaaa
+aaaaaaffffffffffffffffffffffffffaaaaaa
+aaaaadffffffffffffffffffffffffffaaaaaa
+aaaaadffffffffffffffffgfhiiiiiiiaaaaaa
+aaaaajafffiiiiiifffffffffiiikiiiaaaaaE
+aaaaadffffiiiiiifffffffffiiiiiiiaaaaaa
+aaaaadffffiiiliiffffffmfffffffffaaaaaa
+aaaaadffffiiiiiifffffffffiiiiiiiadaaaa
+aaaaajaffffffffffffffffffiiikiiiadaaaa
+aaaaadfffffffffffffffffffiiiiiiiajaaaa
+aaaaadffffffffffffffffffffffffffadaaaa
+aaaaadfffffffffffnffffffopfffqffadaaaa
+aaaaajafffrfsfffftufffffffffffffadaaaa
+aaaaadffffffffffffffffffffffffffajaaaa
+aaaaadffffffffffffff#####+####ffadaaaa
+aqaaadfffffffffvffff#wxxxxxxy#ffadaaaa
+aaaaajafffffffffffff#xxxxxxxx#ffadaaaa
+aaaaadffffffffffffff#xxxxzxxx=ffajaaaa
+aaaaadffffffffAfffff+xxxxxxxx#ffadaaaa
+aaaaadffffffffffsfff#xxBCxxxx#ffadaaaa
+aaaaajaffDffFffvffGf#xHxxxxxI#ffadaaaa
+aaaaadffffffffffffff###=######ffajaaaa
+aaaaaafffffffffffJffffffffffffffadaaaa
+aaaaaafffKffffffffffffffffffffffaaaaaa
+aaaaaaffffafffffaLfffffffffMffffaaaaaa
+aaaaaaaaadNaaaaaOaaaaaaaaaaaaaaaaaaaaa
+aPaaaaaaaaaaaaaadNaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Eaacaaaaaaaaaaaaaaaaaaaaaaaacaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

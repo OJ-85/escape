@@ -1,0 +1,72 @@
+// A convoy that never reached Checkpoint 9. The manifests are in the second truck.
+@location location.buffer.convoy_wreck
+@name buffer.place.convoy_wreck
+@size 40 34
+@tags site military
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.leaves_small angle=200
+c prop asset=sprite.world.leaves_small angle=75
+d prop asset=sprite.buffer.stump physics=low
+e prop asset=sprite.world.papers angle=200
+f prop asset=sprite.world.oil_stain angle=200
+g prop asset=sprite.buffer.stump physics=low angle=110
+h prop asset=sprite.buffer.crater
+i tile asset=tile.world.asphalt
+j container kind=crate loot=loot.buffer.supplies
+k marker id=buffer.convoy.manifest use=buffer.use.manifest hold=2
+l container kind=crate loot=loot.buffer.medical
+m spawn enemy=enemy.spitter state=idle chance=0.7
+n tile asset=tile.world.asphalt physics=low
+o prop asset=sprite.buffer.army_truck physics=low
+p spawn enemy=enemy.sprinter state=idle
+q spawn enemy=enemy.husk state=dormant
+r prop asset=sprite.world.car_burnt physics=low
+s prop asset=sprite.world.leaves_small angle=110
+t prop asset=sprite.world.oil_stain angle=110
+u prop asset=sprite.world.skid angle=200
+v spawn enemy=enemy.husk state=idle
+w prop asset=sprite.buffer.ammo_crate physics=low
+x container kind=crate loot=loot.buffer.ammunition
+y tile asset=tile.buffer.scorched physics=low
+z prop asset=sprite.world.body_bag physics=low
+A prop asset=sprite.world.skid
+B prop asset=sprite.world.papers angle=75
+C prop asset=sprite.world.puddle angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaabaaacaadaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaafa
+aaaaaaaaaaaaagaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaahaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaadaaaaaaaaaaadaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaadaaaaaaaaaaaaaaaaaaaaaaaaa
+iiiiiiiiiiiiiaaaaaaaaaaaaaaaaaaaaaabaaaa
+iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiaaaaaaa
+iiiiiiiiiiiiijiikiiiiiliiiiimiiiiiiiiiii
+iiiiinnnnnnniiiiiiiiiiiiiiiiiiiiiiiiiiii
+Eiiiinnnonnniiiiiiiiiiiiiiinnnnniiipiiii
+iiiiinnnnnnniiiinnnnnnnqiiinnrnniiiiiiii
+iiiiiiisiiiiiiiinnnonnniiiiiiiiiiiiiiiiE
+iiciaiiiiiiiitiinnnnnnniiiiiiiiiiiiiiiii
+aaaauasiiiiviiwiiiiiiiiiihiiiiiiixiiiiii
+aaaaayzaaaaaaaaaaaaaaaaaaaAiinziiaiiiiii
+aaaaaaaaaaaaaaayzaaaaaaaaaaaaaaaahaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaagaaaaaaauaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaagaaaaaaaaaaa
+aaaaaaaaaaaaaaaagaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaBaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaCaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

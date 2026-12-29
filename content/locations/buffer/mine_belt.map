@@ -1,0 +1,58 @@
+// The mine belt. There is a path, if you trust your ears more than your feet.
+@location location.buffer.mine_belt
+@name buffer.place.mine_belt
+@size 40 34
+@tags site minefield
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.buffer.stump physics=low angle=110
+c prop asset=sprite.world.leaves_small angle=75
+d spawn enemy=enemy.husk state=idle
+e prop asset=sprite.buffer.mine_sign physics=low
+f prop asset=sprite.buffer.stump physics=low
+g mine chance=0.9
+h container kind=crate loot=loot.buffer.sapper
+i tile asset=tile.buffer.scorched physics=low
+j prop asset=sprite.world.body_bag physics=low
+k prop asset=sprite.buffer.crater
+l prop asset=sprite.world.puddle angle=75
+m prop asset=sprite.world.oil_stain angle=75
+n prop asset=sprite.world.puddle
+o prop asset=sprite.world.oil_stain angle=200
+
+@level street
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaabaaaaaaaaaaacaaadaaaaaaaaaaE
+aaaaaaaaeaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaagaaagaaaaaaaaaaaaaagaaaaagaaaaaaaaaaa
+aaaaaaaaaaaaagaaagaaaaaaaaaaaaaaagaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaagaaaaaaaaaaaaaaaaaaaaaaaagaaaaaaaaa
+aaaaaaaaagaaaagaaaagaaaaagaaaaaaaaagaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaahaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaagaaagaaaaaaaaagaaaagaaaaaaa
+aagaaaagaaaaaaaaaaijaaagaaaaaaaaaaaaaaaa
+aaaaaaaaaakaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaalaa
+aaaaaaaaaaaaaaaaakaaaaaaaaaaaaaaaaaaaaaa
+aaaagaaaagaaaagaaaaagaaaagaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaamanaaaaaaaagaaaagaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaakaaafaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaalaaaaaaaaaaaaaa
+aagaaaaaaaaaaaaaaagaaaagaaaaaaaaagaaaaaa
+aaaaaaaagaaaagaaaaaaaaaaaaagaaaaaaaaagaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaafaaaaaaaaaaaaoaaaaaaaaaaa
+aaaaaaaaeaaadaaaaaaaaaaaaaaaaaeaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa
