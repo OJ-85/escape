@@ -1,0 +1,11 @@
+[
+  {"id": "noise.traversal.vault", "radius_m": 4},
+  {"id": "noise.traversal.slide", "radius_m": 5},
+  {"id": "noise.traversal.climb", "radius_m": 3},
+  {"id": "noise.traversal.mantle", "radius_m": 4},
+  {"id": "noise.traversal.jump", "radius_m": 7},
+  {"id": "noise.traversal.zipline", "radius_m": 8},
+  {"id": "noise.traversal.drop", "radius_m": 10},
+  {"id": "noise.traversal.roll", "radius_m": 6},
+  {"id": "noise.traversal.grapple", "radius_m": 6}
+]

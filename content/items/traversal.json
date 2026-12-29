@@ -1,0 +1,12 @@
+[
+  {
+    "id": "item.grapple_line",
+    "name_key": "items.grapple_line.name",
+    "desc_key": "items.grapple_line.desc",
+    "icon": "icon.items.grapple_line",
+    "category": "tool",
+    "stack_max": 1,
+    "value": 60,
+    "equip_slot": "tool"
+  }
+]
