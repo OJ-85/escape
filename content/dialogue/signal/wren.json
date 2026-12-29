@@ -66,6 +66,19 @@
           },
           {
             "text_key": "signal.plan_night.a_c2",
+            "to": "loud"
+          }
+        ]
+      },
+      {
+        "id": "loud",
+        "lines": [
+          {
+            "text_key": "signal.plan_night.loud_1"
+          }
+        ],
+        "next": [
+          {
             "to": "night"
           }
         ]
@@ -140,13 +153,26 @@
           },
           {
             "text_key": "signal.plan_night.trust_c2",
-            "to": "done",
+            "to": "sworn",
             "effects": [
               {
                 "do": "set_flag",
                 "flag": "act1.wren_trust"
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "sworn",
+        "lines": [
+          {
+            "text_key": "signal.plan_night.sworn_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "done"
           }
         ]
       },
@@ -224,6 +250,29 @@
                 "do": "set_flag",
                 "flag": "signal.said_names"
               }
+            ],
+            "when": [
+              {
+                "if": "flag",
+                "flag": "signal.osei"
+              }
+            ]
+          },
+          {
+            "text_key": "signal.dawn.a_c4",
+            "to": "count",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "signal.osei",
+                "not": true
+              }
+            ],
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "signal.said_count"
+              }
             ]
           },
           {
@@ -253,6 +302,20 @@
         "lines": [
           {
             "text_key": "signal.dawn.names_1",
+            "narration": true
+          }
+        ],
+        "next": [
+          {
+            "to": "go"
+          }
+        ]
+      },
+      {
+        "id": "count",
+        "lines": [
+          {
+            "text_key": "signal.dawn.count_1",
             "narration": true
           }
         ],
