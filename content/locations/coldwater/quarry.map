@@ -1,0 +1,86 @@
+// The gravel quarry. Water stands in the pit and the crusher shed is locked.
+@location location.coldwater.quarry
+@name coldwater.place.quarry
+@size 42 40
+@tags open mine
+
+@legend
+a tile asset=tile.world.gravel
+b prop asset=sprite.world.tree_pine physics=low
+c prop asset=sprite.world.rock_flat angle=200
+d prop asset=sprite.world.rubble physics=low angle=200
+e prop asset=sprite.world.rock physics=low
+f prop asset=sprite.world.rubble physics=low angle=110
+g prop asset=sprite.world.rock physics=low angle=110
+h container kind=crate loot=loot.common.night_cache
+i prop asset=sprite.world.rock physics=low angle=200
+j prop asset=sprite.world.tree_pine physics=low angle=110
+k prop asset=sprite.world.puddle angle=200
+l container kind=crate loot=loot.common.hardware
+m tile asset=tile.world.mud
+n tile asset=tile.millrace.water physics=gap
+o prop asset=sprite.coldwater.mine_cart physics=low
+p prop asset=sprite.world.puddle
+q spawn enemy=enemy.brute state=dormant
+r prop asset=sprite.coldwater.mine_cart physics=low angle=90
+s spawn enemy=enemy.husk state=idle
+t spawn enemy=enemy.spitter state=dormant
+u prop asset=sprite.world.rock_flat
+v prop asset=sprite.world.puddle angle=110
+w prop asset=sprite.world.rock_flat angle=110
+x container kind=crate loot=loot.common.garage
+y room size=8x6 daylight=0.15
+z tile asset=tile.world.concrete
+A container kind=shelf loot=loot.common.workshop
+B tile asset=tile.world.gravel physics=low
+C prop asset=sprite.world.container physics=low
+D prop asset=sprite.world.pickup physics=low
+F prop asset=sprite.world.workbench physics=low
+G tile asset=tile.world.dirt
+H door lock=simple
+I spawn enemy=enemy.husk state=dormant
+J light colour=#cfe0ff radius_m=5 flicker=0.5
+K container kind=locker loot=loot.coldwater.quarry
+L prop asset=sprite.world.rubble physics=low
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aabaaaacaaaaaaaaaaaaaaaaadaaeaaaaaaaaafaaa
+aaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaafaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaagaaaaaaaaaaahaaiaaajaaaaaaaaaaaaja
+aaiaaaaaaaaabaaajaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaalaaaammmmmmmmmmmmmmmmmmmaaaaaaaaaiaa
+aaaaaaaaaaaannnnnnnnnnnnnnnnnafaaaaaaaaaaa
+aaaaaaaaaaaannnnnnnnnnnnnnnnnaaaaaoaaaaaaa
+aeaaeaaaaaaannnnnnnnnnnnnnnnnaaaaaaaaapaaa
+aaaaaaaaafaannnnnnnnnnnnnnnnnaaaaaaaaaaaaa
+aaaaaaqaaaaannnnnnnnnnnnnnnnnaaeaaaaraaaaa
+aaaaaaaaaaaannnnnnnnnnnnnnnnnaaaaaaaaaapaa
+aapaaaaaaaaannnnnnnnnnnnnnnnnaaaaaaaaaaaaa
+aaaaaaaaaaaannnnnnnnnnnnnnnnnaaaaiaaaaaaaa
+aaaaaaaaaaaannnnnnnnnnnnnnnnnaaaaaaaaaaaaa
+aaaaaaaasaaannnnnnnnnnnnnnnnnaaaaataaaaiaa
+aaaaaaaaaaaannnnnnnnnnnnnnnnnaaaaaaaaaaaaa
+agaaaaaaaaammmmmmmmmmmmmmmmmmmaaaauaaaaaaa
+aaaaaaaaaeammmmmmmmmmmmmmmvmmmkaaaaawaaaia
+aaaaaaaaaaaaacaaaaagaaaaaakaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaasaaagaaakadaxaaaaa
+aaaa####=#####aaaaaaaafaaaaaaaaaaaaaaafaaa
+aaaa#yzzzzzzA#aaaaaaaaaaaaBBBBBaaCaaaaaaaa
+aaaa#zzzzzzzz#aaaaaaaaaaaaBBDBBaaaaaaaaaaa
+aaaa#zzzFzzzz#aaaaGGGGaaaaBBBBBaaaaaaaaaaa
+adaa#zzzzzzzzHaaaaGGGGaiaaaaaaaaaaaaaaaaaa
+aaaa#zzIzzJzz#aaaaGGGGaaaaaaaaaaaaaasaaaaa
+aaaa#Kzzzzzzz#aaaaGGGGaaaaaaaaaaaaaaaaaaaa
+aaaa##########aaaaGGGGGGGGGGGGGGGGGGGGGGGG
+aaaaaaaaaaaaaaaaaaGGGGGGGGGGGGGGGGGGGGGGGE
+aaaaaaaaaaaaaaaaaaGGGGGGGGGGGGGGGGGGGGGGGG
+aacaaaaaaaaaaaaaaaGGGGaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaLaaGGGGaaaaafaaaaaaaaaiawaa
+aaaaagaaaaaaaaaaaaGGGGaaaaaaaaaaiaaaaaaaaa
+aaaaaaaaaiaaaaaaaaGGGGaaLaaaaaaaaaaaaaaaea
+aaaaaaaaaaaaaaaaaaGGEGaaaaaaaaaaaaaaaaaaaa

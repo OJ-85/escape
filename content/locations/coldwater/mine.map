@@ -1,0 +1,106 @@
+// The No. 6 mine. The shaft under the headframe leads down to what sings there.
+@location location.coldwater.mine
+@name coldwater.place.mine
+@size 42 42
+@tags landmark den mine
+
+@legend
+a tile asset=tile.world.gravel
+b tile asset=tile.coldwater.fern physics=veil
+c prop asset=sprite.world.bush physics=veil
+d prop asset=sprite.world.bush physics=veil angle=200
+e prop asset=sprite.world.bush physics=veil angle=110
+f prop asset=sprite.world.tree_pine physics=low
+g prop asset=sprite.world.rock physics=low angle=110
+h prop asset=sprite.world.tree_pine physics=low angle=110
+i prop asset=sprite.world.tree_pine physics=low angle=200
+j prop asset=sprite.world.rock physics=low angle=200
+k prop asset=sprite.world.leaves angle=110
+l prop asset=sprite.world.rock physics=low
+m tile asset=tile.world.dirt
+n prop asset=sprite.world.rubble physics=low angle=110
+o room size=16x12 daylight=0.08
+p tile asset=tile.world.concrete
+q tile asset=tile.world.concrete physics=low
+r container kind=shelf loot=loot.common.workshop
+s spawn enemy=enemy.husk state=dormant
+t prop asset=sprite.coldwater.headframe physics=low
+u den
+v prop asset=sprite.world.rubble physics=low angle=200
+w prop asset=sprite.world.tree_dead physics=low
+x prop asset=sprite.world.rock_flat angle=200
+y light colour=#ff5a46 radius_m=6 flicker=0.3
+z prop asset=sprite.coldwater.mine_cart physics=low
+A prop asset=sprite.coldwater.mine_cart physics=low angle=90
+B prop asset=sprite.world.leaves
+C container kind=locker loot=loot.coldwater.mine
+D prop asset=sprite.world.rubble physics=low
+F room size=6x5 daylight=0.3
+G tile asset=tile.world.floor_wood
+H container kind=shelf loot=loot.coldwater.mine_office
+I prop asset=sprite.world.desk physics=low
+J marker id=coldwater.mine.gate
+K light colour=#ffd9a0 radius_m=5
+L prop asset=sprite.world.rail_track
+M container kind=locker loot=loot.common.office
+N prop asset=sprite.world.oil_stain angle=200
+O prop asset=sprite.world.puddle angle=200
+P prop asset=sprite.coldwater.effigy physics=low
+Q prop asset=sprite.world.rubble angle=110
+R prop asset=sprite.world.oil_stain
+S prop asset=sprite.world.rock_flat angle=110
+T spawn enemy=enemy.husk state=idle
+U prop asset=sprite.world.puddle angle=110
+V prop asset=sprite.world.lamp_post physics=low angle=90
+W light colour=#ffb366 radius_m=8
+X prop asset=sprite.world.puddle
+Y prop asset=sprite.world.rock_flat
+Z spawn enemy=enemy.sprinter state=dormant
+0 spawn enemy=enemy.cantor state=dormant
+1 container kind=crate loot=loot.common.hardware
+2 prop asset=sprite.world.log physics=low angle=110
+3 prop asset=sprite.world.leaves angle=200
+
+@level street
+aaaaabcbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaade
+aaaadbaaabaaaaaaaaaaaaaaaaaaaaafaaagaaaaac
+aahabbaiacaaaaaaaaaaaaaaaaaaaaaaaaaaaaahad
+caaadbaaacajaaaaaaaaaaaaaaaaaaaaaaaaaaaaab
+cebakbbbbbaaaaaaaaaaaaaaaaaaaaaalaaagaaaaa
+dceaaaaaadaaaaaaaaaaaaaaaaaaaaammmmmmmmmna
+acaaiaaaaaaa##################ammmmmmmmmaa
+aaaaaaaaafaa#opqqqqqppp#ppppr#ammmmlmmmmaa
+aaaaaaaaaaaa#ppqqqqqppp#pppsp#ammmmmmmmmga
+aaaafaaaaaea#ppqqtqqpup#ppppp#ammmmmmmmmaa
+aaaaaaaafaba#ppqqqqqppp#ppppp=ammmvmmjmmaa
+aaaaaaaaaaba#ppqqqqqppp#ppppp#ammmmmmmmmva
+aaawaaaaaaaa+pppppppppppppppp#ammmmmmmmmaa
+axaaaaaaaaaa#ppppppppyppppppp#ammmmmmmmmaa
+aecbaaaaaaaa#pppppppppppppzpp#ammmmgmmmmaa
+abbbaaaahaaa#pppppppppppppppp=ammmmmmmmmja
+aaabafaaaaaa#ppAppppppppppppp#amlmmmmmmmaa
+ajaaaaaaaBaa#pppppppppppppppp#ammmmmmmmmaa
+aaaaaaaaaaaa#pppppppppppppppC#ammmmmmmmmaa
+aaaaaaaaaaaa########+#########aalaaanaaDaa
+aaaa########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaa#FGGGHG#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaa#GIGGGG#aaaaaaaaJaaaaaaaaaaaaaaaaaaaaa
+aaaa#GGGGGG+aaaaaaammmaaaaaaaaaaaaaaaaaaaa
+aaaa#GsGKGG#aaaaaaammmaaaaaaaaLaaaLaaaLaaa
+aaaa#MGGGGG#aaaaaaammmaaaaaaaaaaaaaaaaaaaa
+aaaa###=####aaaaaaammmaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaammmaaaaaaaaaazaaaaAaaaa
+aaaNaaaaaaaaaaaaaaammmaaaaaaaOaaaaaaaaaaaa
+mmmmmmmmmmmmmmmmmmmmmmaaaaPaaaaaaaaaaQOaaa
+EmmmmmmmmmmmmmmmmmmmmmaaaRaaaaaaaaaaaaaaaa
+mmmmmmmmmmmmmmmmmmmmmmaaaaaaaaaaSaaTaaaaaa
+aaaaaaaaaaaaaaaaaaammmaaaUaaaaaaaaaaaaaaaa
+aaaaaiaaaaaaaaaaaaammmaaaVaaaaaaaaaaaaaaaa
+aaaaaaacbaaaaaaaaaammmaWaaaaaaaaaXaYaaaaaa
+aaabdbbeZdaaUaaPaaammmaaaaaaaaRaaaSaaaaxaa
+aaaabaaabaaaaaaOaaammmaaaaaaaaaaaaaaaaaaaa
+aaaaaahaaaaaaaaaaaammmaaaaaa0aaaaaaaaa1aaa
+a2aaaaaaaaa3Naaaaaammmaaaaaaaaasaaaaaaaaaa
+aaaaaaaaaaaaOaaaaaammmaaaasaaaaaaaaaaaaaaa
+aaaaaaiaaaaaaaaaaaammmaaaaaaaaaaaaaaaaaaaa
+3aaaaaaaaaaaaaaaaaamEmaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,83 @@
+// A hunter's cabin deep among the trees. Whoever lived here had visitors, and traps for them.
+@location location.coldwater.hunters_cabin
+@name coldwater.place.hunters_cabin
+@size 32 32
+@tags home forest
+
+@legend
+a tile asset=tile.world.forest
+b prop asset=sprite.world.bush physics=veil
+c tile asset=tile.coldwater.fern physics=veil
+d prop asset=sprite.world.bush physics=veil angle=110
+e prop asset=sprite.world.bush physics=veil angle=200
+f prop asset=sprite.world.leaves angle=110
+g prop asset=sprite.world.leaves_small angle=110
+h prop asset=sprite.world.tree_pine physics=low
+i prop asset=sprite.world.tree_dead physics=low angle=110
+j prop asset=sprite.world.tree_dead physics=low angle=200
+k prop asset=sprite.world.tree_pine physics=low angle=200
+l prop asset=sprite.world.log physics=low angle=200
+m prop asset=sprite.world.tree_dead physics=low
+n prop asset=sprite.world.log physics=low angle=110
+o prop asset=sprite.world.rock_flat angle=200
+p prop asset=sprite.world.rock physics=low
+q prop asset=sprite.world.leaves_small
+r room size=9x8 daylight=0.25
+s tile asset=tile.world.floor_wood
+t container kind=shelf loot=loot.common.kitchen
+u prop asset=sprite.world.tree_pine physics=low angle=110
+v prop asset=sprite.world.bed physics=low
+w light colour=#ffd9a0 radius_m=5
+x prop asset=sprite.world.leaves angle=200
+y container kind=crate loot=loot.common.night_growth
+z prop asset=sprite.world.rug
+A spawn enemy=enemy.husk state=dormant
+B prop asset=sprite.world.table_kitchen physics=low
+C room size=4x4 daylight=0.1
+D container kind=crate loot=loot.common.kitchen
+F container kind=locker loot=loot.coldwater.hunter
+G container kind=crate loot=loot.common.hunting
+H container kind=locker loot=loot.coldwater.smokehouse
+I tile asset=tile.world.forest physics=low
+J tile asset=tile.world.dirt
+K prop asset=sprite.world.rock physics=low angle=200
+L prop asset=sprite.coldwater.log_pile physics=low
+M door lock=simple
+N spawn enemy=enemy.husk state=idle
+O spawn enemy=enemy.lurker state=dormant
+P spawn enemy=enemy.caller state=dormant
+Q prop asset=sprite.world.log physics=low
+
+@level street
+aabccdaaaecbfaaaaaaaaaaaaaaaaaaa
+gaaaccahadcaaaaiaaajaaakaalaaaaa
+aajaccaaaccahaaaaaaaaaaaaaaaaaaa
+aaaabcaccecaaacaaaccaaaaaaaaaaab
+aaaaaaaaaaaacaaaaaacajaahaaaaiac
+aaaaaaaaaahaeahaaaaaaaaaaaaaaaad
+amaanaakaaaaaaaaaaaaaoaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaapaakaaaaa
+dccaaaaaaa###=#######aaaaaaaaaaa
+aecakaaqaa#rssssssst#aecaaaaauaa
+aaaaaaaaaa#svsssssss#acaaaaaaaaa
+aaaaaaamaa#ssssswsss#adaiaaaxaaa
+aakayaaaaa#sssszssss=adaaaaaaaaa
+qaaaaaaaaa#ssssssAss#aeaaaaaaaaa
+aaacccaaaa#sssssssss#aaa######aa
+acaaabapaa#sssssssBs#aaa#CssD#aa
+adamacaaaa#FsssssssG#aaa#ssss#aa
+aeaaabccaa#####+#####aaa#Hsss#aa
+aaacIIIIIaaaaaJJaaaaaaaa#ssss#aa
+aKaeIILIIaaaaaJJaaaaaaaa##M###aa
+aaacIIIIIaaaaaJJaaaaaaaaaaaaaaaa
+aaabccoaaaaaaaJJaaaaaaaaaaaaaaaa
+akaeccccaaaNaaJJaaaaaaaaaaaaaaaa
+aaacaaaeaaaaaaJJaaaaaaaOaaaaaaaa
+aaacauacaaaaaaJJJJJJJJJJJJJJJJJJ
+aaacaaacPaaaaaJJJJJJJJJJJJJJJJJE
+aaaaaaacaaaaaaJJaaaaaaaxaaaaaaaa
+aahaahabaaaaaaJJaaaahaaaaaaaaaaa
+aaaaaaacaaaaaaJJaacaaaaaaaaacdca
+aaaaaaaaaaaaaaJJaaaacaaaaaaaaacc
+aaakaakaaaaaaaJJaaQabakaauaakaca
+aaaaaaaaaaaaaaJEaaaabaaaaaaaaaaa
