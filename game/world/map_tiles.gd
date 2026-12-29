@@ -3,9 +3,11 @@ extends RefCounted
 ## Tile sets for map chunks, built from asset IDs. One is shared by all locations of a region.
 ##
 ## A plain name such as "wall" is `tile.<region>.wall` when that asset exists, and otherwise
-## `tile.world.wall`, so a region gets its own look by adding art.
+## `tile.world.wall`, so a region gets its own look by adding art. The same goes for the shared
+## tiles by their whole ID: `tile.world.concrete` is the pavement of the region it lies in.
 
 const PIXELS: int = 128
+const SHARED: String = "tile.world."
 
 static var _of_region: Dictionary[String, MapTiles] = {}
 
@@ -50,7 +52,8 @@ func piece(source_id: int, cell: Vector2i) -> Vector2i:
 
 
 func asset_id(tile: String) -> StringName:
-	if tile.contains("."):
+	var short: String = tile.trim_prefix(SHARED)
+	if short.contains("."):
 		return StringName(tile)
-	var own: StringName = StringName("tile.%s.%s" % [_region, tile])
-	return own if Assets.has(own) else StringName("tile.world.%s" % tile)
+	var own: StringName = StringName("tile.%s.%s" % [_region, short])
+	return own if Assets.has(own) else StringName(SHARED + short)

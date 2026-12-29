@@ -31,12 +31,12 @@
   {"id": "other.stacks.rail_switch.colour", "type": "other", "path": "assets/generated/sprites/stacks/rail_switch.png", "origin": "generated", "licence": "project"},
   {"id": "normal.stacks.rail_switch", "type": "normal", "path": "assets/generated/sprites/stacks/rail_switch_n.png", "origin": "generated", "licence": "project"},
   {"id": "other.stacks.rail_switch.shine", "type": "other", "path": "assets/generated/sprites/stacks/rail_switch_s.png", "origin": "generated", "licence": "project"},
-  {"id": "tile.stacks.cobbles", "type": "tile", "path": "assets/generated/sprites/stacks/cobbles.tres", "size": [768, 768], "pivot": [0, 0], "origin": "generated", "licence": "project"},
-  {"id": "other.stacks.cobbles.colour", "type": "other", "path": "assets/generated/sprites/stacks/cobbles.png", "origin": "generated", "licence": "project"},
-  {"id": "normal.stacks.cobbles", "type": "normal", "path": "assets/generated/sprites/stacks/cobbles_n.png", "origin": "generated", "licence": "project"},
-  {"id": "other.stacks.cobbles.shine", "type": "other", "path": "assets/generated/sprites/stacks/cobbles_s.png", "origin": "generated", "licence": "project"},
-  {"id": "tile.stacks.oily_concrete", "type": "tile", "path": "assets/generated/sprites/stacks/oily_concrete.tres", "size": [768, 768], "pivot": [0, 0], "origin": "generated", "licence": "project"},
-  {"id": "other.stacks.oily_concrete.colour", "type": "other", "path": "assets/generated/sprites/stacks/oily_concrete.png", "origin": "generated", "licence": "project"},
-  {"id": "normal.stacks.oily_concrete", "type": "normal", "path": "assets/generated/sprites/stacks/oily_concrete_n.png", "origin": "generated", "licence": "project"},
-  {"id": "other.stacks.oily_concrete.shine", "type": "other", "path": "assets/generated/sprites/stacks/oily_concrete_s.png", "origin": "generated", "licence": "project"}
+  {"id": "tile.stacks.asphalt", "type": "tile", "path": "assets/generated/sprites/stacks/asphalt.tres", "size": [512, 512], "pivot": [0, 0], "origin": "generated", "licence": "project"},
+  {"id": "other.stacks.asphalt.colour", "type": "other", "path": "assets/generated/sprites/stacks/asphalt.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.stacks.asphalt", "type": "normal", "path": "assets/generated/sprites/stacks/asphalt_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.stacks.asphalt.shine", "type": "other", "path": "assets/generated/sprites/stacks/asphalt_s.png", "origin": "generated", "licence": "project"},
+  {"id": "tile.stacks.concrete", "type": "tile", "path": "assets/generated/sprites/stacks/concrete.tres", "size": [512, 512], "pivot": [0, 0], "origin": "generated", "licence": "project"},
+  {"id": "other.stacks.concrete.colour", "type": "other", "path": "assets/generated/sprites/stacks/concrete.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.stacks.concrete", "type": "normal", "path": "assets/generated/sprites/stacks/concrete_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.stacks.concrete.shine", "type": "other", "path": "assets/generated/sprites/stacks/concrete_s.png", "origin": "generated", "licence": "project"}
 ]

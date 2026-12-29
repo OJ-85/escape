@@ -36,6 +36,30 @@ var drawn: Dictionary = {}
 var roofways: Dictionary = {}
 
 
+func _loaded() -> void:
+	var tiles: MapTiles = MapTiles.of(String(id).get_slice(".", 1))
+	for part: Variant in [ground, yards, drawn]:
+		_use_own_ground(part, tiles)
+
+
+## The shared grounds in the rules become those of the region, wherever it has its own.
+func _use_own_ground(rules: Variant, tiles: MapTiles) -> void:
+	var is_table: bool = rules is Dictionary
+	var keys: Array = (rules as Dictionary).keys() if is_table else range(rules.size())
+	for key: Variant in keys:
+		var value: Variant = rules[key]
+		if value is Dictionary or value is Array:
+			_use_own_ground(value, tiles)
+		elif value is String and (value as String).begins_with(MapTiles.SHARED):
+			rules[key] = String(tiles.asset_id(value as String))
+		# A condition names what turns into what.
+		if is_table and (key as String).begins_with(MapTiles.SHARED):
+			var own: String = String(tiles.asset_id(key as String))
+			if own != key:
+				rules[own] = rules[key]
+				(rules as Dictionary).erase(key)
+
+
 ## Like Content, but also knows the test regions, whose IDs start with `region.sandbox.`.
 static func find(region_id: StringName) -> RegionDef:
 	var registry: ContentRegistry = Content.registry(&"regions")
