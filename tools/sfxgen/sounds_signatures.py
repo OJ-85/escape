@@ -17,6 +17,8 @@ from synth import curve, decay, mix, noise, resonant, struck, tone, unit, wobble
 BROOD = [(980, 200, 1.0), (2100, 340, 0.9), (4300, 800, 0.5)]
 KNOWN = {**INFECTED, **PEOPLE, **sounds_coldwater.ONE_SHOTS, **sounds_dens.ONE_SHOTS, **sounds_foreman.ONE_SHOTS}
 
+NIGHTJAR = ("notice", "attack", "hurt", "death", "step_1", "step_2")
+
 
 def again(name: str, pitch: float) -> Recipe:
     """Another take of a sound: new random movement, and a throat of another size."""
@@ -160,6 +162,9 @@ ONE_SHOTS: dict[str, Recipe] = {
     "infected.deep_choir_voice_attack": lambda r: sung(r, 0.35, [(0, 622), (0.35, 392)], burst(0.35)),
     "infected.deep_choir_voice_hurt": lambda r: sung(r, 0.25, [(0, 740), (0.25, 554)], burst(0.25)),
     "infected.deep_choir_voice_death": lambda r: sung(r, 1.3, [(0, 622), (0.4, 466), (1.3, 196)], burst(1.3)),
+    # The Roost: the same clicks as the Nightjar, from a much larger throat and from very small ones
+    **{f"infected.roost_alpha_{key}": again(f"infected.nightjar_{key}", 0.62) for key in NIGHTJAR},
+    **{f"infected.roost_young_{key}": again(f"infected.nightjar_{key}", 1.6) for key in NIGHTJAR},
     # People who do not know yet that somebody is there
     "humans.scavenger_call": lambda r: mutter(r, 1.6, 128, 3),
     "humans.scavenger_call_2": lambda r: mix(1.4, (0, 0.8, noise(r, 0.3, 500, 4000) * decay(0.3, 0.05, 0.02)), (0.4, 0.9, mutter(r, 0.9, 118, 2))),
