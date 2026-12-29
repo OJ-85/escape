@@ -1,5 +1,5 @@
 extends GutTest
-## Nothing the people of The Stacks say is longer than two lines on the screen, and no answer longer than one.
+## What the people of The Stacks say fits on two lines of the screen, and an answer on one.
 
 const LINES: int = 2
 
