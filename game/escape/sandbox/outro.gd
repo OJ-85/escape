@@ -8,6 +8,7 @@ const RECORD: String = "user://sandbox_endings.cfg"
 
 var _layer: UiLayer = null
 var _usual_path: String = ""
+var _still: bool = false
 
 
 func _ready() -> void:
@@ -24,6 +25,7 @@ func _exit_tree() -> void:
 
 func golden_setup(params: Dictionary) -> void:
 	UiGallery.stretch(get_viewport())
+	_still = true
 	screen = StringName(params["screen"] as String)
 	scrolled = params.get("scrolled", 0.0) as float
 	_show()
@@ -42,6 +44,7 @@ func _show() -> void:
 		&"credits":
 			var credits: CreditsScreen = CreditsScreen.new()
 			credits.start_at = scrolled
+			credits.rolls = not _still
 			_layer.root.add_child(credits)
 		&"unlocks":
 			var mementos: Array[StringName] = [&"under"]

@@ -7,6 +7,8 @@ const SECTION_GAP: float = 64.0
 
 ## Where the roll begins, for screenshots.
 var start_at: float = 0.0
+## Off for screenshots, where one frame more or less would move every line.
+var rolls: bool = true
 
 var _roll: VBoxContainer = null
 var _offset: float = 0.0
@@ -59,7 +61,7 @@ func _process(delta: float) -> void:
 	if not is_active():
 		return
 	var tuning: TuningTable = Content.tuning(&"endings")
-	var speed: float = tuning.number("credits.pixels_per_second")
+	var speed: float = tuning.number("credits.pixels_per_second") if rolls else 0.0
 	if Input.is_action_pressed(&"ui_down"):
 		speed *= tuning.number("credits.fast_factor")
 	elif Input.is_action_pressed(&"ui_up"):
