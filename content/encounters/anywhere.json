@@ -102,11 +102,11 @@
       {"item": "item.first_aid_kit", "at": [0, 1]},
       {"item": "item.tape", "at": [1, 0], "count": 2},
       {"item": "item.pistol_rounds", "at": [-1, 0], "count": 6},
-      {"enemy": "enemy.husk", "at": [4, 0], "asleep": true},
-      {"enemy": "enemy.husk", "at": [-4, 1], "asleep": true},
-      {"enemy": "enemy.husk", "at": [0, -4], "asleep": true},
-      {"enemy": "enemy.husk", "at": [1, 4], "asleep": true},
-      {"enemy": "enemy.husk", "at": [-3, -3], "asleep": true}
+      {"enemy": "enemy.husk", "at": [3, 0], "asleep": true},
+      {"enemy": "enemy.husk", "at": [-3, 1], "asleep": true},
+      {"enemy": "enemy.husk", "at": [0, -3], "asleep": true},
+      {"enemy": "enemy.husk", "at": [1, 3], "asleep": true},
+      {"enemy": "enemy.husk", "at": [-2, -2], "asleep": true}
     ]
   },
   {
