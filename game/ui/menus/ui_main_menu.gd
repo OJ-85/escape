@@ -21,8 +21,8 @@ func _ready() -> void:
 	var flow: Object = UiRun.flow()
 	if flow != null and flow.has_signal(&"load_failed"):
 		flow.connect(&"load_failed", _on_load_failed)
-		# Only in the real game: sandboxes and pictures of the menu stay as they are.
-		if UiBrightnessScreen.is_due():
+		# Not when a run ends: nobody wants that question on the way out of an ending.
+		if flow.get(&"is_starting") == true and UiBrightnessScreen.is_due():
 			screen.push(UiBrightnessScreen.new())
 
 
