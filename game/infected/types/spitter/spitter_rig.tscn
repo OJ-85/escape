@@ -1,35 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://game/infected/types/shared/infected_type_rig.gd" id="1"]
-[ext_resource type="Script" path="res://game/infected/types/shared/infected_growth.gd" id="2"]
+[ext_resource type="Script" path="res://game/art/rig/art_rig.gd" id="1"]
 
 [node name="Rig" type="Node2D"]
-modulate = Color(0.92, 0.97, 0.82, 1)
-scale = Vector2(1.0, 1.0)
 script = ExtResource("1")
-rig_id = &"rig.husk"
+rig_id = &"rig.spitter"
 state_animations = Array[StringName]([&"sleep", &"", &"search", &"chase", &"attack", &"stagger", &"dead"])
-
-[node name="Sac" type="Node2D" parent="."]
-position = Vector2(5, 0)
-script = ExtResource("2")
-radius_m = 0.14
-colour = Color(0.52, 0.56, 0.28, 1)
-lumps = 2
-variant = 6
-
-[node name="SacLeft" type="Node2D" parent="."]
-position = Vector2(0, -6)
-script = ExtResource("2")
-radius_m = 0.1
-colour = Color(0.47, 0.5, 0.27, 1)
-lumps = 3
-variant = 3
-
-[node name="SacRight" type="Node2D" parent="."]
-position = Vector2(0, 6)
-script = ExtResource("2")
-radius_m = 0.1
-colour = Color(0.47, 0.5, 0.27, 1)
-lumps = 3
-variant = 8

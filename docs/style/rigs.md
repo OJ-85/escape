@@ -21,7 +21,7 @@ The infected scenes list their animations in the order dormant, idle, investigat
 ## The data
 
 - **parts** are drawn in order. Those with `"layer": "leg"` go under the arms, the rest above. `at_m` is the joint.
-- **arms** have two pieces and reach for a hand position. The elbow follows, on the side given by `bend`.
+- **arms** have two pieces and reach for a hand position. The elbow follows, on the side given by `bend`. A creature on all fours, like the Lurker, has four of them and no legs.
 - **gaits** are blended by speed. A gait with `stride_m` advances with the distance covered, so feet do not slide.
 - **animations** hold keys of `[time 0 to 1, x_m, y_m, degrees]`, added to the rest pose. A part without a track stays free for the layers below.
 
