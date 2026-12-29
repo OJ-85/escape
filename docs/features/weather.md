@@ -19,7 +19,7 @@ Rain, fog, storms and ash, and the wear of the ground. The code is in `game/fx/w
 - **Roofs** (`WeatherCover`) come from the `room` markers of a map, one pixel per metre. A house without a `room` marker is rained into.
 - **The ground layer** also works in dry weather: broad patches of light and dark hide that ground textures repeat.
 - **Lightning** is only a picture and a sound. It does not raise anyone's exposure. The setting "Lightning flashes" turns it down or off.
-- It is a `play_systems` entry, so sandboxes and golden pictures of other features do not show it.
+- It is a `play_systems` entry, so sandboxes do not show it. Golden pictures that open a whole play scene, such as `viral/kin_day`, show the ground layer.
 
 ## Tuning
 
