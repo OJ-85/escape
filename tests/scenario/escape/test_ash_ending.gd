@@ -69,3 +69,25 @@ func test_the_deadline_ends_a_run_and_a_weekly_save_brings_it_back() -> void:
 	assert_eq(GameClock.day(), 36)
 	var escape: EscapeSystem = EscapeSystem.current(get_tree())
 	assert_eq(escape.clock.day(), 41, "the day that was won is still won")
+
+
+func test_the_deadline_also_ends_the_one_life() -> void:
+	await _flow.new_game(SLOT, 5)
+	RunMode.current().set_mode(&"one_life")
+	_flow.autosave.save_now()
+	assert_gt(_saves.saves_of(SLOT).size(), 0)
+	Events.progress.ending_reached.emit(EscapeSystem.ASH)
+	assert_true(await _wait_until(func() -> bool: return get_tree().current_scene is EndingScreen))
+	assert_eq(_saves.saves_of(SLOT).size(), 0)
+	(get_tree().current_scene as EndingScreen).slides.close()
+	RunMode.current().set_mode(RunMode.STANDARD)
+
+
+func test_an_open_clock_never_runs_out() -> void:
+	await _flow.new_game(SLOT, 5)
+	RunMode.current().set_mode(RunMode.STANDARD, true)
+	GameClock.set_time(60, 20.0)
+	GameClock.advance(120.0)
+	await get_tree().process_frame
+	assert_eq(GameFlow.state, GameFlow.State.PLAYING)
+	RunMode.current().set_mode(RunMode.STANDARD)

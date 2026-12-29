@@ -73,6 +73,19 @@ func release() -> void:
 	_action = &""
 
 
+## Puts on the clothes `sprite.people.<look>_<part>`, on a rig that has the player's parts.
+## A part that the look does not have, such as a pack, is not shown.
+func wear(look: StringName) -> void:
+	for piece: Dictionary in def.parts:
+		var id: StringName = _picture_of(look, piece["sprite"] as String)
+		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
+		sprite.visible = Assets.has(id)
+		if sprite.visible:
+			ArtRigArm.dress(sprite, id)
+	for arm: ArtRigArm in _arms.values():
+		arm.wear(_picture_of(look, arm.upper), _picture_of(look, arm.lower))
+
+
 ## The posture on top of walking, such as &"aim". Empty for none.
 func set_stance(animation: StringName) -> void:
 	if animation == &"" or (_clip(animation) != null and _clip(animation).loops()):
@@ -270,6 +283,10 @@ func _apply_pose() -> void:
 func _apply_level(level: Layers.Level) -> void:
 	for sprite: Node in find_children("*", "Sprite2D", true, false):
 		(sprite as Sprite2D).light_mask = Layers.light_bit(level)
+
+
+func _picture_of(look: StringName, original: String) -> StringName:
+	return StringName("sprite.people.%s_%s" % [look, original.get_slice(".", 2)])
 
 
 func _clip(animation: StringName) -> ArtRigAnimation:

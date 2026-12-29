@@ -17,7 +17,7 @@ Add an object to a file in `content/npcs/`, and `<character> spawn npc=<id>` to 
 | `schedule` | where to be from an hour on, until the next entry. A `place` is a `marker` on the map, see [quests.md](quests.md). Without one they are at home, their spawn marker. `away` takes them out of the world. An entry with `when` counts only while its conditions are met. |
 | `barks` | said in turn when no conversation fits |
 | `essential` | can be hurt but not killed |
-| `rig`, `colour` | a rig from `content/rigs/` and a tint. The player's rig stands in until there are others. |
+| `rig`, `look`, `colour` | a rig from `content/rigs/`, the clothes it wears, `survivor` or `ferryman` for example, and a tint |
 
 What they talk about is in [dialogue.md](dialogue.md). People of a hostile faction refuse to talk.
 

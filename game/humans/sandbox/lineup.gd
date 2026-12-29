@@ -20,7 +20,7 @@ func _ready() -> void:
 			rig.rig_id = &"rig.human"
 			rig.position = Vector2(46 + column * 72, 44 + row * 64)
 			world.level_container(Layers.Level.STREET).add_child(rig)
-			rig.dress(enemy, HumanTraits.of(enemy))
+			rig.dress(HumanTraits.of(enemy))
 			rig.set_process(false)
 			_pose(rig, POSES[column], HumanTraits.of(enemy).has_gun())
 		row += 1

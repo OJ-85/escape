@@ -42,6 +42,7 @@ func _ready() -> void:
 	_rig.rig_id = def.rig
 	_rig.modulate = def.colour
 	add_child(_rig)
+	_rig.wear(def.look)
 
 
 func _physics_process(delta: float) -> void:

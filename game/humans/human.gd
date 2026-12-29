@@ -55,7 +55,7 @@ func apply_def() -> void:
 	var shooter: WeaponShooter = $WeaponShooter
 	shooter.team = def.team
 	gun = HumanGun.new(shooter, traits) if traits.has_gun() else null
-	rig.dress(def, traits)
+	rig.dress(traits)
 	if traits.torch and _torch == null:
 		_torch = HumanTorch.new()
 		add_child(_torch)

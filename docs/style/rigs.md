@@ -12,6 +12,7 @@ Put a scene from `game/art/rig/` under an entity that turns to face its aim. The
 | `play(&"dead")` | a hold: plays once and stays, until `release()` |
 | `set_stance(&"aim")` | a posture on top of walking. Empty for none. |
 | `show_state(index)` | plays entry `index` of `state_animations`, set in the scene |
+| `wear(&"trooper")` | other clothes: the pictures `sprite.people.trooper_<part>` in place of the player's |
 | `flinch(direction)` | a jerk away from a hit |
 | `hold(&"hand_r", &"sprite.weapons.pipe")` | puts a sprite in a hand |
 | `socket(&"hand_l")` | a node that follows a hand or part, for lights |
