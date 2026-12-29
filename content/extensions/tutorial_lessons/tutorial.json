@@ -1,0 +1,219 @@
+{
+  "entries": [
+    {
+      "id": "strike",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 10,
+      "params": {
+        "text_key": "tutorial.strike",
+        "situation": "is_in_reach",
+        "actions": [
+          "attack_light"
+        ]
+      }
+    },
+    {
+      "id": "shove",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 15,
+      "params": {
+        "text_key": "tutorial.shove",
+        "situation": "is_in_reach",
+        "actions": [
+          "shove"
+        ],
+        "after": [
+          "strike"
+        ],
+        "wait_seconds": 0.5
+      }
+    },
+    {
+      "id": "sprint",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 20,
+      "params": {
+        "text_key": "tutorial.sprint",
+        "situation": "is_hunted",
+        "actions": [
+          "sprint"
+        ],
+        "wait_seconds": 0.5
+      }
+    },
+    {
+      "id": "heal",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 25,
+      "params": {
+        "text_key": "tutorial.heal",
+        "situation": "can_heal",
+        "actions": [
+          "quick_heal"
+        ],
+        "wait_seconds": 1
+      }
+    },
+    {
+      "id": "weapon",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 30,
+      "params": {
+        "text_key": "tutorial.weapon",
+        "situation": "has_weapon_packed",
+        "actions": [
+          "inventory"
+        ],
+        "wait_seconds": 3
+      }
+    },
+    {
+      "id": "sneak",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 35,
+      "params": {
+        "text_key": "tutorial.sneak",
+        "situation": "is_near_sleeper",
+        "actions": [
+          "crouch"
+        ],
+        "wait_seconds": 0.4
+      }
+    },
+    {
+      "id": "board",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 40,
+      "params": {
+        "text_key": "tutorial.board",
+        "situation": "is_home_unboarded",
+        "actions": [
+          "interact"
+        ],
+        "goal": "has_boards",
+        "wait_seconds": 2
+      }
+    },
+    {
+      "id": "walk",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 50,
+      "params": {
+        "text_key": "tutorial.walk",
+        "situation": "always",
+        "actions": [
+          "move_up",
+          "move_left",
+          "move_down",
+          "move_right"
+        ],
+        "goal": "has_walked",
+        "wait_seconds": 1.5
+      }
+    },
+    {
+      "id": "torch",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 55,
+      "params": {
+        "text_key": "tutorial.torch",
+        "situation": "is_dark",
+        "actions": [
+          "torch"
+        ],
+        "wait_seconds": 1
+      }
+    },
+    {
+      "id": "vault",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 60,
+      "params": {
+        "text_key": "tutorial.vault",
+        "situation": "can_vault",
+        "actions": [
+          "traverse"
+        ],
+        "wait_seconds": 0.3
+      }
+    },
+    {
+      "id": "jump",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 62,
+      "params": {
+        "text_key": "tutorial.jump",
+        "situation": "can_jump",
+        "actions": [
+          "traverse"
+        ],
+        "wait_seconds": 0.2
+      }
+    },
+    {
+      "id": "drop",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 64,
+      "params": {
+        "text_key": "tutorial.drop",
+        "situation": "can_drop",
+        "actions": [
+          "traverse"
+        ],
+        "wait_seconds": 0.5
+      }
+    },
+    {
+      "id": "throw",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 70,
+      "params": {
+        "text_key": "tutorial.throw",
+        "situation": "holds_throwable",
+        "actions": [
+          "block"
+        ],
+        "wait_seconds": 1
+      }
+    },
+    {
+      "id": "bandage",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 75,
+      "params": {
+        "text_key": "tutorial.bandage",
+        "situation": "can_make_bandage",
+        "actions": [
+          "craft"
+        ],
+        "wait_seconds": 6
+      }
+    },
+    {
+      "id": "map",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 80,
+      "params": {
+        "text_key": "tutorial.map",
+        "situation": "has_gone_far",
+        "actions": [
+          "map"
+        ],
+        "wait_seconds": 4
+      }
+    },
+    {
+      "id": "journal",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 85,
+      "params": {
+        "text_key": "tutorial.journal",
+        "situation": "has_quests",
+        "actions": [
+          "journal"
+        ],
+        "wait_seconds": 90
+      }
+    }
+  ]
+}

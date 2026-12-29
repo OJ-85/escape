@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/tutorial/sandbox/tutorial_sandbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/infected/infected.tscn" id="4"]
+
+[node name="Tutorial" instance=ExtResource("1")]
+script = ExtResource("2")
+player_position = Vector2(-500, 0)
+
+[node name="Wall" parent="." instance=ExtResource("3")]
+position = Vector2(0, -160)
+size = Vector2(32, 192)
+
+[node name="Husk" parent="." instance=ExtResource("4")]
+position = Vector2(420, 0)
+def_id = &"enemy.husk"
+start_dormant = true
+
+[node name="Saveable" parent="Husk"]
+save_id = &"tutorial.sandbox.husk"
