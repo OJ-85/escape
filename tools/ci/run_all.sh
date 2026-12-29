@@ -38,10 +38,16 @@ stage_validate() {
 	return $failed
 }
 
+# Not `find | grep -q`: grep leaves at the first line, and once the list is longer than
+# find's buffer, find dies of the closed pipe and pipefail reports that there are no tests.
+has_tests() { # dir
+	[[ -n "$(find "$1" -name 'test_*.gd' -print -quit 2>/dev/null)" ]]
+}
+
 run_gut() { # kind extra_args...
 	local kind="$1" dir="tests/$1${FEATURE:+/$FEATURE}"
 	shift
-	if ! find "$dir" -name 'test_*.gd' 2>/dev/null | grep -q .; then
+	if ! has_tests "$dir"; then
 		echo "No $kind tests in $dir"
 		[[ -n "$FEATURE" ]]
 		return
@@ -77,7 +83,7 @@ stage_scenario() {
 		return 1
 	fi
 	for dir in tests/scenario/*/; do
-		find "$dir" -name 'test_*.gd' | grep -q . || continue
+		has_tests "$dir" || continue
 		part=$((index % SCENARIO_PARTS))
 		parts[part]="${parts[part]:+${parts[part]},}res://${dir%/}"
 		index=$((index + 1))
