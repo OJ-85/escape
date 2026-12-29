@@ -185,6 +185,18 @@ func test_a_recovered_save_is_reported() -> void:
 	assert_has(_toasts, &"flow.load.recovered")
 
 
+func test_the_menus_reach_the_flow() -> void:
+	await _flow.open_menu()
+	assert_false(UiRun.can_continue())
+	UiRun.new_game(SLOT)
+	assert_true(await _reach(GameFlow.State.PLAYING))
+	UiRun.open_menu()
+	assert_true(await _reach(GameFlow.State.MENU))
+	assert_eq(UiRun.saves_of(SLOT).size(), 1)
+	UiRun.continue_game()
+	assert_true(await _reach(GameFlow.State.PLAYING))
+
+
 func test_two_presses_start_one_game() -> void:
 	await _flow.open_menu()
 	_flow.new_game(SLOT, 5)
