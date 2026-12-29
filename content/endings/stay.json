@@ -1,0 +1,18 @@
+{
+  "id": "ending.stay",
+  "title_key": "ending.stay.title",
+  "slides": [
+    {"text_key": "ending.stay.full", "mood": "dark", "image": "sprite.story.skyline_dark"},
+    {"text_key": "ending.stay.door", "mood": "dark", "image": "sprite.story.choir_hall"},
+    {"text_key": "ending.stay.rite", "mood": "dark", "image": "sprite.story.choir_hall", "when": [{"if": "flag", "flag": "main.choir_rite"}]},
+    {"text_key": "ending.stay.breath", "mood": "dark", "image": "sprite.story.choir_hall"},
+    {"text_key": "ending.stay.called", "mood": "dark", "image": "sprite.story.stones", "when": [{"if": "companions", "min": 1}]},
+    {"text_key": "ending.stay.wren", "mood": "dark", "image": "sprite.story.radio_set"},
+    {"text_key": "ending.stay.lamps", "mood": "dark", "image": "sprite.story.stay"},
+    {"text_key": "ending.stay.lands", "mood": "fire", "image": "sprite.story.town_burning", "cauterize": ["lands"]},
+    {"text_key": "ending.stay.delayed", "mood": "fire", "image": "sprite.story.town_burning", "cauterize": ["delayed"]},
+    {"text_key": "ending.stay.after", "mood": "ash", "image": "sprite.story.ash_field", "cauterize": ["lands", "delayed"]},
+    {"text_key": "ending.stay.stopped", "mood": "dark", "image": "sprite.story.mine_mouth", "cauterize": ["stopped"]},
+    {"text_key": "ending.stay.open", "mood": "dark", "image": "sprite.story.wire", "cauterize": ["open"]}
+  ]
+}

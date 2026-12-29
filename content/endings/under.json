@@ -3,27 +3,10 @@
   "title_key": "ending.under.title",
   "escaped": true,
   "slides": [
-    {
-      "text_key": "ending.under.dust",
-      "mood": "dark"
-    },
-    {
-      "text_key": "ending.under.field",
-      "mood": "dawn"
-    },
-    {
-      "text_key": "ending.under.ruth",
-      "mood": "dawn"
-    },
-    {
-      "text_key": "ending.under.wren",
-      "mood": "dark",
-      "when": [
-        {
-          "if": "flag",
-          "flag": "main.wren_ally"
-        }
-      ]
-    }
+    {"text_key": "ending.under.dust", "mood": "dark", "image": "sprite.story.mine_mouth"},
+    {"text_key": "ending.under.carrier", "mood": "dark", "image": "sprite.story.mine_mouth", "carrier": true},
+    {"text_key": "ending.under.field", "mood": "dawn", "image": "sprite.story.field_road"},
+    {"text_key": "ending.under.ruth", "mood": "dawn", "image": "sprite.story.porch"},
+    {"text_key": "ending.under.wren", "mood": "dark", "image": "sprite.story.radio_set", "when": [{"if": "flag", "flag": "main.wren_ally"}]}
   ]
 }

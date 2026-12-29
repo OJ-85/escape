@@ -1,0 +1,23 @@
+{
+  "id": "ending.epilogue_last",
+  "role": "epilogue",
+  "order": 30,
+  "slides": [
+    {"text_key": "ending.last.clean_alone.lands", "mood": "ash", "image": "sprite.story.ash_field", "carrier": false, "cauterize": ["lands"], "survivors_max": 0},
+    {"text_key": "ending.last.clean_alone.delayed", "mood": "dark", "image": "sprite.story.motel", "carrier": false, "cauterize": ["delayed"], "survivors_max": 0},
+    {"text_key": "ending.last.clean_alone.stopped", "mood": "dawn", "image": "sprite.story.lineworker", "carrier": false, "cauterize": ["stopped"], "survivors_max": 0},
+    {"text_key": "ending.last.clean_alone.open", "mood": "dark", "image": "sprite.story.wire", "carrier": false, "cauterize": ["open"], "survivors_max": 0},
+    {"text_key": "ending.last.clean_together.lands", "mood": "dark", "image": "sprite.story.diner", "carrier": false, "cauterize": ["lands"], "survivors_min": 1},
+    {"text_key": "ending.last.clean_together.delayed", "mood": "dawn", "image": "sprite.story.porch", "carrier": false, "cauterize": ["delayed"], "survivors_min": 1},
+    {"text_key": "ending.last.clean_together.stopped", "mood": "dawn", "image": "sprite.story.bridge_dawn", "carrier": false, "cauterize": ["stopped"], "survivors_min": 1},
+    {"text_key": "ending.last.clean_together.open", "mood": "dark", "image": "sprite.story.porch", "carrier": false, "cauterize": ["open"], "survivors_min": 1},
+    {"text_key": "ending.last.carrier_alone.lands", "mood": "ash", "image": "sprite.story.ash_field", "carrier": true, "cauterize": ["lands"], "survivors_max": 0},
+    {"text_key": "ending.last.carrier_alone.delayed", "mood": "dark", "image": "sprite.story.skyline_dark", "carrier": true, "cauterize": ["delayed"], "survivors_max": 0},
+    {"text_key": "ending.last.carrier_alone.stopped", "mood": "dark", "image": "sprite.story.phone_box", "carrier": true, "cauterize": ["stopped"], "survivors_max": 0},
+    {"text_key": "ending.last.carrier_alone.open", "mood": "dark", "image": "sprite.story.wire", "carrier": true, "cauterize": ["open"], "survivors_max": 0},
+    {"text_key": "ending.last.carrier_together.lands", "mood": "dark", "image": "sprite.story.curtains", "carrier": true, "cauterize": ["lands"], "survivors_min": 1},
+    {"text_key": "ending.last.carrier_together.delayed", "mood": "dark", "image": "sprite.story.curtains", "carrier": true, "cauterize": ["delayed"], "survivors_min": 1},
+    {"text_key": "ending.last.carrier_together.stopped", "mood": "dawn", "image": "sprite.story.ward", "carrier": true, "cauterize": ["stopped"], "survivors_min": 1},
+    {"text_key": "ending.last.carrier_together.open", "mood": "dark", "image": "sprite.story.curtains", "carrier": true, "cauterize": ["open"], "survivors_min": 1}
+  ]
+}

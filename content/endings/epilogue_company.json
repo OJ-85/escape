@@ -1,0 +1,11 @@
+{
+  "id": "ending.epilogue_company",
+  "role": "epilogue",
+  "order": 0,
+  "slides": [
+    {"text_key": "ending.epilogue.alone", "mood": "dark", "image": "sprite.story.phone_box", "survivors_max": 0},
+    {"text_key": "ending.epilogue.one", "mood": "dawn", "image": "sprite.story.companions", "survivors_min": 1, "survivors_max": 1},
+    {"text_key": "ending.epilogue.together", "mood": "dawn", "image": "sprite.story.companions", "survivors_min": 2, "survivors_max": 5},
+    {"text_key": "ending.epilogue.many", "mood": "dawn", "image": "sprite.story.companions", "survivors_min": 6}
+  ]
+}

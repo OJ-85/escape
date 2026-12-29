@@ -80,7 +80,8 @@
               "enum": [
                 "lands",
                 "delayed",
-                "stopped"
+                "stopped",
+                "open"
               ]
             }
           },
