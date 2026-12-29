@@ -1,0 +1,50 @@
+# Checks and tests
+
+`tools/ci/run_all.sh` is the only entry point. `make test` and continuous integration both call it. It finds work by scanning folders, so a feature adds files and never edits the script or the workflow.
+
+| Stage | What it runs | How a feature adds to it |
+| --- | --- | --- |
+| lint | `gdformat --check` and `gdlint` on `game/`, `tools/`, `tests/` | automatic |
+| import | asset import, then loads every script and scene. Warnings are errors. | automatic |
+| validate | `tools/<tool>/check.sh` and `tools/validate/check_<feature>.py` | add a file. Python checks use the standard library only. |
+| unit | GUT tests in `tests/unit/<feature>/test_*.gd` | add a file |
+| scenario | GUT tests in `tests/scenario/<feature>/test_*.gd`, at a fixed 60 frames per second, faster than real time | add a file |
+| golden | screenshot cases in `tests/golden/<feature>/*.json` | add a file |
+| export | Linux and Windows release builds, plus a start test of the Linux build | runs on the main branch and in `make export-*` |
+| nightly | `tools/<tool>/nightly.sh` | add a file |
+
+Lint and import run side by side first. The other stages then run side by side, so tests must not write outside `user://` and `build/`. Each stage gets its own `user://` folder under `build/home/`.
+
+## Running less
+
+```sh
+make unit FEATURE=player                 # one stage, one feature
+tools/ci/run_all.sh import unit          # several stages
+```
+
+After changing or adding a `class_name` script or an asset, run `make import` before running a single stage.
+
+## Strictness
+
+- Any engine or script error or warning in the log of the import, unit or scenario stage fails it, even if every assertion passed. In a test, use `assert_push_error` or `assert_engine_error` for an error you expect.
+- Untyped declarations do not compile. Give every variable, parameter, return value and loop variable a type.
+
+## Golden screenshots
+
+A case is `tests/golden/<feature>/<case>.json` with its baseline `<case>.png` beside it:
+
+```json
+{
+  "scene": "res://tests/golden/player/idle.tscn",
+  "size": [960, 540],
+  "frames": 10,
+  "tolerance": 0.005,
+  "params": {"hour": 23}
+}
+```
+
+Only `scene` is required. If the scene's root has a `golden_setup(params: Dictionary)` method, it is called before the frames run. `tolerance` is the share of pixels that may differ.
+
+`make golden-update` writes new baselines. Look at every changed image before committing it. On failure, `build/golden/` holds the actual image and a diff with changed pixels in red. Continuous integration attaches the whole `build/` folder to a failed run.
+
+Scenes must be deterministic: seed all randomness and do not depend on real time. `tests/golden/` is hidden from the Godot importer, so textures for a case belong in the feature's sandbox folder.

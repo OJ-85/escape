@@ -1,0 +1,72 @@
+# This file only calls tools/ci/run_all.sh. Add checks as files that the script discovers
+# (see docs/contracts/checks.md), not as steps here.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: .tools
+          key: tools-${{ hashFiles('tools/get_godot.sh', 'tools/requirements.txt') }}
+      - run: make setup
+      - run: tools/ci/run_all.sh
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: check-output
+          path: build
+          if-no-files-found: ignore
+
+  builds:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: .tools
+          key: tools-export-${{ hashFiles('tools/get_godot.sh', 'tools/requirements.txt') }}
+      - run: make setup
+      - run: tools/ci/run_all.sh export
+      - uses: actions/upload-artifact@v6
+        with:
+          name: escape-builds
+          path: |
+            build/linux
+            build/windows
+          retention-days: 14
+
+  nightly:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: .tools
+          key: tools-${{ hashFiles('tools/get_godot.sh', 'tools/requirements.txt') }}
+      - run: make setup
+      - run: tools/ci/run_all.sh nightly

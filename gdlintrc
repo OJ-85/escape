@@ -1,0 +1,12 @@
+# gdlint settings. gdformat uses the same line length by default.
+max-line-length: 100
+max-file-lines: 600
+max-public-methods: 40
+max-returns: 8
+function-arguments-number: 8
+disable: []
+excluded_directories: !!set
+  .git: null
+  .godot: null
+  .tools: null
+  addons: null
