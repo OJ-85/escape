@@ -40,10 +40,29 @@ func _heading() -> Control:
 	var name_label: Label = UiKit.label(_service.plan.def.name_key, UiKit.HEADING)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line.add_child(name_label)
+	var goal: String = _followed()
+	if goal != "":
+		var goal_label: Label = UiKit.plain_label(goal, UiKit.STRONG)
+		goal_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		goal_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		goal_label.size_flags_stretch_ratio = 2.0
+		line.add_child(goal_label)
 	var share: float = _service.record().explored_share(_service.plan.def.inner())
 	var text: String = tr(&"worldmap.explored").format({"share": floori(share * 100.0)})
 	line.add_child(UiKit.plain_label(text, UiKit.CAPTION))
 	return line
+
+
+## What the double circle is about: the first open objective of the followed quest.
+func _followed() -> String:
+	var quests: QuestLog = QuestLog.current(get_tree())
+	var progress: QuestProgress = null if quests == null else quests.progress_of(quests.tracked)
+	if progress == null:
+		return ""
+	for line: Dictionary in QuestText.objectives(progress):
+		if not line["done"]:
+			return line["text"]
+	return ""
 
 
 func _prompts() -> Control:

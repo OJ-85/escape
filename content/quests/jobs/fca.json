@@ -26,7 +26,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   },
@@ -57,7 +65,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   },
@@ -88,7 +104,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   },
@@ -112,13 +136,22 @@
             "text_key": "jobs.fca_hunt_brute.work",
             "type": "kill",
             "enemy": "enemy.brute",
-            "count": 1
+            "count": 1,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   },
@@ -142,13 +175,22 @@
             "text_key": "jobs.fca_hunt_bloater.work",
             "type": "kill",
             "enemy": "enemy.bloater",
-            "count": 3
+            "count": 3,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   },
@@ -173,7 +215,8 @@
             "type": "deliver",
             "item": "item.painkillers",
             "count": 3,
-            "npc": "npc.buffer.amsel"
+            "npc": "npc.buffer.amsel",
+            "at": "location.buffer.field_hospital"
           }
         ]
       }
@@ -200,7 +243,8 @@
             "type": "deliver",
             "item": "item.bandage",
             "count": 5,
-            "npc": "npc.buffer.amsel"
+            "npc": "npc.buffer.amsel",
+            "at": "location.buffer.field_hospital"
           }
         ]
       }
@@ -227,7 +271,8 @@
             "type": "deliver",
             "item": "item.battery",
             "count": 2,
-            "npc": "npc.buffer.amsel"
+            "npc": "npc.buffer.amsel",
+            "at": "location.buffer.field_hospital"
           }
         ]
       }
@@ -258,7 +303,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   },
@@ -287,7 +340,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   },
@@ -320,7 +381,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   },
@@ -353,7 +422,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.buffer.amsel",
+            "text_key": "jobs.fca.report",
+            "at": "location.buffer.field_hospital"
+          }
+        ]
       }
     ]
   }

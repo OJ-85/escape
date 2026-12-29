@@ -13,6 +13,7 @@
             "id": "sample",
             "type": "meet",
             "text_key": "side.the_queen.smoke_sample",
+            "at": "location.coldwater.beekeeper",
             "when": [{"if": "flag", "flag": "side.the_queen.sample"}]
           }
         ]
@@ -26,12 +27,14 @@
             "id": "choir",
             "type": "meet",
             "text_key": "side.the_queen.give_choir",
+            "at": "location.coldwater.choir_hall",
             "when": [{"if": "flag", "flag": "side.the_queen.choir"}]
           },
           {
             "id": "ranger",
             "type": "meet",
             "text_key": "side.the_queen.give_ranger",
+            "at": "location.coldwater.ranger_station",
             "when": [{"if": "flag", "flag": "side.the_queen.ranger"}]
           }
         ]
@@ -55,12 +58,14 @@
             "id": "row",
             "type": "meet",
             "text_key": "side.twelve_tags.search_row",
+            "at": "location.coldwater.company_row",
             "when": [{"if": "flag", "flag": "side.twelve_tags.row"}]
           },
           {
             "id": "office",
             "type": "meet",
             "text_key": "side.twelve_tags.search_office",
+            "at": "location.coldwater.assay_office",
             "when": [{"if": "flag", "flag": "side.twelve_tags.office"}]
           }
         ]
@@ -73,6 +78,7 @@
             "id": "hung",
             "type": "meet",
             "text_key": "side.twelve_tags.hang_hung",
+            "at": "location.coldwater.mine",
             "when": [{"if": "flag", "flag": "side.twelve_tags.hung"}]
           }
         ]
@@ -96,12 +102,14 @@
             "id": "ranger",
             "type": "meet",
             "text_key": "side.tower_four.fires_ranger",
+            "at": "location.coldwater.ranger_station",
             "when": [{"if": "flag", "flag": "side.tower_four.ranger"}]
           },
           {
             "id": "gate",
             "type": "meet",
             "text_key": "side.tower_four.fires_gate",
+            "at": "location.coldwater.logging_gate",
             "when": [{"if": "flag", "flag": "side.tower_four.gate"}]
           }
         ]
@@ -114,6 +122,7 @@
             "id": "heard",
             "type": "meet",
             "text_key": "side.tower_four.report_heard",
+            "at": "location.coldwater.fire_tower",
             "when": [{"if": "flag", "flag": "side.tower_four.heard"}]
           }
         ]
@@ -137,12 +146,14 @@
             "id": "ring",
             "type": "meet",
             "text_key": "side.the_wedding.ring_ring",
+            "at": "location.coldwater.old_chapel",
             "when": [{"if": "flag", "flag": "side.the_wedding.ring"}]
           },
           {
             "id": "bride",
             "type": "meet",
             "text_key": "side.the_wedding.ring_bride",
+            "at": "location.coldwater.creamery",
             "when": [{"if": "flag", "flag": "side.the_wedding.bride"}]
           }
         ]
@@ -155,6 +166,7 @@
             "id": "laid",
             "type": "meet",
             "text_key": "side.the_wedding.table_laid",
+            "at": "location.coldwater.orchard_farm",
             "when": [{"if": "flag", "flag": "side.the_wedding.laid"}]
           }
         ]

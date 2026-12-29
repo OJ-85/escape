@@ -11,13 +11,13 @@
       {
         "id": "answer",
         "objectives": [
-          {"id": "radio", "type": "talk", "text_key": "act1.band.radio", "npc": "npc.act1.wren"}
+          {"id": "radio", "type": "talk", "text_key": "act1.band.radio", "at": "location.millrace.line_depot", "npc": "npc.act1.wren"}
         ]
       },
       {
         "id": "torch",
         "objectives": [
-          {"id": "light", "type": "collect", "text_key": "act1.band.light", "item": "item.torch"}
+          {"id": "light", "type": "collect", "text_key": "act1.band.light", "at": "location.millrace.line_depot", "item": "item.torch"}
         ],
         "on_done": [{"do": "radio", "dialogue": "dialogue.act1.torch"}]
       },
@@ -45,7 +45,7 @@
         "id": "claim",
         "objectives": [
           {
-            "id": "home", "type": "meet", "text_key": "act1.engine_house.home",
+            "id": "home", "type": "meet", "text_key": "act1.engine_house.home", "at": "location.millrace.firehouse",
             "when": [{"if": "hideout_claimed", "hideout": "hideout.millrace.firehouse"}]
           }
         ],
@@ -54,13 +54,13 @@
       {
         "id": "night",
         "objectives": [
-          {"id": "dawn", "type": "survive", "text_key": "act1.engine_house.dawn"},
+          {"id": "dawn", "type": "survive", "text_key": "act1.engine_house.dawn", "at": "home"},
           {
-            "id": "power", "type": "meet", "text_key": "act1.engine_house.power", "optional": true,
+            "id": "power", "type": "meet", "text_key": "act1.engine_house.power", "at": "location.millrace.firehouse", "optional": true,
             "when": [{"if": "hideout_powered", "hideout": "hideout.millrace.firehouse"}]
           },
           {
-            "id": "boards", "type": "meet", "text_key": "act1.engine_house.boards", "optional": true,
+            "id": "boards", "type": "meet", "text_key": "act1.engine_house.boards", "at": "location.millrace.firehouse", "optional": true,
             "when": [{"if": "hideout_boarded", "hideout": "hideout.millrace.firehouse"}]
           }
         ]
@@ -88,14 +88,14 @@
         "id": "meet",
         "objectives": [
           {
-            "id": "pruitt", "type": "talk", "text_key": "act1.hall.pruitt",
+            "id": "pruitt", "type": "talk", "text_key": "act1.hall.pruitt", "at": "location.millrace.church",
             "npc": "npc.millrace.pruitt"
           },
           {
-            "id": "calloway", "type": "talk", "text_key": "act1.hall.calloway",
+            "id": "calloway", "type": "talk", "text_key": "act1.hall.calloway", "at": "location.millrace.church",
             "npc": "npc.act1.calloway"
           },
-          {"id": "dunn", "type": "talk", "text_key": "act1.hall.dunn", "npc": "npc.act1.dunn"}
+          {"id": "dunn", "type": "talk", "text_key": "act1.hall.dunn", "at": "location.millrace.church", "npc": "npc.act1.dunn"}
         ]
       }
     ]
@@ -112,7 +112,7 @@
         "id": "splice",
         "objectives": [
           {
-            "id": "relay", "type": "interact", "text_key": "act1.tower.relay",
+            "id": "relay", "type": "interact", "text_key": "act1.tower.relay", "at": "location.millrace.water_tower",
             "place": "millrace.tower.top"
           }
         ],
@@ -124,13 +124,13 @@
       {
         "id": "call",
         "objectives": [
-          {"id": "talk", "type": "talk", "text_key": "act1.tower.talk", "npc": "npc.act1.wren"}
+          {"id": "talk", "type": "talk", "text_key": "act1.tower.talk", "at": "home", "npc": "npc.act1.wren"}
         ],
         "on_done": [{"do": "set_flag", "flag": "act1.signal_lead"}]
       },
       {
         "id": "pin",
-        "objectives": [{"id": "board", "type": "open_board", "text_key": "act1.tower.board"}]
+        "objectives": [{"id": "board", "type": "open_board", "text_key": "act1.tower.board", "at": "home"}]
       }
     ]
   },
@@ -147,7 +147,7 @@
         "id": "trail",
         "objectives": [
           {
-            "id": "calloway", "type": "talk", "text_key": "act1.gym.calloway",
+            "id": "calloway", "type": "talk", "text_key": "act1.gym.calloway", "at": "location.millrace.church",
             "npc": "npc.act1.calloway"
           }
         ]
@@ -155,14 +155,14 @@
       {
         "id": "roof",
         "objectives": [
-          {"id": "marsh", "type": "talk", "text_key": "act1.gym.marsh", "npc": "npc.act1.marsh"}
+          {"id": "marsh", "type": "talk", "text_key": "act1.gym.marsh", "at": "location.millrace.school", "npc": "npc.act1.marsh"}
         ]
       },
       {
         "id": "den",
         "objectives": [
           {
-            "id": "mother", "type": "meet", "text_key": "act1.gym.mother",
+            "id": "mother", "type": "meet", "text_key": "act1.gym.mother", "at": "location.millrace.school",
             "when": [{"if": "den_cleared", "den": "den.millrace.school"}]
           }
         ],
@@ -182,7 +182,7 @@
         "id": "wait",
         "objectives": [
           {
-            "id": "day", "type": "meet", "text_key": "act1.bridge.day",
+            "id": "day", "type": "meet", "text_key": "act1.bridge.day", "at": "home",
             "when": [{"if": "day", "min": 6}]
           }
         ],
@@ -192,7 +192,7 @@
         "id": "gate",
         "objectives": [
           {
-            "id": "bolt", "type": "interact", "text_key": "act1.bridge.bolt",
+            "id": "bolt", "type": "interact", "text_key": "act1.bridge.bolt", "at": "location.millrace.river_bridge",
             "place": "millrace.bridge.gate"
           }
         ],
@@ -205,7 +205,7 @@
         "id": "over",
         "objectives": [
           {
-            "id": "wren", "type": "meet", "text_key": "act1.bridge.wren",
+            "id": "wren", "type": "meet", "text_key": "act1.bridge.wren", "at": "home",
             "when": [{"if": "flag", "flag": "act1.bridge_open"}]
           }
         ]

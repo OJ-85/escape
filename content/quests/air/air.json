@@ -39,6 +39,7 @@
             "id": "look",
             "type": "interact",
             "text_key": "air.look.look",
+            "at": "location.coldwater.tanner_field",
             "place": "air.helicopter.look",
             "on_done": [
               {
@@ -90,6 +91,7 @@
             "id": "find",
             "type": "meet",
             "text_key": "air.pilot.find",
+            "at": "location.coldwater.fire_tower",
             "when": [
               {
                 "if": "flag",
@@ -106,6 +108,7 @@
             "id": "help",
             "type": "meet",
             "text_key": "air.pilot.help",
+            "at": "location.coldwater.fire_tower",
             "when": [
               {
                 "if": "flag",
@@ -156,6 +159,7 @@
             "id": "take",
             "type": "interact",
             "text_key": "air.rotor.take",
+            "at": "location.brennock.crash_tower",
             "place": "brennock.crash.rotor",
             "on_done": [
               {
@@ -207,6 +211,7 @@
             "id": "take",
             "type": "interact",
             "text_key": "air.avionics.take",
+            "at": "location.buffer.drone_shed",
             "place": "buffer.drone_shed.log",
             "on_done": [
               {
@@ -258,6 +263,7 @@
             "id": "pump",
             "type": "interact",
             "text_key": "air.fuel.pump",
+            "at": "location.coldwater.tanner_field",
             "place": "air.tank.pump",
             "on_done": [
               {
@@ -276,6 +282,7 @@
             "id": "filter",
             "type": "craft",
             "text_key": "air.fuel.filter",
+            "at": "home",
             "item": "item.aviation_fuel",
             "count": 4
           }
@@ -322,6 +329,7 @@
             "id": "parts",
             "type": "collect",
             "text_key": "air.lights.parts",
+            "at": "anywhere",
             "item": "item.electronics",
             "count": 2
           }
@@ -334,6 +342,7 @@
             "id": "mend",
             "type": "interact",
             "text_key": "air.lights.mend",
+            "at": "location.coldwater.tanner_field",
             "place": "air.generator.mend",
             "on_done": [
               {
@@ -389,6 +398,7 @@
             "id": "arrive",
             "type": "reach",
             "text_key": "air.finale.arrive",
+            "at": "location.coldwater.tanner_field",
             "place": "coldwater.tanner.plane",
             "radius_m": 9
           }
@@ -401,6 +411,7 @@
             "id": "fit",
             "type": "interact",
             "text_key": "air.finale.fit",
+            "at": "location.coldwater.tanner_field",
             "place": "air.helicopter.fit"
           }
         ]
@@ -413,6 +424,7 @@
             "id": "dusk",
             "type": "meet",
             "text_key": "air.finale.dusk",
+            "at": "location.coldwater.tanner_field",
             "when": [
               {
                 "if": "any",
@@ -433,6 +445,7 @@
             "id": "rest",
             "type": "interact",
             "text_key": "air.finale.rest",
+            "at": "location.coldwater.tanner_field",
             "place": "air.cot.rest",
             "on_done": [
               {
@@ -449,6 +462,7 @@
             "id": "hold",
             "type": "meet",
             "text_key": "air.finale.hold",
+            "at": "location.coldwater.tanner_field",
             "when": [
               {
                 "if": "air_night",
@@ -465,6 +479,7 @@
             "id": "board",
             "type": "interact",
             "text_key": "air.finale.board",
+            "at": "location.coldwater.tanner_field",
             "place": "air.helicopter.board"
           }
         ]
@@ -476,6 +491,7 @@
             "id": "fly",
             "type": "meet",
             "text_key": "air.finale.fly",
+            "at": "location.coldwater.tanner_field",
             "when": [
               {
                 "if": "air_night",

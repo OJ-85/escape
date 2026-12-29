@@ -12,24 +12,24 @@
         "id": "dock",
         "objectives": [
           {
-            "id": "there", "type": "reach", "text_key": "main.toll.there",
+            "id": "there", "type": "reach", "text_key": "main.toll.there", "at": "location.stacks.ferry_dock",
             "place": "stacks.dock.hall", "radius_m": 8
           }
         ]
       },
       {
         "id": "brandt",
-        "objectives": [{"id": "toll", "type": "talk", "text_key": "main.toll.toll", "npc": "npc.main.brandt"}]
+        "objectives": [{"id": "toll", "type": "talk", "text_key": "main.toll.toll", "at": "location.stacks.ferry_dock", "npc": "npc.main.brandt"}]
       },
       {
         "id": "pay", "need": "any",
         "objectives": [
           {
-            "id": "fuel", "type": "deliver", "text_key": "main.toll.fuel", "item": "item.fuel",
+            "id": "fuel", "type": "deliver", "text_key": "main.toll.fuel", "at": "location.stacks.ferry_dock", "item": "item.fuel",
             "count": 3, "npc": "npc.main.brandt"
           },
           {
-            "id": "owe", "type": "meet", "text_key": "main.toll.owe",
+            "id": "owe", "type": "meet", "text_key": "main.toll.owe", "at": "location.stacks.ferry_dock",
             "when": [{"if": "flag", "flag": "main.owes_brandt"}]
           }
         ]
@@ -38,7 +38,7 @@
         "id": "hear",
         "objectives": [
           {
-            "id": "campus", "type": "meet", "text_key": "main.toll.campus",
+            "id": "campus", "type": "meet", "text_key": "main.toll.campus", "at": "location.stacks.ferry_dock",
             "when": [{"if": "flag", "flag": "main.toll_heard"}]
           }
         ]
@@ -57,7 +57,7 @@
         "id": "search",
         "objectives": [
           {
-            "id": "archive", "type": "interact", "text_key": "main.campus.archive",
+            "id": "archive", "type": "interact", "text_key": "main.campus.archive", "at": "location.stacks.campus",
             "place": "stacks.campus.archive",
             "on_done": [
               {"do": "give_item", "item": "item.evidence_ledger", "count": 1},
@@ -65,7 +65,7 @@
             ]
           },
           {
-            "id": "lab", "type": "interact", "text_key": "main.campus.lab",
+            "id": "lab", "type": "interact", "text_key": "main.campus.lab", "at": "location.stacks.campus",
             "place": "stacks.campus.lab",
             "on_done": [{"do": "talk", "dialogue": "dialogue.main.lab"}]
           }
@@ -73,7 +73,7 @@
       },
       {
         "id": "call",
-        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.campus.wren", "npc": "npc.act1.wren"}]
+        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.campus.wren", "at": "home", "npc": "npc.act1.wren"}]
       }
     ]
   },
@@ -87,7 +87,7 @@
     "stages": [
       {
         "id": "ask",
-        "objectives": [{"id": "kowal", "type": "talk", "text_key": "main.fuel.kowal", "npc": "npc.main.kowal"}]
+        "objectives": [{"id": "kowal", "type": "talk", "text_key": "main.fuel.kowal", "at": "location.stacks.ferry_dock", "npc": "npc.main.kowal"}]
       },
       {
         "id": "drain",
@@ -97,7 +97,7 @@
         ],
         "objectives": [
           {
-            "id": "valve", "type": "interact", "text_key": "main.fuel.valve",
+            "id": "valve", "type": "interact", "text_key": "main.fuel.valve", "at": "location.stacks.rail_yard",
             "place": "stacks.yard.fuel"
           }
         ]
@@ -106,7 +106,7 @@
         "id": "back",
         "objectives": [
           {
-            "id": "kowal_back", "type": "talk", "text_key": "main.fuel.kowal_back",
+            "id": "kowal_back", "type": "talk", "text_key": "main.fuel.kowal_back", "at": "location.stacks.ferry_dock",
             "npc": "npc.main.kowal"
           }
         ]
@@ -126,7 +126,7 @@
         "id": "wheel",
         "objectives": [
           {
-            "id": "brandt", "type": "talk", "text_key": "main.north.brandt",
+            "id": "brandt", "type": "talk", "text_key": "main.north.brandt", "at": "location.stacks.ferry_dock",
             "npc": "npc.main.brandt"
           }
         ]
@@ -135,7 +135,7 @@
         "id": "gate",
         "objectives": [
           {
-            "id": "gate", "type": "interact", "text_key": "main.north.gate",
+            "id": "gate", "type": "interact", "text_key": "main.north.gate", "at": "location.stacks.spillway_gate",
             "place": "stacks.crossing.gate"
           }
         ]

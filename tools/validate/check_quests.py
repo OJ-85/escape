@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 COMMON = {
     "condition": {"if", "not"},
     "effect": {"do"},
-    "objective": {"id", "type", "text_key", "count", "optional", "on_done"},
+    "objective": {"id", "type", "text_key", "count", "optional", "on_done", "at"},
 }
 
 
