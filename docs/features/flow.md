@@ -40,8 +40,13 @@ The screens are entries of the `scenes` slot. The defaults are plain and have or
 | Moment | Save |
 | --- | --- |
 | dawn, dusk, `open_menu`, `quit_game`, closing the window | autosave |
+| every `autosave.every_seconds` of play | autosave |
+| soon after a quest moves on, a den is cleared, a hideout is claimed or entered | autosave |
+| the browser page is hidden or closed | autosave |
 | `Events.hideout.slept` | the slot's own save |
 | the first dawn of every week | keepsake |
+
+The timed ones wait while something hunts the player or the player has no control (`FlowAutosave.is_calm`). `FlowSavedSign` shows a short "Saved". A new game deletes the run it replaces only after its own first save is written.
 
 Nothing is saved while the player is dead or outside a run, such as in a sandbox. Saves wait until the end of the frame, so everyone has reacted to the event first.
 
@@ -56,6 +61,8 @@ Nothing is saved while the player is dead or outside a run, such as in a sandbox
 | Value | Meaning |
 | --- | --- |
 | `autosave.at_phase` | the phases of the day that autosave |
+| `autosave.every_seconds`, `soon_seconds` | the longest wait for an autosave, and the wait after something was achieved |
+| `autosave.least_seconds`, `look_again_seconds` | the shortest time between two of them, and how soon it tries again |
 | `keepsake.every_days`, `keepsake.keep` | how often, and how many stay |
 | `settings.save_delay_seconds` | wait after the last change |
 | `death.screen_delay_seconds` | from death to the death screen |
