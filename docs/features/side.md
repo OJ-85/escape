@@ -1,6 +1,6 @@
 # Side stories
 
-Fifteen short stories that the player comes across. None is needed for anything else.
+Eighteen short stories that the player comes across. None is needed for anything else.
 
 | Region | Story | Begins at |
 | --- | --- | --- |
@@ -8,6 +8,9 @@ Fifteen short stories that the player comes across. None is needed for anything 
 | | The insulin round | the dead driver in the strip mall |
 | | Locker 31 | the dead man in the station |
 | | Forty tins | Garrick Bell in the strip mall |
+| Brennock | The last edition | the front page in the print works |
+| | Check by pigeon | the pigeon in the cannery loft |
+| | Unit Nine | the radio at the bridgehead |
 | The Stacks | The man in the crane | the speaker in the container port |
 | | Lot 88 | the frozen man in the cold store |
 | | Signs for travellers | the chalk mark in the signal box |

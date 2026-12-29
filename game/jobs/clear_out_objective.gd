@@ -24,26 +24,32 @@ func refresh() -> void:
 	if _calls % CALLS_PER_LOOK != 0:
 		return
 	_pack.assign(_pack.filter(func(each: Variant) -> bool: return is_instance_valid(each)))
-	if _pack.size() < needed - count and _is_player_there():
-		_bring_one()
+	var place: MapLocation = _place_of_player()
+	if place != null and _pack.size() < needed - count:
+		_bring_one(place)
 
 
-func _is_player_there() -> bool:
+## The location of the job while the player is in it, otherwise null.
+func _place_of_player() -> MapLocation:
 	var here: Node2D = player()
 	if here == null or LevelBody.level_of(here) == Layers.Level.BELOW:
-		return false
+		return null
 	for node: Node in tree().get_nodes_in_group(MapLocation.GROUP):
 		var location: MapLocation = node as MapLocation
 		if location.location_id == text("location"):
-			return location.bounds().has_point(here.global_position)
-	return false
+			return location if location.bounds().has_point(here.global_position) else null
+	return null
 
 
-func _bring_one() -> void:
+func _bring_one(place: MapLocation) -> void:
 	var world: WorldRoot = WorldRoot.current(tree())
 	if _entry == null:
 		_entry = NightEntry.new(world)
 	var at: Vector2 = _entry.find(player().global_position, Rng.stream(&"jobs"))
+	# Somebody in a corner that no way leads to is waited for at the edges of the place.
+	for marker: MapMarker in place.markers(&"exit"):
+		if at == NightEntry.NOWHERE:
+			at = _entry.find(marker.global_position(), Rng.stream(&"jobs"))
 	if at == NightEntry.NOWHERE:
 		return
 	var infected: Infected = InfectedSystem.current(tree()).spawn(

@@ -1,7 +1,7 @@
 extends GutTest
 ## What is on offer on which day.
 
-const FACTIONS: Array[String] = ["holdouts", "ferrymen", "choir", "fca"]
+const FACTIONS: Array[String] = ["holdouts", "terminal", "ferrymen", "choir", "fca"]
 
 
 func test_every_job_comes_up_and_every_day_has_three() -> void:
@@ -51,3 +51,15 @@ func test_whatever_is_hunted_comes_back_with_the_nights() -> void:
 			for target: Dictionary in (each as JobDef).targets:
 				var enemy: StringName = StringName(target["enemy"] as String)
 				assert_true(nightly.has(enemy), "%s hunts %s" % [each.id, enemy])
+
+
+func test_no_pack_moves_into_a_hideout() -> void:
+	for each: ContentDef in Content.registry(JobBoard.KIND).all():
+		if (each as JobDef).kind != &"clear":
+			continue
+		for target: Dictionary in (each as JobDef).targets:
+			var parts: PackedStringArray = (target["location"] as String).split(".")
+			var map: String = "res://content/locations/%s/%s.tscn" % [parts[1], parts[2]]
+			var location: MapLocation = (load(map) as PackedScene).instantiate() as MapLocation
+			assert_does_not_have(location.tags, "hideout", target["location"] as String)
+			location.free()

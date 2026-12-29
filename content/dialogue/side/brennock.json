@@ -1,0 +1,305 @@
+[
+  {
+    "id": "dialogue.side.last_edition_page",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.last_edition_page.a_1", "narration": true}, {"text_key": "side.last_edition_page.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.last_edition_page.a_c1",
+            "to": "end",
+            "effects": [
+              {"do": "start_quest", "quest": "quest.side.last_edition"},
+              {"do": "side_reveal", "location": "location.brennock.hospital"},
+              {"do": "side_reveal", "location": "location.brennock.crash_tower"},
+              {"do": "side_reveal", "location": "location.brennock.hotel"}
+            ]
+          },
+          {"text_key": "side.last_edition_page.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.last_edition_many",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.last_edition_many.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.last_edition_many.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.last_edition.many"}, {"do": "pass_time", "minutes": 15}, {"do": "experience", "tree": "wits", "amount": 30}]
+          },
+          {"text_key": "side.last_edition_many.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.last_edition_fired",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.last_edition_fired.a_1", "narration": true}, {"text_key": "side.last_edition_fired.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.last_edition_fired.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.last_edition.fired"}, {"do": "experience", "tree": "wits", "amount": 30}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.last_edition_mayor",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.last_edition_mayor.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.last_edition_mayor.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.last_edition.mayor"}, {"do": "experience", "tree": "wits", "amount": 30}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.last_edition_press",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.last_edition_press.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.last_edition_press.a_c1",
+            "to": "b",
+            "effects": [
+              {"do": "set_flag", "flag": "side.last_edition.printed"},
+              {"do": "reputation", "faction": "faction.holdouts", "amount": 6},
+              {"do": "reputation", "faction": "faction.fca", "amount": -6}
+            ]
+          },
+          {
+            "text_key": "side.last_edition_press.a_c2",
+            "to": "c",
+            "effects": [{"do": "set_flag", "flag": "side.last_edition.printed"}, {"do": "reputation", "faction": "faction.holdouts", "amount": 6}]
+          },
+          {
+            "text_key": "side.last_edition_press.a_c3",
+            "to": "d",
+            "effects": [
+              {"do": "set_flag", "flag": "side.last_edition.printed"},
+              {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+              {"do": "give_item", "item": "item.grapple_line"}
+            ]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.last_edition_press.b_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.last_edition_press.c_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "d", "lines": [{"text_key": "side.last_edition_press.d_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.pigeon_chess_bird",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.pigeon_chess_bird.a_1", "narration": true}, {"text_key": "side.pigeon_chess_bird.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.pigeon_chess_bird.a_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.pigeon_chess"}, {"do": "side_reveal", "location": "location.brennock.tv_mast"}]
+          },
+          {"text_key": "side.pigeon_chess_bird.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.pigeon_chess_player",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.pigeon_chess_player.a_1", "speaker": "npc.side.chess"}],
+        "choices": [
+          {
+            "text_key": "side.pigeon_chess_player.a_c1",
+            "to": "dead",
+            "effects": [
+              {"do": "set_flag", "flag": "side.pigeon_chess.met"},
+              {"do": "set_flag", "flag": "side.pigeon_chess.told"},
+              {"do": "experience", "tree": "wits", "amount": 30}
+            ]
+          },
+          {"text_key": "side.pigeon_chess_player.a_c2", "to": "lie", "effects": [{"do": "set_flag", "flag": "side.pigeon_chess.met"}]}
+        ]
+      },
+      {
+        "id": "dead",
+        "lines": [{"text_key": "side.pigeon_chess_player.dead_1", "speaker": "npc.side.chess"}, {"text_key": "side.pigeon_chess_player.dead_2", "speaker": "npc.side.chess"}],
+        "next": [{"to": "end"}]
+      },
+      {"id": "lie", "lines": [{"text_key": "side.pigeon_chess_player.lie_1", "speaker": "npc.side.chess"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.pigeon_chess_board",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.pigeon_chess_board.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.pigeon_chess_board.a_c1",
+            "to": "down",
+            "effects": [{"do": "set_flag", "flag": "side.pigeon_chess.over"}, {"do": "experience", "tree": "force", "amount": 30}]
+          },
+          {
+            "text_key": "side.pigeon_chess_board.a_c2",
+            "to": "move",
+            "effects": [{"do": "set_flag", "flag": "side.pigeon_chess.over"}, {"do": "experience", "tree": "wits", "amount": 40}]
+          }
+        ]
+      },
+      {"id": "down", "lines": [{"text_key": "side.pigeon_chess_board.down_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "move", "lines": [{"text_key": "side.pigeon_chess_board.move_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.unit_nine_radio",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.unit_nine_radio.a_1", "speaker": "npc.side.driver"}],
+        "choices": [{"text_key": "side.unit_nine_radio.a_c1", "to": "b"}, {"text_key": "side.unit_nine_radio.a_c2", "to": "end"}]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.unit_nine_radio.b_1", "speaker": "npc.side.driver"}],
+        "choices": [
+          {
+            "text_key": "side.unit_nine_radio.b_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.unit_nine"}, {"do": "side_reveal", "location": "location.brennock.parking"}]
+          },
+          {"text_key": "side.unit_nine_radio.b_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.unit_nine_car",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.unit_nine_car.a_1", "speaker": "npc.side.driver"}],
+        "choices": [
+          {"text_key": "side.unit_nine_car.a_c1", "to": "b"},
+          {
+            "text_key": "side.unit_nine_car.a_c2",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.unit_nine.found"}, {"do": "side_reveal", "location": "location.brennock.hospital"}]
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.unit_nine_car.b_1", "speaker": "npc.side.driver"}, {"text_key": "side.unit_nine_car.b_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.unit_nine_car.b_c1",
+            "to": "end",
+            "effects": [
+              {"do": "set_flag", "flag": "side.unit_nine.found"},
+              {"do": "side_reveal", "location": "location.brennock.hospital"},
+              {"do": "experience", "tree": "wits", "amount": 20}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.unit_nine_drawer",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.unit_nine_drawer.a_1", "narration": true}],
+        "choices": [
+          {"text_key": "side.unit_nine_drawer.a_c1", "to": "end", "effects": [{"do": "set_flag", "flag": "side.unit_nine.plasma"}]},
+          {
+            "text_key": "side.unit_nine_drawer.a_c2",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.unit_nine.plasma"}, {"do": "experience", "tree": "force", "amount": 30}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.unit_nine_back",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.unit_nine_back.a_1", "speaker": "npc.side.driver"}],
+        "choices": [
+          {
+            "text_key": "side.unit_nine_back.a_c1",
+            "to": "truth",
+            "effects": [{"do": "set_flag", "flag": "side.unit_nine.done"}, {"do": "experience", "tree": "wits", "amount": 40}]
+          },
+          {
+            "text_key": "side.unit_nine_back.a_c2",
+            "to": "bay",
+            "effects": [{"do": "set_flag", "flag": "side.unit_nine.done"}, {"do": "reputation", "faction": "faction.holdouts", "amount": 4}]
+          },
+          {"text_key": "side.unit_nine_back.a_c3", "to": "give", "effects": [{"do": "set_flag", "flag": "side.unit_nine.done"}, {"do": "viral_load", "amount": 3}]}
+        ]
+      },
+      {
+        "id": "truth",
+        "lines": [{"text_key": "side.unit_nine_back.truth_1", "speaker": "npc.side.driver"}, {"text_key": "side.unit_nine_back.truth_2", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {"id": "bay", "lines": [{"text_key": "side.unit_nine_back.bay_1", "speaker": "npc.side.driver"}], "next": [{"to": "end"}]},
+      {
+        "id": "give",
+        "lines": [{"text_key": "side.unit_nine_back.give_1", "speaker": "npc.side.driver"}, {"text_key": "side.unit_nine_back.give_2", "narration": true}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  }
+]

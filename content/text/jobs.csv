@@ -10,10 +10,10 @@ jobs.choir_quiet_company_row.title,Quiet Company Row
 jobs.choir_quiet_company_row.summary,The ones at Company Row have lost the song.
 jobs.choir_quiet_company_row.offer,There are some at Company Row who have lost the song. They only shout now. It is no kindness to leave them so.
 jobs.choir_quiet_company_row.work,Quiet the lost ones at Company Row
-jobs.choir_quiet_orchard_farm.title,Quiet the orchard
-jobs.choir_quiet_orchard_farm.summary,The ones at the orchard have lost the song.
-jobs.choir_quiet_orchard_farm.offer,There are some at the orchard who have lost the song. They only shout now. It is no kindness to leave them so.
-jobs.choir_quiet_orchard_farm.work,Quiet the lost ones at the orchard
+jobs.choir_quiet_assay_office.title,Quiet the assay office
+jobs.choir_quiet_assay_office.summary,The ones at the assay office have lost the song.
+jobs.choir_quiet_assay_office.offer,There are some at the assay office who have lost the song. They only shout now. It is no kindness to leave them so.
+jobs.choir_quiet_assay_office.work,Quiet the lost ones at the assay office
 jobs.choir_hunt_shrieker.title,Put two shriekers to rest
 jobs.choir_hunt_shrieker.summary,"Some are in pain, even now."
 jobs.choir_hunt_shrieker.offer,"Two shriekers. They are in pain. You can hear it, if you do not run. Put them to rest, wherever they have gone."
@@ -70,10 +70,10 @@ jobs.fca_clear_razed_street.title,Clear the razed street
 jobs.fca_clear_razed_street.summary,Infected have come through the wire at the razed street.
 jobs.fca_clear_razed_street.offer,Contacts inside the wire at the razed street. A patrol would need three signatures. You need none.
 jobs.fca_clear_razed_street.work,Clear the razed street
-jobs.fca_clear_last_house.title,Clear the last house
-jobs.fca_clear_last_house.summary,Infected have come through the wire at the last house.
-jobs.fca_clear_last_house.offer,Contacts inside the wire at the last house. A patrol would need three signatures. You need none.
-jobs.fca_clear_last_house.work,Clear the last house
+jobs.fca_clear_trench_line.title,Clear the trench line
+jobs.fca_clear_trench_line.summary,Infected have come through the wire at the trench line.
+jobs.fca_clear_trench_line.offer,Contacts inside the wire at the trench line. A patrol would need three signatures. You need none.
+jobs.fca_clear_trench_line.work,Clear the trench line
 jobs.fca_clear_convoy_wreck.title,Clear the wrecked convoy
 jobs.fca_clear_convoy_wreck.summary,Infected have come through the wire at the wrecked convoy.
 jobs.fca_clear_convoy_wreck.offer,Contacts inside the wire at the wrecked convoy. A patrol would need three signatures. You need none.
@@ -231,3 +231,67 @@ jobs.holdouts_parcel_firehouse.title,A parcel for the firehouse
 jobs.holdouts_parcel_firehouse.summary,Somebody at the firehouse waits for a parcel from the hall.
 jobs.holdouts_parcel_firehouse.offer,"There is somebody at the firehouse who will not come to the hall, and will not take help. So we leave it, and nobody says anything. Will you carry it?"
 jobs.holdouts_parcel_firehouse.work,Leave the parcel at the firehouse
+jobs.terminal.topic,What does the terminal need?
+jobs.terminal.hello,"Two hundred people, one roof, and a list that gets longer from the bottom. This is what is on top of it today."
+jobs.terminal.accept,Give me that one.
+jobs.terminal.other,Read me the others.
+jobs.terminal.leave,Another day.
+jobs.terminal.report,Tell Osei at the bus terminal
+jobs.terminal.thanks,"I will cross it off myself. I like that part. Here, before somebody else needs it."
+jobs.terminal_clear_bridgehead.title,Clear the bridgehead
+jobs.terminal_clear_bridgehead.summary,"The bridgehead is on the way to the water, and it is full of them."
+jobs.terminal_clear_bridgehead.offer,Our water carriers go past the bridgehead. This week they went past it running. Can you give them back the walk?
+jobs.terminal_clear_bridgehead.work,Clear the bridgehead
+jobs.terminal_clear_hotel.title,Clear the Hotel Calder
+jobs.terminal_clear_hotel.summary,"The Hotel Calder is on the way to the water, and it is full of them."
+jobs.terminal_clear_hotel.offer,Our water carriers go past the Hotel Calder. This week they went past it running. Can you give them back the walk?
+jobs.terminal_clear_hotel.work,Clear the Hotel Calder
+jobs.terminal_clear_subway.title,Clear Fourth Street station
+jobs.terminal_clear_subway.summary,"Fourth Street station is on the way to the water, and it is full of them."
+jobs.terminal_clear_subway.offer,Our water carriers go past Fourth Street station. This week they went past it running. Can you give them back the walk?
+jobs.terminal_clear_subway.work,Clear Fourth Street station
+jobs.terminal_hunt_shrieker.title,Hunt two shriekers
+jobs.terminal_hunt_shrieker.summary,The night watch on the roof has asked for help.
+jobs.terminal_hunt_shrieker.offer,"The watch on the roof marks them on a wall. two shriekers, they say, and they can sleep in turns again. Take them where you meet them."
+jobs.terminal_hunt_shrieker.work,Put down two shriekers
+jobs.terminal_hunt_bloater.title,Hunt two bloaters
+jobs.terminal_hunt_bloater.summary,The night watch on the roof has asked for help.
+jobs.terminal_hunt_bloater.offer,"The watch on the roof marks them on a wall. two bloaters, they say, and they can sleep in turns again. Take them where you meet them."
+jobs.terminal_hunt_bloater.work,Put down two bloaters
+jobs.terminal_hunt_sprinter.title,Hunt five sprinters
+jobs.terminal_hunt_sprinter.summary,The night watch on the roof has asked for help.
+jobs.terminal_hunt_sprinter.offer,"The watch on the roof marks them on a wall. five sprinters, they say, and they can sleep in turns again. Take them where you meet them."
+jobs.terminal_hunt_sprinter.work,Put down five sprinters
+jobs.terminal_bring_water_bottle.title,Bring four bottles of water
+jobs.terminal_bring_water_bottle.summary,The stores of the terminal are low.
+jobs.terminal_bring_water_bottle.offer,"I have counted it twice, and it does not get more. four bottles of water would do. I will not say what happens without."
+jobs.terminal_bring_water_bottle.work,Bring Osei four bottles of water
+jobs.terminal_bring_canned_food.title,Bring four tins of food
+jobs.terminal_bring_canned_food.summary,The stores of the terminal are low.
+jobs.terminal_bring_canned_food.offer,"I have counted it twice, and it does not get more. four tins of food would do. I will not say what happens without."
+jobs.terminal_bring_canned_food.work,Bring Osei four tins of food
+jobs.terminal_bring_battery.title,Bring two batteries
+jobs.terminal_bring_battery.summary,The stores of the terminal are low.
+jobs.terminal_bring_battery.offer,"I have counted it twice, and it does not get more. two batteries would do. I will not say what happens without."
+jobs.terminal_bring_battery.work,Bring Osei two batteries
+jobs.terminal_scout_tv_mast.title,Look at the TV mast
+jobs.terminal_scout_tv_mast.summary,Smoke was seen over the TV mast.
+jobs.terminal_scout_tv_mast.offer,"There was smoke over the TV mast last night. Cooking smoke, or the other kind. Go and see, and stay on the roofs if you can."
+jobs.terminal_scout_tv_mast.work,Go to the TV mast
+jobs.terminal_scout_crash_tower.title,Look at Meridian Tower
+jobs.terminal_scout_crash_tower.summary,Smoke was seen over Meridian Tower.
+jobs.terminal_scout_crash_tower.offer,"There was smoke over Meridian Tower last night. Cooking smoke, or the other kind. Go and see, and stay on the roofs if you can."
+jobs.terminal_scout_crash_tower.work,Go to Meridian Tower
+jobs.terminal_sign.use,Hang up the sign
+jobs.terminal_sign_freight_tunnel.title,A sign at the freight tunnel
+jobs.terminal_sign_freight_tunnel.summary,People who come into the city do not know where the terminal is.
+jobs.terminal_sign_freight_tunnel.offer,"People still come into the city, and they walk straight past us. Hang one of these at the freight tunnel. An arrow, and the word SOUP. It works better than SAFE."
+jobs.terminal_sign_freight_tunnel.work,Hang the sign at the freight tunnel
+jobs.terminal_sign_hospital.title,A sign at the hospital
+jobs.terminal_sign_hospital.summary,People who come into the city do not know where the terminal is.
+jobs.terminal_sign_hospital.offer,"People still come into the city, and they walk straight past us. Hang one of these at the hospital. An arrow, and the word SOUP. It works better than SAFE."
+jobs.terminal_sign_hospital.work,Hang the sign at the hospital
+jobs.terminal_sign_hotel.title,A sign at the Hotel Calder
+jobs.terminal_sign_hotel.summary,People who come into the city do not know where the terminal is.
+jobs.terminal_sign_hotel.offer,"People still come into the city, and they walk straight past us. Hang one of these at the Hotel Calder. An arrow, and the word SOUP. It works better than SAFE."
+jobs.terminal_sign_hotel.work,Hang the sign at the Hotel Calder

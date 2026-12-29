@@ -32,9 +32,9 @@
         "count": 7
       },
       {
-        "key": "last_house",
-        "name": "the last house",
-        "location": "location.buffer.last_house",
+        "key": "trench_line",
+        "name": "the trench line",
+        "location": "location.buffer.trench_line",
         "enemy": "enemy.sprinter",
         "count": 4
       },
