@@ -60,9 +60,9 @@ func test_an_engineer_makes_it_faster() -> void:
 
 func test_the_hull_is_patched_and_lost() -> void:
 	assert_false(night.can_patch())
-	night.damage(100.0)
+	night.damage(200.0)
 	night.patch()
-	assert_eq(night.hull, 470.0)
+	assert_eq(night.hull, 410.0)
 	night.patch()
 	assert_eq(night.hull, 500.0)
 	night.damage(600.0)
@@ -81,6 +81,23 @@ func test_waves_keep_to_their_budget_and_get_worse() -> void:
 		assert_between(wave.size(), 1, 9)
 	assert_gt(night.budget_of(6), night.budget_of(0))
 	assert_lt(_make(1, &"story").budget_of(3), _make(1, &"harsh").budget_of(3))
+
+
+## Measured with a bot: with more than this it lost nearly every night (BAL-8).
+func test_a_whole_night_is_hard_but_can_be_won() -> void:
+	assert_between(_whole_night(&"standard"), 18.0, 26.0)
+	assert_between(_whole_night(&"harsh"), 26.0, 33.0)
+	assert_eq(_whole_night(&"one_life"), _whole_night(&"standard"))
+
+
+func _whole_night(mode: StringName) -> float:
+	var tuning: TuningTable = Content.tuning(&"air")
+	var time: float = tuning.number("defence.work_seconds") - tuning.number("defence.wave.first_s")
+	var other: AirDefence = _make(1, mode)
+	var sum: float = 0.0
+	for index: int in ceili(time / tuning.number("defence.wave.every_s")):
+		sum += other.budget_of(index)
+	return sum
 
 
 func test_a_saved_night_goes_on_where_it_was() -> void:
