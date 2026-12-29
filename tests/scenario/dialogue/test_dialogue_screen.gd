@@ -38,8 +38,10 @@ func test_a_conversation_with_a_gamepad() -> void:
 	while screen.runner.choices.is_empty():
 		await _tap(JOY_BUTTON_A)
 	assert_eq(_text(), "dialogue.samples.mae.hub")
+	# The offered job comes first, then the question, then goodbye.
+	assert_eq(screen.runner.choices.size(), 3)
 	await _tap(JOY_BUTTON_DPAD_DOWN)
-	assert_eq(screen.runner.choices.size(), 2)
+	await _tap(JOY_BUTTON_DPAD_DOWN)
 	await _tap(JOY_BUTTON_DPAD_UP)
 	await _tap(JOY_BUTTON_A)
 	if _text() == "dialogue.samples.mae.hub":
@@ -47,7 +49,7 @@ func test_a_conversation_with_a_gamepad() -> void:
 	assert_eq(_text(), "dialogue.samples.mae.line_1")
 	while screen.runner.choices.is_empty():
 		await _tap(JOY_BUTTON_A)
-	assert_eq(screen.runner.choices.size(), 1, "it can be asked only once")
+	assert_eq(screen.runner.choices.size(), 2, "it can be asked only once")
 	await _tap(JOY_BUTTON_B)
 	if stage.is_open():
 		await _tap(JOY_BUTTON_B)

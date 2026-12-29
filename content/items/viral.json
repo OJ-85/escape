@@ -1,0 +1,39 @@
+[
+  {
+    "id": "item.respirator_filter",
+    "name_key": "viral.item.filter.name",
+    "desc_key": "viral.item.filter.desc",
+    "icon": "icon.viral.filter",
+    "category": "consumable",
+    "stack_max": 4,
+    "value": 12,
+    "use_effects": [
+      {
+        "effect": "change_filter",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "item.tainted_rations",
+    "name_key": "viral.item.tainted_rations.name",
+    "desc_key": "viral.item.tainted_rations.desc",
+    "icon": "icon.viral.tainted_rations",
+    "category": "consumable",
+    "stack_max": 5,
+    "value": 2,
+    "use_effects": [
+      {
+        "effect": "heal",
+        "amount": 18
+      },
+      {
+        "effect": "viral_load",
+        "amount": 5
+      }
+    ],
+    "tags": [
+      "food"
+    ]
+  }
+]

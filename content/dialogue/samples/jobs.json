@@ -1,0 +1,671 @@
+[
+  {
+    "id": "dialogue.samples.job.talk",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.talk.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.talk",
+        "state": "available"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.talk.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.talk"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.collect",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.collect.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.collect",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.talk",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.collect.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.collect"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.deliver",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.deliver.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.deliver",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.collect",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.deliver.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.deliver"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.reach",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.reach.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.reach",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.deliver",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.reach.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.reach"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.interact",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.interact.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.interact",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.reach",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.interact.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.interact"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.kill",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.kill.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.kill",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.interact",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.kill.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.kill"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.survive",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.survive.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.survive",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.kill",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.survive.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.survive"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.craft",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.craft.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.craft",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.survive",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.craft.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.craft"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.use",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.use.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.use",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.craft",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.use.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.use"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.claim",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.claim.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.claim",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.use",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.claim.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.claim"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.job.meet",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.job.meet.ask",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.meet",
+        "state": "available"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.samples.claim",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "offer"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.job.meet.offer"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.accept",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.samples.meet"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.decline",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.wait",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "mode": "topic",
+    "priority": 10,
+    "topic_key": "dialogue.samples.wait.ask",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.samples.survive",
+        "stage": "do"
+      }
+    ],
+    "start": [
+      {
+        "to": "sit"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "sit",
+        "effects": [
+          {
+            "do": "pass_time",
+            "minutes": 1440
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "dialogue.samples.wait.dawn",
+            "narration": true
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.vouch",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.abel",
+    "mode": "topic",
+    "topic_key": "dialogue.samples.vouch.ask",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.samples.meet",
+        "stage": "do"
+      },
+      {
+        "if": "flag",
+        "flag": "samples.abel_vouches",
+        "not": true
+      }
+    ],
+    "start": [
+      {
+        "to": "yes"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "yes",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "samples.abel_vouches"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "dialogue.samples.vouch.yes"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

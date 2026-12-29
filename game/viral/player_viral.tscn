@@ -1,0 +1,23 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/viral/viral_load.gd" id="1"]
+[ext_resource type="Script" path="res://game/viral/viral_body.gd" id="2"]
+[ext_resource type="Script" path="res://game/viral/viral_bites.gd" id="3"]
+[ext_resource type="Script" path="res://game/viral/viral_breath.gd" id="4"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="5"]
+
+[node name="ViralLoad" type="Node"]
+script = ExtResource("1")
+
+[node name="Body" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Bites" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Breath" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("5")
+save_id = &"player.viral"

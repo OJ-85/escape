@@ -100,8 +100,18 @@ Unknown IDs, words, fields, places and text keys, stages that are never reached 
 - `Events.progress` announces `quest_changed` and `objective_changed`. `StoryEvents.bus()` has flags, stages, places and conversations.
 - State that a quest looks at is read several times a second, so there is nothing to notify.
 
+## Journal and tracker
+
+`J` or the pause menu opens the journal: quests to do and quests that ended, plus what each faction thinks of the player and what was heard on the radio. Choosing a quest follows it. The followed quest's objectives show in the corner when they change; the setting `setting.interface.quest_tracker` keeps them there or hides them.
+
+## Samples and sandbox
+
+`content/quests/samples/jobs.json` has one quest for each objective type, all given by Mae in `game/quests/sandbox/quests.tscn`. `tests/scenario/quests/` has a bot finish all of them. The bench and the gatehouse there are stand-ins that only announce a craft and a claim, until crafting and hideouts exist.
+
+A kill also counts when the target bleeds to death from the player's wound.
+
 ## Tuning and debug
 
-`content/tuning/quests.json`: how often quests look at the world, and the usual size of a place.
+`content/tuning/quests.json`: how often quests look at the world, the usual size of a place, and how long the tracker stays.
 
 `quest` lists all quests. `quest start|finish|fail|track <quest>` changes one, where `finish` completes the current stage. `flag <flag> [off]` sets a flag.
