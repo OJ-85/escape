@@ -22,7 +22,12 @@ The bit is `level * 10 + category`, so 30 of the 32 bits are used and two are sp
 
 ## Navigation
 
-Every level shares the default navigation map. Separate them with `Layers.nav_bit(kind, level)`: `WALK` for regions, `VAULT` for links over low obstacles, `CLIMB` for links between levels. An agent's navigation layers say what it can do. When it changes level, update them.
+Every level shares the default navigation map. Separate them with `Layers.nav_bit(kind, level)`: `WALK` for ground, `VAULT` for ways over low obstacles, `CLIMB` for ways between levels. An agent's navigation layers say what it can do. When it changes level, update them.
+
+Two engine limits apply where levels overlap:
+
+- Edges that coincide are joined, even across levels, and a third one is dropped. That breaks paths. Compiled maps shift each level by a few units to avoid it; anything else that adds walkable areas must do the same.
+- A `NavigationLink2D` snaps to the nearest polygon of any level, so it cannot join two levels at one place. Cross low obstacles with a region on the `VAULT` layer. Change level by going to a `link` marker and using it.
 
 ## Light
 
