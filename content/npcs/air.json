@@ -1,0 +1,40 @@
+[
+  {
+    "id": "npc.air.pilot",
+    "name_key": "air.pilot.name",
+    "look": "survivor",
+    "colour": "#6f86a8",
+    "essential": true,
+    "barks": [
+      "air.pilot.bark_1"
+    ],
+    "schedule": [
+      {
+        "from": 0,
+        "place": "coldwater.fire_tower.foot",
+        "when": [
+          {
+            "if": "flag",
+            "flag": "air.pilot",
+            "not": true
+          }
+        ]
+      },
+      {
+        "from": 0,
+        "place": "coldwater.tanner.plane",
+        "when": [
+          {
+            "if": "quest",
+            "quest": "quest.air.finale",
+            "state": "active"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "npc.air.helicopter",
+    "name_key": "air.helicopter.name"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {
+      "id": "air_rest",
+      "script": "res://game/escape/air/air_rules.gd",
+      "params": {
+        "fields": {}
+      }
+    }
+  ]
+}

@@ -27,7 +27,7 @@ Every marker below is in a place that is always there and starts with `coldwater
 | `solvay.notes` | the cabin at the fire tower |
 | `fire_tower.foot`, `fire_tower.top` | below the tower and on it, the only high ground |
 | `crossing.gate`, `spillway.gate` | at the two crossings |
-| `tanner.plane`, `tanner.hangar`, `tanner.office` | Tanner Field, for the airfield route |
+| `tanner.plane`, `tanner.hangar`, `tanner.office` | Tanner Field, for the Air route ([air.md](air.md)): the helicopter, its hangar, and the office where the pilot waits |
 | `mine.gate` | in front of the pithead, for the mine route |
 | `assay.surveyor` | the assay office, where Ruth Lindqvist lives |
 | `chapel.altar`, `chapel.graves`, `beekeeper.hives`, `company_row.graves` | as they say |

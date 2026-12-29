@@ -14,6 +14,9 @@ var _failures: int = 0
 var _cases: int = 0
 var _update: bool = false
 var _report: GoldenReport = GoldenReport.new()
+## This run takes every `_parts`th case, counted from `_part`, which starts at 1.
+var _part: int = 1
+var _parts: int = 1
 
 
 func _ready() -> void:
@@ -23,18 +26,27 @@ func _ready() -> void:
 			only = arg.trim_prefix("--feature=")
 		elif arg == "--update":
 			_update = true
+		elif arg.begins_with("--part="):
+			_part = arg.trim_prefix("--part=").to_int()
+		elif arg.begins_with("--parts="):
+			_parts = arg.trim_prefix("--parts=").to_int()
+	var found: int = 0
 	for feature: String in DirAccess.get_directories_at(ROOT):
 		if feature.begins_with("_") or (only != "" and feature != only):
 			continue
 		for file: String in DirAccess.get_files_at(ROOT.path_join(feature)):
-			if file.get_extension() == "json":
+			if file.get_extension() != "json":
+				continue
+			if found % _parts == _part - 1:
 				await _run_case(feature, file.get_basename())
+			found += 1
 	await _check_self()
 	if not _update:
-		_report.save(ProjectSettings.globalize_path(OUTPUT))
+		var page: String = "index.html" if _parts == 1 else "index_part_%d.html" % _part
+		_report.save(ProjectSettings.globalize_path(OUTPUT).path_join(page))
 		if _failures > 0:
-			print("Compare the images in build/golden/index.html")
-	print("Golden: %d cases, %d failed" % [_cases, _failures])
+			print("Compare the images in build/golden/%s" % page)
+	print("Golden: %d of %d cases, %d failed" % [_cases, found, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
 
 
@@ -96,6 +108,8 @@ func _render(case: Dictionary) -> Image:
 	var viewport: SubViewport = SubViewport.new()
 	viewport.size = Vector2i(size[0] as int, size[1] as int)
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	# A case that opened a menu leaves the game paused, and the next one would stand still.
+	get_tree().paused = false
 	add_child(viewport)
 	var node: Node = scene.instantiate()
 	viewport.add_child(node)

@@ -50,7 +50,7 @@ The column is then `<name>.opened`. The clock stands still during `on_hour`, so 
 
 ## Screenshot report
 
-How to add a case is in [checks.md](../contracts/checks.md). After `make golden`, open `build/golden/index.html`. It shows the baseline, the new image and the difference side by side, failures first. The changed pixels are red, and the message says how many there are and where.
+How to add a case is in [checks.md](../contracts/checks.md). After `make golden`, open the pages `build/golden/index*.html`. They show the baseline, the new image and the difference side by side, failures first. The changed pixels are red, and the message says how many there are and where.
 
 A failed check on GitHub has the same page in its `check-output` download.
 

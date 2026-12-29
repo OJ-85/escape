@@ -1,4 +1,4 @@
-// Tanner Field, a grass airstrip with a hangar, a fuel shed and one plane that might still fly.
+// Tanner Field, a grass airstrip with a hangar, a fuel shed and a medevac helicopter that might still fly.
 // The strip is the most open ground in the valley: nobody crosses it unseen.
 @location location.coldwater.tanner_field
 @name coldwater.place.tanner_field
@@ -42,11 +42,9 @@ H light colour=#cfe0ff radius_m=5 flicker=0.5
 I prop asset=sprite.world.leaves_small angle=200
 J tile asset=tile.world.concrete physics=low
 K prop asset=sprite.coldwater.airplane physics=low
-L prop asset=sprite.coldwater.airplane physics=low angle=30
 M marker id=coldwater.tanner.office
 N light colour=#ffd9a0 radius_m=6
 O prop asset=sprite.world.sofa physics=low
-P marker id=coldwater.tanner.plane
 Q container kind=locker loot=loot.common.office
 R prop asset=sprite.world.pallet_boxes physics=low
 S door lock=simple
@@ -74,6 +72,13 @@ $ prop asset=sprite.world.log physics=low
 < prop asset=sprite.world.tree_dead physics=low angle=200
 > prop asset=sprite.world.log physics=low angle=200
 ? prop asset=sprite.world.rock_flat angle=110
+η marker id=coldwater.tanner.plane
+α air_helicopter
+β air_generator
+γ air_tank
+δ air_lamp
+ε air_cot
+ζ spawn npc=npc.air.pilot
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -94,16 +99,16 @@ aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaajaaakaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
 aadaaaaaaaaaaalaaaaaaaaaaaaa####=###############=###aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadaa
 aabaaaaaaaaaaaaaaaaaaaaaaaaa#mnoooooooooooooooopooq#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
-aabaaaaaaa####=#######aaaaaa#oooooooooooroooooooooo#aaaaaaaa#########aaaaaaaaaaaaaaaaaabaa
+aabaaaaaaa####=#######aaaaaa#oooooooooooroooooooooo#aaaaβaaa#########δaaaaaaaaaaaaaaδaabaa
 aabaaaalaa#stttt#tttu#aaaaaa#oooovwoooooooooooooooo#aaaaaaaa#xyooooz#aaAaaaaaaaaaaaaaaabaa
-aadaaaaaaa#ttBtt#tCtt#aaakaa#ooDoooooooooooooooCooo#aaaaaaaa#ooooooo#aaaaabbbbbaFaaaaaadaa
-aabaaaaaaa#ttGtt#tttt#aaaaaa#oooooooooooooooooooooo#aaaAaaaa#oooHooo#aaaaabbbbbaaaaaaaabaa
-aabaIaaaaa=ttttt#tttt=aaaaaa+oooooooJJJJKJJJJoooooo#aaaaaaaa#ooooooo#aaaaabbLbbaaaaaaaabaa
-aabaaaaaaa#tMtNtttttt#aaaaaa#ooooCooooooooooooooooo#aaaaaaaa#woooovo#aaaaabbbbbaaaaaaaabaa
-aadaaaaaaa#ttttttttOt#aaaaaa#ooooooooooooooooPooooo#aaaaaaaa#ooooooo#aaalabbbbbaaaaaaaadaa
+aadaaaaaaa#ttBtt#tCtt#aaakaa#ooDoooooooooooooooCooo#aaaaaaaa#ooooooo#aaaaaaaaaaaFaaaaaadaa
+aabaaaaaaa#ttGtt#tttt#aaaaaa#oooooooooooooooooooooo#aaaAaaaa#oooHooo#aaabbbbbbbbbaaaaaabaa
+aabaIaaaaa=ttttζ#tttt=aaaaaa+oooooooJJJJKJJJJoooooo#aaaaaγaa#ooooooo#aaabbbbαbbbbaaaaaabaa
+aabaaaaaaa#tMtNtttttt#aaaaaa#ooooCooooooooooooooooo#aaaaaaaa#woooovo#aaabbbbbbbbbaaaaaabaa
+aadaaaaaaa#ttttttttOt#aaaaaa#oooooooooooooooooooooo#aaaaaaaa#ooooooo#aaalaaaaaaaaaaaaaadaa
 aabaaaaaaa#Qttttttttt#aaaaaa######ooooooRoooooooooo#aabbbbba####S####aaaaaaaaaaaaaaaaaabaa
-aabaaaaaaa######+#####aaaaaa#oooooooooooooooooooToo#aabbUbbaaaaaaaaaaaaaaaaaaaaaaaaaaFabaa
-aabaaaaaaaaaaaaaaaaaaaaaaaaa#ooNooooooooooooooooooo#aabbbbbaaaaaaaaaaaaaaaaaaaaIaaVaaaabaa
+aabaaaaaaa######+#####aaaaaa#oooooooooooooooooooToo#aabbUbbaaaaaaaaaaδaaaaaaηaaaaaaaδFabaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaa#oεNooooooooooooooooooo#aabbbbbaaaaaaaaaaaaaaaaaaaaIaaVaaaabaa
 aaaaaaaaaaaaaaaaaaAaaaIaaaaa#oooooooooooooooooooooW#aaaXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaIaaaaaaaaaaYYYaaaa########oooooooo########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY

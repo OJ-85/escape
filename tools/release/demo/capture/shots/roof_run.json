@@ -1,0 +1,23 @@
+{
+  "about": "By day over the roofs of the plaza, and a jump over the alley.",
+  "seed": 1,
+  "hour": 11,
+  "place": "strip_mall",
+  "level": "roof",
+  "player": [30, 12],
+  "commands": [
+    "quest finish act1.band",
+    "quest finish act1.engine_house",
+    "equip item.claw_hammer"
+  ],
+  "enemies": [],
+  "steps": [
+    {"do": "hold", "action": "sprint", "seconds": 0},
+    {"do": "walk_to", "at": [42.2, 12], "within": 6, "reach_m": 0.4},
+    {"do": "press", "action": "traverse"},
+    {"do": "wait", "seconds": 0.8},
+    {"do": "walk_to", "at": [62, 10], "within": 6, "reach_m": 0.4}
+  ],
+  "seconds": 5,
+  "still": 2.1
+}

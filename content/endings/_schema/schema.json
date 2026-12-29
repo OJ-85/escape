@@ -36,6 +36,10 @@
       "type": "boolean",
       "description": "Offers the weekly saves of the run at the end."
     },
+    "remembered": {
+      "type": "boolean",
+      "description": "Listed among the ways out although nobody escaped. Escapes always are."
+    },
     "order": {
       "type": "integer",
       "description": "Among epilogues, lowest first."
@@ -80,7 +84,8 @@
               "enum": [
                 "lands",
                 "delayed",
-                "stopped"
+                "stopped",
+                "open"
               ]
             }
           },

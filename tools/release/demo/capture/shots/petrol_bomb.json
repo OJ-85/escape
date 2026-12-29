@@ -1,0 +1,31 @@
+{
+  "about": "A petrol bomb into a crowd.",
+  "seed": 1,
+  "hour": 21.6,
+  "place": "strip_mall",
+  "player": [30, 24],
+  "commands": [
+    "quest finish act1.band",
+    "quest finish act1.engine_house",
+    "give item.petrol_bomb 3",
+    "equip item.petrol_bomb"
+  ],
+  "enemies": [
+    {"type": "husk", "at": [42.5, 22.4], "hunts": true},
+    {"type": "husk", "at": [43.9, 22.4], "hunts": true},
+    {"type": "husk", "at": [45.3, 22.4], "hunts": true},
+    {"type": "husk", "at": [42.5, 24.0], "hunts": true},
+    {"type": "husk", "at": [43.9, 24.0], "hunts": true},
+    {"type": "husk", "at": [45.3, 24.0], "hunts": true}
+  ],
+  "steps": [
+    {"do": "aim_at", "at": [44, 23.4]},
+    {"do": "hold", "action": "block", "seconds": 0},
+    {"do": "wait", "seconds": 0.6},
+    {"do": "press", "action": "attack_light"},
+    {"do": "release", "action": "block"},
+    {"do": "wait", "seconds": 4}
+  ],
+  "seconds": 6,
+  "still": 2.3
+}

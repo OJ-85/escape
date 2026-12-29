@@ -1,0 +1,25 @@
+{
+  "about": "The town from above in the evening. No display.",
+  "seed": 1,
+  "hour": 19.5,
+  "place": "strip_mall",
+  "player": [2, 2],
+  "display": false,
+  "commands": ["senses off"],
+  "enemies": [
+    {"type": "husk", "at": [20, 23]},
+    {"type": "husk", "at": [27, 28]},
+    {"type": "husk", "at": [34, 24]},
+    {"type": "husk", "at": [41, 29]},
+    {"type": "husk", "at": [48, 25]},
+    {"type": "husk", "at": [55, 30]},
+    {"type": "husk", "at": [62, 26]},
+    {"type": "husk", "at": [69, 31]}
+  ],
+  "camera": [
+    {"t": 0, "at": [16, 24], "zoom": 1.5},
+    {"t": 7, "at": [50, 22], "zoom": 1.0}
+  ],
+  "seconds": 7,
+  "still": 4
+}

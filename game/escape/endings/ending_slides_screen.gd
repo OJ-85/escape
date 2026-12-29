@@ -8,7 +8,7 @@ signal turned(slide: EndingSlide)
 const REVEAL: StringName = &"setting.accessibility.text_reveal"
 const TEXT_SIZE: StringName = &"setting.accessibility.subtitle_size"
 const WIDTH: float = 1100.0
-const TEXT_HEIGHT: float = 170.0
+const TEXT_HEIGHT: float = 180.0
 const BOTTOM_MARGIN: float = 70.0
 ## Larger than subtitles, because there is nothing else to look at.
 const LARGER: int = 8

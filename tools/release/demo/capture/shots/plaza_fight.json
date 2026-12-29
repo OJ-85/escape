@@ -1,0 +1,24 @@
+{
+  "about": "Dusk in front of the plaza: a fight hand to hand.",
+  "seed": 1,
+  "hour": 20.5,
+  "place": "strip_mall",
+  "player": [30, 20],
+  "commands": [
+    "quest finish act1.band",
+    "quest finish act1.engine_house",
+    "equip item.fire_axe"
+  ],
+  "enemies": [
+    {"type": "husk", "at": [34, 20]},
+    {"type": "husk", "at": [38, 22]},
+    {"type": "sprinter", "at": [46, 19]}
+  ],
+  "steps": [
+    {"do": "fight", "target": "@infected", "within": 8},
+    {"do": "fight", "target": "@infected", "within": 8},
+    {"do": "fight", "target": "@infected", "within": 8}
+  ],
+  "seconds": 8,
+  "still": 2.5
+}

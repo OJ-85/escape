@@ -1,0 +1,21 @@
+{
+  "music": [
+    {"file": "assets/generated/audio/music/title/explore.ogg", "from": 0, "to": 26, "volume": 0.9},
+    {"file": "assets/generated/audio/music/millrace/siege.ogg", "from": 24, "to": 46, "volume": 0.9},
+    {"file": "assets/generated/audio/music/title/explore.ogg", "from": 44.5, "to": 55, "volume": 0.8}
+  ],
+  "clips": [
+    {"shot": "town_dusk", "start": 0.3, "seconds": 5.5, "text": "The state of Calder is sealed."},
+    {"shot": "day_street", "start": 0.2, "seconds": 5, "text": "By day, you search."},
+    {"shot": "plaza_fight", "start": 0.5, "seconds": 5},
+    {"shot": "roof_run", "start": 0.6, "seconds": 3.5},
+    {"shot": "church_talk", "start": 1, "seconds": 3.5, "text": "Some people are still here."},
+    {"shot": "home_camera", "start": 0.5, "seconds": 5, "text": "By night, you hold a house."},
+    {"shot": "home_siege", "start": 0.3, "seconds": 4.5},
+    {"shot": "rain_torch", "start": 0.5, "seconds": 5},
+    {"shot": "petrol_bomb", "start": 0.6, "seconds": 3.5},
+    {"shot": "den_mother", "start": 5.2, "seconds": 5.5, "text": "Something lives under the school."},
+    {"shot": "escape_board", "start": 1.5, "seconds": 3, "text": "Plan your way out.", "text_height": 1015}
+  ],
+  "title_seconds": 4.5
+}
