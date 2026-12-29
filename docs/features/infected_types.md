@@ -8,7 +8,7 @@ The types beyond the Husk and the Sprinter. Each has one signature attack, a war
 | Lurker | Clings to the ceiling, unseen and out of reach, and drops on whoever walks below | Hold the torch on it for `grip_seconds`: it falls, stunned |
 | Shrieker | Draws breath for `special_windup_s`, then screams. Every infected within 45 metres comes. Then it keeps away until it can scream again. | Kill or stagger it before the scream, or stay unseen |
 | Bloater | Bursts into gas however it dies. Badly hurt and close to its prey, it bursts on purpose. | Kill it from afar, or wear a respirator |
-| Spitter | Spits acid in an arc, ahead of a running target, or at a door or barricade in the way | Walls. Up close it can only bite. |
+| Spitter | Spits acid in an arc, ahead of a running target, or at a door or barricade in the way | Walls. Up close it can only bite. After `burn_enough` damage by acid it comes closer for `close_in_seconds`. |
 | Brute | Charges in a straight line and breaks doors, barricades and weak walls in its way. It steps back into line with a door first | Bait it into a solid wall or a car: it is stunned and takes `stunned_factor` times the damage. Fire gets past its armour. |
 
 Try them: `make run ARGS="--sandbox=infected/types_yard"`, then `infected spawn crawler` in the console.

@@ -5,6 +5,9 @@ extends Node
 ## Damage type of the sun on somebody who is turning.
 const SUNLIGHT: StringName = &"sunlight"
 const LOST_TYPE: StringName = &"pallor"
+const CALM: Array[Infected.State] = [
+	Infected.State.DORMANT, Infected.State.IDLE, Infected.State.INVESTIGATE
+]
 const COMMON: StringName = &"common"
 
 ## The factor that is on the player's maximum health now. Saved, because the maximum is too.
@@ -164,10 +167,9 @@ func _on_entity_damaged(entity: Node, info: DamageInfo) -> void:
 			_provoke(node)
 	# It took the player for a friend when the blow fell, and knows better now.
 	var hurt: Infected = entity as Infected
-	if hurt.state != Infected.State.DEAD and hurt.state != Infected.State.STAGGER:
-		if not hurt.perception.sees_target:
-			hurt.perception.alert_to(_player)
-			hurt.set_state(Infected.State.CHASE)
+	if _load.effect(&"unnoticed") > 0.0 and hurt.def != null and hurt.state in CALM:
+		hurt.perception.alert_to(_player)
+		hurt.set_state(Infected.State.CHASE)
 
 
 func _on_entity_died(entity: Node, info: DamageInfo) -> void:
