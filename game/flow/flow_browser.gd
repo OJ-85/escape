@@ -10,6 +10,7 @@ const TOUCH: String = "--touch"
 static func begin() -> void:
 	fit_settings(TOUCH in OS.get_cmdline_user_args())
 	Events.app.flow_changed.connect(_tell_page)
+	(Services.other(&"flow") as FlowService).add_child(FlowBrowserSaves.new())
 
 
 ## Only a click may open fullscreen in a browser, and a phone needs larger text. These are
