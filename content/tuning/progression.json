@@ -8,7 +8,10 @@
     },
     "wits": {
       "search": 4,
-      "craft": 8,
+      "craft_per_value": 0.3,
+      "craft_least": 1,
+      "craft_most": 15,
+      "craft_first": 20,
       "blueprint": 30
     }
   },
@@ -18,7 +21,9 @@
     "last_stand_below": 0.33
   },
   "death": {
-    "health_share": 0.75,
+    "health_share": 0.5,
+    "weapon_wear": 0.15,
+    "home": {"least": 0.25, "most": 0.4, "viral_load": 8},
     "footing_seconds": 0.25,
     "clear_m": 20,
     "fade_seconds": 1.6
@@ -27,6 +32,10 @@
     "story": {
       "damage_taken": 0.6,
       "tuning": {
+        "progression.death.health_share": 1.5,
+        "progression.death.weapon_wear": 0,
+        "progression.death.home.least": 0,
+        "progression.death.home.most": 0,
         "loot.abundance": 1.25,
         "director.budget.first_night": 0.7,
         "director.budget.per_day": 0.7
@@ -38,6 +47,7 @@
     },
     "harsh": {
       "damage_taken": 1.35,
+      "keeps_death": true,
       "tuning": {
         "loot.abundance": 0.75,
         "director.budget.first_night": 1.25,

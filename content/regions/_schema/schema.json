@@ -18,6 +18,11 @@
     "id": {"type": "string"},
     "tags": {"type": "array", "items": {"type": "string"}},
     "name_key": {"type": "string", "x-text": true},
+    "layout": {
+      "type": "integer",
+      "description": "Number of the ground plan, 1 when left out. Raise it with every change of the plan: saved runs then move to the new one.",
+      "minimum": 1
+    },
     "origin_m": {
       "type": "array",
       "description": "Its north-west corner in the state, in metres. Regions may not overlap.",

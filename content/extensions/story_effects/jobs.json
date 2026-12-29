@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "job_first_reward",
+      "script": "res://game/jobs/job_effects.gd",
+      "params": {"fields": {"flag": "flag", "item": "ref:items"}}
+    }
+  ]
+}

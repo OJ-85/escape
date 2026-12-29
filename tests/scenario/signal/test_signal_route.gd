@@ -207,5 +207,5 @@ func _last_night(escape: EscapeSystem) -> void:
 	for slide: EndingSlide in EscapeOutcome.last.slides:
 		pages.append(slide.text_key)
 	assert_has(pages, &"ending.signal.heard")
-	assert_has(pages, &"ending.signal.names", "the first answer to Wren gives the names")
+	assert_has(pages, &"ending.signal.count", "no list from Osei, so a number")
 	assert_does_not_have(pages, &"ending.signal.reyes", "who was never asked")

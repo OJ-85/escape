@@ -81,12 +81,15 @@ func _reachable(from: Vector2, wanted: Vector2, barriers: Array[Vector2]) -> Vec
 
 
 ## Closed doors that would keep infected from ever getting near. The doors around the player
-## do not count, because those are what a siege is about.
+## and those of the home the player is in do not count, because a siege is about those.
 func _barriers(around: Vector2) -> Array[Vector2]:
 	var result: Array[Vector2] = []
+	var home: Node2D = NightSiege.home_at(_host.get_tree(), around)
 	for node: Node in _host.get_tree().get_nodes_in_group(Groups.ENTITY):
 		var door: MapDoor = node as MapDoor
 		if door == null or door.is_open or door.is_broken or not door.is_inside_tree():
+			continue
+		if home != null and NightSiege.is_part_of(home, door.global_position):
 			continue
 		if door.global_position.distance_to(around) > Units.m(_tuning.number("home.radius_m")):
 			result.append(door.global_position)

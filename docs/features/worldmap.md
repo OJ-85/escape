@@ -35,6 +35,8 @@ The sheet is drawn once in cells of the region, and then only moved and scaled. 
 
 If a region changes size in an update, its explored squares are forgotten and the notes stay.
 
+Tests of the first minutes after launch need a process of their own, see `tests/scenario/worldmap/test_fresh_start.gd`. In a shared one, an earlier test has already started everything.
+
 ## Tuning
 
 `content/tuning/worldmap.json`: how far the player sees on each level, zoom, panning, and the limits for notes. Colours and fonts are in `game/worldmap/world_map_theme.tres`.

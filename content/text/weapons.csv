@@ -34,7 +34,7 @@ weapons.uv_strip.desc,"A strip of violet diodes with a battery. The Pale cannot 
 weapons.no_ammo,No {item} left
 weapons.broke,{item} broke
 weapons.broken,{item} is broken
-weapons.jammed,{item} is jammed. Reload to clear it.
+weapons.jammed,{item} is jammed. Press {button} to clear it.
 weapons.hud.broken,Broken
 weapons.hud.jammed,Jammed
 weapons.hud.reloading,Reloading

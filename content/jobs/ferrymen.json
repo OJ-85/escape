@@ -88,7 +88,7 @@
       {"key": "tape", "name": "two rolls of tape", "item": "item.tape", "count": 2}
     ],
     "rewards": [
-      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.shells", "count": 4},
       {"do": "give_item", "item": "item.electronics", "count": 2}
     ],
     "reputation": 4,
@@ -104,7 +104,7 @@
       "work": "Go to {name}"
     },
     "targets": [
-      {"key": "signal_box", "name": "the signal box", "location": "location.stacks.signal_box"},
+      {"key": "refinery", "name": "the refinery", "location": "location.stacks.refinery"},
       {"key": "grain_silos", "name": "the grain silos", "location": "location.stacks.grain_silos"}
     ],
     "rewards": [
@@ -134,7 +134,10 @@
         "cell": [23, 6]
       }
     ],
-    "rewards": [{"do": "give_item", "item": "item.fuel"}, {"do": "give_item", "item": "item.canned_food", "count": 2}],
+    "rewards": [
+      {"do": "give_item", "item": "item.fuel"},
+      {"do": "give_item", "item": "item.canned_food", "count": 3}
+    ],
     "reputation": 5,
     "rest_hours": 48,
     "prop": "sprite.world.pallet_boxes"

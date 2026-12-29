@@ -31,6 +31,10 @@ A region is laid out at the start of a run from its rules and the seed: hand-bui
 - **Ground:** `roads.closed_share` leaves out roads between empty blocks. `yards` are the kinds of ground inside blocks. `per_hectare` counts things on 100 by 100 metres. An odd `road_cells` puts the line in the middle of the road.
 - `origin_m` is where the region lies in the state. Regions share one coordinate system and may not overlap.
 
+### Changing a region that players have saves in
+
+Raise `layout` in the region file. A run with another number gets the new ground plan when it is opened, and `RegionMove` takes everything along: what was inside a place moves with it, the player and dropped things from a street go to the nearest place that still exists, notes on the paper map move with their place, and explored squares and roaming infected are forgotten. Keep `origin_m`, the IDs of locations and the cells of doors, crates and spawns, because the save finds them that way.
+
 ## Ways between the roofs
 
 With `roofways` in the region file, neighbours are joined from roof to roof across the street: by a catwalk, by a catwalk with a piece missing that takes a jump, or by a pair of ziplines. Which ones there are follows from the seed, but every place that takes part can always be reached from every other one by roof. Leave `roofways` out and nothing changes.
@@ -105,6 +109,8 @@ Register the play scene with a higher order than the current one, and new runs s
 - `tools/validate/check_worldgen.py`: markers, rules, sizes, crossings that lead back, overlaps.
 - `tests/unit/worldgen/`: 200 seeds of the test region, each with every location reachable on foot. All shipped regions with 20 seeds.
 - `tests/scenario/worldgen/`: load time, and real paths from the start to every exit, and a run that crosses to another region and back.
+
+- `tests/scenario/walk_<region>/`: a bot walks from the start to every crossing, den door, person, hideout board and story marker, with three seeds per region. The base is `RegionWalkTest` in `tests/scenario/_harness/`. A new region adds a folder with a test of three lines.
 
 ## Sandbox
 

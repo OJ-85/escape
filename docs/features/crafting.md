@@ -47,6 +47,8 @@ A page for the workbench goes in the `workbench_panels` slot. Weapon repair is o
 | `minutes` | in-game minutes of work |
 | `blueprint` | the item that teaches it. Everybody knows a recipe without one. |
 
+What is made must be worth 1.2 to 1.8 times its materials, by the `value` of the items. `tools/validate/check_crafting.py` checks it. Traders pay half of the value, so more would turn scrap into medicine.
+
 The content check, which is part of the unit tests, rejects unknown items and tiers. `tests/unit/crafting/test_recipes.gd` checks the rest.
 
 A new blueprint is an item with the tag `blueprint` and the effect `learn_<name>` in `content/items/crafting.json`, and that effect in `content/extensions/item_effects/crafting.json`.

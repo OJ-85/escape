@@ -41,7 +41,7 @@
           {
             "text_key": "main.solvay_tape.a_c1", "to": "send",
             "effects": [
-              {"do": "delay_cauterize", "action": "main.reading", "days": 3},
+              {"do": "delay_cauterize", "action": "main.reading", "days": 2},
               {"do": "set_flag", "flag": "main.false_reading"},
               {"do": "reputation", "faction": "faction.choir", "amount": -10}
             ]

@@ -213,8 +213,6 @@ func _slow_tick() -> void:
 	if StoryRules.all_met([{"if": "companion_skill", "skill": "repair"}]):
 		_help_mend()
 	var director: NightDirector = NightDirector.current(get_tree())
-	if director != null:
-		mast.beat_on_doors(director.attackers())
 	# The director would send its own night on top, also after a save was loaded.
 	if director != null and GameClock.is_night():
 		if director.plan == null or not director.plan.waves.is_empty():

@@ -47,8 +47,8 @@
       }
     ],
     "rewards": [
-      {"do": "give_item", "item": "item.shells", "count": 6},
-      {"do": "give_item", "item": "item.bandage", "count": 2}
+      {"do": "give_item", "item": "item.shells", "count": 8},
+      {"do": "give_item", "item": "item.first_aid_kit"}
     ],
     "reputation": 5,
     "rest_hours": 48
@@ -69,6 +69,7 @@
     ],
     "rewards": [
       {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
+      {"do": "give_item", "item": "item.painkillers", "count": 2},
       {"do": "give_item", "item": "item.energy_drink"}
     ],
     "reputation": 6,
@@ -84,13 +85,21 @@
       "work": "Bring Osei {name}"
     },
     "targets": [
-      {"key": "water_bottle", "name": "four bottles of water", "item": "item.water_bottle", "count": 4},
-      {"key": "canned_food", "name": "four tins of food", "item": "item.canned_food", "count": 4},
-      {"key": "battery", "name": "two batteries", "item": "item.battery", "count": 2}
+      {
+        "key": "water_bottle",
+        "name": "four bottles of water",
+        "item": "item.water_bottle",
+        "count": 4,
+        "rewards": [
+          {"do": "give_item", "item": "item.bandage", "count": 6},
+          {"do": "give_item", "item": "item.lockpick", "count": 2}
+        ]
+      },
+      {"key": "canned_food", "name": "six cans of food", "item": "item.canned_food", "count": 6},
+      {"key": "battery", "name": "three batteries", "item": "item.battery", "count": 3}
     ],
     "rewards": [
-      {"do": "give_item", "item": "item.suppressant"},
-      {"do": "give_item", "item": "item.lockpick", "count": 2}
+      {"do": "give_item", "item": "item.suppressant"}
     ],
     "reputation": 5,
     "rest_hours": 60
@@ -108,7 +117,11 @@
       {"key": "tv_mast", "name": "the TV mast", "location": "location.brennock.tv_mast"},
       {"key": "crash_tower", "name": "Meridian Tower", "location": "location.brennock.crash_tower"}
     ],
-    "rewards": [{"do": "give_item", "item": "item.grapple_line"}, {"do": "give_item", "item": "item.water_bottle"}],
+    "first_reward": "item.grapple_line",
+    "rewards": [
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.water_bottle"}
+    ],
     "reputation": 3,
     "rest_hours": 36
   },
@@ -132,7 +145,10 @@
       {"key": "hospital", "name": "the hospital", "location": "location.brennock.hospital", "cell": [27, 29]},
       {"key": "hotel", "name": "the Hotel Calder", "location": "location.brennock.hotel", "cell": [19, 13]}
     ],
-    "rewards": [{"do": "give_item", "item": "item.hot_meal", "count": 2}, {"do": "give_item", "item": "item.tape"}],
+    "rewards": [
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.painkillers"}
+    ],
     "reputation": 4,
     "rest_hours": 48,
     "prop": "sprite.world.papers"

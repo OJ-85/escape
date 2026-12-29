@@ -85,13 +85,30 @@
         "choices": [
           {
             "text_key": "under.ruth_back.yes",
-            "to": "end",
+            "to": "no",
             "effects": [
               {
                 "do": "set_flag",
                 "flag": "under.map"
               }
             ]
+          }
+        ]
+      },
+      {
+        "id": "no",
+        "lines": [
+          {
+            "text_key": "under.ruth_back.no_1"
+          },
+          {
+            "text_key": "under.ruth_back.no_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "under.ruth_back.go",
+            "to": "end"
           }
         ]
       }

@@ -33,7 +33,7 @@
           {
             "id": "home",
             "type": "meet",
-            "text_key": "companions.dahl.home",
+            "text_key": "companions.dahl.bring_home",
             "when": [{"if": "companion", "npc": "npc.companions.dahl", "state": "safe"}]
           }
         ]

@@ -1,5 +1,5 @@
 [
-  {"id": "recipe.water_bottle", "item": "item.water_bottle", "needs": [{"item": "item.bottle", "count": 1}, {"item": "item.wood", "count": 1}], "station": "stove", "minutes": 10},
+  {"id": "recipe.water_bottle", "item": "item.water_bottle", "needs": [{"item": "item.bottle", "count": 1}, {"item": "item.wood", "count": 2}], "station": "stove", "minutes": 10},
   {"id": "recipe.pine_tea", "item": "item.pine_tea", "needs": [{"item": "item.water_bottle", "count": 1}, {"item": "item.wood", "count": 1}], "station": "stove", "minutes": 10},
   {"id": "recipe.hot_meal", "item": "item.hot_meal", "count": 2, "needs": [{"item": "item.canned_food", "count": 2}, {"item": "item.water_bottle", "count": 1}, {"item": "item.wood", "count": 1}], "station": "stove", "minutes": 20}
 ]

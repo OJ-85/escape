@@ -32,7 +32,7 @@ brennock.novak.bark_2,Mind the lamps. They cost more than you do.
 brennock.raman.name,Priya Raman
 brennock.raman.bark_1,Sit if you are bleeding. Stand if you are not.
 brennock.raman.bark_2,Wash your hands.
-brennock.pike.name,Walt Pike
+brennock.pike.name,Roy Sadler
 brennock.pike.bark_1,The generator is fine. Do not touch the generator.
 brennock.pike.bark_2,Pass me that. No. The other one.
 brennock.alvarado.name,Bex Alvarado
@@ -70,12 +70,12 @@ brennock.raman.hub,"Hurt, or helping?"
 brennock.raman.ask_1,What happened at Saint Anselm?
 brennock.raman.ask_1_1,They told us to lock the wards and wait for the Authority. We locked them.
 brennock.raman.ask_1_2,I had a key to the stairs. That is the only reason I am here.
-brennock.raman.ask_2,How do you live with the Drift?
+brennock.raman.ask_2,How do you live with Pallor?
 brennock.raman.ask_2_1,"Sleep, water, suppressant when there is some. And people who say your name."
 brennock.raman.ask_2_2,The last one works better than it should.
 brennock.raman.bye,I am fine. Thank you.
 brennock.pike.look,They lie under a bus with a lamp between their teeth and wave you closer with a spanner.
-brennock.pike.first_1,Walt Pike. Thirty-one years of these buses. They were rubbish then too.
+brennock.pike.first_1,"Roy Sadler. I've had these buses my whole life. They were trash then, too."
 brennock.pike.first_2,"The lamps outside run off my generator. So if you like being alive, wipe your feet."
 brennock.pike.hub,Talk. I can hear you from under here.
 brennock.pike.ask_1,Does any of these buses still drive?
@@ -85,7 +85,7 @@ brennock.pike.ask_2,How long will the generator hold?
 brennock.pike.ask_2_1,"Longer than me, if people stop asking it for things."
 brennock.pike.ask_2_2,The lamps come first. Then the water. Then somebody's record player.
 brennock.pike.bye,I will leave you to it.
-brennock.alvarado.look,They sit on the railing with their legs over the drop and eat peaches from the tin.
+brennock.alvarado.look,"She sits on the railing with her legs over the drop, and splices a rope without looking at it."
 brennock.alvarado.first_1,"Bex Alvarado. I run messages. On top, never below."
 brennock.alvarado.first_2,I saw you come in. You land too hard. We can work on that.
 brennock.alvarado.hub,Heading up?
@@ -96,6 +96,9 @@ brennock.alvarado.ask_2,What do I do when a roof gives way?
 brennock.alvarado.ask_2_1,"Do not run on the grey, cracked patches. Crouch, or go around."
 brennock.alvarado.ask_2_2,"And if you hear it go, jump. Think later."
 brennock.alvarado.bye,See you up there.
+brennock.alvarado.kit,I found Kit.
+brennock.alvarado.kit_1,"I know. I saw two people on the print works roof, and only one of them jumps like that."
+brennock.alvarado.kit_2,"Kit told you not to mention the plank, right? I put that plank there. I'll hang a better one."
 brennock.job_shelf.title,The empty shelf
 brennock.job_shelf.summary,Novak's shelf has to feed the terminal for the winter. It does not yet.
 brennock.job_shelf.do_1,Bring Novak tins of food
@@ -167,9 +170,9 @@ brennock.job_dressings.no,I need mine.
 brennock.job_dressings.done_1,White. Look at that. I had forgotten they come in white.
 brennock.job_dressings.done_2,"The boy says thank you. He says it from the railing, so he learned nothing."
 brennock.job_parts.title,Things that turn
-brennock.job_parts.summary,Pike's generator eats itself. It needs metal and wire.
-brennock.job_parts.do_1,Bring Pike scrap metal
-brennock.job_parts.do_2,Bring Pike electronics
+brennock.job_parts.summary,Sadler's generator eats itself. It needs metal and wire.
+brennock.job_parts.do_1,Bring Sadler scrap metal
+brennock.job_parts.do_2,Bring Sadler electronics
 brennock.job_parts.topic,The generator sounds rough.
 brennock.job_parts.ask_1,It sounds like a generator that wants ten bits of scrap and four of anything with a wire in it.
 brennock.job_parts.ask_2,Do not bring me a toaster. Bring me what was in the toaster.
@@ -180,7 +183,7 @@ brennock.job_parts.done_2,I built this for the door. The door can wait.
 brennock.job_platforms.title,Last train
 brennock.job_platforms.summary,"The pumps for the terminal's water stand on the platforms of the subway, next to a den."
 brennock.job_platforms.do_1,Break the den in the subway
-brennock.job_platforms.back,Tell Pike that the platforms are clear
+brennock.job_platforms.back,Tell Sadler that the platforms are clear
 brennock.job_platforms.topic,Where does your water come from?
 brennock.job_platforms.ask_1,"The subway. There is a pump at the end of the platform. It stopped, and so did the man I sent."
 brennock.job_platforms.ask_2,Clear out what lives down there and I will do the pump. His name was Otis.
@@ -206,7 +209,7 @@ brennock.job_roost.summary,A pack of Nightjars and their alpha nest on top of th
 brennock.job_roost.do_1,Kill the alpha of the Roost
 brennock.job_roost.back,Tell Alvarado that the Roost is broken
 brennock.job_roost.topic,Why does nobody run past the parking deck?
-brennock.job_roost.ask_1,"The Roost. A pack of Nightjars, and a big one that taught them. It took Sami and Lou."
+brennock.job_roost.ask_1,"The Roost. A pack of Nightjars, and a big one that taught them. It took Sami and Dez."
 brennock.job_roost.ask_2,"It is not afraid of violet light, but it burns in it. There are four old floodlights up there."
 brennock.job_roost.ask_3,"Wait until it leaps, make it land in the light, and hit it while it is down."
 brennock.job_roost.yes,I will end it.

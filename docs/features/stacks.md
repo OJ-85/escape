@@ -35,7 +35,7 @@ Sandboxes: `stacks/cold_store`, `stacks/grain_silos` and `stacks/refinery`.
 ## What other work can build on
 
 - **Markers:** `stacks.dock.hall`, `stacks.dock.boat`, `stacks.dock.pier`, `stacks.yard.fuel`, `stacks.yard.manifest`, `stacks.campus.archive`, `stacks.campus.lab`, `stacks.campus.samples`, `stacks.port.beacon` (on the roof), `stacks.crossing.gate`, `stacks.signal_box.track`, and a radio in each hideout.
-- **People:** Odile Mercer (`npc.stacks.mercer`) runs the black market and is the region's trader. Ines Ruiz sends out the boats, Old Tam keeps the lamps, and Emil Voss hides in a hut in the rail yard. Tobias Brandt and Magda Kowal of the [main story](main_story.md) live at the dock. Each has a node with `topics`.
+- **People:** Odile Mercer (`npc.stacks.mercer`) runs the black market and is the region's trader. Carmen Ruiz sends out the boats, Old Tam keeps the lamps, and Emil Voss hides in a hut in the rail yard. Tobias Brandt and Magda Kowal of the [main story](main_story.md) live at the dock. Each has a node with `topics`.
 - **Loot:** `content/loot/stacks/` as in Millrace, on top of the `loot.common` tables.
 
 All numbers are first guesses that nobody has played.
@@ -47,7 +47,7 @@ Ten side jobs in `content/quests/stacks/jobs.json`, with their conversations in 
 | From | Jobs, in the order they open |
 | --- | --- |
 | Old Tam | `beacon` (a lamp on the containers), then `harbour` (route power at the substation) |
-| Ines Ruiz | `manifest` (rail yard), then `fuel` and `silos`, then `foreman` |
+| Carmen Ruiz | `manifest` (rail yard), then `fuel` and `silos`, then `foreman` |
 | Odile Mercer | `doses`, then `samples` (campus). After the manifest also `cold` and `debt`. |
 
 `debt` has more than one end: collect from Emil Voss, lie for him, or ask Mercer to let it go.

@@ -94,6 +94,15 @@ func take_down(actor: Node) -> void:
 	queue_free()
 
 
+## Whether the infected could still break something about it.
+func can_be_wrecked() -> bool:
+	return false
+
+
+func wreck() -> void:
+	pass
+
+
 func save_state() -> Dictionary:
 	return {"def": String(def_id), "hideout": String(hideout_id)}
 

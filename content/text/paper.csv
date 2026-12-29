@@ -15,7 +15,7 @@ paper.panel.close,Not so close
 paper.panel.watched,They see a contractor
 paper.panel.unwatched,Nobody is looking
 paper.item.orders.name,Transfer order
-paper.item.orders.desc,"Robin Aldous, Halden Sanitation. Entered on day 61. Released through Checkpoint 9."
+paper.item.orders.desc,"Robin Aldous, Halden Sanitation. Entered on day 23. Released through Checkpoint 9."
 paper.item.sample.name,Vial of clean blood
 paper.item.sample.desc,"Somebody else's, and warm from your pocket. It will do for one test."
 paper.hand.name,Contractor
@@ -27,7 +27,7 @@ paper.drost.name,Lieutenant Drost
 paper.drost.bark_1,As you were.
 paper.nell.name,Nell
 paper.nell.bark_1,Eyes front. That is what they like.
-paper.hand_1.bark_1,Ninety days in here. Ninety.
+paper.hand_1.bark_1,Six weeks in here. Six.
 paper.hand_2.bark_1,Do not talk in the line.
 paper.route.name,Paper
 paper.route.plan,"Walk out through Checkpoint 9 as a contractor of the Authority. A uniform, a transfer order, and blood that does not show."
@@ -61,7 +61,7 @@ paper.mott.firm_bad,"Not according to this, you do not."
 paper.mott.day_ask,Which day did you come in?
 paper.mott.day_1,Day 16.
 paper.mott.day_2,I have lost count.
-paper.mott.day_3,Day 61.
+paper.mott.day_3,Day 23.
 paper.mott.day_bad,"Long shift, was it?"
 paper.mott.caught,Stay exactly where you are.
 paper.mott.pass_1,"Fine. Through the gap into the yard, end of the line. Hands where we can see them."
@@ -87,7 +87,7 @@ paper.nell.give_clean,(Give her your vial. Your own blood will do.)
 paper.nell.give_need,(Give her your vial. Without it you will not pass.)
 paper.nell.keep,I am sorry.
 paper.nell.gave_1,She closes her hand around it without looking down.
-paper.nell.gave_2,"His name is Tobias. I will tell him yours, whatever it is."
+paper.nell.gave_2,"His name's Eli. I'll tell him yours, whatever it is."
 paper.drost.a_1,You are not Aldous. Are you? Turn to the light.
 paper.ilves.next,Next.
 paper.ilves.clean,White. Go on through.
@@ -95,7 +95,7 @@ paper.ilves.nell_held,"Dark. I am sorry. Over there, please, and sit down."
 paper.mott.you,You! Aldous!
 paper.mott.luck,You forgot to sign out. Never mind. Good luck out there.
 ending.paper.title,Paper
-ending.paper.gate,"The inner gate rolls shut behind Robin Aldous, who came in on day 61 to wash trucks and went home. You keep walking at the same pace until the road bends."
+ending.paper.gate,"The inner gate rolls shut behind Robin Aldous, who came in on day 23 to wash trucks and went home. You keep walking at the same pace until the road bends."
 ending.paper.nell_out,"At the bus shelter a woman is on her knees in the gravel, holding a boy too big to be held like that. She sees you over his shoulder. She does not say your name. She never learned it."
 ending.paper.nell_held,At the bus shelter a boy is waiting with a bag on his lap. He looks at every uniform that comes through the gate. He looks at yours.
 ending.paper.name,"For years you answer to Aldous. Sayre wrote down whose name it was, and one day somebody does ask."
@@ -133,14 +133,13 @@ paper.price_pay.topic,I have the tape and the electronics.
 paper.crew.a_1,"One sheet, one person. That is what I said, and it is still true."
 paper.crew.a_2,"But a contractor may bring a crew. It is a longer sheet. Three more rolls of tape, and they go ahead of you with the early shift."
 paper.crew.yes,(Give Sayre three rolls of tape.)
-paper.not_now,Not now.
 paper.crew.done_1,Good. Tell them to look bored. It is the only thing I cannot draw.
 paper.crew.topic,I will not be alone.
 paper.name_ask.look,"Amsel looks at the stamp for a long time, and then at the door."
-paper.name_ask.a_1,"Robin Aldous. Halden Sanitation, came in on day 61. Never signed out, because nobody signs out from a burn pit."
+paper.name_ask.a_1,"Robin Aldous. Halden Sanitation, came in on day 23. Never signed out, because nobody signs out from a burn pit."
 paper.name_ask.a_2,"Learn it. Name, company, day. Mott at the barrier asks all three."
 paper.name_ask.a_3,"And mind Lieutenant Drost. They shared a hut for a month. Drost knows that face, so do not show yours."
-paper.name_ask.yes,Robin Aldous. Day 61.
+paper.name_ask.yes,Robin Aldous. Day 23.
 paper.name_ask.why,Why do you help me?
 paper.name_ask.why_1,"Because then one line in this book will say released, and be true."
 paper.name_ask.topic,I need a name for this sheet.
@@ -149,12 +148,10 @@ paper.blood_ask.a_own,"Yours is still clean. I can draw it now, and then it stay
 paper.blood_ask.a_other,"Not yours, no. Amsel's would do. Amsel is frightened of getting ill, so it costs one suppressant."
 paper.blood_ask.own,Draw mine.
 paper.blood_ask.pay,(Give Okafor a suppressant.)
-paper.not_now,Not now.
 paper.blood_ask.done_1,"Keep it warm and keep it hidden. If your eyes turn, throw it away, because then it will not help you."
 paper.blood_ask.topic,I need blood that passes the test.
 paper.spare.a_1,"You lost one? I have another, with a hole in it. Two pieces of cloth, and the hole is your business."
 paper.spare.yes,(Give Doyle two pieces of cloth.)
-paper.not_now,Not now.
 paper.spare.topic,Do you have a contractor's uniform?
 paper.use.uniform,Take a uniform
 paper.use.stamp,Stamp the sheet

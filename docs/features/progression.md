@@ -15,6 +15,7 @@ Sandboxes, opened with `make run ARGS="--sandbox=<name>"`: `progression/progress
 | `RunRules` | A service that puts factors on tuning values, from perks and from everything else that scales the game |
 | `SkillsPage` | The page of the pause menu |
 | `DeathSystem` | One per world: where the player wakes and where the backpack lies. Saved as the section `death`. |
+| `DeathPrice` | What a death costs besides the backpack |
 | `LostBackpack` | The backpack on the ground |
 | `DeathScreen` | The screen after a death. Replaces the plain one of the flow feature. |
 | `RunMode` | A service with the difficulty of the run. Saved as the section `run_mode`. |
@@ -28,7 +29,7 @@ Sandboxes, opened with `make run ARGS="--sandbox=<name>"`: `progression/progress
 | --- | --- |
 | Agility | traversal moves, announced by the traversal feature |
 | Force | damage dealt to infected and fighting humans, and their maximum health when they die by the player's hand |
-| Wits | the first search of a container, everything crafted, blueprints read. Stealth has to announce its own. |
+| Wits | the first search of a container, blueprints read, and everything crafted: by the value of what was made, more the first time, and without the bonus of the night. Stealth has to announce its own. |
 
 Each tree has 10 levels. `Events.progress.skill_level_reached` reports each one.
 
@@ -49,9 +50,13 @@ A level can hold two perks, and the player learns one of them, for good and when
 
 1. The player dies. Nothing is saved while they are dead.
 2. *Wake up* moves the clock to the next dawn. The night ends as it would have, with all that hangs on it.
-3. They wake where they last slept, or where the run began if they never did, with part of their health. If that is in another region, the run is saved and opened again there.
-4. Everything in the backpack that can be dropped stays where they last had firm ground. The hotbar, what is worn and story items are kept. A note on the paper map marks the place.
+3. They wake where they last lay down, or where the run began if they never did, with half their health. If that is in another region, the run is saved and opened again there. If the save cannot be written, it is opened from memory.
+4. Everything in the backpack that can be dropped stays where they last had firm ground. The hotbar, what is worn and story items are kept, but weapons on the hotbar lose 15% of their condition. A note on the paper map marks the place.
 5. Using the backpack takes back what fits. A second death removes the first backpack, even if nothing new is left behind.
+
+**A home that falls** costs more. If the player dies at home at night, or while an attack goes on, `DeathPrice` takes 25 to 40% of the food, medicine and fuel in the stash, breaks one lamp or springs one trap, and adds 8 Viral Load, though never as far as Turning. Broken boards stay broken. The screen says so before the player wakes.
+
+**Leaving on the death screen:** nothing is saved, so the death can be undone, and *Load the last save* offers that openly. A mode with `keeps_death` (Harsh) writes the death into the autosave and the manual save at once. Such a save wakes the player as soon as it is opened. Weekly saves are left alone.
 
 Infected sent by the night are removed near the bed, and all others forget the player. `Events.player.respawned` reports the waking.
 
@@ -59,9 +64,9 @@ Infected sent by the night are removed near the bed, and all others forget the p
 
 | Mode | What it changes |
 | --- | --- |
-| Story | less damage, more loot, smaller nights |
+| Story | less damage, more loot, smaller nights, and a death costs only the backpack |
 | Standard | nothing |
-| Harsh | more damage, less loot, larger nights |
+| Harsh | more damage, less loot, larger nights, and a death cannot be undone |
 | One Life | as Standard, but the first death deletes the save, at once and not when the screen closes |
 
 With the **open clock** the state is never burned: it switches off `cauterize.enabled` of the escape feature. Texts that speak of the deadline can ask with the condition `open_clock`.
@@ -84,7 +89,7 @@ Conversations and quests have the conditions `{"if": "skill", "tree": "wits", "m
 
 ## Tuning
 
-`content/tuning/progression.json`, group `experience`: `level_costs` is what each level costs after the one before, `night_factor` the bonus of the night, and `force` and `wits` say what each deed is worth. Agility amounts are in `content/tuning/traversal.json`. The group `death` has the share of health on waking and the radius cleared around the bed, `modes` the difficulties.
+`content/tuning/progression.json`, group `experience`: `level_costs` is what each level costs after the one before, `night_factor` the bonus of the night, and `force` and `wits` say what each deed is worth. Agility amounts are in `content/tuning/traversal.json`. The group `death` has what a death costs and the radius cleared around the bed, `modes` the difficulties.
 
 ## Debug
 

@@ -25,7 +25,7 @@ main.recorder.name,Flight recorder
 main.item.orders.name,Flight recorder
 main.item.orders.desc,An orange box from an Authority helicopter. Somebody talked while it was running.
 main.item.ledger.name,Head count
-main.item.ledger.desc,Forty days of numbers on Authority paper. The last one is not zero.
+main.item.ledger.desc,Day after day of numbers on Authority paper. The last one isn't zero.
 main.item.tape.name,Solvay's testimony
 main.item.tape.desc,"One hour on tape, in a tired voice, with dates."
 main.use.recorder,Take the flight recorder
@@ -82,12 +82,12 @@ main.date.osei,Tell Marguerite Osei what is coming
 main.wren_date.a_1,Hold it against the microphone. Closer. Now wait.
 main.wren_date.a_2,"Marking run four, Brennock centre. Grid is good. Fuel load confirmed for all squares."
 main.wren_date.a_3,"Copy. Cauterize stays on the calendar. Millrace first, then north, one town at a time."
-main.wren_date.a_4,Evening of day eighty. Everybody out of the air by nine.
+main.wren_date.a_4,Evening of day seventy. Everybody out of the air by nine.
 main.wren_date.a_5,Date to follow. They will not give us long.
 main.wren_date.a_6,And the people down there? I saw washing on a line.
 main.wren_date.a_7,There are no people down there. Read your sheet.
 main.wren_date.b_1,For a while there is only the hum of the set.
-main.wren_date.b_2,"Day eighty, by their count. By yours, that is the fortieth evening since you answered me."
+main.wren_date.b_2,"Day seventy, by their count. By yours, that's the thirtieth evening since you answered me."
 main.wren_date.b_c1,Wren? Did you know?
 main.wren_date.b_c2,They are going to burn it all.
 main.wren_date.knew_1,I knew the word. I have seen it at the top of a page. I did not know it was a date.
@@ -97,7 +97,7 @@ main.wren_date.knew_c2,You are telling me now.
 main.wren_date.burn_1,Yes. That is what the squares are for.
 main.wren_date.after_1,Go to Osei. Tell her to her face. That is not a thing to hear from a radio.
 main.osei_date.a_1,She listens to the end. Then she turns the timetable over and looks at the names.
-main.osei_date.a_2,"Washing on a line. That is ours. Mrs. Adeyemi, on the north roof, every Tuesday."
+main.osei_date.a_2,"Washing on a line. That's ours. Mrs. Bertram, on the north roof, every Tuesday."
 main.osei_date.a_3,"So I have a date now. I have wanted one for weeks, and I would like to give it back."
 main.osei_date.a_4,No date. So every evening could be the one.
 main.osei_date.a_5,Do I tell them? You have been outside. You tell me what people do when they hear a thing like that.
@@ -201,7 +201,7 @@ main.campus.archive,Search the archive on the Ostrander campus
 main.campus.lab,Search the laboratory
 main.campus.wren,Read the head count to Wren on a radio
 main.archive.a_1,"A binder on a clean desk. HEAD COUNT, CALDER, NOT FOR RELEASE. One page for every day."
-main.archive.a_2,Day 12: thirty-one thousand alive. Day 30: nine thousand. Day 40: four thousand three hundred and six.
+main.archive.a_2,"Day 12: thirty-one thousand alive. Day 30: nine thousand. The last sheet still hangs in the teleprinter. It came this morning, and it says four thousand three hundred and six."
 main.archive.a_3,"Below each number, in a neat hand: No survivors. Approved for broadcast."
 main.archive.a_4,"And in the corner of every page, two small letters. E. W., Signals."
 main.archive.a_c1,Take the pages.
@@ -211,11 +211,11 @@ main.lab.a_3,"Somebody has pencilled beside it: gone north to Coldwater, with th
 main.lab.a_c1,Remember the name.
 main.wren_count.a_1,Go ahead. What did they write down?
 main.wren_count.a_c1,They counted us. Every day.
-main.wren_count.b_1,"You read the numbers out, all of them. Wren does not interrupt."
-main.wren_count.b_2,Four thousand three hundred and six. Yes.
+main.wren_count.b_1,"You read out one number, the last one. You don't say which sheet it's from."
+main.wren_count.b_2,Four thousand three hundred and six. Yes. That was the morning it rained.
 main.wren_count.b_3,That is the proof you need. That is them knowing.
 main.wren_count.b_c1,"Every page is signed E. W., Signals."
-main.wren_count.b_c2,I did not tell you which day that was.
+main.wren_count.b_c2,I didn't tell you which day that was.
 main.wren_count.ew_1,The hum again. Longer this time.
 main.wren_count.ew_2,There are a lot of initials in the world.
 main.wren_count.ew_c1,"Tell me the truth, Wren."
@@ -224,6 +224,7 @@ main.wren_count.press_1,"If I say it on this band, somebody hears it who is not 
 main.wren_count.leave_1,"Thank you. I will be. Get to the Line, and I will say it to your face."
 main.wren_count.next_1,Solvay is the name you want. A page can be called a forgery. A man who was there cannot.
 main.wren_count.next_2,Coldwater lies past the dam. Brandt keeps the wheel for the gate.
+main.wren_count.day_1,No. You didn't. I was hoping you'd be too tired to notice.
 main.fuel.title,The train in the yard
 main.fuel.summary,The Authority parked a fuel train in the rail yard. It is meant for the planes.
 main.fuel.kowal,Ask Magda Kowal about the fuel train
@@ -249,7 +250,7 @@ main.brandt_wheel.a_1,Coldwater. I send nobody to Coldwater. The last two came b
 main.brandt_wheel.a_2,"People up there gave up on lamps. They call it the Choir. They sing, a little. You will not like how much you like it."
 main.brandt_wheel.a_c1,I am looking for a doctor. Solvay.
 main.brandt_wheel.a_c2,Just give me the wheel.
-main.brandt_wheel.doc_1,"Pale man, good shoes. He paid in medicine and went over the dam at noon. I thought, there goes a dead man."
+main.brandt_wheel.doc_1,"Pale man, good shoes. He paid me in medicine, for helicopter fuel. At noon something flew over the dam, very low. I thought, there goes a dead man."
 main.brandt_wheel.wheel_1,One of the men brings an iron wheel and puts it down in front of you.
 main.brandt_wheel.wheel_2,No charge. I would like to see if you come back.
 main.dam_open.a_1,There is not much of a grid where you are going. I will lose you now and then.
@@ -371,11 +372,12 @@ main.hale_first.a_3,"I was told to shoot at anything that walks. Then something 
 main.hale_first.a_c1,What did you do?
 main.hale_first.a_c2,Where is Wren?
 main.hale_first.did_1,"I gave it water. She was about nine. Then I put my rifle down, and I have not found a reason to pick it up."
-main.hale_first.where_1,"In the relay station. Locked in since day thirty-nine, for talking on a band that nobody uses."
+main.hale_first.where_1,"In the relay station. Signals gets locked in for the shift. Then somebody heard a voice on a dead band, and Wren's shift hasn't ended since."
 main.hale_first.where_2,"You will want the captain first. Reyes has the key and the guns, and has stopped sleeping."
 main.hale_first.where_3,Go to the meeting place with your hands empty. I said you would come. Watch the ground. We put things in it.
 main.hale_first.where_c1,"Thank you, Hale."
-main.reyes_first.a_1,"The captain stands alone in the open, where forty rifles can see them both. The hands are steady. The eyes are not."
+main.hale_first.where_4,They can't prove whose voice it was. And nobody else can run the board.
+main.reyes_first.a_1,"The captain stands alone in the open, where forty rifles can see you both. The hands are steady. The eyes are not."
 main.reyes_first.a_2,Dana Reyes. I have the north sector. I have orders that say you are not here.
 main.reyes_first.a_3,Hale says you carry something. You have as long as it takes me to finish this cigarette.
 main.reyes_first.a_c1,You counted us. Every day.
@@ -417,7 +419,7 @@ main.wren_face.say_2,"Yes. If you get me the mast, I will read the right sentenc
 main.wren_face.need_1,That is fair. You will have it. You do not need to like the person who holds the switch.
 main.wren_face.side_1,There. I have picked a side. It took me long enough.
 main.wren_face.side_2,The planes find their way by a beacon in this station. I am watched when I go near it. You are not.
-main.wren_face.side_3,Switch it off. They will need three days to hang a new one.
+main.wren_face.side_3,Switch it off. They'll need a couple of days to hang a new one.
 main.wren_face.side_4,Switch it off. They will fly blind until they hang a new one.
 main.wren_face.side_c1,Show me where.
 main.beacon_off.a_1,It is dark on my board. That is the best thing I have seen on it.

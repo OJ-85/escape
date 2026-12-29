@@ -39,16 +39,16 @@
         "count": 5
       },
       {
-        "key": "church",
-        "name": "the church",
-        "location": "location.millrace.church",
+        "key": "station",
+        "name": "the station",
+        "location": "location.millrace.station",
         "enemy": "enemy.sprinter",
         "count": 3
       }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.pistol_rounds", "count": 8},
-      {"do": "give_item", "item": "item.bandage", "count": 2}
+      {"do": "give_item", "item": "item.bandage", "count": 4}
     ],
     "reputation": 5,
     "rest_hours": 48
@@ -59,7 +59,7 @@
     "words": {
       "title": "Hunt {name}",
       "summary": "The hall wants fewer of them on the roads.",
-      "offer": "The wall crew has been counting {name}. They do not like the number. Bring it down for them, wherever you find them.",
+      "offer": "The night watch keeps seeing {name} on our road, and then nobody sleeps. Get rid of them for us. I don't care where you find them.",
       "work": "Put down {name}"
     },
     "targets": [
@@ -86,7 +86,7 @@
     ],
     "rewards": [
       {"do": "give_item", "item": "item.painkillers", "count": 2},
-      {"do": "give_item", "item": "item.lockpick", "count": 2}
+      {"do": "give_item", "item": "item.bandage", "count": 2}
     ],
     "reputation": 4,
     "rest_hours": 60
@@ -116,7 +116,7 @@
     "kind": "handle",
     "words": {
       "title": "A parcel for {name}",
-      "summary": "Somebody at {name} waits for a parcel from the hall.",
+      "summary": "Somebody at {name} is waiting for a parcel from the hall.",
       "offer": "There is somebody at {name} who will not come to the hall, and will not take help. So we leave it, and nobody says anything. Will you carry it?",
       "work": "Leave the parcel at {name}",
       "use": "Leave the parcel"
@@ -124,13 +124,13 @@
     "targets": [
       {"key": "station", "name": "the station", "location": "location.millrace.station", "cell": [56, 24]},
       {
-        "key": "firehouse",
-        "name": "the firehouse",
-        "location": "location.millrace.firehouse",
-        "cell": [5, 17]
+        "key": "river_bridge",
+        "name": "the toll house on the bridge",
+        "location": "location.millrace.river_bridge",
+        "cell": [6, 33]
       }
     ],
-    "rewards": [{"do": "give_item", "item": "item.hot_meal"}, {"do": "give_item", "item": "item.bandage"}],
+    "rewards": [{"do": "give_item", "item": "item.hot_meal"}, {"do": "give_item", "item": "item.bandage", "count": 2}],
     "reputation": 4,
     "rest_hours": 48,
     "prop": "sprite.world.suitcase"
