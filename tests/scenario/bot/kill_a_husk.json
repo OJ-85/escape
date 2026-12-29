@@ -1,0 +1,12 @@
+{
+  "about": "At night, the player walks around a wall and kills a husk hand to hand.",
+  "sandbox": "infected/yard",
+  "hour": 23.5,
+  "seed": 7,
+  "steps": [
+    {"do": "go_to", "target": "Husk", "reach_m": 3},
+    {"do": "fight", "target": "Husk", "within": 60},
+    {"do": "expect", "expect": "not alive('Husk') and alive('Player')"},
+    {"do": "expect", "expect": "events('combat.entity_died') == 1"}
+  ]
+}
