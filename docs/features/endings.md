@@ -17,6 +17,18 @@ What the player reads when a run is over. How slides are chosen is in [escape.md
 - **Stay:** the Viral Load is at 100 for 20 seconds and the Choir is allied. It tells of the planes too, but has no epilogue.
 - **Ash:** Cauterize falls. The slides ask who stood beside the player, whether Wren is an ally, and whether the way out was already packed.
 
+## After the summary
+
+Escapes and Stay go on to the credits. Then come the unlocks, once for each: `EndingScreen` puts the screens in order. Try them with `--sandbox=escape/outro`.
+
+- **`EndingRecord`**, a service, remembers over all runs how often and how early each ending was reached, and its slides. It lies in `user://endings.cfg`, beside the saves. An ending counts if it is an escape or has `"remembered": true`. Sandboxes do not write to it.
+- **Ways out**, in the main menu once an ending was reached, lists them all and shows the slides again.
+- **Mementos:** each escape lets the player take one item into a new game, chosen below the difficulty. Which one is in `content/tuning/endings.json`. A new escape route needs an entry there, or a unit test fails.
+
+## Credits
+
+`content/endings/_credits/credits.json`. **Names in square brackets are placeholders and have to be filled in before a release;** `check_endings.py` lists them. Every font or other licensed thing that ships needs an entry in `licences` with its text beside it. The licences of the engine come from the engine.
+
 ## Writing more
 
 - Two or three sentences, in the present tense, about one thing that can be seen. No verdicts on what the player did.

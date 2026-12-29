@@ -37,3 +37,25 @@ ending.last.carrier_together.delayed,"You tell them on a Sunday. Nobody gets up.
 ending.last.carrier_together.stopped,"There is a clinic now, in the old school at Millrace, with violet lamps in every room. Somebody who came out with you drives you there each week, and waits. The number goes down."
 ending.last.carrier_together.open,"In the second winter somebody coughs at the table. Nobody looks up. You go to the window and close the curtains, and you start to count."
 escape.ending.fate.open,Operation Cauterize never had a date.
+ways_out.title,Ways out
+ways_out.unknown,Not found yet
+ways_out.detail,Reached: {times}   Earliest day: {day}
+memento.title,Take along
+memento.none,Nothing
+unlocks.title,For the next run
+unlocks.ways_out,"Every ending you have reached is kept in the main menu, with its story to read again."
+unlocks.memento,Something from the way out. You can take it along when you start a new game.
+credits.title,Credits
+credits.by,A game by
+credits.direction,Direction
+credits.thanks,Thank you
+credits.help,Made with the help of
+credits.help_note,"Code, pictures, sound and words"
+credits.engine,Engine
+credits.engine_note,"By Juan Linietsky, Ariel Manzur and the Godot contributors. MIT licence."
+credits.fonts,Fonts
+credits.fonts_note,SIL Open Font License 1.1
+credits.closing,For everybody who leaves a lamp on.
+credits.licences,Licences
+credits.licence,Licence
+credits.close,Close

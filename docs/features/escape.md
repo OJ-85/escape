@@ -13,7 +13,7 @@ The ways out of Calder, the board in the hideout where one is planned, the day t
 | `EscapeBoardLayer` | Opens the screen of the board |
 | `EscapeOutcome` | How the run ended, written down before the world is gone |
 | `EndingResolver` | Picks the slides |
-| `EndingScreen` | Shows them, then a summary. Registered as `scenes/ending`. |
+| `EndingScreen` | Shows them, then a summary, credits and unlocks, see [endings.md](endings.md). Registered as `scenes/ending`. |
 
 ## Writing a route
 

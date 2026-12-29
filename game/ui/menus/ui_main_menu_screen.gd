@@ -5,6 +5,8 @@ extends UiScreen
 const SIDE_MARGIN: int = 160
 const EDGE_MARGIN: int = 72
 const MENU_WIDTH: float = 420.0
+## Screens of other features, between the settings and the end.
+const SLOT: StringName = &"main_menu"
 
 var _menu: VBoxContainer = null
 
@@ -50,6 +52,8 @@ func _fill() -> void:
 	_add("ui.menu.new_game", _open_slots.bind(true), ready_to_play)
 	_add("ui.menu.load_game", _open_slots.bind(false), ready_to_play and UiRun.has_saves())
 	_add("ui.menu.settings", _open_settings)
+	for entry: ExtensionEntry in Extensions.entries(SLOT):
+		_add_entry(entry)
 	if UiRun.can_quit():
 		_add("ui.menu.quit", UiRun.quit_game)
 	var again: Button = _menu.get_child(focused) as Button if focused >= 0 else null
@@ -68,6 +72,19 @@ func _add(key: String, action: Callable, enabled: bool = true) -> void:
 	button.disabled = not enabled
 	button.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
 	_menu.add_child(button)
+
+
+## A screen may have nothing to show yet, and says so with `is_available()`.
+func _add_entry(entry: ExtensionEntry) -> void:
+	var screen: UiScreen = entry.create() as UiScreen
+	var is_shown: bool = not screen.has_method(&"is_available")
+	if is_shown or screen.call(&"is_available") as bool:
+		_add(entry.params["title_key"] as String, _open_entry.bind(entry))
+	screen.free()
+
+
+func _open_entry(entry: ExtensionEntry) -> void:
+	push(entry.create() as UiScreen)
 
 
 func _open_slots(for_new_game: bool) -> void:
