@@ -59,9 +59,16 @@ func test_a_sprinter_chases_on_sight_attacks_and_loses_the_player() -> void:
 		"on a roof the player is lost"
 	)
 	assert_signal_emitted_with_parameters(Events.senses, "player_lost", [sprinter])
-	var before: float = health.health
+	# The first hit may have left a bleeding wound, so tell attacks from other damage.
+	var hits: Array[StringName] = []
+	var count: Callable = func(entity: Node, info: DamageInfo) -> void:
+		gut.p("%s lost %.1f to %s" % [entity.name, info.amount, info.type])
+		if entity == sandbox.player and info.meta.has(&"enemy"):
+			hits.append(info.type)
+	Events.combat.entity_damaged.connect(count)
 	await seconds(3.0)
-	assert_eq(health.health, before, "attacks never cross levels")
+	Events.combat.entity_damaged.disconnect(count)
+	assert_eq(hits.size(), 0, "attacks never cross levels")
 
 
 func test_a_wall_hides_the_player() -> void:
