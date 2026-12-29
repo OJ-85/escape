@@ -1,13 +1,62 @@
 class_name LootTable
 extends ContentDef
-## What a kind of container may hold, from content/loot.
+## What a kind of container may hold, from content/loot. See docs/features/loot.md.
 
-## Each is {"item": <ID>, "chance": 0 to 1, "min": <count>, "max": <count>}.
+const NIGHT: StringName = &"night"
+const COMMON: String = "common"
+
+## Each is {"item": <ID>, "chance": 0 to 1, "min": <count>, "max": <count>, "tier": <name>,
+## "condition": [<least>, <most>], "loaded": [<least>, <most>]}. Only `item` is needed.
 var rolls: Array[Dictionary] = []
 
 
-## The same seed and container always give the same loot, in whatever order they are found.
-func roll(container_id: StringName) -> Array[ItemStack]:
+## What is there at any hour. The same seed and container always give the same loot, in
+## whatever order they are found.
+func roll(container_id: StringName, scarcity: float = 0.0) -> Array[ItemStack]:
+	return _draw(container_id, scarcity, false)
+
+
+## What is there only at night, on top of the rest.
+func roll_night(container_id: StringName, scarcity: float = 0.0) -> Array[ItemStack]:
+	return _draw(container_id, scarcity, true)
+
+
+func has_night_rolls() -> bool:
+	return rolls.any(is_night_only)
+
+
+static func is_night_only(entry: Dictionary) -> bool:
+	return entry.get("tier", COMMON) == String(NIGHT)
+
+
+## How likely an entry is where things are this scarce. An entry without a chance is a promise,
+## such as a key, so scarcity does not touch it.
+static func chance_of(entry: Dictionary, scarcity: float) -> float:
+	if not entry.has("chance"):
+		return 1.0
+	var tuning: TuningTable = Content.tuning(&"loot")
+	var loss: float = tuning.number("tier_loss.%s" % entry.get("tier", COMMON))
+	var share: float = tuning.number("abundance") * (1.0 - scarcity * loss)
+	return clampf((entry["chance"] as float) * share, 0.0, 1.0)
+
+
+## From 0, nothing is missing, to 1. A region that is not listed is not scarce.
+static func scarcity_of(region: String) -> float:
+	return Content.tuning(&"loot").table("scarcity").get(region, 0.0) as float
+
+
+## Items that no shared table holds. Some are meant to be crafted, bought or given.
+static func items_not_found() -> Array[StringName]:
+	var result: Array[StringName] = []
+	result.assign(Content.items.ids())
+	for def: ContentDef in Content.loot.all():
+		if String(def.id).begins_with("loot.common."):
+			for entry: Dictionary in (def as LootTable).rolls:
+				result.erase(StringName(entry["item"] as String))
+	return result
+
+
+func _draw(container_id: StringName, scarcity: float, at_night: bool) -> Array[ItemStack]:
 	var random: RandomNumberGenerator = Rng.fixed(&"loot", container_id)
 	var found: Array[ItemStack] = []
 	for entry: Dictionary in rolls:
@@ -16,6 +65,28 @@ func roll(container_id: StringName) -> Array[ItemStack]:
 		var least: int = int(entry.get("min", 1.0) as float)
 		var most: int = maxi(int(entry.get("max", float(least)) as float), least)
 		var count: int = random.randi_range(least, most)
-		if luck < (entry.get("chance", 1.0) as float):
-			found.append(ItemStack.create(StringName(entry["item"] as String), count))
+		if is_night_only(entry) == at_night and luck < chance_of(entry, scarcity):
+			var item: StringName = StringName(entry["item"] as String)
+			found.append(ItemStack.create(item, count, _state(entry, container_id)))
 	return found
+
+
+## Weapons are found used, with whatever rounds were left. Drawn apart from the rest, for the
+## same reason as above.
+func _state(entry: Dictionary, container_id: StringName) -> Dictionary:
+	if not entry.has("condition") and not entry.has("loaded"):
+		return {}
+	var item: StringName = StringName(entry["item"] as String)
+	var weapon: WeaponStack = WeaponStack.of(ItemStack.create(item))
+	if weapon == null:
+		push_error("%s gives %s a condition, but it is not a weapon" % [id, item])
+		return {}
+	var random: RandomNumberGenerator = Rng.fixed(&"loot_state", "%s/%s" % [container_id, item])
+	if entry.has("condition"):
+		var limits: Array = entry["condition"]
+		var share: float = random.randf_range(limits[0] as float, limits[1] as float)
+		weapon.stack.state[WeaponStack.DURABILITY] = roundf(weapon.def.durability * share)
+	if entry.has("loaded"):
+		var limits: Array = entry["loaded"]
+		weapon.set_loaded(random.randi_range(int(limits[0] as float), int(limits[1] as float)))
+	return weapon.stack.state
