@@ -1,0 +1,39 @@
+{
+  "entries": [
+    {
+      "id": "learn_crossbow",
+      "script": "res://game/crafting/crafting_learn_effect.gd",
+      "params": {
+        "blueprint": "item.blueprint_crossbow"
+      }
+    },
+    {
+      "id": "learn_electrics",
+      "script": "res://game/crafting/crafting_learn_effect.gd",
+      "params": {
+        "blueprint": "item.blueprint_electrics"
+      }
+    },
+    {
+      "id": "learn_reloading",
+      "script": "res://game/crafting/crafting_learn_effect.gd",
+      "params": {
+        "blueprint": "item.blueprint_reloading"
+      }
+    },
+    {
+      "id": "learn_explosives",
+      "script": "res://game/crafting/crafting_learn_effect.gd",
+      "params": {
+        "blueprint": "item.blueprint_explosives"
+      }
+    },
+    {
+      "id": "learn_suppressant",
+      "script": "res://game/crafting/crafting_learn_effect.gd",
+      "params": {
+        "blueprint": "item.blueprint_suppressant"
+      }
+    }
+  ]
+}

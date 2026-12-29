@@ -1,0 +1,21 @@
+keys,en
+crafting.hot_meal.name,Hot meal
+crafting.hot_meal.desc,"Beans, heated through. For ten minutes it is an ordinary evening."
+crafting.pine_tea.name,Pine tea
+crafting.pine_tea.desc,Needles and boiled water. Tastes of floor polish and keeps you walking.
+crafting.blueprint_crossbow.name,Crossbow plans
+crafting.blueprint_crossbow.desc,"Three folded sheets from a hunting club, with every part to scale."
+crafting.blueprint_electrics.name,Electrician's folder
+crafting.blueprint_electrics.desc,Wiring notes from the power company. Someone has added a page on weapons.
+crafting.blueprint_reloading.name,Reloading handbook
+crafting.blueprint_reloading.desc,"Powder, primer and patience. Most of the warnings are underlined."
+crafting.blueprint_explosives.name,Quarry manual
+crafting.blueprint_explosives.desc,How to break rock. The last chapter was never meant for the public.
+crafting.blueprint_suppressant.name,Ostrander lab notes
+crafting.blueprint_suppressant.desc,A process sheet for Suppressant. The first ingredient has been crossed out: bloom.
+crafting.learned,Learned from: {item}
+crafting.done,Made: {item}
+crafting.problem.materials,You do not have the materials.
+crafting.problem.tier,This needs a tier {tier} workbench.
+crafting.problem.queue,The queue is full.
+crafting.problem.unknown,You do not know how to make this.
