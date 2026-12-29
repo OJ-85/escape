@@ -1,0 +1,42 @@
+[
+  {
+    "id": "npc.samples.mae",
+    "tags": [
+      "sample"
+    ],
+    "name_key": "npc.samples.mae",
+    "faction": "faction.holdouts",
+    "colour": "#c9a98a",
+    "essential": true,
+    "barks": [
+      "npc.samples.mae.bark_1",
+      "npc.samples.mae.bark_2"
+    ]
+  },
+  {
+    "id": "npc.samples.abel",
+    "tags": [
+      "sample"
+    ],
+    "name_key": "npc.samples.abel",
+    "faction": "faction.holdouts",
+    "colour": "#8fa3b5",
+    "barks": [
+      "npc.samples.abel.bark_1"
+    ],
+    "schedule": [
+      {
+        "from": 7,
+        "place": "samples.bench"
+      },
+      {
+        "from": 21,
+        "place": "samples.fire"
+      },
+      {
+        "from": 2,
+        "away": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,169 @@
+[
+  {
+    "id": "dialogue.samples.mae",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.mae",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "samples.met_mae"
+          }
+        ],
+        "to": "again"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "samples.met_mae"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "dialogue.samples.mae.look",
+            "narration": true
+          },
+          {
+            "text_key": "dialogue.samples.mae.first_1"
+          },
+          {
+            "text_key": "dialogue.samples.mae.first_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "again",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.mae.night",
+            "when": [
+              {
+                "if": "phase",
+                "phase": "night"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.mae.again",
+            "when": [
+              {
+                "if": "phase",
+                "phase": "night",
+                "not": true
+              }
+            ]
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "dialogue.samples.mae.hub"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.ask_line",
+            "to": "line",
+            "once": true
+          },
+          {
+            "text_key": "dialogue.samples.trusted",
+            "to": "trusted",
+            "when": [
+              {
+                "if": "standing",
+                "faction": "faction.holdouts",
+                "at_least": "trusted"
+              }
+            ]
+          },
+          {
+            "text_key": "dialogue.samples.bye",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "line",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.mae.line_1"
+          },
+          {
+            "text_key": "dialogue.samples.mae.line_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "trusted",
+        "lines": [
+          {
+            "text_key": "dialogue.samples.mae.trusted"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.abel",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.abel",
+    "start": [
+      {
+        "to": "hello"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "hello",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "dialogue.samples.abel.hello"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.bye",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]
