@@ -4,7 +4,7 @@ extends PanelContainer
 ## suspicious they are, and what to stop doing.
 
 const MARGIN: float = 40.0
-const BAR_SIZE: Vector2 = Vector2(190.0, 10.0)
+const BAR_SIZE: Vector2 = Vector2(240.0, 10.0)
 
 var _bar: ProgressBar = null
 var _word: Label = null
@@ -14,13 +14,10 @@ var _fill: StyleBoxFlat = StyleBoxFlat.new()
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme_type_variation = &"HudPanel"
-	set_anchors_preset(Control.PRESET_CENTER_TOP)
-	grow_horizontal = Control.GROW_DIRECTION_BOTH
-	offset_top = MARGIN
 	var column: VBoxContainer = VBoxContainer.new()
 	column.add_theme_constant_override(&"separation", 6)
 	add_child(column)
-	_word = UiKit.plain_label("", UiKit.CAPTION)
+	_word = UiKit.plain_label("", UiKit.STRONG)
 	_word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(_word)
 	_bar = ProgressBar.new()
@@ -46,6 +43,8 @@ func _process(_delta: float) -> void:
 	var is_calm: bool = disguise.fault == &"" and not disguise.is_blown()
 	_fill.bg_color = get_theme_color(&"accent" if is_calm else &"danger", &"Palette")
 	reset_size()
+	# By hand, because the words change its width all the time.
+	position = Vector2(roundf((get_parent_area_size().x - size.x) / 2.0), MARGIN)
 
 
 ## What the panel says.

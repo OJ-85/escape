@@ -26,8 +26,8 @@ var suspicion: float = 0.0
 var fault: StringName = &""
 ## Each is called with the player's position and returns true where they have leave to be.
 var permits: Array[Callable] = []
-## Each is called with (conduct: PaperConduct, player: Node2D) and may add faults that only it
-## can know of.
+## Each is called with (conduct: PaperConduct, player: Node2D) and may add faults and
+## attention that only it can know of.
 var judges: Array[Callable] = []
 
 var _blown_left: float = 0.0
@@ -64,6 +64,11 @@ func _physics_process(delta: float) -> void:
 	var passed: float = _tuning.number("watch.check_seconds")
 	_until_check += passed
 	advance(passed)
+
+
+## Whether somebody stares too hard for sleight of hand.
+func is_suspected() -> bool:
+	return suspicion >= _tuning.number("blood.watched_from")
 
 
 ## Whether the player wears the uniform, blown or not.
@@ -156,14 +161,12 @@ func advance(seconds: float) -> void:
 		suspicion = maxf(suspicion - _tuning.number("watch.decay_per_s") * seconds, 0.0)
 		return
 	var player: Node2D = StoryRule.player()
-	var watchers: Dictionary[HumanUnit, float] = _watchers(player)
+	var seen: PaperConduct = conduct(player, _watchers(player))
 	var rate: float = 0.0
-	if not watchers.is_empty():
+	if seen.attention > 0.0:
 		_seen_left = _tuning.number("watch.seen_linger_s")
-		var seen: PaperConduct = conduct(player, watchers.keys())
 		fault = seen.worst()
-		var attention: float = watchers.values().max() as float
-		rate = seen.rate() * maxf(attention, _tuning.number("watch.least_attention"))
+		rate = seen.rate() * maxf(seen.attention, _tuning.number("watch.least_attention"))
 	if rate > 0.0:
 		add(rate * seconds)
 	else:
@@ -171,7 +174,7 @@ func advance(seconds: float) -> void:
 
 
 ## What the player is doing, as these see it.
-func conduct(player: Node2D, watchers: Array[HumanUnit]) -> PaperConduct:
+func conduct(player: Node2D, watchers: Dictionary[HumanUnit, float]) -> PaperConduct:
 	var result: PaperConduct = PaperConduct.new()
 	var held: ItemDef = ItemDef.of(StoryRule.inventory().held())
 	result.is_armed = held != null and held.category in [&"weapon", &"throwable"]
@@ -184,6 +187,7 @@ func conduct(player: Node2D, watchers: Array[HumanUnit]) -> PaperConduct:
 	var meter: MeterComponent = MeterComponent.of(player, &"viral_load")
 	result.viral_load = meter.value if meter != null else 0.0
 	for unit: HumanUnit in watchers:
+		result.attention = maxf(result.attention, watchers[unit])
 		if unit is Human:
 			var gap: float = unit.global_position.distance_to(player.global_position)
 			result.nearest_m = minf(result.nearest_m, Units.to_metres(gap))
@@ -313,7 +317,7 @@ func _units_within(key: String) -> Array[HumanUnit]:
 
 
 func save_state() -> Dictionary:
-	return {"suspicion": suspicion, "blown": _blown_left}
+	return {"suspicion": snappedf(suspicion, 0.0001), "blown": snappedf(_blown_left, 0.0001)}
 
 
 func load_state(state: Dictionary) -> void:

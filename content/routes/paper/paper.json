@@ -1,0 +1,34 @@
+{
+  "id": "route.paper",
+  "name_key": "paper.route.name",
+  "plan_key": "paper.route.plan",
+  "order": 10,
+  "known_when": [{"if": "flag", "flag": "main.paper_lead"}],
+  "finale": "quest.paper.finale",
+  "ending": "ending.paper",
+  "requirements": [
+    {
+      "id": "uniform",
+      "kind": "gear",
+      "text_key": "paper.need.uniform",
+      "hint_key": "paper.need.uniform_hint",
+      "item": "item.contractor_uniform",
+      "count": 1
+    },
+    {
+      "id": "orders",
+      "kind": "gear",
+      "text_key": "paper.need.orders",
+      "hint_key": "paper.need.orders_hint",
+      "item": "item.paper_orders",
+      "count": 1
+    },
+    {
+      "id": "blood",
+      "kind": "condition",
+      "text_key": "paper.need.blood",
+      "hint_key": "paper.need.blood_hint",
+      "when": [{"if": "paper_blood", "give": "best"}]
+    }
+  ]
+}
