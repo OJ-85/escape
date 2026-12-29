@@ -1,0 +1,125 @@
+// The first playable room (backlog item A12): one block of Millrace inside the containment wall.
+// The way through: bat in the bedroom, shop key in the garage, gate key in the market's back
+// office, then out by the gate in the east.
+@location location.millrace.first_playable
+@name first_playable.location
+@size 48 32
+@tags street
+
+@legend
+a tile asset=tile.world.asphalt
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+w tile asset=tile.world.floor_wood
+l tile asset=tile.world.floor_lino
+X tile asset=tile.world.wall_block physics=solid
+c tile asset=tile.world.gravel physics=low
+y tile asset=tile.world.asphalt physics=low
+R room size=5x7 daylight=0.45
+r room size=5x7 daylight=0.45
+Q room size=9x7 daylight=0.15
+q room size=4x7 daylight=0.25
+P room size=11x7 daylight=0.1
+S door lock=simple key=item.shop_key
+G door lock=chain key=item.gate_key
+^ link to=roof kind=ladder
+B rest
+N container kind=crate loot=loot.first_playable.bedside
+W container kind=shelf loot=loot.first_playable.kitchen
+F container kind=fridge loot=loot.first_playable.kitchen
+D container kind=crate loot=loot.first_playable.scrap
+K container kind=shelf loot=loot.first_playable.shop
+C container kind=crate loot=loot.first_playable.shop
+U container kind=shelf loot=loot.first_playable.medicine
+O container kind=crate loot=loot.first_playable.office
+J container kind=crate loot=loot.first_playable.garage
+V container kind=crate loot=loot.first_playable.scrap
+Y container kind=crate loot=loot.first_playable.roof
+L light colour=#ffd9a0 radius_m=6
+M light colour=#cfe0ff radius_m=5 flicker=0.5
+n light colour=#ff9a4a radius_m=4 flicker=0.3
+i light colour=#ffb366 radius_m=8
+j light colour=#ff5a46 radius_m=5
+h spawn enemy=enemy.husk state=idle
+z spawn enemy=enemy.husk state=dormant
+x spawn enemy=enemy.sprinter state=dormant
+T prop asset=sprite.world.table_kitchen physics=low
+k prop asset=sprite.world.shelf physics=low
+b prop asset=sprite.world.workbench physics=low
+t prop asset=sprite.world.tree_dead physics=low
+o prop asset=sprite.world.trash_bag
+p prop asset=sprite.world.lamp_post physics=low angle=90
+d prop asset=sprite.world.road_line
+e prop asset=sprite.world.barrier physics=low angle=90
+1 prop asset=sprite.world.car_sedan physics=low angle=4
+2 prop asset=sprite.world.car_sedan_cream physics=low angle=184
+3 prop asset=sprite.world.car_burnt physics=low angle=8
+4 prop asset=sprite.world.car_burnt physics=low angle=172
+
+@level street
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XgggggggggggggggvvvvvvvggggggggggggggggggggXXXXX
+Xgg#############vvvvvvv################ggggXXXXX
+X~~#RwwwW#rwBwN#vDvvvvv#QKKKlKlll#qUlO#~~ggXXXXX
+X~~#wwwww#wwwww#vvvvvov#lllllllll#llll#ggggXXXXX
+Xgg=wwwww#wwwww#vvvvvvv#lllllllll+llll#g~~~XXXXX
+Xgg#wwTww+wwLww#vvvvvvv#llkkllzll#llxl#ggggXXXXX
+Xgg#wwwww#wwwww#vvvvhvv#lllllllll#llll#ggggXXXXX
+Xgg#Fwwww#wwwww#vvvvvvv#llkClMlzl#llll#ggggXXXXX
+Xgg#wwwww#wwwww#vvtvvvv#lllllllll#llll#ggggXXXXX
+Xgg###+#####=###vvvvvvv##=##S##=###=###ggggXXXXX
+X..........................................X....
+X.......t.........p.................p......X....
+XaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaXaaaa
+XaaaaaaaaadaaaaaaaiaaaaaaadaaaaaaaaaiaaaajaXaaaa
+XaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaGaaEa
+Xaaaaaaaaaaaaaaaaaaaayy4yyaaaaaaaaaaaaaaaaaXaaaa
+XaaaaaaaaaaaaaaaaaaaaaaaaaaaaahaaaaaaadaaeaXaaaa
+XaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaXaaaa
+X..........................................X....
+X..........................................X....
+Xggggggg######+######gggvvvvvvvvvvvvvvvvvvvXXXXX
+Xggggggg#Pb.......^.#gggvvvvvvvvvvvvvvvvvvvXXXXX
+Xggggggg#...........#gggvvvvvvvvvvvvvhvvvvvXXXXX
+Xggggggg#...........#gggvvcc1ccvcc2ccvvvvvvXXXXX
+X~~~gggg=........z..#gggvvvvvvvvvvvvvvvvvvvXXXXX
+Xg~~~ggg#....n......#gggvvvvvvvvvvvvvvvvvvvXXXXX
+Xggggggg#..z.......J#gggvvvvvvvvvvvvvvVvvvvXXXXX
+Xggggggg#...........#gggvvhvvcc3ccvvvvvvvvvXXXXX
+Xggggggg#############gggvvvvvvvvvvvvvvvvvtvXXXXX
+XgggggggggggggggggggggggtvvvvvvvvvvvvvvvvvvXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_____________,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_.........^._,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_..........._,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_....%......_,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_....%......_,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_..........._,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_..Y........_,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_..........._,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_____________,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

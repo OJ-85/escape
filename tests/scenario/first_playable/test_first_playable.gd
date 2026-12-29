@@ -1,0 +1,189 @@
+extends GutTest
+## Plays gate A12 from a new game to the ending, through the real flow, saves and input.
+
+const FOLDER: String = "user://test_first_playable"
+const SLOT: StringName = &"slot_1"
+const RUN_SEED: int = 5
+
+var _flow: FlowService = null
+var _saves: SaveFiles = null
+var _test_scene: Node = null
+var _usual_folder: String = ""
+var _bot: Bot = null
+
+
+func before_each() -> void:
+	_flow = Services.other(&"flow") as FlowService
+	_saves = Services.save as SaveFiles
+	_usual_folder = _saves.folder
+	_saves.folder = FOLDER
+	_empty_folder()
+	_test_scene = get_tree().current_scene
+	# The flow frees the current scene, which must not be the test runner.
+	get_tree().current_scene = null
+	GameFlow.force(GameFlow.State.MENU)
+	_bot = Bot.new(get_tree())
+	await _flow.new_game(SLOT, RUN_SEED)
+
+
+func after_each() -> void:
+	Bot.let_go()
+	_flow.autosave.stop()
+	var opened: Node = get_tree().current_scene
+	if opened != null:
+		opened.free()
+	get_tree().current_scene = _test_scene
+	GameFlow.force(GameFlow.State.BOOT)
+	_empty_folder()
+	_saves.reset()
+	_saves.folder = _usual_folder
+	GameClock.reset()
+
+
+func _empty_folder() -> void:
+	if DirAccess.dir_exists_absolute(FOLDER):
+		for file: String in DirAccess.get_files_at(FOLDER):
+			DirAccess.remove_absolute(FOLDER.path_join(file))
+
+
+func _inventory() -> InventoryComponent:
+	return InventoryComponent.of(_bot.player)
+
+
+func _cell(x: int, y: int) -> Vector2:
+	return (Vector2(x, y) + Vector2.ONE * 0.5) * Units.PER_METRE
+
+
+func _things(type: String) -> Array[Node]:
+	return get_tree().current_scene.find_children("*", type, true, false)
+
+
+func _container(loot: String) -> LootContainer:
+	for node: Node in _things("LootContainer"):
+		if String((node as LootContainer).loot()) == "loot.first_playable." + loot:
+			return node as LootContainer
+	return null
+
+
+func _locked_door(key: String) -> MapDoor:
+	for node: Node in _things("MapDoor"):
+		if (node as MapDoor).marker.text("key") == key:
+			return node as MapDoor
+	return null
+
+
+## Goes to a container, searches it, takes everything and closes the screen again.
+func _loot(loot: String) -> bool:
+	if not await _bot.use(_container(loot), 60.0):
+		return false
+	var screen: InventoryScreen = (
+		get_tree().get_first_node_in_group(InventoryScreen.GROUP) as InventoryScreen
+	)
+	assert_true(screen.visible, "searching opens the inventory")
+	screen.take_all()
+	await _bot.press(&"inventory")
+	return not get_tree().paused
+
+
+## Fights whatever hunts the player, heals, and reports whether the player is still alive.
+func _clear_hunters(reach_m: float = 9.0) -> bool:
+	for _round: int in 12:
+		var enemy: Infected = _nearest(reach_m)
+		if enemy == null:
+			break
+		await _bot.fight(enemy, 25.0)
+		if CombatWounds.of(_bot.player).has(CombatWounds.BLEEDING) or _health() < 60.0:
+			await _bot.press(&"quick_heal")
+	return _health() > 0.0
+
+
+func _nearest(reach_m: float) -> Infected:
+	var best: Infected = null
+	var best_distance: float = Units.m(reach_m)
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		var infected: Infected = node as Infected
+		var distance: float = infected.global_position.distance_to(_bot.player.global_position)
+		var is_hunting: bool = infected.state in [Infected.State.CHASE, Infected.State.ATTACK]
+		if is_hunting and distance < best_distance:
+			best = infected
+			best_distance = distance
+	return best
+
+
+func _health() -> float:
+	return HealthComponent.of(_bot.player).health
+
+
+func test_the_whole_room_from_start_to_finish() -> void:
+	assert_eq(GameClock.phase(), GameClock.DUSK)
+	assert_true(await _loot("bedside"), "bedside crate")
+	assert_eq(_inventory().held().item_id, &"item.baseball_bat", "a weapon goes into the hand")
+	await _bot.press(&"torch")
+	assert_true(TorchLight.of(_bot.player).enabled)
+
+	assert_false(_locked_door("item.gate_key").use(_bot.player), "the gate is locked")
+	var goals: Array[String] = ["garage", "office"]
+	for goal: String in goals:
+		var arrived: bool = false
+		for _attempt: int in 6:
+			assert_true(await _clear_hunters(), "alive on the way to the %s" % goal)
+			var door: MapDoor = _locked_door("item.shop_key")
+			if goal == "office" and door.is_locked:
+				await _bot.use(door, 30.0)
+			arrived = await _loot(goal)
+			if arrived:
+				break
+		assert_true(arrived, goal)
+	assert_eq(_inventory().count_of(&"item.gate_key"), 1)
+
+	watch_signals(Events.progress)
+	for _attempt: int in 6:
+		await _clear_hunters()
+		if _locked_door("item.gate_key").is_locked:
+			await _bot.use(_locked_door("item.gate_key"), 40.0)
+		else:
+			await _bot.go_to(_cell(46, 15), 8.0, 30.0)
+		if GameFlow.state == GameFlow.State.ENDING:
+			break
+	await _bot.frames(10)
+	assert_signal_emitted_with_parameters(Events.progress, "ending_reached", [FirstPlayable.ENDING])
+	assert_eq(GameFlow.state, GameFlow.State.ENDING)
+
+
+func test_a_saved_room_comes_back_as_it_was_left() -> void:
+	assert_true(await _loot("bedside"))
+	var living: int = get_tree().get_node_count_in_group(Groups.INFECTED)
+	var victim: Infected = get_tree().get_first_node_in_group(Groups.INFECTED) as Infected
+	HealthComponent.of(victim).apply_damage(DamageInfo.create(1000.0, DamageInfo.BLUNT))
+	var door: MapDoor = _things("MapDoor")[0] as MapDoor
+	var door_id: StringName = door.marker.save_id
+	door.open()
+	var at: Vector2 = _bot.player.global_position
+	await _flow.open_menu()
+	await _flow.continue_game()
+	assert_almost_eq(_bot.player.global_position, at, Vector2.ONE)
+	assert_eq(_inventory().count_of(&"item.bandage"), 2)
+	assert_true(_container("bedside").is_opened)
+	assert_true(ItemStorage.of(_container("bedside")).grid.is_empty())
+	assert_eq(get_tree().get_node_count_in_group(Groups.INFECTED), living - 1)
+	for node: Node in _things("MapDoor"):
+		if (node as MapDoor).marker.save_id == door_id:
+			assert_true((node as MapDoor).is_open)
+
+
+func test_the_bed_skips_the_night_and_saves() -> void:
+	await _bot.use(_things("FirstPlayableBed")[0] as Node2D)
+	await _bot.frames(5)
+	assert_eq(GameClock.phase(), GameClock.DAY)
+	assert_eq(_saves.info(SLOT).kind, SaveInfo.MANUAL)
+
+
+func test_the_roof_can_be_reached() -> void:
+	_bot.player.call(&"place", _cell(17, 23), Layers.Level.STREET)
+	await _bot.frames(5)
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		node.queue_free()
+	assert_true(await _bot.use(_things("MapLink")[0] as Node2D))
+	assert_eq(LevelBody.level_of(_bot.player), Layers.Level.ROOF)
+	assert_true(await _loot("roof"))
+	assert_gt(_inventory().count_of(&"item.fire_axe"), 0)

@@ -14,6 +14,9 @@ const PUSH_MINIMUM: float = 4.0
 ## A body in content/tuning/combat.json.
 @export var profile: StringName = &"default"
 
+## Values of the profile that this one entity replaces, such as {"poise": 35.0}.
+var overrides: Dictionary[String, float] = {}
+
 var _limb_damage: Dictionary[StringName, float] = {}
 var _poise_lost: float = 0.0
 var _since_hit: float = 0.0
@@ -187,4 +190,6 @@ func _profile() -> Dictionary:
 
 
 func _number(key: String) -> float:
+	if overrides.has(key):
+		return overrides[key]
 	return CombatDamage.tuning().number("bodies.%s.%s" % [profile, key])

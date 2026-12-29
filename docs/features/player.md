@@ -17,7 +17,7 @@ The player character: movement, stamina, dodge, aim and camera. `game/player/pla
 - **Dodge.** Goes where the player moves, or backwards when standing still. The hurtbox is off for the first part.
 - **Facing.** The root's rotation is the aim. In a sprint, or when nothing aims, it is the direction of movement.
 - **Noise.** A walk is `noise.walk`, a jog is the same made louder by `jog.noise_scale`, a sprint is `noise.sprint`.
-- **Look.** The `Visual` node is a placeholder until the character rig from A10 is put in.
+- **Look.** `Visual` is the player rig. `PlayerLook`, in the `player` slot, turns movement, attacks and the held item into poses.
 
 ## For other features
 

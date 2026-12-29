@@ -25,6 +25,9 @@
     "sound_notice": "sfx.infected.husk_notice",
     "sound_attack": "sfx.infected.husk_attack",
     "sound_hurt": "sfx.infected.husk_hurt",
-    "sound_death": "sfx.infected.husk_death"
+    "sound_death": "sfx.infected.husk_death",
+    "visual": "res://game/art/rig/husk_rig.tscn",
+    "sound_step": "sfx.infected.husk_step",
+    "step_m": 0.75
   }
 ]

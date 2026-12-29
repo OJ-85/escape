@@ -36,6 +36,8 @@ var _think_seconds: float = 0.0
 var _stagger_points: float = 0.0
 var _corpse_seconds: float = 0.0
 var _visual: Node2D = null
+var _last_step_at: Vector2 = Vector2.INF
+var _since_step: float = 0.0
 
 @onready var _health: HealthComponent = $Health
 @onready var _hurtbox: Hurtbox = $Hurtbox
@@ -51,6 +53,7 @@ func _ready() -> void:
 	LevelBody.follow(self, mover.apply_level)
 	_health.damaged.connect(_on_damaged)
 	_health.died.connect(_on_died)
+	_hitbox.landed.connect(_on_strike_landed)
 	# One created by loading a save gets its definition from load_state instead.
 	if def_id != &"":
 		_apply_def()
@@ -73,6 +76,7 @@ func advance(delta: float) -> void:
 		_think_seconds = 0.0
 	behaviour.act(delta)
 	mover.step(delta, speed_scale())
+	_make_steps()
 
 
 func hear(noise: NoiseEvent) -> void:
@@ -127,6 +131,7 @@ func strike() -> void:
 	info.direction = Vector2.from_angle(global_rotation)
 	info.knockback = def.attack_knockback_m
 	info.stagger = def.attack_stagger
+	info.amount *= CombatBody.of(self).damage_multiplier()
 	info.meta[&"enemy"] = def.id
 	_hitbox.activate(info)
 
@@ -140,6 +145,10 @@ func play(sound: StringName) -> void:
 		Services.audio.play_at(sound, global_position, LevelBody.level_of(self))
 
 
+func save_id() -> StringName:
+	return _saveable.save_id
+
+
 func save_state() -> Dictionary:
 	return {
 		"def": String(def_id),
@@ -148,6 +157,7 @@ func save_state() -> Dictionary:
 		"position": [global_position.x, global_position.y],
 		"rotation": global_rotation,
 		"home": [home.x, home.y],
+		"body": CombatBody.of(self).save_state(),
 	}
 
 
@@ -160,6 +170,8 @@ func load_state(data: Dictionary) -> void:
 	global_rotation = data["rotation"] as float
 	home = _to_vector(data["home"] as Array)
 	velocity = Vector2.ZERO
+	if data.has("body"):
+		CombatBody.of(self).load_state(data["body"] as Dictionary)
 	perception.forget()
 	var dormant: bool = data["dormant"] as bool
 	set_state(State.DORMANT if dormant else State.IDLE)
@@ -171,6 +183,9 @@ func _apply_def() -> void:
 	_health.health = def.health
 	_hurtbox.team = def.team
 	_hitbox.team = def.team
+	var combat_body: CombatBody = CombatBody.of(self)
+	combat_body.profile = def.body
+	combat_body.overrides = {"poise": def.poise, "stagger_seconds": def.stagger_seconds}
 	# Shapes are shared between instances of a scene, so each body gets its own.
 	var body_shape: CircleShape2D = CircleShape2D.new()
 	body_shape.radius = Units.m(def.radius_m)
@@ -202,6 +217,8 @@ func _show_visual() -> void:
 
 func _on_damaged(info: DamageInfo) -> void:
 	play(def.sound_hurt)
+	if _visual != null and _visual.has_method(&"flinch"):
+		_visual.call(&"flinch", info.direction)
 	if _health.is_dead():
 		return
 	if is_instance_valid(info.source) and info.source is Node2D and info.team != def.team:
@@ -222,6 +239,8 @@ func _on_damaged(info: DamageInfo) -> void:
 func _on_died(_info: DamageInfo) -> void:
 	play(def.sound_death)
 	set_state(State.DEAD)
+	# The dead lie below everything that still moves.
+	_visual.z_index = -1
 	_corpse_seconds = _tuning.number("corpse_s")
 	remove_from_group(Groups.INFECTED)
 	add_to_group(InfectedSystem.CORPSES)
@@ -229,6 +248,24 @@ func _on_died(_info: DamageInfo) -> void:
 	($Shape as CollisionShape2D).set_deferred(&"disabled", true)
 	($Agent as NavigationAgent2D).avoidance_enabled = false
 	_saveable.mark_destroyed()
+
+
+func _on_strike_landed(hurtbox: Hurtbox, info: DamageInfo) -> void:
+	var target: Node = Components.entity_of(hurtbox)
+	CombatImpact.show(self, target, info, _tuning.number("strike_hit_stop_s"))
+
+
+## Only near the player, because nobody hears the rest.
+func _make_steps() -> void:
+	if def.sound_step == &"" or detail != InfectedSystem.Detail.FULL:
+		_last_step_at = Vector2.INF
+		return
+	if _last_step_at != Vector2.INF:
+		_since_step += global_position.distance_to(_last_step_at)
+	_last_step_at = global_position
+	if _since_step >= Units.m(def.step_m):
+		_since_step = 0.0
+		play(def.sound_step)
 
 
 func _is_hunting(in_state: State) -> bool:

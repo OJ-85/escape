@@ -11,7 +11,9 @@ How the Pale sense, decide and move, plus the first two types: the Husk and the 
 | `InfectedBehaviour` | Decisions for each state. Types can extend it. |
 | `InfectedMover` | Paths, avoidance, turning, knockback |
 | `InfectedSystem` | One per world. Spawns infected, passes on noises, chooses simulation detail |
-| `InfectedVisual` | A drawn placeholder until real art exists |
+| `CombatBody` | Limbs, poise and knockback, shared with everyone who fights. `body` in the type picks the numbers. |
+| `InfectedVisual` | The drawing, replaced by the rig named in `visual` |
+| `InfectedSpawn` | Reacts to `spawn` markers on maps |
 
 ## States
 
@@ -27,6 +29,8 @@ How the Pale sense, decide and move, plus the first two types: the Husk and the 
 
 - **Sight** needs the same height level, a clear line, the cone and the range. The target's `LightSensor.exposure` shrinks the range in the dark. Certainty builds up over `notice_seconds`, slower at a distance.
 - **Hearing** uses `NoiseEvent.loudness_at`, which ignores walls. Noises of the team `infected` are ignored.
+- **Doors:** while it chases, it beats on a closed door in its way until the door breaks.
+- **Footsteps** play `sound_step` every `step_m` metres, and their ripples show the player what walks behind a wall.
 - **Sunlight** slows it by `daylight_speed`, scaled by its own exposure, so dark interiors do not slow it.
 
 ## Adding a type

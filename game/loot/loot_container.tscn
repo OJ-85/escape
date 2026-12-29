@@ -1,0 +1,11 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/world/things/map_container.tscn" id="1"]
+[ext_resource type="Script" path="res://game/loot/loot_container.gd" id="2"]
+[ext_resource type="Script" path="res://game/items/item_storage.gd" id="3"]
+
+[node name="Container" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Storage" type="Node" parent="."]
+script = ExtResource("3")

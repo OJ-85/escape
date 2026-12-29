@@ -57,17 +57,19 @@ ____________
 
 ## Legend entries
 
-`<character> <type> [key=value ...]`. Values have no spaces. Floor is placed under every marker unless `floor=none` is given.
+`<character> <type> [key=value ...]`. Values have no spaces. Floor is placed under every marker unless `floor=none` is given. A marker or prop beside a `tile` cell takes that floor over, looking at its four sides first and then the corners, so furniture does not cut a hole in a wooden floor.
 
 | Type | Keys |
 | --- | --- |
 | `container` | `kind`, `loot` |
 | `spawn` | `enemy` or `npc`, `state`, `chance` |
-| `light` | `colour`, `radius_m`, `uv`, `powered` |
+| `light` | `colour`, `radius_m`, `uv`, `powered`, `flicker`: 0 for steady to 1 |
+| `room` | `size=<width>x<height>` in cells from this cell to the right and down, `daylight`: the share of outside light from 0 to 1, `sound`: how it echoes, one of `interior`, `sewer`, `mine`, `interior` if left out. Makes the area dark and echoing. Do not overlap two. |
+| `rest` | a bed. Only the first playable map has a scene for it, until B6. |
 | `link` | `to` (level), `kind`: `ladder`, `stairs`, `hatch`, `zipline`. The same cell on the other level needs a link back, except for a zipline. One character can stand for both ends. |
-| `door` | `lock`, `key` |
+| `door` | `lock`, `key`: the ID of the item that opens it. A `lock=simple` also gives way to a lockpick. |
 | `tile` | `asset`, `physics`: a category name in lower case |
-| `prop` | `asset`, `physics` |
+| `prop` | `asset`, `physics`, `angle` in degrees |
 | `hideout`, `den` | markers for those features |
 | `marker` | `id`, and any other keys. For quests and scripts. |
 

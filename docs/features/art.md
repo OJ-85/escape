@@ -19,7 +19,7 @@ Marks stay until there are more than `effects.decal_limit`; then the oldest fade
 
 ## Screen effects
 
-`PostStack` grades the colours by time of day and adds vignette, film grain and a red pulse when the player is hurt. It covers the world and not the display. It is not attached by default, because it changes every golden picture in the project. To switch it on everywhere, add an entry to `content/extensions/world_systems/` with the script `res://game/fx/post/post_stack.gd`.
+`PostStack` grades the colours by time of day and adds vignette, film grain and a red pulse when the player is hurt. It covers the world and not the display. It is attached while a run is played, through the `play_systems` slot. Sandboxes leave it out, so that their golden pictures show only their own feature.
 
 `PostStack.current(tree).set_tint(&"den", share)` mixes in another grade, such as on entering a den. Grades are tables in the tuning file.
 

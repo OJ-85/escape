@@ -84,3 +84,9 @@ items.slot.head,Head
 items.slot.body,Body
 items.slot.tool,Tool
 items.slot.light,Light
+items.shop_key.name,Shop key
+items.shop_key.desc,"A brass key on a paper tag: Hobart Market, front."
+items.gate_key.name,Gate key
+items.gate_key.desc,Heavy and new. Stamped with the seal of the containment authority.
+items.key_used,Unlocked with: {item}
+items.lock_picked,The lock gives. The lockpick is spent.

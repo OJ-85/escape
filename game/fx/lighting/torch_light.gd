@@ -54,6 +54,7 @@ func switch(on: bool) -> void:
 func _add_glow(tuning: TuningTable) -> void:
 	_glow.texture = LightShape.texture(PI, 0.0)
 	_glow.texture_scale = Units.m(tuning.number("torch.glow_m")) * 2.0 / LightShape.TEXTURE_SIZE
+	_glow.height = HEIGHT
 	_glow.energy = tuning.number("torch.glow")
 	_glow.color = color
 	_glow.position.x = -position.x

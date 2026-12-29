@@ -1,0 +1,6 @@
+{
+  "start": {"day": 1, "hour": 21.5},
+  "exit_reach_m": 1.5,
+  "rest": {"hold_seconds": 1.0, "morning_hour": 8, "night_hour": 23},
+  "radio": {"first_delay_seconds": 2.5, "line_seconds": 7}
+}

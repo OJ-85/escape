@@ -463,5 +463,35 @@
     ],
     "origin": "generated",
     "licence": "project"
+  },
+  {
+    "id": "icon.items.shop_key",
+    "type": "sprite",
+    "path": "assets/generated/items/shop_key.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.items.gate_key",
+    "type": "sprite",
+    "path": "assets/generated/items/gate_key.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
   }
 ]

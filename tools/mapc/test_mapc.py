@@ -63,12 +63,24 @@ class ParserTest(unittest.TestCase):
             "L light brightness=2": "unknown key brightness",
             "T tile asset=tile.a physics=hard": "physics is one of",
             "S spawn enemy=enemy.nobody": "enemy.nobody is not in content/enemies",
+            "S spawn enemy=enemy.husk chance=2": "chance is at most 1",
+            "R room size=big": "size looks like 6x4",
         }.items():
             with self.subTest(legend):
                 self.assertIn(expected, errors(HOUSE, legend))
 
     def test_unknown_types_do_not_break_the_compiler(self) -> None:
         self.assertEqual(errors(HOUSE[:3] + ["..Z..", "E...."], "Z shrine mood=grim"), "")
+
+
+class GroundTest(unittest.TestCase):
+    def test_things_take_over_the_floor_beside_them(self) -> None:
+        legend = "w tile asset=tile.a.wood\nM marker id=a\nP prop asset=sprite.a angle=30"
+        scene = emit(read(["#####", "#wMP#", "##+##", ".....", "E...."], legend))
+        rows = scene.split("ground = PackedStringArray(")[1].split(")")[0]
+        # Tile 0 is the usual floor, 1 the wall on top and 2 the wood. The prop touches no wood.
+        self.assertIn('"02200', rows)
+        self.assertIn("prop_angles = PackedFloat32Array(30)", scene)
 
 
 class ValidatorTest(unittest.TestCase):

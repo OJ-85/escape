@@ -5,11 +5,12 @@ from collections import defaultdict
 import geometry
 from blueprint import LEVELS, NUMBERS, PHYSICS, SWITCHES, Blueprint, Kind
 from geometry import CELL, CHUNK, CHUNK_UNITS, CLEARANCE, SEAM_SHIFT
-from validate import door_axis
+from validate import SIDES, door_axis
 
 SCRIPTS = "res://game/world/"
 GROUND = {"below": "tunnel", "street": "floor", "roof": "roof"}
 TOPS = ("wall", "edge", "obstacle", "growth")
+CORNERS = ((-1, -1), (1, -1), (1, 1), (-1, 1))
 NO_TILE = "."
 FIRST_TILE = ord("0")
 MAX_TILES = ord("[") - FIRST_TILE + 1
@@ -24,7 +25,7 @@ class Part:
         self.top = [[NO_TILE] * CHUNK for _ in range(CHUNK)]
         self.cells: dict[str, list[tuple[int, int]]] = defaultdict(list)
         self.walk: list[list[tuple[int, int]]] = []
-        self.props: list[tuple[int, int, str]] = []
+        self.props: list[tuple[int, int, str, float]] = []
         self.markers: list[str] = []
 
     def tile(self, name: str) -> str:
@@ -75,13 +76,13 @@ def _build_level(blueprint: Blueprint, level: str) -> dict[Chunk, Part]:
     parts: dict[Chunk, Part] = defaultdict(Part)
     for x, y, kind in blueprint.cells(level):
         part = parts[(x // CHUNK, y // CHUNK)]
-        _add_tiles(part, level, x % CHUNK, y % CHUNK, kind)
+        _add_tiles(part, x % CHUNK, y % CHUNK, kind, _ground(blueprint, level, x, y))
         physics = blueprint.physics(level, x, y)
         # Windows and containers are things with a body of their own.
         if physics and not kind.is_marker:
             part.cells[physics].append((x % CHUNK, y % CHUNK))
         if kind.type == "prop":
-            part.props.append((x % CHUNK, y % CHUNK, kind.props["asset"]))
+            part.props.append((x % CHUNK, y % CHUNK, kind.props["asset"], float(kind.props.get("angle", 0))))
     door_ways = _add_navigation(blueprint, level, parts)
     for x, y, kind in blueprint.cells(level):
         if kind.is_marker:
@@ -95,11 +96,25 @@ def _build_level(blueprint: Blueprint, level: str) -> dict[Chunk, Part]:
     return parts
 
 
-def _add_tiles(part: Part, level: str, x: int, y: int, kind: Kind) -> None:
+def _ground(blueprint: Blueprint, level: str, x: int, y: int) -> str:
+    """The ground tile of a cell. Things that stand on the floor take over the floor beside them."""
+    kind = blueprint.kind(level, x, y)
+    if kind.type == "tile":
+        return kind.props["asset"]
+    if kind.is_marker or kind.type == "prop":
+        for dx, dy in SIDES + CORNERS:
+            beside = blueprint.kind(level, x + dx, y + dy)
+            if beside.type == "floor":
+                break
+            if beside.type == "tile" and beside.walkable:
+                return beside.props["asset"]
+    return GROUND[level]
+
+
+def _add_tiles(part: Part, x: int, y: int, kind: Kind, ground: str) -> None:
     if kind.type == "void":
         return
     if kind.floor:
-        ground = kind.props["asset"] if kind.type == "tile" else GROUND[level]
         part.ground[y][x] = part.tile(ground)
     if kind.type in TOPS:
         part.top[y][x] = part.tile(kind.type)
@@ -170,9 +185,12 @@ def _part_text(name: str, level: str, chunk: Chunk, part: Part) -> str:
         lines.append(f"walk_points = {_points(points)}")
         lines.append(f"walk_polygons = Array[PackedInt32Array]([{polygons}])")
     if part.props:
-        cells = ", ".join(f"Vector2i({x}, {y})" for x, y, _ in part.props)
+        cells = ", ".join(f"Vector2i({x}, {y})" for x, y, _, _ in part.props)
         lines.append(f"prop_cells = Array[Vector2i]([{cells}])")
-        lines.append(f"prop_assets = {_strings(asset for _, _, asset in part.props)}")
+        lines.append(f"prop_assets = {_strings(asset for _, _, asset, _ in part.props)}")
+        if any(angle for _, _, _, angle in part.props):
+            angles = ", ".join(f"{angle:g}" for _, _, _, angle in part.props)
+            lines.append(f"prop_angles = PackedFloat32Array({angles})")
     if part.markers:
         lines.append("markers = Array[Dictionary]([" + ", ".join(part.markers) + "])")
     return "\n".join(lines) + "\n"

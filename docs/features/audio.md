@@ -68,7 +68,7 @@ What infected hear is separate and ignores walls. That comes from the radius in 
 
 It sets the layers four times a second, so a feature that wants other music has to change `AudioWorld` or its tuning. For now it always asks for the suite `music.millrace`.
 
-Beds for wind, night, interiors and sewers follow the clock and the reverb zones. Rain is not wired to the weather yet: `(Services.audio as AudioSystem).ambience.set_bed(&"sfx.ambience.rain", 0.5)`.
+Beds for wind, night, interiors and sewers follow the clock and the reverb zones. A `room` on a map makes a reverb zone. Rain is not wired to the weather yet: `(Services.audio as AudioSystem).ambience.set_bed(&"sfx.ambience.rain", 0.5)`.
 
 ## Tuning
 

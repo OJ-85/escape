@@ -15,6 +15,7 @@ An entry has a `scene` or a `script`. Entries are created in `order`, then by ID
 | `player` | the player scene, as its children | a node, usually with its own components |
 | `hud` | the display shell, in a `CanvasLayer` | a `Control` that places itself with anchors |
 | `world_systems` | `WorldRoot`, when a world opens | a node that lives as long as the world |
+| `play_systems` | `PlayScene`, when a run is played, and not in sandboxes | a node that lives as long as the run is open |
 | `workbench_panels` | the workbench screen | a `Control`. `params.title_key` names its tab. |
 | `pause_tabs` | the pause menu | a `Control`. `params.title_key` names its tab. |
 | `debug_overlays` | the `overlay` command, on first use | a `Control` |
@@ -40,6 +41,6 @@ In `services` and `scenes`, several entries can share an ID and the highest `ord
 | `scenes` | `player` | placeholder actor | A1 |
 | `scenes` | `hud` | none, the sandbox attaches the `hud` slot itself | A7, a `CanvasLayer` that attaches the slot |
 | `scenes` | `main` | the sandbox room, the first scene after start | A9, which opens `main_menu` |
-| `scenes` | `main_menu`, `loading`, `play`, `death`, `ending` | plain screens and a plain room from [the flow feature](../features/flow.md) | A7, A12, B11, B14 |
+| `scenes` | `main_menu`, `loading`, `play`, `death`, `ending` | plain screens and a plain room from [the flow feature](../features/flow.md) | A7, B11, B14. `play` is the [first playable map](../features/first_playable.md) until the region replaces it with a higher order. |
 
 A replacement service extends the default class and overrides its methods. Reach services with `Services.save`, `Services.audio` and `Services.platform`. A feature can add a service under a new ID and reach it with `Services.other(&"id")`.

@@ -47,14 +47,14 @@ One is created at each marker of that type when its chunk loads. Its `LevelBody`
 | --- | --- | --- |
 | `door` | `MapDoor` | Opens, closes, locks, breaks. A locked door emits `unlock_requested`; call `door.unlock()` in the handler to let the actor in. |
 | `window` | `MapWindow` | `LOW` frame. Smashed by hand or damage. Check `is_smashed` before climbing through. |
-| `container` | `MapContainer` | A shell that emits `Events.items.container_opened`. `kind()` and `loot()`. It holds nothing until an `ItemStorage` from the items feature is added. |
+| `container` | `MapContainer` | A shell that emits `Events.items.container_opened`. `kind()` and `loot()`. Replaced by `LootContainer`, see [loot.md](loot.md). |
 | `link` | `MapLink` | Moves the actor to the same place on the other level. Ziplines are left to traversal. |
 
 `Events.domain(&"world_map") as WorldMapEvents` has `chunk_loaded`, `chunk_unloading`, `unlock_requested`, `door_broken`, `window_smashed` and `link_used`.
 
 ## Tiles
 
-`wall` on a map shows `tile.<region>.wall` if that asset exists, otherwise `tile.world.wall`. The names are `floor`, `tunnel`, `roof`, `wall`, `edge`, `obstacle` and `growth`. Containers use `sprite.world.container_<kind>`, or `sprite.world.container`.
+`wall` on a map shows `tile.<region>.wall` if that asset exists, otherwise `tile.world.wall`. The names are `floor`, `tunnel`, `roof`, `wall`, `edge`, `obstacle` and `growth`. A picture larger than a cell is cut into pieces and repeats over the location without seams. Containers use `sprite.world.container_<kind>`, or `sprite.world.container`.
 
 ## Finding a way
 
@@ -76,4 +76,4 @@ One is created at each marker of that type when its chunk loads. Its `LevelBody`
 ## Known gaps
 
 - Loading a save into an open world leaves things alone that were first met after that save, such as a door. Building the world after `load_game`, as [saves.md](../contracts/saves.md) advises, avoids it.
-- Closed doors cannot be locked by the player yet, and nothing reacts to the `key` of a door until items exist.
+- Closed doors cannot be locked by the player yet.

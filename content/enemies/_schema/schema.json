@@ -216,6 +216,19 @@
       "type": "string",
       "description": "Played when it dies",
       "x-asset": true
+    },
+    "body": {
+      "type": "string",
+      "description": "Body in content/tuning/combat.json, for material, weight and limbs"
+    },
+    "sound_step": {
+      "type": "string",
+      "description": "Played with every step near the player. Give it a sound definition with ripple_m."
+    },
+    "step_m": {
+      "type": "number",
+      "description": "Distance between two steps",
+      "minimum": 0.2
     }
   }
 }

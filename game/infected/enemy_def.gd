@@ -42,6 +42,8 @@ var attack_lunge_mps: float = 1.5
 var attack_knockback_m: float = 0.3
 var attack_stagger: float = 20.0
 
+## The body in content/tuning/combat.json: its material, weight and limbs.
+var body: StringName = &"default"
 var poise: float = 50.0
 var stagger_seconds: float = 0.8
 
@@ -49,6 +51,9 @@ var sound_notice: StringName = &""
 var sound_attack: StringName = &""
 var sound_hurt: StringName = &""
 var sound_death: StringName = &""
+var sound_step: StringName = &""
+## Distance between two steps.
+var step_m: float = 0.8
 
 
 ## A number only this type's behaviour script knows.

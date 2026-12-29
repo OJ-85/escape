@@ -172,13 +172,26 @@ func test_stagger_adds_up_and_ends() -> void:
 	assert_ne(infected.state, Infected.State.STAGGER)
 
 
-func test_reactions_can_be_handed_over() -> void:
+func test_its_combat_body_reacts_with_the_numbers_of_its_type() -> void:
+	var husk: Infected = _spawn()
+	var sprinter: Infected = _spawn(&"enemy.sprinter")
+	assert_false(husk.reacts_to_hits, "only one of the two may react")
+	for infected: Infected in [husk, sprinter]:
+		_hit(infected, 5.0, 40.0)
+	assert_ne(husk.state, Infected.State.STAGGER, "poise 50")
+	assert_eq(sprinter.state, Infected.State.STAGGER, "poise 35")
+	assert_eq(sprinter.speed_scale(), 0.0)
+
+
+func test_broken_legs_slow_it_and_are_saved() -> void:
 	var infected: Infected = _spawn()
-	infected.reacts_to_hits = false
-	_hit(infected, 5.0, 500.0)
-	assert_ne(infected.state, Infected.State.STAGGER)
-	infected.stagger(1.0)
-	assert_eq(infected.state, Infected.State.STAGGER)
+	var info: DamageInfo = DamageInfo.create(40.0, DamageInfo.BLUNT, null, &"player")
+	info.limb = CombatDamage.LEGS
+	HealthComponent.of(infected).apply_damage(info)
+	assert_lt(infected.speed_scale(), 0.5)
+	var other: Infected = _spawn()
+	other.load_state(infected.save_state())
+	assert_lt(other.speed_scale(), 0.5)
 
 
 func test_a_hit_from_behind_starts_a_chase() -> void:

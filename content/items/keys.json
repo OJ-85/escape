@@ -1,0 +1,16 @@
+[
+  {
+    "id": "item.shop_key",
+    "name_key": "items.shop_key.name",
+    "desc_key": "items.shop_key.desc",
+    "icon": "icon.items.shop_key",
+    "category": "quest"
+  },
+  {
+    "id": "item.gate_key",
+    "name_key": "items.gate_key.name",
+    "desc_key": "items.gate_key.desc",
+    "icon": "icon.items.gate_key",
+    "category": "quest"
+  }
+]

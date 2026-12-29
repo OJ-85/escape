@@ -39,6 +39,9 @@
     "sound_notice": "sfx.infected.sprinter_notice",
     "sound_attack": "sfx.infected.sprinter_attack",
     "sound_hurt": "sfx.infected.sprinter_hurt",
-    "sound_death": "sfx.infected.sprinter_death"
+    "sound_death": "sfx.infected.sprinter_death",
+    "visual": "res://game/art/rig/sprinter_rig.tscn",
+    "sound_step": "sfx.infected.sprinter_step",
+    "step_m": 1.3
   }
 ]

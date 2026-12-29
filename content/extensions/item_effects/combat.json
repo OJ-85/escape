@@ -1,0 +1,4 @@
+{"entries": [
+  {"id": "stop_bleeding", "script": "res://game/combat/effects/treat_wound_effect.gd", "params": {"wound": "bleeding"}},
+  {"id": "mend_fracture", "script": "res://game/combat/effects/treat_wound_effect.gd", "params": {"wound": "fracture"}}
+]}
