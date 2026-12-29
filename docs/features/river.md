@@ -15,7 +15,7 @@ Whoever is wrecked washes up where they set off, hurt and an hour later. A trip 
 
 ## The night
 
-- **Storm:** one night in every three days, from the seed of the run (`RiverStorms`). Waves push the boat and fog and rain cover it: the engine is heard half as far. All lights are on.
+- **Storm:** one night in every three days, from the seed of the run (`RiverStorms`). Waves push the boat and fog and rain cover it: the engine is heard half as far. All lights are on. It is held through `WeatherSystem`, and in The Stacks it can be seen from dusk on.
 - **Blackout:** the flag `river.blackout`. Every searchlight and turret of the course is dark, and three more patrol craft are out.
 - `RiverRun.has_cover()` is true on such a night. Both can happen together. `river.ran_storm` and `river.ran_dark` remember it for the ending.
 

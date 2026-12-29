@@ -16,6 +16,8 @@ func _ready() -> void:
 		Debug.execute("river storm")
 	elif RiverStorms.is_storm(GameClock.day()):
 		GameClock.set_time(GameClock.day() + 1, start_hour)
+	# A run brings its own weather. A sandbox has to ask for it.
+	world.add_child(WeatherSystem.new())
 	RiverRun.current(get_tree()).start(course)
 
 

@@ -6,6 +6,7 @@ extends Node
 const GROUP: StringName = &"river_run"
 const SECTION: StringName = &"river_run"
 const SOURCE: StringName = &"river"
+const DOCK_REGION: StringName = &"region.stacks"
 const BLACKOUT: StringName = &"river.blackout"
 ## Remembered for the endings: what the night of the escape was like.
 const RAN_STORM: StringName = &"river.ran_storm"
@@ -36,6 +37,7 @@ var is_blackout: bool = false
 ## Where the player goes when the trip is over.
 var _shore: Vector2 = Vector2.ZERO
 var _is_ending: bool = false
+var _holds_weather: bool = false
 var _time: float = 0.0
 var _until_look: float = 0.0
 var _fade: ColorRect = null
@@ -137,6 +139,8 @@ func close() -> void:
 func _physics_process(delta: float) -> void:
 	_fade.color.a = move_toward(_fade.color.a, _dark, delta / _tuning.number("fade_seconds"))
 	_fade.visible = _fade.color.a > 0.0
+	if not is_open():
+		_show_storm(_is_storm_at_dock(), false)
 	if not is_open() or _is_ending:
 		return
 	var player: PlayerController = _player()
@@ -148,6 +152,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_time += delta
 	_move_water()
+	_keep_puddles_off()
 	_until_look -= delta
 	if _until_look <= 0.0:
 		_until_look = 0.25
@@ -234,16 +239,49 @@ func _set_surroundings(on_water: bool) -> void:
 		director.process_mode = (
 			Node.PROCESS_MODE_DISABLED if on_water else Node.PROCESS_MODE_INHERIT
 		)
-	var lighting: LightingSystem = LightingSystem.current(get_tree())
-	if is_storm and lighting != null:
-		var strength: float = 1.0 if on_water else 0.0
-		lighting.set_weather(
-			_tuning.number("storm.fog") * strength, _tuning.number("storm.rain") * strength
-		)
+	_show_storm(is_storm and on_water)
 	if not on_water:
 		var audio: AudioWorld = AudioWorld.current(get_tree())
 		if audio != null:
 			audio.let_go_music()
+
+
+## Out here the ground is water, and it would look odd with puddles on it.
+func _keep_puddles_off() -> void:
+	var weather: WeatherSystem = WeatherSystem.current(get_tree())
+	if weather != null:
+		weather.wetness = 0.0
+
+
+## The storm hangs over the dock from dusk, so that nobody has to be told twice to go.
+func _is_storm_at_dock() -> bool:
+	var is_late: bool = GameClock.is_night() or GameClock.phase() == &"dusk"
+	return (
+		is_late
+		and RegionService.current().region_id == DOCK_REGION
+		and RiverStorms.is_storm(GameClock.day())
+	)
+
+
+## Out on the water it is there at once. At the dock it comes and goes slowly.
+func _show_storm(is_wanted: bool, at_once: bool = true) -> void:
+	var weather: WeatherSystem = WeatherSystem.current(get_tree())
+	if is_wanted == _holds_weather:
+		return
+	_holds_weather = is_wanted
+	var fog: float = _tuning.number("storm.fog") if is_wanted else 0.0
+	var rain: float = _tuning.number("storm.rain") if is_wanted else 0.0
+	if at_once:
+		# Where nobody decides about the weather, as in a sandbox, this is all there is.
+		LightingSystem.current(get_tree()).set_weather(fog, rain)
+	if weather == null:
+		return
+	if is_wanted:
+		weather.hold(fog, rain)
+	else:
+		weather.let_go()
+	if at_once:
+		weather.settle()
 
 
 func _hold_music(layers: Dictionary[StringName, float]) -> void:

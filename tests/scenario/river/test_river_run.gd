@@ -51,6 +51,9 @@ func _flag(flag: StringName) -> bool:
 
 func _go_down_the_river(sandbox_name: String) -> void:
 	await open_sandbox(sandbox_name)
+	await seconds(0.1)
+	var rain: float = LightingSystem.current(get_tree()).rain
+	assert_eq(rain > 0.9, _run().is_storm, "it rains in a storm")
 	var boat: Boat = _run().boat
 	var left: Array[String] = []
 	boat.health.damaged.connect(
