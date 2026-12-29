@@ -232,7 +232,10 @@ func _click(toast: StringName) -> void:
 	_cooldown = _number("dry_seconds")
 	Services.audio.play_at(&"sfx.weapon.dry", global_position, LevelBody.level_of(self))
 	if toast != &"":
-		Events.ui.toast_requested.emit(toast, {"item": _name_of(weapon.stack.item_id)})
+		var words: Dictionary = {
+			"item": _name_of(weapon.stack.item_id), "button": UiGlyph.name_of(&"reload")
+		}
+		Events.ui.toast_requested.emit(toast, words)
 
 
 # --- Reloading

@@ -46,6 +46,19 @@ func test_an_action_without_an_input_takes_one_away() -> void:
 	assert_null(UiBindings.event_for(&"torch", GAMEPAD))
 
 
+func test_reload_shares_the_gamepad_button_of_interact() -> void:
+	assert_eq(_bound(&"reload", KEYBOARD), "key:%d" % KEY_R)
+	assert_eq(_bound(&"reload", GAMEPAD), "button:%d" % JOY_BUTTON_X)
+	assert_true(UiBindings.is_fixed(&"reload", GAMEPAD))
+	assert_eq(UiBindings.bind(&"dodge", UiBindings.decode("button:%d" % JOY_BUTTON_X)), &"interact")
+	assert_eq(_bound(&"interact", GAMEPAD), "button:%d" % JOY_BUTTON_B)
+	assert_eq(_bound(&"reload", GAMEPAD), "button:%d" % JOY_BUTTON_B)
+	UiBindings.save_file(FILE)
+	UiBindings.reset()
+	UiBindings.load_file(FILE)
+	assert_eq(_bound(&"reload", GAMEPAD), "button:%d" % JOY_BUTTON_B, "after a restart too")
+
+
 func test_changes_survive_a_restart() -> void:
 	UiBindings.bind(&"attack_light", UiBindings.decode("mouse:%d" % MOUSE_BUTTON_XBUTTON1))
 	UiBindings.bind(&"shove", UiBindings.decode("axis:%d" % JOY_AXIS_TRIGGER_LEFT))

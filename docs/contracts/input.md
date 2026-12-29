@@ -18,10 +18,10 @@ Read input only through these actions, never through keys or buttons. The test b
 | `dodge` | Dodge | Alt | B |
 | `interact` | Use, pick up, take down | E | X |
 | `attack_light` | Light attack. Fires an aimed gun, throws a readied throwable. | Left mouse | RT |
-| `attack_heavy` | Heavy attack. Hold for a charged one. | R | RB |
+| `attack_heavy` | Heavy attack. Hold for a charged one. | T | RB |
 | `block` | Block. Aims a gun or throwable. | Right mouse | LT |
 | `shove` | Shove | Q | LB |
-| `reload` | Reload. On a gamepad, interact reloads when there is nothing to use. | X | X |
+| `reload` | Reload. On a gamepad, interact reloads when there is nothing to use, so both always share one button. | R | X |
 | `use_tool` | Use the equipped tool, such as the grapple line | V | Y |
 | `torch` | Torch | F | D-pad up |
 | `quick_heal` | Use the best healing item | H | D-pad down |

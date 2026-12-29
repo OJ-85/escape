@@ -40,6 +40,8 @@ const SECTIONS: Dictionary[StringName, Array] = {
 }
 ## These always work, so a player can never lock themselves out of the menus.
 const RESERVED: Array[StringName] = [&"pause", &"debug_console"]
+## On a gamepad these share the button of another action, and follow when that one changes.
+const SHARED: Dictionary[StringName, StringName] = {&"reload": &"interact"}
 ## Browsers keep some keys for themselves. Crouching forward with Ctrl and W closes the tab.
 const WEB_KEYS: Dictionary[StringName, Key] = {
 	&"crouch": KEY_C,
@@ -76,6 +78,8 @@ static func default_for(action: StringName, device: Device) -> InputEvent:
 
 ## Sticks stay where they are: movement needs all four directions of one stick.
 static func is_fixed(action: StringName, device: Device) -> bool:
+	if device == Device.GAMEPAD and SHARED.has(action):
+		return true
 	var motion: InputEventJoypadMotion = default_for(action, device) as InputEventJoypadMotion
 	return motion != null and not motion.axis in TRIGGERS
 
@@ -111,6 +115,8 @@ static func bind(action: StringName, event: InputEvent) -> StringName:
 	var previous: InputEvent = event_for(action, device)
 	var other: StringName = &""
 	for candidate: StringName in actions():
+		if is_fixed(candidate, device):
+			continue
 		if candidate != action and encode(event_for(candidate, device)) == encode(event):
 			other = candidate
 			_replace(other, device, previous)
@@ -129,7 +135,7 @@ static func save_file(path: String = PATH) -> Error:
 	for action: StringName in actions():
 		for device: Device in FILE_SECTIONS:
 			var now: String = encode(event_for(action, device))
-			if now != encode(default_for(action, device)):
+			if not is_fixed(action, device) and now != encode(default_for(action, device)):
 				file.set_value(FILE_SECTIONS[device], action, now)
 	return file.save(path)
 
@@ -194,6 +200,10 @@ static func _replace(action: StringName, device: Device, event: InputEvent) -> v
 			InputMap.action_erase_event(action, old)
 	if event != null:
 		InputMap.action_add_event(action, event)
+	if device == Device.GAMEPAD:
+		for follower: StringName in SHARED:
+			if SHARED[follower] == action:
+				_replace(follower, device, event)
 
 
 static func _key(code: Key) -> InputEventKey:
