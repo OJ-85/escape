@@ -37,6 +37,8 @@ func _add_prey(at: Vector2, level: Layers.Level = STREET) -> Node2D:
 	_world.spawn(_prey, at, level)
 	await wait_physics_frames(2)
 	_system._refresh()
+	# Lit by hand, because these tests run at night. It holds until the next frame.
+	LightSensor.of(_prey).set_light(1.0, 0.0)
 	return _prey
 
 
