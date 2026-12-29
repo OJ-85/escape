@@ -22,5 +22,17 @@
     "npc": "npc.companions.rusk",
     "skill": "forage",
     "found": {"location": "location.coldwater.old_chapel", "level": "street", "cell": [13, 12]}
+  },
+  {
+    "id": "companion.imani",
+    "npc": "npc.companions.imani",
+    "skill": "nurse",
+    "found": {"location": "location.brennock.hospital", "level": "street", "cell": [35, 27]}
+  },
+  {
+    "id": "companion.kit",
+    "npc": "npc.companions.kit",
+    "skill": "forage",
+    "found": {"location": "location.brennock.print_works", "level": "roof", "cell": [10, 10]}
   }
 ]
