@@ -15,7 +15,7 @@
 
 Assets are imported on one thread (`editor/import/use_multiple_threads` in `project.godot`). Godot 4.8 sometimes crashes with "double free or corruption" when it imports text CSV files in parallel.
 
-Lint and import run side by side first. The other stages then run side by side, so tests must not write outside `user://` and `build/`. Each stage gets its own `user://` folder under `build/home/`.
+On GitHub, the long stages run on a machine of their own, and the job `checks` is green when all of them are. In a local run, lint and import run side by side first. The other stages then run side by side, so tests must not write outside `user://` and `build/`. Each stage gets its own `user://` folder under `build/home/`.
 
 ## Running less
 
