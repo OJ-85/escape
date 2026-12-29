@@ -5,3 +5,6 @@ extends RefCounted
 @warning_ignore_start("unused_signal")
 ## A world sound started. Also emitted when the player is too far away to hear it.
 signal world_sound_played(def: AudioSoundDef, at: Vector2, level: Layers.Level)
+## Draws a ripple although nothing made a sound, such as a hallucination. Infected do not hear
+## it. Loudness is from 0 to 1.
+signal ripple_requested(at: Vector2, level: Layers.Level, loudness: float)

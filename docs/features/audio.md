@@ -46,6 +46,15 @@ The path from a sound to the player is checked ten times a second:
 
 What infected hear is separate and ignores walls. That comes from the radius in `content/noise/`.
 
+## Ripples
+
+`AudioRipples` draws a sound the player hears but does not see, as arcs around the player on the side the sound comes from. Louder is wider and brighter, and a small arrow marks a higher or lower level.
+
+- Every noise of someone else counts, as far as its radius in `content/noise/` reaches. So a ripple also shows how far infected hear.
+- A sound without a noise counts when its definition has `ripple_m`. Infected cries use this.
+- Whether the player sees the place is decided by `SensesSystem`, including darkness and fog.
+- For false ripples, emit `(Events.domain(&"audio") as AudioEvents).ripple_requested`. Infected do not hear those.
+
 ## Music and ambience
 
 `AudioWorld` runs in every world and chooses both from core events:
@@ -63,10 +72,12 @@ Beds for wind, night, interiors and sewers follow the clock and the reverb zones
 
 ## Tuning
 
-`content/tuning/audio.json`: `voices` (limits, distance curve), `occlusion` (losses and how fast they change), `cues`, `ambience`, and `music` (fade times and how loud each layer is in each phase of the day).
+`content/tuning/audio.json`: `voices` (limits, distance curve), `occlusion` (losses and how fast they change), `cues`, `ambience`, `ripples` (how long, how far from the player, how wide), and `music` (fade times and how loud each layer is in each phase of the day).
 
 ## Debug
 
 - `sound <id>` plays a sound at the player. `sound` counts the voices.
 - `music` shows the layers. `music chase 1` sets one until the world next decides.
+- `ripple <degrees> <metres> [0-1] [level]` draws a ripple.
+- `overlay noise` shows how far each noise carries.
 - Sandbox: `audio/yard` has a generator behind a wall, a bottle that breaks every few seconds and a room with an echo.

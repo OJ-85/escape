@@ -21,6 +21,17 @@
     "night_wind": 0.5,
     "outside_heard_inside": 0.2
   },
+  "ripples": {
+    "seconds": 1.3,
+    "ring_m": 2.4,
+    "gap_px": 14,
+    "arcs": 3,
+    "narrow_degrees": 9,
+    "wide_degrees": 26,
+    "merge_seconds": 0.25,
+    "merge_m": 1.5,
+    "maximum": 12
+  },
   "music": {
     "rise_seconds": 1.2,
     "fall_seconds": 5,
