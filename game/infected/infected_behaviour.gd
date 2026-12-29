@@ -186,9 +186,13 @@ func _think_chase(delta: float) -> void:
 		body.set_state(Infected.State.ATTACK)
 		return
 	var close: float = body.def.attack_range_m * tuning.number("move.stop_share")
-	body.mover.go_to(sense.last_known, chase_speed(), close if sense.sees_target else -1.0)
-	if sense.sees_target and not body.mover.moving:
+	var distance: float = body.global_position.distance_to(sense.last_known)
+	if sense.sees_target and distance <= Units.m(close):
+		# Near enough, so all that is left is to turn to it.
+		body.mover.stop()
 		body.mover.face(sense.last_known)
+	else:
+		body.mover.go_to(sense.last_known, chase_speed(), close if sense.sees_target else -1.0)
 
 
 func _act_attack(delta: float) -> void:
