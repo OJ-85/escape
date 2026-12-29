@@ -18,6 +18,7 @@ Add an object to a file in `content/encounters/`, and its text to `content/text/
 ```
 
 - A **piece** is one of `prop`, `person`, `enemy`, `item`, or `dialogue` for something to look into. `at` is in metres from the middle. The whole is turned by quarter turns to fit the ground.
+- A `prop` with a `size` in metres is solid. `EncounterWays` takes the ground under it out of the walkable area, so infected and people walk around it, and gives it back afterwards.
 - Pieces with a `group` wait for the effect `encounter_release`. With `arrives` they come from out of sight.
 - **People** are defined in `content/npcs/encounters.json`. Their conversation, and that of a thing, needs the condition `encounter`, so that it is over when the encounter is.
 - Conversations use everything in [dialogue.md](dialogue.md), and:
