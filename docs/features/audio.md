@@ -32,6 +32,20 @@ Each sound is seeded by its own ID, so changing one recipe leaves the other file
 
 `tools/validate/check_audio.py` checks format, level, clean starts and ends, loop settings and complete suites. `tools/sfxgen/check.sh` records fades and the seam of every loop offline and fails when there is a click.
 
+**Music.** A suite has up to four layers of equal length on the same chords. Each region needs all four.
+
+| Module | Suites | Character |
+| --- | --- | --- |
+| `music.py` | `millrace` | upright piano and a lone string |
+| `music_brennock.py` | `brennock` | electric piano, muted trumpet, subway; a breakbeat in the chase |
+| `music_stacks.py` | `stacks` | foghorn, bowed plate, pipes; hammers and pistons |
+| `music_coldwater.py` | `coldwater` | a hymn on harmonium, fiddle and banjo, that the Choir takes over |
+| `music_buffer.py` | `buffer` | cold tones and Morse; a sequencer and snare drums |
+| `music_bosses.py` | one for each boss | one engine; each boss has a tempo, scale, drums and a sound of its own |
+| `music_scenes.py` | `title`, `den`, `way_out`, `ending` | the main theme, in minor, at a run and in major |
+
+`band.py` holds the shared instruments.
+
 ## Playing sounds
 
 `AudioSystem` is the service behind `Services.audio`. Every method of the [contract](../contracts/audio.md) works, and a sound without a file is silent.
@@ -95,7 +109,14 @@ What infected hear is separate and ignores walls. That comes from the radius in 
 | `chase` | something has noticed the player |
 | `siege` | the hideout is under siege |
 
-It sets the layers four times a second, so a feature that wants other music has to change `AudioWorld` or its tuning. For now it always asks for the suite `music.millrace`.
+Which suite plays, first match first:
+
+1. **A set piece.** `AudioWorld.current(tree).hold_music(&"music.way_out", {&"tension": 1.0})` takes the music over until `let_go_music()`. Call it again to change the layers.
+2. **A boss** that hunts the player: `enemy.gavel` has `music.gavel`. An enemy with the tag `boss` and a suite of its name needs nothing else. `chase` is the fight, `siege` comes on top below `music.fury_below` of its health. The music stays for a while when it loses the player and ends when it dies.
+3. **A den:** `music.den`.
+4. **The region:** `region.stacks` has `music.stacks`. Without one it is `music.millrace`.
+
+The menu plays `music.title`. The ending screen plays `music.ending` after an escape and `music.den` otherwise.
 
 Beds for wind, dawn, day, night, rain, interiors, sewers and dens follow the clock, the weather in `LightingSystem`, the reverb zones and `DenSystem`. A `room` on a map makes a reverb zone. The player's heart is heard below the share of health in `cues.heart_below`.
 

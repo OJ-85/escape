@@ -60,8 +60,12 @@ def main() -> int:
             check = check_wav if path.suffix == ".wav" else check_ogg
             problems += [f"{entry['id']} {text}" for text in check(path)]
     for suite, layers in suites.items():
-        if layers != set(LAYERS):
-            problems.append(f"{suite} needs exactly the layers {', '.join(LAYERS)}")
+        if unknown := layers - set(LAYERS):
+            problems.append(f"{suite} has unknown layers: {', '.join(sorted(unknown))}")
+    for region in sorted((ROOT / "content/regions").glob("*.json")):
+        # The game plays the suite with the name of the region.
+        if suites.get(f"music.{region.stem}") != set(LAYERS):
+            problems.append(f"music.{region.stem} needs exactly the layers {', '.join(LAYERS)}")
     if sounds < MINIMUM_SOUNDS:
         problems.append(f"only {sounds} sounds, expected at least {MINIMUM_SOUNDS}")
     for problem in problems:
