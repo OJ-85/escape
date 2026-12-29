@@ -148,7 +148,10 @@ func _respawn(world: WorldRoot, id: StringName, record: Dictionary) -> void:
 	var scene: PackedScene = load(record["scene"] as String) as PackedScene
 	var entity: Node2D = scene.instantiate() as Node2D
 	for node: Node in entity.find_children("*", "Saveable", true, false):
-		(node as Saveable).save_id = id
+		var saveable: Saveable = node as Saveable
+		saveable.save_id = id
+		# Often set in code on the first copy, and without it the next save forgets the entity.
+		saveable.respawn_scene = record["scene"]
 	var at: Array = record["position"]
 	var level: Layers.Level = int(record["level"] as float) as Layers.Level
 	world.spawn(entity, Vector2(at[0] as float, at[1] as float), level)
