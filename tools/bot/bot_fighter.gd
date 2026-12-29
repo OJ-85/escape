@@ -10,6 +10,10 @@ const TIRED: float = 0.1
 const RESTED: float = 0.4
 ## The share it needs to block. A guard that breaks costs all breath, and the hit lands whole.
 const GUARD_BREATH: float = 0.3
+## This many hunters within this distance are a crowd.
+const CROWD: int = 2
+const CROWD_REACH: float = 80.0
+const RETREAT_FRAMES: int = 45
 
 var _bot: Bot = null
 var _enemy: Node2D = null
@@ -18,6 +22,9 @@ var _reach: float = 0.0
 var _guard: int = 0
 var _pause: int = 0
 var _tired: bool = false
+## Frames left of stepping back from a crowd.
+var _retreat: int = 0
+var _away: Vector2 = Vector2.ZERO
 var _path: PackedVector2Array = []
 var _random: RandomNumberGenerator = Rng.stream(&"bot")
 
@@ -60,7 +67,14 @@ func _act(frame: int) -> void:
 		return
 	Input.action_release(&"block")
 	_update_breath()
-	if _tired:
+	_retreat -= 1
+	if _bot.avoids_crowds and _retreat <= 0 and _pause > 0:
+		_away = _way_out(here)
+		if _away != Vector2.ZERO:
+			_retreat = RETREAT_FRAMES
+	if _retreat > 0:
+		_bot.steer(_away)
+	elif _tired:
 		_bot.steer(there.direction_to(here) if distance < _reach * 3.0 else Vector2.ZERO)
 	elif distance > _reach:
 		_bot.steer(here.direction_to(_next_point(frame, here, there)))
@@ -69,6 +83,28 @@ func _act(frame: int) -> void:
 		if _pause <= 0:
 			_pause = STRIKE_EVERY
 			Input.action_press(&"attack_light")
+
+
+## Away from those around, or zero when there is no crowd. They come one by one after that,
+## because the player is faster than most.
+func _way_out(here: Vector2) -> Vector2:
+	var middle: Vector2 = Vector2.ZERO
+	var count: int = 0
+	for node: Node in _bot.player.get_tree().get_nodes_in_group(Groups.INFECTED):
+		var at: Vector2 = (node as Node2D).global_position
+		if at.distance_to(here) < CROWD_REACH and not HealthComponent.of(node).is_dead():
+			middle += at
+			count += 1
+	if count < CROWD:
+		return Vector2.ZERO
+	var direct: Vector2 = (middle / count).direction_to(here)
+	# Along a wall is better than against it.
+	for turn: float in [0.0, 0.7, -0.7, 1.4, -1.4]:
+		var goal: Vector2 = here + direct.rotated(turn) * CROWD_REACH
+		var path: PackedVector2Array = _bot.path_to(goal)
+		if not path.is_empty() and path[-1].distance_to(goal) < 10.0 and path.size() <= 3:
+			return direct.rotated(turn)
+	return Vector2.ZERO
 
 
 func _next_point(frame: int, here: Vector2, there: Vector2) -> Vector2:

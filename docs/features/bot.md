@@ -10,6 +10,8 @@ A player made of code. It presses the same input actions as a person, so it test
 | `tools/bot/performance_probe.gd` | measures frames |
 | `tests/scenario/_harness/` | `ScenarioTest` and `ScenarioFileTest`, the bases of scenario tests |
 
+A longer play, through the whole first act, is in [playthrough](playthrough.md). It sets `interrupted`, which stops a walk as soon as it returns true.
+
 ## A scenario as a file
 
 Put `<name>.json` in `tests/scenario/<feature>/`. Beside it, one script plays every file in the folder. Its name must start with `test_`, and it has one line: `extends ScenarioFileTest`.
