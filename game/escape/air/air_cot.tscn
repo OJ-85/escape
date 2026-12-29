@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/escape/air/air_prop.gd" id="1"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/quests/places/story_place.tscn" id="3"]
+
+[node name="AirCot" type="Node2D" groups=["entity"]]
+script = ExtResource("1")
+picture = &"sprite.world.mattress"
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Rest" parent="." instance=ExtResource("3")]
+position = Vector2(0, 10)
+place_id = &"air.cot.rest"
+prompt_key = &"air.use.rest"
+hold_seconds = 2.0

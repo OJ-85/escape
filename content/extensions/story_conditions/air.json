@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "air_night",
+      "script": "res://game/escape/air/air_rules.gd",
+      "params": {
+        "fields": {
+          "state": "one_of:held|flown"
+        }
+      }
+    }
+  ]
+}

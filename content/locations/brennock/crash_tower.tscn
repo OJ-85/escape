@@ -178,7 +178,7 @@ walk_polygons = Array[PackedInt32Array]([PackedInt32Array(8, 10, 11, 9), PackedI
 prop_cells = Array[Vector2i]([Vector2i(3, 11), Vector2i(8, 13)])
 prop_assets = PackedStringArray("sprite.world.rubble", "sprite.world.rubble")
 prop_angles = PackedFloat32Array(40, 40)
-markers = Array[Dictionary]([{"type": &"roof_port", "cell": Vector2i(30, 0), "props": {}}, {"type": &"roof_port", "cell": Vector2i(31, 0), "props": {}}, {"type": &"weak_roof", "cell": Vector2i(26, 8), "props": {"size": "5x5"}}])
+markers = Array[Dictionary]([{"type": &"roof_port", "cell": Vector2i(30, 0), "props": {}}, {"type": &"roof_port", "cell": Vector2i(31, 0), "props": {}}, {"type": &"weak_roof", "cell": Vector2i(26, 8), "props": {"size": "5x5"}}, {"type": &"marker", "cell": Vector2i(16, 13), "props": {"hold": "4", "id": "brennock.crash.rotor", "use": "air.use.rotor"}}])
 
 [sub_resource type="Resource" id="roof_2_0"]
 script = ExtResource("2")

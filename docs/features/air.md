@@ -44,7 +44,7 @@ The lamps are plain light on purpose. Ultraviolet would keep all infected away a
 
 ## Balance
 
-A simulated pilot that looks two seconds ahead gets through on 20 of 20 courses in Story and Standard, and on 14 of 20 in Harsh. Flying straight on fails on all 20. The night has only been checked for its rules. No person has played either.
+A simulated pilot that looks two seconds ahead gets through on 20 of 20 courses in Story and Standard, and on 14 of 20 in Harsh. Flying straight on fails on all 20. A bot with only a machete, eight bandages and a new character's health brings the night to between 74 and 100 percent of the work, and usually dies near the end. A player on day 35 has guns, armour, perks and company, so this should be hard but fair. No person has played either.
 
 ## For the endings (D16)
 
