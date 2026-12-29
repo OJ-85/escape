@@ -1,0 +1,710 @@
+[
+  {
+    "id": "dialogue.main.strand_first",
+    "npc": "npc.main.strand",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "strand.first.train",
+            "when": [
+              {
+                "if": "quest",
+                "quest": "quest.main.fuel",
+                "state": "completed"
+              }
+            ]
+          },
+          {
+            "text_key": "strand.first.doctor",
+            "when": [
+              {
+                "if": "quest",
+                "quest": "quest.main.fuel",
+                "state": "completed",
+                "not": true
+              }
+            ]
+          },
+          {
+            "text_key": "strand.first.a_1"
+          },
+          {
+            "text_key": "strand.first.a_2"
+          },
+          {
+            "text_key": "strand.first.a_3",
+            "speaker": "npc.act1.wren"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.strand_reward",
+    "npc": "npc.main.strand",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "strand.reward.a_1"
+          },
+          {
+            "text_key": "strand.reward.a_2"
+          },
+          {
+            "text_key": "strand.reward.a_3",
+            "speaker": "npc.act1.wren"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.strand_rumors",
+    "npc": "npc.main.strand",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "strand.rumors.a_1"
+          },
+          {
+            "text_key": "strand.rumors.a_2"
+          },
+          {
+            "text_key": "strand.rumors.ally",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.reyes_ally"
+              }
+            ],
+            "speaker": "npc.act1.wren"
+          },
+          {
+            "text_key": "strand.rumors.away",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.reyes_ally",
+                "not": true
+              }
+            ],
+            "speaker": "npc.act1.wren"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.strand_drost",
+    "npc": "npc.main.strand",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "strand.drost.a_1"
+          },
+          {
+            "text_key": "strand.drost.a_2"
+          },
+          {
+            "text_key": "strand.drost.a_3",
+            "speaker": "npc.act1.wren"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.strand_call",
+    "npc": "npc.main.strand",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "strand.heard"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "strand.call.a_1",
+            "narration": true
+          },
+          {
+            "text_key": "strand.call.a_2"
+          },
+          {
+            "text_key": "strand.call.a_3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "strand.call.a_c1",
+            "to": "knew"
+          },
+          {
+            "text_key": "strand.call.a_c2",
+            "to": "offer"
+          },
+          {
+            "text_key": "strand.call.a_c3",
+            "to": "hung"
+          }
+        ]
+      },
+      {
+        "id": "knew",
+        "lines": [
+          {
+            "text_key": "strand.call.knew_1"
+          },
+          {
+            "text_key": "strand.call.knew_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "offer"
+          }
+        ]
+      },
+      {
+        "id": "offer",
+        "lines": [
+          {
+            "text_key": "strand.call.offer_1"
+          },
+          {
+            "text_key": "strand.call.offer_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "strand.call.offer_c1",
+            "to": "sayre",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "strand.named_sayre",
+                "not": true
+              }
+            ]
+          },
+          {
+            "text_key": "strand.call.offer_c2",
+            "to": "sure"
+          },
+          {
+            "text_key": "strand.call.offer_c3",
+            "to": "no"
+          }
+        ]
+      },
+      {
+        "id": "sayre",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "strand.named_sayre"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "strand.call.sayre_1"
+          },
+          {
+            "text_key": "strand.call.sayre_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "offer"
+          }
+        ]
+      },
+      {
+        "id": "sure",
+        "lines": [
+          {
+            "text_key": "strand.call.sure_1"
+          },
+          {
+            "text_key": "strand.call.sure_2",
+            "narration": true
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "strand.call.sure_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "strand.took_seat"
+              },
+              {
+                "do": "ending",
+                "ending": "ending.seat"
+              }
+            ]
+          },
+          {
+            "text_key": "strand.call.sure_c2",
+            "to": "no"
+          }
+        ]
+      },
+      {
+        "id": "no",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "strand.refused"
+          },
+          {
+            "do": "set_flag",
+            "flag": "strand.named_sayre"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "strand.call.no_1"
+          },
+          {
+            "text_key": "strand.call.no_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "after"
+          }
+        ]
+      },
+      {
+        "id": "hung",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "strand.refused"
+          },
+          {
+            "do": "set_flag",
+            "flag": "strand.named_sayre"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "strand.call.hung_1",
+            "narration": true
+          },
+          {
+            "text_key": "strand.call.hung_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "after"
+          }
+        ]
+      },
+      {
+        "id": "after",
+        "lines": [
+          {
+            "text_key": "strand.call.after_1",
+            "speaker": "npc.main.wren",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.wren_unforgiven",
+                "not": true
+              }
+            ]
+          },
+          {
+            "text_key": "strand.call.after_2",
+            "speaker": "npc.main.wren"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.sayre_letters",
+    "npc": "npc.main.sayre",
+    "mode": "topic",
+    "topic_key": "strand.sayre.topic",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "strand.named_sayre"
+      },
+      {
+        "if": "flag",
+        "flag": "strand.sayre_confessed",
+        "not": true
+      },
+      {
+        "if": "flag",
+        "flag": "strand.sayre_turned",
+        "not": true
+      },
+      {
+        "if": "flag",
+        "flag": "strand.sayre_exposed",
+        "not": true
+      }
+    ],
+    "priority": 14,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "strand.sayre.a_1",
+            "narration": true
+          },
+          {
+            "text_key": "strand.sayre.a_2"
+          },
+          {
+            "text_key": "strand.sayre.a_3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "strand.sayre.a_c1",
+            "to": "confess",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "strand.sayre_confessed"
+              }
+            ]
+          },
+          {
+            "text_key": "strand.sayre.a_c2",
+            "to": "turn",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "strand.sayre_turned"
+              }
+            ]
+          },
+          {
+            "text_key": "strand.sayre.a_c3",
+            "to": "told",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "strand.sayre_exposed"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "confess",
+        "lines": [
+          {
+            "text_key": "strand.sayre.confess_1"
+          },
+          {
+            "text_key": "strand.sayre.confess_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "turn",
+        "lines": [
+          {
+            "text_key": "strand.sayre.turn_1"
+          },
+          {
+            "text_key": "strand.sayre.turn_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "told",
+        "lines": [
+          {
+            "text_key": "strand.sayre.told_1"
+          },
+          {
+            "text_key": "strand.sayre.told_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.osei_sayre",
+    "npc": "npc.main.osei",
+    "mode": "topic",
+    "topic_key": "strand.osei.topic",
+    "when": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "flag",
+            "flag": "strand.sayre_confessed"
+          },
+          {
+            "if": "flag",
+            "flag": "strand.sayre_exposed"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "strand.osei_knows",
+        "not": true
+      }
+    ],
+    "priority": 14,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "strand.osei_knows"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "strand.osei.own_1",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "strand.sayre_confessed"
+              }
+            ]
+          },
+          {
+            "text_key": "strand.osei.told_1",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "strand.sayre_exposed"
+              }
+            ]
+          },
+          {
+            "text_key": "strand.osei.a_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.wren_strand",
+    "npc": "npc.main.wren",
+    "mode": "topic",
+    "topic_key": "strand.wren.topic",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "strand.heard"
+      },
+      {
+        "if": "flag",
+        "flag": "strand.wren_told",
+        "not": true
+      }
+    ],
+    "priority": 9,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "strand.wren_told"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "strand.wren.a_1"
+          },
+          {
+            "text_key": "strand.wren.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.reyes_strand",
+    "npc": "npc.main.reyes",
+    "mode": "topic",
+    "topic_key": "strand.reyes.topic",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "strand.heard"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.main.line",
+        "state": "completed"
+      },
+      {
+        "if": "flag",
+        "flag": "strand.reyes_told",
+        "not": true
+      }
+    ],
+    "priority": 9,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "strand.reyes_told"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "strand.reyes.a_1"
+          },
+          {
+            "text_key": "strand.reyes.a_2",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.reyes_ally"
+              }
+            ]
+          },
+          {
+            "text_key": "strand.reyes.a_3",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.reyes_ally",
+                "not": true
+              }
+            ]
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

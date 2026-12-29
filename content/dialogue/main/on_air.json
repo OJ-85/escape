@@ -7,6 +7,8 @@
         "lines": [
           {"text_key": "main.over.a_1"},
           {"text_key": "main.over.a_2"},
+          {"text_key": "aftermath.over.promised", "when": [{"if": "flag", "flag": "act1.wren_promised"}]},
+          {"text_key": "aftermath.over.refused", "when": [{"if": "flag", "flag": "act1.wren_refused"}]},
           {"text_key": "main.over.a_3"}
         ],
         "next": [{"to": "end"}]
@@ -64,7 +66,12 @@
     "nodes": [
       {
         "id": "a",
-        "lines": [{"text_key": "main.beacon_off.a_1"}, {"text_key": "main.beacon_off.a_2"}],
+        "lines": [
+          {"text_key": "main.beacon_off.a_1", "when": [{"if": "flag", "flag": "main.wren_unforgiven", "not": true}]},
+          {"text_key": "aftermath.beacon.curt", "when": [{"if": "flag", "flag": "main.wren_unforgiven"}]},
+          {"text_key": "main.beacon_off.a_2"},
+          {"text_key": "aftermath.beacon.phone"}
+        ],
         "next": [{"to": "end"}]
       }
     ]
@@ -73,7 +80,11 @@
     "id": "dialogue.main.ready", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
     "nodes": [
       {
-        "id": "a", "lines": [{"text_key": "main.ready.a_1"}, {"text_key": "main.ready.a_2"}],
+        "id": "a", "lines": [
+          {"text_key": "main.ready.a_1"},
+          {"text_key": "main.ready.a_2", "when": [{"if": "flag", "flag": "main.wren_unforgiven", "not": true}]},
+          {"text_key": "aftermath.ready.curt", "when": [{"if": "flag", "flag": "main.wren_unforgiven"}]}
+        ],
         "next": [{"to": "end"}]
       }
     ]
@@ -169,7 +180,17 @@
     "nodes": [
       {
         "id": "a",
-        "lines": [{"text_key": "main.last_night.a_1"}, {"text_key": "main.last_night.a_2"}],
+        "lines": [
+          {"text_key": "main.last_night.a_1"},
+          {
+            "text_key": "main.last_night.a_2",
+            "when": [{"if": "flag", "flag": "main.wren_unforgiven", "not": true}]
+          },
+          {
+            "text_key": "aftermath.last_night.curt",
+            "when": [{"if": "flag", "flag": "main.wren_unforgiven"}]
+          }
+        ],
         "next": [{"to": "end"}]
       }
     ]

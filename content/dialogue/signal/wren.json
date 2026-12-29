@@ -137,6 +137,15 @@
         "id": "trust",
         "lines": [
           {
+            "text_key": "aftermath.plan.promised",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "act1.wren_promised"
+              }
+            ]
+          },
+          {
             "text_key": "signal.plan_night.trust_1"
           }
         ],

@@ -148,9 +148,15 @@
         "choices": [
           {
             "text_key": "act1.wren_board.first_c1", "to": "yes",
-            "effects": [{"do": "set_flag", "flag": "act1.wren_trust"}]
+            "effects": [
+              {"do": "set_flag", "flag": "act1.wren_trust"},
+              {"do": "set_flag", "flag": "act1.wren_promised"}
+            ]
           },
-          {"text_key": "act1.wren_board.first_c2", "to": "no"}
+          {
+            "text_key": "act1.wren_board.first_c2", "to": "no",
+            "effects": [{"do": "set_flag", "flag": "act1.wren_refused"}]
+          }
         ]
       },
       {"id": "yes", "lines": [{"text_key": "act1.wren_board.yes_1"}], "next": [{"to": "end"}]},

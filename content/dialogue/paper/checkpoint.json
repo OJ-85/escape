@@ -86,9 +86,19 @@
           {"text_key": "paper.mott.pass_1"},
           {
             "text_key": "paper.mott.pass_drost",
-            "when": [{"if": "flag", "flag": "main.reyes_looks_away", "not": true}]
+            "when": [
+              {"if": "flag", "flag": "main.reyes_looks_away", "not": true},
+              {"if": "flag", "flag": "strand.sayre_turned", "not": true}
+            ]
           },
-          {"text_key": "paper.mott.pass_free", "when": [{"if": "flag", "flag": "main.reyes_looks_away"}]}
+          {
+            "text_key": "paper.mott.pass_free",
+            "when": [
+              {"if": "flag", "flag": "main.reyes_looks_away"},
+              {"if": "flag", "flag": "strand.sayre_turned", "not": true}
+            ]
+          },
+          {"text_key": "aftermath.paper.pass_turned", "when": [{"if": "flag", "flag": "strand.sayre_turned"}]}
         ],
         "next": [{"to": "end"}]
       }

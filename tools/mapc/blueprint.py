@@ -27,7 +27,7 @@ BASE = {
 # Keys of the types the contract names: (required, optional). Other types take any keys.
 KEYS = {
     "container": ({"kind", "loot"}, set()),
-    "spawn": (set(), {"enemy", "npc", "state", "chance"}),
+    "spawn": (set(), {"enemy", "npc", "state", "chance", "unless"}),
     "light": (set(), {"colour", "radius_m", "uv", "powered", "flicker"}),
     "link": ({"to", "kind"}, {"line"}),
     "anchor": ({"line"}, set()),
