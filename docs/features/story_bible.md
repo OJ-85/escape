@@ -11,6 +11,7 @@ People of the Authority count days of the outbreak. The player counts days of th
 | 1 | | July 27 | The first cases. PX-4 left the Ostrander building three days earlier. |
 | 6 | | August 1 | The Line goes up. Loudspeakers. |
 | 8 | | August 3 | Solvay refuses to sign. Lou Fenwick flies him out, and the helicopter comes down at Tanner Field. |
+| 8 | | August 3 | Boone, Ortega and Pickett leave the Millrace depot to mend a feeder, and never sign back in. |
 | 9 | | August 4 | The evacuation stops. Teague locks sixty people into the school gym. |
 | 8 to 14 | | second week | The mail stops. The County stops counting Coldwater. |
 | 23 | | | Robin Aldous, contractor, comes in through Checkpoint 9. |
@@ -107,6 +108,9 @@ A first name and a family name belong to one person, unless two people are relat
 | Abbott | dispatched buses | encounter |
 | Hollis | lineman of Crew Four | encounter |
 | Private Lowe | deserter | encounter |
+| Boone | Crew Two, the player's crew. On the duty board, and one of the three names at the end. | mentioned |
+| Ortega | Crew Two, as above | mentioned |
+| Pickett | Crew Two, as above | mentioned |
 | Abelard | played chess by pigeon | mentioned |
 
 Families: Alvarado, Bell.

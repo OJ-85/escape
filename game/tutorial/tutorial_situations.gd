@@ -24,6 +24,16 @@ static func names() -> Array[StringName]:
 	return result
 
 
+## Whether there is time to read. In a siege only what keeps the player alive is said.
+func allows(moment: StringName) -> bool:
+	match moment:
+		&"any":
+			return true
+		&"hunted":
+			return not is_besieged()
+	return not is_besieged() and not is_hunted()
+
+
 func holds(situation: StringName) -> bool:
 	return call(situation) as bool
 
@@ -60,8 +70,9 @@ func is_dark() -> bool:
 	return sensor.exposure < _tuning.number("dark_below")
 
 
+## Indoors every table can be climbed, and nobody wants to.
 func can_vault() -> bool:
-	return _would_do(TraversalMove.VAULT)
+	return _would_do(TraversalMove.VAULT) and not has_target() and not _is_indoors()
 
 
 func can_jump() -> bool:
@@ -84,18 +95,29 @@ func is_in_reach() -> bool:
 
 
 func is_near_sleeper() -> bool:
-	if is_hunted():
-		return false
-	return (
-		_nearest(
-			_tuning.number("sleeper_m"),
-			func(watcher: StealthWatcher) -> bool: return watcher.is_asleep()
-		)
-		!= null
-	)
+	return not is_hunted() and _nearest(_tuning.number("sleeper_m"), _is_asleep) != null
+
+
+func is_beside_sleeper() -> bool:
+	return not is_hunted() and _nearest(_tuning.number("beside_m"), _is_asleep) != null
+
+
+func is_besieged() -> bool:
+	var system: HideoutSystem = HideoutSystem.current(player.get_tree())
+	return system != null and system.is_besieged
+
+
+func is_infected() -> bool:
+	var meter: MeterComponent = MeterComponent.of(player, &"viral_load")
+	return meter != null and meter.value > 0.0
 
 
 # --- Things
+
+
+func has_target() -> bool:
+	var interactor: Interactor = Interactor.of(player)
+	return interactor != null and interactor.target != null
 
 
 func has_weapon_packed() -> bool:
@@ -152,18 +174,60 @@ func has_boards() -> bool:
 	return _boards().any(func(place: HideoutBarricade) -> bool: return place.is_built)
 
 
+## At home with a generator that stands still, and with something to burn in it.
+func has_idle_generator() -> bool:
+	var home: HideoutState = _home()
+	if home == null or home.power.is_powered():
+		return false
+	var inventory: InventoryComponent = InventoryComponent.of(player)
+	return home.power.fuel_l > 0.0 or inventory.count_of(HideoutGenerator.FUEL_ITEM) > 0
+
+
+func has_power() -> bool:
+	var home: HideoutState = _home()
+	return home != null and home.power.is_powered()
+
+
+func is_by_bed() -> bool:
+	if _home() == null:
+		return false
+	return player.get_tree().get_nodes_in_group(HideoutBed.GROUP).any(
+		func(bed: Node2D) -> bool:
+			var distance: float = bed.global_position.distance_to(player.global_position)
+			return distance <= Units.m(_tuning.number("bed_m"))
+	)
+
+
+func has_slept() -> bool:
+	var system: HideoutSystem = HideoutSystem.current(player.get_tree())
+	return system != null and system.last_slept != &""
+
+
 # --- Inside
 
 
-func _boards() -> Array[HideoutBarricade]:
+func _home() -> HideoutState:
 	var system: HideoutSystem = HideoutSystem.current(player.get_tree())
 	if system == null:
-		return []
+		return null
 	var margin: float = Content.tuning(&"hideout").number("home_margin_m")
-	var home: HideoutState = system.home_at(
-		player.global_position, LevelBody.level_of(player), margin
+	return system.home_at(player.global_position, LevelBody.level_of(player), margin)
+
+
+func _boards() -> Array[HideoutBarricade]:
+	var home: HideoutState = _home()
+	if home == null:
+		return []
+	return HideoutSystem.current(player.get_tree()).barricades(home.id)
+
+
+func _is_indoors() -> bool:
+	return player.get_tree().get_nodes_in_group(InteriorShade.GROUP).any(
+		func(shade: InteriorShade) -> bool:
+			return (
+				shade.level == LevelBody.level_of(player) and shade.covers(player.global_position)
+			)
 	)
-	return system.barricades(home.id) if home != null else ([] as Array[HideoutBarricade])
 
 
 func _would_do(kind: StringName) -> bool:
@@ -172,6 +236,10 @@ func _would_do(kind: StringName) -> bool:
 		return false
 	var move: TraversalMove = traversal.plan()
 	return move.kind == kind and move.is_possible()
+
+
+func _is_asleep(watcher: StealthWatcher) -> bool:
+	return watcher.is_asleep()
 
 
 func _is_hunting(watcher: StealthWatcher) -> bool:

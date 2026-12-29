@@ -108,5 +108,7 @@
         ]
       }
     ]
-  }
+  },
+  {"id": "quest.act1.air_bitten", "hidden": true, "auto_start": true, "title_key": "act1.band.title", "summary_key": "act1.band.summary", "requires": [{"if": "region", "region": "region.millrace"}, {"if": "quest", "quest": "quest.act1.band", "state": "completed"}, {"if": "viral_load", "min": 1}], "on_start": [{"do": "radio", "dialogue": "dialogue.act1.bitten"}], "stages": [{"id": "said", "objectives": [{"id": "said", "type": "meet", "text_key": "act1.band.title", "when": [{"if": "region", "region": "region.millrace"}]}]}]},
+  {"id": "quest.act1.air_fell", "hidden": true, "auto_start": true, "title_key": "act1.band.title", "summary_key": "act1.band.summary", "requires": [{"if": "region", "region": "region.millrace"}, {"if": "flag", "flag": "act1.fell"}], "on_start": [{"do": "radio", "dialogue": "dialogue.act1.fell"}], "stages": [{"id": "said", "objectives": [{"id": "said", "type": "meet", "text_key": "act1.band.title", "when": [{"if": "region", "region": "region.millrace"}]}]}]}
 ]

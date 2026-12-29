@@ -2,6 +2,7 @@ class_name UiSubtitles
 extends VBoxContainer
 ## Spoken lines at the bottom of the screen, with the speaker's name. The newest is lowest.
 
+const GROUP: StringName = &"ui_subtitles"
 const ENABLED: StringName = &"setting.accessibility.subtitles"
 const TEXT_SIZE: StringName = &"setting.accessibility.subtitle_size"
 const WIDTH: float = 1000.0
@@ -14,10 +15,17 @@ var _tuning: TuningTable = Content.tuning(&"ui")
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	alignment = BoxContainer.ALIGNMENT_END
 	add_theme_constant_override(&"separation", GAP)
 	Events.ui.subtitle_requested.connect(_show_line)
+
+
+## Takes away what is being said, when somebody hangs up.
+func clear() -> void:
+	while not _left.is_empty():
+		_remove(0)
 
 
 func _process(delta: float) -> void:

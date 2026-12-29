@@ -110,7 +110,10 @@ func _look(seconds: float) -> void:
 
 func _applies(lesson: TutorialLesson) -> bool:
 	return (
-		not is_over(lesson.id) and lesson.after.all(is_over) and situations.holds(lesson.situation)
+		not is_over(lesson.id)
+		and lesson.after.all(is_over)
+		and situations.allows(lesson.moment)
+		and situations.holds(lesson.situation)
 	)
 
 

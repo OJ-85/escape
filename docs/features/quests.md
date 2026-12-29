@@ -41,7 +41,7 @@ Add `content/quests/<folder>/<name>.json`, its text to your CSV, and run `python
 | `reach` | `place` and `radius_m`, or `location` | is there |
 | `interact` | `place` | uses the place |
 | `kill` | `enemy` or `npc` or neither, `by` | kills `count` infected of that kind, that person, or any infected. `"by": "anyone"` counts every death. |
-| `survive` | | sees `count` dawns |
+| `survive` | `fell_flag` | sees `count` dawns. With `fell_flag`, the first dawn after a death sets that flag instead of counting. |
 | `craft`, `use` | `item` | makes or uses `count` |
 | `claim` | `hideout` | claims it, or any hideout |
 | `meet` | `when` | the conditions are true. For flags, reputation and everything else. |
