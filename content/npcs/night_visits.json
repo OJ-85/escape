@@ -1,0 +1,38 @@
+[
+  {
+    "id": "npc.night_visits.neighbour",
+    "name_key": "night_visits.neighbour.name",
+    "look": "survivor",
+    "colour": "#9a8c7f",
+    "barks": ["night_visits.neighbour.bark_1"]
+  },
+  {
+    "id": "npc.night_visits.smuggler",
+    "name_key": "night_visits.smuggler.name",
+    "look": "ferryman",
+    "colour": "#8c7a5c",
+    "faction": "faction.ferrymen",
+    "barks": ["night_visits.smuggler.bark_1"]
+  },
+  {
+    "id": "npc.night_visits.sister",
+    "name_key": "night_visits.sister.name",
+    "look": "acolyte",
+    "colour": "#c4bda0",
+    "faction": "faction.choir",
+    "barks": ["night_visits.sister.bark_1"]
+  },
+  {
+    "id": "npc.night_visits.private",
+    "name_key": "night_visits.private.name",
+    "look": "trooper",
+    "colour": "#7d8894",
+    "barks": ["night_visits.private.bark_1"]
+  },
+  {
+    "id": "npc.night_visits.band",
+    "name_key": "night_visits.band.name",
+    "look": "survivor",
+    "colour": "#a08c78"
+  }
+]
