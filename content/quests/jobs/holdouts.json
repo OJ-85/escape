@@ -62,9 +62,9 @@
     ]
   },
   {
-    "id": "quest.jobs.holdouts_clear_church",
-    "title_key": "jobs.holdouts_clear_church.title",
-    "summary_key": "jobs.holdouts_clear_church.summary",
+    "id": "quest.jobs.holdouts_clear_station",
+    "title_key": "jobs.holdouts_clear_station.title",
+    "summary_key": "jobs.holdouts_clear_station.summary",
     "faction": "faction.holdouts",
     "repeat_after_hours": 48,
     "on_complete": [
@@ -78,9 +78,9 @@
         "objectives": [
           {
             "id": "work",
-            "text_key": "jobs.holdouts_clear_church.work",
+            "text_key": "jobs.holdouts_clear_station.work",
             "type": "clear_out",
-            "location": "location.millrace.church",
+            "location": "location.millrace.station",
             "enemy": "enemy.sprinter",
             "count": 3
           }
@@ -325,9 +325,9 @@
     ]
   },
   {
-    "id": "quest.jobs.holdouts_parcel_firehouse",
-    "title_key": "jobs.holdouts_parcel_firehouse.title",
-    "summary_key": "jobs.holdouts_parcel_firehouse.summary",
+    "id": "quest.jobs.holdouts_parcel_river_bridge",
+    "title_key": "jobs.holdouts_parcel_river_bridge.title",
+    "summary_key": "jobs.holdouts_parcel_river_bridge.summary",
     "faction": "faction.holdouts",
     "repeat_after_hours": 48,
     "on_complete": [
@@ -341,11 +341,11 @@
         "objectives": [
           {
             "id": "work",
-            "text_key": "jobs.holdouts_parcel_firehouse.work",
+            "text_key": "jobs.holdouts_parcel_river_bridge.work",
             "type": "handle",
-            "location": "location.millrace.firehouse",
-            "column": 5,
-            "row": 17,
+            "location": "location.millrace.river_bridge",
+            "column": 6,
+            "row": 33,
             "use_key": "jobs.holdouts_parcel.use",
             "prop": "sprite.world.suitcase"
           }

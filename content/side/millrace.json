@@ -50,8 +50,8 @@
   },
   {
     "id": "side_spot.cold_box_depot",
-    "location": "location.millrace.line_depot",
-    "cell": [9, 5],
+    "location": "location.millrace.station",
+    "cell": [53, 24],
     "prop": "sprite.world.nightstand",
     "use_key": "side.cold_box.depot_use",
     "dialogue": "dialogue.side.cold_box_depot",
@@ -115,8 +115,8 @@
   },
   {
     "id": "side_spot.locker_31_ines",
-    "location": "location.millrace.radio_shop",
-    "cell": [22, 7],
+    "location": "location.millrace.strip_mall",
+    "cell": [50, 12],
     "prop": "sprite.world.rug",
     "use_key": "side.locker_31.ines_use",
     "dialogue": "dialogue.side.locker_31_ines",
@@ -130,8 +130,8 @@
   },
   {
     "id": "side_spot.lorne",
-    "location": "location.millrace.firehouse",
-    "cell": [28, 18],
+    "location": "location.millrace.river_bridge",
+    "cell": [8, 30],
     "person": "npc.side.lorne"
   },
   {

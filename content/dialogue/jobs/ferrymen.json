@@ -51,9 +51,9 @@
             "to": "job_ferrymen_bring_tape"
           },
           {
-            "text_key": "jobs.ferrymen_scout_signal_box.title",
-            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_scout_signal_box"}],
-            "to": "job_ferrymen_scout_signal_box"
+            "text_key": "jobs.ferrymen_scout_refinery.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_scout_refinery"}],
+            "to": "job_ferrymen_scout_refinery"
           },
           {
             "text_key": "jobs.ferrymen_scout_grain_silos.title",
@@ -175,13 +175,13 @@
         ]
       },
       {
-        "id": "job_ferrymen_scout_signal_box",
-        "lines": [{"text_key": "jobs.ferrymen_scout_signal_box.offer"}],
+        "id": "job_ferrymen_scout_refinery",
+        "lines": [{"text_key": "jobs.ferrymen_scout_refinery.offer"}],
         "choices": [
           {
             "text_key": "jobs.ferrymen.accept",
             "to": "end",
-            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_scout_signal_box"}]
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_scout_refinery"}]
           },
           {"text_key": "jobs.ferrymen.other", "to": "list"}
         ]
@@ -310,9 +310,9 @@
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
   },
   {
-    "id": "dialogue.jobs.ferrymen_scout_signal_box_done",
+    "id": "dialogue.jobs.ferrymen_scout_refinery_done",
     "npc": "npc.stacks.tam",
-    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_scout_signal_box", "stage": "report"}],
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_scout_refinery", "stage": "report"}],
     "priority": 12,
     "start": [{"to": "a"}],
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
