@@ -1,0 +1,17 @@
+keys,en
+viral.item.filter.name,Respirator filter
+viral.item.filter.desc,A fresh canister. Good for about five minutes of den air.
+viral.item.tainted_rations.name,Tainted rations
+viral.item.tainted_rations.desc,"Pale threads run through the meat. It would fill you up, and feed something else."
+viral.toast.filter_low,The filter is nearly spent
+viral.toast.filter_spent,The filter is spent. You are breathing den air.
+viral.condition.bleeding,Bleeding
+viral.condition.bleeding.cure,Use a bandage
+viral.condition.fracture,Fracture
+viral.condition.fracture.cure,Use a splint
+viral.condition.air,Den air
+viral.condition.air.cure,Get out or wear a respirator
+viral.condition.filter,Filter {percent}%
+viral.condition.filter.cure,Breathing safely
+viral.condition.lost,Lost in {seconds}
+viral.condition.lost.cure,Take a suppressant

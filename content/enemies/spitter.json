@@ -1,0 +1,43 @@
+{
+  "id": "enemy.spitter",
+  "tags": [
+    "special"
+  ],
+  "name_key": "infected.spitter.name",
+  "scene": "res://game/infected/infected.tscn",
+  "team": "infected",
+  "behaviour": "res://game/infected/types/spitter/spitter_behaviour.gd",
+  "visual": "res://game/infected/types/spitter/spitter_rig.tscn",
+  "params": {
+    "special_windup_s": 0.7,
+    "special_recover_s": 0.5,
+    "special_rest_s": 3.2,
+    "call_min_s": 4,
+    "call_max_s": 10,
+    "spit_reach_m": 9,
+    "spit_nearest_m": 2.5,
+    "lead_seconds": 0.35,
+    "keep_near_m": 4.5,
+    "keep_far_m": 8.5
+  },
+  "health": 55,
+  "colour": "#c8cf9e",
+  "radius_m": 0.33,
+  "dormant_by_day": true,
+  "wander_speed_mps": 0.7,
+  "investigate_speed_mps": 1.6,
+  "chase_speed_mps": 2.9,
+  "daylight_speed": 0.5,
+  "sight_range_m": 14,
+  "memory_seconds": 8,
+  "attack_damage": 12,
+  "attack_type": "bite",
+  "attack_recover_s": 0.9,
+  "poise": 35,
+  "stagger_seconds": 1.0,
+  "sound_notice": "sfx.infected.spitter_notice",
+  "sound_attack": "sfx.infected.spitter_attack",
+  "sound_hurt": "sfx.infected.spitter_hurt",
+  "sound_death": "sfx.infected.spitter_death",
+  "sound_step": "sfx.infected.spitter_step"
+}

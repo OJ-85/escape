@@ -70,6 +70,15 @@ It sets the layers four times a second, so a feature that wants other music has 
 
 Beds for wind, night, interiors and sewers follow the clock and the reverb zones. A `room` on a map makes a reverb zone. Rain is not wired to the weather yet: `(Services.audio as AudioSystem).ambience.set_bed(&"sfx.ambience.rain", 0.5)`.
 
+## A crash in the engine, and how to avoid it
+
+Godot 4.8 can crash in its mixing thread when a playing sound changes its volume, position or bus, because it frees the old values while that thread may still read them. It is rare in play and more common in tests, which run many short frames on a busy machine. `AudioMixLock` prevents it, so:
+
+- Play sounds through `Services.audio`. Do not add an `AudioStreamPlayer` or `AudioStreamPlayer2D` of your own.
+- Inside `game/audio/`, change the volume of a playing `AudioStreamPlayer` only with `AudioMixLock.set_volume`, and give every `AudioStreamPlayer2D` the physics priority `AudioMixLock.PLAYERS`.
+
+`tools/validate/check_audio_players.py` checks both. A crash of this kind has the mixing thread copying a `StringName`, at offset `0x539cb88` in the 4.8 Linux build.
+
 ## Tuning
 
 `content/tuning/audio.json`: `voices` (limits, distance curve), `occlusion` (losses and how fast they change), `cues`, `ambience`, `ripples` (how long, how far from the player, how wide), and `music` (fade times and how loud each layer is in each phase of the day).
