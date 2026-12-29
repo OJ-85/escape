@@ -1,0 +1,12 @@
+{
+  "points_per_value": 10,
+  "ask": 1.25,
+  "bid": 0.5,
+  "broken_value": 0.25,
+  "restock_hours": 72,
+  "stock": {
+    "columns": 6,
+    "rows": 4
+  },
+  "viral_load_limit": 75
+}

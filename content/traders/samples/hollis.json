@@ -1,0 +1,21 @@
+[{
+  "id": "trader.samples.hollis", "tags": ["sample"], "npc": "npc.samples.hollis", "restock_hours": 48,
+  "wants": [
+    {"item": "item.suppressant", "factor": 1.4},
+    {"tag": "food", "factor": 1.3},
+    {"category": "material", "factor": 1.1},
+    {"item": "item.bottle", "factor": 0}
+  ],
+  "stock": [
+    {"item": "item.bandage", "min": 2, "max": 4},
+    {"item": "item.lockpick", "chance": 0.8, "min": 1, "max": 4},
+    {"item": "item.pistol_rounds", "chance": 0.7, "min": 6, "max": 16},
+    {"item": "item.battery", "chance": 0.6, "min": 1, "max": 3},
+    {"item": "item.firecrackers", "chance": 0.5, "min": 1, "max": 3},
+    {"item": "item.crossbow", "chance": 0.4, "condition": [0.5, 0.9]},
+    {"item": "item.bolts", "chance": 0.6, "min": 2, "max": 6},
+    {"item": "item.first_aid_kit", "chance": 0.5},
+    {"item": "item.uv_strip", "chance": 0.6, "standing": "trusted"},
+    {"item": "item.shotgun", "chance": 0.7, "condition": [0.7, 1.0], "standing": "allied"}
+  ]
+}]
