@@ -26,16 +26,23 @@ static func texture(half_angle: float, edge: float) -> ImageTexture:
 	return _textures[key]
 
 
+## Looks only at pixels that may be lit, and at one half of the picture, because the other half is
+## its mirror image. All of them take 20 ms, which stops the game when somebody lights a torch.
 static func _draw(half_angle: float, edge: float) -> ImageTexture:
 	var pixels: PackedByteArray = PackedByteArray()
 	pixels.resize(TEXTURE_SIZE * TEXTURE_SIZE)
+	pixels.fill(0)
 	var half: float = TEXTURE_SIZE / 2.0
-	var index: int = 0
-	for y: int in TEXTURE_SIZE:
-		for x: int in TEXTURE_SIZE:
-			var offset: Vector2 = Vector2(x + 0.5 - half, y + 0.5 - half) / half
-			pixels[index] = roundi(strength(offset, half_angle, edge) * 255.0)
-			index += 1
+	for y: int in TEXTURE_SIZE >> 1:
+		var down: float = (y + 0.5 - half) / half
+		var right: float = sqrt(1.0 - down * down)
+		var left: float = -right if half_angle >= PI / 2.0 else -down / tan(half_angle)
+		var to: int = mini(ceili(right * half + half) + 1, TEXTURE_SIZE)
+		for x: int in range(maxi(floori(left * half + half) - 1, 0), to):
+			var offset: Vector2 = Vector2((x + 0.5 - half) / half, down)
+			var value: int = roundi(strength(offset, half_angle, edge) * 255.0)
+			pixels[y * TEXTURE_SIZE + x] = value
+			pixels[(TEXTURE_SIZE - 1 - y) * TEXTURE_SIZE + x] = value
 	return ImageTexture.create_from_image(
 		Image.create_from_data(TEXTURE_SIZE, TEXTURE_SIZE, false, Image.FORMAT_L8, pixels)
 	)

@@ -148,3 +148,18 @@ func test_only_the_nearest_lights_cast_shadows() -> void:
 	assert_eq(casting.size(), limit)
 	assert_false(lamps[-1].shadow_enabled, "the furthest lost its shadow")
 	assert_false(shadowless.shadow_enabled)
+
+
+## The picture leaves out what cannot be lit, so it has to agree with the rule everywhere.
+func test_the_picture_of_a_light_is_the_rule() -> void:
+	var half: float = LightShape.TEXTURE_SIZE / 2.0
+	for degrees: float in [10.0, 26.0, 64.0, 170.0, 200.0, 360.0]:
+		var half_angle: float = deg_to_rad(degrees) / 2.0
+		var image: Image = LightShape.texture(half_angle, 0.1).get_image()
+		var wrong: int = 0
+		for y: int in LightShape.TEXTURE_SIZE:
+			for x: int in LightShape.TEXTURE_SIZE:
+				var offset: Vector2 = Vector2(x + 0.5 - half, y + 0.5 - half) / half
+				var value: int = roundi(LightShape.strength(offset, half_angle, 0.1) * 255.0)
+				wrong += 0 if image.get_pixel(x, y).r8 == value else 1
+		assert_eq(wrong, 0, "%d degrees" % roundi(degrees))

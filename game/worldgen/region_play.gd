@@ -8,6 +8,7 @@ const SCENE: String = "res://game/worldgen/region_play.tscn"
 var plan: RegionPlan = null
 var fill: RegionFill = null
 var crowd: RegionCrowd = null
+var stock: RegionStock = RegionStock.new()
 
 
 ## The region that is open, or null in menus, sandboxes and other maps.
@@ -37,7 +38,11 @@ func prepare(report: Callable) -> void:
 	fill = RegionFill.new(plan, Rng.run_seed)
 	await _next(report, 0.4)
 	RegionBuilder.build(fill, self)
-	await _next(report, 0.7)
+	await _next(report, 0.5)
+	var locations: Array[MapLocation] = []
+	locations.assign(find_children("*", "MapLocation", true, false))
+	await stock.fill(get_tree(), plan.def, locations)
+	await _next(report, 0.8)
 	var arrival: Vector2i = -Vector2i.ONE
 	if service.arriving_by != &"":
 		arrival = plan.crossing_cell(service.arriving_by)
