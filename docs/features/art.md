@@ -33,7 +33,7 @@ In `content/tuning/art.json`:
 | `effects` | how many marks and bursts exist at once |
 | `post.grades` | one look per phase of the day, plus `den`. `shadows` and `highlights` are colour factors. |
 
-The settings `setting.video.film_grain` and `setting.video.vignette` scale those two effects.
+The settings `setting.video.film_grain` and `setting.video.vignette` scale those two effects. `setting.video.brightness` lifts or lowers the dark of the finished picture. `UiBrightnessScreen` asks for it once, before the first run.
 
 ## Debug
 

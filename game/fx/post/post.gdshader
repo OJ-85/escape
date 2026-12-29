@@ -2,6 +2,8 @@ shader_type canvas_item;
 render_mode unshaded, blend_disabled;
 // Everything done to the finished picture, in one pass: grade, vignette, hurt pulse, grain.
 
+#include "res://game/fx/post/brightness.gdshaderinc"
+
 uniform sampler2D screen : hint_screen_texture, repeat_disable, filter_nearest;
 uniform float exposure = 1.0;
 uniform float contrast = 1.0;
@@ -36,5 +38,5 @@ void fragment() {
 	vec2 cell = floor(FRAGCOORD.xy / 1.5);
 	float noise = hash(cell + grain_seed * 17.0) + hash(cell * 1.7 + grain_seed * 31.0) - 1.0;
 	colour += noise * grain * (0.25 + smoothstep(0.0, 0.4, light) * 0.75);
-	COLOR = vec4(colour, 1.0);
+	COLOR = vec4(brightened(colour), 1.0);
 }

@@ -21,6 +21,9 @@ func _ready() -> void:
 	var flow: Object = UiRun.flow()
 	if flow != null and flow.has_signal(&"load_failed"):
 		flow.connect(&"load_failed", _on_load_failed)
+		# Only in the real game: sandboxes and pictures of the menu stay as they are.
+		if UiBrightnessScreen.is_due():
+			screen.push(UiBrightnessScreen.new())
 
 
 func _process(_delta: float) -> void:

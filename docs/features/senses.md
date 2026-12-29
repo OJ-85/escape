@@ -15,7 +15,7 @@ What the player can see, how bright the world is, and how lit everything in it i
 | A lamp, fire or UV tube | a `WorldLight` node. Set `radius_m`, `brightness`, `uv`, `cone_degrees`, `flicker`. |
 | A dark room or den | an `InteriorShade` node with `size` and `daylight`. Do not overlap two. On a map, use a `room` marker. |
 | Rain and fog | `LightingSystem.current(tree).set_weather(fog, rain)`, and the signal `weather_changed` |
-| The torch | `TorchLight.of(player)`: `switch(on)`, `available`, and the signal `switched` |
+| The torch | `TorchLight.of(player)`: `switch(on)`, `available`, and the signal `switched`. The arsenal feature decides whether the player has one. `lend()` gives light without an item, for sandboxes and pictures. |
 
 Lights and shades follow the `LevelBody` of the entity they are in, and are on the street without one. A plain `PointLight2D` counts for exposure when it is in the group `light_source`.
 
@@ -43,6 +43,8 @@ Things to know:
 **Lamps.** A `light` marker under the open sky comes on at dusk, one lamp after the other, and goes out in the morning. Inside a `room` marker or below ground it always burns. `MapLight.has_power` is for power cuts.
 
 **Creatures** use `creature.gdshader`, which gives them more light than the ground and a bright edge, so that they stand out in a beam. `CreatureShadows` adds long shadows behind the nearest ones, from the player's torch only.
+
+**Quality.** `setting.video.shadows` sets how many lights cast shadows. On low, their edges are hard, and the shadows of the sun and of creatures are gone. None of it changes what anyone can see. `setting.video.weather` thins rain and ash.
 
 **How bright it is** is checked: `tools/validate/check_senses.py` measures the golden pictures `senses/street_*` against the approved style. If it fails, look at the pictures before you touch its limits.
 
@@ -75,7 +77,7 @@ At most 12 lights cast shadows; the ones furthest from the middle of the screen 
 | Command | Does |
 | --- | --- |
 | `senses [on\|off]` | Shows the numbers. Turns darkness and memory on or off. |
-| `torch` | Switches the player's torch |
+| `torch` | Switches a light that needs no torch or battery |
 | `weather <fog> <rain>` | Sets both, from 0 to 1 |
 | `overlay senses` | Shows the numbers live |
 
