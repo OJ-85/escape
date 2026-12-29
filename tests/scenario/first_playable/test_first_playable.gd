@@ -4,6 +4,7 @@ extends GutTest
 const FOLDER: String = "user://test_first_playable"
 const SLOT: StringName = &"slot_1"
 const RUN_SEED: int = 5
+const FIT_HEALTH: float = 80.0
 
 var _flow: FlowService = null
 var _saves: SaveFiles = null
@@ -24,10 +25,12 @@ func before_each() -> void:
 	GameFlow.force(GameFlow.State.MENU)
 	_bot = Bot.new(get_tree())
 	await _flow.new_game(SLOT, RUN_SEED)
+	_set_background_navigation(false)
 
 
 func after_each() -> void:
 	Bot.let_go()
+	_set_background_navigation(true)
 	_flow.autosave.stop()
 	var opened: Node = get_tree().current_scene
 	if opened != null:
@@ -38,6 +41,16 @@ func after_each() -> void:
 	_saves.reset()
 	_saves.folder = _usual_folder
 	GameClock.reset()
+
+
+## The engine rebuilds navigation on other threads in real time, while headless frames take
+## almost none. Then infected find their way a little earlier or later in every run, and no two
+## fights are the same.
+func _set_background_navigation(is_on: bool) -> void:
+	var map: RID = get_tree().root.world_2d.navigation_map
+	NavigationServer2D.map_set_use_async_iterations(map, is_on)
+	for region: RID in NavigationServer2D.map_get_regions(map):
+		NavigationServer2D.region_set_use_async_iterations(region, is_on)
 
 
 func _empty_folder() -> void:
@@ -72,9 +85,19 @@ func _locked_door(key: String) -> MapDoor:
 	return null
 
 
+## Goes to a thing and uses it, and turns to fight what comes after the player on the way.
+func _reach(thing: Node2D) -> bool:
+	for _leg: int in 40:
+		if not await _clear_hunters():
+			return false
+		if await _bot.use(thing, 1.5):
+			return true
+	return false
+
+
 ## Goes to a container, searches it, takes everything and closes the screen again.
 func _loot(loot: String) -> bool:
-	if not await _bot.use(_container(loot), 60.0):
+	if not await _reach(_container(loot)):
 		return false
 	var screen: InventoryScreen = (
 		get_tree().get_first_node_in_group(InventoryScreen.GROUP) as InventoryScreen
@@ -87,14 +110,23 @@ func _loot(loot: String) -> bool:
 
 ## Fights whatever hunts the player, heals, and reports whether the player is still alive.
 func _clear_hunters(reach_m: float = 9.0) -> bool:
+	await _heal()
 	for _round: int in 12:
 		var enemy: Infected = _nearest(reach_m)
 		if enemy == null:
 			break
 		await _bot.fight(enemy, 25.0)
-		if CombatWounds.of(_bot.player).has(CombatWounds.BLEEDING) or _health() < 60.0:
-			await _bot.press(&"quick_heal")
+		await _heal()
 	return _health() > 0.0
+
+
+## Uses medicine until the player is fit for the next fight, or there is none left.
+func _heal() -> void:
+	for _dose: int in 4:
+		var bleeds: bool = CombatWounds.of(_bot.player).has(CombatWounds.BLEEDING)
+		if _health() <= 0.0 or (_health() >= FIT_HEALTH and not bleeds):
+			return
+		await _bot.press(&"quick_heal")
 
 
 func _nearest(reach_m: float) -> Infected:
@@ -129,7 +161,7 @@ func test_the_whole_room_from_start_to_finish() -> void:
 			assert_true(await _clear_hunters(), "alive on the way to the %s" % goal)
 			var door: MapDoor = _locked_door("item.shop_key")
 			if goal == "office" and door.is_locked:
-				await _bot.use(door, 30.0)
+				await _reach(door)
 			arrived = await _loot(goal)
 			if arrived:
 				break
@@ -138,9 +170,11 @@ func test_the_whole_room_from_start_to_finish() -> void:
 
 	watch_signals(Events.progress)
 	for _attempt: int in 6:
-		await _clear_hunters()
+		if not await _clear_hunters():
+			fail_test("died on the way to the gate")
+			return
 		if _locked_door("item.gate_key").is_locked:
-			await _bot.use(_locked_door("item.gate_key"), 40.0)
+			await _reach(_locked_door("item.gate_key"))
 		else:
 			await _bot.go_to(_cell(46, 15), 8.0, 30.0)
 		if GameFlow.state == GameFlow.State.ENDING:
