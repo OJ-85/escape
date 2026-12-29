@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "circuit_live",
+      "script": "res://game/hazards/industrial/industrial_rules.gd",
+      "params": {
+        "fields": {
+          "location": "location",
+          "circuit": "string"
+        }
+      }
+    }
+  ]
+}
