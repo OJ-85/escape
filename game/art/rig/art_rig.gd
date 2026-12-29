@@ -4,10 +4,13 @@ extends Node2D
 ## reads how the entity moves by itself. See docs/style/rigs.md.
 
 const TORSO: StringName = &"torso"
+const LIT: Shader = preload("res://game/fx/lighting/creature.gdshader")
 
 ## The tuning values, looked up once per frame for all rigs together.
 static var _numbers: Dictionary[StringName, float] = {}
 static var _numbers_frame: int = -1
+## One for all rigs, so that they are still drawn together.
+static var _lit: ShaderMaterial = null
 
 @export var rig_id: StringName = &""
 ## What `show_state(index)` plays, for callers that only know a state number.
@@ -48,6 +51,7 @@ func _ready() -> void:
 		set_process(false)
 		return
 	_build()
+	_light_up()
 	LevelBody.follow(self, _apply_level)
 	advance(0.0)
 
@@ -130,6 +134,7 @@ func hold(hand: StringName, sprite_id: StringName) -> void:
 		return
 	var sprite: Sprite2D = Assets.sprite(sprite_id)
 	sprite.light_mask = _shadow.light_mask
+	sprite.material = _lit
 	_arms[hand].hand.add_child(sprite)
 	_held[hand] = sprite
 
@@ -288,6 +293,18 @@ func _apply_pose() -> void:
 			torso = Transform2D(offset.z, node.position)
 	for arm: StringName in _arms:
 		_arms[arm].reach(torso, _pose[def.targets[arm]])
+
+
+func _light_up() -> void:
+	if _lit == null:
+		_lit = ShaderMaterial.new()
+		_lit.shader = LIT
+		var tuning: TuningTable = Content.tuning(&"senses")
+		_lit.set_shader_parameter(&"lift", tuning.number("creatures.lift"))
+		_lit.set_shader_parameter(&"rim", tuning.number("creatures.rim"))
+	for sprite: Node in find_children("*", "Sprite2D", true, false):
+		if sprite != _shadow:
+			(sprite as Sprite2D).material = _lit
 
 
 func _apply_level(level: Layers.Level) -> void:

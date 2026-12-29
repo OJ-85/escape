@@ -3,6 +3,9 @@ shader_type canvas_item;
 
 #include "res://game/fx/weather/weather_common.gdshaderinc"
 
+// How much brighter lamps and torches make the air than the ground.
+uniform float glow = 1.0;
+
 varying vec2 world;
 
 void vertex() {
@@ -74,4 +77,9 @@ void fragment() {
 		air = over(air, vec3(0.72, 0.79, 0.84), min(landing, 1.0) * 0.42 * outside);
 	}
 	COLOR = air;
+}
+
+void light() {
+	float share = LIGHT_IS_DIRECTIONAL ? 1.0 : glow;
+	LIGHT = vec4(COLOR.rgb * LIGHT_COLOR.rgb * LIGHT_ENERGY * share, LIGHT_COLOR.a * COLOR.a);
 }
