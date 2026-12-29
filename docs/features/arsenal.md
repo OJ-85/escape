@@ -23,6 +23,26 @@ A unit test holds the balance: each tier does more damage per second than the on
 
 60 perks, two for each of ten levels in three trees, and 9 mutations, three for each state. The 48 and 6 of this feature are in `content/perks/arsenal.json` and `content/mutations/`. How they work is in [progression.md](progression.md) and [viral.md](viral.md).
 
+## Gear
+
+15 tools: torch, lockpick, grapple line, respirator, padded jacket, and ten of this feature in `content/items/arsenal_gear.json`. Fittings of the hideout are not counted. An item that is worn can have:
+
+- **`worn_effects`**: the same names and rules as the `effects` of perks.
+- **`worn_tuning`**: factors on tuning values, as in the `tuning` of perks.
+- **`lamp`**, for the light slot: factors on the player's torch, `uv`, `color`, and `seconds` of battery. Without a lamp the player has the plain torch.
+
+`ArsenalEffects`, on the player, adds them up and hands them to `SkillBody` and `RunRules`. The battery fills up while the lamp is off (`lamp.refill_per_second`).
+
+## Supplies
+
+20 consumables, blueprints not counted. One that works for a while is an entry of `buffs` in `content/tuning/arsenal.json`, with `effects` and `tuning` like a perk, and an entry of the `item_effects` slot with the script `arsenal_buff_effect.gd`. The `amount` on the item is how many seconds it lasts. A second dose is refused until half of the first is over. The HUD lists what is at work, and a save keeps it.
+
+## Recipes and finds
+
+70 recipes, which is what the plan calls blueprints. 16 of the 24 melee weapons and all 12 mods can be made. Five new items teach the better ones: bladesmith, heavy tools, gunsmith, field medicine and armour. All of it is in the shared loot tables or can be made, which a unit test checks. Most weapons share a roll with others through `or`, see [loot.md](loot.md).
+
+Sandbox: `arsenal/arsenal`, a yard at night with all gear and supplies.
+
 ## Pictures
 
 `tools/artgen/artgen/generators/arsenal_*.py`. The icons are `icon.arsenal.<name>`.
