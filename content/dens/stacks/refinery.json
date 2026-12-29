@@ -1,0 +1,9 @@
+{
+  "id": "den.stacks.refinery",
+  "name_key": "dens.stacks.refinery",
+  "shell": "location.stacks.refinery",
+  "map": "den_refinery",
+  "enter_key": "dens.stacks.refinery.enter",
+  "air_points_per_second": 0.12,
+  "boss": "enemy.foreman"
+}

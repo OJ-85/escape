@@ -21,11 +21,12 @@ from sounds import ONE_SHOTS as FIRST_ONE_SHOTS
 from sounds_actions import MORE_ACTIONS
 from sounds_coldwater import COLDWATER, COLDWATER_LOOPS
 from sounds_military import MILITARY, MILITARY_LOOPS
+from sounds_foreman import FOREMAN
 from sounds_people import MORE_PEOPLE, MORE_PEOPLE_LOOPS
 from sounds_places import MORE_PLACES, MORE_PLACES_LOOPS
 from synth import RATE, unit
 
-ONE_SHOTS = {**FIRST_ONE_SHOTS, **MORE_PEOPLE, **MORE_ACTIONS, **MORE_PLACES, **COLDWATER, **MILITARY}
+ONE_SHOTS = {**FIRST_ONE_SHOTS, **MORE_PEOPLE, **MORE_ACTIONS, **MORE_PLACES, **COLDWATER, **FOREMAN, **MILITARY}
 LOOPS = {**FIRST_LOOPS, **MORE_PEOPLE_LOOPS, **MORE_PLACES_LOOPS, **COLDWATER_LOOPS, **MILITARY_LOOPS}
 
 ROOT = Path(__file__).resolve().parents[2]

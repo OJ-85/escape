@@ -1,0 +1,132 @@
+// A truck stop on the port road, with a diner, a till and pumps.
+@location location.stacks.truck_stop
+@name stacks.place.truck_stop
+@size 42 38
+@tags shop fuel
+
+@legend
+a tile asset=tile.world.asphalt
+b prop asset=sprite.world.oil_stain angle=130
+c prop asset=sprite.world.trash_bag
+d tile asset=tile.world.wall_brick physics=solid
+e room size=24x11 daylight=0.4
+f tile asset=tile.world.floor_lino
+g prop asset=sprite.world.sink physics=low
+h container kind=fridge loot=loot.common.shop
+i container kind=shelf loot=loot.common.shop
+j tile asset=tile.world.floor_lino physics=low
+k prop asset=sprite.world.gondola physics=low
+l spawn enemy=enemy.husk state=dormant
+m prop asset=sprite.world.papers angle=40
+n prop asset=sprite.world.papers angle=200
+o prop asset=sprite.world.tyre angle=40
+p prop asset=sprite.world.papers angle=130
+q link to=roof kind=pipe
+r prop asset=sprite.world.tyre angle=200
+s prop asset=sprite.world.checkout physics=low angle=90
+t tile asset=tile.world.asphalt physics=solid
+u prop asset=sprite.world.table_kitchen physics=low
+v light colour=#ffb366 radius_m=6
+w light colour=#cfe0ff radius_m=6 flicker=0.4
+x prop asset=sprite.stacks.container_blue physics=solid angle=90
+y container kind=shelf loot=loot.common.kitchen
+z prop asset=sprite.world.counter physics=low angle=180
+A prop asset=sprite.world.vending_machine physics=low angle=180
+B prop asset=sprite.world.puddle angle=130
+C container kind=trash loot=loot.common.trash
+D prop asset=sprite.world.skid
+F prop asset=sprite.world.lamp_post physics=low
+G prop asset=sprite.world.rubble angle=130
+H prop asset=sprite.world.oil_stain angle=40
+I tile asset=tile.world.asphalt physics=low
+J prop asset=sprite.millrace.pump physics=low
+K spawn enemy=enemy.sprinter state=dormant
+L light colour=#ffb366 radius_m=8
+M container kind=crate loot=loot.common.car
+N prop asset=sprite.world.van physics=low angle=176
+O prop asset=sprite.world.pickup physics=low
+P prop asset=sprite.world.puddle angle=40
+Q prop asset=sprite.world.puddle
+R prop asset=sprite.world.rubble angle=310
+S link to=street kind=pipe
+T container kind=crate loot=loot.stacks.roof_cache
+
+@level street
+aaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaadddddd=dddddddddddddddddddaaaaaaaaaaaa
+aaaadeffffffgffhff#iffffjjkjfdaaaaaaaaaaaa
+aaaadfffflffffmfff#ffffffffffdnoaapaaaaaaa
+aaaadfffffffffffff#fffffffffjdqaaaaaaaaaar
+aaaadfffffffffffff#ffffflfffsdaaaaaaaaaaaa
+aaaadfffffffffffff#fffffffffjdaaaaatttaaaa
+aaaadfffjujfvfffff#fffffwffffdaaaaatttaaaa
+aaaadfffffffffffff+ffffffffffdaaaaatttaaaa
+aaaadfbffffffjujff#ffffffffff+aaaaatxtaaaa
+aaaadyffffffffffff#ffffffffffdaaaaatttaaaa
+aaaadfffffffffffff#ffffffffffdaaaaatttaaaa
+aaaadffffffffffjzj#hffffffAffdaaaaatttaaaa
+aaaaddd=dd+dd=dd=dddddd+dd=dddaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaBaaaaaCaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaDaaaaaaaaaaaaaalaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaFaaaaaaaaaaGaaaaaaaaaaaaaaaaaaaaaaaFaaa
+aaaaaaaaaaaaaaaaaaaaaaaHaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaIIJIIaKaaaIIJIIaaaaaaaaaaaLaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaMaaaaaaE
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaIIIIIIIaaaaaaaa
+aaaaaaaaaaIIIIIaaaaaaaaaaaaIIINIIIaaaaaaaa
+aaaaaaaaaaIIOIIaaaaaaaaaaaaIIIIIIIaaaaaaaa
+aaaaaaaaaaIIIIIaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaPaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaQaaaaaaaaaaaaaaaaaaaaaaGa
+aaaaaaRaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,__________________________,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,_.........................S,,,,,,,,,,,
+,,,,_...T...................._,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,_........................_,,,,,,,,,,,,
+,,,,__________________________,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

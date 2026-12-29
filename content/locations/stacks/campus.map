@@ -1,0 +1,186 @@
+// The Ostrander campus: the archive to the west, the laboratory to the east, and a dead garden between them.
+// It is quiet. The generator behind the laboratory feeds two circuits: light, the cold room, or the water on the floor.
+@location location.stacks.campus
+@name stacks.place.campus
+@size 93 42
+@tags landmark science
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.concrete
+c prop asset=sprite.world.oil_stain angle=130
+d prop asset=sprite.world.tyre angle=40
+e prop asset=sprite.world.trash_bag angle=130
+f prop asset=sprite.world.body_bag angle=10
+g tile asset=tile.world.wall_plaster physics=solid
+h room size=31x26 daylight=0.18
+i tile asset=tile.world.floor_clinic
+j container kind=fridge loot=loot.stacks.lab_fridge
+k room size=31x25 daylight=0.18
+l tile asset=tile.world.floor_carpet
+m prop asset=sprite.world.television physics=low
+n tile asset=tile.world.floor_carpet physics=low
+o prop asset=sprite.world.bookcase physics=low
+p prop asset=sprite.world.sofa physics=low
+q prop asset=sprite.stacks.cryo_tank physics=low
+r spawn enemy=enemy.sprinter state=dormant
+s marker id=stacks.campus.lab use=main.use.lab hold=3
+t container kind=safe loot=loot.stacks.director
+u prop asset=sprite.world.tree_dead physics=low angle=200
+v tile asset=tile.world.floor_clinic physics=low
+w prop asset=sprite.stacks.lab_bench physics=low
+x marker id=stacks.campus.samples use=stacks.use.samples hold=2
+y prop asset=sprite.world.papers
+z light colour=#ffb366 radius_m=5 flicker=0.3
+A link to=roof kind=pipe
+B prop asset=sprite.world.papers angle=130
+C prop asset=sprite.world.puddle angle=200
+D power_lamp circuit=cold radius_m=6 colour=#cfe8ff
+F prop asset=sprite.world.desk physics=low angle=90
+G prop asset=sprite.world.medical_cart physics=low angle=90
+H link to=roof kind=ladder
+I prop asset=sprite.world.oil_stain angle=200
+J prop asset=sprite.world.tree_dead physics=low angle=160
+K prop asset=sprite.stacks.lab_bench physics=low angle=180
+L marker id=stacks.campus.archive use=main.use.archive hold=3
+M tile asset=tile.world.concrete physics=low
+N prop asset=sprite.world.bench physics=low
+O container kind=shelf loot=loot.common.pharmacy
+P spawn enemy=enemy.crawler state=dormant
+Q prop asset=sprite.world.hospital_bed physics=low angle=90
+R light colour=#cfe0ff radius_m=5 flicker=0.6
+S prop asset=sprite.world.rubble angle=40
+T live_floor circuit=water size=7x3
+U prop asset=sprite.world.trash_bag angle=200
+V power_lamp circuit=light radius_m=8
+W prop asset=sprite.world.filing_cabinets physics=low
+X prop asset=sprite.stacks.server_rack physics=low angle=90
+Y container kind=locker loot=loot.common.office
+Z spawn enemy=enemy.lurker state=dormant
+0 prop asset=sprite.world.medical_cart physics=low angle=180
+1 prop asset=sprite.world.office_chair physics=low
+2 container kind=shelf loot=loot.common.electronics
+3 prop asset=sprite.world.toilet physics=low
+4 container kind=trash loot=loot.common.trash
+5 prop asset=sprite.world.body_bag angle=80
+6 spawn enemy=enemy.husk state=dormant
+7 prop asset=sprite.world.tree_dead physics=low angle=240
+8 prop asset=sprite.world.rubble
+9 light colour=#cfe0ff radius_m=6 flicker=0.5
+^ container kind=shelf loot=loot.common.office
+? prop asset=sprite.world.skid angle=130
+& prop asset=sprite.world.bookcase physics=low angle=180
+* prop asset=sprite.world.desk physics=low angle=180
+: prop asset=sprite.world.filing_cabinets physics=low angle=180
+; prop asset=sprite.world.vending_machine physics=low angle=180
+< container kind=locker loot=loot.common.pharmacy
+> prop asset=sprite.world.locker_row physics=low angle=180
+( prop asset=sprite.world.rubble angle=130
+) power_switch circuit=light
+! power_switch circuit=cold
+$ power_switch circuit=water on=yes
+Α prop asset=sprite.world.lamp_post physics=low
+Β prop asset=sprite.world.puddle angle=130
+Γ prop asset=sprite.world.bush physics=veil
+Δ prop asset=sprite.world.puddle angle=310
+Ε prop asset=sprite.world.generator physics=low
+Ζ tile asset=tile.world.grass physics=low
+Η light colour=#ffb366 radius_m=8
+Θ prop asset=sprite.world.skid angle=310
+Ι prop asset=sprite.world.van physics=low angle=4
+Κ prop asset=sprite.world.car_burnt physics=low angle=10
+Λ prop asset=sprite.world.oil_stain
+Μ prop asset=sprite.world.tyre
+Ν container kind=crate loot=loot.stacks.roof_cache
+Ξ prop asset=sprite.world.roof_vent physics=low
+Ο link to=street kind=pipe
+Π link to=street kind=ladder
+Ρ prop asset=sprite.world.air_conditioner physics=low
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbcEbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbaaaaadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaabbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbfbbbbbbbaaaaaggggg=gggg=ggggggggggg=ggggg=ggggaaaa
+aaaagggggg=ggggg=ggggg=ggggg=ggggggggaaaabbbbbbbbbbaaaaaghiiiiiiiiiiiiii#jiiiiiiiiiiiiiigaaaa
+aaaagkllllllllllllll#mlnonllllnpnlllgaaaabbbbbbbbbbaaaaagiiiiiiiiiiiiiii#iiqiiqiiqiiqiiigaaaa
+aaaaglllllllllllllll#lllllllllllllllgaaarbbbbbbbbbbaaaaagiiiiiisiiiiiiii#iiiiiiiiiiiiiiigaaaa
+aaaagllnonllnonlllll#tllllllllllllllgaaaabbbbbubbbbaaaaagiivwviiivwviiii#iiiiiiiiiiiiiiigaaaa
+aaaaglllllllllllllll#lllllllllllllllgaaaabbbbbbbbbbaaaaagiiiiiiiiiiiiiii#iiiiiiiiiiiixiigaaaa
+aaaaglllllllllllllll#llllllyzlllllllgAaaabbbbbbbbbbaaaaa=iiiiiBiiiiiiiii+iiiiiiiiiiiiiiigaaaa
+aaaagllnonllnonlllll+lClllllllllllln=aaaabbbbbbbbbbaaaaagiivwviiivwviiii#iiiiiiiDiiiiiiigaaaa
+aaaaglllllllllllllll#llllllllllllllFgaaaabbbbbbbbbbaaaaagiiiiiiiiiiiiiii#iiiiiiiiiiiiiiGgHaaa
+aaaaglllllllllllllll#IlllllllllllllngaaaabbbJbbbbbbaaaaagiiiiiiiiiiiiiii#iiivKviiiiiiiiigaaaa
+aaaagllnonllnonlllll#####+##########gaaaabbbbbbbbbbaaaaag#####+##################+######gaaaa
+aaaaglllllllllllllll#lllllllllllllllgaaaabbbbbbbbbbaaaaagiiiiiiiiiiiiiiiiiiiii#iiiiiiiivgaaaa
+aaaagllLllllllllllll#lllllllllllllllgaaaabbbbbbbMNMaaaaagiiiiiiiiiiiiiiiiiiiii#OiiiiiPiQgaaaa
+aaaaglllllllllllRlll#llllllllSllllllgaaaabbbbbbbbbbaaaaagiiiiiTiiiiiiiiiiiiiii#iiiiiiiivgaaaa
+aaaag######+#########lllllllllllllllgbbbbbbbbbbbbbbbbbbUgiiiViiiiiiiiiiiiiViii#iiiiiiiiigaaaa
+aaaaglllllllllllnWnl#lllllllllllllll+bbbbbbbbbbbbbbbbbbb+iiiiiiiiiiiiiiiiiiiii+iiiiiiiiXgaaaa
+aaaagYllllllllllllll#lllllllllllllllgbbbbbbbbbbbbbbbbbbbgiiiiiiiiiiiiiiiiiiiii#iiiiiiiiigaaaa
+aaaagllllllllllllZll#lllllllllllllllgaaaabbbbbbbbbbaaaaagiiiiiiiiiiiiiiiiiiiii#iiiiiiiiigaaaa
+aaaaglllllllllllllll#lllllllllllllllgaaaabMNMbbbbbbaaaaagiiiiiiiiiiiiiiiiiiiii#iiiiiiii0gaaaa
+aaaaglllllllllllllll#lllllllllllllllgaaaabbbbbbbbbbaaaaag######+##################+#####gaaaa
+aaaaglllllllllllllll###########+####gaaaabbbbbbbbbbaaaaag1iiiiiiiiii2iiiiiiiiiiiiiiiiiiigaaaa
+aaaa+lllllllllllllll#ll3llnpnllllll4=aaaabbb5bbbbbbaaaaagiiiiiiiiiiii6iii6iiiiiiiiiiiiiigaaaa
+aaaaglllll6lllllllll+lllllllllllllllgaaaabbbbbbb7bbaaIaa=iiiiiiiiiiiiiiiiiiiiiiiiiiiiii8+aaaa
+aaaaglllllllllllllll#lllllllllllllllgaaaabbbbbbbbbbaaaaagiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiigaaaa
+aaaaglllllllllllllll#lllllll9lllll6lgaaaabbbbbbbbbbaaaaagiiiiiiiiiiiiiViiiiiiiiiiiiiiiiigaaaa
+aaaag^llllllllllllll#lllllllllllllllgaaaabbbbbbbbbbaaaaagiiiiiiiiiiii?iiiiiiiiiiiiiiiiiigaaaa
+aaaagln&nn*nllllln:n#llll;llllllllllgaaaabb6bbubbbbaaaaagivKviiiiiiii<iiiiiiiYiiv>vv*viigaaaa
+aaaagggg=ggggg+ggggggg=ggggg=ggggggggaaaabbbbbbbbbbaaaaaggggg=gggg=ggggg+ggggggggggggggggaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaa(aaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)a!a$aaaaaaaa
+bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+EbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbΑbbbbbbbbbbΑbbbbbbbbbbbbbbbbbbΒbbbbbbbbbbbbbbbbbbbbE
+bbbbbbbbbbbBbbbbbbbbbbbbbΓbbbbbbbbbbbbbbbbΔbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbΕbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaΖΖΖΖΖaaaaaaaaaaaaaaaaaaΗbbbbbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaΘaaaaaaaaaaaaaaa
+aaaaaaaΓaaaaaaaaaaΖΖΙΖΖaaaaaaaaaaaaaaaaaabbbbbbbbbbaaaaaaaaaaaΖΖΖΖΖaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaΖΖΖΖΖaaaaaaaaaaaaaaaaaabbbbbbbbbbaaaaaaaaaaaΖΖΚΖΖaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbΛΜbaaaaaaaaaaaΖΖΖΖΖaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbEbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_________________________________,,,,
+,,,,_________________________________,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_...Ν..........................._,,,,,,,,,,,,,,,,,,,_.......................Ξ......._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_................................Ο,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_................................Π,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_...Ρ..........................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_..............................._,,,,,,,,,,,,,,,,,,,_..............................._,,,,
+,,,,_________________________________,,,,,,,,,,,,,,,,,,,_________________________________,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

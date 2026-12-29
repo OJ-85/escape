@@ -1,0 +1,8 @@
+{
+  "id": "den.stacks.cold_store",
+  "name_key": "dens.stacks.cold_store",
+  "shell": "location.stacks.cold_store",
+  "map": "den_cold_store",
+  "enter_key": "dens.stacks.cold_store.enter",
+  "air_points_per_second": 0.15
+}

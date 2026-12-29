@@ -1,0 +1,81 @@
+// The belt tunnel under the grain silos. Dust hangs in it as thick as gas: one shot is enough.
+// The wheel by the stairs shuts the feed, and the dust settles.
+@location location.stacks.den_grain_silos
+@name dens.stacks.grain_silos
+@size 46 22
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.floor_grate
+c den_growth
+d spawn enemy=enemy.husk state=dormant
+e container kind=crate loot=loot.stacks.den
+f breaker circuit=pits
+g den_lamp circuit=pits radius_m=5
+h container kind=crate loot=loot.common.workshop
+i spawn enemy=enemy.crawler state=dormant
+j gas_valve line=dust open=yes
+k den_lamp circuit=belt radius_m=6
+l link to=street kind=stairs
+m prop asset=sprite.world.den_threads_thin
+n spawn enemy=enemy.bloater state=dormant
+o gas_leak line=dust radius_m=3
+p breaker circuit=belt
+q tile asset=tile.world.floor_grate physics=low
+r prop asset=sprite.stacks.conveyor physics=low
+s prop asset=sprite.world.den_cocoon physics=low angle=30
+t spawn enemy=enemy.lurker state=dormant
+u prop asset=sprite.world.den_cocoon physics=low angle=120
+v container kind=crate loot=loot.common.hunting
+w prop asset=sprite.world.den_threads
+x den_heart
+y link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaabcbbbbaaabbbbdbaaacbbbbbaaaebbbbbaa
+aaaaaaaaaaabbbbdbaaabbbbbbaaabbbbdbaaabbfbbbaa
+aaaaaaaaaaabbbbbbaaabbbbbbaaabbbbbbaaabbbbbbaa
+aaaaaaaaaaabbgbbbaaabbgbbbaaabbgbbbaaabbbbbbaa
+aaaaaaaaaaahbbbbbaaabibbbbaaabbbbbbaaabbbbbdaa
+aaaaaaaaaaabbbbbbaaabbbbbbaaabbbbbbaaabbbbbbaa
+aaaaaaaaaaaaa+aaaaaaaa+aaaaaaaa+aaaaaaaa+aaaaa
+abbbbjbaaaaaabaaaaaaaabaaaaaaaabaaaaaaaabaaaaa
+abbbbbbaabbbkbbbbbbbbbbbbdkbbbbbbbbbbbbbkbbbba
+ablbbbb+bbbbbbbbdbbbbbbbbbbbmbbbbbnbbbbbbbbbba
+abbbbbbaabbbbbobbbbbbbbobbbbbbbbobbbbbbbbbdbba
+apbbbbbaabbbbbbbqqrqbbbbbqqrqbbbbbqqrqbbbbbbba
+abbbbbbaaaaaaabaaaaaaaabaaaaaaaabaaaaaaaabaaaa
+aaaaaaaaaaaaaa+aaaaaaaa+aaaaaaaa+aaaaaaaa+aaaa
+aaaaaaaaaaabbbbbbaaabbbbbbaaabbbbbbaaabbbbbbaa
+aaaaaaaaaaabbbbbbaaabbbbbbaaabdbbbbaaabbbbbsaa
+aaaaaaaaaaabbbbbdaaabbbbbbaaabbbbbbaaabbbbbbaa
+aaaaaaaaaaabbbbbbaaabdbbbbaaabbbbbbaaabbbgbbaa
+aaaaaaaaaaabtbbbbaaabbbbebaaabbbbbiaaabbbbbbaa
+aaaaaaaaaaabbbbbbaaaubbbbcaaavbbbbbaaabwbbxbaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,yE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

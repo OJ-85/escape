@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/region_art/sandbox/region_art_sheet.gd" id="1"]
+
+[node name="Sheet" type="Node2D"]
+script = ExtResource("1")
+assets = Array[StringName]([&"sprite.brennock.water_tank", &"sprite.brennock.billboard", &"sprite.brennock.skylight_broken", &"sprite.brennock.weak_roof", &"sprite.brennock.uv_flood", &"sprite.brennock.uv_flood_on", &"sprite.brennock.marquee", &"sprite.brennock.market_stall", &"sprite.brennock.gurney", &"sprite.stacks.crane_cab", &"sprite.stacks.gantry_stairs", &"sprite.stacks.market_awning", &"sprite.stacks.fish_crate", &"sprite.stacks.fuel_hose", &"sprite.stacks.control_desk", &"sprite.stacks.rail_switch", &"sprite.stacks.net_pile", &"sprite.buffer.watchtower", &"sprite.buffer.barrier", &"sprite.buffer.guard_booth", &"sprite.coldwater.altar", &"sprite.coldwater.vat", &"sprite.coldwater.pit_prop", &"sprite.coldwater.ore_chute", &"sprite.coldwater.clothes_line", &"sprite.coldwater.tyre_swing"])
+rigs = Array[PackedScene]([])
+row_m = 28.0
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(460, 155)
+zoom = Vector2(1.0, 1.0)

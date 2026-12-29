@@ -1,0 +1,122 @@
+// The fish market. It smelled before, too.
+@location location.stacks.fish_market
+@name stacks.place.fish_market
+@size 40 36
+@tags shop port
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.skid angle=310
+c prop asset=sprite.world.tyre angle=40
+d prop asset=sprite.world.oil_stain
+e prop asset=sprite.world.oil_stain angle=200
+f tile asset=tile.world.wall_wood physics=solid
+g room size=28x16 daylight=0.4
+h tile asset=tile.world.floor_clinic
+i prop asset=sprite.world.rubble angle=310
+j container kind=crate loot=loot.common.shop
+k tile asset=tile.world.floor_clinic physics=low
+l prop asset=sprite.world.counter physics=low
+m spawn enemy=enemy.bloater state=dormant
+n light colour=#cfe0ff radius_m=6 flicker=0.5
+o container kind=fridge loot=loot.common.kitchen
+p prop asset=sprite.world.puddle angle=40
+q light colour=#cfe0ff radius_m=5 flicker=0.4
+r prop asset=sprite.world.rubble angle=200
+s spawn enemy=enemy.husk state=dormant
+t prop asset=sprite.world.papers angle=130
+u container kind=fridge loot=loot.common.shop
+v link to=roof kind=pipe
+w light colour=#cfe0ff radius_m=6 flicker=0.4
+x prop asset=sprite.world.sink physics=low angle=270
+y prop asset=sprite.world.barrel_blue physics=low angle=270
+z prop asset=sprite.world.barrel_blue physics=low angle=180
+A container kind=locker loot=loot.common.garage
+B prop asset=sprite.world.trash_bag angle=130
+C prop asset=sprite.world.papers angle=40
+D prop asset=sprite.world.puddle angle=310
+F container kind=trash loot=loot.common.trash
+G prop asset=sprite.world.pallet_boxes physics=low
+H prop asset=sprite.world.lamp_post physics=low
+I tile asset=tile.world.concrete physics=low
+J prop asset=sprite.world.van physics=low angle=178
+K light colour=#ffb366 radius_m=8
+L container kind=crate loot=loot.stacks.roof_cache
+M prop asset=sprite.world.skylight physics=low
+N link to=street kind=pipe
+
+@level street
+aaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaadaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaa
+aaaaaffffff=fffffff+fffffff=fffffffaaaaa
+aaaaafghhhhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
+aaaaafhhhhhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
+aaaaafhhhhhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
+aaaaafhhhhhhhhhhhhhhhhhhhhhi#hhhhhfaaaaa
+aaaaafjhhklkhhhhklkhhhhklkhh#hhhhhfaaaaa
+aaaaafhhhhhhhhhhhhhhhhhhhhhh#hhhmhfaaaaa
+aaaaafhhhhhhhhnhhhhhhhhhhhho#hhhhh=aaaaa
+aaapa+hhhhhhhhhhhhhhhhhhhhhh#hhqhhfaaara
+aaaaafhhhhhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
+aaaaafhhhklkhhhhklkhhhhklkhh+hhhhhfaaaaa
+aaaaafhhshhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
+aaaaafhhhhhhhshhhhhhhhhhhhhh#hhthufvaaaa
+aaaaafhhhhhhhhhhhhhhhhwhhhhh#hhhhhfaaaaa
+aaaaafhhhhhhhhhhhhhhhhhhhhhh#xhhhhfaaaaa
+aaaaafhhhhhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
+aaaaafyhhhhhhhhhhhhzhhhhhhhh#hohhAfaaaaa
+aaaaaffff=ffff+ffff=ffff+fffff=ffffaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaaaaaaaaBaaaaaaaaaaCaaaDFaGaaaHaaaaa
+aaaaaaaaaIIIIIIIaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaIIIJIIIaaaaaaaaaaaaaaaaaaKaaaaa
+aaaaaaaaaIIIIIIIaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,______________________________,,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_...L........................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_..............M............._,,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_.............................N,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,_............................_,,,,,
+,,,,,______________________________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
