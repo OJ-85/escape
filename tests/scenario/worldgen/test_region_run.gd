@@ -206,3 +206,36 @@ func test_a_killed_infected_stays_dead_and_a_live_one_stays_alive() -> void:
 	crowd = _play().crowd
 	assert_eq(crowd.population.total(0) + crowd.population.total(1), before - 1)
 	assert_eq(crowd.live_count(), live)
+
+
+## An update redraws the town while a run is saved in it.
+func test_a_saved_run_moves_to_a_new_layout() -> void:
+	var def: RegionDef = RegionDef.find(TOWN)
+	var place: RegionPlace = _play().plan.places[3]
+	var id: StringName = place.location_id
+	var spot: Vector2i = place.info().exits[0]
+	_play().player.call(&"place", _play().plan.cell_to_world(place.cell + spot), 1)
+	await _bot.frames(5)
+	await _flow.open_menu()
+	def.layout = 2
+	var usual: Array[Dictionary] = def.landmarks.duplicate(true)
+	for landmark: Dictionary in def.landmarks:
+		landmark.erase("zone")
+	def.landmarks.reverse()
+	watch_signals(Events.ui)
+	var events: RegionEvents = Events.domain(&"regions") as RegionEvents
+	watch_signals(events)
+	await _flow.continue_game()
+	assert_true(_is_playing_in(TOWN))
+	assert_signal_emitted_with_parameters(Events.ui, "toast_requested", [&"worldgen.moved", {}])
+	var now: RegionPlace = _play().plan.place(id)
+	if now != null:
+		assert_eq(_cell_of_player() - now.cell, spot, "at the same door")
+	assert_true(_play().fill.is_walkable(_cell_of_player()))
+	var layout: Dictionary = _play().plan.to_dict()
+	await _flow.open_menu()
+	await _flow.continue_game()
+	assert_eq_deep(_play().plan.to_dict(), layout)
+	assert_signal_emit_count(events, "region_moved", 1, "it moves only once")
+	def.layout = 1
+	def.landmarks = usual

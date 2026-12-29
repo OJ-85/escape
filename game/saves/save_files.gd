@@ -122,6 +122,12 @@ func respawn_missing(world: WorldRoot) -> void:
 			_respawn(world, id, _records[id])
 
 
+## Lets a change of the game's maps rewrite the run between `load_game` and building the world.
+## `editor` gets the records by save ID, and the sections of systems that have not started.
+func edit_loaded(editor: Callable) -> void:
+	editor.call(_records, _waiting)
+
+
 # --- SaveService
 
 
