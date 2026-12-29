@@ -26,11 +26,7 @@ func _init(owner_location: MapLocation, source: MapPart) -> void:
 	z_index = Layers.z_for(part.level)
 	z_as_relative = false
 	_steps = [
-		_add_ground,
-		_add_tiles.bind(part.top, TOP_Z),
-		_add_bodies,
-		_add_shadows,
-		_add_walkable_area
+		_add_ground, _add_tiles.bind(part.top, TOP_Z), _add_bodies, _add_shadows, _add_walkable_area
 	]
 	for first: int in range(0, part.prop_cells.size(), PROPS_IN_A_STEP):
 		_steps.append(_add_props.bind(first))
