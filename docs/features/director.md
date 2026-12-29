@@ -40,6 +40,18 @@ Add `content/night_events/<feature>.json` and a script that extends `NightEvent`
 | Event | What happens |
 | --- | --- |
 | `power_cut` | Map lamps flicker and go out for a while |
+| `drift_passes` | A Drift of 20 to 60 crosses the area close to the player |
+
+## The Drift
+
+`enemy.drift` is one body of a horde of 20 to 60 in `game/infected/types/drift/`. Spawn as many as you like: each joins the nearest `DriftHorde` with room or starts one, also after loading a save.
+
+- All of them follow one `DriftField`, a flow field of 96 by 96 metres worked out a few cells per frame. It reads the compiled map, so it also knows chunks that are not loaded.
+- Those in front slow down and those behind hurry, which keeps the horde together.
+- When one is certain of the player, all of them come. A loud noise lures the horde away once nobody sees the player.
+- `horde.route` holds places to visit in turn. Without one it wanders.
+
+An enemy with the tag `own_orders` gets no orders from the director and does not count as an attacker of the hideout.
 
 ## Hideouts
 
@@ -65,4 +77,4 @@ An entrance is a solid entity with a `HealthComponent`. Its health is its streng
 
 - `director` shows the conditions, the budget and the plan. `director start`, `wave`, `event <name>` and `end` steer it.
 - `overlay director` shows the same live.
-- Sandbox: `director/town`, a few minutes before nightfall.
+- Sandboxes: `director/town`, a few minutes before nightfall, and `director/drift`.

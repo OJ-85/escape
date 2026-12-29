@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://content/locations/_sandbox/town_block.tscn" id="2"]
+[ext_resource type="Script" path="res://game/director/sandbox/drift_sandbox.gd" id="3"]
+
+[node name="DirectorDrift" instance=ExtResource("1")]
+script = ExtResource("3")
+player_position = Vector2(-700, -300)
+start_hour = 23.5
+
+[node name="TownBlock" parent="." instance=ExtResource("2")]
+position = Vector2(-1536, -1024)
