@@ -225,3 +225,16 @@ func test_console_commands() -> void:
 	assert_eq(Debug.execute("autosave"), "Saved")
 	Debug.execute("menu")
 	assert_true(await _reach(GameFlow.State.MENU))
+
+
+func test_the_first_menu_asks_for_the_brightness_once() -> void:
+	DirAccess.remove_absolute(UiBrightnessScreen.ANSWERED)
+	_flow.is_starting = true
+	await _flow.open_menu()
+	_flow.is_starting = false
+	var menu: Node = get_tree().current_scene
+	var asked: Array[Node] = menu.find_children("*", "UiBrightnessScreen", true, false)
+	assert_eq(asked.size(), 1)
+	(asked[0] as UiBrightnessScreen).close()
+	assert_false(UiBrightnessScreen.is_due())
+	DirAccess.remove_absolute(UiBrightnessScreen.ANSWERED)
