@@ -34,6 +34,8 @@ The infected scenes list their animations in the order dormant, idle, investigat
 | `action` | once | attacks, staggering |
 | `hold` | once, then keeps the last pose | death |
 
+- **looks** make every creature of a kind somebody else. `sets` lists pictures that change together: with the look `coat`, `husk_torso` becomes `husk_torso_coat`. `builds` says how far size, shade, tempo and posture may differ. The choice comes from the creature's save ID, so it stays the same after loading. Draw new looks in `rigs_wardrobe.py`, close to the first outline.
+
 Leaning and flinching are added by code, with numbers in `content/tuning/art.json`.
 
 ## A new rig

@@ -110,6 +110,8 @@ func _render(case: Dictionary) -> Image:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	# A case that opened a menu leaves the game paused, and the next one would stand still.
 	get_tree().paused = false
+	# Creatures made during play get a random name, and the name decides what they wear.
+	seed(1)
 	add_child(viewport)
 	var node: Node = scene.instantiate()
 	viewport.add_child(node)

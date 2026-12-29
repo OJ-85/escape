@@ -28,6 +28,91 @@
       "description": "Metres the body leans per metre per second",
       "minimum": 0
     },
+    "looks": {
+      "type": "object",
+      "description": "Clothes, heads and builds that tell the creatures of this kind apart. Leave out for one that always looks the same",
+      "required": [
+        "sets",
+        "builds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "pieces",
+              "looks"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pieces": {
+                "type": "array",
+                "description": "Endings of picture IDs that change together, such as torso and arm_upper",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "looks": {
+                "type": "array",
+                "description": "What is added to those IDs. Empty for the first picture",
+                "items": {
+                  "type": "string"
+                },
+                "minItems": 1
+              }
+            }
+          }
+        },
+        "builds": {
+          "type": "object",
+          "description": "How far one may differ from the next, as shares",
+          "required": [
+            "size",
+            "width",
+            "shade",
+            "tempo",
+            "slouch"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "size": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            },
+            "width": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            },
+            "shade": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            },
+            "tempo": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 0.5
+            },
+            "slouch": {
+              "type": "object",
+              "description": "Most that a part rests away from its place: x_m, y_m, degrees",
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                },
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        }
+      }
+    },
     "parts": {
       "type": "array",
       "description": "Drawn in this order, after legs and arms",

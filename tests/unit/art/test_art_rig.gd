@@ -135,3 +135,55 @@ func test_other_clothes_come_off_again() -> void:
 	rig.take_off()
 	assert_eq(torso.texture, own)
 	assert_true(pack.visible)
+
+
+func test_every_look_of_a_rig_is_drawn() -> void:
+	for content: ContentDef in Content.registry(&"rigs").all():
+		var def: ArtRigDef = content as ArtRigDef
+		if def.wardrobe == null:
+			continue
+		var originals: Array[String] = []
+		for piece: Dictionary in def.parts:
+			originals.append(piece["sprite"] as String)
+		for arm: Dictionary in def.arms:
+			originals.append(arm["upper"] as String)
+		for original: String in originals:
+			var pictures: Array[StringName] = def.wardrobe.pictures(original)
+			assert_gt(pictures.size(), 1, "%s has no other look" % original)
+			for picture: StringName in pictures:
+				assert_true(Assets.has(picture), String(picture))
+				assert_eq(Assets.pivot(picture), Assets.pivot(StringName(original)), String(picture))
+
+
+func test_a_horde_is_made_of_different_people() -> void:
+	for kind: StringName in [&"rig.husk", &"rig.sprinter"]:
+		var def: ArtRigDef = Content.registry(&"rigs").get_def(kind) as ArtRigDef
+		var seen: Dictionary[String, int] = {}
+		for number: int in 40:
+			var person: ArtRigWardrobe.Person = def.wardrobe.pick("a.%d" % number, def.targets)
+			var outfit: String = str(person.looks)
+			seen[outfit] = seen.get(outfit, 0) + 1
+			assert_between(person.build.x, 0.9, 1.1, "size says what kind it is")
+		assert_gt(seen.size(), 15, String(kind))
+		assert_lt(seen.values().max() as int, 8, "nobody is everywhere")
+
+
+func test_the_same_creature_always_looks_the_same() -> void:
+	var one: ArtRig = _rig("husk")
+	var two: ArtRig = _rig("husk")
+	one.become("infected.7")
+	two.become("infected.7")
+	one.advance(0.0)
+	two.advance(0.0)
+	assert_eq(_look_of(one), _look_of(two))
+	two.become("infected.8")
+	two.advance(0.0)
+	assert_ne(_look_of(one), _look_of(two))
+
+
+func _look_of(rig: ArtRig) -> Array:
+	var look: Array = []
+	for sprite: Node in rig.find_children("*", "Sprite2D", true, false):
+		var picture: Sprite2D = sprite as Sprite2D
+		look.append([picture.texture, picture.position, picture.rotation])
+	return look

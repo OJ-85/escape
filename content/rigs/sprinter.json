@@ -2,6 +2,17 @@
   "id": "rig.sprinter",
   "shadow_m": 0.85,
   "lean": 0.01,
+  "looks": {
+    "sets": [
+      {"pieces": ["torso", "arm_upper"], "looks": ["", "hoodie", "jersey", "shirt"]},
+      {"pieces": ["head"], "looks": ["", "tail", "shaved"]},
+      {"pieces": ["leg"], "looks": ["", "bare"]}
+    ],
+    "builds": {
+      "size": 0.05, "width": 0.06, "shade": 0.18, "tempo": 0.2,
+      "slouch": {"torso": [0.01, 0.01, 6], "head": [0.01, 0.02, 14], "hand_l": [0.06, 0.04, 0], "hand_r": [0.06, 0.04, 0]}
+    }
+  },
   "parts": [
     {"name": "leg_l", "sprite": "sprite.infected.sprinter_leg", "at_m": [-0.08, -0.1], "layer": "leg"},
     {"name": "leg_r", "sprite": "sprite.infected.sprinter_leg", "at_m": [-0.08, 0.1], "layer": "leg"},
