@@ -80,7 +80,7 @@
     "stamina_per_damage": 0.9,
     "stops": ["blunt", "slash", "pierce", "bite"],
     "break_stagger_seconds": 1.0,
-    "parry": {"seconds": 0.2, "rest": 0.3, "reach_m": 3.0, "stagger": 100, "stagger_limit": 100, "down": 1.6, "stamina": 15}
+    "parry": {"seconds": 0.2, "rest": 0.3, "reach_m": 3.0, "stagger": 100, "poise_share": 0.5, "stagger_limit": 100, "down": 1.6, "stamina": 15}
   },
   "shove": {"down": 1.4, "topple_m": 1.1, "topple_degrees": 60, "topple_stagger": 60},
   "pin": {"speed": 0.25},

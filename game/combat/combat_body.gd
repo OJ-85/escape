@@ -88,6 +88,11 @@ func stagger(for_seconds: float) -> void:
 		entity.call(&"stagger", for_seconds)
 
 
+## Stagger points it takes to throw it off balance.
+func poise() -> float:
+	return _number("poise")
+
+
 ## Takes away balance without harm. `down` is a factor on how long the stagger lasts.
 func unbalance(points: float, down: float = 1.0) -> void:
 	if _health.is_dead() or is_staggered():

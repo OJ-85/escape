@@ -14,10 +14,15 @@ const BREATH: float = 20.0
 const LEAVES_BEFORE: float = 0.7
 ## A guard raised this long before the claws land is a parry.
 const PARRIES_BEFORE: float = 0.13
+const GUARD_FRAMES: int = 16
+## Nearer than this it claws instead of leaping, and only a leap brings it into the light.
+const LEAP_M: float = 3.4
 
 var _bot: Bot = null
 var _alpha: Infected = null
 var _pause: int = 0
+## Frames for which the guard stays up, because a lunge takes a moment to arrive.
+var _guard: int = 0
 var _path: PackedVector2Array = []
 
 
@@ -67,11 +72,14 @@ func _act(frame: int) -> void:
 	Input.action_release(&"attack_heavy")
 	Input.action_release(&"block")
 	_pause -= 1
+	_guard -= 1
 	var here: Vector2 = _bot.player.global_position
 	var mind: RoostAlphaBehaviour = _alpha.behaviour as RoostAlphaBehaviour
 	var lamp: RoostLight = _lamp(here)
 	var pest: Infected = _nearest_pest(here)
-	if _is_struck_at(here, mind):
+	if _is_struck_at(here, mind) and _guard <= 0:
+		_guard = GUARD_FRAMES
+	if _guard > 0:
 		_let_go()
 		_bot.aim_at(_alpha.global_position)
 		_bot.steer(Vector2.ZERO)
@@ -87,12 +95,12 @@ func _act(frame: int) -> void:
 			_strike(frame, here, _alpha)
 	elif mind.is_special():
 		_use(frame, here, lamp)
-	elif pest != null:
+	elif pest != null and mind.seconds_to_blow() == INF:
 		_let_go()
 		_strike(frame, here, pest)
-	elif here.distance_to(_alpha.global_position) < Units.m(2.6):
+	elif here.distance_to(_alpha.global_position) < Units.m(LEAP_M):
 		_let_go()
-		_step_aside(here, _alpha.global_position)
+		_step_aside(here, _alpha.global_position, LEAP_M)
 	elif _is_hurt():
 		_let_go()
 		_bot.steer(Vector2.ZERO)
@@ -144,8 +152,8 @@ func _strike(frame: int, here: Vector2, enemy: Infected) -> void:
 
 ## Away from it, but never into a corner: of all ways out it takes the one that leads farthest
 ## off, and of two like ones the one towards the next lamp.
-func _step_aside(here: Vector2, from: Vector2) -> void:
-	if here.distance_to(from) > Units.m(2.6):
+func _step_aside(here: Vector2, from: Vector2, far_m: float = 2.6) -> void:
+	if here.distance_to(from) > Units.m(far_m):
 		_bot.steer(Vector2.ZERO)
 		return
 	var probe: TraversalProbe = TraversalProbe.new(_bot.player, 12.0)

@@ -19,7 +19,7 @@ Place `CombatBody` before `MeleeAttacker` in the scene, because the attacker loo
 - **Attack:** wind-up, active, recovery. A press up to `buffer_seconds` early is remembered. The third light attack in a row is a finisher.
 - **Heavy:** strikes on release. Held for `charge_seconds`, it becomes a charged attack.
 - **Shove:** no damage, but staggers everybody in front, pushes them back, and topples infected who stand behind them.
-- **Block:** stops most of a melee hit from the front, at a price in stamina. Raised within `block.parry.seconds` before the blow it is a parry: no harm, some stamina back, and the attacker is thrown off balance. A guard that was up a moment ago does not count, and a charge cannot be parried. Without enough stamina the guard breaks and the hit lands whole.
+- **Block:** stops most of a melee hit from the front, at a price in stamina. Raised within `block.parry.seconds` before the blow it is a parry: no harm, some stamina back, and the attacker is thrown off balance, a very heavy one by two in quick succession. A guard that was up a moment ago does not count, and a charge cannot be parried. Without enough stamina the guard breaks and the hit lands whole.
 - **Open to blows:** a heavy attack is knocked out of the hands by a blow during its wind-up, and takes longer to recover from when it misses. A light attack is neither.
 - **Off balance:** a staggered body takes `staggered_damage` times the damage. So parry or shove first, then strike hard.
 - **Crowds:** a swing hits the nearest body whole and each further one with the share `carry`, up to `bodies` of them. Only a shove hits everyone.

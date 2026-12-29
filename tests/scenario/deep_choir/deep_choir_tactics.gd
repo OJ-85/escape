@@ -11,6 +11,7 @@ const REACH: float = 62.0
 const PEST_REACH: float = 70.0
 ## A guard raised this long before its limbs land is a parry.
 const PARRIES_BEFORE: float = 0.13
+const GUARD_FRAMES: int = 16
 const BREATH: float = 25.0
 ## Nearer than the horn carries, so that it is not wasted.
 const HORN_M: float = 6.5
@@ -19,6 +20,8 @@ var _bot: Bot = null
 var _den: DenSystem = null
 var _choir: Infected = null
 var _pause: int = 0
+## Frames for which the guard stays up, because a lunge takes a moment to arrive.
+var _guard: int = 0
 var _path: PackedVector2Array = []
 
 
@@ -69,12 +72,15 @@ func _act(frame: int) -> void:
 	Input.action_release(&"attack_heavy")
 	Input.action_release(&"block")
 	_pause -= 1
+	_guard -= 1
 	var here: Vector2 = _bot.player.global_position
 	var mind: DeepChoirBehaviour = _choir.behaviour as DeepChoirBehaviour
 	var gap: float = here.distance_to(_choir.global_position)
 	var pest: Infected = _nearest_pest(here)
 	var strikes_soon: bool = mind.seconds_to_blow() < PARRIES_BEFORE and not mind.is_special()
-	if strikes_soon and gap < Units.m(3.5):
+	if strikes_soon and gap < Units.m(3.5) and _guard <= 0:
+		_guard = GUARD_FRAMES
+	if _guard > 0:
 		_let_go()
 		_bot.aim_at(_choir.global_position)
 		_bot.steer(Vector2.ZERO)

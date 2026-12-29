@@ -10,6 +10,8 @@ const SHAKE: float = 0.55
 const SHAKE_SECONDS: float = 0.25
 
 var _until_daze: float = 0.0
+## How long it has wanted to get closer and could not.
+var _held_up_seconds: float = 0.0
 var _is_flying: bool = false
 var _flight: float = 0.0
 var _flight_seconds: float = 0.0
@@ -51,6 +53,8 @@ func landing() -> Vector2:
 
 func think(delta: float) -> void:
 	_until_daze -= delta
+	var is_still: bool = body.state == Infected.State.CHASE and body.velocity.is_zero_approx()
+	_held_up_seconds = _held_up_seconds + delta if is_still else 0.0
 	if _is_flying:
 		return
 	if body.state == Infected.State.DORMANT:
@@ -72,8 +76,10 @@ func wants_special(target: Node2D) -> bool:
 	var distance: float = _distance_m(target)
 	if LevelBody.level_of(target) != LevelBody.level_of(body):
 		return false
+	# Something it cannot walk past, such as a wreck, does not keep it from leaping.
+	var is_held_up: bool = _held_up_seconds >= body.def.param("held_up_s")
 	return (
-		distance >= body.def.param("pounce_nearest_m")
+		(distance >= body.def.param("pounce_nearest_m") or is_held_up)
 		and distance <= body.def.param("pounce_reach_m")
 		and body.perception.sees_target
 	)

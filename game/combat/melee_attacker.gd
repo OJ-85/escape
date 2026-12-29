@@ -352,9 +352,10 @@ func _parry(info: DamageInfo, stamina: MeterComponent) -> void:
 	var attacker: CombatBody = CombatBody.of(info.source)
 	if attacker != null:
 		# After the blow has been dealt with, because it would end the attack in the middle of it.
-		attacker.unbalance.call_deferred(
-			_block_number("parry.stagger"), _block_number("parry.down")
+		var points: float = maxf(
+			_block_number("parry.stagger"), attacker.poise() * _block_number("parry.poise_share")
 		)
+		attacker.unbalance.call_deferred(points, _block_number("parry.down"))
 	blocked.emit(info)
 	parried.emit(info.source)
 
