@@ -1,0 +1,38 @@
+{
+  "place_m": [600, -4000],
+  "fade_seconds": 0.8,
+  "zoom": 0.8,
+  "line_seconds": 6,
+  "current_mps": 0.45,
+  "hull_with_repair": 1.25,
+  "ashore": {"health_share": 0.35, "hours": 1},
+  "courses": {
+    "night": {"maps": ["narrows", "bend", "boom"], "harmless": false},
+    "trial": {"maps": ["backwater"], "harmless": true}
+  },
+  "storm": {
+    "period_days": 3,
+    "fog": 0.35,
+    "rain": 1.0,
+    "wave_mps": 0.75,
+    "wave_seconds": 5,
+    "noise_scale": 0.5
+  },
+  "patrol": {
+    "handling": {
+      "slow_mps": 2.4,
+      "full_mps": 5.6,
+      "acceleration_mps2": 2.2,
+      "drift_drag": 0.6,
+      "side_drag": 1.8,
+      "turn_dps": 80,
+      "turn_at_rest": 0.4
+    },
+    "sweep_degrees": 80,
+    "sweep_dps": 26,
+    "arrive_m": 3,
+    "close_m": 7,
+    "search_seconds": 9,
+    "feeler_m": 7
+  }
+}

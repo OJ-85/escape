@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "river_start",
+      "script": "res://game/escape/river/river_rules.gd",
+      "params": {
+        "fields": {
+          "course": "one_of:night|trial"
+        }
+      }
+    }
+  ]
+}
