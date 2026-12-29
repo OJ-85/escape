@@ -1,0 +1,85 @@
+{
+  "id": "route.air",
+  "name_key": "air.name",
+  "plan_key": "air.plan",
+  "order": 50,
+  "known_when": [
+    {
+      "if": "any",
+      "of": [
+        {
+          "if": "flag",
+          "flag": "main.air_lead"
+        },
+        {
+          "if": "flag",
+          "flag": "air.met_pilot"
+        }
+      ]
+    }
+  ],
+  "finale": "quest.air.finale",
+  "ending": "ending.air",
+  "requirements": [
+    {
+      "id": "airframe",
+      "kind": "knowledge",
+      "text_key": "air.need.airframe",
+      "hint_key": "air.need.airframe_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "air.looked"
+        }
+      ]
+    },
+    {
+      "id": "pilot",
+      "kind": "ally",
+      "text_key": "air.need.pilot",
+      "hint_key": "air.need.pilot_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "air.pilot"
+        }
+      ]
+    },
+    {
+      "id": "rotor",
+      "kind": "gear",
+      "text_key": "air.need.rotor",
+      "hint_key": "air.need.rotor_hint",
+      "item": "item.rotor_blade",
+      "count": 1
+    },
+    {
+      "id": "avionics",
+      "kind": "gear",
+      "text_key": "air.need.avionics",
+      "hint_key": "air.need.avionics_hint",
+      "item": "item.avionics",
+      "count": 1
+    },
+    {
+      "id": "fuel",
+      "kind": "gear",
+      "text_key": "air.need.fuel",
+      "hint_key": "air.need.fuel_hint",
+      "item": "item.aviation_fuel",
+      "count": 4
+    },
+    {
+      "id": "lights",
+      "kind": "condition",
+      "text_key": "air.need.lights",
+      "hint_key": "air.need.lights_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "air.lights"
+        }
+      ]
+    }
+  ]
+}
