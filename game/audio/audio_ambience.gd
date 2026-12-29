@@ -22,7 +22,8 @@ func _process(delta: float) -> void:
 			bed.player.queue_free()
 			_beds.erase(id)
 			continue
-		bed.player.volume_db = bed.volume_db + linear_to_db(maxf(bed.amount, 0.0001))
+		var volume_db: float = bed.volume_db + linear_to_db(maxf(bed.amount, 0.0001))
+		AudioMixLock.set_volume(bed.player, volume_db)
 
 
 ## Sets how loud a bed should become, from 0 to 1.
@@ -37,7 +38,7 @@ func set_bed(id: StringName, amount: float) -> void:
 		bed.volume_db = (Services.audio as AudioSystem).def_of(id).volume_db
 		bed.player.stream = stream
 		bed.player.bus = &"Ambience"
-		bed.player.volume_db = linear_to_db(0.0001)
+		bed.player.volume_db = linear_to_db(0.0001)  # unlocked: not playing yet
 		add_child(bed.player)
 		bed.player.play()
 		_beds[id] = bed
