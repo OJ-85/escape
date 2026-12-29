@@ -1,0 +1,26 @@
+[
+  {
+    "id": "noise.industrial.blast",
+    "radius_m": 50
+  },
+  {
+    "id": "noise.industrial.load",
+    "radius_m": 35
+  },
+  {
+    "id": "noise.industrial.trip",
+    "radius_m": 14
+  },
+  {
+    "id": "noise.industrial.switch",
+    "radius_m": 6
+  },
+  {
+    "id": "noise.industrial.valve",
+    "radius_m": 5
+  },
+  {
+    "id": "noise.industrial.cough",
+    "radius_m": 9
+  }
+]
