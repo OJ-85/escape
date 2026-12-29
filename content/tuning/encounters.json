@@ -1,0 +1,19 @@
+{
+  "check_seconds": 0.5,
+  "first_after_minutes": 300,
+  "gap_minutes": {
+    "least": 150,
+    "most": 330
+  },
+  "again_after_minutes": 10,
+  "rest_days": 6,
+  "local_weight": 2.5,
+  "meet_m": 11,
+  "clear_m": 26,
+  "leave_m": 60,
+  "place": {
+    "tries": 40,
+    "nearest_m": 25,
+    "farthest_m": 34
+  }
+}
