@@ -37,6 +37,16 @@ Every marker below is in a place that is always there and starts with `coldwater
 - **Nothing infected** and nobody armed is placed in the settlement.
 - **Infected of the valley:** the [Caller](caller.md) and the [Cantor](cantor.md).
 
+## Dens
+
+| Den | Below | What is there |
+| --- | --- | --- |
+| `den.coldwater.mine` | the No. 6 mine | the [Deep Choir](deep_choir.md), so no heart |
+| `den.coldwater.sawmill` | the sawmill cellar | a heart, sleepers between the saws |
+| `den.coldwater.creamery` | the cold store | a heart, husks between the vats |
+
+The two with a heart can be cleared without a fight by going slowly, and `test_coldwater_dens.gd` does so. The maps are in `content/dens/coldwater/`, a sandbox for each is `coldwater/den_<name>`.
+
 ## Weather and forest
 
 `ColdwaterWeather` is a play system that sets the fog and rain of `LightingSystem` while the region is open. The sky follows from the seed and the hour. It is foggy at dawn, and thicker between the trees (blocks with `tile.world.forest`). Fog and rain shorten sight, and rain covers noise. It draws nothing: listen to `LightingSystem.weather_changed` for the picture.

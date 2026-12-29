@@ -1,0 +1,81 @@
+// The bottom of the No. 6 shaft: one long gallery, held up by pillars of rock. Every circuit feeds
+// a shift horn a few steps from its breaker. The horns silence the Deep Choir, the pillars stop its crescendo.
+@location location.coldwater.den_mine
+@name dens.coldwater.mine
+@size 36 22
+@tags den
+
+@legend
+X tile asset=tile.world.wall_block physics=solid
+s link to=below kind=stairs
+u link to=street kind=stairs
+g den_growth
+f tile asset=tile.world.ballast
+a breaker circuit=west
+b breaker circuit=middle
+e breaker circuit=east
+A mine_horn circuit=west
+B mine_horn circuit=middle
+G mine_horn circuit=east
+l den_lamp circuit=west radius_m=7
+m den_lamp circuit=middle radius_m=7
+n den_lamp circuit=east radius_m=7
+M spawn enemy=enemy.deep_choir state=dormant
+r prop asset=sprite.world.rail_track
+k prop asset=sprite.coldwater.mine_cart physics=low
+K prop asset=sprite.coldwater.mine_cart physics=low angle=90
+p prop asset=sprite.world.puddle
+c container kind=crate loot=loot.coldwater.den
+S prop asset=sprite.world.shelf physics=low
+v prop asset=sprite.world.rubble
+t prop asset=sprite.world.den_threads
+w prop asset=sprite.world.den_threads_thin
+C prop asset=sprite.world.den_cocoon physics=low angle=20
+
+@level below
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+X....XfffaffffffAfffffffffffffgffffX
+X....XfffffffffffffffffffffffffffffX
+Xc...XfffffffffffffffffwfffffffffffX
+X....XfffflffffflffffffffffffffftffX
+XX+XXXffffffXXfffffffffffffXXffffffX
+X....XffffffXXfffffffffKfffXXffffffX
+X....XffffffffffffffffffffffffffffeX
+XS...XfflffffffffffffffffffffffnfffX
+X....XfffffffffffffXXffffpfffffffffX
+X.u..fffrfffrfffrffXXfffffffnffffffX
+X....ffffffffffffffXXffffffffMfffffX
+X....XCffffffffkfffXXfffvffffffffffX
+XS...XfffffffffffffffffffffffffnffGX
+X....XffffffffffffffffmffffffffffffX
+X....XffffffXXfffffffffffffXXffffffX
+XX+XXXffffffXXfffffffffffffXXffffffX
+X....XfffffffffpfmfffffmffffffftfffX
+X...cXffffwffffffffffffffffffffffffX
+X....XfgffffffvffffffffffffffffffgfX
+X....XfffffffffffbffffffBffffffffffX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,sE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

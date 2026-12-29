@@ -1,4 +1,4 @@
-"""The voices of Coldwater Valley: the Caller and the Cantor."""
+"""The voices of Coldwater Valley: the Caller, the Cantor and the Deep Choir."""
 
 from collections.abc import Callable
 
@@ -69,7 +69,56 @@ def hum(rng: Rng) -> np.ndarray:
     return unit(total) + 0.08 * unit(breath)
 
 
+def many(rng: Rng, seconds: float, pitch: list, loud: list, rough: float) -> np.ndarray:
+    """Five throats that try to be one."""
+    parts = []
+    for index, ratio in enumerate((0.5, 1.0, 1.26, 1.5, 2.01)):
+        path = [(at, hertz * ratio * (1 + 0.01 * index)) for at, hertz in pitch]
+        voice = CANTOR if ratio < 1.2 else VOWELS["o"]
+        parts.append((0.03 * index, 1.0 - 0.13 * index, throat(rng, seconds, path, loud, voice, rough, 0.5)))
+    return mix(seconds + 0.15, *parts)
+
+
+def song(rng: Rng) -> np.ndarray:
+    """A slow chord of many, with whole waves and beats in its length, so that it loops."""
+    seconds = 8.0
+    at = times(seconds)
+    total = np.zeros_like(at)
+    chord = ((55.0, 1.0, 1), (82.5, 0.8, 2), (110.25, 0.8, 1), (130.75, 0.6, 3), (165.0, 0.5, 2), (261.5, 0.22, 5))
+    for hertz, gain, beat in chord:
+        swelling = 0.7 + 0.3 * np.sin(2 * np.pi * beat * at / seconds + hertz)
+        for partial in range(1, 6):
+            total += gain / partial**1.3 * np.sin(2 * np.pi * hertz * partial * at + hertz) * swelling
+    breath = np.fft.irfft(np.fft.rfft(rng.standard_normal(len(at)))
+                          * (np.abs(np.fft.rfftfreq(len(at), 1 / RATE) - 500) < 300), len(at))
+    return unit(total) + 0.07 * unit(breath)
+
+
+def mine_horn(rng: Rng) -> np.ndarray:
+    """A compressed-air horn that has not been serviced for a year."""
+    seconds = 2.6
+    loud = curve(seconds, (0, 0), (0.12, 1), (2.0, 0.9), (seconds, 0))
+    parts = []
+    for hertz, gain in ((116.0, 1.0), (146.0, 0.8), (174.5, 0.6)):
+        path = curve(seconds, (0, hertz * 0.8), (0.2, hertz), (2.0, hertz), (seconds, hertz * 0.72))
+        parts.append((0, gain, np.tanh(2.2 * tone(path * (1 + 0.004 * wobble(rng, seconds, 9)), "saw"))))
+    return mix(seconds, *parts) * loud + 0.15 * noise(rng, seconds, 400, 5000) * loud
+
+
 COLDWATER: dict[str, Recipe] = {
+    "coldwater.mine_horn": mine_horn,
+    "infected.deep_choir_call": lambda r: many(r, 2.2, [(0, 92), (1.1, 98), (2.2, 87)], swell(2.2), 0.2),
+    "infected.deep_choir_notice": lambda r: many(r, 1.4, [(0, 98), (0.4, 147), (1.4, 92)], burst(1.4), 0.4),
+    "infected.deep_choir_special": lambda r: mix(
+        1.6, (0, 1, noise(r, 1.4, 200, 3000) * curve(1.4, (0, 0), (1.2, 1), (1.4, 0))),
+        (0.3, 0.9, many(r, 1.1, [(0, 73), (1.1, 165)], [(0, 0), (1.0, 1), (1.1, 0)], 0.3))),
+    "infected.deep_choir_attack": lambda r: many(r, 0.7, [(0, 130), (0.7, 70)], burst(0.7), 0.8),
+    "infected.deep_choir_hurt": lambda r: many(r, 0.5, [(0, 175), (0.5, 110)], burst(0.5), 0.6),
+    "infected.deep_choir_broken": lambda r: many(r, 1.8, [(0, 220), (0.3, 185), (1.8, 60)], burst(1.8), 0.9),
+    "infected.deep_choir_voices": lambda r: many(r, 1.7, [(0, 110), (0.8, 196), (1.7, 165)], swell(1.7), 0.5),
+    "infected.deep_choir_death": lambda r: mix(
+        3.6, (0, 1, many(r, 3.2, [(0, 196), (1.0, 131), (3.2, 41)], burst(3.2), 0.6)),
+        (0.4, 0.8, thud(0.6, 70, 34, 0.12))),
     "infected.caller_call": plea,
     "infected.caller_notice": lambda r: two(r, 0.8, [(0, 190), (0.3, 260), (0.8, 110)], burst(0.8), 0.6),
     "infected.caller_special": lambda r: two(r, 0.5, [(0, 170), (0.5, 330)], burst(0.5), 0.9),
@@ -94,4 +143,4 @@ COLDWATER: dict[str, Recipe] = {
         0.35, (0, 0.8, noise(r, 0.25, 300, 2500) * decay(0.25, 0.03)), (0, 0.6, thud(0.25, 105, 52, 0.03))),
 }
 
-COLDWATER_LOOPS: dict[str, Recipe] = {"infected.cantor_hum": hum}
+COLDWATER_LOOPS: dict[str, Recipe] = {"infected.cantor_hum": hum, "infected.deep_choir_song": song}

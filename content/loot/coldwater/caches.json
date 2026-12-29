@@ -39,5 +39,12 @@
     {"item": "item.uv_flare", "chance": 0.4},
     {"item": "item.canned_food", "chance": 0.7, "min": 1, "max": 2},
     {"item": "item.first_aid_kit", "chance": 0.4}
+  ]},
+  {"id": "loot.coldwater.den", "rolls": [
+    {"item": "item.suppressant"},
+    {"item": "item.respirator_filter", "chance": 0.6},
+    {"item": "item.chemicals", "chance": 0.7, "min": 1, "max": 3},
+    {"item": "item.shells", "chance": 0.5, "min": 2, "max": 4},
+    {"item": "item.uv_flare", "chance": 0.5}
   ]}
 ]

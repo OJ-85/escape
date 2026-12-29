@@ -1,0 +1,10 @@
+[
+  {"id": "sfx.infected.deep_choir_call", "volume_db": -2, "pitch_spread": 0.06, "reach_m": 36, "ripple_m": 24},
+  {"id": "sfx.infected.deep_choir_notice", "reach_m": 40, "ripple_m": 24},
+  {"id": "sfx.infected.deep_choir_special", "volume_db": 1, "reach_m": 42, "ripple_m": 26},
+  {"id": "sfx.infected.deep_choir_broken", "volume_db": 2, "reach_m": 42, "ripple_m": 24},
+  {"id": "sfx.infected.deep_choir_voices", "volume_db": 1, "reach_m": 45, "ripple_m": 28},
+  {"id": "sfx.infected.deep_choir_death", "volume_db": 2, "reach_m": 50},
+  {"id": "sfx.infected.deep_choir_song", "volume_db": -1, "reach_m": 30},
+  {"id": "sfx.coldwater.mine_horn", "volume_db": 3, "reach_m": 60, "ripple_m": 40}
+]
