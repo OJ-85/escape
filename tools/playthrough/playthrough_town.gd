@@ -1,0 +1,474 @@
+class_name PlaythroughTown
+extends RefCounted
+## Getting around Millrace for the playthrough: homes and nights, places, dens and people.
+## What to do there, and in which order, is up to PlaythroughAct1.
+
+const HOME: String = "firehouse"
+const HOME_ID: StringName = &"hideout.millrace.firehouse"
+const CLINIC: StringName = &"den.millrace.clinic"
+const SCHOOL: StringName = &"den.millrace.school"
+const GO_HOME_HOUR: float = 19.0
+const MORNING_HOUR: float = 7.0
+const LAST_DEN_HOUR: float = 14.0
+const WANTED_MEDICINE: int = 3
+## Where medicine and cloth are likely, nearest first.
+const SUPPLIES: Array[String] = [
+	"pharmacy",
+	"police_post",
+	"house_cedar",
+	"house_dogwood",
+	"laundromat",
+	"house_alder",
+	"house_birch",
+	"gas_station",
+	"auto_shop",
+	"park"
+]
+const GOODBYES: Array[String] = [
+	"act1.calloway.hub_c4",
+	"act1.dunn.hub_c3",
+	"act1.haddad.hub_c3",
+	"act1.marsh.hub_c5",
+	"millrace.pruitt.bye"
+]
+## Along the walls of the clinic cellar, away from the sleepers.
+const CLINIC_WAY: Array[Vector2i] = [
+	Vector2i(3, 7),
+	Vector2i(5, 10),
+	Vector2i(8, 11),
+	Vector2i(9, 9),
+	Vector2i(14, 9),
+	Vector2i(16, 14),
+	Vector2i(26, 14),
+	Vector2i(27, 12)
+]
+
+var _me: PlaythroughBot = null
+var _log: PlaythroughLog = null
+var _tree: SceneTree = null
+var _quests: QuestLog = null
+## Places that were searched today or before.
+var _searched: Array[String] = []
+
+
+func _init(survivor: PlaythroughBot, book: PlaythroughLog) -> void:
+	_me = survivor
+	_log = book
+	_tree = survivor.tree
+
+
+# --- Home and the night
+
+
+func _go_home() -> bool:
+	if LevelBody.level_of(_me.player()) == Layers.Level.ROOF and not await _come_down():
+		return false
+	var bed: MapMarker = _me.location(HOME).markers(&"rest")[0]
+	return await _me.go(bed.global_position() + Vector2(0, Units.m(1.2)), 2.0)
+
+
+func _claim(place: String) -> bool:
+	var board: MapMarker = _me.location(place).markers(&"hideout")[0]
+	if not await _me.go(board.global_position() + Vector2(0, Units.m(1)), 1.5):
+		return false
+	var home: Hideout = null
+	for node: Node in _me.things("Hideout"):
+		if (node as Hideout).area.location == _me.location(place):
+			home = node as Hideout
+	if home.state.is_claimed:
+		return true
+	if not await _clear_house(home.area.world_rect()):
+		return false
+	await _me.loot(12, 24.0)
+	await _shut_doors(home.area.id)
+	if home.claim_problem() != &"":
+		_log.say("cannot claim: %s" % home.claim_problem(), _me.player())
+		return false
+	# The home itself is the middle of the building, and the board to claim it hangs on a wall.
+	if not await _me.go(board.global_position() + Vector2(0, Units.m(1)), 0.5):
+		return false
+	await _me.bot.use(home, 4.0)
+	return home.state.is_claimed
+
+
+## Finds the sleepers in a house and kills them.
+func _clear_house(house: Rect2) -> bool:
+	for _round: int in 12:
+		var sleeper: Infected = null
+		for node: Node in _tree.get_nodes_in_group(Groups.INFECTED):
+			var infected: Infected = node as Infected
+			var is_here: bool = house.has_point(infected.global_position)
+			if is_here and LevelBody.level_of(infected) == Layers.Level.STREET:
+				if not HealthComponent.of(infected).is_dead():
+					sleeper = infected
+		if sleeper == null:
+			return true
+		if not await _me.cope() or not await _me.go(sleeper.global_position, 1.6):
+			return false
+		if is_instance_valid(sleeper):
+			_me.hold_best_weapon()
+			await _me.bot.fight(sleeper, 10.0, _me.skill)
+	return false
+
+
+## Closes the outer doors from the inside.
+func _shut_doors(hideout: StringName) -> void:
+	for place: HideoutBarricade in HideoutSystem.current(_tree).barricades(hideout):
+		for _try: int in 4:
+			if not is_instance_valid(place) or not place.is_way_in():
+				break
+			var door: MapDoor = place.host as MapDoor
+			if door == null or door.is_broken:
+				break
+			await _step_inside(place)
+			await _me.bot.use(door, 5.0)
+
+
+## A step into the house from one of its doors, so that nobody stands in the doorway.
+func _step_inside(place: HideoutBarricade, metres: float = 1.1, aside_m: float = 0.0) -> void:
+	var home: HideoutState = HideoutSystem.current(_tree).state_of(place.hideout_id)
+	var middle: Vector2 = home.bounds.get_center()
+	for node: Node in _me.things("Hideout"):
+		if (node as Hideout).area.id == place.hideout_id:
+			middle = (node as Node2D).global_position
+	var inwards: Vector2 = Vector2.UP.rotated(place.global_rotation)
+	if inwards.dot(middle - place.global_position) < 0.0:
+		inwards = -inwards
+	var aside: Vector2 = Vector2.RIGHT.rotated(place.global_rotation) * Units.m(aside_m)
+	var point: Vector2 = place.global_position + aside + inwards * Units.m(metres)
+	await _me.bot.go_to(point, Units.m(0.2), 5.0)
+
+
+## Boards the doors, as far as the wood goes.
+func _board_up() -> void:
+	var built: int = 0
+	for place: HideoutBarricade in HideoutSystem.current(_tree).barricades(HOME_ID):
+		if not place.host is MapDoor:
+			continue
+		if not place.is_built:
+			if _me.inventory().count_of(&"item.wood") < 4:
+				continue
+			# From the middle of the door, the door itself would be used.
+			await _step_inside(place, 0.8, 0.45)
+			await _me.bot.use(place, 6.0)
+		if place.is_built:
+			built += 1
+	_log.say("%d doors are boarded up" % built, _me.player())
+
+
+func _night() -> void:
+	var day: int = GameClock.day()
+	if GameClock.hour() < MORNING_HOUR:
+		# It is the end of a night already.
+		day -= 1
+	if not HideoutSystem.current(_tree).state_of(HOME_ID).is_claimed:
+		await _claim(HOME)
+	if await _go_home():
+		await _shut_doors(HOME_ID)
+		await _board_up()
+		await _go_home()
+	_log.close_day(GameClock.day(), _me.player())
+	_log.say("the night begins", _me.player())
+	var said: StringName = &""
+	while not _is_morning(day) and not _me.is_over():
+		if not await _me.cope():
+			if _me.is_over() or _log.problem != "":
+				return
+			continue
+		var bed: HideoutBed = _me.nearest("HideoutBed", 6.0) as HideoutBed
+		if bed == null:
+			if not await _go_home():
+				await _me.bot.seconds(1.0)
+			continue
+		var why: StringName = bed.problem()
+		if why != said:
+			said = why
+			_log.say("sleep: %s" % (why if why != &"" else &"possible"), _me.player())
+		if why == &"":
+			await _me.bot.use(bed, 6.0)
+			await _me.bot.wait_until(
+				func() -> bool: return not is_instance_valid(bed) or not bed.is_sleeping, 10.0
+			)
+		await _me.bot.seconds(1.0)
+	_log.say("the morning comes", _me.player())
+
+
+## Somebody badly hurt and out of medicine sleeps it off.
+func _recover() -> void:
+	await _me.heal(0.75)
+	if _me.health_share() >= 0.45 or not await _go_home():
+		return
+	var bed: HideoutBed = _me.nearest("HideoutBed", 6.0) as HideoutBed
+	if bed == null or bed.problem() != &"":
+		return
+	_log.say("sleeps by day, too hurt to go on", _me.player())
+	await _me.bot.use(bed, 6.0)
+	await _me.bot.wait_until(
+		func() -> bool: return not is_instance_valid(bed) or not bed.is_sleeping, 15.0
+	)
+
+
+func _is_morning(evening_of: int) -> bool:
+	var hour: float = GameClock.hour()
+	return GameClock.day() > evening_of and hour >= MORNING_HOUR and hour < GO_HOME_HOUR
+
+
+## Dark, dead or badly hurt: time to be at home.
+func _has_had_enough() -> bool:
+	return _is_late() or _me.has_died or _me.health_share() < 0.5
+
+
+func _is_late() -> bool:
+	return GameClock.hour() >= GO_HOME_HOUR or GameClock.hour() < MORNING_HOUR
+
+
+# --- Places
+
+
+func _go_to_church() -> bool:
+	return await _me.go(_me.location("church").cell_to_world(Vector2i(26, 13)), 2.0)
+
+
+func _go_to_place(place: String) -> bool:
+	return await _me.go(_me.location(place).markers(&"exit")[0].global_position(), 2.0)
+
+
+func _search_place(place: String) -> bool:
+	_searched.append(place)
+	var map: MapLocation = _me.location(place)
+	if map == null:
+		return true
+	if not await _go_to_place(place):
+		return false
+	var middle: MapMarker = null
+	for marker: MapMarker in map.markers(&"container"):
+		if marker.level != Layers.Level.STREET or middle != null:
+			continue
+		if _is_open_way(marker.global_position()):
+			middle = marker
+	if middle != null:
+		if not await _me.go(middle.global_position(), 2.5):
+			return false
+		await _me.loot(8, 16.0)
+	_log.say("  searched %s" % place, _me.player())
+	return not _me.has_died
+
+
+func _is_open_way(to: Vector2) -> bool:
+	return _me.can_reach(to)
+
+
+## Up a ladder or pipe of a place, onto its roof.
+func _climb(place: String) -> bool:
+	if LevelBody.level_of(_me.player()) == Layers.Level.ROOF:
+		return true
+	var foot: MapMarker = null
+	for marker: MapMarker in _me.location(place).markers(&"link"):
+		if marker.level == Layers.Level.STREET and marker.text("to") == "roof":
+			foot = marker
+	if not await _me.go(foot.global_position(), 1.5):
+		return false
+	return await _take_link(foot.global_position(), Layers.Level.ROOF)
+
+
+func _come_down() -> bool:
+	var link: TraversalLink = TraversalLink.nearest(
+		_tree, _me.here_now(), LevelBody.level_of(_me.player()), Units.m(60)
+	)
+	if link == null:
+		_log.say("no way down from the roof", _me.player())
+		return false
+	if not await _me.go(link.global_position, 1.5):
+		return false
+	return await _take_link(link.global_position, Layers.Level.STREET)
+
+
+func _take_link(at: Vector2, to: Layers.Level) -> bool:
+	for _try: int in 5:
+		if not await _me.cope():
+			return false
+		var link: TraversalLink = TraversalLink.nearest(
+			_tree, at, LevelBody.level_of(_me.player()), Units.m(2)
+		)
+		if link != null:
+			await _me.bot.use(link, 20.0)
+		var is_there: Callable = func() -> bool: return LevelBody.level_of(_me.player()) == to
+		if await _me.bot.wait_until(is_there, 4.0):
+			await _me.bot.seconds(0.5)
+			return true
+	_log.say("the link at %s leads nowhere" % _me.describe(at), _me.player())
+	return false
+
+
+# --- Dens
+
+
+func _den_state(id: StringName) -> DenState:
+	return DenSystem.current(_tree).state_of(id)
+
+
+func _enter_den(place: String) -> bool:
+	var way_in: Vector2 = _me.location(place).markers(&"den")[0].global_position()
+	if not await _me.go(way_in, 1.5):
+		return false
+	_me.hold_best_weapon()
+	if not await _me.use(_me.nearest("DenEntrance", 4.0)):
+		return false
+	await _me.bot.seconds(0.5)
+	return DenSystem.current(_tree).is_open()
+
+
+func _leave_den() -> bool:
+	return await _take_link(_den_stairs(), Layers.Level.STREET)
+
+
+func _den_stairs() -> Vector2:
+	var link: TraversalLink = TraversalLink.nearest(
+		_tree, _me.here_now(), Layers.Level.BELOW, Units.m(80)
+	)
+	return link.global_position if link != null else _me.here_now()
+
+
+func _cut_heart() -> bool:
+	var den: MapLocation = _tree.get_nodes_in_group(MapLocation.GROUP)[-1] as MapLocation
+	for cell: Vector2i in CLINIC_WAY:
+		if not await _sneak(den.cell_to_world(cell)):
+			return false
+	for _try: int in 10:
+		if not await _me.cope():
+			return false
+		var heart: Node2D = null
+		for node: Node in _me.things("DenGrowth"):
+			if (node as DenGrowth).is_heart:
+				heart = node as Node2D
+		if heart == null or _den_state(CLINIC).is_broken:
+			break
+		await _me.use(heart, 10.0)
+	# Whoever is still awake has to be fought.
+	for _try: int in 30:
+		if _den_state(CLINIC).is_cleared:
+			break
+		if not await _me.cope():
+			return false
+		var last: Node2D = _me.threat(60.0)
+		if last != null:
+			await _me.bot.go_to_node(last, Units.m(1.5), 8.0)
+		await _me.bot.seconds(1.0)
+	return _den_state(CLINIC).is_cleared and await _leave_den()
+
+
+## Slowly, unless somebody has already noticed.
+func _sneak(goal: Vector2) -> bool:
+	for _frame: int in 40 * 60:
+		var here: Vector2 = _me.here_now()
+		if here.distance_to(goal) <= 14.0:
+			_me.bot.steer(Vector2.ZERO)
+			return true
+		if _me.has_to_react():
+			_me.bot.steer(Vector2.ZERO)
+			if not await _me.cope():
+				return false
+		var next: Vector2 = goal
+		for corner: Vector2 in _me.bot.path_to(goal):
+			if corner.distance_to(here) > 6.0:
+				next = corner
+				break
+		_me.bot.steer(here.direction_to(next) * 0.5)
+		var door: MapDoor = _me.nearest("MapDoor", 1.4) as MapDoor
+		if door != null and not door.is_open:
+			await _me.bot.use(door, 3.0)
+		await _me.bot.frames(1)
+	return true
+
+
+## A fight like this needs medicine and most of a day. A careful player searches for the one
+## and waits for the other.
+func _prepare() -> bool:
+	for _day: int in 3:
+		for place: String in SUPPLIES:
+			if _me.count_healing() >= WANTED_MEDICINE or _has_had_enough():
+				break
+			if place not in _searched:
+				await _search_place(place)
+		if _me.has_died:
+			return false
+		while _me.count_healing() < WANTED_MEDICINE:
+			if not await _me.craft_by_hand(&"recipe.bandage"):
+				break
+		# After a night at home, health has to be enough.
+		var is_ready: bool = _me.count_healing() >= 2 or _day > 0
+		is_ready = is_ready and _me.health_share() >= 0.8
+		if is_ready and GameClock.hour() < LAST_DEN_HOUR and not _is_late():
+			break
+		await _night()
+	await _me.heal(0.9)
+	_log.say("goes to the den with %d medicine" % _me.count_healing(), _me.player())
+	return true
+
+
+func _fight_mother() -> bool:
+	var system: DenSystem = DenSystem.current(_tree)
+	var mother: Infected = null
+	for node: Node in _tree.get_nodes_in_group(Groups.INFECTED):
+		if (node as Infected).def_id == &"enemy.den_mother":
+			mother = node as Infected
+	if mother == null:
+		_log.fail("the Den Mother is not at home", _me.player())
+		return false
+	var began: float = GameClock.total_minutes()
+	await DenMotherTactics.new(_me.bot, system, mother).run(240.0)
+	_log.say("the fight took %d seconds" % roundi(GameClock.total_minutes() - began), _me.player())
+	if not await _me.cope():
+		return false
+	await _me.bot.seconds(1.0)
+	return _den_state(SCHOOL).is_cleared and await _leave_den()
+
+
+# --- People and quests
+
+
+func _call_wren(answers: Array[String]) -> bool:
+	if not await _me.use(_me.nearest("NpcRadioSet")):
+		return false
+	return await _me.say(answers, GOODBYES)
+
+
+func _talk(npc: StringName, answers: Array[String]) -> bool:
+	var people: NpcSystem = NpcSystem.current(_tree)
+	await _me.bot.wait_until(func() -> bool: return people.find(npc) != null, 5.0)
+	if people.find(npc) == null:
+		_log.say("%s is not here" % npc, _me.player())
+		await _me.bot.seconds(20.0)
+		return false
+	if not await _me.use(people.find(npc)):
+		return false
+	return await _me.say(answers, GOODBYES)
+
+
+func _place(id: StringName) -> StoryPlace:
+	for node: Node in _tree.get_nodes_in_group(StoryPlace.GROUP):
+		if (node as StoryPlace).place_id == id:
+			return node as StoryPlace
+	return null
+
+
+func _id(quest: String) -> StringName:
+	return StringName("quest.act1." + quest)
+
+
+func _has_begun(quest: String) -> bool:
+	return _quests.state_of(_id(quest)) in [QuestLog.ACTIVE, QuestLog.COMPLETED]
+
+
+func _is_done(quest: String) -> bool:
+	return _quests.state_of(_id(quest)) == QuestLog.COMPLETED
+
+
+func _wait_done(quest: String) -> bool:
+	return await _me.bot.wait_until(func() -> bool: return _is_done(quest), 3.0)
+
+
+func _wait_stage(quest: String, stage: String) -> bool:
+	return await _me.bot.wait_until(
+		func() -> bool: return _quests.stage_of(_id(quest)) == StringName(stage), 3.0
+	)
