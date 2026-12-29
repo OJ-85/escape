@@ -1,5 +1,6 @@
 keys,en
 worldgen.region.sandbox_town,Test town
+worldgen.region.sandbox_roofs,Roof test
 worldgen.region.sandbox_field,Test field
 worldgen.place.cabin,Cabin
 worldgen.place.house_a,Elm Street 4
@@ -14,5 +15,9 @@ worldgen.place.bridge,Toll bridge
 worldgen.place.bridge_far,Bridge end
 worldgen.place.barn,Red barn
 worldgen.place.hut,Field hut
+worldgen.place.block_a,Roof block A
+worldgen.place.block_b,Roof block B
+worldgen.place.block_c,Roof block C
+worldgen.place.block_d,Roof block D
 worldgen.crossing.travel,Cross over
 worldgen.crossing.closed,The way is blocked.

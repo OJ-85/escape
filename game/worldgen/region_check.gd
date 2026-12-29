@@ -30,6 +30,8 @@ static func layout_problems(plan: RegionPlan) -> PackedStringArray:
 	for entry: Dictionary in plan.def.crossings:
 		if plan.crossing_cell(StringName(entry["id"] as String)) == -Vector2i.ONE:
 			problems.append("%s has no marker for %s" % [entry["location"], entry["id"]])
+	for id: StringName in RegionRoofways.cut_off(plan):
+		problems.append("the roof of %s is cut off from the others" % id)
 	return problems
 
 

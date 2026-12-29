@@ -32,6 +32,8 @@ var props: Array[Dictionary] = []
 var markers: Array[Dictionary] = []
 ## Stretches of road between two crossroads.
 var road_pieces: Array[Rect2i] = []
+## What joins the roofs, one level up.
+var roofways: RegionRoofways = null
 
 var _def: RegionDef = null
 var _random: RandomNumberGenerator = null
@@ -60,6 +62,7 @@ func _init(from: RegionPlan, run_seed: int) -> void:
 	for place: RegionPlace in plan.places:
 		_paint_paths(place)
 	_dress(yards)
+	roofways = RegionRoofways.new(plan, run_seed)
 
 
 func cell_kind(cell: Vector2i) -> Cell:
