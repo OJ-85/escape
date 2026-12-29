@@ -9,7 +9,7 @@ func _door_with_a_lock() -> MapDoor:
 	return null
 
 
-func test_a_lock_needs_its_key_or_a_lockpick() -> void:
+func test_a_lock_needs_its_key() -> void:
 	await open_sandbox("world/corner_shop")
 	var inventory: InventoryComponent = InventoryComponent.of(sandbox.player)
 	var door: MapDoor = _door_with_a_lock()
@@ -22,8 +22,8 @@ func test_a_lock_needs_its_key_or_a_lockpick() -> void:
 	door.close()
 	door.lock()
 	inventory.spend(&"item.shop_key", 1)
-	assert_true(door.use(sandbox.player))
-	assert_eq(inventory.count_of(&"item.lockpick"), 1)
+	assert_false(door.use(sandbox.player), "a lockpick takes time, see the loot scenarios")
+	assert_true(LockpickSystem.current(get_tree()).is_picking())
 
 
 func test_spawns_appear_once_and_stay_dead() -> void:

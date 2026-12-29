@@ -1,9 +1,6 @@
 extends Node
-## Opens locked doors for whoever carries what fits: the door's key, which is kept, or a
-## lockpick for a simple lock, which breaks.
-
-const LOCKPICK: StringName = &"item.lockpick"
-const SIMPLE: String = "simple"
+## Opens locked doors for whoever carries the door's key, which is kept. Lockpicks are up to
+## the loot feature.
 
 
 func _ready() -> void:
@@ -18,8 +15,6 @@ func _on_unlock_requested(door: Node, actor: Node) -> void:
 	var key: StringName = StringName(thing.marker.text("key"))
 	if key != &"" and inventory.count_of(key) > 0:
 		_unlock(thing, &"items.key_used", key)
-	elif thing.marker.text("lock") == SIMPLE and inventory.spend(LOCKPICK, 1):
-		_unlock(thing, &"items.lock_picked", LOCKPICK)
 
 
 func _unlock(door: MapDoor, message: StringName, item: StringName) -> void:

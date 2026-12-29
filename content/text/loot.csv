@@ -1,3 +1,10 @@
 keys,en
 loot.open,Open
 loot.empty,Empty
+loot.lock.title,Picking the lock
+loot.lock.set,Set the pin
+loot.lock.steady,Working at it. Stay close.
+loot.lock.open,The lock gives.
+loot.lock.broken,The lockpick breaks.
+loot.lock.none_left,That was the last lockpick.
+loot.setting.lock_timing,Lockpicking needs good timing
