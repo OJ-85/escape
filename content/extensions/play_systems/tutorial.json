@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "tutorial",
+      "script": "res://game/tutorial/tutorial_system.gd",
+      "order": 40
+    }
+  ]
+}
