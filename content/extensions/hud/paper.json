@@ -1,1 +1,3 @@
-{"entries": [{"id": "paper_panel", "script": "res://game/escape/paper/paper_panel.gd", "order": 27}]}
+{"entries": [
+  {"id": "paper_panel", "script": "res://game/escape/paper/paper_panel.gd", "order": 27, "params": {"area": "centre"}}
+]}

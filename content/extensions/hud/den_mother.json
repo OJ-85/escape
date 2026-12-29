@@ -1,9 +1,3 @@
-{
-  "entries": [
-    {
-      "id": "den_mother_bar",
-      "script": "res://game/bosses/den_mother/den_mother_bar.gd",
-      "order": 27
-    }
-  ]
-}
+{"entries": [
+  {"id": "den_mother_bar", "script": "res://game/bosses/den_mother/den_mother_bar.gd", "order": 27, "params": {"area": "centre"}}
+]}

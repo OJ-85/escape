@@ -1,6 +1,7 @@
 {"entries": [
+  {"id": "ui_clock", "script": "res://game/ui/hud/ui_clock.gd", "order": 22, "params": {"area": "left"}},
   {"id": "ui_interact_prompt", "script": "res://game/ui/hud/ui_interact_prompt.gd", "order": 10},
   {"id": "ui_status_tag", "script": "res://game/ui/hud/ui_status_tag.gd", "order": 20},
-  {"id": "ui_subtitles", "script": "res://game/ui/hud/ui_subtitles.gd", "order": 40},
-  {"id": "ui_toasts", "script": "res://game/ui/hud/ui_toasts.gd", "order": 95}
+  {"id": "ui_subtitles", "script": "res://game/ui/hud/ui_subtitles.gd", "order": 30, "params": {"area": "bottom"}},
+  {"id": "ui_toasts", "script": "res://game/ui/hud/ui_toasts.gd", "order": 95, "params": {"area": "right", "in_menus": true}}
 ]}

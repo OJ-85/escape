@@ -1,8 +1,7 @@
 class_name TutorialHint
 extends PanelContainer
-## The hint of the tutorial at the top of the screen: the button, and one line about it.
+## The hint of the tutorial low in the middle of the screen: the button, and one line about it.
 
-const TOP: float = 110.0
 const GAP: int = 14
 const FADE_SECONDS: float = 0.25
 
@@ -22,9 +21,6 @@ func _ready() -> void:
 	line.add_child(_glyphs)
 	line.add_child(_text)
 	add_child(line)
-	grow_horizontal = Control.GROW_DIRECTION_BOTH
-	set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_MINSIZE)
-	offset_top = TOP
 	UiService.current().input_changed.connect(_fill)
 
 
@@ -52,7 +48,6 @@ func _fill() -> void:
 		_glyphs.add_child(UiGlyph.create(action))
 	_glyphs.visible = _glyphs.get_child_count() > 0
 	_text.text = _lesson.text_key
-	reset_size()
 
 
 ## A stick covers four actions, so a gamepad shows one button where a keyboard shows four.

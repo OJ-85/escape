@@ -49,6 +49,7 @@ func _heading() -> Control:
 		line.add_child(goal_label)
 	var share: float = _service.record().explored_share(_service.plan.def.inner())
 	var text: String = tr(&"worldmap.explored").format({"share": floori(share * 100.0)})
+	line.add_child(UiKit.plain_label(UiClock.text(), UiKit.CAPTION))
 	line.add_child(UiKit.plain_label(text, UiKit.CAPTION))
 	return line
 

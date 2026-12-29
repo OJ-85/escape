@@ -21,6 +21,7 @@ var _player: Node = null
 
 
 func _ready() -> void:
+	add_to_group(UiHudShell.CORNER)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = TAG_SIZE
 	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT, Control.PRESET_MODE_MINSIZE)

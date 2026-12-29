@@ -4,7 +4,6 @@ extends VBoxContainer
 ## the helicopter, and what stops the work.
 
 const WIDTH: float = 420.0
-const TOP: float = 40.0
 
 var _title: Label = null
 var _work: ProgressBar = null
@@ -14,10 +13,7 @@ var _hint: Label = null
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_CENTER_TOP)
-	offset_left = -WIDTH / 2.0
-	offset_right = WIDTH / 2.0
-	offset_top = TOP
+	custom_minimum_size.x = WIDTH
 	_title = _add_label("air.field.work")
 	_work = _add_bar(&"accent", 10.0)
 	_add_label("air.field.hull")
