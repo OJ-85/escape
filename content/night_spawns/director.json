@@ -1,0 +1,4 @@
+[
+  {"id": "night_spawn.husk", "enemy": "enemy.husk", "cost": 1, "weight": 10, "max_per_wave": 20},
+  {"id": "night_spawn.sprinter", "enemy": "enemy.sprinter", "cost": 2.5, "weight": 4, "min_day": 2, "max_per_wave": 6}
+]

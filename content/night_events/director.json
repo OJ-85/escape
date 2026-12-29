@@ -1,0 +1,12 @@
+[
+  {
+    "id": "night_event.power_cut",
+    "script": "res://game/director/events/power_cut.gd",
+    "cost": 3,
+    "weight": 4,
+    "min_day": 2,
+    "from_hour": 23.5,
+    "to_hour": 4,
+    "params": {"radius_m": 40, "seconds": 45, "flicker_seconds": 1.5}
+  }
+]

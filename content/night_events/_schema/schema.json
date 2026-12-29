@@ -1,0 +1,72 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "script",
+    "cost"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cost": {
+      "type": "number",
+      "description": "Points it takes from the night's budget. A Husk costs 1.",
+      "minimum": 0
+    },
+    "weight": {
+      "type": "number",
+      "description": "How often it is chosen, compared with the others",
+      "minimum": 0
+    },
+    "min_day": {
+      "type": "integer",
+      "description": "First day on which it can appear",
+      "minimum": 1
+    },
+    "regions": {
+      "type": "array",
+      "description": "Regions it belongs to, such as brennock. Empty means everywhere.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "elsewhere_from_day": {
+      "type": "integer",
+      "description": "From this day on it also appears outside its regions. 0 means never.",
+      "minimum": 0
+    },
+    "script": {
+      "type": "string",
+      "description": "Script that extends NightEvent",
+      "pattern": "^res://.+\\.gd$"
+    },
+    "params": {
+      "type": "object",
+      "description": "Values read only by the script"
+    },
+    "needs_home": {
+      "type": "boolean",
+      "description": "Only happens while the player is at a hideout"
+    },
+    "from_hour": {
+      "type": "number",
+      "description": "Earliest hour of the clock",
+      "minimum": 0,
+      "maximum": 24
+    },
+    "to_hour": {
+      "type": "number",
+      "description": "Latest hour of the clock, usually after midnight",
+      "minimum": 0,
+      "maximum": 24
+    }
+  }
+}
