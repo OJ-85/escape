@@ -76,7 +76,6 @@ All numbers of a gun are in `content/weapons/guns.json`, those of a throwable in
 
 ## Known gaps
 
-- No loot table holds guns, ammunition, mods or the new bombs yet.
 - Objects in the air and burning ground are not saved. They last for seconds.
 - Only roofs of compiled maps count as roofs for throws.
 - The pictures are simple and have no relief, unlike the generated art.

@@ -1,0 +1,17 @@
+[{
+  "id": "dialogue.samples.hollis", "tags": ["sample"], "npc": "npc.samples.hollis",
+  "start": [{"to": "hub"}],
+  "nodes": [
+    {"id": "hub", "topics": true,
+     "lines": [
+       {"text_key": "trade.samples.hollis.infected", "when": [{"if": "can_trade", "trader": "trader.samples.hollis", "not": true}]},
+       {"text_key": "trade.samples.hollis.hello", "when": [{"if": "can_trade", "trader": "trader.samples.hollis"}]}
+     ],
+     "choices": [
+       {"text_key": "trade.samples.hollis.show", "to": "end",
+        "when": [{"if": "can_trade", "trader": "trader.samples.hollis"}],
+        "effects": [{"do": "trade", "trader": "trader.samples.hollis"}]},
+       {"text_key": "trade.samples.hollis.bye", "to": "end"}
+     ]}
+  ]
+}]

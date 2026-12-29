@@ -1,1 +1,1 @@
-{"entries": [{"id": "trade_desk", "script": "res://game/trade/trade_desk.gd", "order": 20}]}
+{"entries": [{"id": "trade_desk", "script": "res://game/trade/trade_desk.gd", "order": 20}, {"id": "trade_stage", "script": "res://game/trade/ui/trade_stage.gd", "order": 21}]}
