@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Escape</title>
+<meta name="claude:search" content="Escape, a top-down 2D survival horror game that runs in the browser. The player explores a quarantined town by day, holds out at night and looks for a way out. Dark, hand-lit look. Keyboard and mouse, gamepad, or on-screen touch controls.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+html, body { margin: 0; height: 100%; background: #050507; color: #d9d3c5; overflow: hidden; overscroll-behavior: none; touch-action: none; font: 16px/1.5 "Barlow", "Segoe UI", system-ui, sans-serif; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+canvas { display: block; outline: none; touch-action: none; }
+button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+#start { position: fixed; inset: 0; display: grid; place-content: center; gap: 14px; padding: 24px; text-align: center; background: radial-gradient(ellipse at 50% 110%, #2a1a0c, #050507 60%); z-index: 3; }
+#start h1 { margin: 0; font: 600 clamp(40px, 12vh, 96px)/1 "Barlow Condensed", "Arial Narrow", sans-serif; letter-spacing: .02em; }
+#start p { margin: 0; color: #a59e8f; max-width: 46ch; justify-self: center; }
+#play { justify-self: center; min-width: 200px; min-height: 48px; margin-top: 8px; background: #c79a4b; color: #14100a; border: 0; font-weight: 600; font-size: 18px; cursor: pointer; }
+#play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#bar { justify-self: center; width: min(320px, 70vw); height: 4px; background: #2b2822; }
+#bar i { display: block; height: 100%; width: 0; background: #c79a4b; }
+#problem { color: #e07a5f; }
+[hidden] { display: none !important; }
+
+#touch { position: fixed; inset: 0; z-index: 2; touch-action: none; }
+#touch button { position: absolute; width: var(--d, 52px); height: var(--d, 52px); padding: 0; border-radius: 50%; border: 1.5px solid #d9d3c566; background: #0a0a0c99; font-weight: 600; font-size: 15px; line-height: 1; transform: translate(50%, 50%); }
+#touch button small { display: block; margin-top: 2px; font-weight: 400; font-size: 10px; color: #cfc8b8; }
+#touch button.on { background: #c79a4bcc; color: #14100a; }
+#touch button.on small { color: #14100a; }
+#touch.menu { pointer-events: none; }
+#touch.menu button { pointer-events: auto; }
+#touch.menu button.fight { display: none; }
+#touch button.wide { border-radius: 8px; height: 34px; width: 54px; font-size: 12px; transform: none; }
+.stick { position: absolute; width: 112px; height: 112px; margin: -56px; border-radius: 50%; border: 1.5px solid #d9d3c540; pointer-events: none; }
+.stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: #d9d3c555; }
+#turn { position: fixed; left: 0; right: 0; bottom: 45%; z-index: 4; text-align: center; padding: 14px; background: #14100af2; }
+@media (orientation: landscape) { #turn { display: none; } }
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="touch" class="menu" hidden></div>
+<div id="turn" hidden>Turn the phone sideways to play.</div>
+<div id="start">
+	<h1>ESCAPE</h1>
+	<p id="hint"></p>
+	<button id="play">Play</button>
+	<div id="bar" hidden><i></i></div>
+	<p id="problem" role="alert" hidden></p>
+</div>
+<script src="$GODOT_URL"></script>
+<script>
+'use strict';
+const CONFIG = $GODOT_CONFIG;
+// Filled in by tools/web/pack.py: for each file its unpacked size and its gzipped parts.
+const FILES = {};
+const $ = (id) => document.getElementById(id);
+const isTouch = matchMedia('(pointer: coarse)').matches;
+const size = Object.values(CONFIG.fileSizes).reduce((a, b) => a + b, 0);
+
+function fail(error) {
+	console.error(error);
+	$('bar').hidden = true;
+	$('problem').hidden = false;
+	$('problem').textContent = 'The game could not start: ' + (error && error.message || error);
+}
+
+// --- Picture size. The game is lit per pixel, so a phone's full resolution would be too slow.
+{
+	const real = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio');
+	const most = isTouch ? 1.0e6 : 2.1e6;
+	Object.defineProperty(window, 'devicePixelRatio', {
+		configurable: true,
+		get() {
+			const own = real && real.get ? real.get.call(window) : 1;
+			return Math.min(own, Math.max(Math.sqrt(most / (innerWidth * innerHeight)), 0.5));
+		},
+	});
+}
+
+// --- Loading. Hosts limit the size of a file, so the big ones come as gzipped parts.
+let received = 0;
+function open(name) {
+	const parts = FILES[name].parts.map((part) => fetch(part).then((response) => {
+		if (!response.ok) throw new Error(`${part}: ${response.status}`);
+		return response.body;
+	}));
+	let index = 0, reader = null;
+	const joined = new ReadableStream({
+		async pull(out) {
+			for (;;) {
+				if (!reader) {
+					if (index === parts.length) return out.close();
+					reader = (await parts[index++]).getReader();
+				}
+				const { done, value } = await reader.read();
+				if (!done) return out.enqueue(value);
+				reader = null;
+			}
+		},
+	});
+	const counter = new TransformStream({
+		transform(chunk, out) {
+			received += chunk.byteLength;
+			$('bar').firstElementChild.style.width = `${Math.min(received / size, 1) * 100}%`;
+			out.enqueue(chunk);
+		},
+	});
+	return joined.pipeThrough(new DecompressionStream('gzip')).pipeThrough(counter);
+}
+const ownFetch = window.fetch.bind(window);
+window.fetch = (what, options) => {
+	const name = String(what && what.url || what).split('/').pop();
+	if (!FILES[name]) return ownFetch(what, options);
+	return Promise.resolve(new Response(open(name), { headers: { 'content-type': 'application/wasm' } }));
+};
+
+async function start() {
+	$('play').hidden = true;
+	$('bar').hidden = false;
+	const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
+	if (missing.length) throw new Error('this browser lacks ' + missing.join(', '));
+	if (isTouch) CONFIG.args = CONFIG.args.concat('--', '--touch');
+	await new Engine(CONFIG).startGame();
+	$('start').remove();
+	if (isTouch) {
+		$('touch').hidden = $('turn').hidden = false;
+	}
+	$('canvas').focus();
+}
+$('hint').textContent = isTouch
+	? `Left thumb moves, right thumb aims, and a tap strikes there. Best with sound. About ${Math.round(Object.values(FILES).reduce((sum, file) => sum + file.packed, 0) / 1e6)} MB to load.`
+	: 'WASD and mouse, or a gamepad. Best with sound. Your progress is kept in this browser.';
+$('play').addEventListener('click', () => {
+	if (isTouch) enterFullscreen();
+	start().catch(fail);
+}, { once: true });
+
+function enterFullscreen() {
+	const root = document.documentElement;
+	if (!root.requestFullscreen) return;
+	root.requestFullscreen({ navigationUI: 'hide' })
+		.then(() => screen.orientation.lock('landscape'))
+		.catch(() => {});
+}
+
+// --- Touch controls. They are a gamepad to the game, so every menu and prompt already fits.
+if (isTouch) {
+	const pad = {
+		id: 'Touch controls', index: 0, connected: true, mapping: 'standard', timestamp: 0,
+		axes: [0, 0, 0, 0],
+		buttons: Array.from({ length: 17 }, () => ({ pressed: false, touched: false, value: 0 })),
+	};
+	const others = navigator.getGamepads ? navigator.getGamepads.bind(navigator) : () => [];
+	navigator.getGamepads = () => {
+		let real = [];
+		try { real = Array.from(others()).filter(Boolean); } catch (error) { /* not allowed here */ }
+		return real.length ? real : [pad];
+	};
+	const announce = () => {
+		const event = new Event('gamepadconnected');
+		event.gamepad = pad;
+		window.dispatchEvent(event);
+	};
+	// The game looks once per frame, so even the shortest tap has to last for a few of them.
+	const SHORTEST = 90;
+	const since = {}, letGo = {};
+	const press = (button, down) => {
+		const now = performance.now();
+		const wait = down ? 0 : SHORTEST - (now - (since[button] || 0));
+		clearTimeout(letGo[button]);
+		if (wait > 0) {
+			letGo[button] = setTimeout(press, wait, button, false);
+			return;
+		}
+		if (down) since[button] = now;
+		pad.buttons[button] = { pressed: down, touched: down, value: down ? 1 : 0 };
+		pad.timestamp = now;
+	};
+
+	const L3 = 10;
+	const REACH = 48;
+	// Label, caption, button, distance from the right or left edge, and from the bottom.
+	const ROUND = [
+		['RT', 'Hit', 7, 'right', 176, 44, 64],
+		['X', 'Use', 2, 'right', 196, 118],
+		['A', 'Climb', 0, 'right', 128, 160],
+		['B', 'Dodge', 1, 'right', 52, 172],
+		['LT', 'Block', 6, 'right', 246, 52],
+		['Y', 'Tool', 3, 'right', 262, 112, 44],
+		['R3', 'Crouch', 11, 'left', 196, 44],
+	];
+	const WIDE = [
+		['Bag', 8, 'right', 72], ['Pause', 9, 'right', 10], ['RB heavy', 5, 'right', 134], ['LB shove', 4, 'right', 196],
+		['Light', 12, 'left', 10], ['Heal', 13, 'left', 72], ['◀ item', 14, 'left', 134], ['item ▶', 15, 'left', 196],
+	];
+	// Tabs, accept, back and pause are also for menus. The rest only gets in the way there.
+	const IN_MENUS = [0, 1, 4, 5, 9];
+	const layer = $('touch');
+	// Called by the game. In menus the picture gets the touches itself, so lists and sliders work.
+	window.escapePlaying = (playing) => {
+		layer.classList.toggle('menu', !playing);
+		if (!playing) for (const id of [...fingers.keys()]) release(id);
+	};
+	const add = (label, caption, button) => {
+		const node = document.createElement('button');
+		if (!IN_MENUS.includes(button)) node.classList.add('fight');
+		node.tabIndex = -1;
+		node.textContent = label;
+		if (caption) node.append(Object.assign(document.createElement('small'), { textContent: caption }));
+		const set = (down) => (event) => {
+			event.preventDefault();
+			event.stopPropagation();
+			if (down) node.setPointerCapture(event.pointerId);
+			node.classList.toggle('on', down);
+			press(button, down);
+		};
+		node.addEventListener('pointerdown', set(true));
+		for (const type of ['pointerup', 'pointercancel']) node.addEventListener(type, set(false));
+		layer.append(node);
+		return node;
+	};
+	for (const [label, caption, button, side, x, y, d] of ROUND) {
+		const node = add(label, caption, button);
+		node.style.cssText = `${side}:${x}px;bottom:${y}px;${d ? `--d:${d}px;` : ''}${side === 'left' ? 'transform:translate(-50%,50%)' : ''}`;
+	}
+	for (const [label, button, side, x] of WIDE) {
+		const node = add(label, '', button);
+		node.classList.add('wide');
+		node.style.cssText = `${side}:${x}px;top:8px`;
+	}
+
+	// The rest of the screen: a drag is a stick, and a short tap is a click for the menus.
+	const fingers = new Map();
+	const click = (x, y) => {
+		const canvas = $('canvas');
+		const send = (type, buttons) => canvas.dispatchEvent(new MouseEvent(type, {
+			bubbles: true, cancelable: true, clientX: x, clientY: y, button: 0, buttons,
+		}));
+		send('mousemove', 0);
+		setTimeout(() => send('mousedown', 1), 30);
+		setTimeout(() => send('mouseup', 0), 110);
+	};
+	const tilt = (finger, x, y) => {
+		pad.axes[finger.axis] = x;
+		pad.axes[finger.axis + 1] = y;
+		pad.timestamp = performance.now();
+	};
+	layer.addEventListener('pointerdown', (event) => {
+		event.preventDefault();
+		const axis = event.clientX < innerWidth / 2 ? 0 : 2;
+		if ([...fingers.values()].some((other) => other.axis === axis)) return;
+		layer.setPointerCapture(event.pointerId);
+		const ring = document.createElement('div');
+		ring.className = 'stick';
+		ring.append(document.createElement('i'));
+		ring.style.left = `${event.clientX}px`;
+		ring.style.top = `${event.clientY}px`;
+		ring.hidden = true;
+		layer.prepend(ring);
+		fingers.set(event.pointerId, { axis, ring, x: event.clientX, y: event.clientY, at: performance.now(), moved: false });
+	});
+	layer.addEventListener('pointermove', (event) => {
+		const finger = fingers.get(event.pointerId);
+		if (!finger) return;
+		let x = event.clientX - finger.x, y = event.clientY - finger.y;
+		const length = Math.hypot(x, y);
+		if (!finger.moved && length < 8) return;
+		finger.moved = true;
+		finger.ring.hidden = false;
+		const kept = Math.min(1, REACH / length);
+		x *= kept;
+		y *= kept;
+		finger.ring.firstChild.style.transform = `translate(${x}px, ${y}px)`;
+		tilt(finger, x / REACH, y / REACH);
+		// Pushing the thumb well past the ring runs.
+		const runs = length > REACH * 1.6;
+		if (finger.axis === 0 && runs !== pad.buttons[L3].pressed) press(L3, runs);
+	});
+	const release = (id) => {
+		const finger = fingers.get(id);
+		fingers.delete(id);
+		finger.ring.remove();
+		tilt(finger, 0, 0);
+		if (finger.axis === 0) press(L3, false);
+	};
+	const lift = (event) => {
+		const finger = fingers.get(event.pointerId);
+		if (!finger) return;
+		release(event.pointerId);
+		if (event.type === 'pointerup' && !finger.moved && performance.now() - finger.at < 400) click(finger.x, finger.y);
+	};
+	layer.addEventListener('pointerup', lift);
+	layer.addEventListener('pointercancel', lift);
+	document.addEventListener('contextmenu', (event) => event.preventDefault());
+	// The engine starts to listen while it starts, and hears about this pad then or a second later.
+	const started = setInterval(() => {
+		if ($('start')) return;
+		clearInterval(started);
+		announce();
+	}, 300);
+}
+</script>
+</body>
+</html>

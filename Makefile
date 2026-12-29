@@ -1,6 +1,6 @@
 # Every target is a thin wrapper, so local runs and continuous integration match.
 # Add FEATURE=<name> to unit, scenario and golden to run one feature's tests.
-.PHONY: setup lint import validate unit scenario golden golden-update test art run run-headless export-linux export-windows format clean help
+.PHONY: setup lint import validate unit scenario golden golden-update test art run run-headless export-linux export-windows export-web format clean help
 
 GODOT ?= .tools/godot/godot
 export GODOT := $(abspath $(GODOT))
@@ -37,6 +37,9 @@ export-linux: ## Build and start-test the Linux release
 
 export-windows: ## Build the Windows release
 	tools/ci/export.sh windows
+
+export-web: ## Build the browser release
+	tools/ci/export.sh web
 
 clean: ## Delete build output and the import cache
 	rm -rf build .godot

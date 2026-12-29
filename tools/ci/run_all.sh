@@ -63,7 +63,7 @@ stage_golden() { bash tests/golden/_harness/run.sh ${FEATURE:+"$FEATURE"}; }
 
 stage_export() {
 	tools/get_godot.sh --templates || return 1
-	tools/ci/export.sh linux && tools/ci/export.sh windows
+	tools/ci/export.sh linux && tools/ci/export.sh windows && tools/ci/export.sh web
 }
 
 # Long jobs: tools/<tool>/nightly.sh
