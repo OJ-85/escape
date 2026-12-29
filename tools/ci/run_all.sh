@@ -46,18 +46,49 @@ run_gut() { # kind extra_args...
 		[[ -n "$FEATURE" ]]
 		return
 	fi
-	LOG_FILTER=outside_tests godot_strict "$kind" --headless --path . "$@" -s res://addons/gut/gut_cmdln.gd \
-		-gconfig=res://tests/gutconfig.json -gdir="res://$dir" \
-		-gjunit_xml_file="res://build/$kind.xml" || return 1
+	run_gut_dirs "$kind" "res://$dir" "$@"
+}
+
+run_gut_dirs() { # log_name comma_separated_dirs extra_args...
+	local name="$1" dirs="$2"
+	shift 2
+	LOG_FILTER=outside_tests godot_strict "$name" --headless --path . "$@" -s res://addons/gut/gut_cmdln.gd \
+		-gconfig=res://tests/gutconfig.json -gdir="$dirs" \
+		-gjunit_xml_file="res://build/$name.xml" || return 1
 	# GUT exits 0 when a test script fails to load, so make sure tests really ran.
-	grep -qE '^Passing Tests +[1-9]' "$BUILD/$kind.log"
+	grep -qE '^Passing Tests +[1-9]' "$BUILD/$name.log"
 }
 
 stage_unit() { run_gut unit; }
 
 # A fixed frame rate makes headless scenarios run faster than real time and
 # gives the same result on every machine.
-stage_scenario() { run_gut scenario --fixed-fps 60; }
+# Split over two runs side by side, because one run no longer fits in the time limit.
+stage_scenario() {
+	if [[ -n "$FEATURE" ]]; then
+		run_gut scenario --fixed-fps 60
+		return
+	fi
+	local halves=("" "") pids=() index=0 failed=0 dir half
+	if compgen -G 'tests/scenario/test_*.gd' >/dev/null; then
+		echo "Move the tests in tests/scenario/ into a folder of their feature, or they do not run." >&2
+		return 1
+	fi
+	for dir in tests/scenario/*/; do
+		find "$dir" -name 'test_*.gd' | grep -q . || continue
+		halves[index % 2]+="${halves[index % 2]:+,}res://${dir%/}"
+		index=$((index + 1))
+	done
+	for half in 0 1; do
+		run_gut_dirs "scenario_half_$half" "${halves[half]}" --fixed-fps 60 >"$BUILD/scenario_half_$half.out" 2>&1 &
+		pids+=("$!")
+	done
+	for half in 0 1; do
+		wait "${pids[half]}" || failed=1
+		cat "$BUILD/scenario_half_$half.out"
+	done
+	return $failed
+}
 
 stage_golden() { bash tests/golden/_harness/run.sh ${FEATURE:+"$FEATURE"}; }
 
