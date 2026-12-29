@@ -93,5 +93,15 @@
   "view": {
     "street_from_roof": [0.42, 0.47, 0.6],
     "fade_seconds": 0.35
+  },
+  "infected": {
+    "check_frames": 3,
+    "vault_speed": 0.55,
+    "vault_path_cost_m": 1.5,
+    "vault_give_up_seconds": 2.0,
+    "vault_swell": 0.14,
+    "climb_reach_m": 0.8,
+    "climb_seconds": 1.4,
+    "climb_pursue_seconds": 12
   }
 }
