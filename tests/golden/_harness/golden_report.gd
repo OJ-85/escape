@@ -1,5 +1,5 @@
 extends RefCounted
-## Writes build/golden/index.html: baseline, result and difference side by side, failures first.
+## Writes a page to build/golden/: baseline, result and difference side by side, failures first.
 
 const STYLE: String = """
 body { background: #16181a; color: #ddd; font: 15px sans-serif; margin: 24px }
@@ -44,7 +44,7 @@ func html() -> String:
 	return PAGE % [title, STYLE, title, "\n".join(_failed), "\n".join(_passed)]
 
 
-func save(folder: String) -> void:
-	var file: FileAccess = FileAccess.open(folder.path_join("index.html"), FileAccess.WRITE)
+func save(path: String) -> void:
+	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	file.store_string(html())
 	file.close()
