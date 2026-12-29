@@ -1,0 +1,79 @@
+// Three houses the bulldozers went through. Only the doorsteps and one cellar cupboard are left.
+@location location.buffer.razed_street
+@name buffer.place.razed_street
+@size 38 34
+@tags site ruin
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.oil_stain
+c prop asset=sprite.buffer.stump physics=low angle=110
+d tile asset=tile.world.concrete
+e spawn enemy=enemy.crawler state=dormant
+f prop asset=sprite.world.rubble angle=75
+g prop asset=sprite.world.leaves_small
+h prop asset=sprite.world.leaves_small angle=75
+i tile asset=tile.world.concrete physics=low
+j prop asset=sprite.world.sofa physics=low
+k prop asset=sprite.world.bathtub physics=low
+l marker id=buffer.razed_street.step
+m prop asset=sprite.world.fridge physics=low
+n container kind=fridge loot=loot.common.kitchen
+o tile asset=tile.world.asphalt
+p prop asset=sprite.world.skid angle=110
+q prop asset=sprite.world.road_line
+r spawn enemy=enemy.husk state=idle
+s prop asset=sprite.world.rubble
+t prop asset=sprite.world.skid
+u prop asset=sprite.world.papers
+v tile asset=tile.world.asphalt physics=low
+w tile asset=tile.buffer.scorched physics=low
+x prop asset=sprite.world.car_burnt physics=low
+y prop asset=sprite.world.leaves_small angle=110
+z prop asset=sprite.buffer.crater
+A prop asset=sprite.world.skid angle=200
+B prop asset=sprite.world.oil_stain angle=75
+C prop asset=sprite.world.oil_stain angle=200
+D spawn enemy=enemy.husk state=dormant
+F prop asset=sprite.world.sink physics=low
+G prop asset=sprite.world.skid angle=75
+H container kind=locker loot=loot.common.bedroom
+I prop asset=sprite.world.rubble angle=200
+J prop asset=sprite.buffer.stump physics=low
+K prop asset=sprite.world.puddle angle=75
+
+@level street
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaabaaaaaaaaaaaaaacaaaaaaaaaaaaa
+aaaaaaaaaaaaaaa#d####dddaaaaaaaaaaaaaa
+aaaad#ddddd#daadddddddddaaaddd#d#d#daa
+aaaadddddddd#aadddddddd#aaadddddddddaa
+aaaa#dddeddddaa#ddfddgd#aaadddddddddaa
+aaaa#dhddddd#aadddijddddaaadddddddddaa
+aaaadddikddddaadddddldddaaa#dddmddd#aa
+aaaadddddddd#aadddddddddaaadddddddddaa
+aaaadddddddd#aadddndddd#aaa#ddddddd#aa
+aaaa#ddddddddaa#dddd#dddaaa#ddddddd#aa
+aaaadddddddddaaaaaaaaaaaaaa#ddd#ddd#aa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+oooooooooooooooooooooooooooooooooooooo
+ooopoooooooooooooooooooooooooooooooooo
+EooqoooooooqroosoooqtooooooqoooooooqoE
+oooooooouooooooooooooooooooooooooooooo
+oooooooooooovvvvvooooooaoooooooooooooo
+aaaaaaaaaaaawwxwwaaaaaayaaaaaaaaaaaaaa
+aaaaaaaaaaaaadaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaddd#d#ddzaaaaaacaaaddddd#dd#aaaaa
+aaaaa#ddddddddaaaaaaaaAadddddddddaaaBa
+aaaaa#ddddddddaaaaaaaaaadddddddd#aaaaa
+aaaaa#ddddddd#aaaaaaCaaa#dddDddddaaaaa
+aaaaaddddFddddaaaaaaaaaa#ddddddddaaaaa
+aaaaaddddGddddaaaaaaaaaadddddHdddaaaaa
+aaaaadddddddddaaaaaaaaaadddddddd#aaaIa
+aaaaadddddddd#ayaaaaaaaadddddddddaaaaa
+aaaJaadd###dddaaaaaaaaaa##dddd#ddaaaaa
+aaaaataaaaaaaaaaaaaaaaaaaaaaaaaaaJaaaa
+aaaAaaaaaaaaaaaaaaaaaKaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

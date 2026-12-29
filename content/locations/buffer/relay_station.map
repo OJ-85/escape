@@ -1,0 +1,92 @@
+// The Authority's relay station. Wren's voice comes from here: the signals room in the north has a door of its own.
+// The troops watch the road in the south. The cut in the wire on the west side leads to the door without passing them.
+@location location.buffer.relay_station
+@name buffer.place.relay_station
+@size 38 36
+@tags landmark radio military
+
+@legend
+a tile asset=tile.buffer.scorched
+b tile asset=tile.buffer.scorched physics=low
+c prop asset=sprite.world.fence_chain physics=low
+d tile asset=tile.world.gravel
+e prop asset=sprite.buffer.stump physics=low angle=110
+f prop asset=sprite.world.fence_chain physics=low angle=90
+g prop asset=sprite.world.skid angle=75
+h room size=18x10 daylight=0.35
+i tile asset=tile.world.floor_lino
+j tile asset=tile.world.floor_lino physics=low
+k prop asset=sprite.buffer.desk_radio physics=low
+l prop asset=sprite.world.shelf physics=low
+m marker id=buffer.relay.wren
+n marker id=buffer.relay.radio
+o marker id=buffer.relay.beacon use=main.use.beacon hold=4
+p prop asset=sprite.world.puddle angle=110
+q prop asset=sprite.world.office_chair physics=low
+r light colour=#cfe0ff radius_m=6
+s light colour=#ffd9a0 radius_m=6
+t container kind=shelf loot=loot.common.electronics
+u spawn npc=npc.main.wren
+v prop asset=sprite.world.desk physics=low
+w prop asset=sprite.world.bed physics=low
+x container kind=locker loot=loot.buffer.soldier
+y prop asset=sprite.world.filing_cabinets physics=low
+z spawn enemy=enemy.fca_trooper state=idle
+A prop asset=sprite.world.leaves_small angle=110
+B prop asset=sprite.world.generator physics=low
+C tile asset=tile.world.gravel physics=low
+D fuse_box
+F prop asset=sprite.world.rubble
+G prop asset=sprite.world.papers angle=75
+H prop asset=sprite.buffer.antenna physics=low
+I prop asset=sprite.buffer.army_truck physics=low
+J prop asset=sprite.buffer.stump physics=low
+K prop asset=sprite.world.floodlight physics=low
+L light colour=#dfe8ff radius_m=8
+M post enemy=enemy.line_searchlight facing=90
+N marker id=buffer.relay_station.road_1 patrol=road step=1
+O prop asset=sprite.world.sandbags physics=low
+P marker id=buffer.relay_station.road_2 patrol=road step=2
+Q prop asset=sprite.buffer.crater
+R prop asset=sprite.world.skid
+S prop asset=sprite.world.papers angle=200
+T marker id=buffer.relay_station.road_3 patrol=road step=3
+U marker id=buffer.relay_station.road_4 patrol=road step=4
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaabbcbbbcbbbcbbbcbbbcbbbcbbbcbaaaaaa
+aaabaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaa
+aaabaaddddddddddddddddddddddddddbaaeaa
+aaafaaddddddddddddgdddddddddddddfaaaaa
+aaabaaddd###=##=#############dddbaaaaa
+aaabaaddd#hiiiiiii#iiiiiiiii#dddbaaaaa
+aaabaaddd#iiijkiii#ijkiiijli#dddbaaaaa
+aaafaaddd#iiimiiii#iiniiiiio#dddfapaaa
+aaabaaddd+iiiiiqii#iiiiiriii#dddbaaaaa
+aaabaaddd#iiiiiiii#iiiiiiiii=dddbaaaaa
+aaabaaddd#iiiisiit#iiiiiiiii#dddbaaaaa
+aaafaaddd#iiiiiuii#iijviiiit#dddfaaaaa
+aaabaaddd#iiiiiiii+iiiiiiiii#dddbaaaaa
+aaabaaddd#ijwiiiii#iiiiiiiix#dddbaaaaa
+aaabaaddd#iiiiijyi#iiiiiiiii#dddbaaaaa
+aaafaaddd############=##+####dddfaaaaa
+aaabaaddddddddddddddddddddddddddbaaaaa
+aaaaaaddddddddddddddddddddddzdddbaaAaa
+Eaaaaaddddddddddddddddddddddddddbaaaaa
+aaaaaadddddddddddBddddddddddddddfaaaaE
+aaaaaadedddCCCddddddDFddCCCCCCCdbaaaaa
+aaabaaddGddCHCddddddddddCCCICCCdbaaaaa
+aaabaadddddCCCdddddFddddCCCCCCCGbaaaaa
+aaafaadddddddddddJddddddddddddddfaaaaa
+aaabaaddddddddddddddddKdddddddddbaaaaa
+aaabaadddeddddddddddddLdddddddddbaaaaa
+aaabaaddddddddddddddddddddddddddbaaaaa
+aaafaaJdddddddddMdddNddCOddddPddfaaaaa
+aaabaadddddddCOdddddzdddddddddddbaaaaa
+aaaaaadddddddddddQdddddddddRdaddSaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaTaaaaaaaa
+aaaaaaaaaaaaUaaaaaaaaaaaaaapaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,96 @@
+// The logging road out of Coldwater, where the forest was cut down for a clear field of fire.
+// The first mines are behind a sign and off the road, so that a new arrival learns what the marks mean.
+@location location.buffer.treeline
+@name buffer.place.treeline
+@size 40 42
+@tags landmark crossing start military
+
+@legend
+a tile asset=tile.world.forest
+b tile asset=tile.buffer.scorched
+c tile asset=tile.world.forest physics=low
+d tile asset=tile.buffer.scorched physics=low
+e prop asset=sprite.world.skid
+f prop asset=sprite.buffer.stump physics=low angle=110
+g mine chance=0.8
+h prop asset=sprite.world.tree_pine physics=low
+i prop asset=sprite.world.fence_chain physics=low angle=90
+j prop asset=sprite.buffer.stump physics=low
+k prop asset=sprite.buffer.crater
+l prop asset=sprite.world.tree_pine physics=low angle=110
+m prop asset=sprite.world.puddle angle=110
+n prop asset=sprite.world.bush physics=veil
+o prop asset=sprite.world.papers
+p room size=6x5 daylight=0.4
+q tile asset=tile.world.floor_wood
+r container kind=locker loot=loot.common.garage
+s light colour=#ffd9a0 radius_m=5 flicker=0.3
+t prop asset=sprite.world.rubble angle=110
+u prop asset=sprite.world.skid angle=110
+v prop asset=sprite.world.rubble
+w tile asset=tile.world.floor_wood physics=low
+x prop asset=sprite.world.mattress physics=low
+y spawn npc=npc.main.hale
+z prop asset=sprite.world.chair physics=low
+A prop asset=sprite.world.log physics=low
+B prop asset=sprite.world.leaves_small
+C prop asset=sprite.buffer.mine_sign physics=low
+D prop asset=sprite.world.sandbags physics=low
+F prop asset=sprite.world.barrier physics=low
+G tile asset=tile.world.dirt
+H spawn enemy=enemy.husk state=dormant
+I crossing id=crossing.coldwater_buffer
+J start
+K light colour=#ffb366 radius_m=7
+L prop asset=sprite.world.floodlight physics=low
+M prop asset=sprite.world.puddle
+N prop asset=sprite.world.puddle angle=75
+O prop asset=sprite.world.log physics=low angle=75
+P mine chance=0.9
+Q prop asset=sprite.world.skid angle=200
+R prop asset=sprite.world.puddle angle=200
+S container kind=crate loot=loot.buffer.supplies
+
+@level street
+aaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbb
+accccaaaaaaaaabdbbbbbbbbbbebbbbbbbbbbbbb
+accccaaaaaaafbbdbbbgbbbbbbbbbbbbbgbbbebb
+acchcaccccaaabbibbbbbbbjbbbbbbbbbbbbbbbb
+accccaccccaaabbdbbbbbbbbbbkbbbbbbbbbbbbb
+aaaaaacclcaafbbdbbbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaccccaaabbdbbbbbbb########bbbbmbfbb
+aaccccnaaaaaabbibbjbbbo#pqqqqr#bbjbbbbbb
+aaccccaaccccabbdbbbbbbb#qqqsqq#bbbbbbbtb
+aacchcaaccccabbdbbbbbub=qqqqqq=bbbbbgbbb
+aaccccaacchcaabdbbbvbbb#wxyqzq#bbbbbbbbb
+aaaaaaaaccccabbibbbbbbb#qqqqqq#bbbbbbbbb
+aaaaaaaaaaaaaaadbbbbbbb###+####bbbbbbbbb
+aaaacAcaaaaaaabdbbBbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaanaabbdbbbbjbbbbbbbbbbbbbbbbfbb
+aaaacAcaaaaaaabibCbbbbbbbbdDbbbbbgbbbbbb
+aaaaaaaaaaaaaaadbbbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaabbbbdFbbbbbbbbbbbbbbbbbbbbb
+GGGGGGGGGGGGGGGGGGGbbbbbbbbbbbbbbbbbbbbb
+GGGGGGGGGGGGGGGGGGGGGGbbbbbbbbbbbbbHbbbb
+GGIGGGGJGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGbGGGGGGGGGGGGGGGGGGGGGGGGE
+aaaaaaaaaaaaabKGGGGGGGGGGGGGGGGGGGGGGGGG
+aanaaaaaaaaaaabdbbbGGGGGGGGGGGGGGGGGGGGG
+aaaaaaaaaaaaaLadbbMbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaanaaaaabibdFbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaabbdbbbbbbbbbbjbbjbbbNfbbfbb
+aaacOcaaaaaaaabdbCbbbfbbbbbbbbbbbbbbbbbb
+aaaaaaaccccaabbdbbPbbbbbbbbbNbbbbbbbbbQb
+aaRaaaaccccaaaaibbbbbbbbPbbbbPbbbbPbbbbb
+accccaacchcaabbdbbbbbbbbbbbbbbbbbbbbbbbb
+accccaaccccaaabdbbbbbbbbbbbbbbbbbbbbbbbb
+acclcaaaaaaaabbdbbbbbbbbbbbbbbbbbbbbbbbb
+accccaaaaaaaabbibbbbbPbbbPbbbbSPbbbbbbbb
+aMaaccccaaaaabbdbbbbbbbbbbbbbbbbbbbPbbbb
+aaaaccccaccccabdbbbbbbbbbbbbbbbbbbbbbbbb
+aaaacchcaccccaadbbbbbbbbbbbbbbbbbkbbbbbb
+aaaaccccacclcbbibbbbbbbbbbbbbjbbbbbbfbbb
+aaanaaaaaccccbbdbbPbbjbbPbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaabbbbbbbbbbbbbbbbbEbbbbbbbbb

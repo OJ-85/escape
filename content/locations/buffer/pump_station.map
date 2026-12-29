@@ -1,0 +1,120 @@
+// A pump house the clearing crews used as a canteen, and the first hideout in the region.
+// Clear the husks, shut the doors and claim it at the board.
+@location location.buffer.pump_station
+@name buffer.place.pump_station
+@size 36 34
+@tags landmark hideout military utility
+
+@legend
+a tile asset=tile.buffer.scorched
+b tile asset=tile.world.gravel
+c prop asset=sprite.world.papers
+d room size=20x11 daylight=0.35
+e tile asset=tile.world.concrete
+f hideout size=20x11 offset=12x0
+g prop asset=sprite.buffer.stump physics=low
+h generator
+i stash
+j workbench tier=2
+k stove
+l rest
+m link to=roof kind=pipe
+n prop asset=sprite.world.barrel physics=low
+o prop asset=sprite.world.rubble angle=110
+p light colour=#ffd9a0 radius_m=6
+q light colour=#cfe0ff radius_m=6
+r spawn enemy=enemy.husk state=dormant
+s container kind=fridge loot=loot.common.kitchen
+t prop asset=sprite.world.barrel_blue physics=low
+u prop asset=sprite.world.table_kitchen physics=low
+v prop asset=sprite.world.chair physics=low
+w prop asset=sprite.world.skid angle=75
+x prop asset=sprite.world.papers angle=110
+y escape_board
+z container kind=shelf loot=loot.common.hardware
+A marker id=buffer.pump_station.radio radio=npc.act1.wren
+B container kind=locker loot=loot.buffer.supplies
+C tile asset=tile.world.dirt
+D prop asset=sprite.buffer.crater
+F prop asset=sprite.world.pallet_boxes physics=low
+G tile asset=tile.world.gravel physics=low
+H prop asset=sprite.world.sandbags physics=low
+I prop asset=sprite.world.oil_stain angle=110
+J prop asset=sprite.buffer.stump physics=low angle=110
+K prop asset=sprite.world.dumpster physics=low
+L prop asset=sprite.world.rubble angle=75
+M prop asset=sprite.world.puddle
+N prop asset=sprite.world.papers angle=75
+O container kind=crate loot=loot.common.night_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaa
+aaaabbbbcbbbbbbbbbbbbbbbbbbbbbbbaaaa
+aaaabbb####=############=####bbbaaaa
+aaaabbb#deeeeeeeee#efeeeeeee#bbbaaaa
+aaagbbb#eheieejeee#eeeekecle#mbbaaaa
+aaaabbb#eeeeeeeeee#eeeeeeeee#bnbaaaa
+aoaabbb#eeeeeeeeee#eeeepeeee#bbbaaaa
+aaagbbb#eeeeeqeeee#eereeeees#bbbaaaa
+aaaabbb#eeeeeeeeee+eeeeeeeee#bbbaaaa
+aaaabbb=eeeteeeeee#eeeeuevee#bbbaaaa
+aaagbbb#eeeeeeeree#eeeeeeeee+bbgaaaa
+aaaawbb#eexeeeeeee#eeeeeeeee#bbbaaaa
+aaaabbb#eyeeeeeeez#eAeeereee#bbbaaaa
+aaaabbb#eeeeeeeeee#eeeeeeeeB#bbbaaaa
+aaaabbb######+########=######bbbaaaa
+aaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaa
+aaaabbbbbbbbbbbbbCCCCbbbbbbbbbbbaaaa
+aaaabbbbbbbbbbbbbCCCCbbbbbbbbbbbaaaa
+aaaaDbFbbbbGHIbbbCCCCJbbbGKbbbbbaaaa
+aaaabbbbbbbbbbbbbCCCCbbbbbbbbbbbaaaa
+aaaabbbbbbbbbbbbbCCCCbbbbbbbbbbbaaaa
+aaaabbbbbJbbCbbbbCCCCbbbbbbbbbbbaaaa
+CCCCCCCCCCCCLCCCCCCCCCCCCCCCCCCCCCCC
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCMC
+ECCCCCCCCCCCCCgCCCCCCCCCCCCCCCCLCCCE
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCNCCCCCCC
+aaaaaaaaaaaaaaaaaCCCCaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaCCCCaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaCCCCaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaCECCaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,______________________,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,_.....................m,,,,,,
+,,,,,,,_....O..............._,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,_...................._,,,,,,,
+,,,,,,,______________________,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,168 @@
+// Checkpoint 9, the only gate in the outer wall that still opens. The road runs up to it between two blast walls.
+// North of the road the holding yard, south of it the barracks and the office. The inner gate stays shut until the story opens it.
+// A fuse box behind the motor shed darkens every turret and searchlight here until dawn.
+@location location.buffer.checkpoint_9
+@name buffer.place.checkpoint_9
+@size 42 84
+@tags landmark crossing military
+
+@legend
+a tile asset=tile.buffer.scorched
+b tile asset=tile.world.concrete
+c tile asset=tile.world.dirt
+d mine chance=0.9
+e post enemy=enemy.line_searchlight facing=135
+f prop asset=sprite.world.oil_stain angle=200
+g tile asset=tile.world.concrete physics=low
+h prop asset=sprite.world.fence_chain physics=low
+i prop asset=sprite.world.rubble angle=75
+j prop asset=sprite.world.floodlight physics=low
+k light colour=#dfe8ff radius_m=8
+l prop asset=sprite.world.leaves_small angle=75
+m room size=8x6 daylight=0.5
+n tile asset=tile.world.floor_clinic
+o light colour=#dff5ff radius_m=6
+p prop asset=sprite.world.medical_cart physics=low
+q tile asset=tile.world.dirt physics=low
+r prop asset=sprite.world.bench_metal physics=low
+s marker id=buffer.checkpoint.blood_test
+t spawn enemy=enemy.fca_drone state=idle
+u tile asset=tile.world.floor_clinic physics=low
+v prop asset=sprite.world.hospital_bed physics=low
+w container kind=locker loot=loot.common.pharmacy
+x spawn enemy=enemy.husk state=dormant
+y spawn enemy=enemy.sprinter state=dormant
+z prop asset=sprite.buffer.crater
+A prop asset=sprite.world.body_bag physics=low
+B prop asset=sprite.world.papers angle=75
+C prop asset=sprite.world.skid
+D prop asset=sprite.world.puddle angle=110
+F prop asset=sprite.buffer.mine_sign physics=low
+G post enemy=enemy.line_searchlight facing=180
+H prop asset=sprite.world.sandbags physics=low
+I post enemy=enemy.fca_turret facing=180
+J tile asset=tile.world.asphalt
+K tile asset=tile.world.asphalt physics=low
+L prop asset=sprite.world.barrier physics=low angle=90
+M marker id=buffer.checkpoint_9.gate_4 patrol=gate step=4
+N marker id=buffer.checkpoint.gate
+O spawn enemy=enemy.fca_trooper state=idle
+P prop asset=sprite.world.road_line
+Q marker id=buffer.checkpoint_9.gate_1 patrol=gate step=1
+R crossing id=crossing.buffer_line
+S prop asset=sprite.world.leaves_small angle=110
+T marker id=buffer.checkpoint_9.gate_3 patrol=gate step=3
+U marker id=buffer.checkpoint_9.gate_2 patrol=gate step=2
+V prop asset=sprite.world.rubble angle=200
+W room size=10x7 daylight=0.35
+X tile asset=tile.world.floor_lino
+Y tile asset=tile.world.floor_lino physics=low
+Z prop asset=sprite.world.filing_cabinets physics=low
+0 light colour=#ffd9a0 radius_m=6
+1 prop asset=sprite.buffer.army_truck physics=low angle=90
+2 marker id=buffer.checkpoint.office
+3 prop asset=sprite.world.office_chair physics=low
+4 prop asset=sprite.world.desk physics=low
+5 container kind=locker loot=loot.buffer.officer
+6 container kind=shelf loot=loot.common.office
+7 prop asset=sprite.world.papers angle=110
+8 marker id=buffer.checkpoint_9.yard_4 patrol=yard step=4
+9 marker id=buffer.checkpoint_9.yard_1 patrol=yard step=1
+! prop asset=sprite.buffer.fuel_bladder physics=low
+$ room size=14x7 daylight=0.3
+& tile asset=tile.world.floor_wood
+* container kind=locker loot=loot.buffer.soldier
+: tile asset=tile.world.floor_wood physics=low
+; prop asset=sprite.world.bed physics=low
+< fuse_box
+> prop asset=sprite.buffer.ammo_crate physics=low
+? container kind=crate loot=loot.buffer.ammunition
+^ container kind=locker loot=loot.common.bedroom
+( marker id=buffer.checkpoint_9.yard_2 patrol=yard step=2
+) marker id=buffer.checkpoint_9.yard_3 patrol=yard step=3
+
+@level street
+aaaaaabbbbbbbbbbbbbbEbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+daaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbebb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbfbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaadaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbgghggghggghggghggghggghgbb##cccc
+aaaaaab#bbccccccccccccccccccccccccbb##cccc
+aaaaaab#bbcccccccccciccccccccccjccbb##cccc
+adaaaab#bbcc##=###=###ccccccccckccbb##cclc
+aaaaaab#bbcc#mnnnnnnn#ccccccccccccbb##cccc
+aaaaaab#bbcc#nnnnonpn#cqrccqrccqrcbb##cccc
+aaaaaab#bbcc=nnsnnnnn#ccccccccccccbb##cccc
+aaaaaab#bbcc#nnnnnnnn+cccccctcccccbb##cccc
+aaaaaab#bbcc#nuvnnnnn#ccccccccccccbb##cccc
+aaaaaab#bbcc#nnnnnnnw#cqrccqrccqrcbb##cccc
+aaaadab#bbcc####+#####ccccccccccccbb##cccc
+aaaaaab#bbccccccccccccccccccccccccbb##cccc
+aaaaaab#bbccccccccccccccxccccyccccbb##cccc
+aaaaaab#bbccccccccccccccccccccccccbb##cccc
+alaaaab#bbzccccccccccccccqAcccccccbb##cccc
+daaaaab#BbcccccccccccccccccccqAcccbb##cccc
+aaaaaab#bbccccccccccccccccccccccccbb##cccc
+aaaaaab#bbcccccccccccccccqAcccccccbb##cccc
+aCaaaab#bbccbcccbcccbccccbccbcccbDbb##cccc
+aaaaaab#bbgghggghggghgbbblgghggghgbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaFaab#bbbGbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+EaaaaabbbbbgHbbbbbbbbbbbbgHbbbbbIbbb##cccc
+JJJJJJJJJKJJJJJJJJJJJJJJJJJJJJJJJJJJJJcccc
+JJJJJJJJJLJJJJJJJJJJJJJJJJJJJJJJJJJJJJcccc
+JJJJJJJJJJJJJJKJJJJJJJJJJJJJMJJJJJNJJJcccc
+JJJJJJJJJJJJJJLJJJJJJJJJJOJJJJJJJJJJJJcccc
+EJJJPJJJPJJJPJJJPJJJPJJQPJJJPJJJPJJJJJccRc
+JJJJJJJJJJJJJJJJJJJKJJJJJJJJJJJJJJJJJJcccc
+JJJJJJJJJKJJJJJJJJJLJJJJJJJJJJJJJJJJJJcccc
+JJJJJJJJJLJJJJJJJJJJJJJJJJJJJJJJJJJJJJcccc
+JJJJJJJJJJJJbJJJJJJJJJJJJJJbJJJJbJJJJJcccc
+aaaaaabbbbbgHbbbbbbbbbbbbbgHbbbbIbbb##cccc
+aaaaaabSbbbbbbbbbbbbbbbbbBbbbTbbbbbb##cccc
+aaaFaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbUbbbbbbbbbbb##cccc
+aaaaaab#bbbGVbbbbbbbbbbbbObbbbbbbbbb##cccc
+daaaaab#bbb##=###+##=##bbbbbggggggbb##cccc
+aaaaaab#bbb#WXXXXXXXXX#bbbbbggggggbb##cccc
+aaaaaab#bbb#XXXXXXXYZX#bbbbSggggggbb##cccc
+aaaaaab#bbb#XXXXX0XXXX#bbbbbg1gg1gbb##cccc
+aaaaaab#bbb=XX23XXXXXX#bbbbbggggggbb##cccc
+aaaaaab#bbb#XXXXXOXXXX+bbbbbggggggbb##cccc
+aaadaab#bbb#XXY4XXXXXX#bbbbbggggggbb##cccc
+aaaaaab#bbb#5XXXXXXXX6#bbbbbbbbbbbbb##cccc
+aaaaaab#bbb############bbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbjbbbbbbbbbbbbbblbbb7bbbb##cccc
+aaaaaab#bb8bkbbbbbbbbbbb9bbbbggggbbb##cccc
+daaaaab#bbbbbbbbbbbbbbbbObbbbgg!gbBb##cccc
+aaaaaab#bbb###=###+####=###bbggggbbb##cccc
+aaaaaab#bbb#$&&&&&&&&&&&&*#bbbbbbbbb##cccc
+aaaaaab#bbb#&&&&&0&&&&&&&&#bbbbbbbbb##cccc
+aaaaaab#bbb#&:;&&:;&&:;&&&#bbbbbb<bb##cccc
+aaaaaab#bbb#&&&&&&&&&&&&&&+bb>bbbbbb##cccc
+aaaadab#bbb#&&&&&&&&&&&&&&#bbbb?bbbb##cccc
+aaaaaab#bbb#&:;&&:;&&:;&&&#bbbbbbbbb##cccc
+aaaaaab#bbb#^&&&&&&&&&&&&*#bb(bbbbbb##cccc
+aaaaaab#bbb###=#####=######bbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaab#bbbbbbbbbbbbbbbbbbbbbbjbbbbb##cccc
+aaaaaab#bbbbbbbbbbbb)bbbbbbbbbkbbbbb##cccc
+adaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##cccc
+aaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbb##ccCc
+aaaaaabbbbbbbbbbbbbbEbbbbbbbbbbbbbbb##cccc

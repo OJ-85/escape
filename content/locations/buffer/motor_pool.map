@@ -1,0 +1,79 @@
+// A motor pool with more trucks than fuel. One trooper sleeps in a cab and one does not.
+@location location.buffer.motor_pool
+@name buffer.place.motor_pool
+@size 38 34
+@tags site military
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.papers angle=110
+c tile asset=tile.buffer.scorched physics=low
+d prop asset=sprite.world.fence_chain physics=low
+e tile asset=tile.world.gravel
+f prop asset=sprite.world.oil_stain angle=75
+g prop asset=sprite.world.skid angle=75
+h tile asset=tile.world.gravel physics=low
+i prop asset=sprite.world.fence_chain physics=low angle=90
+j container kind=crate loot=loot.common.car
+k prop asset=sprite.world.puddle angle=75
+l prop asset=sprite.buffer.army_truck physics=low angle=90
+m prop asset=sprite.world.skid angle=110
+n prop asset=sprite.world.papers
+o prop asset=sprite.world.oil_stain angle=110
+p prop asset=sprite.world.oil_stain angle=200
+q marker id=buffer.motor_pool.pool_1 patrol=pool step=1
+r spawn enemy=enemy.fca_trooper state=idle
+s prop asset=sprite.world.barrel physics=low
+t prop asset=sprite.world.barrel_blue physics=low
+u marker id=buffer.motor_pool.pool_2 patrol=pool step=2
+v prop asset=sprite.world.tyre
+w room size=6x7 daylight=0.35
+x tile asset=tile.world.concrete
+y container kind=shelf loot=loot.common.garage
+z prop asset=sprite.world.rubble angle=110
+A light colour=#cfe0ff radius_m=6
+B container kind=crate loot=loot.common.workshop
+C container kind=locker loot=loot.buffer.soldier
+D prop asset=sprite.world.floodlight physics=low
+F marker id=buffer.motor_pool.manifest
+G light colour=#dfe8ff radius_m=8
+H prop asset=sprite.world.rubble angle=75
+I marker id=buffer.motor_pool.pool_4 patrol=pool step=4
+J marker id=buffer.motor_pool.pool_3 patrol=pool step=3
+K prop asset=sprite.buffer.stump physics=low angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaa
+aaaaccdcccdcccdcccdcccdcccdcccdcaaaaaa
+aaaeeeefeeeeeeeeeeeeeeeeeegeeeeeeeeaaa
+aaceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecaa
+aacgeeehhheeeeehhheeeeehhheeeeeeeeecaa
+aaiaeeehhheeeeehhheeeeehhheeeejeeeeiaa
+aaceeeehhheeeeehhheeeeehhhekeeeeeeecaa
+aaceeeehlheeeeehlhmeeeehlheeeeneeeecaa
+aaceeeehhheeeeehhheeeeehhheeeeeeeeecaa
+aaiaeeehhheeeeehhheeeeehhheeeeeeeeaioa
+aaceeeehhheeeeehhheeeeehhheeeeeeeeecaa
+aaceeeeeepeeeeeeeeeeeeeeeeeeeeeeeeecaa
+aaceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecaa
+aaiaeqeeeeeereeeeeeesteeeueeeeeeeeeiaa
+aaceeeeeeeeeveeeeeeeeeeeeee###=####caa
+aaaeeeeeeeeeeeeeeeeeeeeeeee#wxxxxy#aaa
+Eaaeeeehhheeeeehhhzeeeehhhe#xxxxxx#aaa
+aaaeeeehhheeeeehhheeeeehhhe#xxAxxx#aaa
+aaaeeeehhheeeeehhheeeeehhhe+xxxxxx#aaa
+aaceeeehlheeeeehlheeeeehlhe#xxxxxx#aaa
+aaceeeehhheeeeehhheeeeehhhe#xxxxxx#aaa
+aaiaeeehhheeeeehhheeeeehhhe#xBxxxC#aaa
+aaceeeehhheeeeehhheeeeehhhe###=####aaa
+aaceneeeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaa
+aaceeeeeeeeeDeeeeeeeFeeeeeeeeeeeeeeaaa
+aaiaeeeeeeeeGeeHeeeeeeeeeeeeeeeeeeeaaa
+aaceeIeeeeeeeeeeeeeeeeeeeJeeeeeeeeeaaa
+aaaeeeeeeeeeeeeeeeeeeeeeeeebKeeeeeeaaE
+aaaHeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeKaaa
+aaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

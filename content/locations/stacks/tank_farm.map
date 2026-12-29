@@ -1,0 +1,133 @@
+// Four tanks behind a low bund. One seam is open, and the pump house holds the valve.
+@location location.stacks.tank_farm
+@name stacks.place.tank_farm
+@size 42 42
+@tags industrial fuel
+
+@legend
+a tile asset=tile.world.gravel
+b prop asset=sprite.world.papers angle=130
+c prop asset=sprite.world.papers angle=200
+d prop asset=sprite.world.barrel physics=low
+e prop asset=sprite.world.skid angle=130
+f prop asset=sprite.world.oil_stain angle=310
+g spawn enemy=enemy.husk state=dormant
+h tile asset=tile.world.gravel physics=solid
+i prop asset=sprite.world.rubble
+j prop asset=sprite.stacks.storage_tank physics=solid angle=132
+k gas_leak line=seam radius_m=4
+l prop asset=sprite.stacks.storage_tank physics=solid angle=319
+m prop asset=sprite.world.puddle angle=40
+n gas_leak line=seam radius_m=3
+o prop asset=sprite.world.lamp_post physics=low
+p tile asset=tile.world.gravel physics=low
+q prop asset=sprite.stacks.pipe_run physics=low
+r light colour=#ffb366 radius_m=8
+s spawn enemy=enemy.bloater state=dormant
+t tile asset=tile.world.wall_brick physics=solid
+u room size=12x8 daylight=0.3
+v tile asset=tile.world.floor_grate
+w container kind=locker loot=loot.stacks.refinery_locker
+x container kind=crate loot=loot.common.workshop
+y gas_valve line=seam open=yes
+z prop asset=sprite.stacks.storage_tank physics=solid angle=148
+A light colour=#cfe0ff radius_m=6 flicker=0.4
+B tile asset=tile.world.floor_grate physics=low
+C link to=roof kind=ladder
+D prop asset=sprite.world.shelf physics=low angle=90
+F prop asset=sprite.world.oil_stain
+G spawn enemy=enemy.sprinter state=dormant
+H container kind=crate loot=loot.common.car
+I prop asset=sprite.stacks.tank_wagon physics=low angle=2
+J prop asset=sprite.world.trash_bag angle=40
+K prop asset=sprite.world.tyre angle=200
+L container kind=crate loot=loot.stacks.roof_cache
+M link to=street kind=ladder
+
+@level street
+aaaaaaaaaaaaaaaaaaaaEaabaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aadaaaaefaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaagaaaaaaaaaaaaaadaaaa
+aaaaaaahhhhhhhhhaaaaaaaahhhhhhhhhaaaaaaaaa
+aaaaaaahhhhhhhhhaaaaaaaahhhhhhhhhaaaaaaaaa
+aaaaaaahhhhhhhhhaaaaaaaahhhhhhhhhaaaaaaaaa
+aaaaaaahhhhhhhhhaaiaaaaahhhhhhhhhaaaaaaaaa
+aaaaaaahhhhjhhhhaaakaaaahhhhlhhhhaaaaaaaaa
+aaaaaaahhhhhhhhhaaaaaaaahhhhhhhhhaaaaaaaaa
+aaaaaaahhhhhhhhhaaaaaaaahhhhhhhhhaaaaaaaaa
+aaaaaaahhhhhhhhhaaaaaaaahhhhhhhhhaaaaaaaaa
+aaaaaaahhhhhhhhhaaaaaaaahhhhhhhhhaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafaaaaaaaaaa
+aaaaaamaaaaaaaaaaaaaaaaaaaaaaanaaaaaaoaaaa
+aaaaaaaaaaaaaaaappqpppqpaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaraaaE
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaasaaaaaaaaaaaaaaaaaaaamaaa
+aaaaaaahhhhhhhhhaaaaaaattttttttt+ttttaaaaa
+aaaaaaahhhhhhhhhaaaaaaatuvvvvwvvvvvxtaaaaa
+aaaaaaahhhhhhhhhaaaaaaatyvvvvvvvvvvvtaaaaa
+aaaaaaahhhhhhhhhaaaaaaatvvvvvvvvvvvvtaaaaa
+aaaaaaahhhhzhhhhaaaaaaatvvvvvvvvvvvvtaaaaa
+aaaaaaahhhhhhhhhaaaaaaa+vvvvvvAvvvvBtCaaaa
+aaaaaaahhhhhhhhhaaaaaaatvvvvvvvvvvvDtaaaaa
+aaaaadahhhhhhhhhaaaaaaatvvvvvvvvvvvBtaaaaa
+aaaaaaahhhhhhhhhaaaaaaatvvvvvvvvvvvvtaadaa
+aaaaaaaaaaaaaaaaaaaFaaatttt=tttt=ttttaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaapppppppppppaaaaGaaaaaHaaaaaaaaaaaaa
+aaaaaaapppppIpppppaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaapppppppppppaaaaaaaagaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaJaaaaaaaaKaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaiaaaaaaEaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,______________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_...L........_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_.............M,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,______________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

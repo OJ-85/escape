@@ -1,0 +1,80 @@
+// The deserters' camp, inside a storm culvert and the cutting above it. They sell what they walked off with.
+// Nobody here shoots first.
+@location location.buffer.culvert_camp
+@name buffer.place.culvert_camp
+@size 38 36
+@tags landmark camp trader
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.oil_stain angle=110
+c prop asset=sprite.world.leaves_small angle=200
+d tile asset=tile.world.dirt
+e prop asset=sprite.world.leaves_small angle=75
+f prop asset=sprite.buffer.stump physics=low
+g prop asset=sprite.world.papers angle=75
+h room size=24x7 daylight=0.3
+i tile asset=tile.world.concrete physics=low
+j prop asset=sprite.world.shelf physics=low
+k tile asset=tile.world.concrete
+l prop asset=sprite.world.mattress physics=low
+m prop asset=sprite.world.workbench physics=low
+n light colour=#ffd9a0 radius_m=6
+o container kind=locker loot=loot.common.garage
+p spawn npc=npc.buffer.doyle
+q spawn npc=npc.buffer.sorrel
+r spawn npc=npc.buffer.pike
+s prop asset=sprite.world.puddle
+t prop asset=sprite.world.counter physics=low
+u prop asset=sprite.world.table_kitchen physics=low
+v prop asset=sprite.world.chair physics=low
+w container kind=crate loot=loot.buffer.supplies
+x prop asset=sprite.world.rubble angle=75
+y tile asset=tile.world.dirt physics=low
+z prop asset=sprite.world.barbecue physics=low
+A light colour=#ff9a50 radius_m=6 flicker=0.5
+B prop asset=sprite.world.bench physics=low
+C prop asset=sprite.buffer.stump physics=low angle=110
+D prop asset=sprite.buffer.army_truck physics=low
+F prop asset=sprite.buffer.crater
+G prop asset=sprite.world.log physics=low
+H prop asset=sprite.world.puddle angle=200
+I prop asset=sprite.world.papers angle=200
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaddddddddddddddddddddddddddddddddaaa
+aaaedddddddddddfdddddddddddddddfdddaaa
+aaadddgddddddddddddddddddddddddddddaaa
+aaaddddddddddddddddddddddddddddddddaaa
+aaaddd##########################dddaaa
+aaaddd#hijkkkilkkkkkkkkkkkkimkk#dddaaa
+aaaddd#kkkkkkkkkkkkknkkkkkkkkko#dddaaa
+aaaddd#kkkpknkkkkkqkkkkkkkkrkkk#dddaaa
+aaaddd+kkkkkkkkkkskkkkkkkkkknkk+dddaaa
+aaaddd#kkitkkkkkkkkkkukvkkkkkkk#dddaaa
+aaaddd#kkkkkkwkkkkkkkkkkkkkkilk#dddaaa
+aaaddd#kkkkkkkkkkkkkkkkkilkkkkk#dddaaa
+aaaddd#####=######kk######=#####dddaaa
+aaadxddddddddddddddddddddddddddddddaaa
+aaaddddddddddddddddddddddddddddddddaaa
+aaaddddddddddddddddddddddddddddddddaaa
+EaaddddddyyyyyyyddddddzdAdyBdddddddaaE
+aaaddCdddyyyDyyydddddddddddddFdddddaaa
+aaaddddddyyyyyyydddddyGydddddddddddaaa
+aaaddddddddddddddddddddddddddddddddaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaacaaaaaaCaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaHaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aagaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaCaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaafaaaaaaaaaaaaaaaaaaaaaaaaafaaa
+aaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

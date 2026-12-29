@@ -1,0 +1,115 @@
+// A weigh station where the Authority once turned trucks back.
+@location location.stacks.weigh_station
+@name stacks.place.weigh_station
+@size 36 34
+@tags road
+
+@legend
+a tile asset=tile.world.asphalt
+b prop asset=sprite.world.papers angle=310
+c prop asset=sprite.world.rubble angle=200
+d container kind=crate loot=loot.common.car
+e tile asset=tile.world.wall_brick physics=solid
+f room size=11x8 daylight=0.35
+g tile asset=tile.world.floor_lino physics=low
+h prop asset=sprite.world.filing_cabinets physics=low
+i tile asset=tile.world.floor_lino
+j container kind=locker loot=loot.common.police
+k prop asset=sprite.world.desk physics=low angle=90
+l spawn enemy=enemy.husk state=dormant
+m tile asset=tile.world.asphalt physics=low
+n light colour=#cfe0ff radius_m=6 flicker=0.4
+o prop asset=sprite.world.car_sedan physics=low angle=8
+p link to=roof kind=pipe
+q spawn enemy=enemy.sprinter state=dormant
+r container kind=shelf loot=loot.common.office
+s prop asset=sprite.world.puddle angle=130
+t prop asset=sprite.world.papers angle=200
+u prop asset=sprite.world.tyre angle=200
+v prop asset=sprite.world.oil_stain angle=40
+w prop asset=sprite.world.puddle angle=40
+x prop asset=sprite.world.sandbags physics=low
+y prop asset=sprite.world.body_bag angle=20
+z prop asset=sprite.stacks.tank_wagon physics=low
+A prop asset=sprite.world.lamp_post physics=low
+B prop asset=sprite.world.skid angle=40
+C gas_valve line=truck open=yes
+D gas_leak line=truck radius_m=3
+F light colour=#ffb366 radius_m=8
+G prop asset=sprite.world.rubble angle=130
+H container kind=crate loot=loot.common.police
+I prop asset=sprite.world.trash_bag angle=310
+J container kind=crate loot=loot.stacks.roof_cache
+K link to=street kind=pipe
+
+@level street
+aaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaa
+caaaaaadaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaeeeeee=eeeeeeaaaaaaaaaaa
+aaaaaaaaaaaaefghgijiiiigeaaaaaaaaaaa
+aaaaaaaaaaaaeiiiiiiiiiikeaaaaaaaaaaa
+aaaaaaaaaaaaeiiiiiiliiigeaaaaaaaaaaa
+aaaaaaaaaaaaeiiiiiiiiiiieaaammmmmaaa
+aaaaaaaaaaaa+iiiiiniiiiieaaammommaaa
+aaaaaaaaaaaaeiiiiiiiiiiiepaammmmmaaa
+aaaaaaqaaaaaeiiiiiiiiiiieaaaaaaaaaaa
+aaaaaaaaaaaaeiiiiiiiiiireaaaaaaasaaa
+aaaaaaaaaaaaeee=ee+ee=eeeaaaaaaaaaaa
+aaataaaaaaaaaaaaaaaaaaaaaaaauaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaavaaa
+aaaaaaaaawaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaamxmaayaaaaaaaaaaaaaaaaaamxmaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaammmmmmmmmmmaaaaaaaaaaaa
+aaaaaaaaaaaaammmmmzmmmmmaaaaaaaaaaaa
+aaaaaaaaaaaaammmmmmmmmmmaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaAaaaa
+aaaaaaaavaaaaaaaaaaaaalaaaaaaaaBaaaa
+aaaaaaaaaaaCaaaaaaaaDaaalaaaaaaFaGaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaHaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaaaaaaaaaaaaaaaaIaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,_____________,,,,,,,,,,,
+,,,,,,,,,,,,_..........._,,,,,,,,,,,
+,,,,,,,,,,,,_..........._,,,,,,,,,,,
+,,,,,,,,,,,,_..J........_,,,,,,,,,,,
+,,,,,,,,,,,,_..........._,,,,,,,,,,,
+,,,,,,,,,,,,_..........._,,,,,,,,,,,
+,,,,,,,,,,,,_............K,,,,,,,,,,
+,,,,,,,,,,,,_..........._,,,,,,,,,,,
+,,,,,,,,,,,,_..........._,,,,,,,,,,,
+,,,,,,,,,,,,_____________,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

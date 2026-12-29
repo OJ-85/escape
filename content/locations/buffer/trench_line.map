@@ -1,0 +1,65 @@
+// The first line. They dug it facing the state, and left it facing nowhere.
+@location location.buffer.trench_line
+@name buffer.place.trench_line
+@size 40 34
+@tags site military ruin
+
+@legend
+a tile asset=tile.buffer.scorched
+b tile asset=tile.buffer.scorched physics=low
+c prop asset=sprite.buffer.razor_wire physics=low
+d prop asset=sprite.world.oil_stain
+e prop asset=sprite.world.sandbags physics=low
+f prop asset=sprite.buffer.stump physics=low angle=110
+g tile asset=tile.world.mud
+h spawn enemy=enemy.husk state=dormant
+i prop asset=sprite.buffer.crater
+j spawn enemy=enemy.lurker state=dormant chance=0.6
+k container kind=crate loot=loot.buffer.ammunition
+l container kind=locker loot=loot.buffer.soldier
+m prop asset=sprite.buffer.stump physics=low
+n prop asset=sprite.world.skid angle=200
+o prop asset=sprite.world.puddle angle=200
+p prop asset=sprite.world.oil_stain angle=110
+q marker id=buffer.trench.letters use=buffer.use.letters hold=2
+r tile asset=tile.world.mud physics=low
+s prop asset=sprite.world.body_bag physics=low
+t prop asset=sprite.world.puddle angle=75
+u prop asset=sprite.world.oil_stain angle=200
+v prop asset=sprite.world.rubble angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaabbcbbbcbbbcbaaaaaabbcbbbcbbbcbaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+adaaaaabeaaaaaaaaaafaaaaaaaaaaaabeaaaaaa
+ggggggggggggggggaaaaaaaaaggggggggggggggg
+ggggggggggggggggaaaaaaaaaggggggggggggggg
+gggggggggghgggggaaaaaaaaaggggiggggjggggg
+ggggggggggggggggaaaaaaaaaggggggggggggggg
+aaaaaaaaaaaaggggaaaaaaaaaggggaaaaaaaaaaa
+aaabeaaaaaaaggggaaaaaaaaaggggabeaaaaaaaa
+aaaaaaaaaaaaggkgaaaaaaaaaglggaaaaaaaaaaa
+aaaaaaaaaaaaggggabeaaaaaaggggaaaaaaaaaaa
+aaaaaaaaaaaagggggggggggggggggaaaaaaaaaaa
+aaaamaaaaaaaggggggngggggggggiaaaoaaaaaaa
+aaaaaaaapaaagggggqgrsgghgggggaaaaaaaaaaa
+aaaaaaaaaaaagggggggggggggggggaaaaaaaaaaa
+EaaaaataaaamaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaadaaaaaaaaaaaaaabeaabeaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaauaaaaaaaaaaaaaaaaaaaaaaiaaiaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaabbcbbbcbbbcbaaaaaaaavaaa
+aaaaaaaaaamaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaamaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaamaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa
