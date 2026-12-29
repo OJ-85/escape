@@ -1,0 +1,80 @@
+// The old chapel at Harker, with its graves. The Choir comes here to remember.
+@location location.coldwater.old_chapel
+@name coldwater.place.old_chapel
+@size 32 34
+@tags church
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.leaves angle=200
+c prop asset=sprite.world.tree_dead physics=low
+d tile asset=tile.coldwater.fern physics=veil
+e prop asset=sprite.world.rock physics=low angle=110
+f prop asset=sprite.world.bush physics=veil
+g prop asset=sprite.world.leaves
+h prop asset=sprite.world.tree_leafy physics=low angle=200
+i prop asset=sprite.world.bush physics=veil angle=110
+j prop asset=sprite.world.tree_leafy physics=low angle=110
+k prop asset=sprite.world.tree_leafy physics=low
+l tile asset=tile.world.grass physics=low
+m prop asset=sprite.world.fence_picket physics=low
+n room size=9x14 daylight=0.3
+o tile asset=tile.world.floor_wood
+p container kind=locker loot=loot.coldwater.chapel
+q prop asset=sprite.world.bush physics=veil angle=200
+r tile asset=tile.world.floor_wood physics=low
+s prop asset=sprite.world.counter physics=low
+t light colour=#ffd9a0 radius_m=5 flicker=0.4
+u prop asset=sprite.world.fence_picket physics=low angle=90
+v prop asset=sprite.millrace.gravestone physics=low
+w marker id=coldwater.chapel.altar
+x prop asset=sprite.world.log physics=low angle=200
+y spawn enemy=enemy.husk state=dormant
+z prop asset=sprite.millrace.pew physics=low
+A prop asset=sprite.world.rug angle=90
+B spawn enemy=enemy.husk state=idle
+C prop asset=sprite.world.rock_flat angle=110
+D spawn enemy=enemy.lurker state=dormant
+F marker id=coldwater.chapel.graves
+G container kind=crate loot=loot.common.night_growth
+H tile asset=tile.world.dirt
+I prop asset=sprite.world.rock_flat
+J prop asset=sprite.world.leaves_small
+K prop asset=sprite.world.leaves_small angle=110
+L prop asset=sprite.coldwater.effigy physics=low
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaabaaaaaaacaaacadaaaaacaa
+aaaaeaaaaaaaaaaaaaaaaaafaaadaaaa
+aaaaaaaagahaaaaaaaaadiddajaiddaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaafdakaaaaaaaaaaaaaaaaaaaaaaaaa
+adfddaaaa###########aallmlllmlll
+addfddiaa#nooooooop#alaaaaaaaaaa
+adqdaaaaa#ooorsrooo#alaaaaaaaaaa
+baadacaaa#ootoooooo#auavaavaavaa
+aaaaaaaaa=oooowoooo=alaaaaaaaaaa
+axaaaaaaa#ooooooooo#alaaaaaayaaa
+aaadaaaaa#ozooooozo#alaaaaaaaaaa
+iqqaahaaa#ooooooooo#auavaavaavaa
+aaaaaaaaa#ooooAoooo#alaaaaaaaaaa
+aaaaaaaaa=ozooooozo=alaaaBaaaaaa
+aaaaaaaaa#ooooooooo#alaaaaaaaaaa
+aaaCaaaaa#ooooooDoo#auavaavaavaa
+aaaaaaaaa#ozooooozo#alaaaaaaaaaa
+aaaaaaaaa#ooooooooo#aaaaaaaaaaaa
+aaaaaaaaa#ooooooooo#aaaaaaFaaaaa
+aaaaaaaaa#####+#####auaGaaaaaaaa
+baaaaaaaaaaaaHHHaaaaalaaaaaaaaaa
+aaaaaaaaaaaaaHHHaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaHHHaaaaaaaaaaaaaaaa
+aakaaaaaaaaaaHHHaaaaaaaaaIbaagaa
+aaaaaBaaaaaaaHHHaaJKaaKaaaaaaaaa
+aaaaaaaaaaaaaHHHHHHHHHHHHHHHHHHH
+aaaaaajaaaaaaHHHHHHHHHHHHHHHHHHE
+aaaaaaaaaaaaaHHHaaaaaaaaaaaaaaaa
+aaaaLaaaaaaaaHHHaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaHHHaaaaaaaaaaaaaIaa
+aaaaakaaaaaaaHHHaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaHEHaaaaaaaaaaaaaaaa

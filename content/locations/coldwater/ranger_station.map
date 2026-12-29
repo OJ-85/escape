@@ -1,0 +1,103 @@
+// The ranger station, where a run in the valley begins and the first hideout.
+// The yard is clear so that a night can be fought here. The forest starts right behind the fence.
+@location location.coldwater.ranger_station
+@name coldwater.place.ranger_station
+@size 38 36
+@tags landmark start hideout
+
+@legend
+a tile asset=tile.world.forest
+b prop asset=sprite.world.bush physics=veil angle=200
+c tile asset=tile.coldwater.fern physics=veil
+d prop asset=sprite.world.leaves_small angle=110
+e prop asset=sprite.world.tree_dead physics=low
+f prop asset=sprite.world.tree_pine physics=low angle=200
+g prop asset=sprite.world.bush physics=veil angle=110
+h prop asset=sprite.world.tree_pine physics=low
+i prop asset=sprite.world.rock physics=low
+j tile asset=tile.world.forest physics=low
+k prop asset=sprite.world.fence_wood physics=low
+l prop asset=sprite.world.fence_wood physics=low angle=90
+m room size=19x12 daylight=0.35
+n tile asset=tile.world.floor_wood
+o container kind=locker loot=loot.coldwater.ranger
+p hideout size=19x12 offset=9x0
+q workbench tier=1
+r container kind=shelf loot=loot.common.office
+s generator
+t rest
+u light colour=#ffd9a0 radius_m=6
+v prop asset=sprite.world.rug
+w prop asset=sprite.world.nightstand physics=low
+x spawn enemy=enemy.husk state=dormant
+y prop asset=sprite.world.desk physics=low
+z prop asset=sprite.world.office_chair angle=180
+A marker id=coldwater.ranger.radio radio=npc.act1.wren
+B container kind=fridge loot=loot.common.kitchen
+C tile asset=tile.world.floor_lino
+D prop asset=sprite.world.pickup physics=low angle=90
+F escape_board
+G prop asset=sprite.world.table_kitchen physics=low
+H start
+I stash
+J prop asset=sprite.world.tree_pine physics=low angle=110
+K stove
+L container kind=shelf loot=loot.common.kitchen
+M tile asset=tile.world.dirt
+N container kind=crate loot=loot.common.garage
+O prop asset=sprite.world.leaves_small angle=200
+P prop asset=sprite.world.leaves_small
+Q prop asset=sprite.coldwater.log_pile physics=low
+R container kind=trash loot=loot.common.trash
+S prop asset=sprite.world.picnic_table physics=low
+T prop asset=sprite.world.leaves
+U prop asset=sprite.world.leaves angle=110
+V prop asset=sprite.world.leaves angle=200
+W prop asset=sprite.world.log physics=low
+X spawn enemy=enemy.husk state=idle
+Y prop asset=sprite.world.lamp_post physics=low angle=90
+Z prop asset=sprite.world.log physics=low angle=200
+0 light colour=#ffb366 radius_m=8
+1 prop asset=sprite.world.rock_flat
+2 prop asset=sprite.world.rock_flat angle=110
+3 prop asset=sprite.world.tree_dead physics=low angle=110
+4 prop asset=sprite.world.bush physics=veil
+5 prop asset=sprite.world.rock physics=low angle=200
+
+@level street
+aaaaaaaaabbcaaabbcaaaaaaaaaaaaaadaaaaa
+aeaaaaeaabccafagcaaaaaaahaaiaafaaaaaaa
+aaaaaaaaacccaaaaaaaaaaaaaaaaaaaaaaaaaa
+aajjkjjjkjjjkjjjkjjjkjjjkjjjkjjjkjjjaa
+aajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaajaa
+aajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaajaa
+aalaaaa####=#########=######aaaaaaalaa
+aajaaaa#mnnnnnon#pnnqnnrnns#aaaaaaajaa
+aajaaaa#ntnnnnnn#nnnnnnnnnn#aaaaaaajaa
+aajaaaa#nnnnunnn#nnnnnnnnnn+aaaaaaajaa
+aalacca=nnnnvnnn#nnnnnunnnn#aaaaaaalaa
+aajaaaa#wnnnnxnn+nnnnnnnnnn#aaaaaaajaa
+aajaeaa#nnnnnnnn#nnnnynnnnn#aajjjaajaa
+aajaaaa#####+####nnnnznnnnA#aajjjaajaa
+aalacba#BCCCCCCC#nnnnnnnnnn#aajDjaalaa
+aajaaaa#CCCCuCCC#Fnnnnnnnnn#aajjjaajaa
+aajaaaa=CCCCGCCC#nnnHnnnnnn#aajjjaajaa
+aajaaaa#CCCCCCCC#nnnnnnnnnI#aaaaaaajaa
+aalaJaa#CKCCCCLC#nnnnnnnnnn#aaaaaaalaa
+aajaaaa####=######+#####=###aaaaaaajaa
+aajaaaaaaaaaaaaaaMMMaaaaaaaaaaaaaNajaa
+aajaaaaaaaaaaaaaaMMMaajjjjjaaaaaaaajaa
+aalaOPaaaaaaaaaaaMMMaajjQjjaaaaaaaalaa
+aajaaRaaaaajSjaTaMMMaajjjjjaaaaaaaaaaa
+aajaaUaTaaaaaaaaaMMMMMMMMMMMMMMMMMMMMM
+aajaaaaaaaaVaaaaaMMMMMMMMMMMMMMMMMMMME
+aalaaaaaaaaPaaaaaMMMMMMMMMMMMMMMMMMMMM
+aajaaaaaaaaaaaaaaMMMaaaaaaaaaaaaaaaaaa
+aajaWaaaaXaaaaaaaMMMaaYaaVaaaaaaaaaaaa
+aajaaaaaaVaaaaaaaMMMaaaaaaaaaaxaaZaaaa
+aalaaaaaaaaaaaaaaMMM0aaaaaaaaaaaaaaaaa
+aajjkjjjkjjjkjjjaMMMaajjkjjjkjjjkjjjaa
+aaaaa1aaaaaaaaaaaMMMaacbgaaacccbc2aaac
+aaaaaaaaaaaaJaa3aMMMaaaa4aaagcaaa4ahac
+aaaaaaa3aaaaaaaaaMMMaahaaa5accahabaaag
+aaaaaaaaaaaaaaaaaMEMaaaaaaaaaaaaacccca

@@ -1,0 +1,80 @@
+// Bell's country store, one petrol pump and a porch.
+@location location.coldwater.country_store
+@name coldwater.place.country_store
+@size 34 32
+@tags shop fuel
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.coldwater.fern physics=veil
+c prop asset=sprite.world.bush physics=veil angle=200
+d prop asset=sprite.world.leaves_small angle=110
+e prop asset=sprite.world.rock physics=low angle=200
+f prop asset=sprite.world.tree_pine physics=low
+g prop asset=sprite.world.leaves angle=110
+h prop asset=sprite.world.bush physics=veil
+i prop asset=sprite.world.tree_pine physics=low angle=200
+j prop asset=sprite.world.tree_dead physics=low
+k prop asset=sprite.world.bush physics=veil angle=110
+l room size=15x12 daylight=0.35
+m tile asset=tile.world.floor_wood
+n container kind=shelf loot=loot.coldwater.store
+o container kind=crate loot=loot.common.garage
+p tile asset=tile.world.floor_wood physics=low
+q prop asset=sprite.world.gondola physics=low
+r prop asset=sprite.world.gondola_empty physics=low
+s spawn enemy=enemy.spitter state=dormant
+t prop asset=sprite.world.rock physics=low
+u spawn enemy=enemy.husk state=dormant
+v container kind=shelf loot=loot.common.shop
+w prop asset=sprite.world.pallet_boxes physics=low
+x prop asset=sprite.world.leaves_small angle=200
+y light colour=#ffd9a0 radius_m=7
+z light colour=#cfe0ff radius_m=5 flicker=0.4
+A prop asset=sprite.world.rock physics=low angle=110
+B prop asset=sprite.world.counter physics=low
+C door lock=simple
+D container kind=fridge loot=loot.common.shop
+F container kind=crate loot=loot.common.hardware
+G container kind=trash loot=loot.common.trash
+H tile asset=tile.world.gravel
+I prop asset=sprite.world.lamp_post physics=low angle=90
+J spawn enemy=enemy.husk state=idle
+K tile asset=tile.world.gravel physics=low
+L prop asset=sprite.world.car_sedan_cream physics=low
+M prop asset=sprite.millrace.pump physics=low
+N light colour=#ffb366 radius_m=8
+
+@level street
+aaabaaaabbcbcaaaaaaaaaaaaadaaaaaaa
+aeabbaaaaabbbaaaaaaaaafaaagaaaaaaa
+aaahaaaafabbbaaaaaaaaaaaaaaaaaiaaa
+aaaaaaaaaabbaaaajaaaaaaaaiaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aakbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbbbbaa#################aaaaaaaaa
+aaaaabaa#lmmmmmmmmm#mmmn#aaaaaaaaa
+aaaiaaaa#mmmmmmmmmm#mmmm#aaaaoaaaa
+aaaaaaaa#mpqpmmprpm+mmsm#aaaaaaaaa
+aaaaaaaa#mmmmmmmmmm#mmmm#aaaaaaaaa
+ataaaaaa#mummmmmmmm#mmmm#aaaaaaafa
+aaaafaaa=mmpqpmmmvm#mwmm#aaaaaaaaa
+xaaaaaaa#mmmmmmmmmm#mmmm#aaaaaaaaa
+aaaaaaaa#vmmmmymmmm#mmzm#aaaaAaaaa
+aaaaaaaa#mmmmmmummm#mmmm#aaaaaaaaa
+aafaaaaa#mpBpmmmmmm#mmmmCaaaaaaaaa
+aaaaaaaa#mmmmmmmmDm#mmmm#aaaaaaaaa
+aaaaaaaa#mmmmmmmmmm#Fmmm#aaaGaaaag
+aaaaaaaa##=##+##=########aaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+HHHHHHHHHHHHHHHHHHHHHHIHHHHHJHHHHH
+HHHHHKKKKKHHHHHHHHHHHHHHHHHHHHHHHH
+HHHHHKKLKKHHHHKMKHHHNHHHHHHHHHHHHH
+EHHHHKKKKKHHHHHHHHHHHHHHHHHHHHHHHE
+HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+HHHHJHHHHHHHHHHHHHHHHHHHHHHHHHHHHH
+aaaaaaaaaaaaaaaaaaaaaaaaHHHaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaHHHaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaHEHaaaaaaa

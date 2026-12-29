@@ -1,0 +1,84 @@
+// Pine Rest trailer park. Five trailers, and lines of washing nobody took in.
+@location location.coldwater.trailer_park
+@name coldwater.place.trailer_park
+@size 42 38
+@tags home
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.gravel
+c prop asset=sprite.world.tree_dead physics=low
+d prop asset=sprite.world.tyre
+e prop asset=sprite.world.tree_pine physics=low angle=110
+f prop asset=sprite.world.tree_dead physics=low angle=200
+g prop asset=sprite.world.tree_pine physics=low
+h room size=9x4 daylight=0.35
+i tile asset=tile.world.floor_lino
+j container kind=shelf loot=loot.common.bathroom
+k prop asset=sprite.world.sofa physics=low
+l container kind=shelf loot=loot.common.electronics
+m light colour=#ffd9a0 radius_m=4 flicker=0.4
+n prop asset=sprite.world.bed physics=low
+o prop asset=sprite.world.tree_pine physics=low angle=200
+p container kind=fridge loot=loot.common.kitchen
+q spawn enemy=enemy.husk state=dormant
+r container kind=locker loot=loot.coldwater.trailer
+s prop asset=sprite.world.barbecue physics=low
+t prop asset=sprite.world.mailbox physics=low
+u spawn enemy=enemy.husk state=idle
+v container kind=crate loot=loot.common.car
+w tile asset=tile.world.grass physics=low
+x prop asset=sprite.world.leaves angle=200
+y container kind=shelf loot=loot.common.kitchen
+z prop asset=sprite.world.pickup physics=low
+A container kind=locker loot=loot.common.bedroom
+B spawn enemy=enemy.crawler state=dormant
+C prop asset=sprite.world.trash_bag angle=200
+D prop asset=sprite.world.picnic_table physics=low
+F prop asset=sprite.world.trash_bag angle=110
+G container kind=shelf loot=loot.common.trash
+H spawn enemy=enemy.lurker state=dormant
+I prop asset=sprite.world.papers angle=110
+J spawn enemy=enemy.sprinter state=dormant
+K container kind=trash loot=loot.common.trash
+L container kind=crate loot=loot.common.night_cache
+
+@level street
+aaaaaaaaaaaaaaaaaabbEbaaaaaaaaaaaaaaaaaaaa
+aaaaaacadaaaaaaaaabbbbaaaaaaaaaaaaadaaaaea
+adaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaafaaeaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbagaaaaaaaaaaaaaaaaaa
+aaa###=#######aaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaa#hiiiiijii#aaaabbbbaaaaa###=#######aaaa
+aaa#iiikiiiii#aaaabbbbaaaaa#hiiiiilii#aaaa
+aaa#iiiimiiii+aaaabbbbaaaaa#iiiniiiii#aaoa
+aaa#piiiiqiii#aaaabbbbaaaaa+iiiimiiii#aaaa
+aaa#######=###aaaabbbbaaaaa#iiiiiqiir#aaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaa#######=###aaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaasaaaaaaatbbbbaauaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaavaaa
+aaa###=#######aaaabbbbaaaaaaaawwwwwaaaaxaa
+aaa#hiiiiiyii#aaaabbbbaaaaaaaawwzwwaaaaaaa
+aaa#iiiniiiii#aaaabbbbaaaaaaaawwwwwaaaaaaa
+aaa#iiiimiiii+aaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaa#AiiiiBiii#aaaabbbbbbbbbbbbbbbbbbbbbbbb
+aaa#######=###aaaabbbbbbbbbbbbbbbbbbbbbbbE
+aaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaoaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaCaaaaawDwaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaa###=#######aaaabbbbaFaaa###=#######aaaa
+aaa#hiiiiiGii#aaaabbbbaaaaa#hiiiiijii#aaaa
+aaa#iiikiiiii#aaaabbbbaaaaa#iiikiiiii#aaaa
+aaa#iiiimiiii+aaaabbbbaaaaa+iiiimiiii#aaca
+aaa#piiiiiiii#aaaubbbbaaaaa#iiiiiHiip#aaaa
+aaa#######=###aaaabbbbaaaaa#######=###aaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaIaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaJaaaaa
+aaKaaaaaaaaaaaaeaabbbbaaaaaaaaaaaaFaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaLaa
+aaaaaaaaaaaaaaaaaabbEbaaaaaaaaaaaaaaaaaaaa

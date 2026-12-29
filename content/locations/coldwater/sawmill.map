@@ -1,0 +1,100 @@
+// The Harlan sawmill. A den has grown in the cellar under the saw hall.
+@location location.coldwater.sawmill
+@name coldwater.place.sawmill
+@size 42 40
+@tags landmark den mill
+
+@legend
+a tile asset=tile.world.dirt
+b prop asset=sprite.world.leaves angle=110
+c tile asset=tile.coldwater.fern physics=veil
+d prop asset=sprite.world.bush physics=veil angle=110
+e prop asset=sprite.world.leaves_small angle=200
+f prop asset=sprite.world.bush physics=veil
+g prop asset=sprite.world.tree_pine physics=low angle=110
+h prop asset=sprite.world.bush physics=veil angle=200
+i prop asset=sprite.world.tree_dead physics=low angle=110
+j prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.log physics=low angle=110
+l prop asset=sprite.world.log physics=low
+m prop asset=sprite.world.rock_flat angle=110
+n room size=24x15 daylight=0.15
+o container kind=shelf loot=loot.common.hardware
+p tile asset=tile.world.concrete
+q prop asset=sprite.world.rock physics=low angle=110
+r den
+s prop asset=sprite.world.tree_pine physics=low angle=200
+t spawn enemy=enemy.husk state=dormant
+u prop asset=sprite.world.tree_dead physics=low
+v tile asset=tile.world.concrete physics=low
+w prop asset=sprite.coldwater.saw_bench physics=low
+x light colour=#ff5a46 radius_m=5 flicker=0.4
+y prop asset=sprite.world.rock_flat angle=200
+z light colour=#cfe0ff radius_m=7 flicker=0.5
+A spawn enemy=enemy.lurker state=dormant
+B prop asset=sprite.world.rock physics=low
+C container kind=crate loot=loot.common.workshop
+D container kind=shelf loot=loot.common.garage
+F container kind=locker loot=loot.coldwater.sawmill
+G tile asset=tile.world.gravel
+H prop asset=sprite.world.rubble angle=110
+I prop asset=sprite.world.puddle angle=200
+J prop asset=sprite.world.rubble angle=200
+K prop asset=sprite.world.pallet physics=low
+L prop asset=sprite.world.pallet_boxes physics=low
+M tile asset=tile.world.dirt physics=low
+N prop asset=sprite.world.lamp_post physics=low angle=90
+O prop asset=sprite.coldwater.log_pile physics=low
+P light colour=#ffb366 radius_m=8
+Q prop asset=sprite.world.rubble
+R prop asset=sprite.world.leaves angle=200
+S spawn enemy=enemy.crawler state=dormant
+T spawn enemy=enemy.husk state=idle
+U prop asset=sprite.world.puddle angle=110
+V prop asset=sprite.world.pickup physics=low
+W container kind=crate loot=loot.common.night_growth
+X prop asset=sprite.world.puddle
+Y container kind=crate loot=loot.common.garage
+Z spawn enemy=enemy.sprinter state=dormant
+
+@level street
+aaaaaaaaabaaacddccaaaaaaaaaeaaaccccfaaaaaa
+aagaaaaaaaaaaaadccchaiaaaaaaaaadccccafcaia
+aaaaaaachaaaagaaaahfaaaaaaajaaaacccahccaaa
+aaaaakafdajaaaaalacfhcaaaaaaaaaaaaaaaaaaac
+aajaaaaccaaaaaaaaamaaaaaaaaaaaaaaaaajaajaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaa#####=#####=##############aaaaaaaa
+aaaaaaaa#noppppppppppppp#pppppppp#aaaaaaaa
+aaaaaqaa#ppppppppppppppp#ppppprpp#aaaaasaa
+aaaaaaaa#ppppppppppptppp#pppppppp#aaaaaaaa
+aaaaaaaa#ppppppppppppppp#pppppppp#aaaaaaaa
+aauaaaaa#ppppvvwvvpppppp#pppppppp#aaaaaasa
+aaaaaaaa#ppppppppppppppp+ppppxppp=aaaiaaaa
+ahccyyaa#pppppppzppppppp#pppppppp#aaaaaaac
+aaaccaaa+ppppppppppppppp#pppppppp#achccccc
+asadhaaa#ppppppppppppppp#pppppppp#affaaacf
+aaahcaaa#ppppvvwvvpppppp#pppppppp#accasahh
+afccaaaa#ppppppppppppppp#ppAppppp#aacaaaac
+aaaaccca#ppptppppppppppp#pppppppp#aaaaaaay
+agaaaaaa#ppppppppppppppp#pppppppp#aaBaaaaa
+aaaaajaa#Cpppppppppppppp#pDpppppF#aaaaaaaa
+aaafaaaa#ppppppppppppppp#pppppppp#aaaaaaaa
+aaaaacca#############+#######=####aaaaajaa
+aaajaccaaaaaaaaaaaaaGGGaaaaaaaaaaaaaaaaaaa
+aaaaaHaaaaaaaaaaaaaaGGGaaaaaaaaaaaaaaaaaaa
+aaaaaIaaaaaaaaaaaaaaGGGaaaaaaaaaJaKaLaaaaa
+aaaaMMMMMaaaaaaaaaaaGGGaaaNaaaaaaaaaaaaaaa
+aaaaMMOMMaaMMMMMbaaaGGGaPaaQaaaaaaaaaaaaaa
+aaaaMMMMMaaMMOMMaaaaGGGGGGGGGGGGGGGGGGGGGG
+aaaaaaRaaaaMMMMMaaaaGGGGGGGGGGGGGGGGGGGGGE
+aaaaMMMMMaSaaaHaaaaaGGGGGGGGGGGGGGGGGGGGGG
+aaaaMMOMMaaMMMMMaaaaGGGaaaaaaaJaaaaaaaaaaa
+aaaaMMMMMaaMMOMMaaaaGGGaaTaaaaaaaaaaaaaaaa
+aaaaaaUaaaaMMMMMaaaaGGGaaaaaMMMMMaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaGGGaaaaaMMVMMaaaaaaaaa
+RaaWcalaccaQaaaaaaaaGGGaaaaaMMMMMaaXaaYaaa
+aaaaaaaacaaaaaaaaZaaGGGaaaaabaaaaaaTaaaaaa
+aaauaaaaaaaaaaaaaaaaGGGaaaaaaaaaaaaaaaaaaa
+aaaaaaaaajaaaaaaaaaaGGGaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaGEGaaaaaaaaaaaaaaaaaaa

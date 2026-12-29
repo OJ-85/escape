@@ -1,0 +1,10 @@
+[
+  {
+    "id": "npc.coldwater.wick",
+    "name_key": "coldwater.wick.name",
+    "faction": "faction.choir",
+    "colour": "#8f8a9c",
+    "essential": true,
+    "barks": ["coldwater.wick.bark_1", "coldwater.wick.bark_2"]
+  }
+]

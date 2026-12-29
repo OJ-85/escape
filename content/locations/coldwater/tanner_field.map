@@ -1,0 +1,120 @@
+// Tanner Field, a grass airstrip with a hangar, a fuel shed and one plane that might still fly.
+// The strip is the most open ground in the valley: nobody crosses it unseen.
+@location location.coldwater.tanner_field
+@name coldwater.place.tanner_field
+@size 90 42
+@tags landmark airfield
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.fence_chain physics=low
+d prop asset=sprite.world.fence_chain physics=low angle=90
+e tile asset=tile.coldwater.stubble
+f spawn enemy=enemy.shrieker state=dormant
+g spawn enemy=enemy.husk state=idle
+h prop asset=sprite.world.road_line
+i spawn enemy=enemy.sprinter state=dormant
+j prop asset=sprite.world.leaves_small angle=110
+k prop asset=sprite.world.bush
+l prop asset=sprite.world.leaves_small
+m room size=22x12 daylight=0.3
+n container kind=shelf loot=loot.common.garage
+o tile asset=tile.world.concrete
+p prop asset=sprite.world.workbench physics=low
+q container kind=shelf loot=loot.coldwater.hangar
+r light colour=#cfe0ff radius_m=7 flicker=0.4
+s room size=10x7 daylight=0.35
+t tile asset=tile.world.floor_lino
+u container kind=shelf loot=loot.coldwater.tower
+v prop asset=sprite.world.barrel physics=low
+w prop asset=sprite.world.barrel_blue physics=low
+x room size=7x6 daylight=0.1
+y container kind=crate loot=loot.coldwater.fuel
+z container kind=shelf loot=loot.common.workshop
+A prop asset=sprite.world.bush angle=200
+B prop asset=sprite.world.desk physics=low
+C spawn enemy=enemy.husk state=dormant
+D marker id=coldwater.tanner.hangar
+F prop asset=sprite.world.leaves angle=200
+G prop asset=sprite.world.office_chair angle=180
+H light colour=#cfe0ff radius_m=5 flicker=0.5
+I prop asset=sprite.world.leaves_small angle=200
+J tile asset=tile.world.concrete physics=low
+K prop asset=sprite.coldwater.airplane physics=low
+L prop asset=sprite.coldwater.airplane physics=low angle=30
+M marker id=coldwater.tanner.office
+N light colour=#ffd9a0 radius_m=6
+O prop asset=sprite.world.sofa physics=low
+P marker id=coldwater.tanner.plane
+Q container kind=locker loot=loot.common.office
+R prop asset=sprite.world.pallet_boxes physics=low
+S door lock=simple
+T spawn enemy=enemy.bloater state=dormant
+U prop asset=sprite.world.pickup physics=low
+V container kind=crate loot=loot.common.car
+W container kind=crate loot=loot.common.workshop
+X prop asset=sprite.world.bush angle=110
+Y tile asset=tile.world.gravel
+Z light colour=#ffb366 radius_m=8
+0 spawn enemy=enemy.crawler state=dormant
+1 prop asset=sprite.world.rock physics=low
+2 prop asset=sprite.world.tree_pine physics=low
+3 prop asset=sprite.world.bush physics=veil angle=200
+4 tile asset=tile.coldwater.fern physics=veil
+5 prop asset=sprite.world.tree_pine physics=low angle=200
+6 prop asset=sprite.world.bush physics=veil
+7 prop asset=sprite.world.tree_dead physics=low angle=110
+8 prop asset=sprite.world.bush physics=veil angle=110
+9 prop asset=sprite.world.water_tank physics=low
+! prop asset=sprite.world.rock_flat angle=200
+$ prop asset=sprite.world.log physics=low
+& prop asset=sprite.world.lamp_post physics=low angle=90
+* prop asset=sprite.world.tree_pine physics=low angle=110
+< prop asset=sprite.world.tree_dead physics=low angle=200
+> prop asset=sprite.world.log physics=low angle=200
+? prop asset=sprite.world.rock_flat angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aabbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aadaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeadaa
+aabaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeabaa
+aabaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeefeeeeeabaa
+aabaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeegeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeabaa
+aadaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeegeeeeeeeeeeeeeeeeeeeeeeeadaa
+aabaeeeeheeeeeeeheeegeeeheeeeeeeheeeeeeeheeeeeeeheeeeeeeheeeeeeeheeeeeeeheeeeeeeheeeeeabaa
+aabaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeabaa
+aabaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeegeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeabaa
+aadaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeieeeeeeeeeeeadaa
+aabaeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeabaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaajaaakaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aadaaaaaaaaaaalaaaaaaaaaaaaa####=###############=###aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaa#mnoooooooooooooooopooq#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aabaaaaaaa####=#######aaaaaa#oooooooooooroooooooooo#aaaaaaaa#########aaaaaaaaaaaaaaaaaabaa
+aabaaaalaa#stttt#tttu#aaaaaa#oooovwoooooooooooooooo#aaaaaaaa#xyooooz#aaAaaaaaaaaaaaaaaabaa
+aadaaaaaaa#ttBtt#tCtt#aaakaa#ooDoooooooooooooooCooo#aaaaaaaa#ooooooo#aaaaabbbbbaFaaaaaadaa
+aabaaaaaaa#ttGtt#tttt#aaaaaa#oooooooooooooooooooooo#aaaAaaaa#oooHooo#aaaaabbbbbaaaaaaaabaa
+aabaIaaaaa=ttttt#tttt=aaaaaa+oooooooJJJJKJJJJoooooo#aaaaaaaa#ooooooo#aaaaabbLbbaaaaaaaabaa
+aabaaaaaaa#tMtNtttttt#aaaaaa#ooooCooooooooooooooooo#aaaaaaaa#woooovo#aaaaabbbbbaaaaaaaabaa
+aadaaaaaaa#ttttttttOt#aaaaaa#ooooooooooooooooPooooo#aaaaaaaa#ooooooo#aaalabbbbbaaaaaaaadaa
+aabaaaaaaa#Qttttttttt#aaaaaa######ooooooRoooooooooo#aabbbbba####S####aaaaaaaaaaaaaaaaaabaa
+aabaaaaaaa######+#####aaaaaa#oooooooooooooooooooToo#aabbUbbaaaaaaaaaaaaaaaaaaaaaaaaaaFabaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaa#ooNooooooooooooooooooo#aabbbbbaaaaaaaaaaaaaaaaaaaaIaaVaaaabaa
+aaaaaaaaaaaaaaaaaaAaaaIaaaaa#oooooooooooooooooooooW#aaaXaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaIaaaaaaaaaaYYYaaaa########oooooooo########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+EYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYE
+YYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYY
+aaaabbbbbbbbbaaaaaaaaYYYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaZaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaabbbbbbbbbaaaaaaaaYYYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa0aaaaaaaaaaaaaa
+aaaabbbbbbbbbaaaaaaaaYYYa1aaaagaaaaaaaaaaaaaa2aaaaaaa344aaa5aaaaaag44aaaa6434aaaaaaaaa7a8a
+aaaabbbb9bbbbaaaaaaaaYYYaaaaaaaaaaaa!aaaaaaaaaaa$a6aaaa4&aaaaaaaaaaa34aaa64444aaaaaaaaaa3a
+aaaabbbbbbbbbaaaaaaaaYYYaaaaaaaaaaaaaaaaaaaaaaaaaaaaa*a63aaaaaaaaa<a46aaaa444aaaaaaaaaaaaa
+aaaabbbbbbbbbaaaaaaaaYYYaaaaaaaaaaaaaaaa5aaa2aaaaaaaaaa44aaaa*aaaaaaaaaaaaaaaaa>a!aaaaaaaa
+aaaabbbbbbbbbaaaaaaaaYYYIaaaaaa*aaaaaaaaaaaaaaa<aa7aa644aaa8aaaaaaaaa7aaa2aaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaYYYaaaaaaaaaaaa*aaaaaaaaaaaaaaaaaaaa5a4aaa!aaaaaaaaaaa448aaaaaaa5a?aa
+aaaaaaaaaaaaaaaaaaaaaYEYaaaaaaalaaaaaaaaaaaaaFaaaaaaaaaaaaa4aaaaaaaaaaaaaa34444aaaaaaaaaaa
