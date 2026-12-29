@@ -1,0 +1,147 @@
+// First Calder Bank: marble, a cage of counters and a vault room behind a locked door.
+@location location.brennock.bank
+@name brennock.place.bank
+@size 42 42
+@tags bank
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.puddle angle=290
+c room size=4x34 daylight=0.3
+d prop asset=sprite.world.pallet_boxes physics=low
+e prop asset=sprite.world.leaves angle=200
+f room size=24x11 daylight=0.3
+g tile asset=tile.world.floor_carpet
+h tile asset=tile.world.floor_carpet physics=low
+i prop asset=sprite.world.sofa physics=low
+j prop asset=sprite.world.rubble angle=75
+k prop asset=sprite.world.table physics=low
+l spawn enemy=enemy.husk state=dormant
+m prop asset=sprite.world.papers angle=75
+n link to=roof kind=pipe
+o prop asset=sprite.world.chair angle=130
+p prop asset=sprite.world.armchair physics=low angle=90
+q prop asset=sprite.world.pallet physics=low angle=270
+r light colour=#cfe0ff radius_m=6 flicker=0.4
+s prop asset=sprite.world.vending_machine physics=low angle=180
+t prop asset=sprite.world.armchair physics=low angle=180
+u prop asset=sprite.world.papers angle=290
+v container kind=shelf loot=loot.common.kitchen
+w container kind=crate loot=loot.common.hardware
+x room size=14x16 daylight=0.3
+y prop asset=sprite.world.filing_cabinets physics=low
+z room size=9x16 daylight=0.3
+A prop asset=sprite.world.bookcase physics=low
+B prop asset=sprite.world.lamp_post physics=low
+C prop asset=sprite.world.papers angle=200
+D prop asset=sprite.world.desk physics=low
+F prop asset=sprite.world.lamp_post physics=low angle=180
+G prop asset=sprite.world.filing_cabinets physics=low angle=270
+H container kind=shelf loot=loot.common.office
+I prop asset=sprite.world.rubble
+J prop asset=sprite.world.papers angle=130
+K door lock=simple
+L container kind=locker loot=loot.common.office
+M container kind=shelf loot=loot.common.workshop
+N prop asset=sprite.world.trash_bag angle=130
+O spawn enemy=enemy.brute state=dormant
+P container kind=safe loot=loot.brennock.vault
+Q link to=roof kind=stairs
+R container kind=crate loot=loot.common.electronics
+S prop asset=sprite.world.rubble angle=200
+T prop asset=sprite.world.pallet_boxes physics=low angle=90
+U prop asset=sprite.world.drain
+V prop asset=sprite.world.trash_bag angle=200
+W roof_port
+X tile asset=tile.world.floor_grate
+Y container kind=crate loot=loot.brennock.roof_cache
+Z prop asset=sprite.world.roof_vent physics=low
+0 prop asset=sprite.world.air_conditioner physics=low
+
+@level street
+aaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa##=###aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#caad#aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=aaae=aaa
+aaa##=####=####=+###=####=###aaaa#aaaa#aaa
+aaa#fggggggggggggggggggggghi#aaaa#aaaa#aaa
+aaa=gggggggggggggggggggggggg=aaaa#aaaa#aaa
+aja#gghkgggghklggghkgggghkgg#aaaa=aaaa=aaa
+aaa#gmgggggggggggggggggggggg#aaaa#aaaa#naa
+aaa#gggggggggggglggggogggggg#aaaa#aaaa#aaa
+aaa+gggggggggggggggggggggggg#aaaa#aaaa#aaa
+aaa=gghkgmgghkgggghkgggghkgg=aaaa=aaaa=aaa
+aaa#gggggggggggggggggggggggp#aaaa#aaaa#aaa
+aaa#gggggggggggggggggggggggg#aaaa#qaaa#aaa
+aaa#ggggggggggrgggoggggggggg#aaaa#aaaa#aaa
+aaa#gsgggggggggtuvgggggggggg#aaaa=aaaa=aaa
+aaa=############+###########=aaaa#aaaw#aaa
+aaa#xggggghyhggggg#zghyhghAh#aaaa#aaaa#aaa
+aBa#ggggggugggggCg#ggggggggg#aaaa+aaaa#aaa
+aaa#gghDgghDgghDgg#gghDggggg#aaaa=aaaa=aFa
+aaa#hgggggglgggggg#ggggggggg#aaaa#aaaa#aaa
+aaa=Gggggggggggggg#ggggggggH=aaaa#aIaa#aaa
+aaa#hghDgghDlJhDggKggggggggg#aaaa#aaaa#aaa
+aaa#ggggggglgggggg#gghDggggL#aaaa=aaaa=aaa
+aaa#ggggggggggglgg#ggggggggg#aaaa#aaaa#aaa
+aaa#gghDgghDgghDgg#ggggggggg#aaaa#aaaM#aaa
+aNa=gggggggggggggg#ggggggggg=aaaa#aaaa#aaa
+aaa#Lggggggggggggg#gghDgOggg#aaaa=aaaa=aaa
+aaa#gghDgghDgghDgg#ggggggggg#aaaa#aaaa+aaa
+aaa#ggggggggmggggg#ggggggggg#aaaa#aaaa#aaa
+aaa#gggggggggggggg#ggggggggP#aaaa#aaaa#aaa
+aaa=gQgggggggggggH#ggggggggg=aaaa=aaaa=aaa
+aaa#ggggsggggggRgg#ggPgguggg#aaaa#Saaa#aaa
+aaa##=####=###+=####=####=###aaaa#aaaa#aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#aaaa#aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#aaaT#aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa##=###aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaUaaaaaaaaaaaaaaaaaaaaaaaVaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaCaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,WW,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,______,,,
+,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,_...._,,,
+,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,_...._,,,
+,,,_______XX_________________,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_.....n,,
+,,,_........................_,,,,_.Y.._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_......Z................._,,,,_....XXXW
+,,,_........................_,,,,_....XXXW
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+WXXX........................_,,,,_...._,,,
+WXXX........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_..........0............._,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_...........Z............_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_.................0......_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_.Q......................_,,,,_...._,,,
+,,,_........................_,,,,_...._,,,
+,,,_________________XX_______,,,,_...._,,,
+,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,_...._,,,
+,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,_...._,,,
+,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,______,,,
+,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,WW,,,,,,,,,,,,,,,,,,,,

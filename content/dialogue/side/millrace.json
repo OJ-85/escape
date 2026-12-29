@@ -1,0 +1,430 @@
+[
+  {
+    "id": "dialogue.side.room_12_register",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.room_12_register.a_1", "narration": true}, {"text_key": "side.room_12_register.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.room_12_register.a_c1",
+            "to": "b",
+            "effects": [{"do": "start_quest", "quest": "quest.side.room_12"}, {"do": "side_reveal", "location": "location.millrace.firehouse"}]
+          },
+          {"text_key": "side.room_12_register.a_c2", "to": "end"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.room_12_register.b_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.room_12_chalk",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.room_12_chalk.a_1", "narration": true}, {"text_key": "side.room_12_chalk.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.room_12_chalk.a_c1",
+            "to": "end",
+            "effects": [
+              {"do": "set_flag", "flag": "side.room_12.firehouse"},
+              {"do": "side_reveal", "location": "location.millrace.station"},
+              {"do": "experience", "tree": "wits", "amount": 30}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.room_12_platform",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "side.room_12_platform.a_1", "narration": true},
+          {"text_key": "side.room_12_platform.a_2", "narration": true},
+          {"text_key": "side.room_12_platform.a_3", "narration": true}
+        ],
+        "choices": [
+          {
+            "text_key": "side.room_12_platform.a_c1",
+            "to": "end",
+            "effects": [
+              {"do": "set_flag", "flag": "side.room_12.station"},
+              {"do": "side_reveal", "location": "location.millrace.church"},
+              {"do": "experience", "tree": "wits", "amount": 40}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.room_12_church",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.room_12_church.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.room_12_church.a_c1",
+            "to": "kept",
+            "effects": [{"do": "set_flag", "flag": "side.room_12.done"}, {"do": "experience", "tree": "wits", "amount": 40}]
+          },
+          {
+            "text_key": "side.room_12_church.a_c2",
+            "to": "teacher",
+            "effects": [{"do": "set_flag", "flag": "side.room_12.done"}, {"do": "experience", "tree": "force", "amount": 40}]
+          }
+        ]
+      },
+      {"id": "kept", "lines": [{"text_key": "side.room_12_church.kept_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "teacher", "lines": [{"text_key": "side.room_12_church.teacher_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.cold_box_driver",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.cold_box_driver.a_1", "narration": true}, {"text_key": "side.cold_box_driver.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.cold_box_driver.a_c1",
+            "to": "b",
+            "effects": [
+              {"do": "start_quest", "quest": "quest.side.cold_box"},
+              {"do": "side_reveal", "location": "location.millrace.line_depot"},
+              {"do": "side_reveal", "location": "location.millrace.church"},
+              {"do": "side_reveal", "location": "location.millrace.water_tower"}
+            ]
+          },
+          {"text_key": "side.cold_box_driver.a_c2", "to": "end"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.cold_box_driver.b_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.cold_box_depot",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.cold_box_depot.a_1", "narration": true}, {"text_key": "side.cold_box_depot.a_2", "speaker": "npc.side.voice"}],
+        "choices": [
+          {
+            "text_key": "side.cold_box_depot.a_c1",
+            "to": "b",
+            "effects": [{"do": "set_flag", "flag": "side.cold_box.depot"}, {"do": "give_item", "item": "item.shells", "count": 4}]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.cold_box_depot.b_1", "speaker": "npc.side.voice"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.cold_box_church",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.cold_box_church.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.cold_box_church.a_c1",
+            "to": "b",
+            "effects": [{"do": "set_flag", "flag": "side.cold_box.church"}, {"do": "give_item", "item": "item.canned_food", "count": 2}]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.cold_box_church.b_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.cold_box_tower",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.cold_box_tower.a_1", "narration": true}, {"text_key": "side.cold_box_tower.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.cold_box_tower.a_c1",
+            "to": "b",
+            "effects": [{"do": "set_flag", "flag": "side.cold_box.tower"}, {"do": "experience", "tree": "force", "amount": 40}]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.cold_box_tower.b_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.cold_box_return",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.cold_box_return.a_1", "narration": true}],
+        "choices": [
+          {"text_key": "side.cold_box_return.a_c1", "to": "b", "effects": [{"do": "set_flag", "flag": "side.cold_box.clinic"}]},
+          {
+            "text_key": "side.cold_box_return.a_c2",
+            "to": "c",
+            "effects": [{"do": "set_flag", "flag": "side.cold_box.clinic"}, {"do": "experience", "tree": "wits", "amount": 30}]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.cold_box_return.b_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.cold_box_return.c_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.locker_31_key",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.locker_31_key.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.locker_31_key.a_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.locker_31"}, {"do": "side_reveal", "location": "location.millrace.line_depot"}]
+          },
+          {"text_key": "side.locker_31_key.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.locker_31_locker",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.locker_31_locker.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.locker_31_locker.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.locker_31.open"}, {"do": "side_reveal", "location": "location.millrace.radio_shop"}]
+          },
+          {
+            "text_key": "side.locker_31_locker.a_c2",
+            "to": "end",
+            "effects": [
+              {"do": "set_flag", "flag": "side.locker_31.open"},
+              {"do": "set_flag", "flag": "side.locker_31.robbed"},
+              {"do": "give_item", "item": "item.padded_jacket"},
+              {"do": "side_reveal", "location": "location.millrace.radio_shop"}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.locker_31_ines",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.locker_31_ines.a_1", "speaker": "npc.side.ines"}],
+        "choices": [{"text_key": "side.locker_31_ines.a_c1", "to": "b"}, {"text_key": "side.locker_31_ines.a_c2", "to": "c"}]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.locker_31_ines.b_1", "narration": true}, {"text_key": "side.locker_31_ines.b_2", "speaker": "npc.side.ines"}],
+        "choices": [
+          {
+            "text_key": "side.locker_31_ines.b_c1",
+            "to": "d",
+            "when": [{"if": "flag", "flag": "side.locker_31.robbed", "not": true}],
+            "effects": [{"do": "set_flag", "flag": "side.locker_31.told"}, {"do": "experience", "tree": "wits", "amount": 40}]
+          },
+          {"text_key": "side.locker_31_ines.b_c2", "to": "e", "effects": [{"do": "set_flag", "flag": "side.locker_31.told"}]}
+        ]
+      },
+      {
+        "id": "c",
+        "lines": [{"text_key": "side.locker_31_ines.c_1", "speaker": "npc.side.ines"}],
+        "choices": [
+          {"text_key": "side.locker_31_ines.c_c1", "to": "d", "effects": [{"do": "set_flag", "flag": "side.locker_31.told"}]},
+          {"text_key": "side.locker_31_ines.c_c2", "to": "e", "effects": [{"do": "set_flag", "flag": "side.locker_31.told"}]}
+        ]
+      },
+      {"id": "d", "lines": [{"text_key": "side.locker_31_ines.d_1", "speaker": "npc.side.ines"}], "next": [{"to": "end"}]},
+      {"id": "e", "lines": [{"text_key": "side.locker_31_ines.e_1", "speaker": "npc.side.ines"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.two_brothers_start",
+    "npc": "npc.side.garrick",
+    "when": [{"if": "quest", "quest": "quest.side.two_brothers", "state": "available"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.two_brothers_start.a_1"}],
+        "choices": [
+          {
+            "text_key": "side.two_brothers_start.a_c1",
+            "to": "b",
+            "effects": [{"do": "start_quest", "quest": "quest.side.two_brothers"}, {"do": "side_reveal", "location": "location.millrace.firehouse"}]
+          },
+          {"text_key": "side.two_brothers_start.a_c2", "to": "c"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.two_brothers_start.b_1"}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.two_brothers_start.c_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.two_brothers_lorne",
+    "npc": "npc.side.lorne",
+    "when": [{"if": "stage", "quest": "quest.side.two_brothers", "stage": "other"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {"id": "a", "lines": [{"text_key": "side.two_brothers_lorne.a_1"}], "choices": [{"text_key": "side.two_brothers_lorne.a_c1", "to": "b"}]},
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.two_brothers_lorne.b_1"}],
+        "choices": [
+          {
+            "text_key": "side.two_brothers_lorne.b_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.two_brothers.lorne"}, {"do": "side_reveal", "location": "location.millrace.school"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.two_brothers_tins",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.two_brothers_tins.a_1", "narration": true}, {"text_key": "side.two_brothers_tins.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.two_brothers_tins.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.two_brothers.found"}, {"do": "experience", "tree": "wits", "amount": 30}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.two_brothers_tell_garrick",
+    "npc": "npc.side.garrick",
+    "when": [{"if": "stage", "quest": "quest.side.two_brothers", "stage": "tell"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.two_brothers_tell_garrick.a_1"}],
+        "choices": [
+          {"text_key": "side.two_brothers_tell_garrick.a_c1", "to": "b"},
+          {
+            "text_key": "side.two_brothers_tell_garrick.a_c2",
+            "to": "c",
+            "effects": [
+              {"do": "set_flag", "flag": "side.two_brothers.told"},
+              {"do": "reputation", "faction": "faction.holdouts", "amount": -10},
+              {"do": "give_item", "item": "item.shells", "count": 6}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.two_brothers_tell_garrick.b_1"}, {"text_key": "side.two_brothers_tell_garrick.b_2"}],
+        "choices": [
+          {
+            "text_key": "side.two_brothers_tell_garrick.b_c1",
+            "to": "d",
+            "effects": [
+              {"do": "set_flag", "flag": "side.two_brothers.told"},
+              {"do": "give_item", "item": "item.hot_meal", "count": 2},
+              {"do": "give_item", "item": "item.wood", "count": 4}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "lines": [{"text_key": "side.two_brothers_tell_garrick.c_1"}, {"text_key": "side.two_brothers_tell_garrick.c_2", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {"id": "d", "lines": [{"text_key": "side.two_brothers_tell_garrick.d_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.two_brothers_tell_lorne_end",
+    "npc": "npc.side.lorne",
+    "when": [{"if": "stage", "quest": "quest.side.two_brothers", "stage": "tell"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.two_brothers_tell_lorne_end.a_1"}],
+        "choices": [
+          {"text_key": "side.two_brothers_tell_lorne_end.a_c1", "to": "b"},
+          {
+            "text_key": "side.two_brothers_tell_lorne_end.a_c2",
+            "to": "c",
+            "effects": [
+              {"do": "set_flag", "flag": "side.two_brothers.told"},
+              {"do": "reputation", "faction": "faction.holdouts", "amount": -10},
+              {"do": "give_item", "item": "item.shells", "count": 6}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.two_brothers_tell_lorne_end.b_1"}, {"text_key": "side.two_brothers_tell_lorne_end.b_2"}],
+        "choices": [
+          {
+            "text_key": "side.two_brothers_tell_lorne_end.b_c1",
+            "to": "d",
+            "effects": [
+              {"do": "set_flag", "flag": "side.two_brothers.told"},
+              {"do": "give_item", "item": "item.hot_meal", "count": 2},
+              {"do": "give_item", "item": "item.wood", "count": 4}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "c",
+        "lines": [{"text_key": "side.two_brothers_tell_lorne_end.c_1"}, {"text_key": "side.two_brothers_tell_lorne_end.c_2", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {"id": "d", "lines": [{"text_key": "side.two_brothers_tell_lorne_end.d_1"}], "next": [{"to": "end"}]}
+    ]
+  }
+]

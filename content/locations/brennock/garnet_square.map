@@ -1,0 +1,74 @@
+// Garnet Square: trees, a dry fountain and the wreck of an evacuation queue. No roof here, and nowhere to hide from what is on them.
+@location location.brennock.garnet_square
+@name brennock.place.garnet_square
+@size 42 42
+@tags park
+
+@legend
+a tile asset=tile.world.concrete
+b tile asset=tile.world.grass
+c prop asset=sprite.world.drain angle=130
+d prop asset=sprite.world.bush physics=veil
+e tile asset=tile.world.grass physics=low
+f prop asset=sprite.world.tree_dead physics=low
+g prop asset=sprite.world.papers angle=200
+h prop asset=sprite.world.picnic_table physics=low
+i container kind=crate loot=loot.common.car
+j light colour=#ffb366 radius_m=8
+k spawn enemy=enemy.husk state=idle
+l prop asset=sprite.world.leaves angle=130
+m prop asset=sprite.world.tree_leafy physics=low
+n spawn enemy=enemy.crawler state=dormant
+o prop asset=sprite.world.leaves angle=20
+p tile asset=tile.world.concrete physics=low
+q prop asset=sprite.world.lamp_post physics=low
+r prop asset=sprite.world.bench physics=low
+s prop asset=sprite.world.water_tank physics=low
+t prop asset=sprite.world.lamp_post physics=low angle=180
+u prop asset=sprite.world.drain angle=290
+v car_alarm
+w prop asset=sprite.world.leaves angle=75
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaabbbbbbbbbbbbbbbaaaaaabbbbbbbbbbbbbbbaaa
+aacbbbbbbbbbbbbbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbdbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaabbbeeebbbfbbbbbagaaaabbbbbbdbbbbbdbbaaa
+aaabbbehebbbbbdbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaabbbeeebbbbbbbbbaaaaaabibbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaajaaabbbbbbkbbbbdbbbaaa
+alabbbbbbbbbbbbbbbamaaaabbbbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbkaaaaaabbbbbbbbbbbbbbbaaa
+aaabbdbbbbbbbbbbbbaaaaaabbbbbbibmbbbbbbaaa
+aaabbbbbnbbkbbbaaaaaaaaaaaabbbbbbbbbbbbaaa
+aaabbbbbbbbbbdbaaaaaaaaaaaabbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbaaanaaaaaaaabbbbbbbbbbbbaaa
+aaoaaaaaaaaaaaaaaappppppaamaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaappppppaaaaaaaaaaaaaaaaaa
+aqaaaaprpaaaaaaakappppppaaaaaaaaaafaaaaaaa
+aaaaaaaaaaaaaaaaaapppsppaaaaaaaaaaaaaaaata
+aaaaaaaaaaaaaaaaaappppppaaaafaaaaamuaaaaaa
+aaaaaaaaaaaaaaaaaappppppaaaaaaaaaaaaaaaaaa
+aaabdbbbbbbbbbbaaaafaaaaaaabbbbbbbbbbbbaaa
+aaabbbbdbbbbbbbaaaaaaaaaaaabbbbbbbbbbbbaaa
+aaabbbbdbbbbbbbaaaaaaaaaaaabbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaaaabbbbvbbbbbbbbbbaaa
+aaabbbbdbbbbbbbbbbaaaaaabdbbbbdbbbbbbbbaaa
+aaabbbbbbbbbmbbbdbaaaaaabbbbbbbbfbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaaaabbbbbbbbbmbbbbbaaa
+aaabbdbbbdbbbbbbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaafabdbbkbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbdbaaaaaabbbbdbbbbbbbbbbaaa
+aaabbbbbbdbbbbbbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaaaabbbbkdbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaaaafbbbbbbbbbbbbbbaaa
+aaabbbbbbbbbbbbbbbaaaaaabbbbbbbbbbbbbbbaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaawaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

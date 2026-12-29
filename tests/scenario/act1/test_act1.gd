@@ -1,5 +1,5 @@
 extends GutTest
-## A bot plays Act 1 from a new game to its ending, through the real flow, maps, people and
+## A bot plays Act 1 from a new game to the open bridge, through the real flow, maps, people and
 ## radio. After the first thing that goes wrong it does no more. It is carried from place to
 ## place, because tests/scenario/millrace walks the streets, and the infected are removed where
 ## they would only make the result a matter of luck.
@@ -251,8 +251,8 @@ func test_a_bot_plays_act_one_from_start_to_finish() -> void:
 	await _jobs()
 	await _gym_and_bridge()
 	await _bot.frames(10)
-	assert_signal_emitted_with_parameters(Events.progress, "ending_reached", [&"act1"])
-	assert_eq(GameFlow.state, GameFlow.State.ENDING)
+	assert_signal_not_emitted(Events.progress, "ending_reached")
+	assert_eq(GameFlow.state, GameFlow.State.PLAYING, "the run goes on in Brennock")
 
 
 func _first_day() -> void:
@@ -350,9 +350,10 @@ func _gym_and_bridge() -> void:
 		if marker.text("id") == "millrace.bridge.gate":
 			await _put(marker.global_position() + Vector2(0, Units.m(2)))
 	assert_true(await _use(_place(&"millrace.bridge.gate")), "the gate opens")
-	var is_over: Callable = func() -> bool: return GameFlow.state == GameFlow.State.ENDING
+	var is_open: Callable = func() -> bool:
+		return RegionService.current().is_open(&"crossing.millrace_brennock")
 	# The messages of five days wait in a row, because the bot slept through none of them.
-	assert_true(await _bot.wait_until(is_over, 150.0), "Wren says goodbye and the act ends")
+	assert_true(await _bot.wait_until(is_open, 150.0), "Wren says goodbye and the way is open")
 
 
 func _place_on_roof() -> Vector2:

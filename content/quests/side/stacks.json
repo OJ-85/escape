@@ -1,0 +1,165 @@
+[
+  {
+    "id": "quest.side.crane_man",
+    "title_key": "side.crane_man.title",
+    "summary_key": "side.crane_man.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 130},
+      {"do": "give_item", "item": "item.electronics", "count": 3},
+      {"do": "give_item", "item": "item.grapple_line"}
+    ],
+    "stages": [
+      {
+        "id": "lamp",
+        "text_key": "side.crane_man.lamp",
+        "objectives": [
+          {
+            "id": "lamp",
+            "type": "meet",
+            "text_key": "side.crane_man.lamp_lamp",
+            "when": [{"if": "flag", "flag": "side.crane_man.lamp"}]
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "text_key": "side.crane_man.tell",
+        "objectives": [
+          {
+            "id": "told",
+            "type": "meet",
+            "text_key": "side.crane_man.tell_told",
+            "when": [{"if": "flag", "flag": "side.crane_man.told"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.lot_88",
+    "title_key": "side.lot_88.title",
+    "summary_key": "side.lot_88.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 150},
+      {"do": "give_item", "item": "item.respirator_filter", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "read",
+        "text_key": "side.lot_88.read",
+        "objectives": [
+          {
+            "id": "learned",
+            "type": "meet",
+            "text_key": "side.lot_88.read_learned",
+            "when": [{"if": "flag", "flag": "side.lot_88.learned"}]
+          }
+        ]
+      },
+      {
+        "id": "decide",
+        "text_key": "side.lot_88.decide",
+        "objectives": [
+          {
+            "id": "settled",
+            "type": "meet",
+            "text_key": "side.lot_88.decide_settled",
+            "when": [{"if": "flag", "flag": "side.lot_88.settled"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.chalk_marks",
+    "title_key": "side.chalk_marks.title",
+    "summary_key": "side.chalk_marks.summary",
+    "on_complete": [{"do": "experience", "tree": "wits", "amount": 120}],
+    "stages": [
+      {
+        "id": "first",
+        "text_key": "side.chalk_marks.first",
+        "objectives": [
+          {
+            "id": "yard",
+            "type": "meet",
+            "text_key": "side.chalk_marks.first_yard",
+            "when": [{"if": "flag", "flag": "side.chalk_marks.yard"}]
+          }
+        ]
+      },
+      {
+        "id": "second",
+        "text_key": "side.chalk_marks.second",
+        "objectives": [
+          {
+            "id": "silos",
+            "type": "meet",
+            "text_key": "side.chalk_marks.second_silos",
+            "when": [{"if": "flag", "flag": "side.chalk_marks.silos"}]
+          }
+        ]
+      },
+      {
+        "id": "third",
+        "text_key": "side.chalk_marks.third",
+        "objectives": [
+          {
+            "id": "cache",
+            "type": "meet",
+            "text_key": "side.chalk_marks.third_cache",
+            "when": [{"if": "flag", "flag": "side.chalk_marks.cache"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.one_street",
+    "title_key": "side.one_street.title",
+    "summary_key": "side.one_street.summary",
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 10},
+      {"do": "experience", "tree": "force", "amount": 120},
+      {"do": "give_item", "item": "item.shock_coil"}
+    ],
+    "stages": [
+      {
+        "id": "parts",
+        "text_key": "side.one_street.parts",
+        "objectives": [
+          {
+            "id": "parts",
+            "type": "meet",
+            "text_key": "side.one_street.parts_parts",
+            "when": [{"if": "flag", "flag": "side.one_street.parts"}]
+          }
+        ]
+      },
+      {
+        "id": "switch",
+        "text_key": "side.one_street.switch",
+        "objectives": [
+          {
+            "id": "thrown",
+            "type": "meet",
+            "text_key": "side.one_street.switch_thrown",
+            "when": [{"if": "flag", "flag": "side.one_street.thrown"}]
+          }
+        ]
+      },
+      {
+        "id": "see",
+        "text_key": "side.one_street.see",
+        "objectives": [
+          {
+            "id": "seen",
+            "type": "meet",
+            "text_key": "side.one_street.see_seen",
+            "when": [{"if": "flag", "flag": "side.one_street.seen"}]
+          }
+        ]
+      }
+    ]
+  }
+]

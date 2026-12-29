@@ -1,0 +1,360 @@
+[
+  {
+    "id": "quest.jobs.fca_clear_razed_street",
+    "title_key": "jobs.fca_clear_razed_street.title",
+    "summary_key": "jobs.fca_clear_razed_street.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 5},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 12},
+      {"do": "give_item", "item": "item.first_aid_kit"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_clear_razed_street.work",
+            "type": "clear_out",
+            "location": "location.buffer.razed_street",
+            "enemy": "enemy.husk",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_clear_last_house",
+    "title_key": "jobs.fca_clear_last_house.title",
+    "summary_key": "jobs.fca_clear_last_house.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 5},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 12},
+      {"do": "give_item", "item": "item.first_aid_kit"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_clear_last_house.work",
+            "type": "clear_out",
+            "location": "location.buffer.last_house",
+            "enemy": "enemy.sprinter",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_clear_convoy_wreck",
+    "title_key": "jobs.fca_clear_convoy_wreck.title",
+    "summary_key": "jobs.fca_clear_convoy_wreck.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 5},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 12},
+      {"do": "give_item", "item": "item.first_aid_kit"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_clear_convoy_wreck.work",
+            "type": "clear_out",
+            "location": "location.buffer.convoy_wreck",
+            "enemy": "enemy.husk",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_hunt_brute",
+    "title_key": "jobs.fca_hunt_brute.title",
+    "summary_key": "jobs.fca_hunt_brute.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 6},
+      {"do": "give_item", "item": "item.pipe_bomb", "count": 2},
+      {"do": "give_item", "item": "item.first_aid_kit"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_hunt_brute.work",
+            "type": "kill",
+            "enemy": "enemy.brute",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_hunt_bloater",
+    "title_key": "jobs.fca_hunt_bloater.title",
+    "summary_key": "jobs.fca_hunt_bloater.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 6},
+      {"do": "give_item", "item": "item.pipe_bomb", "count": 2},
+      {"do": "give_item", "item": "item.first_aid_kit"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_hunt_bloater.work",
+            "type": "kill",
+            "enemy": "enemy.bloater",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_bring_painkillers",
+    "title_key": "jobs.fca_bring_painkillers.title",
+    "summary_key": "jobs.fca_bring_painkillers.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 5},
+      {"do": "give_item", "item": "item.respirator_filter", "count": 2},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 8}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_bring_painkillers.work",
+            "type": "deliver",
+            "item": "item.painkillers",
+            "count": 3,
+            "npc": "npc.buffer.amsel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_bring_bandage",
+    "title_key": "jobs.fca_bring_bandage.title",
+    "summary_key": "jobs.fca_bring_bandage.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 5},
+      {"do": "give_item", "item": "item.respirator_filter", "count": 2},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 8}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_bring_bandage.work",
+            "type": "deliver",
+            "item": "item.bandage",
+            "count": 5,
+            "npc": "npc.buffer.amsel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_bring_battery",
+    "title_key": "jobs.fca_bring_battery.title",
+    "summary_key": "jobs.fca_bring_battery.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 5},
+      {"do": "give_item", "item": "item.respirator_filter", "count": 2},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 8}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_bring_battery.work",
+            "type": "deliver",
+            "item": "item.battery",
+            "count": 2,
+            "npc": "npc.buffer.amsel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_inspect_relay_station",
+    "title_key": "jobs.fca_inspect_relay_station.title",
+    "summary_key": "jobs.fca_inspect_relay_station.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 3},
+      {"do": "give_item", "item": "item.battery", "count": 2},
+      {"do": "give_item", "item": "item.energy_drink"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_inspect_relay_station.work",
+            "type": "reach",
+            "location": "location.buffer.relay_station"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_inspect_river_boom",
+    "title_key": "jobs.fca_inspect_river_boom.title",
+    "summary_key": "jobs.fca_inspect_river_boom.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 3},
+      {"do": "give_item", "item": "item.battery", "count": 2},
+      {"do": "give_item", "item": "item.energy_drink"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_inspect_river_boom.work",
+            "type": "reach",
+            "location": "location.buffer.river_boom"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_reader_trench_line",
+    "title_key": "jobs.fca_reader_trench_line.title",
+    "summary_key": "jobs.fca_reader_trench_line.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 4},
+      {"do": "give_item", "item": "item.electronics", "count": 2},
+      {"do": "give_item", "item": "item.suppressant"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_reader_trench_line.work",
+            "type": "handle",
+            "location": "location.buffer.trench_line",
+            "column": 19,
+            "row": 8,
+            "use_key": "jobs.fca_reader.use",
+            "prop": "sprite.buffer.desk_radio"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.fca_reader_burn_pit",
+    "title_key": "jobs.fca_reader_burn_pit.title",
+    "summary_key": "jobs.fca_reader_burn_pit.summary",
+    "faction": "faction.fca",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.fca", "amount": 4},
+      {"do": "give_item", "item": "item.electronics", "count": 2},
+      {"do": "give_item", "item": "item.suppressant"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.fca_reader_burn_pit.work",
+            "type": "handle",
+            "location": "location.buffer.burn_pit",
+            "column": 27,
+            "row": 12,
+            "use_key": "jobs.fca_reader.use",
+            "prop": "sprite.buffer.desk_radio"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.buffer.amsel", "text_key": "jobs.fca.report"}]
+      }
+    ]
+  }
+]

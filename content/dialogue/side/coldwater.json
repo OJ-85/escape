@@ -1,0 +1,386 @@
+[
+  {
+    "id": "dialogue.side.the_queen_book",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.the_queen_book.a_1", "narration": true}, {"text_key": "side.the_queen_book.a_2", "narration": true}],
+        "choices": [
+          {"text_key": "side.the_queen_book.a_c1", "to": "end", "effects": [{"do": "start_quest", "quest": "quest.side.the_queen"}]},
+          {"text_key": "side.the_queen_book.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.the_queen_hive",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.the_queen_hive.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.the_queen_hive.a_c1",
+            "to": "b",
+            "effects": [
+              {"do": "set_flag", "flag": "side.the_queen.sample"},
+              {"do": "side_reveal", "location": "location.coldwater.ranger_station"},
+              {"do": "viral_load", "amount": 2}
+            ]
+          },
+          {
+            "text_key": "side.the_queen_hive.a_c2",
+            "to": "c",
+            "effects": [
+              {"do": "set_flag", "flag": "side.the_queen.sample"},
+              {"do": "set_flag", "flag": "side.the_queen.queen"},
+              {"do": "side_reveal", "location": "location.coldwater.ranger_station"},
+              {"do": "viral_load", "amount": 4}
+            ]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.the_queen_hive.b_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.the_queen_hive.c_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.the_queen_wick",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.side.the_queen", "stage": "give"}],
+    "mode": "topic",
+    "topic_key": "side.the_queen_wick.topic",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.the_queen_wick.a_1", "narration": true}, {"text_key": "side.the_queen_wick.a_2"}],
+        "choices": [
+          {
+            "text_key": "side.the_queen_wick.a_c1",
+            "to": "b",
+            "effects": [
+              {"do": "set_flag", "flag": "side.the_queen.choir"},
+              {"do": "reputation", "faction": "faction.choir", "amount": 12},
+              {"do": "give_item", "item": "item.pine_tea", "count": 2},
+              {"do": "give_item", "item": "item.suppressant"}
+            ]
+          },
+          {"text_key": "side.the_queen_wick.a_c2", "to": "end"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.the_queen_wick.b_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.the_queen_doctor",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.the_queen_doctor.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.the_queen_doctor.a_c1",
+            "to": "b",
+            "effects": [
+              {"do": "set_flag", "flag": "side.the_queen.ranger"},
+              {"do": "give_item", "item": "item.first_aid_kit"},
+              {"do": "give_item", "item": "item.suppressant"},
+              {"do": "experience", "tree": "wits", "amount": 40}
+            ]
+          },
+          {
+            "text_key": "side.the_queen_doctor.a_c2",
+            "to": "c",
+            "when": [{"if": "flag", "flag": "side.the_queen.queen"}],
+            "effects": [
+              {"do": "set_flag", "flag": "side.the_queen.ranger"},
+              {"do": "give_item", "item": "item.first_aid_kit", "count": 2},
+              {"do": "give_item", "item": "item.suppressant", "count": 2},
+              {"do": "experience", "tree": "wits", "amount": 60}
+            ]
+          },
+          {"text_key": "side.the_queen_doctor.a_c3", "to": "end"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.the_queen_doctor.b_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.the_queen_doctor.c_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.twelve_tags_board",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.twelve_tags_board.a_1", "narration": true}, {"text_key": "side.twelve_tags_board.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.twelve_tags_board.a_c1",
+            "to": "end",
+            "effects": [
+              {"do": "start_quest", "quest": "quest.side.twelve_tags"},
+              {"do": "side_reveal", "location": "location.coldwater.company_row"},
+              {"do": "side_reveal", "location": "location.coldwater.assay_office"}
+            ]
+          },
+          {"text_key": "side.twelve_tags_board.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.twelve_tags_tags",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.twelve_tags_tags.a_1", "narration": true}, {"text_key": "side.twelve_tags_tags.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.twelve_tags_tags.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.twelve_tags.row"}, {"do": "experience", "tree": "wits", "amount": 30}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.twelve_tags_paybook",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.twelve_tags_paybook.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.twelve_tags_paybook.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.twelve_tags.office"}, {"do": "experience", "tree": "wits", "amount": 30}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.twelve_tags_hang",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.twelve_tags_hang.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.twelve_tags_hang.a_c1",
+            "to": "b",
+            "effects": [{"do": "set_flag", "flag": "side.twelve_tags.hung"}, {"do": "experience", "tree": "wits", "amount": 40}]
+          },
+          {"text_key": "side.twelve_tags_hang.a_c2", "to": "c", "effects": [{"do": "set_flag", "flag": "side.twelve_tags.hung"}]}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.twelve_tags_hang.b_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.twelve_tags_hang.c_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.tower_four_radio",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.tower_four_radio.a_1", "speaker": "npc.side.lookout"}],
+        "choices": [{"text_key": "side.tower_four_radio.a_c1", "to": "b"}, {"text_key": "side.tower_four_radio.a_c2", "to": "end"}]
+      },
+      {
+        "id": "b",
+        "lines": [
+          {"text_key": "side.tower_four_radio.b_1", "speaker": "npc.side.lookout"},
+          {"text_key": "side.tower_four_radio.b_2", "speaker": "npc.side.lookout"},
+          {"text_key": "side.tower_four_radio.b_3", "speaker": "npc.side.lookout"}
+        ],
+        "choices": [
+          {
+            "text_key": "side.tower_four_radio.b_c1",
+            "to": "end",
+            "effects": [
+              {"do": "start_quest", "quest": "quest.side.tower_four"},
+              {"do": "side_reveal", "location": "location.coldwater.ranger_station"},
+              {"do": "side_reveal", "location": "location.coldwater.logging_gate"}
+            ]
+          },
+          {"text_key": "side.tower_four_radio.b_c2", "to": "c"}
+        ]
+      },
+      {
+        "id": "c",
+        "lines": [{"text_key": "side.tower_four_radio.c_1", "speaker": "npc.side.lookout"}],
+        "choices": [
+          {
+            "text_key": "side.tower_four_radio.c_c1",
+            "to": "end",
+            "effects": [
+              {"do": "start_quest", "quest": "quest.side.tower_four"},
+              {"do": "side_reveal", "location": "location.coldwater.ranger_station"},
+              {"do": "side_reveal", "location": "location.coldwater.logging_gate"}
+            ]
+          },
+          {"text_key": "side.tower_four_radio.c_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.tower_four_light_ranger",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.tower_four_light_ranger.a_1", "narration": true}],
+        "choices": [
+          {"text_key": "side.tower_four_light_ranger.a_c1", "to": "b", "effects": [{"do": "set_flag", "flag": "side.tower_four.ranger"}]},
+          {"text_key": "side.tower_four_light_ranger.a_c2", "to": "end"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.tower_four_light_ranger.b_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.tower_four_light_gate",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.tower_four_light_gate.a_1", "narration": true}],
+        "choices": [
+          {"text_key": "side.tower_four_light_gate.a_c1", "to": "b", "effects": [{"do": "set_flag", "flag": "side.tower_four.gate"}]},
+          {"text_key": "side.tower_four_light_gate.a_c2", "to": "end"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.tower_four_light_gate.b_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.tower_four_report",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.tower_four_report.a_1", "speaker": "npc.side.lookout"}],
+        "choices": [{"text_key": "side.tower_four_report.a_c1", "to": "b"}, {"text_key": "side.tower_four_report.a_c2", "to": "c"}]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.tower_four_report.b_1", "speaker": "npc.side.lookout"}],
+        "choices": [{"text_key": "side.tower_four_report.b_c1", "to": "end", "effects": [{"do": "set_flag", "flag": "side.tower_four.heard"}]}]
+      },
+      {
+        "id": "c",
+        "lines": [{"text_key": "side.tower_four_report.c_1", "speaker": "npc.side.lookout"}],
+        "choices": [{"text_key": "side.tower_four_report.c_c1", "to": "end", "effects": [{"do": "set_flag", "flag": "side.tower_four.heard"}]}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.the_wedding_table",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.the_wedding_table.a_1", "narration": true}, {"text_key": "side.the_wedding_table.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.the_wedding_table.a_c1",
+            "to": "end",
+            "effects": [
+              {"do": "start_quest", "quest": "quest.side.the_wedding"},
+              {"do": "side_reveal", "location": "location.coldwater.old_chapel"},
+              {"do": "side_reveal", "location": "location.coldwater.creamery"}
+            ]
+          },
+          {"text_key": "side.the_wedding_table.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.the_wedding_jonah",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.the_wedding_jonah.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.the_wedding_jonah.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.the_wedding.ring"}, {"do": "experience", "tree": "force", "amount": 20}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.the_wedding_anneke",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.the_wedding_anneke.a_1", "narration": true}, {"text_key": "side.the_wedding_anneke.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.the_wedding_anneke.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.the_wedding.bride"}, {"do": "experience", "tree": "force", "amount": 20}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.the_wedding_lay",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.the_wedding_lay.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.the_wedding_lay.a_c1",
+            "to": "b",
+            "effects": [{"do": "set_flag", "flag": "side.the_wedding.laid"}, {"do": "experience", "tree": "force", "amount": 30}]
+          },
+          {
+            "text_key": "side.the_wedding_lay.a_c2",
+            "to": "c",
+            "effects": [
+              {"do": "set_flag", "flag": "side.the_wedding.laid"},
+              {"do": "give_item", "item": "item.scrap", "count": 6},
+              {"do": "reputation", "faction": "faction.choir", "amount": -3}
+            ]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.the_wedding_lay.b_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.the_wedding_lay.c_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  }
+]

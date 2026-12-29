@@ -1,0 +1,119 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "words"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "enum": [
+        "board",
+        "bring",
+        "clear",
+        "handle",
+        "hunt",
+        "scout"
+      ],
+      "description": "board describes the one who gives the jobs."
+    },
+    "giver": {
+      "type": "string",
+      "x-ref": "npcs"
+    },
+    "faction": {
+      "type": "string",
+      "x-ref": "factions"
+    },
+    "words": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "English wording. tools/jobs/expand.py writes it into content/text/jobs.csv."
+    },
+    "targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "name"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "name": {
+            "type": "string",
+            "description": "As it reads inside a sentence."
+          },
+          "location": {
+            "type": "string",
+            "pattern": "^location\\."
+          },
+          "cell": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "enemy": {
+            "type": "string",
+            "x-ref": "enemies"
+          },
+          "item": {
+            "type": "string",
+            "x-ref": "items"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "rewards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "do"
+        ],
+        "properties": {
+          "do": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reputation": {
+      "type": "number"
+    },
+    "rest_hours": {
+      "type": "number",
+      "minimum": 1,
+      "description": "In-game hours until the same job can be taken again."
+    },
+    "prop": {
+      "type": "string",
+      "x-asset": true
+    }
+  }
+}

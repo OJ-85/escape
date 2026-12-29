@@ -1,0 +1,155 @@
+// Kid Moreno's gym above a garage row. Scavengers hold it: they do not share.
+@location location.brennock.boxing_gym
+@name brennock.place.boxing_gym
+@size 42 42
+@tags sport
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.trash_bag
+c prop asset=sprite.world.puddle angle=130
+d room size=20x22 daylight=0.4
+e tile asset=tile.world.floor_gym
+f prop asset=sprite.world.papers angle=200
+g container kind=locker loot=loot.common.bedroom
+h prop asset=sprite.world.puddle angle=290
+i room size=9x10 daylight=0.3
+j prop asset=sprite.world.barrel_blue physics=low
+k container kind=crate loot=loot.common.garage
+l tile asset=tile.world.floor_gym physics=low
+m prop asset=sprite.world.gym_mat physics=low
+n workbench
+o prop asset=sprite.world.tyre
+p prop asset=sprite.world.papers angle=75
+q container kind=shelf loot=loot.common.workshop
+r spawn enemy=enemy.scavenger
+s prop asset=sprite.world.oil_stain
+t prop asset=sprite.world.puddle angle=20
+u prop asset=sprite.world.papers
+v prop asset=sprite.world.barrel physics=low angle=180
+w prop asset=sprite.world.papers angle=20
+x room size=9x11 daylight=0.3
+y prop asset=sprite.world.barrel physics=low
+z prop asset=sprite.world.barrel_blue physics=low angle=90
+A light colour=#ffd9a0 radius_m=6
+B prop asset=sprite.world.oil_stain angle=75
+C prop asset=sprite.world.lamp_post physics=low
+D link to=roof kind=pipe
+F prop asset=sprite.world.lamp_post physics=low angle=180
+G prop asset=sprite.world.tyre angle=200
+H prop asset=sprite.world.locker_row physics=low angle=180
+I prop asset=sprite.world.bench physics=low angle=180
+J room size=20x11 daylight=0.4
+K tile asset=tile.world.floor_carpet
+L prop asset=sprite.world.armchair physics=low
+M container kind=crate loot=loot.common.workshop
+N container kind=safe loot=loot.brennock.scavengers
+O prop asset=sprite.world.rubble
+P container kind=crate loot=loot.common.hardware
+Q prop asset=sprite.world.pallet physics=low
+R prop asset=sprite.world.pallet_boxes physics=low
+S container kind=shelf loot=loot.common.kitchen
+T prop asset=sprite.world.rubble angle=130
+U tile asset=tile.world.floor_carpet physics=low
+V prop asset=sprite.world.table physics=low
+W prop asset=sprite.world.papers angle=130
+X spawn enemy=enemy.scavenger_gunman
+Y prop asset=sprite.world.chair
+Z link to=roof kind=stairs
+0 prop asset=sprite.world.vending_machine physics=low angle=180
+1 prop asset=sprite.world.chair angle=75
+2 prop asset=sprite.world.sofa physics=low angle=180
+3 prop asset=sprite.world.pallet_boxes physics=low angle=180
+4 roof_port
+5 tile asset=tile.world.floor_grate
+6 prop asset=sprite.world.air_conditioner physics=low
+7 prop asset=sprite.world.roof_vent physics=low
+8 container kind=crate loot=loot.brennock.roof_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaa
+aaa##=####=####=####=####aac##=####=###aaa
+aaa#deeeeefeeeeeeeeeeeeg#haa#iaaajaaak#aaa
+aaa=eeeeeeeeeeeeeeeeeeee=aaa=aaaaaaaaa=aaa
+aaa#eelmleeelmleeelmleee#aaa#naaaaaaaa#aaa
+aaa#eeeeeeeeeeeeeeeeeeee#aaa#aaaoaaaaa#aaa
+aaa#eeeeeeepeeeeeeeeeeee#aaa+aaaaaaaaa#aaa
+aaa#eeeeeeeeeeeeeeeeeeee#aaa#qaaaaaaaa#aaa
+aaa+eelmleeelmleeelmleee=aaa=aaaaaaaaa=aaa
+aaa#eeeeeeeeeeepeeeeeeee#aaa#aaaaaaaaa#aaa
+aaa#eeeeeereeeeeeeeeeeee#aaa#aaaasaaat#aaa
+aaa#ueeeeeeeeeeeeeeeeeee#aaa#avaaaaaaa#aaa
+aaa#eelmleeelmleeelmleee#aaa#####+#####aaa
+aaa=eeeeeeeeeweeeeeeeeee=aaa=xaaaaayaz=aaa
+aaa#eeeeeeeeeeAeeeeeeeee#aaa#aaaaaBaaa#aaa
+aaa#eeeeeeeeeeeeeeeeeeee#aaa#aaaaaaaaa#aaa
+aaa#eelmleeelmleeermleee#aaa#aaaaaaaaq#aaa
+aaa#eeeeeeeeeeeeeeeeeeee#aaa#aaaaaaaak#aaa
+aCa=eeeeeeeeeeeeeeeeeeee+aaa+aaaaaaaaa=Daa
+aaa#peeeeeeeeeeeeeeeeeee#aaa#aaaaaaaaa#aFa
+aaa#eelmlueelmleeelmleee#aaa#naaaaaaaa#aaa
+aaa#eeweeeeeeeeeeeeeeeee#aaa#Gaaaaaaaa#aaa
+aaa#eeeeeeeeeeeeeeeeeeee#aaa#aaaaaaaaa#aaa
+aaa=eelHleeeeeeeeeeelIle=aaa=aaaaaaaaa=aaa
+aaa#########+############aaa#####+#####aaa
+aaa#JKKKKLKKKMKKKLKNKKKK#aaa#xOPaaQaaR#aaa
+aaa#SKKKKKKKKKKKKKKKKKKK#aaa#aaaaaaTaa#aaa
+aaa#KKUVKKKKUVAKKKUVKKKK#aaa#aaRaaaaaa#aaa
+aaa=KKKKKKKKKKKKKKKKKKKK=aaa=aaaaaWaaa=aaa
+aaa#KKKKKKWKXKKKKKKKKKKK#aaa#qaaaaaaaa#aaa
+aaa#KKKKKKKKKKKKKKKKKKKK#aaa+aaaaaaaaa#aaa
+aaa#KKUVKKKKUVKKKKUVKKKK#aaa#aaRaaaaaa#aaa
+aaa#KKKKKKKKKKKKKKKKKKKK#aaa#aaaaaaaaa#aaa
+aaa=KKKKKKKKKKKKKKKKKKKK=aaa=aaaaaaaaa=aaa
+aaa#KKKKKKKKKKKKKKKKKKKY#aaa#aaaaaaaaa#aaa
+aaa#KZ0KKKKKKKK1U2KKKKKK#aaa#aaaaaa3aa#aaa
+aaa##=####=###+=####=####aaa##=####=###aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,44,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,55,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,55,,,,,,,,,,,,,,,,,,,,,,,,
+,,,_____________55_______,,,___________,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_.........6.........._,,,_.........5554
+,,,_...................._,,,_.........5554
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...............7...._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_............8......._,,,_........._,,,
+,,,_...................._,,,_...6....._,,,
+,,,_...................._,,,_........._,,,
+,,,_..........X........._,,,_..........D,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_.....7.............._,,,_........._,,,
+,,,_...................._,,,_...6....._,,,
+4555...................._,,,_........._,,,
+4555...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_........6..........._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_...................._,,,_........._,,,
+,,,_.Z.................._,,,_........._,,,
+,,,______________________,,,______55___,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,55,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,55,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,44,,,,,,

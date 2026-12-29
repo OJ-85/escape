@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "side_reveal",
+      "script": "res://game/side/side_rules.gd",
+      "params": {"fields": {"location": "location"}}
+    }
+  ]
+}

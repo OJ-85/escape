@@ -1,0 +1,151 @@
+// Osprey Cannery lofts, a hideout high over the street. Stairs inside, thick doors, a view.
+@location location.brennock.cannery_loft
+@name brennock.place.cannery_loft
+@size 42 42
+@tags landmark hideout
+
+@legend
+a tile asset=tile.world.concrete
+b tile asset=tile.world.concrete physics=low
+c prop asset=sprite.world.dumpster physics=low
+d prop asset=sprite.world.puddle angle=290
+e room size=6x14 daylight=0.3
+f container kind=shelf loot=loot.common.workshop
+g prop asset=sprite.world.oil_stain
+h prop asset=sprite.world.pallet_boxes physics=low
+i prop asset=sprite.world.papers angle=200
+j container kind=crate loot=loot.common.hardware
+k room size=22x11 daylight=0.35
+l hideout size=22x24 offset=1x0
+m tile asset=tile.world.floor_wood
+n marker id=brennock.loft.radio radio=npc.act1.wren
+o workbench tier=1
+p stove
+q escape_board
+r rest
+s prop asset=sprite.world.pallet physics=low angle=90
+t prop asset=sprite.world.rubble angle=75
+u tile asset=tile.world.floor_wood physics=low
+v prop asset=sprite.world.sofa physics=low
+w prop asset=sprite.world.table physics=low
+x prop asset=sprite.world.pallet_boxes physics=low angle=270
+y light colour=#ffd9a0 radius_m=6
+z prop asset=sprite.world.pallet_boxes physics=low angle=180
+A generator
+B stash
+C room size=6x19 daylight=0.3
+D prop asset=sprite.world.lamp_post physics=low
+F link to=roof kind=pipe
+G room size=12x12 daylight=0.35
+H room size=9x12 daylight=0.35
+I prop asset=sprite.world.lamp_post physics=low angle=180
+J container kind=crate loot=loot.common.workshop
+K spawn enemy=enemy.husk state=dormant
+L container kind=locker loot=loot.common.bedroom
+M light colour=#cfe0ff radius_m=6 flicker=0.4
+O container kind=shelf loot=loot.common.hardware
+P container kind=fridge loot=loot.common.kitchen
+Q link to=roof kind=stairs
+R prop asset=sprite.world.rubble angle=130
+S container kind=crate loot=loot.common.garage
+T prop asset=sprite.world.tyre angle=200
+U prop asset=sprite.world.barrel_blue physics=low angle=90
+V prop asset=sprite.world.drain angle=290
+W prop asset=sprite.world.oil_stain angle=20
+X prop asset=sprite.world.car_sedan physics=low
+Y prop asset=sprite.world.barrel physics=low angle=90
+Z roof_port
+0 tile asset=tile.world.floor_grate
+1 link to=roof kind=zipline line=yard
+2 anchor line=yard
+3 prop asset=sprite.world.roof_vent physics=low
+4 prop asset=sprite.world.air_conditioner physics=low
+5 container kind=crate loot=loot.brennock.roof_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaabcbaaaaaaaaaaaaaaaaaaaa##=#####aaa
+aaaaaaaadaaaaaaaaaaaaaaaaaaaaaa#eaaaaf#aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=gaaaaa=aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#aahaaa#aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#aiaaaa#aaa
+aaa##=####=####=####=######aaaa#aaaaaj#aaa
+aaa#klmmnmmmommmpmmmqmmmmm#aaaa=aaaaaa=aaa
+aaa=mmmmmmmmmmmmmmmmmmmmrm=aaaa+aahaas#aaa
+aaa#mmmmmmmmmmmmmmmmmmmmmm#aaaa#aaaaaa#aaa
+aaa#mmmmmmmmmmmmmmmmmmmmmm#aaaa#aaaaat#aaa
+aaa#mmmmmmmmmmmmmmmmmmmmmm#aaaa=aaaaaa=aaa
+aaa+mmmmmmuvmmmmmmuwmmmmmm#aaaa#aahaaa#aaa
+aaa=mmmmmmmmmmmmmmmmmmmmmm=aaaa#xaaaaa#aaa
+aaa#mmmmmmmmmmymmmmmmmmmmm#aaaa#aaaaaa#aaa
+aaa#mmmmmmmmmmmmmmmmmmmmmm#aaaa=zaaaaa=aaa
+aaa#AmmmmmmmmmmmmmmmmmmmmB#aaaa###+####aaa
+aaa#mmmmmmmmmmmmmmmmmmmmmm#aaaa#Caaaaa#aaa
+aDa=######+###############=aaaa#aaaaaa#Faa
+aaa#Gmmmmmmmmmmm#Hmmmmmmmm#aaaa=aaaaaa=aIa
+aaa#mmmmmmmmmmmm#mmmmmmmmm#aaaa#aaaaaa#aaa
+aaa#mmmmmmmmmmmm#mmmmmmmmm#aaaa#aaaaaa#aaa
+aaa#JmmKmmmmmmmm#mmmmmmmmm#aaaa#aaaaaa#aaa
+aaa=mmmmmmmmmmmm#mmmKmmmLm=aaaa=aaaaaa=aaa
+aaa#mmmmhmmmmmmm+mmmmMmmmm#aaaa#aaaKaa#aaa
+aaa#mmmmmmmmmmmm#mmmmmmmmm#aaaa#faaaaa#aaa
+aaa#OmmmmmmmmKmm#mmmmmmmmm#aaaa+aaaaaa#aaa
+aaa#mmmmmmmmmmmm#mmmmmmmmm#aaaa=aaaaaa=aaa
+aaa=mmmmmmmmmmmm#mmmmmmmmm=aaaa#aaaaaa#aaa
+aaa#mmmmmmmmmmmm#mmmPmmmQm#aaaR#SaaaaT#aaa
+aaa#mmmmmmmmmmmm#mmmmmmmmm#aaaa#aaaaaa#aaa
+aaa##=####=###+=####=######aaaa=aaaaaa=aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#aaaaaU#aaV
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#aaaaaa#aaa
+aaaaaaaaaabbbbbaaaaaaaaaaaaaaaa#aaaWaa#aaa
+aaaaaaaaaabbXbbaaaaaaaaaaaaaaaa#aaaaaY#aaa
+aaaaaaaaaabbbbbaaaaaaaaaaaaaaaa##=#####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,ZZ,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,________,,,
+,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,_......_,,,
+,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,_......_,,,
+,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,_......_,,,
+,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,_......_,,,
+,,,_________00_____________,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_.....................1_,,,,_.2...._,,,
+,,,_......3..............._,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_.................4...._,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+Z000......................_,,,,_.......F,,
+Z000..............3......._,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_.................5....000000......000Z
+,,,_......................000000......000Z
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_...............3......_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_....................Q._,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_______________00_______,,,,_......_,,,
+,,,,,,,,,,,,,,,,,,00,,,,,,,,,,,_......_,,,
+,,,,,,,,,,,,,,,,,,00,,,,,,,,,,,_......_,,,
+,,,,,,,,,,,,,,,,,,00,,,,,,,,,,,_......_,,,
+,,,,,,,,,,,,,,,,,,00,,,,,,,,,,,_......_,,,
+,,,,,,,,,,,,,,,,,,00,,,,,,,,,,,________,,,
+,,,,,,,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,ZZ,,,,,,,,,,,,,,,,,,,,,,
