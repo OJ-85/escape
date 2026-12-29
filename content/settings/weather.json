@@ -1,0 +1,9 @@
+[
+  {
+    "id": "setting.accessibility.flashes",
+    "name_key": "weather.setting.flashes",
+    "category": "accessibility",
+    "type": "range",
+    "default": 1.0
+  }
+]
