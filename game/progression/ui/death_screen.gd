@@ -45,6 +45,8 @@ func _fill() -> void:
 	column.add_child(UiKit.label("progression.death.title." + ending, UiKit.TITLE))
 	if not is_over and DeathSystem.current(get_tree()).is_home_lost():
 		ending = "home"
+	elif not is_over and ProgressionSystem.tuning().number("death.weapon_wear") <= 0.0:
+		ending = "mild"
 	var key: StringName = StringName("progression.death.text." + ending)
 	var text: Label = UiKit.plain_label(Localization.text(key, {"day": GameClock.day()}))
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
