@@ -31,6 +31,27 @@ A region is laid out at the start of a run from its rules and the seed: hand-bui
 - **Ground:** `roads.closed_share` leaves out roads between empty blocks. `yards` are the kinds of ground inside blocks. `per_hectare` counts things on 100 by 100 metres. An odd `road_cells` puts the line in the middle of the road.
 - `origin_m` is where the region lies in the state. Regions share one coordinate system and may not overlap.
 
+## Playing a region
+
+Register the play scene with a higher order than the current one, and new runs start there:
+
+```json
+{"entries": [{"id": "play", "scene": "res://game/worldgen/region_play.tscn", "order": 20, "params": {"region": "region.millrace"}}]}
+```
+
+- `RegionPlay.current(tree)` has the `plan`, the `fill` and the `crowd` of the open region. It is null in sandboxes and other maps.
+- `RegionService.current()` remembers the regions of the run. `open_crossing(id)` is for story gates: the crossing stays open from both sides. `travel(id)` takes the player across.
+- Travelling writes the autosave and opens it again on the other side. Things dropped in a region stay there.
+- `Events.domain(&"regions") as RegionEvents` has `region_entered` and `crossing_opened`.
+
+## Infected that roam
+
+`population` in the region file says how many infected roam the streets, apart from those that locations place.
+
+- **Far away** they are only numbers per block (`RegionPopulation`). They drift between blocks, prefer dens, and follow loud noises for a while. Every morning some of the dead are replaced.
+- **Near the player** `RegionCrowd` puts them on open ground, outside the picture, and turns them back into numbers once they are far behind. By day only a share is outdoors, asleep.
+- The night director adds its own infected and does not need to know about these.
+
 ## How it works
 
 | Class | Role |
@@ -42,17 +63,37 @@ A region is laid out at the start of a run from its rules and the seed: hand-bui
 | `RegionGround` | Turns the ground into a `MapLocation`, with walkable area and collision |
 | `RegionBuilder` | Puts the ground and the locations into the world |
 | `RegionCheck` | Lists what is wrong with a layout |
+| `RegionService`, `RegionPlay`, `RegionCrossing` | Regions in a run, see above |
+| `RegionPopulation`, `RegionCrowd` | The infected that roam |
 | `RegionPlaceInfo` | Size, exits and walls of a location, read from its compiled map |
 
 - **Streaming** is that of the [world feature](world.md). A region is only data until `WorldStreamer` builds the chunks near the player, which includes the ground.
 - **Nothing is cut off:** everything that stands in the way keeps a free cell on every side, and fences keep a gap on every side.
 - **Paths** cross the seam between the ground and a location because the engine joins sides that touch.
 
+## Tuning
+
+`content/tuning/worldgen.json`
+
+| Value | Meaning |
+| --- | --- |
+| `crossing.hold_seconds` | how long to hold `interact` |
+| `population.step_minutes`, `move_share`, `stay_weight` | how often they drift, how many of them, and how much they like to stay |
+| `population.lure_min_m`, `lure_per_metre`, `lure_kept` | which noises draw them, how strongly, and how much is left after each step |
+| `population.refill_share` | share of the missing that returns each morning |
+| `crowd.outdoors_by_day` | share that is outdoors in daylight |
+| `crowd.appear_min_m`, `appear_max_m`, `vanish_m` | where they appear and vanish. Keep them inside the streaming distances in `world.json`. |
+| `crowd.most` | the most roaming characters at once |
+
+## Debug
+
+`region new sandbox.town [seed]` starts a run in the test region, in a slot of its own. `region` describes the open region, `region visit <location>` goes to a place, `region open` opens its crossings and `region cross` uses the first one.
+
 ## Checks
 
 - `tools/validate/check_worldgen.py`: markers, rules, sizes, crossings that lead back, overlaps.
 - `tests/unit/worldgen/`: 200 seeds of the test region, each with every location reachable on foot. All shipped regions with 20 seeds.
-- `tests/scenario/worldgen/`: load time, and real paths from the start to every exit.
+- `tests/scenario/worldgen/`: load time, and real paths from the start to every exit, and a run that crosses to another region and back.
 
 ## Sandbox
 

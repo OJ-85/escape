@@ -34,13 +34,18 @@ static func find(region_id: StringName) -> RegionDef:
 	if registry.has(region_id):
 		return registry.get_def(region_id) as RegionDef
 	if not _sandbox.has(region_id):
-		var file: String = "%s.json" % String(region_id).get_slice(".", 2)
-		var def: RegionDef = _read(SANDBOX_FOLDER.path_join(file))
+		var def: RegionDef = _read(_sandbox_file(region_id))
 		if def == null or def.id != region_id:
 			push_error("Unknown region: %s" % region_id)
 			return null
 		_sandbox[region_id] = def
 	return _sandbox[region_id]
+
+
+## False for a region that has not been built yet, such as the far end of a new crossing.
+static func exists(region_id: StringName) -> bool:
+	var is_shipped: bool = Content.registry(&"regions").has(region_id)
+	return is_shipped or FileAccess.file_exists(_sandbox_file(region_id))
 
 
 ## Distance from one block to the next.
@@ -97,7 +102,13 @@ func crossing(crossing_id: StringName) -> Dictionary:
 	return {}
 
 
+static func _sandbox_file(region_id: StringName) -> String:
+	return "%s/%s.json" % [SANDBOX_FOLDER, String(region_id).get_slice(".", 2)]
+
+
 static func _read(path: String) -> RegionDef:
+	if not FileAccess.file_exists(path):
+		return null
 	var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var schema: Variant = JSON.parse_string(FileAccess.get_file_as_string(SCHEMA))
 	if not data is Dictionary or not schema is Dictionary:

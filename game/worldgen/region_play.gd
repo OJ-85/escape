@@ -1,0 +1,70 @@
+class_name RegionPlay
+extends PlayScene
+## Plays a run in a region. Register region_play.tscn as `play` in the `scenes` slot, with the
+## region of a new run in `params.region`.
+
+const SCENE: String = "res://game/worldgen/region_play.tscn"
+
+var plan: RegionPlan = null
+var fill: RegionFill = null
+var crowd: RegionCrowd = null
+
+
+## The region that is open, or null in menus, sandboxes and other maps.
+static func current(tree: SceneTree) -> RegionPlay:
+	return tree.current_scene as RegionPlay
+
+
+## Makes new runs start in a region until the game is closed. For the console and for tests.
+static func play_instead(region_id: StringName) -> void:
+	var entry: ExtensionEntry = Extensions.pick(&"scenes", &"play")
+	entry.resource_path = SCENE
+	entry.params = {"region": String(region_id)}
+
+
+func prepare(report: Callable) -> void:
+	var service: RegionService = RegionService.current()
+	if service.region_id == &"":
+		var entry: ExtensionEntry = Extensions.pick(&"scenes", &"play")
+		service.region_id = StringName(entry.params["region"] as String)
+	plan = service.plan_of(service.region_id)
+	await _next(report, 0.2)
+	fill = RegionFill.new(plan, Rng.run_seed)
+	await _next(report, 0.4)
+	RegionBuilder.build(fill, self)
+	await _next(report, 0.7)
+	var arrival: Vector2i = -Vector2i.ONE
+	if service.arriving_by != &"":
+		arrival = plan.crossing_cell(service.arriving_by)
+	player_position = plan.cell_to_world(plan.start_cell() if arrival.x < 0 else arrival)
+	var streamer: WorldStreamer = WorldStreamer.current(get_tree())
+	streamer.load_now(player_position)
+	crowd = RegionCrowd.new()
+	crowd.name = "RegionCrowd"
+	crowd.setup(fill)
+	world.add_child(crowd)
+	await _next(report, 0.9)
+	super(report)
+	if arrival.x >= 0:
+		# The save still has the player on the other side.
+		player.call(&"place", player_position, Layers.Level.STREET)
+	service.arriving_by = &""
+	streamer.load_now(player.global_position)
+	_remove_strangers()
+	(Events.domain(&"regions") as RegionEvents).region_entered.emit(service.region_id)
+
+
+## Lets the loading screen draw.
+func _next(report: Callable, share: float) -> void:
+	report.call(share)
+	await get_tree().process_frame
+
+
+## Things that were dropped in another region are part of the save, but not of this world.
+## They keep their state and are there again when the player goes back.
+func _remove_strangers() -> void:
+	for node: Node in get_tree().get_nodes_in_group(Groups.SAVEABLE):
+		var entity: Node2D = node.get_parent() as Node2D
+		var is_made_in_play: bool = (node as Saveable).respawn_scene != ""
+		if is_made_in_play and not plan.def.bounds().has_point(entity.global_position):
+			entity.queue_free()
