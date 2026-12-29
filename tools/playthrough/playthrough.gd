@@ -32,7 +32,7 @@ func _ready() -> void:
 		get_tree(), log_book, options["skill"].to_float()
 	)
 	HealthComponent.of(survivor.player()).invulnerable = options["unhurt"] == "yes"
-	var story: PlaythroughAct1 = PlaythroughAct1.new(survivor, log_book)
+	var story: PlaythroughAct1 = _create_story(survivor, log_book)
 	story.last_day = options["until"].to_int()
 	await story.play()
 	Bot.let_go()
@@ -44,3 +44,8 @@ func _ready() -> void:
 		file.close()
 	print("PASSED" if log_book.problem == "" else "FAILED: %s" % log_book.problem)
 	get_tree().quit(0 if log_book.problem == "" else 1)
+
+
+## The demo plays another one.
+func _create_story(survivor: PlaythroughBot, log_book: PlaythroughLog) -> PlaythroughAct1:
+	return PlaythroughAct1.new(survivor, log_book)

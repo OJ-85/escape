@@ -1,0 +1,32 @@
+[
+  {
+    "id": "item.rotor_blade",
+    "name_key": "air.item.rotor_blade.name",
+    "desc_key": "air.item.rotor_blade.desc",
+    "icon": "icon.air.rotor_blade",
+    "category": "quest"
+  },
+  {
+    "id": "item.avionics",
+    "name_key": "air.item.avionics.name",
+    "desc_key": "air.item.avionics.desc",
+    "icon": "icon.air.avionics",
+    "category": "quest"
+  },
+  {
+    "id": "item.fouled_fuel",
+    "name_key": "air.item.fouled_fuel.name",
+    "desc_key": "air.item.fouled_fuel.desc",
+    "icon": "icon.air.fouled_fuel",
+    "category": "quest",
+    "stack_max": 4
+  },
+  {
+    "id": "item.aviation_fuel",
+    "name_key": "air.item.aviation_fuel.name",
+    "desc_key": "air.item.aviation_fuel.desc",
+    "icon": "icon.air.aviation_fuel",
+    "category": "quest",
+    "stack_max": 4
+  }
+]

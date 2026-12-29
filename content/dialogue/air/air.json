@@ -1,0 +1,277 @@
+[
+  {
+    "id": "dialogue.air.pilot",
+    "npc": "npc.air.pilot",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "air.pilot"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "air.met_pilot"
+          }
+        ],
+        "to": "again"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "air.met_pilot"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "air.pilot.first_1",
+            "narration": true
+          },
+          {
+            "text_key": "air.pilot.first_2"
+          },
+          {
+            "text_key": "air.pilot.first_3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "air.pilot.first_c1",
+            "to": "fly"
+          },
+          {
+            "text_key": "air.pilot.first_c2",
+            "to": "why"
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "lines": [
+          {
+            "text_key": "air.pilot.why_1"
+          },
+          {
+            "text_key": "air.pilot.why_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "air.pilot.why_c1",
+            "to": "fly"
+          }
+        ]
+      },
+      {
+        "id": "fly",
+        "lines": [
+          {
+            "text_key": "air.pilot.fly_1"
+          },
+          {
+            "text_key": "air.pilot.fly_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "need"
+          }
+        ]
+      },
+      {
+        "id": "need",
+        "lines": [
+          {
+            "text_key": "air.pilot.need_1",
+            "narration": true
+          },
+          {
+            "text_key": "air.pilot.need_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "air.pilot.need_c1",
+            "to": "given",
+            "when": [
+              {
+                "if": "item",
+                "item": "item.suppressant",
+                "count": 2
+              }
+            ],
+            "effects": [
+              {
+                "do": "take_item",
+                "item": "item.suppressant",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "text_key": "air.pilot.need_c2",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "again",
+        "lines": [
+          {
+            "text_key": "air.pilot.again_1"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "air.pilot.again_c1",
+            "to": "given",
+            "when": [
+              {
+                "if": "item",
+                "item": "item.suppressant",
+                "count": 2
+              }
+            ],
+            "effects": [
+              {
+                "do": "take_item",
+                "item": "item.suppressant",
+                "count": 2
+              }
+            ]
+          },
+          {
+            "text_key": "air.pilot.again_c2",
+            "to": "fly"
+          },
+          {
+            "text_key": "air.pilot.again_c3",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "given",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "air.pilot"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "air.pilot.given_1",
+            "narration": true
+          },
+          {
+            "text_key": "air.pilot.given_2"
+          },
+          {
+            "text_key": "air.pilot.given_3"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "air.pilot.hub_1"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "air.pilot.hub_c1",
+            "to": "night"
+          },
+          {
+            "text_key": "air.pilot.hub_c2",
+            "to": "after"
+          },
+          {
+            "text_key": "air.pilot.hub_c3",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "night",
+        "lines": [
+          {
+            "text_key": "air.pilot.night_1"
+          },
+          {
+            "text_key": "air.pilot.night_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "after",
+        "lines": [
+          {
+            "text_key": "air.pilot.after_1"
+          },
+          {
+            "text_key": "air.pilot.after_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.air.look",
+    "npc": "npc.air.helicopter",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "air.look.a_1",
+            "narration": true
+          },
+          {
+            "text_key": "air.look.a_2",
+            "narration": true
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]
