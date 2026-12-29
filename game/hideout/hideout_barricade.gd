@@ -12,6 +12,9 @@ var host: MapThing = null
 var hideout_id: StringName = &""
 var is_built: bool = false
 
+## Whether whoever stands here can pay for a repair.
+var _has_wood: bool = false
+
 ## The building it belongs to.
 var _area: HideoutArea = null
 var _tuning: TuningTable = Content.tuning(&"hideout")
@@ -119,8 +122,11 @@ func _pay(inventory: InventoryComponent, count: int) -> bool:
 	return false
 
 
+## Without wood they can only come down, or worn boards would lock the player in.
 func _wants_repair() -> bool:
-	return _health.health < _health.max_health * _tuning.number("barricade.repair_below")
+	return (
+		_has_wood and _health.health < _health.max_health * _tuning.number("barricade.repair_below")
+	)
 
 
 ## Hammering is heard.
@@ -148,12 +154,22 @@ func _host_can_be_used(_actor: Node) -> bool:
 ## An open door has to be shut first. A broken one leaves a hole that boards can close.
 ## New boards go up from the inside only. From outside, whoever stands at a door wants in.
 func _can_be_worked_on(actor: Node) -> bool:
+	_note_wood(actor)
 	if is_built:
 		return true
 	if _area != null and not _area.world_rect().has_point((actor as Node2D).global_position):
 		return false
 	var door: MapDoor = host as MapDoor
 	return door == null or not door.is_open or door.is_broken
+
+
+func _note_wood(actor: Node) -> void:
+	var inventory: InventoryComponent = InventoryComponent.of(actor)
+	var cost: int = _tuning.integer("barricade.repair_cost")
+	var has_wood: bool = inventory != null and inventory.count_of(MATERIAL_ITEM) >= cost
+	if has_wood != _has_wood:
+		_has_wood = has_wood
+		_refresh()
 
 
 func _on_broken(_info: DamageInfo) -> void:
