@@ -1,5 +1,6 @@
 extends GutTest
-## Nothing the Signal route says is longer than two lines on the screen, and no answer longer than one.
+## Nothing the Signal route says is longer than two lines on the screen, and no answer is longer
+## than one.
 
 const LINES: int = 2
 

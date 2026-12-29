@@ -15,6 +15,7 @@ const GEAR: Array[String] = [
 	"equip item.riot_helmet",
 	"equip item.fire_axe",
 	"equip item.shotgun",
+	"rounds",
 	"give item.shells 80",
 	"give item.wood 40",
 	"give item.scrap 10",
