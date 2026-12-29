@@ -111,6 +111,34 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn('"to": "roof"', scene)
         self.assertIn('"to": "street"', scene)
 
+    def test_a_zipline_needs_one_anchor_further_down(self) -> None:
+        legend = "A link to=roof kind=ladder\nZ link to=street kind=zipline line=a\nz anchor line=a"
+        street = ["#####", "#.A.#", "##+##", "....z", "E...."]
+        roof = ["_____", "_.AZ_", "_____", ",,,,,", ",,,,,"]
+        self.assertEqual(errors(street, legend, roof=roof), "")
+        self.assertIn('"land": "4 3"', emit(read(street, legend, roof=roof)))
+        self.assertIn("needs one anchor", errors([*street[:4], "E...z"], legend, roof=roof))
+        upwards = "Z link to=roof kind=zipline line=a\nz anchor line=a"
+        self.assertIn("cannot lead upwards", errors(["Z....", "E...."], upwards))
+        self.assertIn("has a line", errors(street, legend.replace(" line=a\nz", "\nz"), roof=roof))
+
+    def test_a_place_behind_a_gap_counts_as_reached_when_a_jump_gets_there(self) -> None:
+        legend = "A link to=roof kind=pipe\nM marker id=a"
+        for gap, expected in {4: "", 5: "marker cannot be reached"}.items():
+            width = gap + 9
+            street = ["." * width, ".A" + "." * (width - 2), "E" + "." * (width - 1)]
+            low = "____" + "," * gap + "_____"
+            roof = [low, "_A._" + "," * gap + "_.M._", low]
+            with self.subTest(gap):
+                found = errors(street, legend, roof=roof)
+                self.assertIn(expected, found) if expected else self.assertEqual(found, "")
+
+    def test_a_place_behind_a_fence_counts_as_reached(self) -> None:
+        yard = ["#####", "#.M.#", "%%%%%", ".....", "E...."]
+        self.assertEqual(errors(yard, "M marker id=a"), "")
+        thick = ["#####", "#.M.#", "%%%%%", "%%%%%", "E...."]
+        self.assertIn("marker cannot be reached", errors(thick, "M marker id=a"))
+
     def test_other_levels_must_be_closed(self) -> None:
         roof = ["_____", "_...,", "_____", ",,,,,", ",,,,,"]
         self.assertEqual(errors(HOUSE, roof=roof), "")
@@ -157,6 +185,18 @@ class EmitTest(unittest.TestCase):
         self.assertEqual(scene, emit(read(HOUSE)))
         self.assertIn('{"type": &"door", "cell": Vector2i(2, 2), "props": {"axis": "x"}', scene)
         self.assertIn('{"type": &"exit", "cell": Vector2i(0, 4)', scene)
+
+    def test_a_fence_is_marked_where_it_can_be_vaulted(self) -> None:
+        scene = emit(read(["#####", "#...#", "%%%%#", ".....", "E...."]))
+        self.assertEqual(scene.count('&"vault"'), 1)
+        self.assertIn('&"vault", "cell": Vector2i(1, 2), "props": {"axis": "y"}', scene)
+        self.assertIn("PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)", scene)
+
+    def test_vaults_end_at_the_border_of_a_chunk(self) -> None:
+        rows = ["." * 20, "%" * 20, "E" + "." * 19]
+        self.assertEqual(emit(read(rows)).count('&"vault"'), 2)
+        columns = [".%."] * 19 + ["E%."]
+        self.assertEqual(emit(read(columns)).count('&"vault"'), 2)
 
     def test_all_shipped_maps_are_valid(self) -> None:
         known = Known(ROOT)

@@ -10,5 +10,7 @@
     "den": 1
   },
   "max_lights_per_screen": 12,
+  "max_jump_cells": 4,
+  "max_zipline_cells": 48,
   "screen_cells": [30, 17]
 }

@@ -91,8 +91,11 @@ def _build_level(blueprint: Blueprint, level: str) -> dict[Chunk, Part]:
                 props["axis"] = door_axis(blueprint, level, x, y)
             if kind.type == "link":
                 props["to"] = blueprint.link_target(level, x, y)
+                if kind.props["kind"] == "zipline":
+                    props["land"] = "{} {}".format(*blueprint.zipline_ends(level, x, y)[0])
             way = door_ways.get((x, y), [])
-            parts[(x // CHUNK, y // CHUNK)].markers.append(_marker_text(x, y, kind, props, way))
+            parts[(x // CHUNK, y // CHUNK)].markers.append(_marker_text(x, y, kind.type, props, way))
+    _add_vaults(blueprint, level, parts)
     return parts
 
 
@@ -159,6 +162,45 @@ def _add_navigation(blueprint: Blueprint, level: str, parts: dict[Chunk, Part]) 
     return door_ways
 
 
+def _add_vaults(blueprint: Blueprint, level: str, parts: dict[Chunk, Part]) -> None:
+    """Marks where a low thing one cell thick can be vaulted, for characters that find their way.
+
+    One marker covers a straight run. Its way joins the walkable areas on both sides, a little
+    narrower than they are, because the engine drops edges that coincide.
+    """
+
+    def is_open(x: int, y: int) -> bool:
+        kind = blueprint.kind(level, x, y)
+        return kind.walkable and kind.type != "door"
+
+    def crossed(x: int, y: int, dx: int, dy: int) -> bool:
+        # A window is only a way through once it is smashed.
+        if blueprint.physics(level, x, y) != "low" or blueprint.kind(level, x, y).type == "window":
+            return False
+        return is_open(x - dx, y - dy) and is_open(x + dx, y + dy)
+
+    reach = CLEARANCE[level]
+    for axis, (dx, dy) in {"x": (1, 0), "y": (0, 1)}.items():
+        cells = [(x, y) for x, y, _ in blueprint.cells(level) if crossed(x, y, dx, dy)]
+        # The run goes along the obstacle, so across the direction of the vault.
+        cells.sort(key=lambda cell: (cell[0], cell[1]) if axis == "x" else (cell[1], cell[0]))
+        runs: list[list[tuple[int, int]]] = []
+        for x, y in cells:
+            before = (x - dy, y - dx)
+            if runs and runs[-1][-1] == before and (x * dy + y * dx) % CHUNK:
+                runs[-1].append((x, y))
+            else:
+                runs.append([(x, y)])
+        for run in runs:
+            x, y = run[0]
+            low, high = reach + 1, len(run) * CELL - reach - 1
+            way = [(low, -reach), (high, -reach), (high, CELL + reach), (low, CELL + reach)]
+            if axis == "x":
+                way = [(b, a) for a, b in reversed(way)]
+            text = _marker_text(x, y, "vault", {"axis": axis}, way)
+            parts[(x // CHUNK, y // CHUNK)].markers.append(text)
+
+
 # --- Text
 
 
@@ -196,10 +238,10 @@ def _part_text(name: str, level: str, chunk: Chunk, part: Part) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _marker_text(x: int, y: int, kind: Kind, props: dict, way: list) -> str:
+def _marker_text(x: int, y: int, type_name: str, props: dict, way: list) -> str:
     """The cell counts from the corner of the location, because the save ID is made from it."""
     pairs = ", ".join(f'"{key}": {_value(key, props[key])}' for key in sorted(props))
-    text = f'{{"type": &"{kind.type}", "cell": Vector2i({x}, {y}), "props": {{{pairs}}}'
+    text = f'{{"type": &"{type_name}", "cell": Vector2i({x}, {y}), "props": {{{pairs}}}'
     return text + (f', "way": {_points(way)}}}' if way else "}")
 
 

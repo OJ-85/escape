@@ -74,7 +74,10 @@ def door_axis(blueprint: Blueprint, level: str, x: int, y: int) -> str:
 
 
 def reachable(blueprint: Blueprint) -> set[Cell]:
-    """Every cell that can be walked to from an exit. Doors count as open, links as usable."""
+    """Every cell the player can get to from an exit, on foot or with the traversal moves.
+
+    Doors count as open and links as usable. Moves that need an unlock do not count.
+    """
     exits = [(level, x, y) for level, x, y, kind in blueprint.markers() if kind.type == "exit"]
     seen: set[Cell] = set(exits)
     queue = deque(exits)
@@ -82,7 +85,10 @@ def reachable(blueprint: Blueprint) -> set[Cell]:
         level, x, y = queue.popleft()
         steps = [(level, x + dx, y + dy) for dx, dy in SIDES]
         kind = blueprint.kind(level, x, y)
-        if kind.type == "link" and kind.props["kind"] != "zipline":
+        steps += [(level, *cell) for cell in _leaps(blueprint, level, x, y)]
+        if kind.type == "link" and kind.props["kind"] == "zipline":
+            steps += [(kind.props["to"], *end) for end in blueprint.zipline_ends(level, x, y)]
+        elif kind.type == "link":
             if target := blueprint.link_target(level, x, y):
                 steps.append((target, x, y))
         for step in steps:
@@ -90,6 +96,29 @@ def reachable(blueprint: Blueprint) -> set[Cell]:
                 seen.add(step)
                 queue.append(step)
     return seen
+
+
+def _leaps(blueprint: Blueprint, level: str, x: int, y: int) -> list[tuple[int, int]]:
+    """Where a vault or a jump straight ahead lands: over one low thing, over a gap, or over a
+    gap with a low wall on either side."""
+    found = []
+    for dx, dy in SIDES:
+        gap = low_before = low_after = 0
+        for step in range(1, LIMITS["max_jump_cells"] + 4):
+            at = (x + dx * step, y + dy * step)
+            physics = blueprint.physics(level, *at)
+            if physics == "gap" and not low_after:
+                gap += 1
+            elif physics == "low" and not gap:
+                low_before += 1
+            elif physics == "low":
+                low_after += 1
+            else:
+                is_short = low_before <= 1 and low_after <= 1 and gap <= LIMITS["max_jump_cells"]
+                if step > 1 and is_short and blueprint.kind(level, *at).walkable:
+                    found.append(at)
+                break
+    return found
 
 
 def _check_size_and_counts(blueprint: Blueprint) -> None:
@@ -153,12 +182,27 @@ def _check_links(blueprint: Blueprint) -> None:
             continue
         line = blueprint.line_of(level, y)
         target = blueprint.link_target(level, x, y)
-        if not target:
+        if kind.props["kind"] == "zipline":
+            _check_zipline(blueprint, level, x, y)
+        elif not target:
             blueprint.error(line, f"column {x + 1}: a link must lead to another level")
-        elif kind.props["kind"] != "zipline":
+        else:
             other = blueprint.kind(target, x, y)
             if other.type != "link" or blueprint.link_target(target, x, y) != level:
                 blueprint.error(line, f"column {x + 1}: {target} has no link back in this cell")
+
+
+def _check_zipline(blueprint: Blueprint, level: str, x: int, y: int) -> None:
+    kind = blueprint.kind(level, x, y)
+    where = f"column {x + 1}: zipline {kind.props['line']}"
+    line = blueprint.line_of(level, y)
+    ends = blueprint.zipline_ends(level, x, y)
+    if LEVELS.index(kind.props["to"]) > LEVELS.index(level):
+        blueprint.error(line, f"{where} cannot lead upwards")
+    elif len(ends) != 1:
+        blueprint.error(line, f"{where} needs one anchor on {kind.props['to']}, not {len(ends)}")
+    elif max(abs(ends[0][0] - x), abs(ends[0][1] - y)) > LIMITS["max_zipline_cells"]:
+        blueprint.error(line, f"{where} is longer than {LIMITS['max_zipline_cells']} cells")
 
 
 def _check_reachability(blueprint: Blueprint) -> None:

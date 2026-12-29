@@ -29,13 +29,14 @@ KEYS = {
     "container": ({"kind", "loot"}, set()),
     "spawn": (set(), {"enemy", "npc", "state", "chance"}),
     "light": (set(), {"colour", "radius_m", "uv", "powered", "flicker"}),
-    "link": ({"to", "kind"}, set()),
+    "link": ({"to", "kind"}, {"line"}),
+    "anchor": ({"line"}, set()),
     "door": (set(), {"lock", "key"}),
     "tile": ({"asset"}, {"physics"}),
     "prop": ({"asset"}, {"physics", "angle"}),
     "room": ({"size"}, {"daylight", "sound"}),
 }
-LINK_KINDS = ("ladder", "stairs", "hatch", "zipline")
+LINK_KINDS = ("ladder", "pipe", "ledge", "stairs", "hatch", "zipline")
 NUMBERS = ("radius_m", "chance", "flicker", "daylight", "angle")
 SHARES = ("chance", "flicker", "daylight")
 SOUNDS = ("interior", "sewer", "mine")
@@ -125,13 +126,22 @@ class Blueprint:
         back to the level that the other end is on.
         """
         target = self.kind(level, x, y).props["to"]
-        if target != level:
+        if target != level or self.kind(level, x, y).props["kind"] == "zipline":
             return target
         for other in LEVELS:
             kind = self.kind(other, x, y)
             if other != level and kind.type == "link" and kind.props["to"] == level:
                 return other
         return ""
+
+    def zipline_ends(self, level: str, x: int, y: int) -> list[tuple[int, int]]:
+        """The anchors that a zipline could lead to. A good map has exactly one."""
+        start = self.kind(level, x, y).props
+        return [
+            (end_x, end_y)
+            for end_x, end_y, kind in self.cells(start["to"])
+            if kind.type == "anchor" and kind.props["line"] == start.get("line")
+        ]
 
     def line_of(self, level: str, y: int) -> int:
         return self.grid_lines[level] + y
@@ -247,6 +257,8 @@ def _check_props(blueprint: Blueprint, type_name: str, props: dict, number: int)
         expect(("enemy" in props) != ("npc" in props), "give either enemy or npc")
     if type_name == "link":
         expect(props.get("to", "street") in LEVELS, "to must be below, street or roof")
+        is_zipline = props.get("kind") == "zipline"
+        expect(is_zipline == ("line" in props), "a zipline, and nothing else, has a line")
         expect(props.get("kind", "ladder") in LINK_KINDS, f"kind is one of {', '.join(LINK_KINDS)}")
     if type_name in ("tile", "prop") and "physics" in props:
         expect(props["physics"] in PHYSICS, f"physics is one of {', '.join(PHYSICS)}")
