@@ -47,6 +47,10 @@
       "type": "string",
       "x-ref": "items"
     },
+    "launches": {
+      "type": "string",
+      "x-ref": "throwables"
+    },
     "magazine": {
       "type": "integer",
       "minimum": 1

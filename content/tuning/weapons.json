@@ -20,5 +20,14 @@
   "muzzle_m": 0.9,
   "dry_seconds": 0.3,
   "shake_seconds": 0.18,
-  "tracer_seconds": 0.09
+  "tracer_seconds": 0.09,
+  "throw": {
+    "seconds": 0.5,
+    "nearest_m": 1.5,
+    "untilted_share": 0.5
+  },
+  "blast": {
+    "edge_damage": 0.3,
+    "shake_seconds": 0.4
+  }
 }

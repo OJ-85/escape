@@ -129,7 +129,8 @@
     "item.pistol": "hammer",
     "item.shotgun": "pipe",
     "item.rifle": "pipe",
-    "item.crossbow": "pipe"
+    "item.crossbow": "pipe",
+    "item.flare_gun": "hammer"
   },
   "player": {"moveset": "unarmed"},
   "hit_stop": {"time_scale": 0.05, "limit_seconds": 0.15},

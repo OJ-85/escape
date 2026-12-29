@@ -1,6 +1,6 @@
 # Weapons
 
-Wear, repair, mods and guns. Try it with `make run ARGS="--sandbox=weapons/range"`. Melee moves themselves are in [combat.md](combat.md).
+Wear, repair, mods, guns and throwables. Try it with `make run ARGS="--sandbox=weapons/range"`. Melee moves themselves are in [combat.md](combat.md).
 
 ## Parts
 
@@ -11,6 +11,9 @@ Wear, repair, mods and guns. Try it with `make run ARGS="--sandbox=weapons/range
 | `WeaponStack` | One weapon as somebody owns it: `WeaponStack.of(item_stack)`. Wear, rounds and mods live in `ItemStack.state`, so they are saved with the item. |
 | `WeaponHands` | The weapon in the player's hand, in the `player` slot. `WeaponHands.of(player)` |
 | `WeaponShooter` | Fires a gun for any entity |
+| `ThrowableDef` | What a throwable does, from `content/throwables/`. `throwable.bottle` belongs to `item.bottle`. |
+| `WeaponFlight` | The way through the air. The aiming line and the object use the same one. |
+| `WeaponThrown`, `WeaponZone` | The object in flight, and the fire, light or bangs it leaves |
 | `WeaponHud` | Rounds and condition, bottom right |
 
 ## Rules
@@ -25,7 +28,27 @@ Wear, repair, mods and guns. Try it with `make run ARGS="--sandbox=weapons/range
 - **Noise** comes from `noise` of the gun, however quietly the shooter walks. Mods can change it.
 - **Bolts** can often be picked up where they ended.
 
+### Throwables
+
+- **Throwing:** hold `block` with one in the hand, then `attack_light`. A mouse picks the place, a stick picks the distance by its tilt. The line shows where it lands, and the circle what it covers.
+- **Height levels:** a throw is low and stops at walls. Aimed at a roof whose walls are in the way, it goes up in a higher arc. Aimed beside a roof, it goes down to the street. From below ground nothing leaves.
+- **Bodies** in the way are hit while it flies lower than a person, so a long throw passes over the first heads. Glass breaks without stopping it.
+- **Everybody** is hurt by blasts and fire, the thrower too. Walls protect. Violet light harms only infected.
+- **The flare gun** launches `throwable.flare` in the same way.
+
+| Item | Does |
+| --- | --- |
+| Bottle | staggers who it hits, and is heard nearby |
+| Firecrackers | bang for five seconds, heard far away |
+| Petrol bomb | burning ground |
+| Pipe bomb | a blast after a short fuse |
+| UV flare | light that burns infected |
+
 ## For other features
+
+- **A character that throws:** `WeaponThrown.launch(ThrowableDef.by_id(id), thrower, place, team)`.
+- **Who threw it:** damage from a blast or fire has no `source`, because its victims cannot know. The thrower is in `meta.thrower`; check that it is still valid. A direct hit has the thrower as `source`.
+- **Damage around a place:** `WeaponBlast.hurt(...)` on one level, behind walls or not.
 
 - **A character with a gun:** add a `WeaponShooter` with its `team`, and call `shoot(def, direction, spread_scale)` in a physics frame, at most every `fire_seconds`.
 - **Damage to a weapon,** such as acid: `WeaponHands.of(player).weapon.wear(uses)`, then `WeaponHands.refresh()`.
@@ -41,9 +64,10 @@ Wear, repair, mods and guns. Try it with `make run ARGS="--sandbox=weapons/range
 | --- | --- |
 | `wear` | when a weapon weakens, how much, when guns jam, and when the display warns |
 | `aim` | walking speed while aiming, how the spread settles, `hasty_spread` as a factor on the gun's own spread |
+| `throw`, `blast` | time between throws, shortest throw, and the share of blast damage at the edge |
 | `muzzle_m` | distance from the shooter where the flash appears |
 
-All numbers of a gun are in `content/weapons/guns.json`, and every field is described in `_schema/schema.json`.
+All numbers of a gun are in `content/weapons/guns.json`, those of a throwable in `content/throwables/throwables.json`, and every field is described in `_schema/schema.json`.
 
 ## Debug
 
@@ -51,6 +75,9 @@ All numbers of a gun are in `content/weapons/guns.json`, and every field is desc
 
 ## Known gaps
 
-- No loot table holds guns, ammunition or mods yet.
+- No loot table holds guns, ammunition, mods or the new bombs yet.
+- Objects in the air and burning ground are not saved. They last for seconds.
+- Only roofs of compiled maps count as roofs for throws.
 - The pictures are simple and have no relief, unlike the generated art.
 - Shots always go for the torso.
+- Infected do not walk around fire.

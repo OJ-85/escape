@@ -46,5 +46,17 @@
     "tags": [
       "ammo"
     ]
+  },
+  {
+    "id": "item.flares",
+    "name_key": "weapons.flares.name",
+    "desc_key": "weapons.flares.desc",
+    "icon": "icon.weapons.flares",
+    "category": "ammo",
+    "stack_max": 6,
+    "value": 6,
+    "tags": [
+      "ammo"
+    ]
   }
 ]

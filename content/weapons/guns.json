@@ -109,5 +109,25 @@
     "noise": "noise.weapons.crossbow",
     "sound": "sfx.weapon.crossbow",
     "hit_stop_seconds": 0.05
+  },
+  {
+    "id": "weapon.flare_gun",
+    "kind": "gun",
+    "durability": 40,
+    "repair": {
+      "item.scrap": 2,
+      "item.tape": 1
+    },
+    "melee_damage": 0.4,
+    "ammo": "item.flares",
+    "magazine": 1,
+    "fire_seconds": 0.4,
+    "reload_seconds": 1.8,
+    "launches": "throwable.flare",
+    "recoil": 0.5,
+    "noise": "noise.weapons.flare_gun",
+    "sound": "sfx.weapon.flare",
+    "effect": "fx.weapons.muzzle",
+    "shake": 0.12
   }
 ]

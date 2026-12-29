@@ -27,9 +27,21 @@ func _exit_tree() -> void:
 
 ## Fires one round. Call it in a physics frame. `spread_scale` widens or narrows the spread of
 ## the gun; `weapon` adds wear and mods, and may be left out for characters without inventory.
+## A gun that launches something sends it to `target_at`, or as far as it goes.
 func shoot(
-	def: WeaponDef, direction: Vector2, spread_scale: float = 1.0, weapon: WeaponStack = null
+	def: WeaponDef,
+	direction: Vector2,
+	spread_scale: float = 1.0,
+	weapon: WeaponStack = null,
+	target_at: Vector2 = Vector2.INF
 ) -> void:
+	if def.launches != &"":
+		var what: ThrowableDef = ThrowableDef.by_id(def.launches)
+		var far: Vector2 = global_position + direction.normalized() * Units.m(what.range_m)
+		var goal: Vector2 = target_at if target_at.is_finite() else far
+		WeaponThrown.launch(what, Components.entity_of(self) as Node2D, goal, team)
+		_announce(def, direction, weapon)
+		return
 	var rng: RandomNumberGenerator = Rng.stream(&"weapons")
 	var spread: float = deg_to_rad(def.spread_degrees) * spread_scale
 	var hits: Dictionary[Node, DamageInfo] = {}
@@ -70,6 +82,7 @@ func _fly(
 	query.hit_from_inside = true
 	var passed: Array[Node] = []
 	var ignored: Array[RID] = []
+	var stopped: int = 0
 	for _step: int in MOST_THINGS:
 		query.exclude = ignored
 		var found: Dictionary = get_world_2d().direct_space_state.intersect_ray(query)
@@ -81,10 +94,13 @@ func _fly(
 		var box: Hurtbox = _hurtbox_of(thing)
 		var target: Node = Components.entity_of(thing)
 		if box != null and target not in passed and _is_foe(box):
+			# Glass breaks without stopping a shot.
+			if target is CharacterBody2D:
+				stopped += 1
 			passed.append(target)
 			_add_hit(def, target, at, direction, hits)
 			boxes[target] = box
-			if passed.size() > def.pierces:
+			if stopped > def.pierces:
 				end = at
 				break
 		if not thing is Hurtbox:

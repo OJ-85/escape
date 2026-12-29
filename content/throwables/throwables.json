@@ -1,0 +1,163 @@
+[
+  {
+    "id": "throwable.bottle",
+    "range_m": 15,
+    "picture": "icon.items.bottle",
+    "bursts_on_contact": true,
+    "hit": {
+      "type": "blunt",
+      "amount": 6,
+      "stagger": 35,
+      "knockback_m": 0.2
+    },
+    "noise": "noise.weapons.bottle",
+    "sound": "sfx.world.bottle",
+    "effect": "fx.weapons.glass"
+  },
+  {
+    "id": "throwable.firecrackers",
+    "range_m": 14,
+    "picture": "icon.items.firecrackers",
+    "fuse_seconds": 0.6,
+    "sound": "sfx.weapon.firecrackers",
+    "zone": {
+      "seconds": 5,
+      "effect": "fx.weapons.cracker",
+      "noise": "noise.weapons.firecrackers",
+      "noise_seconds": 0.5
+    }
+  },
+  {
+    "id": "throwable.petrol_bomb",
+    "range_m": 13,
+    "picture": "icon.items.petrol_bomb",
+    "bursts_on_contact": true,
+    "hit": {
+      "type": "fire",
+      "amount": 10,
+      "stagger": 20,
+      "knockback_m": 0
+    },
+    "noise": "noise.weapons.petrol_bomb",
+    "sound": "sfx.world.bottle",
+    "effect": "fx.scorch",
+    "zone": {
+      "seconds": 9,
+      "radius_m": 2.2,
+      "type": "fire",
+      "damage_per_second": 22,
+      "flames": [
+        {
+          "colour": "#ff7a24",
+          "size_m": 1.1,
+          "count": 95,
+          "seconds": 0.8,
+          "opacity": 0.5
+        },
+        {
+          "colour": "#ffd27a",
+          "size_m": 0.5,
+          "count": 45,
+          "seconds": 0.5,
+          "opacity": 0.6
+        }
+      ],
+      "sound": "sfx.world.fire",
+      "light": {
+        "radius_m": 7,
+        "brightness": 0.9,
+        "flicker": 0.35,
+        "colour": "#ff9a4a"
+      }
+    }
+  },
+  {
+    "id": "throwable.pipe_bomb",
+    "range_m": 13,
+    "picture": "icon.weapons.pipe_bomb",
+    "fuse_seconds": 1.6,
+    "noise": "noise.weapons.explosion",
+    "sound": "sfx.weapon.explosion",
+    "effect": "fx.weapons.explosion",
+    "shake": 0.8,
+    "blast": {
+      "type": "fire",
+      "amount": 130,
+      "stagger": 150,
+      "knockback_m": 2.5,
+      "radius_m": 4
+    }
+  },
+  {
+    "id": "throwable.uv_flare",
+    "range_m": 14,
+    "picture": "icon.weapons.uv_flare",
+    "noise": "noise.weapons.uv_flare",
+    "sound": "sfx.weapon.flare",
+    "zone": {
+      "seconds": 14,
+      "radius_m": 3.5,
+      "type": "uv",
+      "damage_per_second": 8,
+      "flames": [
+        {
+          "colour": "#9a6bff",
+          "size_m": 0.3,
+          "count": 26,
+          "seconds": 1.2,
+          "opacity": 0.35
+        }
+      ],
+      "light": {
+        "radius_m": 6,
+        "brightness": 0.9,
+        "uv": 1,
+        "flicker": 0.15,
+        "colour": "#9a6bff"
+      }
+    }
+  },
+  {
+    "id": "throwable.flare",
+    "range_m": 22,
+    "picture": "icon.weapons.flares",
+    "picture_scale": 0.25,
+    "bursts_on_contact": true,
+    "hit": {
+      "type": "fire",
+      "amount": 35,
+      "stagger": 50,
+      "knockback_m": 0.4
+    },
+    "effect": "fx.scorch",
+    "zone": {
+      "seconds": 20,
+      "radius_m": 0.7,
+      "type": "fire",
+      "damage_per_second": 12,
+      "flames": [
+        {
+          "colour": "#ff6a4a",
+          "size_m": 0.5,
+          "count": 26,
+          "seconds": 0.5,
+          "opacity": 0.6
+        },
+        {
+          "colour": "#ffe0c8",
+          "size_m": 0.2,
+          "count": 14,
+          "seconds": 0.3,
+          "opacity": 0.8
+        }
+      ],
+      "sound": "sfx.world.fire",
+      "light": {
+        "radius_m": 11,
+        "brightness": 1,
+        "flicker": 0.2,
+        "colour": "#ff7a5a"
+      }
+    }
+  }
+]

@@ -116,5 +116,146 @@
         "opacity": 0.35
       }
     ]
+  },
+  {
+    "id": "fx.weapons.glass",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_chip",
+        "colour": "#9fb0a4",
+        "count": 14,
+        "seconds": 0.4,
+        "speed_mps": [
+          1.5,
+          5
+        ],
+        "size_m": 0.07,
+        "spread_degrees": 180,
+        "damping_mps2": 10,
+        "grow": 0.6
+      }
+    ]
+  },
+  {
+    "id": "fx.weapons.cracker",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_spark",
+        "colour": "#ffd08a",
+        "count": 7,
+        "seconds": 0.2,
+        "speed_mps": [
+          2,
+          7
+        ],
+        "size_m": 0.12,
+        "spread_degrees": 180,
+        "damping_mps2": 18,
+        "grow": 0.2,
+        "aligned": true,
+        "glows": true
+      },
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#8c8880",
+        "count": 1,
+        "seconds": 0.8,
+        "speed_mps": [
+          0.2,
+          0.8
+        ],
+        "size_m": 0.35,
+        "spread_degrees": 180,
+        "grow": 2.2,
+        "opacity": 0.3
+      }
+    ],
+    "flash": {
+      "colour": "#ffcf8a",
+      "radius_m": 3,
+      "seconds": 0.06,
+      "energy": 0.7
+    }
+  },
+  {
+    "id": "fx.weapons.explosion",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#ffb45e",
+        "count": 16,
+        "seconds": 0.4,
+        "speed_mps": [
+          2,
+          8
+        ],
+        "size_m": 1.1,
+        "spread_degrees": 180,
+        "damping_mps2": 16,
+        "grow": 0.4,
+        "opacity": 0.8,
+        "glows": true
+      },
+      {
+        "sprite": "sprite.fx.particle_spark",
+        "colour": "#ffe0a8",
+        "count": 36,
+        "seconds": 0.5,
+        "speed_mps": [
+          6,
+          18
+        ],
+        "size_m": 0.3,
+        "spread_degrees": 180,
+        "damping_mps2": 24,
+        "grow": 0.2,
+        "aligned": true,
+        "glows": true
+      },
+      {
+        "sprite": "sprite.fx.particle_chip",
+        "colour": "#7a6f60",
+        "count": 24,
+        "seconds": 0.8,
+        "speed_mps": [
+          3,
+          11
+        ],
+        "size_m": 0.1,
+        "spread_degrees": 180,
+        "damping_mps2": 12,
+        "grow": 0.7
+      },
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#4a4540",
+        "count": 14,
+        "seconds": 1.8,
+        "speed_mps": [
+          0.6,
+          3
+        ],
+        "size_m": 1.0,
+        "spread_degrees": 180,
+        "damping_mps2": 2,
+        "grow": 2.2,
+        "opacity": 0.5
+      }
+    ],
+    "decal": {
+      "sprites": [
+        "sprite.fx.scorch"
+      ],
+      "scale": [
+        1.4,
+        1.8
+      ]
+    },
+    "flash": {
+      "colour": "#ffcf8a",
+      "radius_m": 14,
+      "seconds": 0.25,
+      "energy": 2.2
+    }
   }
 ]

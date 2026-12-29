@@ -47,5 +47,17 @@
       "gun",
       "quiet"
     ]
+  },
+  {
+    "id": "item.flare_gun",
+    "name_key": "weapons.flare_gun.name",
+    "desc_key": "weapons.flare_gun.desc",
+    "icon": "icon.weapons.flare_gun",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 40,
+    "tags": [
+      "gun"
+    ]
   }
 ]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "item.pipe_bomb",
+    "name_key": "weapons.pipe_bomb.name",
+    "desc_key": "weapons.pipe_bomb.desc",
+    "icon": "icon.weapons.pipe_bomb",
+    "category": "throwable",
+    "stack_max": 3,
+    "value": 20,
+    "tags": []
+  },
+  {
+    "id": "item.uv_flare",
+    "name_key": "weapons.uv_flare.name",
+    "desc_key": "weapons.uv_flare.desc",
+    "icon": "icon.weapons.uv_flare",
+    "category": "throwable",
+    "stack_max": 3,
+    "value": 18,
+    "tags": []
+  }
+]
