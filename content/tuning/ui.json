@@ -1,0 +1,14 @@
+{
+  "navigation": {"repeat_delay_seconds": 0.4, "repeat_interval_seconds": 0.09},
+  "status_tag": {
+    "linger_seconds": 4.0,
+    "fade_per_second": 4.0,
+    "loss_delay_seconds": 0.6,
+    "loss_per_second": 0.5,
+    "critical_health": 0.35,
+    "critical_stamina": 0.25,
+    "critical_viral_load": 0.75
+  },
+  "subtitles": {"max_lines": 3, "size": {"small": 24, "medium": 30, "large": 40}},
+  "toasts": {"max": 4, "seconds": 4.0, "fade_per_second": 4.0}
+}

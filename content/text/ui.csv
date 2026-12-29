@@ -1,0 +1,107 @@
+keys,en
+ui.title,ESCAPE
+ui.tagline,The state of Calder is sealed. Get out.
+ui.on,On
+ui.off,Off
+ui.cancel,Cancel
+ui.close,Close
+ui.prompt.select,Select
+ui.prompt.back,Back
+ui.menu.continue,Continue
+ui.menu.new_game,New game
+ui.menu.load_game,Load game
+ui.menu.settings,Settings
+ui.menu.quit,Quit to desktop
+ui.pause.title,Paused
+ui.pause.resume,Resume
+ui.pause.menu,Quit to main menu
+ui.pause.leave_text,Anything since your last save may be lost.
+ui.saves.slot,Run {number}
+ui.saves.empty,Empty
+ui.saves.when,"Day {day}, {time}"
+ui.saves.playtime,{hours} h {minutes} min
+ui.saves.manual,Save
+ui.saves.autosave,Autosave
+ui.saves.keepsake,Keepsake save
+ui.saves.damaged,Damaged
+ui.saves.replace,Replace this run?
+ui.saves.replace_text,Every save of this run will be deleted. This cannot be undone.
+ui.saves.replace_action,Delete it and start over
+ui.saves.delete,Delete this run
+ui.saves.delete_text,Every save of this run will be deleted. This cannot be undone.
+ui.saves.delete_action,Delete
+ui.saves.failed,The game could not be loaded
+ui.settings.title,Settings
+ui.settings.reset,Restore defaults
+ui.category.gameplay,Gameplay
+ui.category.controls,Controls
+ui.category.video,Video
+ui.category.audio,Audio
+ui.category.interface,Interface
+ui.category.accessibility,Accessibility
+ui.settings.scale,Interface size
+ui.settings.status_tag,Health and stamina
+ui.settings.status_tag.auto,When needed
+ui.settings.status_tag.always,Always
+ui.settings.status_tag.never,Never
+ui.settings.prompts,Interaction prompts
+ui.settings.glyphs,Gamepad symbols
+ui.settings.glyphs.auto,Automatic
+ui.settings.glyphs.xbox,Xbox
+ui.settings.glyphs.playstation,PlayStation
+ui.settings.glyphs.nintendo,Nintendo
+ui.settings.subtitles,Subtitles
+ui.settings.subtitle_size,Subtitle size
+ui.settings.subtitle_size.small,Small
+ui.settings.subtitle_size.medium,Medium
+ui.settings.subtitle_size.large,Large
+ui.controls.keyboard,Keyboard and mouse
+ui.controls.gamepad,Gamepad
+ui.controls.movement,Movement
+ui.controls.combat,Combat
+ui.controls.items,Items and tools
+ui.controls.screens,Screens
+ui.controls.press_key,Press a key
+ui.controls.press_button,Press a button
+ui.controls.hint,Choose an input to change it.
+ui.controls.reset,Restore default controls
+ui.controls.was_reset,The default controls are back.
+ui.controls.reserved,That key is reserved. Try another.
+ui.controls.changed,{action} was changed.
+ui.controls.swapped,{action} was changed. {other} took its old input.
+ui.controls.lost,{action} was changed. {other} has no input now.
+ui.action.move_up,Move up
+ui.action.move_down,Move down
+ui.action.move_left,Move left
+ui.action.move_right,Move right
+ui.action.sprint,Sprint
+ui.action.crouch,Crouch
+ui.action.traverse,Vault and climb
+ui.action.dodge,Dodge
+ui.action.attack_light,Light attack
+ui.action.attack_heavy,Heavy attack
+ui.action.block,Block and aim
+ui.action.shove,Shove
+ui.action.reload,Reload
+ui.action.interact,Interact
+ui.action.use_tool,Use tool
+ui.action.torch,Torch
+ui.action.quick_heal,Quick heal
+ui.action.hotbar_next,Next hotbar slot
+ui.action.hotbar_previous,Previous hotbar slot
+ui.action.hotbar_1,Hotbar slot 1
+ui.action.hotbar_2,Hotbar slot 2
+ui.action.hotbar_3,Hotbar slot 3
+ui.action.hotbar_4,Hotbar slot 4
+ui.action.inventory,Backpack
+ui.action.map,Map
+ui.action.journal,Journal
+ui.tag.health,HEALTH
+ui.tag.stamina,STAMINA
+ui.tag.viral_load,VIRAL LOAD
+ui.sandbox.speaker,Radio
+ui.sandbox.subtitle,All residents of Calder. Remain in your homes. The line will hold.
+ui.sandbox.subtitle_long,"This is Checkpoint Nine to any unit still receiving. We have lost the bridge, we have lost the lower road, and the lights in Brennock went out an hour ago. Do not come back this way."
+ui.sandbox.toast,The generator is out of fuel
+ui.sandbox.toast_2,Added to your journal
+ui.sandbox.lever,Hold to pull the lever
