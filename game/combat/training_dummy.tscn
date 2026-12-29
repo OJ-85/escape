@@ -1,0 +1,45 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/combat/training_dummy.gd" id="1"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="2"]
+[ext_resource type="Script" path="res://game/core/components/health_component.gd" id="3"]
+[ext_resource type="Script" path="res://game/core/components/hurtbox.gd" id="4"]
+[ext_resource type="Script" path="res://game/combat/combat_body.gd" id="5"]
+[ext_resource type="Script" path="res://game/combat/combat_wounds.gd" id="6"]
+[ext_resource type="Script" path="res://game/combat/melee_attacker.gd" id="7"]
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 11.0
+
+[node name="TrainingDummy" type="CharacterBody2D" groups=["entity"]]
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.62, 0.5, 0.34, 1)
+polygon = PackedVector2Array(13, 0, 8, 6, 5, 13, -4, 13, -9, 7, -11, 0, -9, -7, -4, -13, 5, -13, 8, -6)
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("4")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="CombatBody" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="CombatWounds" type="Node" parent="."]
+script = ExtResource("6")
+
+[node name="MeleeAttacker" type="Node2D" parent="."]
+script = ExtResource("7")
+team = &"infected"

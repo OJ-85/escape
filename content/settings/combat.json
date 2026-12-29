@@ -1,0 +1,9 @@
+[
+  {
+    "id": "setting.combat.hit_stop",
+    "name_key": "combat.settings.hit_stop",
+    "category": "accessibility",
+    "type": "toggle",
+    "default": true
+  }
+]
