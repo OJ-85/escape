@@ -120,14 +120,14 @@ func test_a_loaded_run_does_not_keep_later_changes() -> void:
 	assert_eq(InventoryComponent.of(_player()).count_of(&"item.scrap"), 0)
 
 
-func test_death_offers_the_last_save() -> void:
+func test_death_is_not_saved_and_the_screen_leads_back_to_play() -> void:
 	await _flow.new_game(SLOT, 5)
 	var health: HealthComponent = HealthComponent.of(_player())
 	health.apply_damage(DamageInfo.create(10000.0, &"blunt"))
 	assert_true(await _reach(GameFlow.State.PAUSED), "the death screen opens")
 	assert_false(_flow.autosave.save_now(), "death is not saved")
 	var focused: Button = get_viewport().gui_get_focus_owner() as Button
-	assert_eq(focused.text, "flow.death.load")
+	assert_eq(focused.text, "progression.death.wake")
 	focused.pressed.emit()
 	assert_true(await _reach(GameFlow.State.PLAYING))
 	assert_false(HealthComponent.of(_player()).is_dead())

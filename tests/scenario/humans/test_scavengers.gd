@@ -48,20 +48,25 @@ func test_humans_and_infected_fight_each_other_when_they_meet() -> void:
 	var husks: Array[Infected] = []
 	for y: int in 3:
 		husks.append(add_infected(&"enemy.sprinter", Vector2(-4, y - 1)))
-	var bitten: Array[Node] = []
-	var shot: Array[Node] = []
+	# Noted as it happens, because bodies disappear while the others still fight.
+	var fallen: Dictionary[String, int] = {"guns": 0, "husks": 0}
+	for unit: Node in guns:
+		HealthComponent.of(unit).died.connect(func(_info: DamageInfo) -> void: fallen["guns"] += 1)
+	for husk: Node in husks:
+		HealthComponent.of(husk).died.connect(func(_info: DamageInfo) -> void: fallen["husks"] += 1)
+	var hits: Dictionary[String, int] = {"by_guns": 0, "by_husks": 0}
 	var count: Callable = func(entity: Node, info: DamageInfo) -> void:
-		(shot if entity is Infected else bitten).append(info.source)
+		if entity is Infected and info.source is HumanUnit:
+			hits["by_guns"] += 1
+		elif entity is HumanUnit and info.source is Infected:
+			hits["by_husks"] += 1
 	Events.combat.entity_damaged.connect(count)
 	var over: Callable = func() -> bool:
-		return (
-			husks.all(func(it: Infected) -> bool: return it.state == Infected.State.DEAD)
-			or guns.all(func(it: HumanUnit) -> bool: return it.health.is_dead())
-		)
+		return fallen["husks"] == husks.size() or fallen["guns"] == guns.size()
 	assert_true(await until(over, 60.0), "somebody wins")
 	Events.combat.entity_damaged.disconnect(count)
-	assert_true(shot.any(func(by: Node) -> bool: return by in guns), "humans hurt infected")
-	assert_true(bitten.any(func(by: Node) -> bool: return by in husks), "infected hurt humans")
+	assert_gt(hits["by_guns"], 0, "humans hurt infected")
+	assert_gt(hits["by_husks"], 0, "infected hurt humans")
 
 
 func test_different_sides_fight_and_mates_do_not() -> void:

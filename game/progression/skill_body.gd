@@ -1,7 +1,7 @@
 class_name SkillBody
 extends Node
-## Carries out what perks do to the player's body. In the `player` slot, after everything it
-## changes.
+## Carries out what perks and the difficulty do to the player. In the `player` slot, after
+## everything it changes.
 
 var _system: ProgressionSystem = null
 
@@ -35,7 +35,7 @@ func _apply() -> void:
 
 
 func _take_hit(info: DamageInfo) -> void:
-	info.amount *= _system.effect(&"damage_taken")
+	info.amount *= _system.effect(&"damage_taken") * RunMode.current().damage_taken()
 
 
 func _on_move_started(_move: StringName) -> void:

@@ -1,8 +1,12 @@
 extends StoryRule
-## The conditions `skill` and `perk`, and the effect `experience`.
+## The conditions `skill`, `perk`, `mode` and `open_clock`, and the effect `experience`.
 
 
 func is_met(rule: StringName, args: Dictionary) -> bool:
+	if rule == &"mode":
+		return RunMode.current().id == id_in(args, "mode")
+	if rule == &"open_clock":
+		return RunMode.current().has_open_clock
 	var system: ProgressionSystem = ProgressionSystem.current(tree())
 	if system == null:
 		return false

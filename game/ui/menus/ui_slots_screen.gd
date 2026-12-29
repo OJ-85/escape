@@ -21,7 +21,12 @@ func _body() -> Control:
 	_list.custom_minimum_size.x = MAIN_MENU_WIDTH
 	_list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_fill()
-	return _list
+	if not _for_new_game:
+		return _list
+	var rows: VBoxContainer = UiKit.column(24)
+	rows.add_child(_list)
+	Extensions.attach(&"new_game_options", rows)
+	return rows
 
 
 func _resumed() -> void:

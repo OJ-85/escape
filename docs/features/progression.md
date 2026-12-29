@@ -1,6 +1,8 @@
 # Progression
 
-Experience, the three skill trees and their perks. Try it with `make run ARGS="--sandbox=progression"`; the skills are a page of the pause menu.
+Experience, the three skill trees and their perks, what death costs, and the difficulty of a run.
+
+Sandboxes, opened with `make run ARGS="--sandbox=<name>"`: `progression/progression` (the skills are a page of the pause menu), `progression/two_hideouts` (sleep, then `die` and `wake`) and `progression/death` (the backpack left behind).
 
 ## Parts
 
@@ -12,6 +14,11 @@ Experience, the three skill trees and their perks. Try it with `make run ARGS="-
 | `SkillBody` | On the player. Carries out what perks do. |
 | `RunRules` | A service that puts factors on tuning values, from perks and from everything else that scales the game |
 | `SkillsPage` | The page of the pause menu |
+| `DeathSystem` | One per world: where the player wakes and where the backpack lies. Saved as the section `death`. |
+| `LostBackpack` | The backpack on the ground |
+| `DeathScreen` | The screen after a death. Replaces the plain one of the flow feature. |
+| `RunMode` | A service with the difficulty of the run. Saved as the section `run_mode`. |
+| `ModeOptions` | The choice of difficulty and clock below the slots of a new game |
 
 ## Experience
 
@@ -38,6 +45,31 @@ A level can hold two perks, and the player learns one of them, for good and when
 - **`effects`** are for the player alone. The schema lists them. A new one is added to the schema and to `skill_body.gd`, and to `PerkDef.FACTORS` if it multiplies.
 - Always write perks in pairs. A unit test checks this and the names in `tuning`.
 
+## Death
+
+1. The player dies. Nothing is saved while they are dead.
+2. *Wake up* moves the clock to the next dawn. The night ends as it would have, with all that hangs on it.
+3. They wake where they last slept, or where the run began if they never did, with part of their health. If that is in another region, the run is saved and opened again there.
+4. Everything in the backpack that can be dropped stays where they last had firm ground. The hotbar, what is worn and story items are kept. A note on the paper map marks the place.
+5. Using the backpack takes back what fits. A second death removes the first backpack, even if nothing new is left behind.
+
+Infected sent by the night are removed near the bed, and all others forget the player. `Events.player.respawned` reports the waking.
+
+## Difficulty
+
+| Mode | What it changes |
+| --- | --- |
+| Story | less damage, more loot, smaller nights |
+| Standard | nothing |
+| Harsh | more damage, less loot, larger nights |
+| One Life | as Standard, but the first death deletes the save, at once and not when the screen closes |
+
+With the **open clock** the state is never burned: it switches off `cauterize.enabled` of the escape feature. Texts that speak of the deadline can ask with the condition `open_clock`.
+
+A mode is an entry in `modes` of the tuning file. `tuning` holds factors for any tuning value, as perks have them. All numbers are first guesses.
+
+Anything else to choose before a new game goes in the slot `new_game_options`, a control below the slots.
+
 ## For other features
 
 ```gdscript
@@ -48,12 +80,12 @@ skills.effect(&"stamina_cost")
 RunRules.current().set_factors(&"my_feature", {"loot.abundance": 1.2})   # {} takes them back
 ```
 
-Conversations and quests have the conditions `{"if": "skill", "tree": "wits", "min": 3}` and `{"if": "perk", "perk": "perk.long_jump"}`, and the effect `{"do": "experience", "tree": "wits", "amount": 40}`, which the night does not double.
+Conversations and quests have the conditions `{"if": "skill", "tree": "wits", "min": 3}` and `{"if": "perk", "perk": "perk.long_jump"}`, and the effect `{"do": "experience", "tree": "wits", "amount": 40}`, which the night does not double. For the run there are `{"if": "mode", "mode": "harsh"}` and `{"if": "open_clock"}`.
 
 ## Tuning
 
-`content/tuning/progression.json`, group `experience`: `level_costs` is what each level costs after the one before, `night_factor` the bonus of the night, and `force` and `wits` say what each deed is worth. Agility amounts are in `content/tuning/traversal.json`.
+`content/tuning/progression.json`, group `experience`: `level_costs` is what each level costs after the one before, `night_factor` the bonus of the night, and `force` and `wits` say what each deed is worth. Agility amounts are in `content/tuning/traversal.json`. The group `death` has the share of health on waking and the radius cleared around the bed, `modes` the difficulties.
 
 ## Debug
 
-`skills` shows everything, `skill <tree> <level>` raises a tree and `perk <perk>` takes a perk with the levels it needs.
+`skills` shows everything, `skill <tree> <level>` raises a tree and `perk <perk>` takes a perk with the levels it needs. `die` and `wake` go through a death without its screen, and `mode <mode>` changes the difficulty.

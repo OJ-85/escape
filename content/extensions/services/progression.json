@@ -1,1 +1,4 @@
-{"entries": [{"id": "run_rules", "script": "res://game/progression/run_rules.gd"}]}
+{"entries": [
+  {"id": "run_rules", "script": "res://game/progression/run_rules.gd"},
+  {"id": "run_mode", "script": "res://game/progression/run_mode.gd"}
+]}
