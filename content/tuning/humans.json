@@ -1,0 +1,42 @@
+{
+  "think_seconds": 0.12,
+  "sleep_m": 60,
+  "corpse_s": 90,
+  "foes": {
+    "scavengers": ["infected", "fca", "choir"],
+    "fca": ["infected", "scavengers", "choir"],
+    "choir": ["fca", "scavengers"],
+    "holdouts": ["infected", "scavengers"],
+    "ferrymen": ["infected", "scavengers"]
+  },
+  "sense": {
+    "feel_radius_m": 1.0,
+    "far_notice_share": 0.35,
+    "suspicious_at": 0.2,
+    "curious_at": 0.5,
+    "stay_on_target": 1.4,
+    "loud_m": 12
+  },
+  "idle": {"wander_radius_m": 4, "pause_min_s": 2, "pause_max_s": 6},
+  "investigate": {"look_s": 3, "give_up_s": 12, "after_hit_m": 5},
+  "move": {"arrive_m": 0.4, "repath_m": 0.5, "stuck_m": 0.3, "stuck_s": 1.5, "neighbour_m": 3, "max_neighbours": 6},
+  "fight": {
+    "back_off_m": 2.5,
+    "sidestep_m": 1.8,
+    "sidestep_min_s": 1.2,
+    "sidestep_max_s": 2.8,
+    "close_share": 0.7,
+    "guard_s": 0.6
+  },
+  "squad": {"call_m": 14},
+  "movesets": {
+    "club": {
+      "light": {"damage": 14, "stagger": 22, "knockback_m": 0.3, "reach_m": 1.5, "arc_degrees": 90, "windup_seconds": 0.42, "active_seconds": 0.1, "recovery_seconds": 0.4, "stamina": 0, "lunge_m": 0.35, "hit_stop_seconds": 0.05},
+      "light_finisher": {"damage": 20, "stagger": 40, "knockback_m": 0.7, "reach_m": 1.5, "arc_degrees": 100, "windup_seconds": 0.6, "active_seconds": 0.1, "recovery_seconds": 0.65, "stamina": 0, "lunge_m": 0.45, "hit_stop_seconds": 0.08}
+    },
+    "stock": {
+      "light": {"damage": 8, "stagger": 35, "knockback_m": 0.9, "reach_m": 1.2, "arc_degrees": 80, "windup_seconds": 0.35, "active_seconds": 0.1, "recovery_seconds": 0.45, "stamina": 0, "lunge_m": 0.2, "hit_stop_seconds": 0.05},
+      "light_finisher": {"damage": 8, "stagger": 35, "knockback_m": 0.9, "reach_m": 1.2, "arc_degrees": 80, "windup_seconds": 0.35, "active_seconds": 0.1, "recovery_seconds": 0.45, "stamina": 0, "lunge_m": 0.2, "hit_stop_seconds": 0.05}
+    }
+  }
+}

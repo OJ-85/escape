@@ -1,0 +1,66 @@
+class_name HumanTraits
+extends RefCounted
+## What sets a human type apart from an infected: the `params` of its definition, with types.
+## Every field is explained in docs/features/humans.md.
+
+static var _known: Dictionary[StringName, HumanTraits] = {}
+
+## The side whose lines it speaks, see content/text/humans.csv.
+var voice: StringName = &""
+## The gear drawn on the rig, see HumanGear.
+var gear: StringName = &""
+## The picture in its hand.
+var holds: StringName = &""
+
+# --- Hand to hand
+
+## A moveset in content/tuning/humans.json. Everybody has one, for when a foe is close.
+var moveset: StringName = &"club"
+var damage_type: StringName = DamageInfo.BLUNT
+var strike_range_m: float = 1.2
+var strike_rest_s: float = 0.8
+## Chance to raise the guard when its target swings.
+var block_chance: float = 0.0
+
+# --- Guns
+
+## Fields of a WeaponDef that differ from the weapon named in `weapon`. Empty without a gun.
+var gun: Dictionary = {}
+var burst: int = 1
+var burst_rest_s: float = 1.0
+## Warning before the first shot: how long it must hold its aim.
+var aim_seconds: float = 0.7
+var spread_scale: float = 1.0
+## Distance it likes to keep from its target.
+var near_m: float = 4.0
+var far_m: float = 9.0
+
+
+static func of(def: EnemyDef) -> HumanTraits:
+	if not _known.has(def.id):
+		_known[def.id] = HumanTraits.new(def)
+	return _known[def.id]
+
+
+func _init(def: EnemyDef) -> void:
+	for key: String in def.params:
+		if not key in self:
+			push_error("%s has an unknown param %s" % [def.id, key])
+			continue
+		set(key, type_convert(def.params[key], typeof(get(key))))
+
+
+func has_gun() -> bool:
+	return not gun.is_empty()
+
+
+## The gun as a weapon definition: the player's weapon with this type's own numbers.
+func weapon_def() -> WeaponDef:
+	var base: WeaponDef = Content.weapons.get_def(StringName(gun["weapon"] as String)) as WeaponDef
+	var result: WeaponDef = WeaponDef.new()
+	for property: Dictionary in base.get_property_list():
+		if (property["usage"] as int) & PROPERTY_USAGE_SCRIPT_VARIABLE:
+			var field: String = property["name"]
+			result.set(field, base.get(field))
+	result.populate(gun)
+	return result
