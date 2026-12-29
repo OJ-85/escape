@@ -72,6 +72,16 @@ func test_harm_counts_once_per_fight() -> void:
 	assert_eq(factions.reputation(HOLDOUTS), -38, "no faction of theirs")
 
 
+func test_bleeding_to_death_counts_for_whoever_drew_blood() -> void:
+	var person: Node2D = _person(&"holdouts")
+	var bleed: DamageInfo = DamageInfo.create(1.0, &"bleed")
+	Events.combat.entity_died.emit(person, bleed)
+	assert_eq(factions.reputation(HOLDOUTS), 0)
+	Events.combat.entity_damaged.emit(person, _hit_by_player())
+	Events.combat.entity_died.emit(person, bleed)
+	assert_eq(factions.reputation(HOLDOUTS), -38)
+
+
 func test_reputation_survives_a_save() -> void:
 	factions.change(HOLDOUTS, 33)
 	Services.save.save_game(&"rep")

@@ -1,4 +1,8 @@
 {
   "refresh_seconds": 0.25,
-  "reach_radius_m": 2.5
+  "reach_radius_m": 2.5,
+  "tracker": {
+    "seconds": 7,
+    "fade_seconds": 0.6
+  }
 }

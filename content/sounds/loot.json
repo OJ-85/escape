@@ -1,0 +1,4 @@
+[
+  {"id": "sfx.items.search", "volume_db": -14, "pitch_spread": 0.12, "reach_m": 10, "on_noise": "noise.loot.search"},
+  {"id": "sfx.loot.search_loud", "variants": ["sfx.items.search", "sfx.items.container"], "volume_db": -8, "pitch_spread": 0.12, "reach_m": 16, "on_noise": "noise.loot.search_loud"}
+]

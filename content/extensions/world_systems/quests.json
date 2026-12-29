@@ -1,1 +1,14 @@
-{"entries": [{"id": "quest_log", "script": "res://game/quests/quest_log.gd", "order": -10}]}
+{
+  "entries": [
+    {
+      "id": "quest_log",
+      "script": "res://game/quests/quest_log.gd",
+      "order": -10
+    },
+    {
+      "id": "quest_journal",
+      "script": "res://game/quests/ui/quest_journal_layer.gd",
+      "order": 81
+    }
+  ]
+}

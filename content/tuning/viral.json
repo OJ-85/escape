@@ -1,0 +1,34 @@
+{
+  "states": {
+    "clean": {"from": 0, "effects": {}},
+    "attuned": {"from": 25, "effects": {"sense_m": 6}},
+    "kin": {
+      "from": 50,
+      "effects": {"sense_m": 6, "night_vision": 0.5, "stamina_regen": 1.5, "unnoticed": 1, "glare": 0.35, "price": 1.5}
+    },
+    "turning": {
+      "from": 75,
+      "effects": {
+        "sense_m": 6, "night_vision": 1.0, "stamina_regen": 1.5, "unnoticed": 1, "glare": 0.5, "price": 2.0,
+        "trade_refused": 1, "melee_damage": 1.4, "max_health": 0.75, "daylight_damage_per_second": 0.5
+      }
+    },
+    "lost": {
+      "from": 100,
+      "effects": {
+        "sense_m": 6, "night_vision": 1.0, "stamina_regen": 1.5, "unnoticed": 1, "glare": 0.5, "price": 2.0,
+        "trade_refused": 1, "melee_damage": 1.4, "max_health": 0.75, "daylight_damage_per_second": 0.5
+      }
+    }
+  },
+  "bite": {
+    "points": 8,
+    "repeat_seconds": 4,
+    "chance_by_enemy": {"enemy.husk": 0.2, "enemy.sprinter": 0.12, "enemy.drift": 0.2}
+  },
+  "air": {"filter_seconds": 300, "filter_low_share": 0.2, "haze": 0.3},
+  "uv_sleep": {"points": 3, "full_hours": 7, "least_uv": 0.2},
+  "unnoticed": {"provoked_seconds": 20, "provoked_m": 8},
+  "daylight": {"tick_seconds": 2, "least_sun": 0.5, "leaves_health": 15},
+  "lost": {"seconds": 20, "ally": "faction.choir", "ending": "stay", "load_after_respawn": 70}
+}

@@ -1,0 +1,375 @@
+[
+  {
+    "id": "quest.samples.talk",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.talk.title",
+    "summary_key": "quests.samples.talk.summary",
+    "faction": "faction.holdouts",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "abel",
+            "type": "talk",
+            "text_key": "quests.samples.talk.abel",
+            "npc": "npc.samples.abel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.collect",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.collect.title",
+    "summary_key": "quests.samples.collect.summary",
+    "faction": "faction.holdouts",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "tape",
+            "type": "collect",
+            "text_key": "quests.samples.collect.tape",
+            "item": "item.tape",
+            "count": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.deliver",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.deliver.title",
+    "summary_key": "quests.samples.deliver.summary",
+    "faction": "faction.holdouts",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.samples.collect",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "abel",
+            "type": "deliver",
+            "text_key": "quests.samples.deliver.abel",
+            "item": "item.tape",
+            "count": 3,
+            "npc": "npc.samples.abel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.reach",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.reach.title",
+    "summary_key": "quests.samples.reach.summary",
+    "faction": "faction.holdouts",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "dock",
+            "type": "reach",
+            "text_key": "quests.samples.reach.dock",
+            "place": "samples.dock"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.interact",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.interact.title",
+    "summary_key": "quests.samples.interact.summary",
+    "faction": "faction.holdouts",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "pump",
+            "type": "interact",
+            "text_key": "quests.samples.interact.pump",
+            "place": "samples.pump"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.kill",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.kill.title",
+    "summary_key": "quests.samples.kill.summary",
+    "faction": "faction.holdouts",
+    "on_start": [
+      {
+        "do": "give_item",
+        "item": "item.fire_axe"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "husk",
+            "type": "kill",
+            "text_key": "quests.samples.kill.husk",
+            "enemy": "enemy.husk"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.survive",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.survive.title",
+    "summary_key": "quests.samples.survive.summary",
+    "faction": "faction.holdouts",
+    "limit_hours": 48,
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "dawn",
+            "type": "survive",
+            "text_key": "quests.samples.survive.dawn"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.craft",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.craft.title",
+    "summary_key": "quests.samples.craft.summary",
+    "faction": "faction.holdouts",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "bandage",
+            "type": "craft",
+            "text_key": "quests.samples.craft.bandage",
+            "item": "item.bandage"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.use",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.use.title",
+    "summary_key": "quests.samples.use.summary",
+    "faction": "faction.holdouts",
+    "on_start": [
+      {
+        "do": "viral_load",
+        "amount": 15
+      },
+      {
+        "do": "give_item",
+        "item": "item.suppressant"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "dose",
+            "type": "use",
+            "text_key": "quests.samples.use.dose",
+            "item": "item.suppressant"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.claim",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.claim.title",
+    "summary_key": "quests.samples.claim.summary",
+    "faction": "faction.holdouts",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "room",
+            "type": "claim",
+            "text_key": "quests.samples.claim.room",
+            "hideout": "hideout.samples.gatehouse"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.samples.meet",
+    "tags": [
+      "sample"
+    ],
+    "title_key": "quests.samples.meet.title",
+    "summary_key": "quests.samples.meet.summary",
+    "faction": "faction.holdouts",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+      },
+      {
+        "do": "radio",
+        "dialogue": "dialogue.samples.broadcast"
+      }
+    ],
+    "stages": [
+      {
+        "id": "do",
+        "objectives": [
+          {
+            "id": "trust",
+            "type": "meet",
+            "text_key": "quests.samples.meet.trust",
+            "when": [
+              {
+                "if": "standing",
+                "faction": "faction.holdouts",
+                "at_least": "trusted"
+              }
+            ]
+          },
+          {
+            "id": "abel",
+            "type": "meet",
+            "text_key": "quests.samples.meet.abel",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "samples.abel_vouches"
+              }
+            ],
+            "on_done": [
+              {
+                "do": "reputation",
+                "faction": "faction.holdouts",
+                "amount": 10
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]
