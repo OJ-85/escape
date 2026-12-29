@@ -1,0 +1,22 @@
+{
+  "crossing": {
+    "hold_seconds": 0.8
+  },
+  "population": {
+    "step_minutes": 10,
+    "move_share": 0.25,
+    "stay_weight": 2.0,
+    "lure_per_metre": 0.4,
+    "lure_kept": 0.8,
+    "lure_min_m": 9,
+    "refill_share": 0.15
+  },
+  "crowd": {
+    "check_seconds": 0.4,
+    "outdoors_by_day": 0.25,
+    "appear_min_m": 19,
+    "appear_max_m": 25,
+    "vanish_m": 36,
+    "most": 50
+  }
+}

@@ -307,8 +307,32 @@ func _add_fence(fence: Dictionary, ring: Rect2i) -> void:
 			var area: Rect2i = Rect2i(from, step * (length - 1) + Vector2i.ONE)
 			if stands and _all_open(area):
 				_mark(area, Cell.LOW)
+				_add_vaults(area, step)
 				var angle: float = 0.0 if step == Vector2i.RIGHT else 90.0
 				_add_prop(from + step * floori(length / 2.0), fence["asset"] as String, angle)
+
+
+## Tells characters that find their way where they can vault a fence, in the format of mapc:
+## one marker for each run within a chunk. Its way joins the walkable areas on both sides.
+func _add_vaults(area: Rect2i, step: Vector2i) -> void:
+	var length: int = maxi(area.size.x, area.size.y)
+	var from: int = 0
+	while from < length:
+		var cell: Vector2i = area.position + step * from
+		var along: int = cell.x if step == Vector2i.RIGHT else cell.y
+		var run: int = mini(length - from, MapPart.CELLS - along % MapPart.CELLS)
+		var low: float = RegionGround.CLEARANCE + 1
+		var high: float = run * Units.PER_METRE - low
+		var near: float = -RegionGround.CLEARANCE
+		var far: float = Units.PER_METRE + RegionGround.CLEARANCE
+		var way: PackedVector2Array = [
+			Vector2(low, near), Vector2(high, near), Vector2(high, far), Vector2(low, far)
+		]
+		if step == Vector2i.DOWN:
+			way = [Vector2(near, low), Vector2(far, low), Vector2(far, high), Vector2(near, high)]
+		var axis: String = "y" if step == Vector2i.RIGHT else "x"
+		markers.append({"type": &"vault", "cell": cell, "props": {"axis": axis}, "way": way})
+		from += run
 
 
 func _scatter(clutter: Array, area: Rect2i, surface: int) -> void:
