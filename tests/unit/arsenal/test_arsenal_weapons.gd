@@ -81,12 +81,12 @@ func test_a_husk_takes_two_to_five_light_blows() -> void:
 
 
 func test_a_weapon_differs_from_the_moveset_it_is_like() -> void:
-	var plain: MeleeMoveset = MeleeMoveset.tuned(&"axe")
+	var plain: MeleeMoveset = MeleeMoveset.tuned(&"sledge")
 	var maul: MeleeMoveset = CombatHands.moves_of(ItemStack.create(&"item.rebar_maul"))
 	assert_eq(maul.type, DamageInfo.BLUNT)
-	assert_almost_eq(maul.number(&"heavy", "damage"), plain.number(&"heavy", "damage") * 1.6, 0.01)
+	assert_almost_eq(maul.number(&"heavy", "damage"), plain.number(&"heavy", "damage") * 1.23, 0.01)
 	for key: String in ["windup_seconds", "recovery_seconds"]:
-		assert_almost_eq(maul.number(&"light", key), plain.number(&"light", key) * 1.4, 0.001)
+		assert_almost_eq(maul.number(&"light", key), plain.number(&"light", key) * 1.04, 0.001)
 	assert_eq(maul.number(&"shove", "stamina"), plain.number(&"shove", "stamina"), "not the shove")
 	assert_eq(MeleeMoveset.tuned(&"axe").number(&"light", "damage"), 32.0, "nothing is shared")
 

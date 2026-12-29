@@ -4,7 +4,9 @@ extends ContentDef
 ## out. RegionGenerator turns it into a RegionPlan. The schema describes every field.
 ##
 ## A region is a grid of square blocks with roads between and around them. Everything here
-## counts cells from the north-west corner of the region.
+## counts cells from the north-west corner of the region. A region with `drawn` has a
+## RegionDrawing instead of the grid, and blocks are only a way to measure distances and to count
+## infected.
 
 ## Ground outside the outer road, so that the camera never shows an empty world.
 const MARGIN: int = 20
@@ -28,6 +30,8 @@ var ground: Dictionary = {}
 var roads: Dictionary = {}
 var yards: Array[Dictionary] = []
 var population: Dictionary = {}
+## How to use the drawn ground plans, or empty when the region is a grid of streets.
+var drawn: Dictionary = {}
 ## The ways between the roofs, or empty when each roof is on its own.
 var roofways: Dictionary = {}
 
@@ -97,6 +101,12 @@ func block_at(cell: Vector2i) -> Vector2i:
 		clampi(floori(float(from_edge.x) / pitch()), 0, blocks.x - 1),
 		clampi(floori(float(from_edge.y) / pitch()), 0, blocks.y - 1)
 	)
+
+
+## Every block that a rectangle of cells touches.
+func blocks_under(area: Rect2i) -> Rect2i:
+	var first: Vector2i = block_at(area.position)
+	return Rect2i(first, block_at(area.end - Vector2i.ONE) - first + Vector2i.ONE)
 
 
 func crossing(crossing_id: StringName) -> Dictionary:
