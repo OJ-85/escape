@@ -1,0 +1,80 @@
+# Map blueprints
+
+A location is one text file, `content/locations/<region>/<name>.map`. It can be written, compared and reviewed without an editor. The `mapc` tool (A2) compiles it to a scene. This page fixes the format; A2 owns the compiler and may propose changes through a contract pull request.
+
+```text
+@location location.millrace.gas_station
+@name millrace.gas_station.name
+@size 12 7
+@tags shop fuel
+
+@legend
+C container kind=shelf loot=loot.millrace.shop
+S spawn enemy=enemy.husk state=dormant
+L light colour=#ffd9a0 radius_m=5
+^ link to=roof kind=ladder
+
+@level street
+############
+#..C..C...#.
+#.........+.
+#..S...L..#.
+#^........#.
+####=######.
+......E.....
+
+@level roof
+____________
+_..........,
+_..........,
+_..........,
+_^.........,
+____________
+,,,,,,,,,,,,
+```
+
+## Structure
+
+- `@location` is the ID, `@size` the width and height in cells. One character is one cell of 1 by 1 metre.
+- `@name` is a text key and `@tags` are optional words for the region generator.
+- `@legend` gives meaning to letters for this file. It adds to the base legend below and may not change it.
+- Each `@level` (`below`, `street`, `roof`) is a grid of exactly the stated size. A missing level is empty.
+- Lines that start with `//` outside a grid are comments. Files are UTF-8 with no tabs.
+
+## Base legend
+
+| Character | Meaning | Physics |
+| --- | --- | --- |
+| `.` | floor | - |
+| `,` | nothing on this level | - on the street, `GAP` on the roof |
+| `#` | wall | `SOLID` |
+| `=` | window | `LOW`, can be smashed |
+| `+` | door | `SOLID` while closed |
+| `_` | roof edge or low wall | `LOW` |
+| `%` | low obstacle | `LOW` |
+| `~` | tall growth | `VEIL` |
+| `E` | exit to the road network. At least one on the street. | - |
+
+## Legend entries
+
+`<character> <type> [key=value ...]`. Values have no spaces. Floor is placed under every marker unless `floor=none` is given.
+
+| Type | Keys |
+| --- | --- |
+| `container` | `kind`, `loot` |
+| `spawn` | `enemy` or `npc`, `state`, `chance` |
+| `light` | `colour`, `radius_m`, `uv`, `powered` |
+| `link` | `to` (level), `kind`: `ladder`, `stairs`, `hatch`, `zipline`. The same cell on the other level needs a link back, except for a zipline. |
+| `door` | `lock`, `key` |
+| `tile` | `asset`, `physics`: a category name in lower case |
+| `prop` | `asset`, `physics` |
+| `hideout`, `den` | markers for those features |
+| `marker` | `id`, and any other keys. For quests and scripts. |
+
+Features read markers they know and ignore the rest, so a new type does not break the compiler.
+
+## Compiled output
+
+- One node per level in the world, with collision, occluders and navigation on that level's layers.
+- Everything placed gets the save ID `<location>.<level>.<x>_<y>`, so moving a thing between releases gives it a new identity.
+- The validator checks sizes, unknown characters, reachability of every marker from an exit, matching links and known IDs.

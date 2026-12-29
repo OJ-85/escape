@@ -1,0 +1,10 @@
+{
+  "minutes_per_second": 1.0,
+  "start_hour": 7,
+  "phase_start": {
+    "dawn": 6,
+    "day": 7,
+    "dusk": 21,
+    "night": 23
+  }
+}

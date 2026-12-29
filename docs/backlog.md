@@ -25,12 +25,15 @@ Besides the paths listed on the item, every item owns these for its own feature 
 - `content/text/<feature>.csv`
 - `content/extensions/*/<feature>.json`
 - `game/<feature>/sandbox/`
+- `tests/golden/<feature>/`
+- `content/tuning/<feature>.json`, `content/noise/<feature>.json` and `content/settings/<feature>.json`
+- `assets/manifest/<feature>.json`, `assets/ledger/<feature>.csv` and `tools/validate/check_<feature>.py`
 
 ## Frozen shared paths
 
 After F1 merges, these change only through a separate contract pull request (see `docs/plan.md`, "Rules for parallel threads"):
 
-`project.godot`, `game/core/`, `addons/`, `.github/`, `tools/ci/`, `docs/contracts/`
+`project.godot`, `export_presets.cfg`, `game/core/`, `addons/`, `.github/`, `tools/ci/`, `docs/contracts/`
 
 ## Definition of done for every item
 

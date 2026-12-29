@@ -1,0 +1,52 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://game/example_feature/example_beacon.gd" id="1"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="2"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="3"]
+[ext_resource type="Script" path="res://game/core/components/noise_emitter.gd" id="4"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="5"]
+
+[sub_resource type="RectangleShape2D" id="box"]
+size = Vector2(18, 18)
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 16.0
+
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="glow"]
+gradient = SubResource("fade")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[node name="Beacon" type="StaticBody2D" groups=["entity"]]
+script = ExtResource("1")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("2")
+category = 1
+collides_with = Array[int]([])
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("box")
+
+[node name="Light" type="PointLight2D" parent="."]
+texture = SubResource("glow")
+shadow_enabled = true
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("3")
+prompt_key = &"example_feature.switch"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("reach")
+
+[node name="NoiseEmitter" type="Node2D" parent="."]
+script = ExtResource("4")
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("5")

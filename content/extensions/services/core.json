@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "id": "save",
+      "script": "res://game/core/save/save_service.gd"
+    },
+    {
+      "id": "audio",
+      "script": "res://game/core/audio/audio_service.gd"
+    },
+    {
+      "id": "platform",
+      "script": "res://game/core/platform/platform_service.gd"
+    }
+  ]
+}

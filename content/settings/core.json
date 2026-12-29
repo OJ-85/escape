@@ -1,0 +1,44 @@
+[
+  {
+    "id": "setting.audio.master",
+    "name_key": "settings.audio.master",
+    "category": "audio",
+    "type": "range",
+    "default": 1.0
+  },
+  {
+    "id": "setting.audio.music",
+    "name_key": "settings.audio.music",
+    "category": "audio",
+    "type": "range",
+    "default": 1.0
+  },
+  {
+    "id": "setting.audio.sfx",
+    "name_key": "settings.audio.sfx",
+    "category": "audio",
+    "type": "range",
+    "default": 1.0
+  },
+  {
+    "id": "setting.audio.ambience",
+    "name_key": "settings.audio.ambience",
+    "category": "audio",
+    "type": "range",
+    "default": 1.0
+  },
+  {
+    "id": "setting.audio.ui",
+    "name_key": "settings.audio.ui",
+    "category": "audio",
+    "type": "range",
+    "default": 1.0
+  },
+  {
+    "id": "setting.audio.voice",
+    "name_key": "settings.audio.voice",
+    "category": "audio",
+    "type": "range",
+    "default": 1.0
+  }
+]

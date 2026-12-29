@@ -1,0 +1,63 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "name_key",
+    "category",
+    "type",
+    "default"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "gameplay",
+        "controls",
+        "video",
+        "audio",
+        "interface",
+        "accessibility"
+      ]
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "toggle",
+        "range",
+        "choice"
+      ]
+    },
+    "default": {},
+    "minimum": {
+      "type": "number"
+    },
+    "maximum": {
+      "type": "number"
+    },
+    "step": {
+      "type": "number",
+      "minimum": 0
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 2
+    }
+  }
+}

@@ -26,7 +26,7 @@ After changing or adding a `class_name` script or an asset, run `make import` be
 
 ## Strictness
 
-- Any engine or script error or warning in the log of the import, unit or scenario stage fails it, even if every assertion passed. In a test, use `assert_push_error` or `assert_engine_error` for an error you expect.
+- Any engine or script error or warning in the log of the import stage fails it. In the unit and scenario stages, an unexpected error fails the test that raised it, even if every assertion passed. In a test, use `assert_push_error` or `assert_engine_error` for an error you expect.
 - Untyped declarations do not compile. Give every variable, parameter, return value and loop variable a type.
 
 ## Golden screenshots

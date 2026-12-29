@@ -46,7 +46,7 @@ run_gut() { # kind extra_args...
 		[[ -n "$FEATURE" ]]
 		return
 	fi
-	godot_strict "$kind" --headless --path . "$@" -s res://addons/gut/gut_cmdln.gd \
+	LOG_FILTER=outside_tests godot_strict "$kind" --headless --path . "$@" -s res://addons/gut/gut_cmdln.gd \
 		-gconfig=res://tests/gutconfig.json -gdir="res://$dir" \
 		-gjunit_xml_file="res://build/$kind.xml" || return 1
 	# GUT exits 0 when a test script fails to load, so make sure tests really ran.

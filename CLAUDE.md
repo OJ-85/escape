@@ -4,13 +4,14 @@ Escape is a Godot 4.8 game in typed GDScript. Many threads work on it at once. T
 
 ## Before you write code
 
-1. Read your item in `docs/backlog.md`, then the pages in `docs/contracts/` that it touches.
-2. Run `make setup`, then `make test`. Both must pass before you change anything.
+1. Read your item in `docs/backlog.md`, then `docs/contracts/README.md` and the pages it touches.
+2. Look at `game/example_feature/`. It shows the whole pattern in one small feature.
+3. Run `make setup`, then `make test`. Both must pass before you change anything.
 
 ## What you may edit
 
 - Only the paths your backlog item owns, plus these for your own feature name:
-  `tests/unit/<feature>/`, `tests/scenario/<feature>/`, `tests/golden/<feature>/`, `docs/features/<feature>.md`, `content/text/<feature>.csv`, `content/tuning/<feature>.json`, `content/extensions/*/<feature>.json`, `assets/ledger/<feature>.csv`, `tools/validate/check_<feature>.py`, `game/<feature>/sandbox/`.
+  `tests/unit/<feature>/`, `tests/scenario/<feature>/`, `tests/golden/<feature>/`, `docs/features/<feature>.md`, `content/text/<feature>.csv`, `content/tuning/<feature>.json`, `content/noise/<feature>.json`, `content/settings/<feature>.json`, `content/extensions/*/<feature>.json`, `assets/ledger/<feature>.csv`, `assets/manifest/<feature>.json`, `tools/validate/check_<feature>.py`, `game/<feature>/sandbox/`.
 - **Frozen paths:** `project.godot`, `export_presets.cfg`, `game/core/`, `addons/`, `.github/`, `tools/ci/`, `docs/contracts/`. If you need a change there, open a small pull request with only that change, merge it, then rebase your feature work on it.
 - Add files, do not edit lists. If something seems to need a central list, look in `docs/contracts/extensions.md` for the slot that replaces it.
 

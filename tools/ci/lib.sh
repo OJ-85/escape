@@ -26,10 +26,16 @@ godot_strict() { # log_name args...
 		echo "Godot exited with status $status" >&2
 		return 1
 	fi
-	if grep -E '^[[:space:]]*(SCRIPT |USER |SHADER )?(ERROR|WARNING):|Parse Error' "$log" >"$log.problems"; then
+	if "${LOG_FILTER:-cat}" "$log" | grep -E '^[[:space:]]*(SCRIPT |USER |SHADER )?(ERROR|WARNING):|Parse Error' >"$log.problems"; then
 		echo "Errors or warnings above must be fixed ($(wc -l <"$log.problems") found)." >&2
 		return 1
 	fi
+}
+
+# GUT judges errors raised inside a test, where some are expected. This leaves what it
+# cannot see: errors at start-up, scripts that do not compile and errors on the way out.
+outside_tests() { # log
+	awk '/^res:\/\/tests\// { inside = 1 } /Run Summary/ { inside = 0 } !inside || /Parse Error/' "$1"
 }
 
 # The project's own GDScript files, without vendored addons.

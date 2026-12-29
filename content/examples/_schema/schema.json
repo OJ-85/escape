@@ -1,0 +1,43 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "name_key",
+    "sprite",
+    "noise",
+    "light_colour",
+    "light_radius_m"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "sprite": {
+      "type": "string",
+      "x-asset": true
+    },
+    "noise": {
+      "type": "string",
+      "x-ref": "noise"
+    },
+    "light_colour": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "light_radius_m": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

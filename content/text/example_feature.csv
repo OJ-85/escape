@@ -1,0 +1,5 @@
+keys,en
+example_feature.beacon.warm,Lamp
+example_feature.beacon.uv,UV lamp
+example_feature.switch,Switch lamp
+example_feature.too_many,Only {count} lamps can be lit at once

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "noise.walk",
+    "radius_m": 3
+  },
+  {
+    "id": "noise.sprint",
+    "radius_m": 9
+  },
+  {
+    "id": "noise.door_kick",
+    "radius_m": 12
+  },
+  {
+    "id": "noise.generator",
+    "radius_m": 15
+  },
+  {
+    "id": "noise.gunshot",
+    "radius_m": 45
+  }
+]
