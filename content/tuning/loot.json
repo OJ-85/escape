@@ -1,0 +1,47 @@
+{
+  "abundance": 1,
+  "scarcity": {
+    "millrace": 0,
+    "brennock": 0.15,
+    "stacks": 0.3,
+    "coldwater": 0.4,
+    "buffer": 0.55
+  },
+  "tier_loss": {
+    "common": 1,
+    "uncommon": 0.7,
+    "rare": 0.3,
+    "night": 0
+  },
+  "search": {
+    "seconds": 1.6,
+    "reopen_seconds": 0.15,
+    "noise_every_seconds": 0.6,
+    "kinds": {
+      "shelf": {
+        "seconds": 1.2
+      },
+      "fridge": {
+        "seconds": 1.2
+      },
+      "trash": {
+        "seconds": 1.2,
+        "loud": true
+      },
+      "crate": {
+        "seconds": 1.8
+      },
+      "locker": {
+        "seconds": 2.2,
+        "loud": true
+      },
+      "car": {
+        "seconds": 2.4,
+        "loud": true
+      },
+      "safe": {
+        "seconds": 3
+      }
+    }
+  }
+}

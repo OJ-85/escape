@@ -33,6 +33,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_world_host.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(_world_host)
+	add_child(AudioMixLock.new(AudioMixLock.TAKE))
+	add_child(AudioMixLock.new(AudioMixLock.RETURN))
 	add_child(_ears)
 	music.name = "Music"
 	add_child(music)
@@ -108,7 +110,7 @@ func play_ui(id: StringName) -> void:
 	var player: AudioStreamPlayer = _ui_players[_next_ui]
 	_next_ui = (_next_ui + 1) % _ui_players.size()
 	player.stream = stream
-	player.volume_db = def.volume_db
+	player.volume_db = def.volume_db  # unlocked: the old sound is gone
 	player.pitch_scale = _pitch(def)
 	player.play()
 
@@ -282,6 +284,7 @@ func _take_player() -> AudioStreamPlayer2D:
 	var player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 	# Buses are chosen here, not by Area2D.
 	player.area_mask = 0
+	player.process_physics_priority = AudioMixLock.PLAYERS
 	_world_host.add_child(player)
 	return player
 
