@@ -1,0 +1,14 @@
+[
+  {
+    "id": "setting.interface.quest_tracker",
+    "name_key": "quests.setting.tracker",
+    "category": "interface",
+    "type": "choice",
+    "default": "auto",
+    "options": [
+      "auto",
+      "always",
+      "never"
+    ]
+  }
+]
