@@ -17,6 +17,7 @@ make test             # every check a pull request must pass
 make run              # play
 make export-linux     # release build in build/linux/ (downloads 1.3 GB of templates once)
 make export-windows   # release build in build/windows/
+make export-web       # browser build in build/web/, see docs/features/web.md
 ```
 
 `make help` lists every target. On Windows or macOS, install Godot 4.8 stable yourself and open the project in it.
