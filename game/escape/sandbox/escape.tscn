@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/escape/sandbox/escape_sandbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/escape/board/escape_board.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/quests/places/story_place.tscn" id="4"]
+
+[node name="EscapeSandbox" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="EscapeBoard" parent="." instance=ExtResource("3")]
+position = Vector2(0, -96)
+
+[node name="Survey" parent="." instance=ExtResource("4")]
+position = Vector2(-128, -64)
+place_id = &"samples.escape.survey"
+prompt_key = &"escape.samples.use.survey"
+hold_seconds = 0.0
+
+[node name="Radio" parent="." instance=ExtResource("4")]
+position = Vector2(128, -64)
+place_id = &"samples.escape.radio"
+prompt_key = &"escape.samples.use.radio"
+hold_seconds = 0.0
+
+[node name="Grate" parent="." instance=ExtResource("4")]
+position = Vector2(-64, 128)
+place_id = &"samples.escape.grate"
+prompt_key = &"escape.samples.use.grate"
+hold_seconds = 1.0
+
+[node name="Hatch" parent="." instance=ExtResource("4")]
+position = Vector2(144, 128)
+place_id = &"samples.escape.hatch"
+prompt_key = &"escape.samples.use.hatch"
+hold_seconds = 0.0
