@@ -9,6 +9,7 @@ const LAMP_SIZE: float = 1.6
 ## Quick while somebody has something new to say, slow otherwise.
 const CALLING_SECONDS: float = 0.8
 const RESTING_SECONDS: float = 4.0
+const SEEN_WITHIN_M: float = 7.0
 const LIT_SECONDS: float = 0.35
 
 @export var npc_id: StringName = &""
@@ -17,8 +18,9 @@ const LIT_SECONDS: float = 0.35
 
 var _lamp: Node2D = Node2D.new()
 var _is_calling: bool = false
-## Starts with a look at who is calling.
-var _age: float = INF
+## Seconds since the lamp was lit last, and until the next look at who is calling.
+var _age: float = 0.0
+var _until_look: float = 0.0
 
 @onready var _interactable: Interactable = $Interactable
 
@@ -33,19 +35,34 @@ func _ready() -> void:
 	glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_lamp.material = glow
 	_lamp.position = LAMP_AT
-	_lamp.z_index = 1
+	# Above the grey that covers what the player does not look at, or nobody would turn around.
+	_lamp.z_as_relative = false
+	_lamp.z_index = SightOverlay.Z + 1
 	_lamp.draw.connect(_draw_lamp)
 	add_child(_lamp)
 
 
 func _process(delta: float) -> void:
 	_age += delta
+	_until_look -= delta
+	if _until_look <= 0.0:
+		_until_look = CALLING_SECONDS
+		var opener: DialogueDef = DialogueDef.opener_of(npc_id)
+		_is_calling = opener != null and opener.priority > 0
 	var pause: float = CALLING_SECONDS if _is_calling else RESTING_SECONDS
 	if _age >= pause:
 		_age = 0.0
-		var opener: DialogueDef = DialogueDef.opener_of(npc_id)
-		_is_calling = opener != null and opener.priority > 0
-	_lamp.visible = is_on and _age < LIT_SECONDS
+	_lamp.visible = is_on and _age < LIT_SECONDS and _is_player_near()
+
+
+## In the same room, more or less, because the lamp would shine through walls.
+func _is_player_near() -> bool:
+	var player: Node2D = get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
+	return (
+		player != null
+		and LevelBody.level_of(player) == LevelBody.level_of(self)
+		and player.global_position.distance_to(global_position) <= Units.m(SEEN_WITHIN_M)
+	)
 
 
 func _draw_lamp() -> void:
