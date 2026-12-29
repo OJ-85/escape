@@ -196,6 +196,10 @@ func fronts(def: RegionDef) -> Array[Dictionary]:
 	return _fronts
 
 
+func has_road_at(cell: Vector2i) -> bool:
+	return Rect2i(Vector2i.ZERO, size).has_point(cell) and surface[cell.y * size.x + cell.x] == 2
+
+
 func heading(cell: Vector2i) -> float:
 	return deg_to_rad(heading_of[cell.y * size.x + cell.x] * HEADING_STEP)
 

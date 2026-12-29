@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from long_table.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000101010101000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(1, 1, 1, 1, 2, 3, 11, 3, 14, 7, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 20, 0, 76, 0, 84, 0, 204, 0, 212, 0, 268, 0, 300, 0, 320, 20, 20, 20, 76, 52, 84, 52, 204, 52, 212, 52, 268, 76, 20, 76, 76, 108, 212, 108, 244, 108, 268, 340, 244, 340, 268, 340, 300, 396, 244, 396, 268, 396, 300, 428, 84, 428, 204, 436, 212, 436, 244, 436, 268, 480, 0, 480, 20, 480, 76, 480, 84, 480, 204, 480, 212, 480, 268, 480, 300, 480, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 31, 32, 15, 9, 1), PackedInt32Array(1, 9, 10, 2), PackedInt32Array(15, 32, 33, 16), PackedInt32Array(2, 10, 16, 33, 34, 26, 11, 3), PackedInt32Array(3, 11, 12, 4), PackedInt32Array(26, 34, 35, 27), PackedInt32Array(4, 12, 27, 35, 36, 28, 17, 13, 5), PackedInt32Array(5, 13, 14, 6), PackedInt32Array(17, 28, 29, 23, 20, 18), PackedInt32Array(18, 20, 21, 19), PackedInt32Array(23, 29, 30, 24), PackedInt32Array(6, 14, 19, 21, 22, 7), PackedInt32Array(24, 30, 37, 38, 25), PackedInt32Array(7, 22, 25, 38, 39, 8)])
+prop_cells = Array[Vector2i]([Vector2i(1, 1), Vector2i(12, 1), Vector2i(3, 2), Vector2i(5, 2), Vector2i(7, 2), Vector2i(9, 2), Vector2i(11, 2), Vector2i(3, 4), Vector2i(5, 4), Vector2i(7, 4), Vector2i(9, 4), Vector2i(11, 4), Vector2i(3, 6), Vector2i(5, 6), Vector2i(7, 6), Vector2i(9, 6), Vector2i(11, 6), Vector2i(14, 7)])
+prop_assets = PackedStringArray("sprite.world.tree_leafy", "sprite.world.leaves_small", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.table", "sprite.world.table", "sprite.world.table", "sprite.world.table", "sprite.world.table", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.tree_leafy")
+prop_angles = PackedFloat32Array(110, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 180, 180, 180, 180, 180, 110)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"container", "cell": Vector2i(2, 7), "props": {"kind": "crate", "loot": "loot.common.kitchen"}}, {"type": &"spawn", "cell": Vector2i(4, 8), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"container", "cell": Vector2i(11, 8), "props": {"kind": "crate", "loot": "loot.common.bedroom"}}, {"type": &"exit", "cell": Vector2i(7, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(1, 1), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(11, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 1), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(14, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(11, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="LongTable" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.millrace.long_table"
+name_key = &"millrace.place.long_table"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(15, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

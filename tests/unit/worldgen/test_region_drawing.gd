@@ -76,6 +76,9 @@ func test_places_stand_on_dry_land_beside_a_road() -> void:
 			if plan.drawing.spots.has(place.location_id):
 				continue
 			assert_true(plan.drawing.is_land(place.area()), place.location_id)
+			if place.kind == RegionPlace.SCENE:
+				# Those lie between the roads, and the generator only has to keep them dry.
+				continue
 			var near: Rect2i = place.area().grow(12)
 			assert_false(plan.drawing.is_land(near), "%s has a road" % place.location_id)
 

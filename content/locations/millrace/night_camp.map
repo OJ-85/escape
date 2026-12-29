@@ -1,0 +1,30 @@
+// The quiet camp. Four beds around a fire, all of them slept in.
+@location location.millrace.night_camp
+@name millrace.place.night_camp
+@size 12 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+q prop asset=sprite.world.body_bag angle=80
+s prop asset=sprite.world.suitcase angle=15
+f prop asset=sprite.world.log physics=low angle=10
+M prop asset=sprite.world.mattress angle=20
+N prop asset=sprite.world.mattress angle=250
+B prop asset=sprite.world.barrel physics=low
+1 container kind=crate loot=loot.millrace.night_camp
+L light colour=#ffb366 radius_m=5 flicker=0.6
+
+@level street
+tgggggEggggt
+ggggMggggkgg
+gsggggggNggg
+gggggLgggggh
+gfgggBggg1gg
+gggggggggggg
+ggNgggggMggg
+gkggggqggggg
+tggggggEgghg

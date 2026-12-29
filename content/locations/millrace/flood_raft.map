@@ -1,0 +1,27 @@
+// The raft. Doors, barrels and rope. It would have carried two.
+@location location.millrace.flood_raft
+@name millrace.place.flood_raft
+@size 12 9
+@tags scene flood
+
+@legend
+g tile asset=tile.world.grass
+k prop asset=sprite.world.leaves_small angle=20
+p prop asset=sprite.world.pallet angle=12
+e prop asset=sprite.world.puddle
+C spawn enemy=enemy.crawler state=dormant
+B prop asset=sprite.world.barrel_blue physics=low
+D prop asset=sprite.world.door_wood
+1 container kind=crate loot=loot.millrace.raft
+M prop asset=sprite.world.mattress angle=15
+
+@level street
+ggggeggEgggg
+gegggggggegg
+ggBpppBggggg
+gggpMpgggkgg
+ggBpppBg1ggg
+gggggggggggg
+geggDggegggg
+gggggggggCgg
+ggggeEgggggg

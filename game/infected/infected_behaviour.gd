@@ -43,6 +43,11 @@ func chase_speed() -> float:
 ## Whether to start an attack on a target it sees.
 func can_attack(target: Node2D) -> bool:
 	var offset: Vector2 = target.global_position - body.global_position
+	var lead: Vector2 = _lead(target, body.def.attack_windup_s)
+	return _is_in_reach(offset) or (lead != Vector2.ZERO and _is_in_reach(offset + lead))
+
+
+func _is_in_reach(offset: Vector2) -> bool:
 	if offset.length() > Units.m(body.def.attack_range_m):
 		return false
 	return absf(angle_difference(body.global_rotation, offset.angle())) < PI / 4.0
@@ -202,6 +207,15 @@ func _think_chase(delta: float) -> void:
 	elif can_attack(target):
 		body.set_state(Infected.State.ATTACK)
 		return
+	# Heard is enough, or nobody would be cut off in the dark.
+	if body.cuts_off_runners and sense.quiet_seconds < tuning.number("cut_off.sure_seconds"):
+		var away: float = body.global_position.distance_to(target.global_position)
+		var seconds: float = away / Units.m(chase_speed() + tuning.number("cut_off.runner_mps"))
+		var ahead: Vector2 = _lead(target, seconds)
+		if ahead != Vector2.ZERO:
+			_has_set_out = true
+			body.mover.go_to(target.global_position + ahead, chase_speed())
+			return
 	var close: float = body.def.attack_range_m * tuning.number("move.stop_share")
 	var distance: float = body.global_position.distance_to(sense.last_known)
 	if sense.sees_target and distance <= Units.m(close):
@@ -213,13 +227,28 @@ func _think_chase(delta: float) -> void:
 		body.mover.go_to(sense.last_known, chase_speed(), close if sense.sees_target else -1.0)
 
 
+## How far a runner gets in this time. Nothing for those who walk, or when it does not care.
+func _lead(target: Node2D, seconds: float) -> Vector2:
+	var runner: CharacterBody2D = target as CharacterBody2D
+	if not body.cuts_off_runners or runner == null:
+		return Vector2.ZERO
+	if runner.velocity.length() < Units.m(tuning.number("cut_off.runner_mps")):
+		return Vector2.ZERO
+	return runner.velocity * minf(seconds, tuning.number("cut_off.most_seconds"))
+
+
 func _act_attack(delta: float) -> void:
 	_timer -= delta
 	var target: Node2D = body.perception.valid_target()
 	if is_instance_valid(_obstacle):
 		target = _obstacle
 	if _phase == AttackPhase.WINDUP and target != null:
-		body.mover.face(target.global_position)
+		var lead: Vector2 = _lead(target, maxf(_timer, 0.0) + body.def.attack_active_s)
+		if lead == Vector2.ZERO:
+			body.mover.face(target.global_position)
+		else:
+			# It strikes on the run, or it would never hit anyone from behind.
+			body.mover.go_to(target.global_position + lead, chase_speed())
 	if _timer > 0.0:
 		return
 	match _phase:
@@ -227,7 +256,10 @@ func _act_attack(delta: float) -> void:
 			_phase = AttackPhase.ACTIVE
 			_timer = body.def.attack_active_s
 			body.strike()
-			body.mover.lunge(body.def.attack_lunge_mps)
+			var run: float = 0.0
+			if target != null and target != _obstacle:
+				run = Units.to_metres(_lead(target, 1.0).length())
+			body.mover.lunge(body.def.attack_lunge_mps + run)
 		AttackPhase.ACTIVE:
 			_phase = AttackPhase.RECOVER
 			_timer = body.def.attack_recover_s

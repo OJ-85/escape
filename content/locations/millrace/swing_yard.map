@@ -1,0 +1,27 @@
+// The swing yard. One swing moves. There is no wind.
+@location location.millrace.swing_yard
+@name millrace.place.swing_yard
+@size 13 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+k prop asset=sprite.world.leaves_small angle=20
+z spawn enemy=enemy.husk state=dormant
+W prop asset=sprite.world.swing_set physics=low
+S prop asset=sprite.world.playground_slide physics=low
+B prop asset=sprite.world.bench physics=low
+1 container kind=crate loot=loot.common.trash
+
+@level street
+ggggggEgggggg
+gTggggggggggg
+ggIIIggggIIgg
+ggIWIggggISgg
+ggIIIggggIIgg
+ggggggzgggggg
+gIBIggggggkgg
+gggg1ggggggTg
+gggggggEggggg

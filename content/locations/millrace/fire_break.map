@@ -1,0 +1,26 @@
+// The fire break. A trench, two hoses and one coat left on a post.
+@location location.millrace.fire_break
+@name millrace.place.fire_break
+@size 14 9
+@tags scene burnt
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+d tile asset=tile.world.dirt
+V prop asset=sprite.world.ambulance physics=low
+u prop asset=sprite.world.rubble angle=40
+H prop asset=sprite.world.hydrant physics=low
+1 container kind=crate loot=loot.millrace.fire_break
+N prop asset=sprite.world.traffic_cone
+
+@level street
+ggggggEggggggg
+gNggggggggggNg
+ggIIIIIIIggggg
+ggIIIVIIIgg1gg
+ggIIIIIIIggggg
+gguggggggggggg
+gddddddddddddg
+gggggHgggguggg
+ggggggggEggggg

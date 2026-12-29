@@ -1,0 +1,29 @@
+// The last picnic. Three tables pushed together for a birthday. Nobody cleared them.
+@location location.millrace.last_picnic
+@name millrace.place.last_picnic
+@size 14 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+l prop asset=sprite.world.leaves angle=75
+k prop asset=sprite.world.leaves_small angle=20
+r prop asset=sprite.world.papers angle=30
+H prop asset=sprite.world.picnic_table physics=low
+1 container kind=crate loot=loot.millrace.picnic
+B prop asset=sprite.world.barbecue physics=low
+S prop asset=sprite.world.chair angle=200
+
+@level street
+ggglgggEgggggg
+gTgggggggggggg
+gggggggggglggg
+gggIIIIIIIgkgg
+gggIHIIHIIgggg
+gggIIIIIIIgBgg
+ggSgggggggSggg
+gkgggg1gggggrg
+gggggggglggggT
+ggggggEggggggg

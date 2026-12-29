@@ -1,0 +1,29 @@
+// Fly tipping. Everything a house needs, except the house.
+@location location.millrace.fly_tip
+@name millrace.place.fly_tip
+@size 12 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.toilet physics=low angle=70
+b prop asset=sprite.world.trash_bag angle=50
+u prop asset=sprite.world.rubble angle=40
+j prop asset=sprite.world.tyre
+D prop asset=sprite.world.dumpster physics=low
+B prop asset=sprite.world.bathtub physics=low angle=30
+F prop asset=sprite.world.fridge physics=low angle=200
+1 container kind=crate loot=loot.common.trash
+2 container kind=crate loot=loot.common.garage
+
+@level street
+ggggggEggggg
+gIIIgggbggjg
+gIDIgggggggg
+gIIIgBgg1ggg
+gggggggggggg
+gFgjgggugTgg
+gggg2ggggggg
+gbgggugggjgg
+ggggggEggggg

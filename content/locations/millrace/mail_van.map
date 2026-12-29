@@ -1,0 +1,26 @@
+// Return to sender. A mail van. Every letter in it has been opened, then closed again.
+@location location.millrace.mail_van
+@name millrace.place.mail_van
+@size 12 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+V prop asset=sprite.world.van physics=low
+k prop asset=sprite.world.leaves_small angle=20
+r prop asset=sprite.world.papers angle=30
+1 container kind=crate loot=loot.common.office
+2 container kind=crate loot=loot.common.car
+M prop asset=sprite.world.mailbox physics=low
+
+@level street
+gggggEgggggg
+ggggggggrggg
+gIIIIIIggggg
+gIIVIIIgrg1g
+gIIIIIIggggg
+gg2ggrgggggg
+gggggggggrMg
+gkgggggggggg
+gggggggEgggg

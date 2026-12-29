@@ -1,0 +1,30 @@
+// Two cars, one tree. Both drivers walked away. One of them walked back.
+@location location.millrace.pile_up
+@name millrace.place.pile_up
+@size 13 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+y prop asset=sprite.world.tree_dead physics=low angle=70
+k prop asset=sprite.world.leaves_small angle=20
+r prop asset=sprite.world.papers angle=30
+u prop asset=sprite.world.rubble angle=40
+z spawn enemy=enemy.husk state=dormant
+P prop asset=sprite.world.car_sedan physics=low angle=8
+Q prop asset=sprite.world.car_burnt physics=low angle=90
+1 container kind=crate loot=loot.common.car
+2 container kind=crate loot=loot.common.car
+K prop asset=sprite.world.skid angle=30
+
+@level street
+ggggggEgggggg
+gggggggggIIIg
+gIIIIIgggIIIg
+gIIPIIuggIQIg
+gIIIIIg1gIIIg
+gggKgggggIIIg
+gg2ggggzggggg
+gyggrgggggggk
+gggggEggggggg

@@ -1,0 +1,24 @@
+// The count. Body bags in rows of six. Each has a number. One has a name.
+@location location.millrace.sweep_pit
+@name millrace.place.sweep_pit
+@size 12 9
+@tags scene sweep
+
+@legend
+g tile asset=tile.world.grass
+q prop asset=sprite.world.body_bag angle=80
+Z spawn enemy=enemy.husk state=idle
+1 container kind=crate loot=loot.common.pharmacy
+N prop asset=sprite.world.traffic_cone
+F prop asset=sprite.world.floodlight physics=low
+
+@level street
+gggggggEgggg
+gNggggggggNg
+ggqgqgqgqggg
+gggggggggggg
+ggqgqgqgqgFg
+gggggggggggg
+ggqgqgqgZggg
+gNgggg1gggNg
+gggggEgggggg
