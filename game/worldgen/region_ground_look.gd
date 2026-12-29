@@ -1,0 +1,117 @@
+class_name RegionGroundLook
+extends RefCounted
+## Draws the open ground of a region with one material, so that grass, dirt and roads meet along
+## ragged edges and no crack comes back every four metres. It also covers the open ground inside
+## the places, but not their floors and walls.
+##
+## The material reads two things: a picture with one pixel per cell, which says what lies there,
+## and all ground textures stacked in one array.
+
+const SHADER: Shader = preload("res://game/worldgen/region_ground.gdshader")
+## Pictures per ground, so that the pixel can say 0 for "not mine".
+const LARGEST: int = 24
+## As in the shader.
+const MOST_ROADS: int = 8
+
+static var _stacks: Dictionary[String, Array] = {}
+
+
+## Null without a screen, because then there are no pictures to read.
+static func of(fill: RegionFill) -> Material:
+	if DisplayServer.get_name() == "headless":
+		return null
+	var names: PackedStringArray = []
+	var cells: Image = _picture(fill, names)
+	var material: ShaderMaterial = ShaderMaterial.new()
+	material.shader = SHADER
+	material.set_shader_parameter(&"cells", ImageTexture.create_from_image(cells))
+	material.set_shader_parameter(&"size", Vector2(fill.size))
+	material.set_shader_parameter(&"corner", fill.plan.def.corner() / Units.PER_METRE)
+	material.set_shader_parameter(&"roads", _road_looks(fill.plan.def, names))
+	var key: String = ",".join(names)
+	if not _stacks.has(key):
+		_stacks.clear()
+		_stacks[key] = [_stack(names, false), _stack(names, true)]
+	material.set_shader_parameter(&"colours", _stacks[key][0])
+	material.set_shader_parameter(&"slopes", _stacks[key][1])
+	return material
+
+
+## Red is the number of the ground plus one, and green is 1 for what people have built. Blue is
+## how far the edge of a road is, and alpha the number of that road's look plus one.
+static func _picture(fill: RegionFill, names: PackedStringArray) -> Image:
+	var kinds: Dictionary = Content.tuning(&"worldgen").table("ground")
+	var rough: Array = kinds["rough"]
+	var built: Array = kinds["built"]
+	var reds: PackedByteArray = []
+	var greens: PackedByteArray = []
+	for asset: String in fill.paint_names:
+		var is_drawn: bool = asset in fill.palette or asset in rough or asset in built
+		if is_drawn and names.size() < LARGEST:
+			names.append(asset)
+		reds.append(names.size() if is_drawn else 0)
+		greens.append(255 if asset in built else 0)
+	var drawing: RegionDrawing = fill.plan.drawing
+	var looks: PackedByteArray = []
+	if drawing != null:
+		for road: Dictionary in drawing.roads:
+			looks.append(
+				fill.plan.def.drawn["roads"].keys().find(String(road["kind"] as StringName)) + 1
+			)
+	var data: PackedByteArray = []
+	data.resize(fill.paint.size() * 4)
+	for index: int in fill.paint.size():
+		var ground: int = fill.paint[index]
+		if ground != RegionFill.NO_TILE:
+			data[index * 4] = reds[ground]
+			data[index * 4 + 1] = greens[ground]
+		if drawing != null and drawing.beside[index] != RegionDrawing.NO_ROAD:
+			var edge: float = drawing.edge_of[index] / RegionDrawing.FAR * 0.5 + 0.5
+			data[index * 4 + 2] = roundi(clampf(edge, 0.0, 1.0) * 255.0)
+			var kind: int = fill.cells[index]
+			var is_place: bool = (
+				kind == RegionFill.Cell.PLACE_OPEN or kind == RegionFill.Cell.PLACE_SHUT
+			)
+			data[index * 4 + 3] = 0 if is_place else looks[drawing.beside[index]]
+		else:
+			data[index * 4 + 2] = 255
+	return Image.create_from_data(fill.size.x, fill.size.y, false, Image.FORMAT_RGBA8, data)
+
+
+## For each kind of road: the number of its ground, that of its pavement, how wide the pavement
+## is, and 1 when its edge was built.
+static func _road_looks(def: RegionDef, names: PackedStringArray) -> PackedVector4Array:
+	var built: Array = Content.tuning(&"worldgen").table("ground")["built"]
+	var result: PackedVector4Array = []
+	var kinds: Dictionary = def.drawn.get("roads", {})
+	for kind: String in kinds:
+		var look: Dictionary = kinds[kind]
+		var tile: String = look["tile"]
+		var verge: String = look.get("verge_tile", tile)
+		result.append(
+			Vector4(
+				names.find(tile),
+				names.find(verge),
+				look.get("verge", 0.0) as float,
+				1.0 if verge in built else 0.0
+			)
+		)
+	result.resize(MOST_ROADS)
+	return result
+
+
+static func _stack(names: PackedStringArray, is_slope: bool) -> Texture2DArray:
+	var images: Array[Image] = []
+	for asset: String in names:
+		var lit: CanvasTexture = Assets.texture(StringName(asset)) as CanvasTexture
+		var image: Image = (lit.normal_texture if is_slope else lit.diffuse_texture).get_image()
+		if image.is_compressed():
+			image.decompress()
+		image.convert(Image.FORMAT_RGB8)
+		if not images.is_empty() and image.get_size() != images[0].get_size():
+			image.resize(images[0].get_width(), images[0].get_height())
+		image.generate_mipmaps()
+		images.append(image)
+	var stack: Texture2DArray = Texture2DArray.new()
+	stack.create_from_images(images)
+	return stack
