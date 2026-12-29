@@ -8,6 +8,8 @@ texture_rect.texture = Assets.texture(&"icon.items.bandage")
 Services.audio.play_at(&"sfx.combat.hit_blunt", position, level)
 ```
 
+`Assets.ids("sprite.stacks.")` lists the IDs of a group, to load it before it is seen.
+
 An ID without a file gives a coloured checker, and a missing sound gives silence. The IDs are collected in `Assets.missing` and counted by the `content` console command. Never wait for art.
 
 ## Manifest
