@@ -99,6 +99,7 @@ func test_a_bot_walks_out_as_robin_aldous() -> void:
 	await _set_out()
 	await _talk(PaperCheckpoint.MOTT, RIGHT)
 	assert_lt(disguise.suspicion, 0.3, "every answer was right")
+	assert_eq(AudioWorld.current(get_tree()).suite(), PaperCheckpoint.SUITE)
 	await _join_line()
 	Debug.execute("give blood_sample")
 	await _talk(PaperCheckpoint.NELL, ["paper.nell.give_clean"])

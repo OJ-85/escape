@@ -32,7 +32,7 @@ paper.hand_2.bark_1,Do not talk in the line.
 paper.route.name,Paper
 paper.route.plan,"Walk out through Checkpoint 9 as a contractor of the Authority. A uniform, a transfer order, and blood that does not show."
 paper.need.uniform,A contractor's uniform
-paper.need.uniform_hint,The contractors of the Buffer kept theirs in the motor pool.
+paper.need.uniform_hint,The contractors of the Buffer kept theirs in the motor pool. Take it off to pack it.
 paper.need.orders,A transfer order with a stamp and a name
 paper.need.orders_hint,Emmett Sayre in the Brennock terminal draws the sheet.
 paper.need.blood,"Blood that passes: a Viral Load below 20, or a clean vial and eyes that have not turned"
@@ -99,3 +99,63 @@ ending.paper.gate,"The inner gate rolls shut behind Robin Aldous, who came in on
 ending.paper.nell_out,"At the bus shelter a woman is on her knees in the gravel, holding a boy who is too big to be held like that. She sees you over his shoulder. She does not say your name, because she never learned it."
 ending.paper.nell_held,At the bus shelter a boy is waiting with a bag on his lap. He looks at every uniform that comes through the gate. He looks at yours.
 ending.paper.name,"For years you answer to Aldous. Sayre wrote down whose name it was, and one day somebody does ask."
+paper.item.blank.name,Blank transfer sheet
+paper.item.blank.desc,Sayre's work. The paper is right and the lines are right. It has no stamp and no name.
+paper.item.stamped.name,Stamped transfer sheet
+paper.item.stamped.desc,"The stamp of Checkpoint 9, a little crooked, as they all are. It still needs a name."
+paper.price.ask,Tell Sayre in the Brennock terminal that you want to go through Checkpoint 9
+paper.price.pay,Bring Sayre two rolls of tape and two electronics
+paper.price.title,A clean collar
+paper.price.summary,Emmett Sayre draws papers for people who want to leave as somebody else.
+paper.uniform.find,Take a uniform from the workshop of the motor pool
+paper.uniform.title,Overalls
+paper.uniform.summary,The contractors of Halden Sanitation washed the Authority's trucks. Their lockers are in the motor pool of the Buffer.
+paper.stamp.press,Stamp the blank sheet in the office of Checkpoint 9
+paper.stamp.title,The stamp
+paper.stamp.summary,"Every sheet that leaves needs the stamp of Checkpoint 9, and the stamp never leaves the office there. In uniform, with empty hands and no hurry, you may get to it."
+paper.name.ask,Ask Amsel at the field hospital for a name
+paper.name.title,Somebody else
+paper.name.summary,A stamp without a name in the register is only ink. Amsel at the field hospital keeps the register.
+paper.blood.draw,Get a vial of clean blood from Dr. Okafor
+paper.blood.title,Clean blood
+paper.blood.summary,"The test at the gate shows Pallor from a Viral Load of 20. Dr. Okafor at the field hospital can draw blood that does not show it. If yours stays below 20, you do not need it."
+paper.price_ask.a_1,Everybody wants to. You have at least thought about how.
+paper.price_ask.a_2,"I draw the sheet. For that I need two rolls of tape and electronics for my lamp, two of those."
+paper.price_ask.a_3,"The rest you fetch yourself. A uniform, a stamp, a name, and blood that behaves."
+paper.price_ask.yes,Tape and electronics.
+paper.not_now,Not now.
+paper.price_ask.topic,I want to go out through Checkpoint 9.
+paper.price_pay.a_1,"Then I have light, and you have this. Do not fold it."
+paper.price_pay.a_2,The contractors kept their overalls in the motor pool. The stamp is in the office at the checkpoint itself.
+paper.price_pay.a_3,Put the overalls on before you go near the stamp. Nobody looks at the one who washes the trucks.
+paper.price_pay.a_4,"Then find Amsel at the field hospital. Amsel keeps the register, and dislikes it."
+paper.price_pay.topic,I have the tape and the electronics.
+paper.crew.a_1,"One sheet, one person. That is what I said, and it is still true."
+paper.crew.a_2,"But a contractor may bring a crew. It is a longer sheet. Three more rolls of tape, and they go ahead of you with the early shift."
+paper.crew.yes,(Give Sayre three rolls of tape.)
+paper.not_now,Not now.
+paper.crew.done_1,Good. Tell them to look bored. It is the only thing I cannot draw.
+paper.crew.topic,I will not be alone.
+paper.name_ask.look,"Amsel looks at the stamp for a long time, and then at the door."
+paper.name_ask.a_1,"Robin Aldous. Halden Sanitation, came in on day 61. Never signed out, because nobody signs out from a burn pit."
+paper.name_ask.a_2,"Learn it. Name, company, day. Mott at the barrier asks all three."
+paper.name_ask.a_3,"And mind Lieutenant Drost. They shared a hut for a month. Drost knows that face, so do not show yours."
+paper.name_ask.yes,Robin Aldous. Day 61.
+paper.name_ask.why,Why do you help me?
+paper.name_ask.why_1,"Because then one line in this book will say released, and be true."
+paper.name_ask.topic,I need a name for this sheet.
+paper.blood_ask.a_1,For the gate. You are not the first who asks. Let me see your arm.
+paper.blood_ask.a_own,"Yours is still clean. I can draw it now, and then it stays clean whatever happens to you."
+paper.blood_ask.a_other,"Not yours, no. Amsel's would do. Amsel is frightened of getting ill, so it costs one suppressant."
+paper.blood_ask.own,Draw mine.
+paper.blood_ask.pay,(Give Okafor a suppressant.)
+paper.not_now,Not now.
+paper.blood_ask.done_1,"Keep it warm and keep it hidden. If your eyes turn, throw it away, because then it will not help you."
+paper.blood_ask.topic,I need blood that passes the test.
+paper.spare.a_1,"You lost one? I have another, with a hole in it. Two pieces of cloth, and the hole is your business."
+paper.spare.yes,(Give Doyle two pieces of cloth.)
+paper.not_now,Not now.
+paper.spare.topic,Do you have a contractor's uniform?
+paper.use.uniform,Take a uniform
+paper.use.stamp,Stamp the sheet
+ending.paper.crew,"Three rows further back, nobody on the bus looks at anybody else. It takes an hour until one of your crew starts to laugh."

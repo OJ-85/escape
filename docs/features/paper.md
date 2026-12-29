@@ -2,6 +2,23 @@
 
 Walking out through Checkpoint 9 in somebody else's name. Try the ground with `make run ARGS="--sandbox=escape/paper"` and `disguise on` in the console.
 
+## The steps
+
+They start when the player makes the route the plan, and are data: `content/quests/paper/chain.json` and `content/dialogue/paper/chain.json`.
+
+| Quest `quest.paper.` | Where | What | Gives |
+| --- | --- | --- | --- |
+| `price` | Emmett Sayre, Brennock terminal | 2 tape, 2 electronics | a blank sheet, and starts the next three |
+| `uniform` | workshop of the motor pool, Buffer | take it | the uniform |
+| `stamp` | office of Checkpoint 9 | 4 seconds at the desk, best in uniform | the stamped sheet |
+| `name` | Amsel, field hospital | ask for a name in the register | the transfer order |
+| `blood` | Dr. Okafor, field hospital | own blood below a Viral Load of 20, otherwise 1 suppressant | a vial. Not needed below 20. Can be repeated after 12 hours. |
+| `finale` | Checkpoint 9 | see below | the way out |
+
+- **A lost uniform:** Doyle in the culvert camp has another for 2 cloth.
+- **A crew:** Sayre writes companions into the sheet for 3 tape (flag `paper.crew`). Without that they are left behind.
+- **The uniform has to be taken off** to pack it at the board.
+
 ## The disguise
 
 `PaperDisguise` is a world system. It works wherever the player wears an item with the tag `disguise` on the body, not only on this route.
@@ -77,6 +94,7 @@ disguise.add(0.35)                # a wrong answer
 | --- | --- |
 | `paper.gave_sample` | the player gave Nell the vial, and she got out |
 | `paper.nell_held` | she failed the test |
+| `paper.crew` | the sheet names a crew, so companions get out too |
 
 ## Tuning and debug
 
