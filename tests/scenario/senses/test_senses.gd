@@ -51,6 +51,19 @@ func test_the_torch_shows_creatures_and_gives_the_player_away() -> void:
 	assert_false(_shown("InSight"))
 
 
+func test_a_shot_in_the_dark_shows_who_is_there() -> void:
+	await _open(0.0)
+	sandbox.player.look_at(_dummy("InSight").global_position)
+	await seconds(SETTLE)
+	assert_false(_shown("InSight"))
+	var muzzle: Vector2 = sandbox.player.global_position + sandbox.player.global_transform.x * 24.0
+	Events.fx.effect_requested.emit(&"fx.weapons.muzzle", muzzle, Layers.Level.STREET, {})
+	assert_true(_shown("InSight"))
+	assert_false(_shown("BehindPillar"), "the light does not reach behind a wall")
+	await seconds(SETTLE)
+	assert_false(_shown("InSight"), "for a moment only")
+
+
 func test_a_creature_that_appears_out_of_sight_never_flashes() -> void:
 	await _open(12.0)
 	var late: SensesDummy = SensesDummy.new()
