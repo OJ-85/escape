@@ -1,0 +1,160 @@
+{
+  "type": "object",
+  "required": [
+    "id"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "bursts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sprite",
+          "colour",
+          "count",
+          "seconds",
+          "speed_mps",
+          "size_m"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sprite": {
+            "type": "string",
+            "x-asset": true
+          },
+          "colour": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "seconds": {
+            "type": "number",
+            "description": "Life of a particle",
+            "minimum": 0.01
+          },
+          "speed_mps": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "size_m": {
+            "type": "number",
+            "description": "Length of a particle",
+            "minimum": 0
+          },
+          "spread_degrees": {
+            "type": "number",
+            "description": "To each side of the direction",
+            "minimum": 0
+          },
+          "damping_mps2": {
+            "type": "number",
+            "description": "How fast it slows down",
+            "minimum": 0
+          },
+          "grow": {
+            "type": "number",
+            "description": "Size at the end, as a factor",
+            "minimum": 0
+          },
+          "aligned": {
+            "type": "boolean",
+            "description": "Points along its flight. Its art points down."
+          },
+          "opacity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "glows": {
+            "type": "boolean",
+            "description": "Seen without any light"
+          }
+        }
+      }
+    },
+    "decal": {
+      "type": "object",
+      "description": "A mark that stays on the ground",
+      "required": [
+        "sprites",
+        "scale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sprites": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "x-asset": true
+          }
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "offset_m": {
+          "type": "number",
+          "description": "Distance along the direction"
+        },
+        "grow_seconds": {
+          "type": "number",
+          "description": "Time to reach full size",
+          "minimum": 0
+        }
+      }
+    },
+    "flash": {
+      "type": "object",
+      "required": [
+        "colour",
+        "radius_m",
+        "seconds",
+        "energy"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "radius_m": {
+          "type": "number",
+          "description": "",
+          "minimum": 0
+        },
+        "seconds": {
+          "type": "number",
+          "description": "",
+          "minimum": 0.01
+        },
+        "energy": {
+          "type": "number",
+          "description": "",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

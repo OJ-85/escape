@@ -1,0 +1,16 @@
+[
+  {
+    "id": "setting.video.film_grain",
+    "name_key": "art.setting.film_grain",
+    "category": "video",
+    "type": "range",
+    "default": 1.0
+  },
+  {
+    "id": "setting.video.vignette",
+    "name_key": "art.setting.vignette",
+    "category": "video",
+    "type": "range",
+    "default": 1.0
+  }
+]
