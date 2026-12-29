@@ -1,5 +1,11 @@
 {
-  "autosave": {"at_phase": {"dawn": true, "dusk": true}},
+  "autosave": {
+    "at_phase": {"dawn": true, "dusk": true},
+    "every_seconds": 150.0,
+    "soon_seconds": 2.0,
+    "least_seconds": 20.0,
+    "look_again_seconds": 3.0
+  },
   "keepsake": {"every_days": 7, "keep": 8},
   "settings": {"save_delay_seconds": 1.0},
   "death": {"screen_delay_seconds": 2.5},

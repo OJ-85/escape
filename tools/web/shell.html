@@ -17,6 +17,10 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 #bar { justify-self: center; width: min(320px, 70vw); height: 4px; background: #2b2822; }
 #bar i { display: block; height: 100%; width: 0; background: #c79a4b; }
 #problem { color: #e07a5f; }
+#file { justify-self: center; background: none; border: 0; padding: 8px; color: #a59e8f; text-decoration: underline; font-size: 14px; cursor: pointer; }
+#refused { position: fixed; left: 0; right: 0; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; padding: 8px 16px; background: #14100af2; font-size: 14px; }
+#refused button { background: #c79a4b; color: #14100a; border: 0; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+#refused button.plain { background: none; color: inherit; font-weight: 400; }
 [hidden] { display: none !important; }
 
 #touch { position: fixed; inset: 0; z-index: 2; touch-action: none; }
@@ -39,10 +43,17 @@ $GODOT_HEAD_INCLUDE
 <canvas id="canvas" tabindex="0"></canvas>
 <div id="touch" class="menu" hidden></div>
 <div id="turn" hidden>Turn the phone sideways to play.</div>
+<div id="refused" role="alert" hidden>
+	<span>This browser does not keep your saves. Download the newest one before you close the page.</span>
+	<button id="download">Download save</button>
+	<button id="later" class="plain">Hide</button>
+</div>
 <div id="start">
 	<h1>ESCAPE</h1>
 	<p id="hint"></p>
 	<button id="play">Play</button>
+	<button id="file">Load a save file</button>
+	<input id="chooser" type="file" accept=".save" hidden>
 	<div id="bar" hidden><i></i></div>
 	<p id="problem" role="alert" hidden></p>
 </div>
@@ -78,6 +89,49 @@ function fail(error) {
 		},
 	});
 }
+
+// --- Saves. game/flow/flow_browser_saves.gd is the other side.
+const KEPT = 'escape.newest_save';
+let newest = null, chosen = '';
+try { newest = JSON.parse(localStorage.getItem(KEPT)); } catch (error) { /* not allowed here */ }
+window.escapeKept = () => newest ? JSON.stringify(newest) : '';
+window.escapeChosen = () => { const text = chosen; chosen = ''; return text; };
+window.escapeKeep = (id, text) => {
+	newest = { id, text };
+	try { localStorage.setItem(KEPT, JSON.stringify(newest)); } catch (error) { savesRefused(error); }
+};
+window.escapeForget = (id) => {
+	if (!newest || newest.id !== id) return;
+	newest = null;
+	try { localStorage.removeItem(KEPT); } catch (error) { /* then it was never there */ }
+};
+let toldRefused = false;
+function savesRefused(error) {
+	console.warn('Saves are not kept:', error);
+	if (toldRefused) return;
+	toldRefused = true;
+	$('refused').hidden = false;
+}
+$('later').addEventListener('click', () => { $('refused').hidden = true; $('canvas').focus(); });
+$('download').addEventListener('click', () => {
+	if (!newest) return;
+	const link = document.createElement('a');
+	link.href = URL.createObjectURL(new Blob([newest.text]));
+	link.download = 'escape.save';
+	link.click();
+	setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+	$('canvas').focus();
+});
+$('file').addEventListener('click', () => $('chooser').click());
+$('chooser').addEventListener('change', async () => {
+	const file = $('chooser').files[0];
+	if (!file) return;
+	chosen = await file.text();
+	$('file').textContent = `${file.name} is loaded when you press Play`;
+});
+// Closing a tab hides it first. Phones often send only the first of the two.
+document.addEventListener('visibilitychange', () => { if (document.hidden) window.escapeLeaving?.(); });
+window.addEventListener('pagehide', () => window.escapeLeaving?.());
 
 // --- Loading. Hosts limit the size of a file, so the big ones come as gzipped parts.
 let received = 0;
@@ -117,11 +171,21 @@ window.fetch = (what, options) => {
 };
 
 async function start() {
-	$('play').hidden = true;
+	$('play').hidden = $('file').hidden = true;
 	$('bar').hidden = false;
 	const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
 	if (missing.length) throw new Error('this browser lacks ' + missing.join(', '));
 	if (isTouch) CONFIG.args = CONFIG.args.concat('--', '--touch');
+	// The engine copies its files to the browser's storage later, and only reports a failure here.
+	CONFIG.onPrintError = (...words) => {
+		console.error(...words);
+		if (/IDB file system/.test(words.join(' '))) savesRefused(words[0]);
+	};
+	CONFIG.onPrint = (...words) => {
+		console.log(...words);
+		if (/IndexedDB not available/.test(words.join(' '))) savesRefused(words[0]);
+	};
+	navigator.storage?.persist?.().catch(() => {});
 	const engine = new Engine(CONFIG);
 	await engine.startGame();
 	$('start').remove();

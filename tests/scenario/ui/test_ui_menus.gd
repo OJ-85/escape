@@ -96,7 +96,7 @@ func test_new_game_asks_before_replacing_a_run() -> void:
 	await _button(JOY_BUTTON_DPAD_UP)
 	await _button(JOY_BUTTON_A)
 	assert_eq(_gallery.flow.calls, [[&"new_game", &"slot_1"]] as Array[Array])
-	assert_eq(_gallery.saves.saves_of(&"slot_1").size(), 0, "the old run is gone")
+	assert_eq(_gallery.saves.saves_of(&"slot_1").size(), 3, "the flow deletes the old run later")
 
 
 func test_load_and_delete_saves() -> void:

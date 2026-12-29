@@ -15,13 +15,30 @@ var content: String = ""
 
 
 static func write(path: String, known: Dictionary, text: String) -> bool:
+	var first: String = JSON.stringify({"sha256": text.sha256_text(), "facts": known})
+	return import_text(path, "%s\n%s\n" % [first, text])
+
+
+## The facts in the header of an exported text, or empty when it is not a save.
+static func facts_in(whole: String) -> Dictionary:
+	var parsed: Variant = _parse(whole.get_slice("\n", 0).to_utf8_buffer())
+	if not parsed is Dictionary or not (parsed as Dictionary).get("facts") is Dictionary:
+		return {}
+	return (parsed as Dictionary)["facts"]
+
+
+static func export_text(path: String) -> String:
+	return FileAccess.get_file_as_string(path) if is_intact(path) else ""
+
+
+## Writes both lines of a save as they are.
+static func import_text(path: String, whole: String) -> bool:
 	if DirAccess.make_dir_recursive_absolute(path.get_base_dir()) != OK:
 		return false
 	var file: FileAccess = FileAccess.open(path + NEW, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_line(JSON.stringify({"sha256": text.sha256_text(), "facts": known}))
-	file.store_line(text)
+	file.store_string(whole)
 	var error: Error = file.get_error()
 	file.close()
 	# A full disk is not always reported, so read the file back before trusting it.
@@ -57,6 +74,11 @@ static func delete(path: String) -> void:
 	for candidate: String in [path, path + NEW, path + BACKUP]:
 		if FileAccess.file_exists(candidate):
 			DirAccess.remove_absolute(candidate)
+
+
+static func delete_backup(path: String) -> void:
+	if is_intact(path) and FileAccess.file_exists(path + BACKUP):
+		DirAccess.remove_absolute(path + BACKUP)
 
 
 func facts() -> Dictionary:
