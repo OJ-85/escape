@@ -4,7 +4,7 @@ extends Node2D
 ## Built in small steps, so that streaming never costs a whole frame.
 
 const MARKER_SLOT: StringName = &"map_markers"
-const GROUND_Z: int = -49
+const GROUND_Z: int = -50
 const TOP_Z: int = -30
 const PROP_Z: int = -20
 
@@ -25,7 +25,7 @@ func _init(owner_location: MapLocation, source: MapPart) -> void:
 	z_index = Layers.z_for(part.level)
 	z_as_relative = false
 	_steps = [
-		_add_tiles.bind(part.ground, GROUND_Z),
+		_add_ground,
 		_add_tiles.bind(part.top, TOP_Z),
 		_add_bodies,
 		_add_shadows,
@@ -47,6 +47,23 @@ func build_step() -> void:
 	if not _steps.is_empty():
 		(_steps.pop_front() as Callable).call()
 	is_built = _steps.is_empty()
+
+
+func _add_ground() -> void:
+	if location.ground_look == null or part.level != Layers.Level.STREET:
+		_add_tiles(part.ground, GROUND_Z)
+		return
+	var area: Vector2i = (location.size_cells - part.chunk * MapPart.CELLS).min(
+		Vector2i.ONE * MapPart.CELLS
+	)
+	var sheet: Polygon2D = Polygon2D.new()
+	var end: Vector2 = Vector2(area) * Units.PER_METRE
+	sheet.polygon = [Vector2.ZERO, Vector2(end.x, 0.0), end, Vector2(0.0, end.y)]
+	sheet.material = location.ground_look
+	# Above the tiles of the places, whose open ground it joins to its own.
+	sheet.z_index = GROUND_Z + 1
+	sheet.light_mask = Layers.light_bit(part.level)
+	add_child(sheet)
 
 
 func _add_tiles(rows: PackedStringArray, z: int) -> void:
@@ -134,6 +151,8 @@ func _add_props() -> void:
 		sprite.position = Units.PER_METRE * (Vector2(part.prop_cells[index]) + Vector2.ONE * 0.5)
 		if index < part.prop_angles.size():
 			sprite.rotation_degrees = part.prop_angles[index]
+		if index < part.prop_offsets.size():
+			sprite.position += part.prop_offsets[index] * Units.PER_METRE
 		sprite.z_index = PROP_Z
 		sprite.light_mask = Layers.light_bit(part.level)
 		add_child(sprite)

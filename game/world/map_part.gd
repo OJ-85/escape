@@ -27,6 +27,8 @@ const NO_TILE: int = 46
 @export var prop_assets: PackedStringArray = []
 ## In degrees. Empty when no prop is turned.
 @export var prop_angles: PackedFloat32Array = []
+## How far each prop stands from the middle of its cell, in cells. Empty when none does.
+@export var prop_offsets: PackedVector2Array = []
 ## See MapMarker. Their cells count from the corner of the location.
 @export var markers: Array[Dictionary] = []
 

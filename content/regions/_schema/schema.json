@@ -101,11 +101,7 @@
         "required": ["id", "to", "side", "location"],
         "additionalProperties": false,
         "properties": {
-          "id": {
-            "type": "string",
-            "description": "The same in both regions",
-            "pattern": "^crossing(\\.[a-z0-9_]+)+$"
-          },
+          "id": {"type": "string", "description": "The same in both regions", "pattern": "^crossing(\\.[a-z0-9_]+)+$"},
           "to": {"type": "string", "pattern": "^region(\\.[a-z0-9_]+)+$"},
           "side": {"type": "string", "enum": ["north", "south", "east", "west"]},
           "location": {
@@ -147,7 +143,10 @@
           "description": "Drawn along the middle",
           "required": ["asset", "every_cells"],
           "additionalProperties": false,
-          "properties": {"asset": {"type": "string", "x-asset": true}, "every_cells": {"type": "integer", "minimum": 1}}
+          "properties": {
+            "asset": {"type": "string", "x-asset": true},
+            "every_cells": {"type": "integer", "minimum": 1}
+          }
         },
         "lamps": {
           "type": "object",
@@ -244,7 +243,8 @@
                 "description": "Share of the pieces that still stand. Every side keeps a gap."
               }
             }
-          }
+          },
+          "name": {"type": "string", "description": "What a drawn ground plan calls it"}
         }
       }
     },
@@ -291,7 +291,235 @@
             "properties": {"enemy": {"type": "string", "x-ref": "enemies"}, "count": {"type": "integer", "minimum": 0}}
           }
         },
-        "den_pull": {"type": "number", "description": "How much more they are drawn to a block with a den", "minimum": 1}
+        "den_pull": {
+          "type": "number",
+          "description": "How much more they are drawn to a block with a den",
+          "minimum": 1
+        }
+      }
+    },
+    "drawn": {
+      "type": "object",
+      "description": "Uses drawn ground plans instead of the grid of streets. The plans are in _plans, see docs/features/worldgen.md.",
+      "required": ["plans", "roads", "edge"],
+      "additionalProperties": false,
+      "properties": {
+        "plans": {
+          "type": "array",
+          "description": "Files in _plans/<region>. Each run uses one.",
+          "minItems": 1,
+          "items": {"type": "string"}
+        },
+        "roads": {
+          "type": "object",
+          "description": "The kinds of road that the plans use, by name",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["width", "tile"],
+            "additionalProperties": false,
+            "properties": {
+              "width": {"type": "number", "description": "With its pavements, in cells", "minimum": 1, "maximum": 30},
+              "verge": {"type": "number", "description": "Pavement on each side", "minimum": 0},
+              "tile": {"type": "string", "x-asset": true},
+              "verge_tile": {"type": "string", "x-asset": true},
+              "houses": {"type": "boolean", "description": "Whether places may stand along it. True when left out."},
+              "line": {
+                "type": "object",
+                "description": "Drawn along the middle",
+                "required": ["asset", "every_cells"],
+                "additionalProperties": false,
+                "properties": {
+                  "asset": {"type": "string", "x-asset": true},
+                  "every_cells": {"type": "integer", "minimum": 1},
+                  "crosses": {"type": "boolean", "description": "Goes on where another road crosses, as rails do"}
+                }
+              },
+              "lamps": {
+                "type": "object",
+                "required": ["asset", "every_cells", "lit_share", "colour", "radius_m"],
+                "additionalProperties": false,
+                "properties": {
+                  "asset": {"type": "string", "x-asset": true},
+                  "every_cells": {"type": "integer", "minimum": 8},
+                  "lit_share": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "Share of the lamps that still work"
+                  },
+                  "colour": {"type": "string", "pattern": "^#[0-9a-f]{6}$"},
+                  "radius_m": {"type": "number", "minimum": 1}
+                }
+              },
+              "clutter": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["asset", "per_hectare"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "asset": {"type": "string", "x-asset": true},
+                    "per_hectare": {"type": "number", "description": "How many on 100 by 100 metres", "minimum": 0},
+                    "size": {
+                      "type": "array",
+                      "description": "Cells it takes up before turning. One cell if left out.",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                    },
+                    "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
+                    "turn": {
+                      "type": "string",
+                      "description": "any: a random angle. square: 0 or 90 degrees and their opposites. along: in line with the road.",
+                      "enum": ["any", "square", "along"]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "water": {
+          "type": "object",
+          "required": ["tile", "bank"],
+          "additionalProperties": false,
+          "properties": {"tile": {"type": "string", "x-asset": true}, "bank": {"type": "string", "x-asset": true}}
+        },
+        "edge": {"type": "string", "description": "The yard that closes the region off"},
+        "edge_growth": {
+          "type": "array",
+          "description": "Things that grow in it, close together",
+          "items": {
+            "type": "object",
+            "required": ["asset", "per_hectare"],
+            "additionalProperties": false,
+            "properties": {
+              "asset": {"type": "string", "x-asset": true},
+              "per_hectare": {"type": "number", "description": "How many on 100 by 100 metres", "minimum": 0},
+              "size": {
+                "type": "array",
+                "description": "Cells it takes up before turning. One cell if left out.",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {"type": "integer", "minimum": 1, "maximum": 9}
+              },
+              "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
+              "turn": {
+                "type": "string",
+                "description": "any: a random angle. square: 0 or 90 degrees and their opposites. along: in line with the road.",
+                "enum": ["any", "square", "along"]
+              }
+            }
+          }
+        },
+        "road_ends": {
+          "type": "array",
+          "description": "Things that stand across a road where it leaves the region",
+          "items": {"type": "string", "x-asset": true}
+        },
+        "plots": {
+          "type": "object",
+          "description": "A fence behind and beside the places with one of these tags",
+          "required": ["tags", "asset", "share"],
+          "additionalProperties": false,
+          "properties": {
+            "tags": {"type": "array", "items": {"type": "string"}},
+            "asset": {"type": "string", "x-asset": true},
+            "share": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "scenes": {
+          "type": "object",
+          "description": "Small places away from the houses, drawn from a pool",
+          "required": ["pool", "min", "max"],
+          "additionalProperties": false,
+          "properties": {
+            "pool": {"type": "array", "items": {"type": "string", "pattern": "^location(\\.[a-z0-9_]+){2}$"}},
+            "min": {"type": "integer", "minimum": 0},
+            "max": {"type": "integer", "minimum": 0}
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "description": "What may have happened to one part of the region. Each run has one of them.",
+          "items": {
+            "type": "object",
+            "required": ["id", "radius_m"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {"type": "string"},
+              "weight": {"type": "number", "minimum": 0},
+              "radius_m": {"type": "number", "minimum": 10},
+              "tiles": {
+                "type": "object",
+                "additionalProperties": {"type": "string"},
+                "description": "Ground that turns into other ground"
+              },
+              "tiles_share": {"type": "number", "minimum": 0, "maximum": 1},
+              "assets": {
+                "type": "object",
+                "additionalProperties": {"type": "string"},
+                "description": "Things that turn into other things"
+              },
+              "clutter": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["asset", "per_hectare"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "asset": {"type": "string", "x-asset": true},
+                    "per_hectare": {"type": "number", "description": "How many on 100 by 100 metres", "minimum": 0},
+                    "size": {
+                      "type": "array",
+                      "description": "Cells it takes up before turning. One cell if left out.",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                    },
+                    "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
+                    "turn": {
+                      "type": "string",
+                      "description": "any: a random angle. square: 0 or 90 degrees and their opposites. along: in line with the road.",
+                      "enum": ["any", "square", "along"]
+                    }
+                  }
+                }
+              },
+              "road_clutter": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["asset", "per_hectare"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "asset": {"type": "string", "x-asset": true},
+                    "per_hectare": {"type": "number", "description": "How many on 100 by 100 metres", "minimum": 0},
+                    "size": {
+                      "type": "array",
+                      "description": "Cells it takes up before turning. One cell if left out.",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                    },
+                    "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
+                    "turn": {
+                      "type": "string",
+                      "description": "any: a random angle. square: 0 or 90 degrees and their opposites. along: in line with the road.",
+                      "enum": ["any", "square", "along"]
+                    }
+                  }
+                }
+              },
+              "scenes": {
+                "type": "array",
+                "description": "Places that stand there and nowhere else",
+                "items": {"type": "string", "pattern": "^location(\\.[a-z0-9_]+){2}$"}
+              },
+              "pull": {"type": "number", "description": "How much more the infected are drawn there", "minimum": 0}
+            }
+          }
+        }
       }
     }
   }

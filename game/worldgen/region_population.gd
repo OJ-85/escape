@@ -39,7 +39,20 @@ func _init(plan: RegionPlan, random: RandomNumberGenerator) -> void:
 		var counts: PackedInt32Array = []
 		counts.resize(_pull.size())
 		_counts.append(counts)
+	_draw_to_condition(plan)
 	_away.resize(types.size())
+
+
+## More of them are where something has happened to a part of the region.
+func _draw_to_condition(plan: RegionPlan) -> void:
+	var rules: Dictionary = plan.condition_rules()
+	if rules.is_empty():
+		return
+	for index: int in _pull.size():
+		var middle: Vector2i = plan.def.block_area(Rect2i(_block(index), Vector2i.ONE)).get_center()
+		var off: Vector2 = Vector2(middle - (plan.condition["cell"] as Vector2i))
+		if off.length() < (plan.condition["radius"] as float):
+			_pull[index] *= rules.get("pull", 1.0) as float
 
 
 ## Fills an untouched region.
