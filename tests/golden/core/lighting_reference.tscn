@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3]
+
+[sub_resource type="Gradient" id="1"]
+colors = PackedColorArray(1, 0.9, 0.7, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="2"]
+gradient = SubResource("1")
+width = 512
+height = 512
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="OccluderPolygon2D" id="3"]
+polygon = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+
+[node name="LightingReference" type="Node2D"]
+
+[node name="Ambient" type="CanvasModulate" parent="."]
+color = Color(0.12, 0.13, 0.18, 1)
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.5, 0.5, 0.46, 1)
+polygon = PackedVector2Array(0, 0, 960, 0, 960, 540, 0, 540)
+
+[node name="Crate" type="Polygon2D" parent="."]
+position = Vector2(620, 220)
+color = Color(0.55, 0.35, 0.2, 1)
+polygon = PackedVector2Array(-40, -40, 40, -40, 40, 40, -40, 40)
+
+[node name="Occluder" type="LightOccluder2D" parent="Crate"]
+occluder = SubResource("3")
+
+[node name="Lamp" type="PointLight2D" parent="."]
+position = Vector2(420, 280)
+texture = SubResource("2")
+texture_scale = 1.6
+energy = 1.4
+shadow_enabled = true
