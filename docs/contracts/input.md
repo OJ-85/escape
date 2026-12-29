@@ -34,6 +34,7 @@ Read input only through these actions, never through keys or buttons. The test b
 | `inventory` | Backpack | Tab | Back |
 | `map` | Map. On a gamepad, a tab of the backpack. | M | - |
 | `journal` | Journal. On a gamepad, a tab of the backpack. | J | - |
+| `craft` | Crafting by hand. On a gamepad, a tab of the backpack. | C | - |
 | `pause` | Pause | Esc | Start |
 | `ui_tab_next` | Next tab in a menu | Page down | RB |
 | `ui_tab_previous` | Previous tab in a menu | Page up | LB |
