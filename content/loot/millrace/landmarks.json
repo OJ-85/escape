@@ -2,11 +2,12 @@
   {"id": "loot.millrace.depot_locker", "rolls": [
     {"item": "item.torch"},
     {"item": "item.battery"},
-    {"item": "item.bandage"},
+    {"item": "item.bandage", "min": 2, "max": 2},
     {"item": "item.pipe_wrench", "condition": [0.6, 0.8]}
   ]},
   {"id": "loot.millrace.fire_locker", "rolls": [
     {"item": "item.fire_axe", "condition": [0.45, 0.65]},
+    {"item": "item.wood", "min": 4, "max": 6},
     {"item": "item.first_aid_kit", "chance": 0.6},
     {"item": "item.padded_jacket", "chance": 0.4},
     {"item": "item.respirator", "chance": 0.35, "tier": "rare"}

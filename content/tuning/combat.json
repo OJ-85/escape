@@ -59,7 +59,7 @@
       "blunt": {"fracture": 0.004},
       "fall": {"fracture": 0.02}
     },
-    "bleeding": {"damage_per_second": 1.0, "tick_seconds": 1.0, "seconds": 45.0},
+    "bleeding": {"damage_per_second": 0.7, "tick_seconds": 1.0, "seconds": 30},
     "fracture": {"speed": 0.65}
   },
   "melee": {
@@ -133,7 +133,8 @@
     "item.flare_gun": "hammer"
   },
   "player": {"moveset": "unarmed"},
-  "hit_stop": {"time_scale": 0.05, "limit_seconds": 0.15},
+  "mercy": {"seconds": 0.7, "minimum": 8},
+  "hit_stop": {"time_scale": 0.05, "limit_seconds": 0.16, "fatal_scale": 1.8},
   "shake": {"per_damage": 0.012, "limit": 0.7, "seconds": 0.15},
   "dummy": {"health": 60, "reset_seconds": 2.0}
 }

@@ -145,3 +145,4 @@ Requests for visual effects. Anyone may emit them.
 | `effect_requested` | `id: StringName, at: Vector2, level: Layers.Level, params: Dictionary` |  |
 | `shake_requested` | `strength: float, seconds: float` | Strength from 0 to 1. |
 | `hit_stop_requested` | `seconds: float` |  |
+| `kick_requested` | `direction: Vector2, strength: float` | Pushes the view once in a direction. Strength from 0 to 1. |

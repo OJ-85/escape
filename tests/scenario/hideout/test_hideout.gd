@@ -176,6 +176,18 @@ func test_traps_only_stand_at_home_and_can_be_taken_back() -> void:
 	assert_eq(_inventory().count_of(&"item.trap_spikes"), left + 1)
 
 
+func test_from_the_street_a_door_is_opened_and_not_boarded_up() -> void:
+	Debug.execute("hideout claim")
+	Debug.execute("give wood 8")
+	var place: HideoutBarricade = _barricade_near(DOOR)
+	var inside: Vector2 = DOOR.direction_to(_home.global_position)
+	var interactable: Interactable = place.get_node("Interactable") as Interactable
+	bot.player.global_position = place.global_position - inside * Units.m(1.0)
+	assert_false(interactable.can_interact(bot.player), "outside")
+	bot.player.global_position = place.global_position + inside * Units.m(1.0)
+	assert_true(interactable.can_interact(bot.player), "inside")
+
+
 func test_sleep_is_refused_while_enemies_are_near() -> void:
 	var bed: HideoutBed = _find("HideoutBed") as HideoutBed
 	assert_eq(bed.problem(), &"hideout.bed.not_claimed")
@@ -193,8 +205,11 @@ func test_sleep_is_refused_while_enemies_are_near() -> void:
 	assert_eq(GameClock.hour(), hour, "no time has passed")
 	husk.free()
 	watch_signals(Events.hideout)
+	var health: HealthComponent = HealthComponent.of(bot.player)
+	health.apply_damage(DamageInfo.create(40.0, DamageInfo.BLUNT))
 	assert_true(await bot.use(bed))
 	assert_true(await bot.wait_until(func() -> bool: return not bed.is_sleeping, 10.0))
+	assert_eq(health.health, health.max_health, "nine hours of sleep heal")
 	assert_almost_eq(
 		GameClock.hour(), Content.tuning(&"hideout").number("sleep.evening_hour"), 0.01
 	)

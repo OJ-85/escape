@@ -9,6 +9,9 @@ signal player_visibility_changed(visibility: float)
 const CREATURE_GROUPS: Array[StringName] = [Groups.INFECTED, Groups.HUMAN]
 const MEASURED: StringName = &"_senses_measured"
 const SHOWN: StringName = &"_senses_shown"
+## Physics ticks after which the rays are cast again for a player who stands still, because
+## doors open and things move.
+const RECAST_TICKS: int = 6
 
 ## What the player sees. Other features may raise its night_vision.
 var field: SightField = SightField.new()
@@ -24,6 +27,9 @@ var _lighting: LightingSystem = null
 var _overlay: SightOverlay = SightOverlay.new()
 var _last_position: Vector2 = Vector2.INF
 var _next_sensor: int = 0
+## Where from, which way, how far and on which level the rays were last cast.
+var _last_cast: Array = []
+var _since_cast: int = 0
 var _was_presented: bool = false
 var _tuning: TuningTable = Content.tuning(&"senses")
 
@@ -147,7 +153,12 @@ func _look(player: Node2D) -> void:
 	_lighting.view_level = field.level
 	if not _lighting.presented:
 		return
-	field.cast(self)
+	var view: Array = [field.origin, field.facing, field.full_range, field.level]
+	_since_cast += 1
+	if view != _last_cast or _since_cast >= RECAST_TICKS:
+		field.cast(self)
+		_last_cast = view
+		_since_cast = 0
 	_overlay.show_field(field, _lighting.fog, _lighting.ambient(field.level))
 
 

@@ -17,6 +17,8 @@ const NINTENDO_NAMES: Array[String] = ["nintendo", "switch", "joy-con"]
 const MOUSE_THRESHOLD: float = 4.0
 
 var device: UiBindings.Device = UiBindings.Device.KEYBOARD
+## The gamepad used last, for vibration.
+var joy: int = 0
 
 var _family: StringName = XBOX
 
@@ -70,7 +72,8 @@ func use_keyboard() -> void:
 	_use(UiBindings.Device.KEYBOARD, _family)
 
 
-func use_gamepad(joy: int) -> void:
+func use_gamepad(from_joy: int) -> void:
+	joy = from_joy
 	_use(UiBindings.Device.GAMEPAD, family_of(Input.get_joy_name(joy)))
 
 

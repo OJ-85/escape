@@ -164,6 +164,7 @@ func _announce(def: WeaponDef, direction: Vector2, weapon: WeaponStack) -> void:
 		Events.fx.effect_requested.emit(def.effect, muzzle, level, {"direction": direction})
 	if def.shake > 0.0 and entity.is_in_group(Groups.PLAYER):
 		Events.fx.shake_requested.emit(def.shake, WeaponStack.tuning().number("shake_seconds"))
+		Events.fx.kick_requested.emit(-direction, def.shake)
 	var emitter: NoiseEmitter = NoiseEmitter.of(self)
 	if emitter != null and def.noise != &"":
 		# How quietly somebody walks does not make a gun any quieter.

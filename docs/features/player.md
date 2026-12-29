@@ -32,7 +32,7 @@ Attach nodes to the player with the `player` extension slot. On the player's roo
 | `camera.set_zoom_factor(source, factor)`, `clear_zoom_factor(source)` | above 1 is closer |
 | `gait_changed`, `dodged` | signals for animation and sound |
 
-Shake the camera with `Events.fx.shake_requested`. The strongest shake counts, and the setting `setting.accessibility.screen_shake` scales it. `Events.player.died` is emitted here.
+Shake the camera with `Events.fx.shake_requested`. The strongest shake counts, and the setting `setting.accessibility.screen_shake` scales it. `Events.fx.kick_requested` pushes the view once in a direction. `Events.player.died` is emitted here.
 
 The player is saved as `player`, with position and level. A player spawned while a saved state exists returns to the saved position, so call `place` after spawning for travel or respawning.
 

@@ -1,10 +1,15 @@
 class_name UiToasts
 extends VBoxContainer
 ## Short notifications in the top right corner. The same message twice counts up instead of
-## filling the screen. They also show over screens that pause the game.
+## filling the screen. They wait while a whole page covers the game, or they would shine through
+## its headings.
 
 const MARGIN: float = 40.0
 const GAP: int = 8
+## Pages that fill the screen.
+const PAGES: Array[StringName] = [
+	&"pause", &"journal", &"crafting", &"map", &"settings", &"escape_board"
+]
 
 
 ## One message on screen.
@@ -29,6 +34,7 @@ class Toast:
 
 
 var _tuning: TuningTable = Content.tuning(&"ui")
+var _open_pages: Array[StringName] = []
 
 
 func _ready() -> void:
@@ -41,9 +47,15 @@ func _ready() -> void:
 	offset_right = -MARGIN
 	offset_top = MARGIN
 	Events.ui.toast_requested.connect(_show)
+	Events.ui.screen_opened.connect(_on_screen_opened)
+	Events.ui.screen_closed.connect(_on_screen_closed)
+	Events.app.flow_changed.connect(_on_flow_changed)
 
 
 func _process(delta: float) -> void:
+	visible = _open_pages.is_empty()
+	if not visible:
+		return
 	var fade: float = _tuning.number("toasts.fade_per_second")
 	for toast: Toast in get_children():
 		toast.left -= delta
@@ -64,6 +76,21 @@ func _show(text_key: StringName, params: Dictionary) -> void:
 	var added: Toast = Toast.new(text)
 	added.left = _tuning.number("toasts.seconds")
 	add_child(added)
+
+
+func _on_screen_opened(screen: StringName) -> void:
+	if screen in PAGES:
+		_open_pages.append(screen)
+
+
+func _on_screen_closed(screen: StringName) -> void:
+	_open_pages.erase(screen)
+
+
+## Some pages go away together with the pause and do not say so.
+func _on_flow_changed(_from: StringName, _to: StringName) -> void:
+	if GameFlow.state == GameFlow.State.PLAYING:
+		_open_pages.clear()
 
 
 func _remove(toast: Node) -> void:

@@ -22,6 +22,7 @@ Place `CombatBody` before `MeleeAttacker` in the scene, because the attacker loo
 - **Block:** stops most of a melee hit from the front, at a price in stamina. Without enough stamina the guard breaks and the hit lands whole.
 - **Reach:** a swing hits everyone in its arc on its own height level, never through a wall or closed door. The door itself can be hit. Any attack gets this by using `WalledHitbox` instead of the core `Hitbox`; infected strikes do.
 - **Stagger:** hits add stagger points. At the body's `poise` it staggers: attacks stop and movement is 0.
+- **Mercy:** for `mercy.seconds` after a blow of an infected, the player shrugs off others that are no heavier, so a crowd cannot kill within a second. Acid, gas and bleeding go on.
 - **Limbs:** a limb hurtbox decides the limb. On a body with one plain hurtbox, `aim_limb` does. The player goes for the legs by attacking while crouched. Broken legs slow, broken arms halve damage.
 - **Wounds:** the chance is the damage taken times the value for its type. A blocked hit causes none. Bleeding ends with time, a fracture only with treatment.
 
@@ -50,7 +51,7 @@ Stamina recovery, dodging and `Events.player.died` belong to the player feature.
 | `bodies` | Material, weight, poise and limbs of each kind of body. A limb's `damage` is the share that reaches health. |
 | `limbs`, `wounds` | Effects of broken limbs and wounds |
 | `melee`, `block`, `movesets` | Timing, guard and the moves of each weapon |
-| `hit_stop`, `shake` | Weight of a hit on screen. Hit-stop can be turned off in the settings. |
+| `hit_stop`, `shake` | Weight of a hit on screen. A blow that kills multiplies both by `fatal_scale`. Hit-stop can be turned off in the settings. |
 | `player.moveset` | What the player starts with |
 
 The reference target has 60 health and falls to three light hits with the pipe.

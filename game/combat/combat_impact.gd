@@ -28,18 +28,27 @@ static func show(attacker: Node, target: Node, info: DamageInfo, hit_stop_second
 		effect, info.position, info.level, {"direction": info.direction, "type": info.type}
 	)
 	if _is_player(target) or _is_player(attacker):
-		Events.fx.hit_stop_requested.emit(hit_stop_seconds)
-		_shake(info.amount)
+		var weight: float = 1.0
+		if not blocked and _has_fallen(target):
+			weight = CombatDamage.tuning().number("hit_stop.fatal_scale")
+		Events.fx.hit_stop_requested.emit(hit_stop_seconds * weight)
+		_shake(info, weight)
 
 
 static func _is_player(node: Node) -> bool:
 	return Components.entity_of(node).is_in_group(Groups.PLAYER)
 
 
-static func _shake(damage: float) -> void:
+static func _has_fallen(target: Node) -> bool:
+	var health: HealthComponent = HealthComponent.of(target)
+	return health != null and health.is_dead()
+
+
+static func _shake(info: DamageInfo, weight: float) -> void:
 	var tuning: TuningTable = CombatDamage.tuning()
 	var strength: float = minf(
-		damage * tuning.number("shake.per_damage"), tuning.number("shake.limit")
+		info.amount * weight * tuning.number("shake.per_damage"), tuning.number("shake.limit")
 	)
 	if strength > 0.0:
 		Events.fx.shake_requested.emit(strength, tuning.number("shake.seconds"))
+		Events.fx.kick_requested.emit(info.direction, strength)
