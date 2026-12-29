@@ -69,7 +69,8 @@ static func _read_one(path: String) -> SaveFile:
 	# Bytes, because decoding damaged text would log an engine error for every bad byte.
 	var bytes: PackedByteArray = FileAccess.get_file_as_bytes(path)
 	var end: int = bytes.find(10)
-	if end < 0 or bytes[-1] != 10:
+	# The header's own line end cannot also be the last one: then the content is missing.
+	if end < 0 or end == bytes.size() - 1 or bytes[-1] != 10:
 		return null
 	var file: SaveFile = SaveFile.new()
 	var parsed: Variant = _parse(bytes.slice(0, end))
