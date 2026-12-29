@@ -152,7 +152,9 @@ func test_every_look_of_a_rig_is_drawn() -> void:
 			assert_gt(pictures.size(), 1, "%s has no other look" % original)
 			for picture: StringName in pictures:
 				assert_true(Assets.has(picture), String(picture))
-				assert_eq(Assets.pivot(picture), Assets.pivot(StringName(original)), String(picture))
+				assert_eq(
+					Assets.pivot(picture), Assets.pivot(StringName(original)), String(picture)
+				)
 
 
 func test_a_horde_is_made_of_different_people() -> void:
