@@ -1,0 +1,19 @@
+{
+  "scene": "res://game/crafting/sandbox/crafting.tscn",
+  "size": [
+    1920,
+    1080
+  ],
+  "frames": 20,
+  "params": {
+    "hour": 12,
+    "hand_work": [
+      "bandage",
+      "splint"
+    ],
+    "minutes": 2,
+    "commands": [
+      "senses off"
+    ]
+  }
+}

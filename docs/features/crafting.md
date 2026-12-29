@@ -1,6 +1,6 @@
 # Crafting
 
-Making things by hand, at a workbench and on a stove. Recipes are data, work takes in-game time, and blueprints teach what is not common knowledge.
+Making things by hand, at a workbench and on a stove. Recipes are data, work takes in-game time, and blueprints teach what is not common knowledge. Try it with `make run ARGS="--sandbox=crafting"`.
 
 ## Parts
 
@@ -9,6 +9,22 @@ Making things by hand, at a workbench and on a stove. Recipes are data, work tak
 | `RecipeDef` | A recipe from `content/recipes/`. Adding one means adding a line to a JSON file. |
 | `CraftingStation` | A queue, a tray and a tier: the player's hands, one workbench or one stove |
 | `CraftingSystem` | One per world. Owns every station, moves their work along with the clock, and knows which blueprints were read. Saved as the section `crafting`. |
+
+| `CraftingBench` | The workbench or stove that a map places. It only opens the screen of its station. |
+| `CraftingLayer`, `CraftingScreen` | The screen, for the hands on `craft` (C) or for a bench. It pauses the game. |
+| `CraftingPage` | Recipes, details and queue. Also a page of the pause menu, for gamepads. |
+| `CraftingHud` | What the hands are making, above the hotbar |
+
+## On a map
+
+| Legend type | Keys |
+| --- | --- |
+| `workbench` | `tier`: what it starts with, 1 if left out. Two cells wide with the marker in the middle. |
+| `stove` | none |
+
+In a location with a hideout they work once it is claimed. Elsewhere anybody can use them, but without power and without upgrades. They block the way, but the walkable area does not know it, so put them against a wall.
+
+A page for the workbench goes in the `workbench_panels` slot. Weapon repair is one.
 
 ## Rules
 
@@ -59,4 +75,10 @@ system.has_read(&"item.blueprint_electrics")
 
 ## Debug
 
-`recipes`, `learn <blueprint|all>`, `materials <recipe>` and `bench <1-4>`.
+`craft [workbench|stove]` opens the screen. `recipes`, `learn <blueprint|all>`, `materials <recipe>` and `bench <1-4>`.
+
+## Known gaps
+
+- Materials in the stash do not count. Carry them.
+- During sleep the clock moves an hour at a time, so a generator that runs dry can still finish that hour's work.
+- The numbers are first guesses, and nobody has played a run with them yet.

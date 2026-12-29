@@ -4,6 +4,11 @@
       "id": "crafting",
       "script": "res://game/crafting/crafting_system.gd",
       "order": 30
+    },
+    {
+      "id": "crafting_layer",
+      "script": "res://game/crafting/ui/crafting_layer.gd",
+      "order": 86
     }
   ]
 }

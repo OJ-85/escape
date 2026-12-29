@@ -1,0 +1,16 @@
+{
+  "scene": "res://game/crafting/sandbox/crafting.tscn",
+  "size": [
+    1920,
+    1080
+  ],
+  "frames": 20,
+  "params": {
+    "commands": [
+      "inventory clear",
+      "give cloth 1",
+      "give wood 3",
+      "craft"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/crafting/sandbox/crafting_sandbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://content/locations/_sandbox/workshop.tscn" id="3"]
+
+[node name="CraftingSandbox" instance=ExtResource("1")]
+script = ExtResource("2")
+clock_running = true
+kit = Dictionary[StringName, int]({
+&"item.cloth": 12,
+&"item.wood": 20,
+&"item.scrap": 20,
+&"item.tape": 6,
+&"item.blades": 3,
+&"item.electronics": 8,
+&"item.chemicals": 4,
+&"item.fuel": 2,
+&"item.bottle": 2,
+&"item.canned_food": 2,
+&"item.blueprint_electrics": 1
+})
+
+[node name="Workshop" parent="." instance=ExtResource("3")]
+position = Vector2(-320, -240)

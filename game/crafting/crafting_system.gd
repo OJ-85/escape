@@ -95,10 +95,7 @@ func recipes_for(station: CraftingStation) -> Array[RecipeDef]:
 		var recipe: RecipeDef = def as RecipeDef
 		if station.offers(recipe) and knows(recipe):
 			result.append(recipe)
-	result.sort_custom(
-		func(a: RecipeDef, b: RecipeDef) -> bool:
-			return a.tier < b.tier if a.tier != b.tier else String(a.id) < String(b.id)
-	)
+	result.sort_custom(_comes_before)
 	return result
 
 
@@ -140,6 +137,13 @@ func upgrade(station: CraftingStation, inventory: InventoryComponent) -> bool:
 	station.tier += 1
 	station.changed.emit()
 	return true
+
+
+## Work by hand first, then by tier.
+static func _comes_before(a: RecipeDef, b: RecipeDef) -> bool:
+	if a.station != b.station:
+		return a.station == CraftingStation.HAND
+	return a.tier < b.tier if a.tier != b.tier else String(a.id) < String(b.id)
 
 
 static func can_pay(costs: Dictionary[StringName, int], inventory: InventoryComponent) -> bool:

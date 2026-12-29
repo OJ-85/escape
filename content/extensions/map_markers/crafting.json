@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "workbench",
+      "scene": "res://game/crafting/crafting_bench.tscn",
+      "order": 10
+    },
+    {
+      "id": "stove",
+      "scene": "res://game/crafting/crafting_bench.tscn",
+      "order": 10
+    }
+  ]
+}

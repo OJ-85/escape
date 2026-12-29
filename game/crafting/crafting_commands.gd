@@ -6,6 +6,7 @@ func _init() -> void:
 	Debug.register(&"recipes", "recipes", "List every recipe ID", _recipes)
 	Debug.register(&"learn", "learn <blueprint|all>", "Read a blueprint", _learn)
 	Debug.register(&"materials", "materials <recipe>", "Give what a recipe needs", _materials)
+	Debug.register(&"craft", "craft [workbench|stove]", "Open the crafting screen", _craft)
 	Debug.register(&"bench", "bench <1-4>", "Set the tier of every loaded workbench", _bench)
 
 
@@ -32,6 +33,18 @@ func _materials(words: PackedStringArray) -> String:
 	for item: StringName in costs:
 		Debug.execute("give %s %d" % [item, costs[item]])
 	return "Gave the materials of %s" % id
+
+
+func _craft(words: PackedStringArray) -> String:
+	var system: CraftingSystem = CraftingSystem.current(Debug.get_tree())
+	if system == null:
+		return "There is no world"
+	var kind: StringName = StringName(words[0]) if not words.is_empty() else CraftingStation.HAND
+	for station: CraftingStation in system.all_stations():
+		if station.kind == kind:
+			CraftingLayer.current(Debug.get_tree()).open(station)
+			return "Opened %s" % station.id
+	return "There is no %s near" % kind
 
 
 func _bench(words: PackedStringArray) -> String:
