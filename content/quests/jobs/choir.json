@@ -31,9 +31,9 @@
     ]
   },
   {
-    "id": "quest.jobs.choir_quiet_orchard_farm",
-    "title_key": "jobs.choir_quiet_orchard_farm.title",
-    "summary_key": "jobs.choir_quiet_orchard_farm.summary",
+    "id": "quest.jobs.choir_quiet_assay_office",
+    "title_key": "jobs.choir_quiet_assay_office.title",
+    "summary_key": "jobs.choir_quiet_assay_office.summary",
     "faction": "faction.choir",
     "repeat_after_hours": 48,
     "on_complete": [
@@ -47,9 +47,9 @@
         "objectives": [
           {
             "id": "work",
-            "text_key": "jobs.choir_quiet_orchard_farm.work",
+            "text_key": "jobs.choir_quiet_assay_office.work",
             "type": "clear_out",
-            "location": "location.coldwater.orchard_farm",
+            "location": "location.coldwater.assay_office",
             "enemy": "enemy.sprinter",
             "count": 4
           }

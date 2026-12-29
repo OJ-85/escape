@@ -44,3 +44,179 @@ dens.brennock.subway,The platforms
 dens.brennock.subway.enter,Climb over the turnstiles
 dens.brennock.hospital,The morgue
 dens.brennock.hospital.enter,Climb down the lift shaft
+brennock.car_alarm.disarm,Take out the battery
+brennock.roost.alpha,The Alpha
+brennock.roost.young,Yearling
+brennock.roost.light,Switch on the floodlight
+brennock.roost.nest,Tear down the nest
+brennock.roost.hint,Its hide turns your blows. Make it land in the violet light.
+brennock.novak.look,"They count tins onto a shelf made of bus seats, and do not stop when you come closer."
+brennock.novak.first_1,Del Novak. I keep the shelf. Before that I kept the lost property.
+brennock.novak.first_2,"Nobody here owns much, so I write down who brought what. It keeps people kind."
+brennock.novak.sick,"Not with that cough. Go and see Priya first, then come back."
+brennock.novak.hub,"What have you got, and what do you need?"
+brennock.novak.trade,Show me the shelf.
+brennock.novak.ask_1,How many live here?
+brennock.novak.ask_1_1,Two hundred and eleven. It was two hundred and twelve on Sunday.
+brennock.novak.ask_1_2,I plan the food for two hundred and fifty. I like to be wrong that way round.
+brennock.novak.ask_2,What did people leave on the buses?
+brennock.novak.ask_2_1,"Umbrellas. Teeth. A cello, once. It still has a tag on it in the back."
+brennock.novak.ask_2_2,I keep thinking she will come in and ask for it.
+brennock.novak.bye,That is all for now.
+brennock.raman.look,"They finish a stitch before they look up. The patient is asleep, or pretends to be."
+brennock.raman.first_1,Priya Raman. I was in my third year at Saint Anselm. Now I am the hospital.
+brennock.raman.first_2,"If you cough, cough that way. If you were bitten, tell me now and not later."
+brennock.raman.hub,"Hurt, or helping?"
+brennock.raman.ask_1,What happened at Saint Anselm?
+brennock.raman.ask_1_1,They told us to lock the wards and wait for the Authority. We locked them.
+brennock.raman.ask_1_2,I had a key to the stairs. That is the only reason I am here.
+brennock.raman.ask_2,How do you live with the Drift?
+brennock.raman.ask_2_1,"Sleep, water, suppressant when there is some. And people who say your name."
+brennock.raman.ask_2_2,The last one works better than it should.
+brennock.raman.bye,I am fine. Thank you.
+brennock.pike.look,They lie under a bus with a lamp between their teeth and wave you closer with a spanner.
+brennock.pike.first_1,Walt Pike. Thirty-one years of these buses. They were rubbish then too.
+brennock.pike.first_2,"The lamps outside run off my generator. So if you like being alive, wipe your feet."
+brennock.pike.hub,Talk. I can hear you from under here.
+brennock.pike.ask_1,Does any of these buses still drive?
+brennock.pike.ask_1_1,"Nine does. I start her on Mondays, so she does not forget how."
+brennock.pike.ask_1_2,Where would we go? Give me a road and I will give you a bus.
+brennock.pike.ask_2,How long will the generator hold?
+brennock.pike.ask_2_1,"Longer than me, if people stop asking it for things."
+brennock.pike.ask_2_2,The lamps come first. Then the water. Then somebody's record player.
+brennock.pike.bye,I will leave you to it.
+brennock.alvarado.look,They sit on the railing with their legs over the drop and eat peaches from the tin.
+brennock.alvarado.first_1,"Bex Alvarado. I run messages. On top, never below."
+brennock.alvarado.first_2,I saw you come in. You land too hard. We can work on that.
+brennock.alvarado.hub,Heading up?
+brennock.alvarado.ask_1,Who built the catwalks?
+brennock.alvarado.ask_1_1,"Roofers, the first month. Then us. A door off its hinges is a bridge if you hurry."
+brennock.alvarado.ask_1_2,If it creaks it is good. It is the quiet ones that go.
+brennock.alvarado.ask_2,What do I do when a roof gives way?
+brennock.alvarado.ask_2_1,"Do not run on the grey, cracked patches. Crouch, or go around."
+brennock.alvarado.ask_2_2,"And if you hear it go, jump. Think later."
+brennock.alvarado.bye,See you up there.
+brennock.job_shelf.title,The empty shelf
+brennock.job_shelf.summary,Novak's shelf has to feed the terminal for the winter. It does not yet.
+brennock.job_shelf.do_1,Bring Novak tins of food
+brennock.job_shelf.topic,The shelf looks empty.
+brennock.job_shelf.ask_1,"It is. Eleven days, if nobody has a birthday."
+brennock.job_shelf.ask_2,Six tins of anything. I will not ask what the label says.
+brennock.job_shelf.yes,I will find some.
+brennock.job_shelf.no,Not now.
+brennock.job_shelf.done_1,Six. I will write you down as a friend of the house.
+brennock.job_shelf.done_2,Take these. They were left on the number four.
+brennock.job_hotel.title,Clean sheets
+brennock.job_hotel.summary,"The laundry under Hotel Calder is full of sheets, and of something that sleeps in them."
+brennock.job_hotel.do_1,Break the den below Hotel Calder
+brennock.job_hotel.back,Tell Novak that the laundry is clear
+brennock.job_hotel.topic,Is there anything you need from the hotel?
+brennock.job_hotel.ask_1,"Sheets. Four hundred beds, and all their linen went down to the laundry."
+brennock.job_hotel.ask_2,"So did the night shift. Something grew down there. Break it, and we can fetch the rest."
+brennock.job_hotel.yes,I will clear the laundry.
+brennock.job_hotel.no,That is a lot for a sheet.
+brennock.job.already,It is done already.
+brennock.job_hotel.done_1,Quiet down there? Really quiet? I will send four people with a cart.
+brennock.job_hotel.done_2,People sleep better on a sheet. It sounds small. It is not.
+brennock.job_ledger.title,Names and numbers
+brennock.job_ledger.summary,"Before the terminal, Novak sold places on a truck out. The book with the names is in the print works."
+brennock.job_ledger.do_1,Find Novak's book in the office of the print works
+brennock.job_ledger.back,Bring the book to Novak
+brennock.job_ledger.topic,You look like you lost something.
+brennock.job_ledger.ask_1,"A book. I ran a list once, for places on a truck out. I took money for it."
+brennock.job_ledger.ask_2,There was no truck. The book is in the office of the print works. I want it back.
+brennock.job_ledger.yes,I will get the book.
+brennock.job_ledger.no,That is yours to carry.
+brennock.job_ledger.done_1,That is it. Forty-one names. Some of them sleep in this hall. They do not know it was me.
+brennock.job_ledger.done_2,I could burn it. Or I could read it out tonight. What would you do?
+brennock.job_ledger.burn,Burn it. They need the shelf more.
+brennock.job_ledger.read,Read it out. They should know.
+brennock.job_ledger.burn_1,"Then it never was. Take these. They were paid for, one way or another."
+brennock.job_ledger.read_1,Yes. I thought you would say that. I think I sent you so that somebody would.
+brennock.job_morgue.title,The cold room
+brennock.job_morgue.summary,"Something grows in the morgue of Saint Anselm, and its air comes up through the vents."
+brennock.job_morgue.do_1,Break the den below Saint Anselm
+brennock.job_morgue.back,Tell Raman that the morgue is clear
+brennock.job_morgue.topic,What is wrong with the hospital?
+brennock.job_morgue.ask_1,The morgue. It was cold and dark and full. You can guess the rest.
+brennock.job_morgue.ask_2,The air comes up the lift shaft into my old wards. Break what is down there. Wear a mask.
+brennock.job_morgue.yes,I will go down there.
+brennock.job_morgue.no,Not without a better mask.
+brennock.job_morgue.done_1,"Then I can go back for the beds. And for some of the people, to do it properly."
+brennock.job_morgue.done_2,This was meant for the day you did not come back. Have it now.
+brennock.job_records.title,Third year
+brennock.job_records.summary,The blood groups of half the city are in a drawer at Saint Anselm.
+brennock.job_records.do_1,Take the donor cards from the office in Saint Anselm
+brennock.job_records.back,Bring the cards to Raman
+brennock.job_records.topic,Can I fetch something from the wards?
+brennock.job_records.ask_1,"Paper, believe it or not. The donor cards. Whose blood goes into whom."
+brennock.job_records.ask_2,"The office behind the emergency wing, in the drawers. I guess right most days. I hate most days."
+brennock.job_records.yes,I will bring the cards.
+brennock.job_records.no,Another day.
+brennock.job_records.done_1,"Harlan, O negative. He sits by the door and complains about the soup. Bless him."
+brennock.job_records.done_2,You just saved somebody. We do not know who yet.
+brennock.job_dressings.title,Clean hands
+brennock.job_dressings.summary,Raman boils the same bandages again and again. New ones would help.
+brennock.job_dressings.do_1,Bring Raman bandages
+brennock.job_dressings.do_2,Bring Raman a splint
+brennock.job_dressings.topic,Do you have enough bandages?
+brennock.job_dressings.ask_1,I have nine. I have boiled each of them nine times.
+brennock.job_dressings.ask_2,"Four new ones, and a splint for a boy who thought he was Bex."
+brennock.job_dressings.yes,I will find them.
+brennock.job_dressings.no,I need mine.
+brennock.job_dressings.done_1,White. Look at that. I had forgotten they come in white.
+brennock.job_dressings.done_2,"The boy says thank you. He says it from the railing, so he learned nothing."
+brennock.job_parts.title,Things that turn
+brennock.job_parts.summary,Pike's generator eats itself. It needs metal and wire.
+brennock.job_parts.do_1,Bring Pike scrap metal
+brennock.job_parts.do_2,Bring Pike electronics
+brennock.job_parts.topic,The generator sounds rough.
+brennock.job_parts.ask_1,It sounds like a generator that wants ten bits of scrap and four of anything with a wire in it.
+brennock.job_parts.ask_2,Do not bring me a toaster. Bring me what was in the toaster.
+brennock.job_parts.yes,I will see what I find.
+brennock.job_parts.no,It sounds fine to me.
+brennock.job_parts.done_1,"Hear that? No, you do not. That is the point."
+brennock.job_parts.done_2,I built this for the door. The door can wait.
+brennock.job_platforms.title,Last train
+brennock.job_platforms.summary,"The pumps for the terminal's water stand on the platforms of the subway, next to a den."
+brennock.job_platforms.do_1,Break the den in the subway
+brennock.job_platforms.back,Tell Pike that the platforms are clear
+brennock.job_platforms.topic,Where does your water come from?
+brennock.job_platforms.ask_1,"The subway. There is a pump at the end of the platform. It stopped, and so did the man I sent."
+brennock.job_platforms.ask_2,Clear out what lives down there and I will do the pump. His name was Otis.
+brennock.job_platforms.yes,I will clear the platforms.
+brennock.job_platforms.no,I am sorry about Otis.
+brennock.job_platforms.done_1,"Did you see him? No. No, do not tell me."
+brennock.job_platforms.done_2,There will be water by tonight. I will put his name on the pump.
+brennock.job_marks.title,The way on top
+brennock.job_marks.summary,White arrows show the runners the way across the roofs. Three are still missing.
+brennock.job_marks.do_1,Paint an arrow on the roof of Hotel Calder
+brennock.job_marks.do_2,Paint an arrow on the roof of the print works
+brennock.job_marks.do_3,Paint an arrow on the roof of Saint Anselm
+brennock.job_marks.back,Tell Alvarado that the way is marked
+brennock.job_marks.topic,How do your people find their way up there?
+brennock.job_marks.ask_1,White arrows. Follow the paint and you never touch the street.
+brennock.job_marks.ask_2,"Three roofs are still blank. The hotel, the print works, Saint Anselm. Here is a brush."
+brennock.job_marks.yes,Give me the brush.
+brennock.job_marks.no,I do not paint.
+brennock.job_marks.done_1,"I ran it this morning. Hotel to hospital in six minutes, and one of your arrows is crooked."
+brennock.job_marks.done_2,"I like that one best. Take the line, you have earned it."
+brennock.job_roost.title,The Roost
+brennock.job_roost.summary,A pack of Nightjars and their alpha nest on top of the parking deck. No runner comes home past them.
+brennock.job_roost.do_1,Kill the alpha of the Roost
+brennock.job_roost.back,Tell Alvarado that the Roost is broken
+brennock.job_roost.topic,Why does nobody run past the parking deck?
+brennock.job_roost.ask_1,"The Roost. A pack of Nightjars, and a big one that taught them. It took Sami and Lou."
+brennock.job_roost.ask_2,"It is not afraid of violet light, but it burns in it. There are four old floodlights up there."
+brennock.job_roost.ask_3,"Wait until it leaps, make it land in the light, and hit it while it is down."
+brennock.job_roost.yes,I will end it.
+brennock.job_roost.no,Not yet.
+brennock.job_roost.done_1,I heard it stop. The whole city heard it stop.
+brennock.job_roost.done_2,Sami had a gun for signals. He would want it used.
+brennock.novak.ask_burned,Do you think about the book?
+brennock.novak.ledger_burned,"The book is ash. I sleep worse, if you want to know."
+brennock.novak.ask_read,Do you think about the book?
+brennock.novak.ledger_read,Three of them left. The others helped me stack the tins. I did not expect that.
+brennock.use.records,Take the donor cards
+brennock.use.ledger,Take the book
+brennock.use.mark,Paint an arrow

@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/../.."
 stamp=".tools/artgen/.checked"
-state="$(find tools/artgen assets/generated/sprites assets/manifest/art.json docs/style/sheet.png \
+state="$(find tools/artgen assets/generated/sprites assets/manifest docs/style \
 	-type f -not -name '*.pyc' -print0 | sort -z | xargs -0 sha256sum | sha256sum)"
 
 if [[ -f "$stamp" && "$(<"$stamp")" == "$state" ]]; then

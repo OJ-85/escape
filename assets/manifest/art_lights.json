@@ -1,0 +1,8 @@
+[
+  {"id": "sprite.fx.light_cone", "type": "sprite", "path": "assets/generated/sprites/fx/light_cone.png", "size": [1024, 1024], "pivot": [512, 512], "origin": "generated", "licence": "project"},
+  {"id": "sprite.fx.light_round", "type": "sprite", "path": "assets/generated/sprites/fx/light_round.png", "size": [512, 512], "pivot": [256, 256], "origin": "generated", "licence": "project"},
+  {"id": "sprite.fx.particle_chip", "type": "sprite", "path": "assets/generated/sprites/fx/particle_chip.png", "size": [32, 32], "pivot": [16, 16], "origin": "generated", "licence": "project"},
+  {"id": "sprite.fx.particle_drop", "type": "sprite", "path": "assets/generated/sprites/fx/particle_drop.png", "size": [32, 32], "pivot": [16, 16], "origin": "generated", "licence": "project"},
+  {"id": "sprite.fx.particle_soft", "type": "sprite", "path": "assets/generated/sprites/fx/particle_soft.png", "size": [64, 64], "pivot": [32, 32], "origin": "generated", "licence": "project"},
+  {"id": "sprite.fx.particle_spark", "type": "sprite", "path": "assets/generated/sprites/fx/particle_spark.png", "size": [16, 64], "pivot": [8, 32], "origin": "generated", "licence": "project"}
+]

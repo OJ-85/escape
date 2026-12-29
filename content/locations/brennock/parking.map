@@ -30,7 +30,8 @@ u roost_light circuit=b
 v prop asset=sprite.world.car_sedan physics=low angle=90
 w roost_nest
 x prop asset=sprite.world.den_threads_thin angle=40
-y roost
+y roost deck=34x34
+! spawn enemy=enemy.roost_alpha state=dormant
 z prop asset=sprite.world.van physics=low
 A roost_light circuit=c
 B roost_light circuit=d
@@ -100,7 +101,7 @@ aEaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
 ,,,_ccccccccccccccccccccccccccccccccccsssr
 rssscccccccccccccccccccccccccwcccccccc_,,,
 rsssccccccccccccccccccccccxccccccccccc_,,,
-,,,_ccccccccccxcccccyccccccccccccccccc_,,,
+,,,_ccccccccccxcccccy!cccccccccccccccc_,,,
 ,,,_cccccccccccccccccccccccccccccccccc_,,,
 ,,,_cccccccccccccccccccccccccccccccccc_,,,
 ,,,_cccccccccccccccccccccccccccccccccc_,,,

@@ -37,6 +37,7 @@ var _buffer: float = 0.0
 var _swell: float = 0.0
 var _is_landing: bool = false
 var _until_rescue_check: float = 0.0
+var _since_move: float = INF
 
 
 static func of(node: Node) -> TraversalComponent:
@@ -66,6 +67,7 @@ func _physics_process(delta: float) -> void:
 	if current != null:
 		_advance(delta)
 		return
+	_since_move += delta
 	flow.step(delta, Units.to_metres(_player.velocity.length()))
 	_check_footing(delta)
 	_buffer = maxf(_buffer - delta, 0.0)
@@ -82,6 +84,11 @@ func _physics_process(delta: float) -> void:
 
 func is_moving() -> bool:
 	return current != null
+
+
+## How long ago the last move ended.
+func landed_seconds() -> float:
+	return _since_move
 
 
 ## What the traverse button would do now.
@@ -246,6 +253,7 @@ func _change_level() -> void:
 func _finish() -> void:
 	var move: TraversalMove = current
 	_release()
+	_since_move = 0.0
 	if move.kind not in [TraversalMove.CLIMB, TraversalMove.MANTLE, TraversalMove.ZIPLINE]:
 		# Runs on at the pace of the move, so that a chain never stutters.
 		var stick: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")

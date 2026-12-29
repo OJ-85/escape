@@ -1,0 +1,11 @@
+[
+  {"id": "sfx.brennock.car_alarm", "volume_db": -7.5, "pitch_spread": 0, "reach_m": 45},
+  {"id": "sfx.brennock.roof_groan", "volume_db": -3, "reach_m": 14},
+  {"id": "sfx.brennock.roof_falls", "volume_db": 0, "reach_m": 32},
+  {"id": "sfx.brennock.uv_on", "volume_db": -4, "reach_m": 16},
+  {"id": "sfx.infected.roost_alpha_call", "volume_db": -6.5, "reach_m": 30},
+  {"id": "sfx.infected.roost_alpha_special", "volume_db": -2, "reach_m": 30},
+  {"id": "sfx.infected.roost_alpha_land", "volume_db": 0, "reach_m": 30},
+  {"id": "sfx.infected.roost_alpha_daze", "volume_db": -0.6, "reach_m": 30},
+  {"id": "sfx.infected.roost_alpha_howl", "volume_db": -2.6, "reach_m": 60}
+]

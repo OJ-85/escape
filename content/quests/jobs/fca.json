@@ -31,9 +31,9 @@
     ]
   },
   {
-    "id": "quest.jobs.fca_clear_last_house",
-    "title_key": "jobs.fca_clear_last_house.title",
-    "summary_key": "jobs.fca_clear_last_house.summary",
+    "id": "quest.jobs.fca_clear_trench_line",
+    "title_key": "jobs.fca_clear_trench_line.title",
+    "summary_key": "jobs.fca_clear_trench_line.summary",
     "faction": "faction.fca",
     "repeat_after_hours": 48,
     "on_complete": [
@@ -47,9 +47,9 @@
         "objectives": [
           {
             "id": "work",
-            "text_key": "jobs.fca_clear_last_house.work",
+            "text_key": "jobs.fca_clear_trench_line.work",
             "type": "clear_out",
-            "location": "location.buffer.last_house",
+            "location": "location.buffer.trench_line",
             "enemy": "enemy.sprinter",
             "count": 4
           }

@@ -461,3 +461,99 @@ side.white_string_cloth.a_1,Three pieces of cloth. White is best. It need not be
 side.white_string_cloth.a_c1,Here.
 side.white_string_cloth.a_c2,I am still looking.
 side.white_string_cloth.b_1,"That will do. Take these two, I dug them up and I have no use for them. And tell people: safe on the left."
+side.last_edition.title,The last edition
+side.last_edition.summary,"The front page of the Courier is set and locked, except for the headline. The editor left three questions on a card."
+side.last_edition.ask,How many. Who fired. Where did the mayor go. The answers were in three different places.
+side.last_edition.ask_many,How many? Look in the hospital
+side.last_edition.ask_fired,Who fired? Look in Meridian Tower
+side.last_edition.ask_mayor,Where did the mayor go? Look in the Hotel Calder
+side.last_edition.print,"Three answers, one line of type, and a press that can be turned by hand."
+side.last_edition.print_printed,Set the headline at the print works
+side.last_edition_page.a_1,"A whole front page in lead, locked into its frame. There are photographs, there are columns, and at the top there is a gap as wide as a hand."
+side.last_edition_page.a_2,A card is clipped to the frame: 'HOLD FOR HEADLINE. How many? Who fired? Where is the mayor? Do not guess. We do not guess. Ruth.'
+side.last_edition_page.a_c1,Find out.
+side.last_edition_page.a_c2,Leave the gap.
+side.last_edition.page_use,Read the page
+side.last_edition_many.a_1,"A white board with a tally for each hour. Somebody ran out of board and went on along the wall, and round the corner, in the same neat fives."
+side.last_edition_many.a_c1,Count them.
+side.last_edition_many.a_c2,Later.
+side.last_edition.many_use,Read the ward board
+side.last_edition_fired.a_1,"Brass, by the window, all of one kind. From here one can see the whole of the bridge road, and every car on it with its doors open."
+side.last_edition_fired.a_2,"On the sill, scratched with a bayonet: 'we were told they were all infected'."
+side.last_edition_fired.a_c1,Take one of the cases.
+side.last_edition.fired_use,Look at the shell cases
+side.last_edition_mayor.a_1,"The mayor's suite, paid for until the end of the month. Under 'remarks' stands: 'Left by the kitchen at 4 a.m. with the family. Tipped well. Asked us not to alarm the other guests.'"
+side.last_edition_mayor.a_c1,Tear out the page.
+side.last_edition.mayor_use,Read the guest book
+side.last_edition_press.a_1,The letters are heavier than they look. There is room for one line.
+side.last_edition_press.a_c1,THEY KNEW AT 4 A.M.
+side.last_edition_press.a_c2,"9,214. WE COUNTED."
+side.last_edition_press.a_c3,KEEP TO THE ROOFS
+side.last_edition_press.b_1,You pull forty copies before your arms give out. By the evening some of them are gone from the doorstep.
+side.last_edition_press.c_1,"You pull forty copies. You read each one, and in each one it is still the same number."
+side.last_edition_press.d_1,"It is not news. But somebody will read it who has not yet looked up. Somebody has left a line on the doorstep, in return."
+side.last_edition.press_use,Set the headline
+side.chess.name,Voice behind the mast room
+side.chess.bark_1,...
+side.pigeon_chess.title,Check by pigeon
+side.pigeon_chess.summary,A pigeon sits in the loft with a paper on its leg. It says: knight to f6. Your move.
+side.pigeon_chess.answer,"There is a board beside the cage, with a game half played. The other player lives where the bird comes from: the mast of Channel 9."
+side.pigeon_chess.answer_met,Find the other player at the TV mast
+side.pigeon_chess.game,"Whoever kept the pigeons has not moved a piece for eleven days, and the other player does not know why."
+side.pigeon_chess.game_over,Decide the game at the loft
+side.pigeon_chess_bird.a_1,"It walks up and down in front of a chess board as if it were late. The paper on its leg says: 'Nf6. Your move, Mr. Abelard. Are you well?'"
+side.pigeon_chess_bird.a_2,"Mr. Abelard sits by the window in his coat. He was thinking about his move for a long time, by the look of him, and then he was not."
+side.pigeon_chess_bird.a_c1,Find the other player.
+side.pigeon_chess_bird.a_c2,Give the bird some crumbs and go.
+side.pigeon_chess.bird_use,Look at the pigeon
+side.pigeon_chess_player.a_1,"If you are from the Authority, I am a transmitter. If you are from Mr. Abelard, tell him that eleven days for one move is showing off."
+side.pigeon_chess_player.a_c1,He is dead. I am sorry.
+side.pigeon_chess_player.a_c2,He says that he is still thinking.
+side.pigeon_chess_player.dead_1,...
+side.pigeon_chess_player.dead_2,"Three hundred and six games. I never saw him, you know. Go back and lay his king down for me, would you? Or, if you play, do not."
+side.pigeon_chess_player.lie_1,"He is always still thinking. Tell him it is mate in four, whatever he does. No. Do not tell him. Let him find it."
+side.pigeon_chess.player_use,Knock at the mast room
+side.pigeon_chess_board.a_1,"You look at it for a while. It is mate in four, for the one in the mast."
+side.pigeon_chess_board.a_c1,"Lay the king down, and send the bird."
+side.pigeon_chess_board.a_c2,Move the rook. Sign it 'Abelard'.
+side.pigeon_chess_board.down_1,"The bird goes up over the roofs and turns once, to be sure. It does not come back, and you had not thought that it would."
+side.pigeon_chess_board.move_1,"Two days later, or so it seems, there will be an answer. The bird knows the way. It is not a bad move, either. Now it is mate in six."
+side.pigeon_chess.board_use,Sit down at the board
+side.driver.name,Ambulance driver
+side.driver.bark_1,...
+side.unit_nine.title,Unit Nine
+side.unit_nine.summary,"A voice on the ambulance channel asks for a clear bay, again and again. Unit Nine never reached the hospital."
+side.unit_nine.find,"Unit Nine is on Fourth Street, in the parking house. It has a patient aboard, and the driver will not leave."
+side.unit_nine.find_found,Find Unit Nine in the Fourth Street parking house
+side.unit_nine.fetch,The patient needs plasma. The hospital has a cold drawer on its own battery.
+side.unit_nine.fetch_plasma,Fetch plasma from the hospital
+side.unit_nine.bring,The driver has said 'stable' eleven times. Nothing in the back of the car has said anything.
+side.unit_nine.bring_done,Bring the plasma to Unit Nine
+side.unit_nine_radio.a_1,"Saint Anselm, Unit Nine. One patient, stable, request a bay. Saint Anselm, Unit Nine. ... Anybody."
+side.unit_nine_radio.a_c1,"Unit Nine, where are you?"
+side.unit_nine_radio.a_c2,Switch it off.
+side.unit_nine_radio.b_1,"Oh, thank God. Fourth Street, in the parking house, level one. The ramp is blocked. I cannot carry her alone and I will not leave her alone. Can you come?"
+side.unit_nine_radio.b_c1,I am coming.
+side.unit_nine_radio.b_c2,No.
+side.unit_nine.radio_use,Answer the radio
+side.unit_nine_car.a_1,"You came. All right. She is stable. She lost blood, but she is stable. I need plasma. There is a cold drawer in the hospital, in the emergency wing."
+side.unit_nine_car.a_c1,Let me look at her.
+side.unit_nine_car.a_c2,I will get it.
+side.unit_nine_car.b_1,"No. No, she is asleep. Only the plasma, please."
+side.unit_nine_car.b_2,"Something in the back moves against its straps, slowly, and then again at exactly the same pace."
+side.unit_nine_car.b_c1,I will get the plasma.
+side.unit_nine.car_use,Knock at the ambulance
+side.unit_nine_drawer.a_1,"Four bags, still cold. On the lid hangs a list of the units that were out on the last night. Eight are ticked. Under Nine somebody has written: 'keep the bay free'."
+side.unit_nine_drawer.a_c1,Take a bag.
+side.unit_nine_drawer.a_c2,"Take a bag, and tick off Unit Nine."
+side.unit_nine.drawer_use,Open the cold drawer
+side.unit_nine_back.a_1,"You have it. Good. Good. She is stable. ... You heard her, did you not? Before."
+side.unit_nine_back.a_c1,She is not asleep. You know that.
+side.unit_nine_back.a_c2,The hospital says that your bay is free.
+side.unit_nine_back.a_c3,Here is the plasma.
+side.unit_nine_back.truth_1,"I have known since the bridge. I only thought that, as long as I kept saying it..."
+side.unit_nine_back.truth_2,After a time the engine is switched off. You had not noticed that it was running.
+side.unit_nine_back.bay_1,"Free? ... Then we are only waiting for the ramp. That is all right. We can wait for a ramp. Take the kit from the side door, I have two."
+side.unit_nine_back.give_1,"Hold the bag up. Higher. There, do you see, she is reaching for it."
+side.unit_nine_back.give_2,You hold it for as long as you can. When you come out there is a scratch on your wrist that you do not remember.
+side.unit_nine.back_use,Speak to the driver

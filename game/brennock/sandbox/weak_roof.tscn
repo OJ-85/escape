@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/brennock/sandbox/place.gd" id="2"]
+
+[node name="BrennockPlace" instance=ExtResource("1")]
+script = ExtResource("2")
+place = "market_hall"
+start_type = &"weak_roof"
