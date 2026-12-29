@@ -1,0 +1,30 @@
+[
+  {
+    "id": "night_event.caller_knock",
+    "script": "res://game/infected/types/caller/caller_knock.gd",
+    "cost": 5,
+    "weight": 6,
+    "min_day": 8,
+    "needs_home": true,
+    "regions": [
+      "coldwater"
+    ],
+    "elsewhere_from_day": 26,
+    "from_hour": 23.2,
+    "to_hour": 4,
+    "params": {
+      "caller_share": 0.6,
+      "knocks": 6,
+      "every_seconds": 7,
+      "line_seconds": 4,
+      "patience_seconds": 60,
+      "stand_m": 1.0,
+      "listen_m": 1.7,
+      "gifts": [
+        "item.bandage",
+        "item.first_aid_kit",
+        "item.suppressant"
+      ]
+    }
+  }
+]
