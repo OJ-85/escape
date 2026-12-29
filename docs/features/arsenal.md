@@ -19,6 +19,10 @@ A unit test holds the balance: each tier does more damage per second than the on
 
 12 mods, four for guns only or as well. Besides the older factors a mod can have `stamina_scale`, `stagger_scale` and `magazine_scale`. A gun with a single round takes no larger magazine.
 
+## Perks and mutations
+
+60 perks, two for each of ten levels in three trees, and 9 mutations, three for each state. The 48 and 6 of this feature are in `content/perks/arsenal.json` and `content/mutations/`. How they work is in [progression.md](progression.md) and [viral.md](viral.md).
+
 ## Pictures
 
 `tools/artgen/artgen/generators/arsenal_*.py`. The icons are `icon.arsenal.<name>`.

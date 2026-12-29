@@ -28,6 +28,8 @@
         "viral_gain": {"type": "number", "minimum": 0, "description": "factor on what raises Viral Load"},
         "wound_chance": {"type": "number", "minimum": 0, "description": "factor"},
         "poise": {"type": "number", "minimum": 0, "description": "factor"},
+        "guard_arc": {"type": "number", "minimum": 0, "description": "factor on the width of the guard"},
+        "guard_break": {"type": "number", "minimum": 0, "description": "factor on the time off balance after a broken guard"},
         "arc": {"type": "number", "minimum": 0, "description": "factor on the width of a swing"},
         "finisher_damage": {"type": "number", "minimum": 0, "description": "factor"},
         "heavy_damage": {"type": "number", "minimum": 0, "description": "factor, charged blows too"},

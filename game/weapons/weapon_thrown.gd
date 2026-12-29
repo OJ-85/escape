@@ -18,14 +18,15 @@ var _picture: Sprite2D = null
 var _size: Vector2 = Vector2.ONE
 
 
-## Throws something from an entity to a place, as far as its range allows.
+## Throws something from an entity to a place, as far as its range allows. `reach` is a
+## factor on that range.
 static func launch(
-	what: ThrowableDef, thrower: Node2D, to: Vector2, from_team: StringName
+	what: ThrowableDef, thrower: Node2D, to: Vector2, from_team: StringName, reach: float = 1.0
 ) -> WeaponThrown:
 	var world: WorldRoot = WorldRoot.current(thrower.get_tree())
 	if world == null:
 		return null
-	var way: Vector2 = (to - thrower.global_position).limit_length(Units.m(what.range_m))
+	var way: Vector2 = (to - thrower.global_position).limit_length(Units.m(what.range_m * reach))
 	var level: Layers.Level = LevelBody.level_of(thrower)
 	var from: Vector2 = thrower.global_position
 	var thrown: WeaponThrown = WeaponThrown.new()

@@ -16,6 +16,8 @@ const FACTORS: Array[StringName] = [
 	&"wound_chance",
 	&"poise",
 	&"arc",
+	&"guard_arc",
+	&"guard_break",
 	&"finisher_damage",
 	&"heavy_damage",
 	&"gun_damage",

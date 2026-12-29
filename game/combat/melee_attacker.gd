@@ -31,6 +31,8 @@ var state: State = State.IDLE
 var moveset: MeleeMoveset = MeleeMoveset.tuned(&"unarmed")
 ## Body part to go for, such as &"legs". Empty means the torso.
 var aim_limb: StringName = &""
+## Factors on the numbers of the guard, by their key in combat.json. For perks.
+var guard_factors: Dictionary[String, float] = {}
 
 var _move: StringName = &""
 var _time_left: float = 0.0
@@ -300,7 +302,7 @@ func _number(key: String) -> float:
 
 
 func _block_number(key: String) -> float:
-	return CombatDamage.tuning().number("block." + key)
+	return CombatDamage.tuning().number("block." + key) * (guard_factors.get(key, 1.0) as float)
 
 
 func _set_state(next: State) -> void:

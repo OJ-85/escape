@@ -45,7 +45,15 @@ The infection in the player: where it comes from, what it gives and what it take
 
 Data in `content/mutations/`. A mutation names the state that offers it and adds effects to those of the state. The choice opens once nobody has hunted or hurt the player for 4 seconds, and can be held back until the next day. A mutation sleeps while the load is below its state and wakes when it returns.
 
-Only `attuned` has mutations so far: Long sense, Knitting flesh and Cold stride. Adding some with the state `kin` or `turning` makes those thresholds offer a choice too. Three fit side by side.
+Three fit side by side, so each of the three states offers three:
+
+| State | Mutations |
+| --- | --- |
+| `attuned` | Long sense, Knitting flesh, Cold stride |
+| `kin` | Shaded eyes (no glare), One of them (provoked infected forget sooner), Red hunger (health for each infected killed) |
+| `turning` | Ash skin (the sun does not burn), Pale carapace (the lost health returns), Rending hands (stronger blows) |
+
+Perks and gear can have the effects `sense_m`, `night_vision` and `viral_gain` too. They come in through `ViralLoad.extra_sources`.
 
 ## For other features
 

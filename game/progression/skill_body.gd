@@ -76,6 +76,9 @@ func refresh() -> void:
 	_set_poise()
 	CombatWounds.of(self).chance_scale = effect(&"wound_chance")
 	WeaponShooter.of(self).damage_scale = effect(&"gun_damage")
+	var guard: Dictionary[String, float] = MeleeAttacker.of(self).guard_factors
+	guard["arc_degrees"] = effect(&"guard_arc")
+	guard["break_stagger_seconds"] = effect(&"guard_break")
 	# Crouching scales the same number, so only the difference is written.
 	var noise: float = effect(&"noise")
 	NoiseEmitter.of(self).radius_scale *= noise / _noise

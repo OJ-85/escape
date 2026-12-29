@@ -118,14 +118,16 @@ func throw() -> void:
 	var target: Vector2 = aim_point()
 	_cooldown = _number("throw.seconds")
 	Services.audio.play_at(&"sfx.combat.swing", global_position, LevelBody.level_of(self))
-	WeaponThrown.launch(what, _player, target, _shooter.team)
+	WeaponThrown.launch(what, _player, target, _shooter.team, _number("throw.reach"))
 	_inventory.hotbar.take(_inventory.selected, 1)
 
 
 ## The place the player points at, within the range of what is thrown. A stick sets the distance
 ## by how far it is tilted.
 func aim_point() -> Vector2:
-	var reach: float = Units.m(throwable.range_m if throwable != null else 0.0)
+	var reach: float = Units.m(
+		throwable.range_m * _number("throw.reach") if throwable != null else 0.0
+	)
 	var nearest: float = Units.m(_number("throw.nearest_m"))
 	var aim: PlayerAim = _player.get_node_or_null(^"Aim") as PlayerAim
 	if aim != null and aim.mouse_used_last:

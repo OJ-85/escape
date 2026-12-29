@@ -32,10 +32,9 @@ const NUMBERS: Dictionary = {
 		"traversal.jump.long_max_gap_m": 1.2,
 		"traversal.drop.damage": 0.0,
 	},
-	"braced": {"combat.block.arc_degrees": 1.4, "combat.block.break_stagger_seconds": 0.5},
 	"easy_on_the_tools": {"weapons.wear.per_use": 0.75},
 	"steady_aim": {"weapons.aim.settle_seconds": 0.5, "weapons.aim.hasty_spread": 0.7},
-	"throwing_arm": {"weapons.throw.seconds": 0.5, "weapons.blast.edge_damage": 2.0},
+	"throwing_arm": {"weapons.throw.seconds": 0.5, "weapons.throw.reach": 1.4},
 	"keen_eye": {"loot.abundance": 1.15},
 	"quick_search": {"loot.search.pace": 0.6},
 	"haggler": {"trade.ask": 0.9, "trade.bid": 1.2},
@@ -61,6 +60,7 @@ const BODILY: Array[String] = [
 	"ghost",
 	"breakaway",
 	"finisher",
+	"braced",
 	"haymaker",
 	"deep_cuts",
 	"cornered",
@@ -263,6 +263,23 @@ func test_cornered_and_frenzy() -> void:
 	_health.health = 100.0
 	_kill_an_infected()
 	assert_almost_eq(_scale(), usual * 1.4, 0.001)
+
+
+func test_braced_blocks_from_the_side() -> void:
+	_melee.set_blocking(true)
+	_melee._physics_process(0.0)
+	assert_true(_melee.is_blocking())
+	var half: float = _number("combat.block.arc_degrees") / 2.0
+	var facing: Vector2 = Vector2.from_angle(_melee.global_rotation)
+	var blow: DamageInfo = DamageInfo.create(4.0, DamageInfo.BLUNT)
+	blow.direction = -facing.rotated(deg_to_rad(half * 1.2))
+	watch_signals(_melee)
+	_health.apply_damage(blow.copy())
+	assert_signal_not_emitted(_melee, "blocked")
+	_take("braced")
+	_health.apply_damage(blow.copy())
+	assert_signal_emitted(_melee, "blocked")
+	assert_almost_eq(_melee.guard_factors["break_stagger_seconds"], 0.5, 0.001)
 
 
 func test_wide_swing() -> void:
