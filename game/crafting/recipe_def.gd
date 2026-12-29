@@ -31,6 +31,21 @@ func costs() -> Dictionary[StringName, int]:
 	return result
 
 
+## What it takes most of. Of two alike, the cheaper one.
+func main_material() -> StringName:
+	var spent: Dictionary[StringName, int] = costs()
+	var main: StringName = &""
+	for each: StringName in spent:
+		var is_more: bool = main == &"" or spent[each] > spent[main]
+		if is_more or spent[each] == spent[main] and _value_of(each) < _value_of(main):
+			main = each
+	return main
+
+
+static func _value_of(material: StringName) -> float:
+	return (Content.items.get_def(material) as ItemDef).value
+
+
 func product() -> ItemStack:
 	return ItemStack.create(item, count)
 

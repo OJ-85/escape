@@ -24,7 +24,8 @@
                 "flag": "under.asked"
               }
             ],
-            "text_key": "under.survey.ask"
+            "text_key": "under.survey.ask",
+            "at": "location.coldwater.assay_office"
           }
         ]
       },
@@ -41,7 +42,8 @@
                 "flag": "under.sheet"
               }
             ],
-            "text_key": "under.survey.sheet"
+            "text_key": "under.survey.sheet",
+            "at": "location.coldwater.company_row"
           }
         ]
       },
@@ -57,7 +59,8 @@
                 "flag": "under.map"
               }
             ],
-            "text_key": "under.survey.back"
+            "text_key": "under.survey.back",
+            "at": "location.coldwater.assay_office"
           }
         ]
       }
@@ -88,7 +91,8 @@
                 "flag": "under.pike"
               }
             ],
-            "text_key": "under.charges.pike"
+            "text_key": "under.charges.pike",
+            "at": "location.buffer.culvert_camp"
           }
         ]
       },
@@ -104,7 +108,8 @@
                 "flag": "under.caps"
               }
             ],
-            "text_key": "under.charges.parts"
+            "text_key": "under.charges.parts",
+            "at": "location.buffer.culvert_camp"
           }
         ]
       },
@@ -121,7 +126,8 @@
                 "need": "charges"
               }
             ],
-            "text_key": "under.charges.pack"
+            "text_key": "under.charges.pack",
+            "at": "home"
           }
         ]
       }
@@ -153,7 +159,8 @@
                 "need": "mask"
               }
             ],
-            "text_key": "under.air.mask"
+            "text_key": "under.air.mask",
+            "at": "home"
           },
           {
             "id": "filters",
@@ -165,7 +172,8 @@
                 "need": "filters"
               }
             ],
-            "text_key": "under.air.filters"
+            "text_key": "under.air.filters",
+            "at": "home"
           }
         ]
       }
@@ -196,7 +204,8 @@
                 "den": "den.coldwater.mine"
               }
             ],
-            "text_key": "under.den.clear"
+            "text_key": "under.den.clear",
+            "at": "location.coldwater.mine"
           }
         ]
       }
@@ -231,7 +240,8 @@
             "type": "collect",
             "item": "item.fuel",
             "count": 2,
-            "text_key": "under.lamps.fuel"
+            "text_key": "under.lamps.fuel",
+            "at": "anywhere"
           }
         ]
       },
@@ -253,7 +263,8 @@
                 "flag": "under.lamps"
               }
             ],
-            "text_key": "under.lamps.dynamo"
+            "text_key": "under.lamps.dynamo",
+            "at": "location.coldwater.mine"
           }
         ]
       }

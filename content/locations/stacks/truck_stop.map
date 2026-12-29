@@ -50,6 +50,11 @@ Q prop asset=sprite.world.puddle
 R prop asset=sprite.world.rubble angle=310
 S link to=street kind=pipe
 T container kind=crate loot=loot.stacks.roof_cache
+U door lock=simple
+V tile asset=tile.world.concrete
+W room size=3x3 daylight=0.3
+X container kind=crate loot=loot.stacks.refinery_locker
+Y container kind=shelf loot=loot.common.garage
 
 @level street
 aaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -80,11 +85,11 @@ aaaaaaaaaaaaIIJIIaKaaaIIJIIaaaaaaaaaaaLaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaMaaaaaaE
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaIIIIIIIaaaaaaaa
-aaaaaaaaaaIIIIIaaaaaaaaaaaaIIINIIIaaaaaaaa
-aaaaaaaaaaIIOIIaaaaaaaaaaaaIIIIIIIaaaaaaaa
+aaaaddUddaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaadWVVdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaadVVVdaaaaaaaaaaaaaaaaaaIIIIIIIaaaaaaaa
+aaaadYVXdaIIIIIaaaaaaaaaaaaIIINIIIaaaaaaaa
+aaaadddddaIIOIIaaaaaaaaaaaaIIIIIIIaaaaaaaa
 aaaaaaaaaaIIIIIaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaPaaaaaaaaaaaaaaaaaaaaaaaaa

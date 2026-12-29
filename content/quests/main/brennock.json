@@ -14,14 +14,14 @@
         "id": "hall",
         "objectives": [
           {
-            "id": "there", "type": "reach", "text_key": "main.terminal.there",
+            "id": "there", "type": "reach", "text_key": "main.terminal.there", "at": "location.brennock.bus_terminal",
             "place": "brennock.terminal.hall", "radius_m": 8
           }
         ]
       },
       {
         "id": "meet",
-        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.terminal.osei", "npc": "npc.main.osei"}]
+        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.terminal.osei", "at": "location.brennock.bus_terminal", "npc": "npc.main.osei"}]
       }
     ]
   },
@@ -35,7 +35,7 @@
     "stages": [
       {
         "id": "way",
-        "objectives": [{"id": "tran", "type": "talk", "text_key": "main.rooftops.tran", "npc": "npc.main.tran"}]
+        "objectives": [{"id": "tran", "type": "talk", "text_key": "main.rooftops.tran", "at": "location.brennock.bus_terminal", "npc": "npc.main.tran"}]
       },
       {
         "id": "crash",
@@ -46,7 +46,7 @@
         ],
         "objectives": [
           {
-            "id": "recorder", "type": "interact", "text_key": "main.rooftops.recorder",
+            "id": "recorder", "type": "interact", "text_key": "main.rooftops.recorder", "at": "location.brennock.crash_tower",
             "place": "brennock.crash.recorder"
           }
         ]
@@ -63,11 +63,11 @@
     "stages": [
       {
         "id": "play",
-        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.date.wren", "npc": "npc.act1.wren"}]
+        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.date.wren", "at": "home", "npc": "npc.act1.wren"}]
       },
       {
         "id": "tell",
-        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.date.osei", "npc": "npc.main.osei"}]
+        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.date.osei", "at": "location.brennock.bus_terminal", "npc": "npc.main.osei"}]
       }
     ]
   },
@@ -81,14 +81,14 @@
       {
         "id": "ask",
         "objectives": [
-          {"id": "tran", "type": "talk", "text_key": "main.ways.tran", "npc": "npc.main.tran"},
-          {"id": "sayre", "type": "talk", "text_key": "main.ways.sayre", "npc": "npc.main.sayre"},
-          {"id": "board", "type": "open_board", "text_key": "main.ways.board", "optional": true}
+          {"id": "tran", "type": "talk", "text_key": "main.ways.tran", "at": "location.brennock.bus_terminal", "npc": "npc.main.tran"},
+          {"id": "sayre", "type": "talk", "text_key": "main.ways.sayre", "at": "location.brennock.bus_terminal", "npc": "npc.main.sayre"},
+          {"id": "board", "type": "open_board", "text_key": "main.ways.board", "at": "home", "optional": true}
         ]
       },
       {
         "id": "proof",
-        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.ways.osei", "npc": "npc.main.osei"}]
+        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.ways.osei", "at": "location.brennock.bus_terminal", "npc": "npc.main.osei"}]
       }
     ]
   },
@@ -106,7 +106,7 @@
         "id": "power",
         "objectives": [
           {
-            "id": "switch", "type": "interact", "text_key": "main.tunnel.switch",
+            "id": "switch", "type": "interact", "text_key": "main.tunnel.switch", "at": "location.brennock.freight_tunnel",
             "place": "brennock.tunnel.switch"
           }
         ]

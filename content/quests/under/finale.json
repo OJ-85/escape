@@ -20,7 +20,8 @@
           "type": "reach",
           "place": "coldwater.mine.gate",
           "radius_m": 6,
-          "text_key": "under.finale.gate"
+          "text_key": "under.finale.gate",
+          "at": "location.coldwater.mine"
         }
       ]
     },
@@ -36,7 +37,8 @@
               "step": "down"
             }
           ],
-          "text_key": "under.finale.down"
+          "text_key": "under.finale.down",
+          "at": "location.coldwater.mine"
         }
       ],
       "on_done": [
@@ -59,7 +61,8 @@
               "step": "fall_1"
             }
           ],
-          "text_key": "under.finale.first"
+          "text_key": "under.finale.first",
+          "at": "location.coldwater.mine"
         }
       ]
     },
@@ -75,7 +78,8 @@
               "step": "fall_2"
             }
           ],
-          "text_key": "under.finale.second"
+          "text_key": "under.finale.second",
+          "at": "location.coldwater.mine"
         }
       ]
     },
@@ -91,7 +95,8 @@
               "step": "fall_3"
             }
           ],
-          "text_key": "under.finale.third"
+          "text_key": "under.finale.third",
+          "at": "location.coldwater.mine"
         }
       ]
     },
@@ -107,7 +112,8 @@
               "step": "out"
             }
           ],
-          "text_key": "under.finale.run"
+          "text_key": "under.finale.run",
+          "at": "location.coldwater.mine"
         }
       ]
     }

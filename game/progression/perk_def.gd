@@ -21,6 +21,7 @@ const FACTORS: Array[StringName] = [
 	&"finisher_damage",
 	&"heavy_damage",
 	&"gun_damage",
+	&"crouch_visibility",
 ]
 
 var tree: StringName = &""

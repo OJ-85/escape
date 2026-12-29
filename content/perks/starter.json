@@ -8,7 +8,7 @@
   {"id": "perk.adrenaline", "tree": "force", "level": 4, "name_key": "progression.perk.adrenaline", "desc_key": "progression.perk.adrenaline.desc", "effects": {"kill_stamina": 25}},
   {"id": "perk.iron_guard", "tree": "force", "level": 4, "name_key": "progression.perk.iron_guard", "desc_key": "progression.perk.iron_guard.desc", "tuning": {"combat.block.stamina_per_damage": 0.6}},
   {"id": "perk.deep_pockets", "tree": "wits", "level": 1, "name_key": "progression.perk.deep_pockets", "desc_key": "progression.perk.deep_pockets.desc", "effects": {"backpack_rows": 1}},
-  {"id": "perk.steady_hands", "tree": "wits", "level": 1, "name_key": "progression.perk.steady_hands", "desc_key": "progression.perk.steady_hands.desc", "tuning": {"loot.lock.zone": 1.35, "loot.lock.steady_seconds_per_pin": 0.7}},
+  {"id": "perk.steady_hands", "tree": "wits", "level": 1, "name_key": "progression.perk.steady_hands", "desc_key": "progression.perk.steady_hands.desc", "tuning": {"loot.lock.zone": 1.35, "loot.lock.steady_seconds_per_pin": 0.7, "loot.lock.slips_per_pick": 2}},
   {"id": "perk.caretaker", "tree": "wits", "level": 4, "name_key": "progression.perk.caretaker", "desc_key": "progression.perk.caretaker.desc", "tuning": {"weapons.wear.worn_damage": 1.3, "weapons.wear.jam_chance": 0.5}},
   {"id": "perk.field_medic", "tree": "wits", "level": 4, "name_key": "progression.perk.field_medic", "desc_key": "progression.perk.field_medic.desc", "effects": {"healing": 0.35}}
 ]

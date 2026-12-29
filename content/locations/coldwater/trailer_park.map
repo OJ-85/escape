@@ -42,6 +42,7 @@ I prop asset=sprite.world.papers angle=110
 J spawn enemy=enemy.sprinter state=dormant
 K container kind=trash loot=loot.common.trash
 L container kind=crate loot=loot.common.night_cache
+M door lock=simple
 
 @level street
 aaaaaaaaaaaaaaaaaabbEbaaaaaaaaaaaaaaaaaaaa
@@ -53,7 +54,7 @@ aaa###=#######aaaabbbbaaaaaaaaaaaaaaaaaaaa
 aaa#hiiiiijii#aaaabbbbaaaaa###=#######aaaa
 aaa#iiikiiiii#aaaabbbbaaaaa#hiiiiilii#aaaa
 aaa#iiiimiiii+aaaabbbbaaaaa#iiiniiiii#aaoa
-aaa#piiiiqiii#aaaabbbbaaaaa+iiiimiiii#aaaa
+aaa#piiiiqiii#aaaabbbbaaaaaMiiiimiiii#aaaa
 aaa#######=###aaaabbbbaaaaa#iiiiiqiir#aaaa
 aaaaaaaaaaaaaaaaaabbbbaaaaa#######=###aaaa
 aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaa

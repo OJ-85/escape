@@ -11,7 +11,7 @@
         "id": "ask",
         "objectives": [
           {
-            "id": "lindqvist", "type": "talk", "text_key": "main.valley.lindqvist",
+            "id": "lindqvist", "type": "talk", "text_key": "main.valley.lindqvist", "at": "location.coldwater.assay_office",
             "npc": "npc.main.lindqvist"
           }
         ]
@@ -48,7 +48,7 @@
     "stages": [
       {
         "id": "hall",
-        "objectives": [{"id": "aurel", "type": "talk", "text_key": "main.choir.aurel", "npc": "npc.main.aurel"}]
+        "objectives": [{"id": "aurel", "type": "talk", "text_key": "main.choir.aurel", "at": "location.coldwater.choir_hall", "npc": "npc.main.aurel"}]
       }
     ]
   },
@@ -64,7 +64,7 @@
         "id": "talk",
         "objectives": [
           {
-            "id": "solvay", "type": "talk", "text_key": "main.doctor.solvay",
+            "id": "solvay", "type": "talk", "text_key": "main.doctor.solvay", "at": "location.coldwater.choir_hall",
             "npc": "npc.main.solvay"
           }
         ]
@@ -73,7 +73,7 @@
         "id": "notes",
         "objectives": [
           {
-            "id": "notes", "type": "interact", "text_key": "main.doctor.notes",
+            "id": "notes", "type": "interact", "text_key": "main.doctor.notes", "at": "location.coldwater.fire_tower",
             "place": "coldwater.solvay.notes"
           }
         ]
@@ -82,7 +82,7 @@
         "id": "tape", "on_done": [{"do": "give_item", "item": "item.evidence_tape", "count": 1}],
         "objectives": [
           {
-            "id": "solvay_back", "type": "talk", "text_key": "main.doctor.solvay_back",
+            "id": "solvay_back", "type": "talk", "text_key": "main.doctor.solvay_back", "at": "location.coldwater.choir_hall",
             "npc": "npc.main.solvay"
           }
         ]
@@ -99,13 +99,13 @@
     "stages": [
       {
         "id": "call",
-        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.road.wren", "npc": "npc.act1.wren"}]
+        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.road.wren", "at": "home", "npc": "npc.act1.wren"}]
       },
       {
         "id": "gate",
         "objectives": [
           {
-            "id": "gate", "type": "interact", "text_key": "main.road.gate",
+            "id": "gate", "type": "interact", "text_key": "main.road.gate", "at": "location.coldwater.logging_gate",
             "place": "coldwater.crossing.gate"
           }
         ]

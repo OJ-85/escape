@@ -22,7 +22,7 @@
       {
         "id": "dress",
         "objectives": [
-          {"id": "dress", "type": "meet", "text_key": "paper.finale.dress", "when": [{"if": "disguised"}]}
+          {"id": "dress", "type": "meet", "text_key": "paper.finale.dress", "at": "anywhere", "when": [{"if": "disguised"}]}
         ]
       },
       {
@@ -32,6 +32,7 @@
             "id": "gate",
             "type": "meet",
             "text_key": "paper.finale.gate",
+            "at": "location.buffer.checkpoint_9",
             "when": [{"if": "flag", "flag": "paper.papers_ok"}]
           }
         ]
@@ -43,6 +44,7 @@
             "id": "line",
             "type": "meet",
             "text_key": "paper.finale.line",
+            "at": "location.buffer.checkpoint_9",
             "when": [{"if": "flag", "flag": "paper.called"}]
           }
         ]
@@ -54,6 +56,7 @@
             "id": "blood",
             "type": "meet",
             "text_key": "paper.finale.blood",
+            "at": "location.buffer.checkpoint_9",
             "when": [{"if": "flag", "flag": "paper.tested"}]
           }
         ]
@@ -65,6 +68,7 @@
             "id": "out",
             "type": "reach",
             "text_key": "paper.finale.out",
+            "at": "location.buffer.checkpoint_9",
             "place": "buffer.checkpoint.gate",
             "radius_m": 2
           }

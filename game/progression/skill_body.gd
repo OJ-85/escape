@@ -6,7 +6,7 @@ extends Node
 const KEY: StringName = &"skill_body"
 const VISIBILITY: StringName = &"progression.skills"
 ## Effects that work like the infection does, so ViralLoad adds them to its own.
-const LIKE_INFECTION: Array[StringName] = [&"sense_m", &"night_vision", &"viral_gain"]
+const LIKE_INFECTION: Array[StringName] = [&"sense_m", &"night_vision", &"viral_gain", &"light_air"]
 
 ## Return more effects as a dictionary, by the names of perks. Call `refresh` after a change.
 var extra_sources: Array[Callable] = []
@@ -47,6 +47,7 @@ func _ready() -> void:
 	add_child(SkillBlows.new(self))
 	Events.combat.entity_died.connect(_on_died)
 	Events.items.used.connect(_on_used)
+	NightDirector.events().night_planned.connect(_on_night_planned)
 	if _system != null:
 		_system.perks_changed.connect(refresh)
 	refresh()
@@ -57,7 +58,11 @@ func _physics_process(delta: float) -> void:
 	# The senses are those of the current world, which changes when the player travels.
 	var senses: SensesSystem = SensesSystem.current(get_tree())
 	if senses != null:
-		senses.set_visibility_modifier(VISIBILITY, effect(&"visibility"))
+		var seen: float = effect(&"visibility")
+		var crouch: StealthCrouch = StealthCrouch.of(self)
+		if crouch != null and crouch.is_sneaking:
+			seen *= effect(&"crouch_visibility")
+		senses.set_visibility_modifier(VISIBILITY, seen)
 
 
 ## The strength of an effect from all perks and gear together. See PerkDef.FACTORS.
@@ -150,6 +155,13 @@ func _on_died(entity: Node, info: DamageInfo) -> void:
 	if SkillSources.is_foe(entity) and SkillSources.is_by_player(info):
 		MeterComponent.of(self, MeterComponent.STAMINA).value += effect(&"kill_stamina")
 		_health.heal(effect(&"kill_health"))
+
+
+## A home without much Heat is overlooked by the first wave of the night.
+func _on_night_planned(plan: NightPlan) -> void:
+	# Taken out rather than marked as over, because the clock of a sleeper stops at every wave.
+	if not plan.waves.is_empty() and plan.conditions.heat < effect(&"hidden_home"):
+		plan.waves.remove_at(0)
 
 
 func _on_used(entity: Node, stack: ItemStack) -> void:

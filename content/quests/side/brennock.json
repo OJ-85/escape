@@ -17,18 +17,21 @@
             "id": "many",
             "type": "meet",
             "text_key": "side.last_edition.ask_many",
+            "at": "location.brennock.hospital",
             "when": [{"if": "flag", "flag": "side.last_edition.many"}]
           },
           {
             "id": "fired",
             "type": "meet",
             "text_key": "side.last_edition.ask_fired",
+            "at": "location.brennock.crash_tower",
             "when": [{"if": "flag", "flag": "side.last_edition.fired"}]
           },
           {
             "id": "mayor",
             "type": "meet",
             "text_key": "side.last_edition.ask_mayor",
+            "at": "location.brennock.hotel",
             "when": [{"if": "flag", "flag": "side.last_edition.mayor"}]
           }
         ]
@@ -41,6 +44,7 @@
             "id": "printed",
             "type": "meet",
             "text_key": "side.last_edition.print_printed",
+            "at": "location.brennock.print_works",
             "when": [{"if": "flag", "flag": "side.last_edition.printed"}]
           }
         ]
@@ -65,6 +69,7 @@
             "id": "met",
             "type": "meet",
             "text_key": "side.pigeon_chess.answer_met",
+            "at": "location.brennock.tv_mast",
             "when": [{"if": "flag", "flag": "side.pigeon_chess.met"}]
           }
         ]
@@ -77,6 +82,7 @@
             "id": "over",
             "type": "meet",
             "text_key": "side.pigeon_chess.game_over",
+            "at": "location.brennock.cannery_loft",
             "when": [{"if": "flag", "flag": "side.pigeon_chess.over"}]
           }
         ]
@@ -101,6 +107,7 @@
             "id": "found",
             "type": "meet",
             "text_key": "side.unit_nine.find_found",
+            "at": "location.brennock.parking",
             "when": [{"if": "flag", "flag": "side.unit_nine.found"}]
           }
         ]
@@ -113,6 +120,7 @@
             "id": "plasma",
             "type": "meet",
             "text_key": "side.unit_nine.fetch_plasma",
+            "at": "location.brennock.hospital",
             "when": [{"if": "flag", "flag": "side.unit_nine.plasma"}]
           }
         ]
@@ -125,6 +133,7 @@
             "id": "done",
             "type": "meet",
             "text_key": "side.unit_nine.bring_done",
+            "at": "location.brennock.parking",
             "when": [{"if": "flag", "flag": "side.unit_nine.done"}]
           }
         ]

@@ -72,6 +72,9 @@ $ container kind=crate loot=loot.brennock.roof_cache
 * anchor line=yard
 ( tile asset=tile.world.concrete physics=low
 ) prop asset=sprite.world.car_sedan_cream physics=low
+? door lock=simple
+^ container kind=locker loot=loot.brennock.surgery
+< container kind=crate loot=loot.brennock.studio
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -81,14 +84,14 @@ aaa##=###=###=###=###=###=###=###=#####aaa
 aaa#cddddddefed#cgggggggggg#hgggiggggg#aaa
 aaa=ddddddddddd#ggggggggggg#gggggggjgk=aaa
 aaa#ddeledddddd#ggmngggmngg#ggmfmggggg#aaa
-aaa#ddddododddp#qgggggggggm#rggggggggg#aaa
+aaa#ddddododddp#qgggggggggm#<ggggggggg#aaa
 aaa#qdddddddddd#ggggggggggs#gggggggggg#aaa
 aaa=dddddddqddd#ggggtgogggm#gggggggggg=aaa
 aaa#ddeledddddd#ugmngggmngg#ggmfmvgggg#aaa
 aaa#ddddddddvdd#ggggggggggg#gggggggggg#aaa
 aaa#ddddddddddd#ggggggggggg#gggggggggg#aaa
-aaa#ddddddddddw#ggggggggxgg#ggggyggggg#aaa
-aaa##=###+#######=###+###=####=##+=####aaa
+aaa#dddddddddd^#ggggggggxgg#ggggyggggg#aaa
+aaa##=###?#######=###+###=####=##?=####aaa
 aaa#zABCBAAAD#aaaaaaaaaaaaaa#zFFFFFFFG#aaa
 aaa=HAAAAAAAA=aaaaaaaaaaaaaa=FFFFFFFFk=aaa
 aaa#AABlBAAAA#aaaaaaaaaaaaaa#IJFFFFFFF#aaa

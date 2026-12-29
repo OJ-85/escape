@@ -3,8 +3,8 @@
   {"id": "perk.tuck_and_roll", "tree": "agility", "level": 2, "name_key": "arsenal.perk.tuck_and_roll", "desc_key": "arsenal.perk.tuck_and_roll.desc", "tuning": {"traversal.drop.damage": 0.4, "traversal.drop.roll_stamina": 0.5}},
   {"id": "perk.sidestep", "tree": "agility", "level": 3, "name_key": "arsenal.perk.sidestep", "desc_key": "arsenal.perk.sidestep.desc", "tuning": {"player.dodge.stamina": 0.7}},
   {"id": "perk.hurdler", "tree": "agility", "level": 3, "name_key": "arsenal.perk.hurdler", "desc_key": "arsenal.perk.hurdler.desc", "tuning": {"traversal.vault.speed_mps": 1.4, "traversal.vault.min_seconds": 0.7, "traversal.mantle.seconds": 0.7}},
-  {"id": "perk.in_the_flow", "tree": "agility", "level": 5, "name_key": "arsenal.perk.in_the_flow", "desc_key": "arsenal.perk.in_the_flow.desc", "tuning": {"traversal.flow.window_seconds": 1.6}},
-  {"id": "perk.low_profile", "tree": "agility", "level": 5, "name_key": "arsenal.perk.low_profile", "desc_key": "arsenal.perk.low_profile.desc", "tuning": {"stealth.crouch.speed": 1.25}},
+  {"id": "perk.in_the_flow", "tree": "agility", "level": 5, "name_key": "arsenal.perk.in_the_flow", "desc_key": "arsenal.perk.in_the_flow.desc", "tuning": {"traversal.flow.window_seconds": 1.6, "traversal.flow.stamina_cut_per_tier": 2}},
+  {"id": "perk.low_profile", "tree": "agility", "level": 5, "name_key": "arsenal.perk.low_profile", "desc_key": "arsenal.perk.low_profile.desc", "tuning": {"stealth.crouch.speed": 1.4}, "effects": {"crouch_visibility": 0.8}},
   {"id": "perk.free_climber", "tree": "agility", "level": 6, "name_key": "arsenal.perk.free_climber", "desc_key": "arsenal.perk.free_climber.desc", "tuning": {"traversal.climb.seconds": 0.6, "traversal.mantle.stamina": 0.6, "traversal.jump.stamina": 0.6}},
   {"id": "perk.catch_your_breath", "tree": "agility", "level": 6, "name_key": "arsenal.perk.catch_your_breath", "desc_key": "arsenal.perk.catch_your_breath.desc", "tuning": {"player.stamina.regen_delay_seconds": 0.5}},
   {"id": "perk.deep_lungs", "tree": "agility", "level": 7, "name_key": "arsenal.perk.deep_lungs", "desc_key": "arsenal.perk.deep_lungs.desc", "effects": {"stamina_max": 25}},
@@ -34,7 +34,7 @@
   {"id": "perk.keen_eye", "tree": "wits", "level": 2, "name_key": "arsenal.perk.keen_eye", "desc_key": "arsenal.perk.keen_eye.desc", "tuning": {"loot.abundance": 1.15}},
   {"id": "perk.quick_search", "tree": "wits", "level": 2, "name_key": "arsenal.perk.quick_search", "desc_key": "arsenal.perk.quick_search.desc", "tuning": {"loot.search.pace": 0.6}},
   {"id": "perk.haggler", "tree": "wits", "level": 3, "name_key": "arsenal.perk.haggler", "desc_key": "arsenal.perk.haggler.desc", "tuning": {"trade.ask": 0.9, "trade.bid": 1.2}},
-  {"id": "perk.locksmith", "tree": "wits", "level": 3, "name_key": "arsenal.perk.locksmith", "desc_key": "arsenal.perk.locksmith.desc", "tuning": {"loot.lock.slips_per_pick": 2}},
+  {"id": "perk.trapper", "tree": "wits", "level": 3, "name_key": "arsenal.perk.trapper", "desc_key": "arsenal.perk.trapper.desc", "tuning": {"hideout.trap.damage": 1.5}},
   {"id": "perk.night_eyes", "tree": "wits", "level": 5, "name_key": "arsenal.perk.night_eyes", "desc_key": "arsenal.perk.night_eyes.desc", "effects": {"night_vision": 0.2}},
   {"id": "perk.lookout", "tree": "wits", "level": 5, "name_key": "arsenal.perk.lookout", "desc_key": "arsenal.perk.lookout.desc", "tuning": {"senses.sight.range_m": 1.2}},
   {"id": "perk.grey_man", "tree": "wits", "level": 6, "name_key": "arsenal.perk.grey_man", "desc_key": "arsenal.perk.grey_man.desc", "effects": {"visibility": 0.8}},
@@ -42,9 +42,9 @@
   {"id": "perk.mechanic", "tree": "wits", "level": 7, "name_key": "arsenal.perk.mechanic", "desc_key": "arsenal.perk.mechanic.desc", "tuning": {"hideout.generator.idle_l_per_hour": 0.7, "hideout.generator.l_per_kwh": 0.7}},
   {"id": "perk.carpenter", "tree": "wits", "level": 7, "name_key": "arsenal.perk.carpenter", "desc_key": "arsenal.perk.carpenter.desc", "tuning": {"hideout.barricade.cost": 0.5, "hideout.barricade.returned": 0.34, "hideout.barricade.repair_health": 2}},
   {"id": "perk.hardened_blood", "tree": "wits", "level": 8, "name_key": "arsenal.perk.hardened_blood", "desc_key": "arsenal.perk.hardened_blood.desc", "effects": {"viral_gain": 0.75}},
-  {"id": "perk.clean_air", "tree": "wits", "level": 8, "name_key": "arsenal.perk.clean_air", "desc_key": "arsenal.perk.clean_air.desc", "tuning": {"viral.air.filter_seconds": 1.6}},
+  {"id": "perk.clean_air", "tree": "wits", "level": 8, "name_key": "arsenal.perk.clean_air", "desc_key": "arsenal.perk.clean_air.desc", "tuning": {"viral.air.filter_seconds": 1.6}, "effects": {"light_air": 0.25}},
   {"id": "perk.death_from_above", "tree": "wits", "level": 9, "name_key": "arsenal.perk.death_from_above", "desc_key": "arsenal.perk.death_from_above.desc", "tuning": {"stealth.drop.damage": 1.6, "stealth.drop.reach_m": 1.3}},
-  {"id": "perk.workhorse", "tree": "wits", "level": 9, "name_key": "arsenal.perk.workhorse", "desc_key": "arsenal.perk.workhorse.desc", "tuning": {"crafting.work_speed": 1.5}},
+  {"id": "perk.workhorse", "tree": "wits", "level": 9, "name_key": "arsenal.perk.workhorse", "desc_key": "arsenal.perk.workhorse.desc", "tuning": {"crafting.work_speed": 1.5}, "effects": {"salvage": 1}},
   {"id": "perk.sixth_sense", "tree": "wits", "level": 10, "name_key": "arsenal.perk.sixth_sense", "desc_key": "arsenal.perk.sixth_sense.desc", "effects": {"sense_m": 6}},
-  {"id": "perk.quiet_house", "tree": "wits", "level": 10, "name_key": "arsenal.perk.quiet_house", "desc_key": "arsenal.perk.quiet_house.desc", "tuning": {"hideout.heat.noise_factor": 0.5, "hideout.heat.per_kill": 0.5}}
+  {"id": "perk.quiet_house", "tree": "wits", "level": 10, "name_key": "arsenal.perk.quiet_house", "desc_key": "arsenal.perk.quiet_house.desc", "tuning": {"hideout.heat.noise_factor": 0.5, "hideout.heat.per_kill": 0.5}, "effects": {"hidden_home": 30}}
 ]

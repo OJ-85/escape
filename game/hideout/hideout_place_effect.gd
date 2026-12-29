@@ -27,9 +27,6 @@ func apply(user: Node, _amount: float) -> void:
 	)
 	if fitting is HideoutLamp:
 		(fitting as HideoutLamp).switch(true)
-	elif fitting.def.load_w > 0.0:
-		if not fitting.home().power.connect_load(fitting.load_id(), fitting.def.load_w):
-			Events.ui.toast_requested.emit(&"hideout.power.overload", {})
 
 
 func _spot(body: Node2D) -> Vector2:

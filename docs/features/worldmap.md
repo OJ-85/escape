@@ -7,6 +7,8 @@ A folded road map of the region the player is in. Roads and landmarks are printe
 - **M** unfolds the map and pauses the game. A gamepad has no free button for it, so it is also a tab of the pause menu.
 - Walking uncovers what is near. A roof uncovers much more, a cellar almost nothing.
 - Landmarks have printed names from the start, and are underlined after a visit. Other places get a handwritten name after a visit. Overgrown roads are crossed out once seen.
+- The places that the running quests lead to are circled in pencil, with a double line for the quest that is followed, and get their name. If the place is in another region, the crossing on the way there is circled. The circle is around the whole place, so the player still has to search it.
+- Claimed hideouts have a house, and dens that were entered a warning sign, crossed out once cleared.
 - Arrows show the crossings to other regions. A closed one says so once the player has been there.
 - **Notes:** a mark (danger, supplies, locked, safe spot, look into it) and up to 28 letters. A gamepad can set marks but not type. Choosing a note again changes or removes it.
 - Places without a region, such as the first playable map, have no map. M says so.
@@ -21,6 +23,7 @@ A folded road map of the region the player is in. Roads and landmarks are printe
 | `WorldMapScreen`, `WorldMapNotePanel` | The unfolded map, and the panel to write a note |
 | `WorldMapTab` | The tab in the pause menu |
 | `WorldMapView` | A window onto the map that can be moved and zoomed. Draws names, notes and the player. |
+| `WorldMapGoals` | Finds what to mark: goals of quests, homes and dens |
 | `WorldMapSheet` | The paper, the printed roads and what has been explored |
 
 ## For other features
