@@ -81,6 +81,7 @@ $ prop asset=sprite.world.bed physics=low angle=90
 { container kind=crate loot=loot.brennock.roof_cache
 } container kind=crate loot=loot.common.night_cache
 | prop asset=sprite.world.roof_vent physics=low
+Λ marker id=brennock.mark.hotel use=brennock.use.mark hold=2
 
 @level street
 aaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -145,7 +146,7 @@ aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 ,,,_.................................._,,,
 ,,,_.................................._,,,
 ,,,_.................................._,,,
-,,,_.................................._,,,
+,,,_................Λ................._,,,
 ,,,_.................................._,,,
 ,,,_.................................._,,,
 ,,,_........}........................._,,,
