@@ -1,0 +1,13 @@
+{"entries": [
+  {"id": "any", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"of": "conditions"}}},
+  {"id": "flag", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"flag": "flag"}}},
+  {"id": "quest", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"quest": "ref:quests", "state": "one_of:locked|available|active|completed|failed"}}},
+  {"id": "stage", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"quest": "ref:quests", "stage": "stage"}}},
+  {"id": "objective", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"quest": "ref:quests", "objective": "objective"}}},
+  {"id": "reputation", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"faction": "ref:factions", "min": "number?", "max": "number?"}}},
+  {"id": "standing", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"faction": "ref:factions", "at_least": "one_of:hostile|cold|neutral|trusted|allied"}}},
+  {"id": "item", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"item": "ref:items", "count": "number?"}}},
+  {"id": "day", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"min": "number?", "max": "number?"}}},
+  {"id": "phase", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"phase": "one_of:dawn|day|dusk|night"}}},
+  {"id": "viral_load", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"min": "number?", "max": "number?"}}}
+]}

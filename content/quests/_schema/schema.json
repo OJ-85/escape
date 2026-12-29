@@ -1,0 +1,243 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title_key",
+    "summary_key",
+    "stages"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "title_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "summary_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "faction": {
+      "type": "string",
+      "x-ref": "factions",
+      "description": "Whose job this is, for the journal."
+    },
+    "hidden": {
+      "type": "boolean",
+      "description": "Runs without messages and is not in the journal."
+    },
+    "auto_start": {
+      "type": "boolean",
+      "description": "Starts by itself as soon as `requires` is met."
+    },
+    "requires": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "if"
+        ],
+        "properties": {
+          "if": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "fail_when": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "if"
+        ],
+        "properties": {
+          "if": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "on_start": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "do"
+        ],
+        "properties": {
+          "do": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "on_complete": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "do"
+        ],
+        "properties": {
+          "do": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "on_fail": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "do"
+        ],
+        "properties": {
+          "do": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "limit_hours": {
+      "type": "number",
+      "minimum": 1,
+      "description": "In-game hours until it fails."
+    },
+    "repeat_after_hours": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Can be taken again this long after it ended."
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "objectives"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "text_key": {
+            "type": "string",
+            "x-text": true,
+            "description": "What the journal says while this stage runs."
+          },
+          "need": {
+            "type": "string",
+            "enum": [
+              "all",
+              "any"
+            ],
+            "description": "How many of the objectives that are not optional."
+          },
+          "on_done": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "do"
+              ],
+              "properties": {
+                "do": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "next": {
+            "type": "array",
+            "description": "Where to go, the first whose conditions are met. Without it, the stage below, or the end.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "to"
+              ],
+              "properties": {
+                "to": {
+                  "type": "string"
+                },
+                "when": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "if"
+                    ],
+                    "properties": {
+                      "if": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "objectives": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "type",
+                "text_key"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9_]+$"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "text_key": {
+                  "type": "string",
+                  "x-text": true
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "optional": {
+                  "type": "boolean"
+                },
+                "on_done": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "do"
+                    ],
+                    "properties": {
+                      "do": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
