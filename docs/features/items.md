@@ -44,7 +44,7 @@ inventory.spend(&"item.scrap", 5)         # all or nothing
 
 An item is used up only when at least one effect would do something. Effects are `ItemEffect` scripts in the `item_effects` extension slot. `heal`, `stamina` and `viral_load` are here; `stop_bleeding` and `mend_fracture` come from combat.
 
-A key is an item of the category `quest` in `content/items/keys.json`. `ItemKeys` opens a door for whoever carries the item named in the door's `key`. The key is kept. A lockpick opens `lock=simple` and is spent.
+A key is an item of the category `quest` in `content/items/keys.json`. `ItemKeys` opens a door for whoever carries the item named in the door's `key`. The key is kept. Lockpicks are in [loot.md](loot.md).
 
 ## Controls
 

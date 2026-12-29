@@ -1,0 +1,122 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "npc",
+    "stock"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "npc": {
+      "type": "string",
+      "x-ref": "npcs",
+      "description": "Who trades. Their faction sets the prices."
+    },
+    "restock_hours": {
+      "type": "number",
+      "minimum": 1,
+      "description": "In-game hours between deliveries. The usual, when left out."
+    },
+    "wants": {
+      "type": "array",
+      "description": "What they pay more or less for. The first that fits an item counts.",
+      "items": {
+        "type": "object",
+        "required": [
+          "factor"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "string",
+            "x-ref": "items"
+          },
+          "category": {
+            "type": "string"
+          },
+          "tag": {
+            "type": "string"
+          },
+          "factor": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1.5,
+            "description": "0 when they do not take it."
+          }
+        }
+      }
+    },
+    "stock": {
+      "type": "array",
+      "minItems": 1,
+      "description": "What a delivery may hold, drawn like loot.",
+      "items": {
+        "type": "object",
+        "required": [
+          "item"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "string",
+            "x-ref": "items"
+          },
+          "chance": {
+            "type": "number",
+            "description": "From 0 to 1, before scarcity. Always, when left out.",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "min": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "condition": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "For weapons: least and most condition, from 0 to 1. As new, when left out."
+          },
+          "loaded": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "For guns: least and most rounds in it. Empty, when left out."
+          },
+          "standing": {
+            "type": "string",
+            "enum": [
+              "cold",
+              "neutral",
+              "trusted",
+              "allied"
+            ],
+            "description": "Only brought along for a player whom the faction likes this much, or more."
+          }
+        }
+      }
+    }
+  }
+}

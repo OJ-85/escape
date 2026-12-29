@@ -33,6 +33,17 @@ The first search takes a few seconds and makes noise at intervals, louder for me
 
 `LootContainer.create(table, kind, save_id)` makes one without a map.
 
+## Lockpicking
+
+A lockpick works on doors with `lock=simple`, for a player without the key. Try it with `make run ARGS="--sandbox=loot/picking"`.
+
+- Using the door starts it. A pointer sweeps along a track, and `interact` stops it. Inside the zone the pin sets. Each pin is faster and narrower than the one before.
+- A slip is heard further away than a pin that sets. After a few slips the lockpick breaks, and the next one takes over with the pins still set. A lock picked cleanly costs nothing.
+- The world goes on. Being hurt, walking away or running out of lockpicks ends it, and the pins fall back.
+- **Without the timing:** the setting `setting.accessibility.lock_timing` turns the pointer off. The lock then opens after a while and costs one lockpick.
+
+`LockAttempt` holds the rules, `LockpickSystem` joins them to the door and the input, and `LockpickView` draws them. Containers cannot be locked, because the map format has no key for it.
+
 ## Tuning
 
 `content/tuning/loot.json`
@@ -44,6 +55,11 @@ The first search takes a few seconds and makes noise at intervals, louder for me
 | `tier_loss.<tier>` | how much of the scarcity a tier feels |
 | `search.seconds`, `search.kinds` | time to search, and what differs by kind. `loud` uses the louder noise. |
 | `search.reopen_seconds`, `search.noise_every_seconds` | opening it again, and time between noises |
+| `lock.pins`, `lock.zone`, `lock.sweep_seconds` | number of pins, width of the first zone as a share of the track, and time from one end to the other |
+| `lock.zone_narrower_per_pin`, `lock.sweep_faster_per_pin` | how each pin gets harder |
+| `lock.slips_per_pick` | slips until a lockpick breaks |
+| `lock.steady_seconds_per_pin` | time for each pin without the timing |
+| `lock.leave_m` | how far the player may move before it ends |
 
 The noises are in `content/noise/loot.json`.
 
