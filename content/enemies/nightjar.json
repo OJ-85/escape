@@ -1,7 +1,7 @@
 [
   {
     "id": "enemy.nightjar",
-    "tags": ["hunter", "climbs", "avoids_uv"],
+    "tags": ["hunter", "avoids_uv"],
     "name_key": "director.nightjar.name",
     "scene": "res://game/infected/infected.tscn",
     "team": "infected",

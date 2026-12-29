@@ -133,15 +133,23 @@ func _hunt() -> void:
 		return
 	var is_ready: bool = NightjarPack.now() >= _strikes_after and pack.may_strike(body)
 	if not is_ready:
-		body.mover.go_to(pack.station(body, prey.global_position), chase_speed())
+		var station: Vector2 = pack.station(body, prey.global_position)
+		if _burns(station, level):
+			body.mover.stop()
+			body.mover.face(prey.global_position)
+		else:
+			body.mover.go_to(station, chase_speed())
 		return
 	if can_attack(prey):
 		body.set_state(Infected.State.ATTACK)
 		return
 	var close: float = body.def.attack_range_m * tuning.number("move.stop_share")
-	body.mover.go_to(prey.global_position, chase_speed(), close)
-	if not body.mover.moving:
+	# Every order to go somewhere clears the facing, so one that stands close enough only turns.
+	if at.distance_to(prey.global_position) <= Units.m(close):
+		body.mover.stop()
 		body.mover.face(prey.global_position)
+	else:
+		body.mover.go_to(prey.global_position, chase_speed(), close)
 
 
 func _go_to_link(climbs: NightjarClimbMap) -> void:

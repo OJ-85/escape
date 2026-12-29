@@ -1,7 +1,7 @@
 extends ScenarioTest
 ## A Nightjar pack hunts across the roofs of the town block.
 
-const LAMP_AT: Vector2 = Vector2(-120, -640)
+const LAMP_AT: Vector2 = Vector2(-190, -540)
 
 
 func _open() -> Array[Infected]:
@@ -89,3 +89,20 @@ func test_only_one_strikes_at_a_time() -> void:
 			striking += int(hunter.state == Infected.State.ATTACK)
 		most = maxi(most, striking)
 	assert_eq(most, 1)
+
+
+func test_one_that_stands_close_with_its_back_turned_turns_and_strikes() -> void:
+	var hunter: Infected = (await _open())[0]
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		if node != hunter:
+			node.queue_free()
+	await seconds(0.2)
+	WorldRoot.current(get_tree()).change_level(hunter, LevelBody.level_of(sandbox.player))
+	hunter.global_position = sandbox.player.global_position + Vector2(Units.m(1.1), 0.0)
+	hunter.global_rotation = 0.0
+	hunter.perception.sees_target = true
+	_mind(hunter).pack.spot(sandbox.player)
+	hunter.perception.alert_to(sandbox.player)
+	hunter.set_state(Infected.State.CHASE)
+	var strikes: Callable = func() -> bool: return hunter.state == Infected.State.ATTACK
+	assert_true(await wait_until(strikes, 3.0), "it does not stand there with its back turned")

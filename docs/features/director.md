@@ -58,7 +58,7 @@ Add `content/night_events/<feature>.json` and a script that extends `NightEvent`
 
 `enemy.nightjar` hunts in packs of up to four, in `game/infected/types/nightjar/`.
 
-- **Climbing.** `NightjarClimbMap` works out from the compiled map where a wall can be climbed and which roofs are within a leap. It takes about 45 ms for the largest sandbox map, so the director does it at nightfall. Outside maps a Nightjar only walks.
+- **Climbing.** `NightjarClimbMap` works out from the compiled map where a wall can be climbed and which roofs are within a leap. It takes about 45 ms for the largest sandbox map, so the director does it at nightfall. Outside maps a Nightjar only walks. It does not carry the tag `climbs`, because that would add the slower climbing of the traversal feature.
 - **Pack.** What one of them sees all of them know. They wait around the prey and strike one at a time (`strikers`). They feel prey on another level within `feel_m`.
 - **Ultraviolet light** above `uv_fear`, on itself, ahead of it or on its prey, ends the hunt for `afraid_seconds`. The pack keeps `flee_m` away. The light itself does no damage here; that belongs to the lamp.
 

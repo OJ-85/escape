@@ -3,7 +3,7 @@ extends Sandbox
 ## south-west corner of that roof burns an ultraviolet lamp.
 
 const PACK_AT: Vector2 = Vector2(560, -700)
-const LAMP_AT: Vector2 = Vector2(-120, -640)
+const LAMP_AT: Vector2 = Vector2(-190, -540)
 
 
 func _ready() -> void:
