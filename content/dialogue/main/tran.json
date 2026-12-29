@@ -1,0 +1,65 @@
+[
+  {
+    "id": "dialogue.main.tran_first", "npc": "npc.main.tran",
+    "when": [{"if": "stage", "quest": "quest.main.rooftops", "stage": "way"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.tran_first.a_1", "narration": true},
+          {"text_key": "main.tran_first.a_2"},
+          {"text_key": "main.tran_first.a_3"},
+          {"text_key": "main.tran_first.a_4"}
+        ],
+        "choices": [
+          {"text_key": "main.tran_first.a_c1", "to": "jar"},
+          {"text_key": "main.tran_first.a_c2", "to": "end"}
+        ]
+      },
+      {
+        "id": "jar",
+        "lines": [{"text_key": "main.tran_first.jar_1"}, {"text_key": "main.tran_first.jar_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.tran_mast", "npc": "npc.main.tran",
+    "when": [
+      {"if": "stage", "quest": "quest.main.ways", "stage": "ask"},
+      {"if": "objective", "quest": "quest.main.ways", "objective": "tran", "not": true}
+    ],
+    "priority": 20, "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.tran_mast.a_1"},
+          {"text_key": "main.tran_mast.a_2"},
+          {"text_key": "main.tran_mast.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.tran_mast.a_c1", "to": "rec"},
+          {"text_key": "main.tran_mast.a_c2", "to": "end"}
+        ]
+      },
+      {"id": "rec", "lines": [{"text_key": "main.tran_mast.rec_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.main.tran", "npc": "npc.main.tran", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "main.tran.hub_1"}],
+        "choices": [
+          {"text_key": "main.tran.hub_c1", "to": "mast"},
+          {"text_key": "main.tran.hub_c2", "to": "learn", "once": true},
+          {"text_key": "main.tran.hub_c3", "to": "end"}
+        ]
+      },
+      {"id": "mast", "lines": [{"text_key": "main.tran.mast_1"}], "next": [{"to": "hub"}]},
+      {"id": "learn", "lines": [{"text_key": "main.tran.learn_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "dialogue.main.aurel_first", "npc": "npc.main.aurel",
+    "when": [{"if": "stage", "quest": "quest.main.choir", "stage": "hall"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.aurel_first.a_1", "narration": true},
+          {"text_key": "main.aurel_first.a_2"},
+          {"text_key": "main.aurel_first.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.aurel_first.a_c1", "to": "solvay"},
+          {"text_key": "main.aurel_first.a_c2", "to": "people"}
+        ]
+      },
+      {
+        "id": "people", "lines": [{"text_key": "main.aurel_first.people_1"}],
+        "next": [{"to": "solvay"}]
+      },
+      {
+        "id": "solvay",
+        "lines": [{"text_key": "main.aurel_first.solvay_1"}, {"text_key": "main.aurel_first.solvay_2"}],
+        "choices": [
+          {
+            "text_key": "main.aurel_first.solvay_c1", "to": "yes",
+            "effects": [
+              {"do": "viral_load", "amount": 10},
+              {"do": "reputation", "faction": "faction.choir", "amount": 20},
+              {"do": "set_flag", "flag": "main.choir_rite"}
+            ]
+          },
+          {"text_key": "main.aurel_first.solvay_c2", "to": "no"}
+        ]
+      },
+      {
+        "id": "yes", "effects": [{"do": "set_flag", "flag": "main.aurel_offer"}],
+        "lines": [
+          {"text_key": "main.aurel_first.yes_1", "narration": true},
+          {"text_key": "main.aurel_first.yes_2"}
+        ],
+        "next": [{"to": "go"}]
+      },
+      {"id": "no", "lines": [{"text_key": "main.aurel_first.no_1"}], "next": [{"to": "go"}]},
+      {"id": "go", "lines": [{"text_key": "main.aurel_first.go_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.main.aurel", "npc": "npc.main.aurel", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "main.aurel.hub_1"}],
+        "choices": [
+          {"text_key": "main.aurel.hub_c1", "to": "stay"},
+          {"text_key": "main.aurel.hub_c2", "to": "coming", "once": true},
+          {"text_key": "main.aurel.hub_c3", "to": "end"}
+        ]
+      },
+      {
+        "id": "stay", "effects": [{"do": "set_flag", "flag": "main.aurel_offer"}],
+        "lines": [{"text_key": "main.aurel.stay_1"}, {"text_key": "main.aurel.stay_2"}],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "coming", "lines": [{"text_key": "main.aurel.coming_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]

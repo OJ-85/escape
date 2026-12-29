@@ -1,0 +1,49 @@
+[
+  {
+    "id": "dialogue.main.sayre_first", "npc": "npc.main.sayre",
+    "when": [
+      {"if": "stage", "quest": "quest.main.ways", "stage": "ask"},
+      {"if": "objective", "quest": "quest.main.ways", "objective": "sayre", "not": true}
+    ],
+    "priority": 20, "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "effects": [{"do": "set_flag", "flag": "main.paper_lead"}],
+        "lines": [
+          {"text_key": "main.sayre_first.a_1", "narration": true},
+          {"text_key": "main.sayre_first.a_2"},
+          {"text_key": "main.sayre_first.a_3"},
+          {"text_key": "main.sayre_first.a_4"}
+        ],
+        "choices": [
+          {"text_key": "main.sayre_first.a_c1", "to": "whose"},
+          {"text_key": "main.sayre_first.a_c2", "to": "here"},
+          {"text_key": "main.sayre_first.a_c3", "to": "end"}
+        ]
+      },
+      {"id": "whose", "lines": [{"text_key": "main.sayre_first.whose_1"}], "next": [{"to": "b"}]},
+      {"id": "here", "lines": [{"text_key": "main.sayre_first.here_1"}], "next": [{"to": "b"}]},
+      {
+        "id": "b", "lines": [{"text_key": "main.sayre_first.b_1"}],
+        "choices": [{"text_key": "main.sayre_first.b_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.sayre", "npc": "npc.main.sayre", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "main.sayre.hub_1"}],
+        "choices": [
+          {"text_key": "main.sayre.hub_c1", "to": "nine"},
+          {"text_key": "main.sayre.hub_c2", "to": "end"}
+        ]
+      },
+      {
+        "id": "nine", "effects": [{"do": "set_flag", "flag": "main.paper_lead"}],
+        "lines": [{"text_key": "main.sayre.nine_1"}, {"text_key": "main.sayre.nine_2"}],
+        "next": [{"to": "hub"}]
+      }
+    ]
+  }
+]

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "quest.main.line", "title_key": "main.line.title", "summary_key": "main.line.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 80},
+      {"do": "start_quest", "quest": "quest.main.wren"}
+    ],
+    "stages": [
+      {
+        "id": "hale",
+        "objectives": [{"id": "hale", "type": "talk", "text_key": "main.line.hale", "npc": "npc.main.hale"}]
+      },
+      {
+        "id": "reyes",
+        "objectives": [{"id": "reyes", "type": "talk", "text_key": "main.line.reyes", "npc": "npc.main.reyes"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.wren", "title_key": "main.wren.title", "summary_key": "main.wren.summary",
+    "on_complete": [
+      {"do": "radio", "dialogue": "dialogue.main.beacon_off"},
+      {"do": "experience", "tree": "wits", "amount": 100},
+      {"do": "start_quest", "quest": "quest.main.way_out"}
+    ],
+    "stages": [
+      {
+        "id": "meet",
+        "objectives": [{"id": "face", "type": "talk", "text_key": "main.wren.face", "npc": "npc.main.wren"}]
+      },
+      {
+        "id": "beacon", "on_done": [{"do": "delay_cauterize", "action": "main.beacon", "days": 3}],
+        "objectives": [
+          {
+            "id": "beacon", "type": "interact", "text_key": "main.wren.beacon",
+            "place": "buffer.relay.beacon"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.way_out", "title_key": "main.way_out.title",
+    "summary_key": "main.way_out.summary",
+    "on_complete": [{"do": "experience", "tree": "wits", "amount": 100}],
+    "stages": [
+      {
+        "id": "plan",
+        "objectives": [
+          {
+            "id": "choose", "type": "meet", "text_key": "main.way_out.choose",
+            "when": [{"if": "any_route", "state": "chosen"}]
+          }
+        ]
+      },
+      {
+        "id": "ready", "on_done": [{"do": "radio", "dialogue": "dialogue.main.ready"}],
+        "objectives": [
+          {
+            "id": "gather", "type": "meet", "text_key": "main.way_out.gather",
+            "when": [{"if": "any_route", "state": "ready"}]
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "objectives": [
+          {
+            "id": "go", "type": "meet", "text_key": "main.way_out.go",
+            "when": [{"if": "any_route", "state": "underway"}]
+          }
+        ]
+      }
+    ]
+  }
+]

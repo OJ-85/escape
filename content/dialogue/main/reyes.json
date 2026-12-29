@@ -1,0 +1,80 @@
+[
+  {
+    "id": "dialogue.main.reyes_first", "npc": "npc.main.reyes",
+    "when": [{"if": "stage", "quest": "quest.main.line", "stage": "reyes"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.reyes_first.a_1", "narration": true},
+          {"text_key": "main.reyes_first.a_2"},
+          {"text_key": "main.reyes_first.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.reyes_first.a_c1", "to": "count"},
+          {"text_key": "main.reyes_first.a_c2", "to": "tape"}
+        ]
+      },
+      {
+        "id": "count",
+        "lines": [
+          {"text_key": "main.reyes_first.count_1", "narration": true},
+          {"text_key": "main.reyes_first.count_2"}
+        ],
+        "next": [{"to": "b"}]
+      },
+      {
+        "id": "tape",
+        "lines": [
+          {"text_key": "main.reyes_first.tape_1", "narration": true},
+          {"text_key": "main.reyes_first.tape_2"}
+        ],
+        "next": [{"to": "b"}]
+      },
+      {
+        "id": "b", "lines": [{"text_key": "main.reyes_first.b_1"}],
+        "choices": [
+          {
+            "text_key": "main.reyes_first.b_c1", "to": "tell",
+            "effects": [{"do": "set_flag", "flag": "main.reyes_ally"}]
+          },
+          {
+            "text_key": "main.reyes_first.b_c2", "to": "away",
+            "effects": [{"do": "set_flag", "flag": "main.reyes_looks_away"}]
+          }
+        ]
+      },
+      {"id": "tell", "lines": [{"text_key": "main.reyes_first.tell_1"}], "next": [{"to": "wren"}]},
+      {"id": "away", "lines": [{"text_key": "main.reyes_first.away_1"}], "next": [{"to": "wren"}]},
+      {
+        "id": "wren", "effects": [{"do": "set_flag", "flag": "main.knows_wren"}],
+        "lines": [{"text_key": "main.reyes_first.wren_1"}, {"text_key": "main.reyes_first.wren_2"}],
+        "choices": [{"text_key": "main.reyes_first.wren_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.reyes", "npc": "npc.main.reyes", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true,
+        "lines": [
+          {"text_key": "main.reyes.hub_1", "when": [{"if": "flag", "flag": "main.reyes_ally"}]},
+          {
+            "text_key": "main.reyes.hub_2",
+            "when": [{"if": "flag", "flag": "main.reyes_ally", "not": true}]
+          }
+        ],
+        "choices": [
+          {"text_key": "main.reyes.hub_c1", "to": "nine"},
+          {"text_key": "main.reyes.hub_c2", "to": "end"}
+        ]
+      },
+      {
+        "id": "nine", "effects": [{"do": "set_flag", "flag": "main.paper_lead"}],
+        "lines": [{"text_key": "main.reyes.nine_1"}], "next": [{"to": "hub"}]
+      }
+    ]
+  }
+]

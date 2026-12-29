@@ -1,0 +1,177 @@
+[
+  {
+    "id": "dialogue.main.over", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.over.a_1"},
+          {"text_key": "main.over.a_2"},
+          {"text_key": "main.over.a_3"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.crash_call", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.crash_call.a_1"}, {"text_key": "main.crash_call.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.tunnel_open", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.tunnel_open.a_1"}, {"text_key": "main.tunnel_open.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.drained", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.drained.a_1"},
+          {"text_key": "main.drained.a_2", "when": [{"if": "open_clock", "not": true}]},
+          {"text_key": "main.drained.a_3", "when": [{"if": "open_clock"}]}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.dam_open", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "main.dam_open.a_1"}, {"text_key": "main.dam_open.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.beacon_off", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.beacon_off.a_1"}, {"text_key": "main.beacon_off.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.ready", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "main.ready.a_1"}, {"text_key": "main.ready.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.stacks_in", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.stacks_in.a_1"}, {"text_key": "main.stacks_in.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.coldwater_in", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.coldwater_in.a_1"}, {"text_key": "main.coldwater_in.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.buffer_in", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.buffer_in.a_1"}, {"text_key": "main.buffer_in.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.bulletin_two", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.bulletin_two.a_1", "speaker": "npc.act1.bulletin"},
+          {"text_key": "main.bulletin_two.a_2", "speaker": "npc.act1.bulletin"},
+          {"text_key": "main.bulletin_two.a_3"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.night_talk", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.night_talk.a_1"}, {"text_key": "main.night_talk.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.one_before", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.one_before.a_1"}, {"text_key": "main.one_before.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.bulletin_three", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.bulletin_three.a_1", "speaker": "npc.act1.bulletin"},
+          {"text_key": "main.bulletin_three.a_2", "speaker": "npc.act1.bulletin"},
+          {"text_key": "main.bulletin_three.a_3"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.last_night", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.last_night.a_1"}, {"text_key": "main.last_night.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  }
+]
