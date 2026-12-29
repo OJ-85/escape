@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "id": "den",
+      "scene": "res://game/dens/den_entrance.tscn",
+      "order": 10
+    },
+    {
+      "id": "breaker",
+      "scene": "res://game/dens/den_breaker.tscn",
+      "order": 10
+    },
+    {
+      "id": "den_lamp",
+      "scene": "res://game/dens/den_lamp.tscn",
+      "order": 10
+    },
+    {
+      "id": "den_growth",
+      "scene": "res://game/dens/den_growth.tscn",
+      "order": 10
+    },
+    {
+      "id": "den_heart",
+      "scene": "res://game/dens/den_heart.tscn",
+      "order": 10
+    }
+  ]
+}

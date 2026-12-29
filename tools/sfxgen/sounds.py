@@ -4,6 +4,7 @@ from collections.abc import Callable
 from functools import partial
 
 import numpy as np
+from sounds_dens import DENS, DENS_LOOPS
 from sounds_infected import INFECTED, INFECTED_LOOPS
 from synth import (
     RATE, crackle, curve, decay, drive, filtered, mix, mix_loop, noise, resonant, space, struck,
@@ -339,6 +340,7 @@ ONE_SHOTS: dict[str, Recipe] = {
         r, 1.2, [(0, 480), (1.2, 90)], [(0, 0), (0.02, 1), (0.5, 0.6), (1.2, 0)],
         SPRINTER, 0.8, 0.6),
     **INFECTED,
+    **DENS,
     # Weapons
     "weapon.pistol": lambda r: shot(r, 0.7, 1.0, 0.8, 0.09),
     "weapon.shotgun": lambda r: shot(r, 1.1, 0.7, 1.8, 0.16),
@@ -393,6 +395,7 @@ LOOPS: dict[str, Recipe] = {
     "world.generator": generator,
     "world.fire": fire,
     **INFECTED_LOOPS,
+    **DENS_LOOPS,
     "ambience.wind": wind,
     "ambience.night": night,
     "ambience.interior": interior,
