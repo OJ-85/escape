@@ -77,6 +77,8 @@ func _try() -> RegionPlan:
 			return null
 	if not _add_sites():
 		return null
+	if not RegionRoofways.cut_off(_plan).is_empty():
+		return null
 	_close_roads()
 	return _plan
 
