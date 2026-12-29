@@ -112,28 +112,28 @@ encounters.toll.bluff_2,Right. Well. No fee for colleagues. Have a flare.
 encounters.toll.fight_1,"He sighs, and puts down the clipboard."
 encounters.toll.hint,Hold on there. Road works.
 encounters.toll_mate.a_1,Talk to him. He has the clipboard.
-encounters.courier.a_1,"A courier, face down, satchel still buckled. Eleven letters with names on them and one without."
-encounters.courier.a_c1,Read the one without.
-encounters.courier.a_c2,"Take them to the next post box, for whoever comes after."
+encounters.courier.a_1,"A building super, face down, satchel still buckled. Spare keys in it, each with a name and an apartment number, and a folded note."
+encounters.courier.a_c1,Read the note.
+encounters.courier.a_c2,"Hang the keys by the next lit door, for whoever comes home."
 encounters.courier.a_c3,Take the satchel's lining and straps.
-encounters.courier.read_1,It says: if you are reading this I was too slow. Do not run on the flat. They hear flat ground.
-encounters.courier.read_c1,Post the rest.
+encounters.courier.read_1,It says: if you're reading this I was too slow. Don't run on the flat. They hear flat ground.
+encounters.courier.read_c1,Hang up the keys.
 encounters.courier.read_c2,Keep the straps.
-encounters.courier.post_1,Word gets around that the letters came through.
-encounters.courier.strip_1,Good canvas. The letters go under a stone.
-encounters.courier.use,Search the courier
+encounters.courier.post_1,Word gets around that some doors can be opened again.
+encounters.courier.strip_1,Good canvas. The keys go under a stone.
+encounters.courier.use,Search the man with the satchel
 encounters.teacher.name,Mrs. Abbott
 encounters.teacher.bark_1,They are only late.
-encounters.teacher.bark_2,"Two by two, holding hands."
-encounters.late_bus.a_1,"An old woman stands at the bus stop in her good coat, with a register under her arm."
-encounters.late_bus.a_2,You are not one of mine. Have you seen the bus? It was due at half past eight.
-encounters.late_bus.a_c1,The school was cleared. The children got out.
+encounters.teacher.bark_2,"Hush, Biscuit. It's coming."
+encounters.late_bus.a_1,"An old woman stands at the bus stop in her good coat, with a cat carrier at her feet. Something in it shifts."
+encounters.late_bus.a_2,You're not one of my drivers. Have you seen the half past eight? I put it on the board myself.
+encounters.late_bus.a_c1,All the buses got through. Yours is just late.
 encounters.late_bus.a_c2,There is no bus. There has not been one since the cordon.
 encounters.late_bus.a_c3,Wait at the church. It is warm there.
-encounters.late_bus.kind_1,She looks at you for a long moment. She has caught better liars than you.
-encounters.late_bus.kind_2,"That is good to hear. Then I will wait a little longer, in case."
-encounters.late_bus.true_1,Yes. I marked them all present the last day. All twenty-six. I have been trying to think who else could keep the register.
-encounters.late_bus.church_1,"Saint Brendan's. I taught the organist. Very well. Take this, you look dry."
+encounters.late_bus.kind_1,She looks at you for a long moment. She has taken calls from better liars.
+encounters.late_bus.kind_2,"That's good to hear. Then we'll wait a little longer, in case."
+encounters.late_bus.true_1,"I know, dear. I took the last call from the last driver. But if I go home, who's going to tell the passengers?"
+encounters.late_bus.church_1,"Saint Brendan's? The organist rode with us every Sunday and never once had the change. Do they take cats? Here, you look dry."
 encounters.late_bus.hint,Excuse me. Have you seen the bus?
 encounters.lineman.name,Hollis from Crew Four
 encounters.lineman.bark_1,"Dead line, live line. Check twice."

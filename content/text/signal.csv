@@ -80,7 +80,7 @@ signal.sent_orders.a_1,"The first one is out. A trucker in the next state has ju
 signal.sent_orders.a_2,"Next reel. Quick, while they are still listening."
 signal.reel_ledger.a_1,"This is Lieutenant Ellis Wren, Signals. I read the bulletin. I am going to read the right one now."
 signal.reel_ledger.a_2,I will read this one. No name. The number is what counts.
-signal.reel_ledger.a_3,"Day twelve, thirty-one thousand alive. Day thirty, nine thousand. Day forty, four thousand three hundred and six."
+signal.reel_ledger.a_3,"Day twelve, thirty-one thousand alive. Day thirty, nine thousand. The last one, four thousand three hundred and six."
 signal.reel_ledger.a_4,"Somebody counted lamps every evening, and somebody else wrote underneath: no survivors. Both sheets have the same stamp."
 signal.sent_ledger.a_1,The number is out. The switchboard at the Authority has gone down. Too many calls.
 signal.sent_ledger.a_2,They are shouting in the corridor here. Put on Solvay.
@@ -114,6 +114,8 @@ signal.plan_night.trust_1,"One more thing. When I say go to the roof, you go to 
 signal.plan_night.trust_c1,I will listen.
 signal.plan_night.trust_c2,"You say it, I do it."
 signal.plan_night.done_1,Then pack the reels and pick your night. Tell Osei first. She will want to count.
+signal.plan_night.loud_1,So am I. I've been at it longer than you have.
+signal.plan_night.sworn_1,Don't promise me that. Just be quicker than you are curious.
 signal.dawn.a_1,"There you are. I have a room full of people behind me, and nobody has told me to stop."
 signal.dawn.a_2,They stood down the planes at four. Nobody would sign the sheet.
 signal.dawn.a_3,The planes are staying on the ground. Nobody would sign the sheet.
@@ -126,6 +128,8 @@ signal.dawn.knew_1,"You say it once, and not loudly. Then you let the hum run, s
 signal.dawn.gate_1,That will do. That is the best speech I have heard on this band.
 signal.dawn.go_1,"Now put it down. It can hum by itself for a while. Go and stand in the road, where they can see you."
 signal.dawn.go_2,I am taking off the headphones.
+signal.dawn.a_c4,Read them the number.
+signal.dawn.count_1,"You read what they wrote down, day after day, down to the last sheet. Then you say that the count's still going."
 signal.osei.a_1,All night? With that hum? Every one of them between here and the river will walk to you.
 signal.osei.a_2,"She turns the timetable over, and then she turns it back."
 signal.osei.a_3,Then they will not be walking to us. I do not like how good that sounds.
@@ -135,6 +139,7 @@ signal.osei.boards_1,Take the benches from bay six. Nobody waits there any more.
 signal.osei.go_1,"Two hundred and six, in one line, in eleven minutes. We have practised with the lights off."
 signal.osei.go_2,And we will ring the depot bell on the far side until our arms fall off. Some of them will turn round.
 signal.osei.topic,I am going to use the mast.
+signal.osei.list_1,Take the timetable up there with you. The names are on the back. I know them by heart.
 signal.tran.a_1,"The feed line has a breaker where it meets the steel. It trips when the steel gets hot, or when it is in a mood."
 signal.tran.a_2,"Take the stairs in the studio. Go up, push it in, come down. Do not stop to look at the view. Everybody stops."
 signal.tran.a_c1,Anything for the doors?
@@ -151,3 +156,4 @@ ending.signal.terminal,"The people of the bus terminal hear it on a kitchen radi
 ending.signal.names,"For years, strangers send you letters with a name in them. It is always somebody from the list. They want to know how it was said."
 ending.signal.knew,"There are hearings. They play the end of the tape on the first day, and nobody on the long table looks up."
 ending.signal.quiet,"They ask you afterwards what you were thinking, when the whole country was listening. You were thinking about the door."
+ending.signal.count,"On the second day somebody paints the number on a bridge, large enough to read from a plane. Every morning somebody else climbs up and corrects it."

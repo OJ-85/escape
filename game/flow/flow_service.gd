@@ -102,6 +102,19 @@ func load_save(id: StringName) -> void:
 		Events.ui.toast_requested.emit(&"flow.load.recovered", {})
 
 
+## Closes the world and opens it again as it is now, without a file. For moving to another
+## region when the save could not be written.
+func reopen() -> bool:
+	# Through text, as a file would, so that everyone finds the types they expect.
+	var data: Dictionary = JSON.parse_string(JSON.stringify(_saves.capture()))
+	var slot: StringName = current_slot
+	if not await _begin_loading():
+		return false
+	_saves.restore(data)
+	_saves.loaded.emit(SaveFiles.autosave_of(slot))
+	return await _open_world(slot)
+
+
 func can_continue() -> bool:
 	return _saves.latest() != null
 

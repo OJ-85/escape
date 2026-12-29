@@ -67,6 +67,16 @@ func rearm(actor: Node) -> bool:
 	return true
 
 
+func can_be_wrecked() -> bool:
+	return uses_left > 0
+
+
+## Set off by whoever walked over it, and has to be made ready again.
+func wreck() -> void:
+	uses_left = 0
+	_refresh()
+
+
 func save_state() -> Dictionary:
 	var state: Dictionary = super()
 	state["uses"] = uses_left

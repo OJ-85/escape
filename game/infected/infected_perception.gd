@@ -9,6 +9,8 @@ var awareness: float = 0.0
 var sees_target: bool = false
 var last_known: Vector2 = Vector2.ZERO
 var unseen_seconds: float = 0.0
+## Since it last saw or heard anything of its prey. Its behaviour counts them, also in a fight.
+var quiet_seconds: float = 0.0
 
 var _body: Infected = null
 var _tuning: TuningTable = Content.tuning(&"infected")
@@ -45,6 +47,7 @@ func look(delta: float) -> void:
 		target = best
 		last_known = best.global_position
 		unseen_seconds = 0.0
+		quiet_seconds = 0.0
 		awareness = minf(awareness + best_rate * delta / _body.def.notice_seconds, 1.0)
 		return
 	unseen_seconds += delta
@@ -94,6 +97,7 @@ func alert_to(entity: Node2D) -> void:
 	last_known = entity.global_position
 	awareness = 1.0
 	unseen_seconds = 0.0
+	quiet_seconds = 0.0
 
 
 func forget() -> void:

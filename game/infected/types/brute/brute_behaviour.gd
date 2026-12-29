@@ -10,6 +10,8 @@ const SHOULDER: float = 0.75
 const FEELER: float = 8.0
 
 var _from: Vector2 = Vector2.ZERO
+## Seconds it has tried to get into line with a door.
+var _lining_up: float = 0.0
 
 
 func setup(infected: Infected) -> void:
@@ -21,11 +23,44 @@ func setup(infected: Infected) -> void:
 
 func wants_special(target: Node2D) -> bool:
 	if not body.perception.sees_target:
+		# Doors are for `_attack_barrier`. This is for thin walls, which no path leads through.
 		var reach_m: float = body.def.param("smash_reach_m")
-		return barrier_towards(body.perception.last_known, reach_m) != null
+		return barrier_towards(body.perception.last_known, reach_m) is WeakWall
 	var distance: float = _distance_m(target)
 	var is_far_enough: bool = distance >= body.def.param("charge_nearest_m")
 	return is_far_enough and distance <= body.def.param("charge_reach_m")
+
+
+## Steps back into line with a door and charges it from there. At an angle it would only clip the
+## frame and stun itself. Where there is no room for that, it uses its fists.
+func _attack_barrier() -> void:
+	var offset: Vector2 = body.global_position - _barrier.global_position
+	var run_up: float = Units.to_metres(offset.dot(_barrier_normal))
+	var aside: float = absf(Units.to_metres(offset.cross(_barrier_normal)))
+	if _lining_up > body.def.param("line_up_limit_s"):
+		super()
+	elif (
+		aside <= body.def.param("line_up_slack_m")
+		and run_up >= body.def.param("run_up_least_m")
+		and run_up <= body.def.param("smash_reach_m")
+	):
+		if _rest <= 0.0:
+			_obstacle = _barrier
+			start_special()
+		else:
+			body.mover.stop()
+			body.mover.face(_barrier.global_position)
+	else:
+		var spot: Vector2 = _barrier_normal * Units.m(body.def.param("run_up_m"))
+		body.mover.go_to(_barrier.global_position + spot, chase_speed(), 0.1)
+
+
+func act(delta: float) -> void:
+	super(delta)
+	if _barrier == null:
+		_lining_up = 0.0
+	elif body.state == Infected.State.CHASE and _rest <= 0.0:
+		_lining_up += delta
 
 
 func _special_begins() -> void:

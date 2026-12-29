@@ -30,6 +30,8 @@ func test_a_blow_cuts_the_scream_off() -> void:
 	var husk: Infected = await spawn(&"enemy.husk", Vector2(500, 300))
 	var shrieker: Infected = await spawn(&"enemy.shrieker", Vector2(-160, 100))
 	hunt(shrieker)
+	var draws_breath: Callable = func() -> bool: return shrieker.state == Infected.State.ATTACK
+	assert_true(await bot.wait_until(draws_breath, 4.0))
 	await seconds(0.6)
 	CombatBody.of(shrieker).stagger(0.5)
 	await seconds(3.0)
