@@ -30,8 +30,56 @@ disguise.judges.append(_judge)    # called with (conduct, player), may add fault
 disguise.add(0.35)                # a wrong answer
 ```
 
+## The last step
+
+`PaperCheckpoint`, a world system, runs while `quest.paper.finale` does and the player is near Checkpoint 9. The stages and conversations are data: `content/quests/paper/finale.json` and `content/dialogue/paper/checkpoint.json`.
+
+| Stage | The player |
+| --- | --- |
+| `dress` | puts on the uniform |
+| `gate` | answers Sergeant Mott, by day. The answers are in the description of the transfer order. Each wrong one costs 0.35 suspicion. |
+| `line` | stands at the end of the line until called. Leaving it is a fault. |
+| `blood` | takes the test with Corporal Ilves |
+| `out` | walks to the inner gate |
+
+- **The shift:** the people of this step exist only while it runs. Sleeping infected in the place are gone, and troops who were provoked before are calm.
+- **Lieutenant Drost** walks up and down behind the line and knew the real Aldous. Within 5.5 metres the player has to face away. With the flag `main.reyes_looks_away`, Drost is not there.
+- **Nell** stands ahead of the player and is infected. With a vial of clean blood she passes, without one she is held.
+- **Where a contractor may be** depends on the stage: `zones` in the tuning, in cells of the location as x, y, width, height.
+- **Failing:** the disguise is blown or the player dies. The uniform and order are taken away, and still count as packed at the board.
+- **Companions** wait at home and are left behind, unless the flag `paper.crew` is set. Then they stand at the inner gate already.
+
+## The blood test
+
+`PaperBlood.judge` decides, and the board asks the same rule whether the route is ready.
+
+| Viral Load | Own arm | Vial | Vial while suspicion is 0.6 or more |
+| --- | --- | --- | --- |
+| below 20 | passes | passes | fails |
+| 20 to 74 | fails | passes | fails |
+| 75 and more | fails | fails | fails |
+
+## Words for quests and conversations
+
+| Word | Meaning |
+| --- | --- |
+| condition `disguised` | the disguise holds |
+| condition `paper_blood` with `give` | the test would be passed with the `arm`, the `sample`, or the `best` that the player has |
+| condition `paper_suspected` | somebody watches the player's hands |
+| effect `paper_suspicion` with `amount` | raises or lowers suspicion |
+| effect `paper_caught` | blows the disguise |
+| effect `paper_kit` with `taken` | gives the packed gear for the last step, or takes it away |
+| effect `paper_leave_behind` | companions without a place on the sheet do not count as saved |
+
+## Flags for the endings
+
+| Flag | Set when |
+| --- | --- |
+| `paper.gave_sample` | the player gave Nell the vial, and she got out |
+| `paper.nell_held` | she failed the test |
+
 ## Tuning and debug
 
-`content/tuning/paper.json`: `watch` (attention and how fast suspicion falls), `conduct` (suspicion a second for each fault), `blown`, `close_m` and `veins`.
+`content/tuning/paper.json`: `watch` (attention and how fast suspicion falls), `conduct` (suspicion a second for each fault), `blown`, `close_m`, `veins`, `blood`, and for the last step `shift`, `line`, `drost`, `cells` and `zones`.
 
-`disguise [on|off|blow]` puts the uniform on or off, and shows the suspicion.
+`disguise [on|off|blow]` puts the uniform on or off, and shows the suspicion. `paper` starts the last step with everything packed.

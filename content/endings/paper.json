@@ -1,0 +1,19 @@
+{
+  "id": "ending.paper",
+  "title_key": "ending.paper.title",
+  "escaped": true,
+  "slides": [
+    {"text_key": "ending.paper.gate", "mood": "dawn"},
+    {
+      "text_key": "ending.paper.nell_out",
+      "mood": "dawn",
+      "when": [{"if": "flag", "flag": "paper.gave_sample"}]
+    },
+    {
+      "text_key": "ending.paper.nell_held",
+      "mood": "dark",
+      "when": [{"if": "flag", "flag": "paper.nell_held"}]
+    },
+    {"text_key": "ending.paper.name", "mood": "dark"}
+  ]
+}

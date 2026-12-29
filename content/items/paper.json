@@ -5,11 +5,23 @@
     "desc_key": "paper.item.uniform.desc",
     "icon": "icon.items.padded_jacket",
     "category": "gear",
-    "tags": [
-      "disguise"
-    ],
+    "tags": ["disguise"],
     "stack_max": 1,
     "value": 40,
     "equip_slot": "body"
+  },
+  {
+    "id": "item.paper_orders",
+    "name_key": "paper.item.orders.name",
+    "desc_key": "paper.item.orders.desc",
+    "icon": "icon.items.cloth",
+    "category": "quest"
+  },
+  {
+    "id": "item.blood_sample",
+    "name_key": "paper.item.sample.name",
+    "desc_key": "paper.item.sample.desc",
+    "icon": "icon.items.suppressant",
+    "category": "quest"
   }
 ]
