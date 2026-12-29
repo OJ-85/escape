@@ -193,8 +193,10 @@ func _refresh() -> void:
 	var task: String = "build"
 	if is_built:
 		task = "repair" if _wants_repair() else "remove"
-	_interactable.prompt_key = StringName("hideout.barricade." + task)
 	_interactable.hold_seconds = _tuning.number("barricade.%s_seconds" % task)
+	if task == "build" and host is MapWindow:
+		task = "build_window"
+	_interactable.prompt_key = StringName("hideout.barricade." + task)
 
 
 func _apply_level(level: Layers.Level) -> void:

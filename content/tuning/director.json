@@ -55,6 +55,17 @@
     "again_after_s": 150,
     "hunters": {"3": "enemy.sprinter", "7": "enemy.nightjar"}
   },
+  "windows": {
+    "from_day": 4,
+    "share": 0.35,
+    "at_once": 2,
+    "notice_m": 28,
+    "stand_m": 0.95,
+    "reach_m": 0.5,
+    "approach_seconds": 25,
+    "smash_seconds": 1.6,
+    "climb_seconds": 2.2
+  },
   "home": {
     "radius_m": 12
   },

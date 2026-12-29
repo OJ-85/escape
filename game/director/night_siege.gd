@@ -86,8 +86,9 @@ func command(all: Array[Infected], player: Node2D, random: RandomNumberGenerator
 		shut = shut_doors_of(home)
 		if not entrances.is_empty() and strength_of(entrances[0]) > 0.0:
 			goal = entrances[0].global_position
+		_send_through_windows(all, player)
 	for infected: Infected in all:
-		if _change_level(infected, player):
+		if NightIntruder.of(infected) != null or _change_level(infected, player):
 			continue
 		if LevelBody.level_of(infected) != Layers.Level.STREET:
 			if infected.state == Infected.State.IDLE:
@@ -103,6 +104,51 @@ func command(all: Array[Infected], player: Node2D, random: RandomNumberGenerator
 			error = _tuning.number("orders.siege_error_m")
 		var offset: Vector2 = Vector2.from_angle(random.randf() * TAU) * random.randf()
 		infected.behaviour.investigate(goal + offset * Units.m(error))
+
+
+## Later nights do not wait at the doors: a few at a time take the bare window nearest to the
+## player, one at each.
+func _send_through_windows(all: Array[Infected], player: Node2D) -> void:
+	if not home.has_method(&"night_windows") or not is_part_of(home, player.global_position):
+		return
+	if GameClock.day() < _tuning.integer("windows.from_day"):
+		return
+	var open: Array[MapWindow] = []
+	open.assign(home.call(&"night_windows") as Array)
+	var busy: int = 0
+	for node: Node in home.get_tree().get_nodes_in_group(NightIntruder.GROUP):
+		open.erase((node as NightIntruder).window)
+		busy += 1
+	var room: Rect2 = home.call(&"night_home_rect") as Rect2
+	var here: Vector2 = player.global_position
+	open.sort_custom(
+		func(a: MapWindow, b: MapWindow) -> bool:
+			return (
+				a.global_position.distance_squared_to(here)
+				< b.global_position.distance_squared_to(here)
+			)
+	)
+	for infected: Infected in all:
+		if open.is_empty() or busy >= _tuning.integer("windows.at_once"):
+			return
+		if NightIntruder.of(infected) != null or not _is_free_for_a_window(infected):
+			continue
+		NightIntruder.send(infected, open.pop_front() as MapWindow, room)
+		busy += 1
+
+
+## Whether it stands about outside and is one of those who climb.
+func _is_free_for_a_window(infected: Infected) -> bool:
+	if not (
+		infected.state in [Infected.State.IDLE, Infected.State.INVESTIGATE, Infected.State.CHASE]
+	):
+		return false
+	if LevelBody.level_of(infected) != Layers.Level.STREET or infected.has_hands_full:
+		return false
+	if not NightIntruder.is_one(infected) or is_part_of(home, infected.global_position):
+		return false
+	var reach: float = Units.m(_tuning.number("windows.notice_m"))
+	return infected.global_position.distance_to(home.global_position) <= reach
 
 
 ## Sends one up to a player on a roof, or back down again. Nobody follows below the ground.
