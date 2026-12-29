@@ -15,8 +15,8 @@ L light colour=#ffd9a0 radius_m=6
 I tile asset=tile.millrace.hedge physics=veil
 d tile asset=tile.world.dirt
 M tile asset=tile.world.dirt physics=low
-k prop asset=sprite.millrace.swing physics=low
-b prop asset=sprite.millrace.pew physics=low
+k prop asset=sprite.world.swing_set physics=low
+b prop asset=sprite.world.bench physics=low
 o prop asset=sprite.world.lamp_post physics=low
 i light colour=#ffb366 radius_m=8
 j light colour=#cfe0ff radius_m=6 flicker=0.4
@@ -26,7 +26,7 @@ z spawn enemy=enemy.husk state=dormant
 h spawn enemy=enemy.husk state=idle
 x spawn enemy=enemy.crawler state=dormant
 Z spawn enemy=enemy.sprinter state=dormant
-p prop asset=sprite.world.tree_dead physics=low angle=110
+p prop asset=sprite.world.tree_leafy physics=low angle=110
 q prop asset=sprite.world.tree_dead physics=low
 r prop asset=sprite.world.bush physics=veil
 s prop asset=sprite.world.bush physics=veil angle=110
@@ -36,45 +36,58 @@ y prop asset=sprite.world.leaves angle=75
 f prop asset=sprite.world.leaves_small angle=75
 e prop asset=sprite.world.leaves_small
 N prop asset=sprite.world.leaves_small angle=200
+A prop asset=sprite.world.playground_slide physics=low angle=90
+B tile asset=tile.world.grass physics=low
+D prop asset=sprite.world.picnic_table physics=low
+G prop asset=sprite.world.rock physics=low
+H prop asset=sprite.world.log angle=30
+J prop asset=sprite.world.tree_leafy physics=low angle=90
+O prop asset=sprite.world.tree_leafy physics=low angle=150
+P prop asset=sprite.world.tree_leafy physics=low angle=10
+Q prop asset=sprite.world.tree_pine physics=low
+R tile asset=tile.world.gravel physics=low
+S prop asset=sprite.world.bench physics=low angle=90
+U prop asset=sprite.world.bench physics=low angle=270
+V prop asset=sprite.world.barbecue physics=low
 
 @level street
 gggggggggggggggggggvEvgggggggggggggggggg
 gggggggggggggggggggvfvgggggggggggggggggg
 gggggggggggggggggggvvvgggggqgggggggggggg
-gggggggggggggggggggvvvgggggggggggggggggg
+ggggggggggggQggggggvvvgggggggggggggggggg
 ggggggIIIIIIIIIggggvvvgmggIIIIIIIIIggggg
 ggggggIggggggggggpgvvvggggggggggggIggggg
 ggggqgIggggggggggggvfvgoigggggggggIgnggg
 ggggggIggggggggggggvvvgggggddddddgIggggg
 ggggggIgggbggnggmggvvvgggggddddddgIggggg
 ggggggIgFggggggngggvNvgggggdMMkMMgIggggg
-ggggggIggggzgggggggvevgngggddddddgIggggg
-ggggggIggggggggggqgvvvgggggdddzddgIggggg
-ggggggIggggggbgggggvvvgggggddddddgIggggg
+ggggggIggggzgggggggvevgngggddMdddgIggggg
+ggggggIggggggggggqgvvvgggggddAzddgIggggg
+ggggggIggggggbgggJgvvvgggggddMdddgIggggg
 ggggggggxggggggggggvvvgggggddMkMdggggsgg
 gggggggggggggggggggvvvgggggddddddggggggg
 gggggggggggggggcccccccccccgggggggggqgggg
-gggggggggpgggggcctTtTtTtccgggggggggggggg
-gggggsgggggggggcccccccccccggggqgggoggggg
-gggggggggggggggcccCcccccccgggggggggggggg
-vvvvvvvvvvvvvvvcccccccccccvvvvvvvvvvvvvv
+gggggggggpgggggcctTtTtTtTcgBBBgBBBgggggg
+ggggBsgggggggggcccccccccUcgBDBqBDBoggggg
+ggggSggggggggggcccCcccccTcgBBBgBBBgggggg
+vvvvRvvvvvvvvvvcccccccccccvvvvvvvvvvvvvv
 EvvvNfvvvvvvvvvcccccLcccccvvfNvvvvvvvvvE
 vvvvvvvvvvvvvvvcccccccccccvvvvvvvvvvvvvv
-gggggggggggggggcccccccccccgggggggggggggg
+gggggggggggggggcccccccccccggVggggggggggg
 ggggsgoggggggggcccccccccccggqggggggggpgg
-ggggggjggggggggcctcccctcccgggggggggggggg
+ggggggjggGgggggcctcccctcccgggggggggggggg
 gggggggggggggggcccccccccccgggggggggggggg
-gggggggggrgggggggggvvvgggggggggggggggggg
+ggggPggggrgggggggggvvvgggggggggggggggggg
 ggggggIggggggggggggvvvggggggggggggIggrgg
-ggrgggIggggghggggggvvvggggggggggggIggggg
+ggrgggIggggghggggggvvvgHggggggggggIggggg
 ggggggIggggggggggggvvvgghgggzgrgZgIggggg
 ggggygIgggbggggggggvvvggggygbgggggIggggg
 ggggggIgggggmggggggvvvggggggggggggIggggg
-ggggggIggggggggggggvvvgggggggKggggIggggg
-gggrggIgggggKggggggvvvggggggggggggIggggg
-ggggggIggggggggggogvvvggggggggggggIggggg
+ggggggIgBBBggggggggvvvgggggggKggggIggggg
+gggrggIgBDBgKggggggvvvggggggggggggIggggg
+ggggggIgBBBggggggogvvvggggggggggggIggggg
 ggggggIIIIIIIIIggggvvvggmgIIIIIIIIIggggg
-gggggggggggggggggggvvvgggggggggggggggggg
+gggggggggggggggggggvvvggggggggOggggggggg
 ggggggggggnggggggggvvvggggngggggggggmggg
 ggggggggmggggggggggvvvgggggggggggggggggg
 gggggggggggggggggggvEvgggggggggggggggggg

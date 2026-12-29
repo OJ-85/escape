@@ -10,10 +10,10 @@ g tile asset=tile.world.grass
 a tile asset=tile.world.asphalt
 c tile asset=tile.world.concrete
 l tile asset=tile.world.floor_lino
-w tile asset=tile.world.floor_wood
+w tile asset=tile.world.floor_gym
 R room size=11x10 daylight=0.35
-t prop asset=sprite.millrace.desk physics=low angle=9
-k prop asset=sprite.millrace.desk physics=low
+t prop asset=sprite.world.school_desk physics=low angle=9
+k prop asset=sprite.world.school_desk physics=low
 b prop asset=sprite.world.papers
 o prop asset=sprite.world.table_kitchen physics=low
 A room size=10x10 daylight=0.35
@@ -36,7 +36,7 @@ i light colour=#ffd9a0 radius_m=6
 r prop asset=sprite.world.chair angle=270
 O container kind=locker loot=loot.millrace.nurse
 W container kind=safe loot=loot.millrace.principal
-s prop asset=sprite.world.bed physics=low
+s prop asset=sprite.world.hospital_bed physics=low
 Y tile asset=tile.world.roof_tar physics=solid
 Q room size=4x4 daylight=0.02
 X den
@@ -51,7 +51,6 @@ G container kind=crate loot=loot.common.night_cache
 P tile asset=tile.world.asphalt physics=low
 m prop asset=sprite.world.car_sedan physics=low angle=90
 y prop asset=sprite.world.car_burnt physics=low angle=90
-f prop asset=sprite.world.car_sedan_cream physics=low angle=90
 e prop asset=sprite.world.car_sedan physics=low
 j prop asset=sprite.world.car_burnt physics=low
 ? prop asset=sprite.world.car_burnt physics=low angle=4
@@ -61,10 +60,10 @@ Z spawn enemy=enemy.crawler state=dormant
 : light colour=#ffb366 radius_m=8
 ; prop asset=sprite.world.mailbox physics=low
 < tile asset=tile.world.grass physics=low
-> prop asset=sprite.world.fence_wood physics=low
+> prop asset=sprite.world.fence_chain physics=low
 ( tile asset=tile.world.concrete physics=low
 ) tile asset=tile.millrace.hedge physics=veil
-[ prop asset=sprite.world.tree_dead physics=low angle=110
+[ prop asset=sprite.world.tree_leafy physics=low angle=110
 ] prop asset=sprite.world.tree_dead physics=low
 { prop asset=sprite.world.bush physics=veil
 } prop asset=sprite.world.bush physics=veil angle=110
@@ -75,74 +74,101 @@ $ prop asset=sprite.world.leaves angle=130
 ` prop asset=sprite.world.oil_stain
 - prop asset=sprite.world.oil_stain angle=130
 ^ link to=roof kind=pipe
+d tile asset=tile.world.floor_school
+u tile asset=tile.world.floor_carpet_green
+v prop asset=sprite.world.van physics=low angle=90
+1 prop asset=sprite.world.chalkboard
+2 prop asset=sprite.world.desk physics=low angle=180
+3 tile asset=tile.world.floor_school physics=low
+4 prop asset=sprite.world.locker_row physics=low angle=180
+5 prop asset=sprite.world.vending_machine physics=low
+6 prop asset=sprite.world.bench physics=low
+7 prop asset=sprite.world.sink physics=low
+8 tile asset=tile.world.floor_carpet_green physics=low
+9 prop asset=sprite.world.filing_cabinets physics=low
+Α prop asset=sprite.world.medical_cart physics=low
+Β prop asset=sprite.world.gym_mat angle=8
+Γ prop asset=sprite.world.school_bus physics=low
+Δ prop asset=sprite.world.basketball_hoop physics=low
+Ε prop asset=sprite.world.bus_shelter physics=low
+Ζ prop asset=sprite.world.bleachers physics=low
+Η prop asset=sprite.world.rock_flat
+Θ prop asset=sprite.world.tree_leafy physics=low angle=40
+Ι prop asset=sprite.world.tree_leafy physics=low angle=60
+Κ prop asset=sprite.world.tree_leafy physics=low angle=200
+Λ prop asset=sprite.world.picnic_table physics=low
+Μ prop asset=sprite.world.air_conditioner physics=low
+Ν prop asset=sprite.world.roof_vent physics=low
+Ξ tile asset=tile.world.roof_tar physics=low
+Ο prop asset=sprite.world.skylight physics=low
 
 @level street
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
 ggggggggggggggggggggggggggg|gggggggggggggggggggggggggggggggg$ggggggggggggggggggggggggg
-ggggggggggggggggggggggg|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
-ggggggggggggggggggggggggggggggggggggggggggggggg|gggggggggggggggggggggg|g[ggggggggggggg
-ggggggggggggggggggggggggggggggggggggg}gggggggggggggggggggggggggggggggggggggggggggggggg
-ggggg{ggggggg|gg}ggggggg]ggggggggggggggggggggggggggggggggggggggggggggggggggg|ggggggggg
+ggggggggggggggggggggggg<<<<<gggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+gggggggggggggggggg<<<<<<<Ζ<<ggggggggggggggggggg|gggggggggggggggggggggg|g[ggggggggggggg
+gggggggggggggggggg<<Ζ<<<<<<<ggggggggg}gggggggggggggggggggggggggggggggggggggggggggggggg
+ggggg{ggggggg|gg}g<<<<<g]gggggggggggggggggggΗgggggggggggggΘggggggggggggggggg|ggggggggg
 ggggggggggggggggggggggggggggggg{ggggggggggggggggggggggggggggggggggggggggggggggggg|gggg
 gggggggggggggggggggggggggggggggggggggggggggggggggggggg}ggggggggggggggggggg[ggggggggggg
 ggggg####=###=#######=###=#######=###=#######=###=###ggggggggggggggggggggggg{gggg[gggg
-ggggg#RlCllllllll#RlllllllllC#Rllllllllll#Alllllllll#ggggggg|ggggg|ggggggggggggggggggg
-g|ggg#lllllolllll#lllllolllll#lllllolllll#lllllollll#ggggggggggggggggggggggggggggggggg
-ggggg#lllllllllll#lllllllllll#lllllllllll#llllllllll#gggggggggggggggggggggggggggggg}gg
-ggggg#lltllblltll#llklltllbll#lltllklltll#llklltllkl##############################gggg
-ggggg#lllllllllll#lllllllllll#lllllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg=llkllbllkll#lltllkllbll#llklltllkll#lltllklltl#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggg$g#lllllllllll#lllllllllll#lllllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lltlzblltll#llklltllbll#lltllklltll#llklhtllkl#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lllllllllll#lllllllllll#lllllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lllllllllll#lllllllllll#llllzlllllK#lllllllllF#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#RdCdd1ddddd#Rdddd1ddddC#Rdddd1ddddd#Addd1ddddd#ggggggg|ggggg|ggggggggggggggggggg
+g|ggg#dddddodd2dd#dd2ddoddddd#dddddodd2dd#dd2ddodddd#ggggggggggggggggggggggggggggggggg
+ggggg#ddddddddddd#ddddddddddd#ddddddddddd#dddddddddd#gggggggggggggggggggggggggggggg}gg
+ggggg#ddtddbddtdd#ddkddtddbdd#ddtddkddtdd#ddkddtddkd##############################gggg
+ggggg#ddddddddddd#ddddddddddd#ddddddddddd#dddddddddd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg=ddkddbddkdd#ddtddkddbdd#ddkddtddkdd#ddtddkddtd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggg$g#ddddddddddd#ddddddddddd#ddddddddddd#dddddddddd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#ddtdzbddtdd#ddkddtddbdd#ddtddkddtdd#ddkdhtddkd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#ddddddddddd#ddddddddddd#ddddddddddd#dddddddddd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#ddddddddddd#ddddddddddd#ddddzdddddK#dddddddddF#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg######+###########+###########+##########+###########YYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#BlJllllllKllllJllllllKlllKllllllJllllKlllllKll#Qnww#YYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg+llllllllllllllllllllllllllllllllzlllllllllllll+wwww#YYYYYYYYYYYYYYYYYYYYYYY#g}gg
-ggggg+llllllllllllllllllzlllllllllllllllllllllllllll+wwXw#YYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#llllllllllllllllllllllllllllllllllllllllllllll#wwww#YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#BdJddddddKddddJddddddKdddKddddddJddddKdddddKdd#Qnww#YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg+ddddddddddddddddddddddddddddddddzddddddddddddd+wwww#YYYYYYYYYYYYYYYYYYYYYYY#g}gg
+ggggg+ddddddddddddddddddzddddddddddddddddddddddddddd+wwXw#YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#d34343dddd3434343dddd3434343ddddd34343dddddddd#wwww#YYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg#########+#########+###########+#########+###########YYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#Dllllllllllllllllllllllll#IVllllllN#MOlllllllW#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#llllllzllllllllllllllllll#lllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-gggg^#lllllllllllllllllllllllll#lllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lloTollloTollloTolloTolll#lqTqTqlll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lllllllllllllllllllllllll#lllllllll#lllllollll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg=llllllllllllllllllpllllll+lllllllll#lllllrllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lllllllllllllllllllllllll#lllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lloTollloTollloTolloTolll#lllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lllllllllllllllllllllllll#llllllill#llslllxlll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#lllllllllllllllllllllllll#lllllllll+llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#llllllblllllllllzllllllll#lllllllll#llllllllll##############################gggg
-ggggg#lUlllllllllllllllllllllLl#lllllllll#llslllllLl#ggggggggggggggggggggggggggggggggg
-ggggg#lllllllllllllllllllllllll#lVllllllN#llllllllll#ggggggggggggggggggggggggggggggggg
+ggggg#Dll5l5lllllllllllllllllll#IVllll7lN#MOuuuuuuuW#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#llllllzllllllllllllllllll#lll7lllll#uuuu898uuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+gggg^#lllllllllllllllllllllllll#lllllllll#uuuuuuuuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lloTollloTollloTolloTolll#lqTqTqlll#uuuuuuuuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllllllllllllllllll#lllllllll#uuuuuouuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg=llllllllllllllllllpllllll+lllllllll#uuuuuruuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllllllllllllllllll#lllllllll#uuuuu2uuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lloTollloTollloTolloTolll#lllllllll#uuuuuuuuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllllllllllllllllll#llllllill#uusuuuxuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllllllllllllllllll#lllllllll+uuuuuuuuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#llllllblllllllllzllllllll#lllllllll#uuΑuuuuuuu##############################gggg
+ggggg#lUlllllllllllllllllllllLl#lllllllll#uusuuuΒuLu#ggggggggggggggggggggggggggggggggg
+ggggg#llllllllllllllllllllT6Tll#lVllllllN#uuuuuuuuuu#ggggggggggggggggggggggggggggggggg
 gg}gg#####=#######++######=#########+##########=#####gggggggggggggggggggggggggggggg|gg
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
 ggccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccgggg
 Ecccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccgggg
 ggccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccgggg
-ggggggggggggggggggggggggggggggccccggggggggggggggggggggggggggggggggcccggggggggggggggggg
+ggggggggggg<6<ggggg<6<ggggggggccccggggg<Ε<ggggggg<6<ggggggggggggggcccggggggggggggggggg
 gggggggggggggggg|gggggggggggg*ccccg;ggggggg$ggggggggggggggggg$g*ggcccggggggggggggggggg
 ggggggggggggggggggggggggggggggccccggggggggggggggggggggggggggggggggcccggggggggggggggggg
 ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggcccg<<><<<><<<><gggg
-ggggg$ggaaaaaaaaaaaaaaaaaaaaa:ccccaaaaaaaaaaaaaaaaaabaaaaaaaaaggggcccggggggggggggggggg
-ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaa&aaaaaaaaaaaaaaaaaaaaaaaaaggggcccggggggggggggggggg
-ggggggggabaaaPPPaaaaaaaaaaaaaaccccaaaa"aaaaPPPaaaaaaaaaaaaaaaaggggcccggggggggggggggggg
+ggggg$ggaaaaaaaaaaaaaaaaaaaaa:ccccaaaaaaaaaaaaaaaaaabaaaaaaaaaggggcccgggggg<<<gggggggg
+ggggggggaaaaaPΔPaaaaaaaaaaaaaaccccaa&aaaaaaaaaaaaaaaaaaaaPΔPaaggggcccgggggg<Λ<gggggggg
+ggggggggabaaaPPPaaaaaaaaaaaaaaccccaaaa"aaaaPPPaaaaaaaaaaaaaaaaggggcccgggggg<<<gggggggg
 ggggggggaaaaaPPPaaaPPPaaaaaaaaccccaaaaaaaaaPPPa`aaaaaaaaa&aaaaggggcccggg)))))gg{gggggg
-ggggggggaaaaaPmPaaaPPPaaaaa"aaccccaaaaaaaaaPfPaaaaaaaaaaaaaaaaggggcccggg)))))ggggggggg
+ggggggggaaaaaPmPaaaPPPaaaaa"aaccccaaaaaaaaaPvPaaaaaaaaaaaaaaaaggggcccggg)))))ggggggggg
 ggggggggaaaaaPPPaaaPyPaaaaaaaaccccaaaaaaaaaPPPaaaaaaaaaaaaaaaaggggcccggg)))))ggggggggg
 ggggggggaaaaaPPPa'aPPPaaaaaaaaccccaaaaaaaaaPPPaaaaaaaaaa"aa'aaggggcccgggggggggg[gggggg
 ggggggggaaaaaaaaaaaPPPaaaaaaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggcccggg{ggggggggggggg
-ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaZaaaaaaaaaaaaaagg|gcccggggggggggggggggg
-g|ggggggaaaaaaaaaZaa-aaaa`aaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggcccggggggg))))gggggg
-ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaPPPPPaaaaaaaaggggcccggggggg))))gggggg
-ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaPPPPPPPPPaaaaaPPePPaaaaaaaaggggcccggggggg))))gggggg
-gggg}gggaaaaaaaaaaaaaaPPPPPaaaccccaPPPP?PPPPaaaaaPPPPPaaaaaaaaggggcccggggggggggggggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaPPPPPPPPPPPZaaaaaaaaaaaaaagg|gcccggggggggggggggggg
+g|ggggggaaaaaaaaaZaa-aaaa`aaaaccccaaPPPPPΓPPPPPaaaaaaaaaaaaaaaggggcccggggggg))))gggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaPPPPPPPPPPPaaPPPPPaaaaaaaaggggcccgg<<<gg))))gggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaPPPPPPPPPaaaaaPPePPaaaaaaaaggggcccgg<Λ<gg))))gggggg
+gggg}gggaaaaaaaaaaaaaaPPPPPaaaccccaPPPP?PPPPaaaaaPPPPPaaaaaaaaggggcccgg<<<gggggggggggg
 ggggggggaaaaaaaaaaaaaaPPjPPaaaccccaPPPPPPPPPaaaaaaaaaaaaaaaaaaggggcccggggggggggggggggg
 ggggggggaaaaaaaaaaaaaaPPPPPaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaagg}gcccggggggggggggggggg
 ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaa'aaaaaaaaaaaaaaaaaaaaggggcccg<<><<<><<<><gggg
 gggggg{gaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggcccggggggggggggggggg
 ggg[ggggggggggggggggggggggggggccccggggggggggggggggggggggggggggggggcccggggg{ggggggggggg
-ggggggggggggggggggggggggggggggccccggg|ggggggggggggggggggggggggggggcccggggggggggggggggg
+ggggggggggggggΙgggggggggggggggccccggg|gggggggΚggggggggggggggggggggcccggggggggggggggggg
 g$gggggg<<><<<><gggggggg<<><<<>(ccgggggg<<><<<><ggggggggggggggggggcccg[ggggggggggggggg
 gggggggggggggggggggggg]gggggggccccgg}gggggggggggggggggggggggggg|ggcccggggggg]ggggggggg
 ggggggggggggggggggggggggggggggccccggggggggggggggggggggggggggggggggcccggggggggggggggggg
@@ -162,24 +188,24 @@ ggggggggggggggggggggggggggggggcEccggggggggggggggggggggggggggggggggcEcggggggggggg
 ,,,,,_............................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,_............................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,_............................................_,,,____________________________,,,,
-,,,,,_......%%%%.................................._,,,_.........................._,,,,
-,,,,,_......%%%%........................%%........_,,,_.........................._,,,,
-,,,,,_..................................%%........_,,,_.........................._,,,,
-,,,,,_..................................%%........_,,,_.........................._,,,,
-,,,,,_..................................%%........_,,,_.........................._,,,,
+,,,,,_......Ν....................................._,,,_.........................._,,,,
+,,,,,_......Μ.Μ.........................Ν........._,,,_.........................._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_...................................Μ........_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
-,,,,,_..................S........................._,,,_.......%%%%%%%%..........._,,,,
-,,,,,_............................................_,,,_.......%%%%%%%%..........._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_..................S........................._,,,_.......ΞΟΞΞΟΞΞΟΞ.........._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_..........................................0._,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
-,,,,^............................................._,,,_.......%%%%%%%%..........._,,,,
-,,,,,_........................%%%................._,,,_.......%%%%%%%%..........._,,,,
-,,,,,_........................%%%................._,,,_.........................._,,,,
-,,,,,_........................%%%................._,,,_.........................._,,,,
+,,,,^............................................._,,,_.......ΞΟΞΞΟΞΞΟΞ.........._,,,,
+,,,,,_........................Ν..................._,,,_.........................._,,,,
+,,,,,_.........................Μ.................._,,,_.........................._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.....................H...._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,

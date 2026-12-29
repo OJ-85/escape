@@ -30,7 +30,6 @@ J container kind=shelf loot=loot.common.garage
 U container kind=crate loot=loot.common.hardware
 W workbench tier=1
 V container kind=crate loot=loot.common.workshop
-s prop asset=sprite.world.car_sedan physics=low
 n prop asset=sprite.world.oil_stain
 i light colour=#cfe0ff radius_m=6 flicker=0.4
 m prop asset=sprite.world.tyre
@@ -40,8 +39,8 @@ y prop asset=sprite.world.car_sedan_cream physics=low angle=90
 f prop asset=sprite.world.car_burnt physics=low angle=90
 h spawn enemy=enemy.crawler state=dormant
 N tile asset=tile.world.gravel physics=low
-e prop asset=sprite.world.fence_wood physics=low
-Y prop asset=sprite.world.fence_wood physics=low angle=90
+e prop asset=sprite.world.fence_chain physics=low
+Y prop asset=sprite.world.fence_chain physics=low angle=90
 O prop asset=sprite.world.barricade physics=low
 Q prop asset=sprite.world.barrel physics=low
 D prop asset=sprite.world.barrel_blue physics=low
@@ -56,6 +55,14 @@ G prop asset=sprite.world.papers angle=75
 P prop asset=sprite.world.puddle
 ? prop asset=sprite.world.puddle angle=200
 ^ link to=roof kind=pipe
+T prop asset=sprite.world.pickup physics=low
+Z prop asset=sprite.world.rug_blue
+d prop asset=sprite.world.nightstand physics=low
+g prop asset=sprite.world.sink physics=low
+u prop asset=sprite.world.pallet physics=low
+2 prop asset=sprite.world.pallet_boxes physics=low
+3 prop asset=sprite.world.bench physics=low
+4 prop asset=sprite.world.air_conditioner physics=low
 
 @level street
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
@@ -65,26 +72,26 @@ vNvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 vNvv####=#########=#######aaaaaaaaaaav
 vYvv#RwwwwkwC#cckIkIkcJcU#aaaaaaaaaaav
 vNvv#www0wwww#ccccccccccc#aaaaMMMaaaav
-vNvv=wtwwwwww#ccccccccccc#^aaaMMMaaaav
+vNvv=wtwwwwdw#ccccccccccc#^aaaMMMaaaav
 vNvv#ww1wwbww+ciccccccczc#aaaaMyMaaaav
-vYvv#wtwwwwww#cccIIIIIccc#aaaaMMMaaaav
-vNvv#wwwwwwww#cccIIsIIccc+aaaaMMMaaaav
+vYvv#wtwZwwww#cccIIIIIccc#aaaaMMMaaaav
+vNvv#wwwwwwww#cccIITIIccc+aaaaMMMaaaav
 vNvv######+###cccIIIIIccc+aaaaaaaaaaav
-vNvv#KFllllll#ccccccccccc#aaaaaaaahaav
+vNvv#KFlgllll#ccccccccccc#aaaaaaaahaav
 vYvv#llllqlll#ccccccncccc#aaaaaaaaaaav
 vNvv=llllplll+ccccccccmmc#aaaaaaaaaaav
 vNvv#llllrlll#ccccccccccc#aaaaMMMaaaav
 vNvv#olllllLl#ccWcccccccV#aaaaMMMaaaav
 vYvv####+#########=#######aaaaMfMaaaav
-vNvvvvvvvvvvvvvvvvvvvvvvvvaaPaMMMaaaav
+vNvvvvvvvvvvvvN3NvvvvvvvvvaaPaMMMaaaav
 vvvvvvvvvvvvvvvvvvvHvvvvvvaaaaMMMaaaav
 vvvvvvvvvGvvvvvvSvvvvvvvvvaaaaaaaaaaav
 vvvvvvvvvvvBvvvvvvvvvvvvvvaaaaaaaaaaaE
-vvvvHvvvvvvvvvvvvvvvvvbvvvaaa?aaaaaaav
+vvvvHvvvuv2vvvvvvvvvvvbvvvaaa?aaaaaaav
 vNvvvvvvQvvvvvvvvvUvvvvvvvaaaaaaaaaaav
 vNvvvvQvvvvvvvvvvvvvvvvvvvaaaOMOMOaaav
 vYvvvvvDvvvvNNeNNvvvvvvvvvaaaaaaaaaaav
-vNvvvvvvvvvvvvvvvvvvvvvGvvaaaaaaaaaaav
+vNvvvvvvvvvvvvvvvvv2vvvGvvaaaaaaaaaaav
 vNvvvvvvvvvvvvvvvvvvvvvvvvaajaaaaaaaav
 vNvvvvvvvzvvvHvvvvvvxvvvvvaaaaaaaaaaav
 vYvvvvvvvvvvvvvvvvvvvvvvvvaaAaaaaaaaav
@@ -104,8 +111,8 @@ ccccccccccccccccccEccccccccccccccccccc
 ,,,,_...................._,,,,,,,,,,,,
 ,,,,_...................._,,,,,,,,,,,,
 ,,,,_.....................^,,,,,,,,,,,
-,,,,_....%%%............._,,,,,,,,,,,,
-,,,,_....%%%............._,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,_.....4.............._,,,,,,,,,,,,
 ,,,,_...................._,,,,,,,,,,,,
 ,,,,_...................._,,,,,,,,,,,,
 ,,,,_...................._,,,,,,,,,,,,
