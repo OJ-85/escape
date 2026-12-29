@@ -1,0 +1,30 @@
+[
+  {
+    "id": "enemy.husk",
+    "tags": [
+      "common"
+    ],
+    "name_key": "infected.husk.name",
+    "scene": "res://game/infected/infected.tscn",
+    "team": "infected",
+    "health": 60,
+    "colour": "#d9d4c2",
+    "dormant_by_day": true,
+    "wander_speed_mps": 0.6,
+    "investigate_speed_mps": 1.4,
+    "chase_speed_mps": 2.4,
+    "daylight_speed": 0.5,
+    "sight_range_m": 12,
+    "sight_angle_deg": 120,
+    "notice_seconds": 0.6,
+    "memory_seconds": 5,
+    "wake_loudness": 0.3,
+    "attack_damage": 18,
+    "attack_windup_s": 0.45,
+    "attack_recover_s": 0.7,
+    "sound_notice": "sfx.infected.husk_notice",
+    "sound_attack": "sfx.infected.husk_attack",
+    "sound_hurt": "sfx.infected.husk_hurt",
+    "sound_death": "sfx.infected.husk_death"
+  }
+]
