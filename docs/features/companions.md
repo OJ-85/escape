@@ -7,6 +7,8 @@ People to rescue, who then follow, wait, hide, and live and work in the hideout.
 | Person | Where | Wants | Good at |
 | --- | --- | --- | --- |
 | Teo Lasko, bus mechanic | Millrace, on the roof of the plaza | a bandage | `repair` |
+| Imani Frost, nurse | Brennock, office wing of Saint Anselm Hospital | a first aid kit | `nurse` |
+| Kit Arroyo, runner | Brennock, roof of the Courier print works | tinned food | `forage` |
 | Anneke Thole, corporal | The Buffer, office of the quarantine pens | a suppressant | `watch` |
 | Sunniva Dahl, crane operator | The Stacks, roof at the container port | a can of fuel | `watch` |
 | Amos Rusk, hunter | Coldwater Valley, in the old chapel | water | `forage` |

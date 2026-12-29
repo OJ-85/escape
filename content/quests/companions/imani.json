@@ -1,0 +1,75 @@
+[
+  {
+    "id": "quest.companions.imani",
+    "title_key": "companions.imani.title",
+    "summary_key": "companions.imani.summary",
+    "fail_when": [{"if": "companion", "npc": "npc.companions.imani", "state": "dead"}],
+    "stages": [
+      {
+        "id": "find",
+        "objectives": [
+          {
+            "id": "find",
+            "type": "reach",
+            "location": "location.brennock.hospital",
+            "text_key": "companions.imani.find"
+          }
+        ]
+      },
+      {
+        "id": "free",
+        "objectives": [
+          {
+            "id": "free",
+            "type": "meet",
+            "text_key": "companions.imani.free",
+            "when": [{"if": "companion", "npc": "npc.companions.imani", "state": "with_us"}]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "objectives": [
+          {
+            "id": "home",
+            "type": "meet",
+            "text_key": "companions.imani.home",
+            "when": [{"if": "companion", "npc": "npc.companions.imani", "state": "safe"}]
+          }
+        ]
+      }
+    ],
+    "on_complete": [{"do": "reputation", "faction": "faction.holdouts", "amount": 5}]
+  },
+  {
+    "id": "quest.companions.air_imani",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "companions.air.title",
+    "summary_key": "companions.air.summary",
+    "requires": [
+      {"if": "region", "region": "region.brennock"},
+      {"if": "phase", "phase": "day"},
+      {"if": "quest", "quest": "quest.main.terminal", "state": "completed"},
+      {"if": "companion", "npc": "npc.companions.imani", "state": "stranded"},
+      {"if": "flag", "flag": "companions.imani.met", "not": true}
+    ],
+    "on_start": [
+      {"do": "radio", "dialogue": "dialogue.companions.imani_call"},
+      {"do": "start_quest", "quest": "quest.companions.imani"}
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "companions.air.title",
+            "when": [{"if": "region", "region": "region.brennock"}]
+          }
+        ]
+      }
+    ]
+  }
+]
