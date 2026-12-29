@@ -10,7 +10,7 @@ What the player reads when a run is over. How slides are chosen is in [escape.md
 4. **The state and the blood**, `epilogue`: what became of Cauterize, then clean or carrier.
 5. **The last page**, `epilogue_last`. There are 16, one for each combination of clean or carrier, alone or not, and Cauterize on time, late, stopped or never planned.
 
-`tests/unit/endings` checks every combination: exactly one slide of each kind, a text that fits the screen, and a picture.
+`tests/unit/endings` checks every combination: exactly one slide of each kind, a text that fits the screen, and no picture that does not exist.
 
 ## Endings without an escape
 

@@ -119,7 +119,9 @@ func test_every_page_is_written_and_fits() -> void:
 			assert_lte(_height(key, "large"), EndingSlidesScreen.TEXT_HEIGHT * 4.0 / 3.0, key)
 
 
-func test_every_picture_exists() -> void:
+## A slide without one shows the drawn skyline.
+func test_every_picture_that_is_named_exists() -> void:
 	for def: EndingDef in _all():
 		for slide: EndingSlide in def.pages:
-			assert_true(Assets.has(slide.image), "%s has a picture" % slide.text_key)
+			var is_there: bool = slide.image == &"" or Assets.has(slide.image)
+			assert_true(is_there, "%s names a picture that exists" % slide.text_key)
