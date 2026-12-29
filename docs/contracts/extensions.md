@@ -23,6 +23,7 @@ An entry has a `scene` or a `script`. Entries are created in `order`, then by ID
 | `map_markers` | `MapChunk`, at each map marker whose type is the entry's ID | a `Node2D`. `map_setup(marker)` is called first. The highest order wins. |
 | `services` | `Services` | a node, see below |
 | `scenes` | whoever needs that scene | a scene, see below |
+| `save_migrations` | the save service, when it loads an older save | a script with `migrate(data)`, see [saves.md](saves.md) |
 
 Use a slot with `Extensions.attach(slot, host)`, `Extensions.entries(slot)` or `Extensions.pick(slot, id)`. To offer a slot of your own, declare it in `content/extensions/_slots/<feature>.json`: `{"slots": ["name"]}`.
 
@@ -33,11 +34,12 @@ In `services` and `scenes`, several entries can share an ID and the highest `ord
 | Slot | ID | Default | Replaced by |
 | --- | --- | --- | --- |
 | `services` | `save` | `SaveService`, in memory | A9 |
+| `services` | `flow` | `FlowService`, reached with `other` | nobody |
 | `services` | `audio` | `AudioService`, silent | A8 |
 | `services` | `platform` | `PlatformService`, no store | E5 |
 | `scenes` | `player` | placeholder actor | A1 |
 | `scenes` | `hud` | none, the sandbox attaches the `hud` slot itself | A7, a `CanvasLayer` that attaches the slot |
-| `scenes` | `main_menu` | none | A7, opened by the game flow |
-| `scenes` | `main` | the sandbox room, the first scene after start | A9 |
+| `scenes` | `main` | the sandbox room, the first scene after start | A9, which opens `main_menu` |
+| `scenes` | `main_menu`, `loading`, `play`, `death`, `ending` | plain screens and a plain room from [the flow feature](../features/flow.md) | A7, A12, B11, B14 |
 
 A replacement service extends the default class and overrides its methods. Reach services with `Services.save`, `Services.audio` and `Services.platform`. A feature can add a service under a new ID and reach it with `Services.other(&"id")`.
