@@ -1,0 +1,154 @@
+[
+  {
+    "id": "quest.main.air_stacks_in", "hidden": true, "auto_start": true,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [{"if": "region", "region": "region.stacks"}],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.stacks_in"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "region", "region": "region.stacks"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_coldwater_in", "hidden": true, "auto_start": true,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [{"if": "region", "region": "region.coldwater"}],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.coldwater_in"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "region", "region": "region.coldwater"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_buffer_in", "hidden": true, "auto_start": true,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [{"if": "region", "region": "region.buffer"}],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.buffer_in"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "region", "region": "region.buffer"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_bulletin_two", "hidden": true, "auto_start": true,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [
+      {"if": "region", "region": "region.brennock"},
+      {"if": "phase", "phase": "day"},
+      {"if": "day", "min": 8}
+    ],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.bulletin_two"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "region", "region": "region.brennock"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_night_talk", "hidden": true, "auto_start": true,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [
+      {"if": "region", "region": "region.brennock"},
+      {"if": "phase", "phase": "night"},
+      {"if": "day", "min": 9}
+    ],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.night_talk"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "region", "region": "region.brennock"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_one_before", "hidden": true, "auto_start": true,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [
+      {"if": "region", "region": "region.stacks"},
+      {"if": "phase", "phase": "night"},
+      {"if": "quest", "quest": "quest.main.toll", "state": "completed"}
+    ],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.one_before"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "region", "region": "region.stacks"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_bulletin_three", "hidden": true, "auto_start": true,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [{"if": "region", "region": "region.coldwater"}, {"if": "phase", "phase": "day"}],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.bulletin_three"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "region", "region": "region.coldwater"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_last_night", "hidden": true, "auto_start": true,
+    "title_key": "main.air.title", "summary_key": "main.air.summary",
+    "requires": [
+      {"if": "region", "region": "region.buffer"},
+      {"if": "phase", "phase": "night"},
+      {"if": "quest", "quest": "quest.main.wren", "state": "completed"}
+    ],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.last_night"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "main.air.title",
+            "when": [{"if": "region", "region": "region.buffer"}]
+          }
+        ]
+      }
+    ]
+  }
+]

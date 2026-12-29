@@ -1,0 +1,135 @@
+[
+  {
+    "id": "dialogue.main.osei_first", "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.main.terminal", "stage": "meet"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.osei_first.a_1", "narration": true},
+          {"text_key": "main.osei_first.a_2"},
+          {"text_key": "main.osei_first.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.osei_first.a_c1", "to": "ines"},
+          {"text_key": "main.osei_first.a_c2", "to": "out"}
+        ]
+      },
+      {"id": "ines", "lines": [{"text_key": "main.osei_first.ines_1"}], "next": [{"to": "out"}]},
+      {
+        "id": "out",
+        "lines": [
+          {"text_key": "main.osei_first.out_1"},
+          {"text_key": "main.osei_first.out_2"},
+          {"text_key": "main.osei_first.out_3"}
+        ],
+        "choices": [
+          {"text_key": "main.osei_first.out_c1", "to": "end"},
+          {"text_key": "main.osei_first.out_c2", "to": "get"}
+        ]
+      },
+      {"id": "get", "lines": [{"text_key": "main.osei_first.get_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.main.osei_date", "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.main.date", "stage": "tell"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.osei_date.a_1", "narration": true},
+          {"text_key": "main.osei_date.a_2"},
+          {"text_key": "main.osei_date.a_3", "when": [{"if": "open_clock", "not": true}]},
+          {"text_key": "main.osei_date.a_4", "when": [{"if": "open_clock"}]},
+          {"text_key": "main.osei_date.a_5"}
+        ],
+        "choices": [
+          {
+            "text_key": "main.osei_date.a_c1", "to": "tell",
+            "effects": [
+              {"do": "set_flag", "flag": "main.told_terminal"},
+              {"do": "reputation", "faction": "faction.holdouts", "amount": 5}
+            ]
+          },
+          {
+            "text_key": "main.osei_date.a_c2", "to": "wait",
+            "effects": [{"do": "set_flag", "flag": "main.kept_quiet"}]
+          }
+        ]
+      },
+      {"id": "tell", "lines": [{"text_key": "main.osei_date.tell_1"}], "next": [{"to": "plan"}]},
+      {"id": "wait", "lines": [{"text_key": "main.osei_date.wait_1"}], "next": [{"to": "plan"}]},
+      {
+        "id": "plan",
+        "lines": [{"text_key": "main.osei_date.plan_1"}, {"text_key": "main.osei_date.plan_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.osei_ways", "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.main.ways", "stage": "proof"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.osei_ways.a_1"},
+          {"text_key": "main.osei_ways.a_2"},
+          {"text_key": "main.osei_ways.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.osei_ways.a_c1", "to": "how"},
+          {"text_key": "main.osei_ways.a_c2", "to": "sister"}
+        ]
+      },
+      {"id": "sister", "lines": [{"text_key": "main.osei_ways.sister_1"}], "next": [{"to": "how"}]},
+      {
+        "id": "how",
+        "lines": [{"text_key": "main.osei_ways.how_1"}, {"text_key": "main.osei_ways.how_2"}],
+        "choices": [{"text_key": "main.osei_ways.how_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.osei", "npc": "npc.main.osei", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true,
+        "lines": [
+          {
+            "text_key": "main.osei.hub_1",
+            "when": [{"if": "flag", "flag": "main.told_terminal", "not": true}]
+          },
+          {"text_key": "main.osei.hub_2", "when": [{"if": "flag", "flag": "main.told_terminal"}]}
+        ],
+        "choices": [
+          {"text_key": "main.osei.hub_c1", "to": "how", "once": true},
+          {"text_key": "main.osei.hub_c2", "to": "fca", "once": true},
+          {"text_key": "main.osei.hub_c3", "to": "news"},
+          {"text_key": "main.osei.hub_c4", "to": "end"}
+        ]
+      },
+      {"id": "how", "lines": [{"text_key": "main.osei.how_1"}], "next": [{"to": "hub"}]},
+      {"id": "fca", "lines": [{"text_key": "main.osei.fca_1"}], "next": [{"to": "hub"}]},
+      {
+        "id": "news",
+        "lines": [
+          {
+            "text_key": "main.osei.news_1",
+            "when": [{"if": "item", "item": "item.evidence_ledger", "not": true}]
+          },
+          {
+            "text_key": "main.osei.news_2",
+            "when": [{"if": "item", "item": "item.evidence_ledger"}]
+          },
+          {"text_key": "main.osei.news_3"}
+        ],
+        "next": [{"to": "hub"}]
+      }
+    ]
+  }
+]

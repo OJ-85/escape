@@ -28,8 +28,11 @@ func is_met(rule: StringName, args: Dictionary) -> bool:
 
 ## Opens a crossing. While the region behind it is not in the game yet, the run ends with the
 ## given ending instead, because travelling there would leave a save that cannot be opened.
+## Sandboxes have no crossings.
 func apply(_rule: StringName, args: Dictionary) -> void:
 	var regions: RegionService = RegionService.current()
+	if RegionPlay.current(tree()) == null:
+		return
 	var crossing: StringName = id_in(args, "crossing")
 	var here: Dictionary = RegionDef.find(regions.region_id).crossing(crossing)
 	if RegionDef.exists(StringName(here["to"] as String)):

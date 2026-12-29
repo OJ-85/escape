@@ -1,0 +1,114 @@
+[
+  {
+    "id": "dialogue.main.wren_face", "npc": "npc.main.wren",
+    "when": [{"if": "stage", "quest": "quest.main.wren", "stage": "meet"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.wren_face.a_1", "narration": true},
+          {"text_key": "main.wren_face.a_2"},
+          {"text_key": "main.wren_face.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.wren_face.a_c1", "to": "wrote"},
+          {"text_key": "main.wren_face.a_c2", "to": "them"}
+        ]
+      },
+      {
+        "id": "wrote",
+        "lines": [{"text_key": "main.wren_face.wrote_1"}, {"text_key": "main.wren_face.wrote_2"}],
+        "next": [{"to": "why"}]
+      },
+      {"id": "them", "lines": [{"text_key": "main.wren_face.them_1"}], "next": [{"to": "why"}]},
+      {
+        "id": "why",
+        "lines": [
+          {
+            "text_key": "main.wren_face.why_1",
+            "when": [{"if": "flag", "flag": "main.pressed_wren"}]
+          },
+          {
+            "text_key": "main.wren_face.why_2",
+            "when": [
+              {"if": "flag", "flag": "main.spared_wren"},
+              {"if": "flag", "flag": "main.pressed_wren", "not": true}
+            ]
+          },
+          {"text_key": "main.wren_face.why_3"}
+        ],
+        "choices": [
+          {
+            "text_key": "main.wren_face.why_c1", "to": "come",
+            "effects": [
+              {"do": "set_flag", "flag": "main.wren_ally"},
+              {"do": "set_flag", "flag": "act1.wren_trust"}
+            ]
+          },
+          {
+            "text_key": "main.wren_face.why_c2", "to": "say",
+            "effects": [
+              {"do": "set_flag", "flag": "main.wren_ally"},
+              {"do": "set_flag", "flag": "main.wren_speaks"},
+              {"do": "set_flag", "flag": "act1.wren_trust"}
+            ]
+          },
+          {
+            "text_key": "main.wren_face.why_c3", "to": "need",
+            "effects": [
+              {"do": "set_flag", "flag": "main.wren_unforgiven"},
+              {"do": "set_flag", "flag": "act1.wren_trust"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "come",
+        "lines": [{"text_key": "main.wren_face.come_1"}, {"text_key": "main.wren_face.come_2"}],
+        "next": [{"to": "side"}]
+      },
+      {
+        "id": "say",
+        "lines": [{"text_key": "main.wren_face.say_1"}, {"text_key": "main.wren_face.say_2"}],
+        "next": [{"to": "side"}]
+      },
+      {"id": "need", "lines": [{"text_key": "main.wren_face.need_1"}], "next": [{"to": "side"}]},
+      {
+        "id": "side",
+        "lines": [
+          {"text_key": "main.wren_face.side_1"},
+          {"text_key": "main.wren_face.side_2"},
+          {"text_key": "main.wren_face.side_3", "when": [{"if": "open_clock", "not": true}]},
+          {"text_key": "main.wren_face.side_4", "when": [{"if": "open_clock"}]}
+        ],
+        "choices": [{"text_key": "main.wren_face.side_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.wren_here", "npc": "npc.main.wren", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true,
+        "lines": [
+          {
+            "text_key": "main.wren_here.hub_1",
+            "when": [{"if": "flag", "flag": "main.wren_unforgiven", "not": true}]
+          },
+          {
+            "text_key": "main.wren_here.hub_2",
+            "when": [{"if": "flag", "flag": "main.wren_unforgiven"}]
+          }
+        ],
+        "choices": [
+          {"text_key": "main.wren_here.hub_c1", "to": "like", "once": true},
+          {"text_key": "main.wren_here.hub_c2", "to": "way"},
+          {"text_key": "main.wren_here.hub_c3", "to": "end"}
+        ]
+      },
+      {"id": "like", "lines": [{"text_key": "main.wren_here.like_1"}], "next": [{"to": "hub"}]},
+      {"id": "way", "lines": [{"text_key": "main.wren_here.way_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]

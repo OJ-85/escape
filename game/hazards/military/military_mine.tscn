@@ -1,0 +1,45 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://game/hazards/military/military_mine.gd" id="me"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="lvl"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="sav"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="int"]
+[ext_resource type="Script" path="res://game/core/components/noise_emitter.gd" id="noi"]
+[ext_resource type="Script" path="res://game/core/components/hurtbox.gd" id="hur"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 14.0
+
+[sub_resource type="CircleShape2D" id="body"]
+radius = 7.0
+
+[node name="Mine" type="Node2D" groups=["entity"]]
+script = ExtResource("me")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("lvl")
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("sav")
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("int")
+prompt_key = &"military.mine.disarm"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("reach")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("hur")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("body")
+
+[node name="Trigger" type="Area2D" parent="."]
+collision_layer = 0
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger"]
+
+[node name="NoiseEmitter" type="Node2D" parent="."]
+script = ExtResource("noi")

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "dialogue.main.crash", "npc": "npc.main.recorder", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.crash.a_1", "narration": true},
+          {"text_key": "main.crash.a_2", "narration": true},
+          {"text_key": "main.crash.a_3", "narration": true}
+        ],
+        "choices": [{"text_key": "main.crash.a_c1", "to": "end"}]
+      }
+    ]
+  }
+]

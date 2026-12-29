@@ -1,0 +1,50 @@
+[
+  {
+    "id": "dialogue.main.kowal_train", "npc": "npc.main.kowal",
+    "when": [{"if": "stage", "quest": "quest.main.fuel", "stage": "ask"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.kowal_train.a_1", "narration": true},
+          {"text_key": "main.kowal_train.a_2"},
+          {"text_key": "main.kowal_train.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.kowal_train.a_c1", "to": "what"},
+          {"text_key": "main.kowal_train.a_c2", "to": "end"}
+        ]
+      },
+      {
+        "id": "what", "lines": [{"text_key": "main.kowal_train.what_1"}],
+        "choices": [{"text_key": "main.kowal_train.what_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.kowal_done", "npc": "npc.main.kowal",
+    "when": [{"if": "stage", "quest": "quest.main.fuel", "stage": "back"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.kowal_done.a_1"}, {"text_key": "main.kowal_done.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.kowal", "npc": "npc.main.kowal", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "main.kowal.hub_1"}],
+        "choices": [
+          {"text_key": "main.kowal.hub_c1", "to": "boat"},
+          {"text_key": "main.kowal.hub_c2", "to": "end"}
+        ]
+      },
+      {"id": "boat", "lines": [{"text_key": "main.kowal.boat_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]

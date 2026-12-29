@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {
+      "id": "any_route", "script": "res://game/main_story/main_story_rules.gd",
+      "params": {"fields": {"state": "one_of:chosen|ready|underway"}}
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"entries": [
+  {"id": "mine", "scene": "res://game/hazards/military/military_mine.tscn", "order": 10},
+  {"id": "fuse_box", "scene": "res://game/hazards/military/military_fuse_box.tscn", "order": 10},
+  {"id": "post", "scene": "res://game/hazards/military/military_post.tscn", "order": 10}
+]}
