@@ -1,0 +1,29 @@
+// The tinker's pitch. Someone mended things here, and lined them up to be collected.
+@location location.millrace.tinker
+@name millrace.place.tinker
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+T prop asset=sprite.world.television physics=low
+k prop asset=sprite.world.leaves_small angle=20
+j prop asset=sprite.world.tyre
+S prop asset=sprite.world.shopping_cart physics=low angle=30
+W workbench
+A prop asset=sprite.world.washing_machine physics=low
+1 container kind=crate loot=loot.millrace.tinker
+B prop asset=sprite.world.tree_leafy physics=low
+
+@level street
+gggggggEgggg
+gBgggggggggg
+ggg#####gggg
+ggg#1Ww#ggkg
+ggg#www#gggg
+ggggwwwggggg
+gTgggggggAgg
+ggggSgggggjg
+ggjgggggTggg
+gggggEgggggg

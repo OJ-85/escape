@@ -1,0 +1,27 @@
+// The drop that missed. Pallets of water with a parachute still tied to them. The town was told none had come.
+@location location.millrace.water_drop
+@name millrace.place.water_drop
+@size 12 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+l prop asset=sprite.world.leaves angle=75
+k prop asset=sprite.world.leaves_small angle=20
+r prop asset=sprite.world.papers angle=30
+p prop asset=sprite.world.pallet angle=12
+x prop asset=sprite.world.pallet_boxes physics=low
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.millrace.water_drop
+2 container kind=crate loot=loot.millrace.water_drop
+
+@level street
+ggggggEggggg
+gkgggggggggg
+gggpgggxgggg
+gg1ggggggpgg
+gggggxgggggg
+ggggggg2ggzg
+gpgggggggggg
+ggggglggggrg
+ggggEggggggg

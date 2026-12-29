@@ -1,7 +1,8 @@
 extends Node
 ## A street of Millrace as it is in play: sight, light, weather layers and colour grade.
 ## tools/validate/check_senses.py measures how bright these pictures are. `params` holds the
-## "hour", whether the "torch" is on, the "fog", and the "place" at whose door the player stands.
+## "hour", whether the "torch" is on, the "fog", the "place" at whose door the player stands,
+## and the "seed" of a run that has this place.
 
 const REGION: PackedScene = preload("res://game/millrace/sandbox/millrace.tscn")
 
@@ -12,6 +13,7 @@ func golden_setup(params: Dictionary) -> void:
 	sandbox.add_to_group(LightingSystem.PRESENTED_GROUP)
 	sandbox.start_hour = params["hour"] as float
 	sandbox.show_hud = false
+	sandbox.run_seed = int(params["seed"] as float)
 	add_child(sandbox)
 	var weather: WeatherSystem = WeatherSystem.new()
 	sandbox.add_child(weather)

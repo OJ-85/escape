@@ -1,0 +1,31 @@
+// The dog run. The gate is bent from the inside.
+@location location.millrace.dog_run
+@name millrace.place.dog_run
+@size 13 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+d tile asset=tile.world.dirt
+h prop asset=sprite.world.bush physics=veil angle=40
+k prop asset=sprite.world.leaves_small angle=20
+q prop asset=sprite.world.body_bag angle=80
+C spawn enemy=enemy.crawler state=dormant
+F prop asset=sprite.world.fence_chain physics=low
+G prop asset=sprite.world.fence_chain physics=low angle=90
+1 container kind=crate loot=loot.common.garage
+2 container kind=shelf loot=loot.common.hardware
+B prop asset=sprite.world.bathtub physics=low
+
+@level street
+gggggggEggggg
+gIIFIIIIFIIgg
+gIddddddddIgg
+gGdBddddCdGgg
+gIddddddddggg
+gIdddddqddIgg
+gIIFIIddIIIgg
+ggg1ggggg2ggg
+gkggggggggggh
+ggggggEgggggg

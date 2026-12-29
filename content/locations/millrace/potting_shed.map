@@ -1,0 +1,27 @@
+// The potting shed. Tools hung in order of size, each inside its own painted outline.
+@location location.millrace.potting_shed
+@name millrace.place.potting_shed
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+h prop asset=sprite.world.bush physics=veil angle=40
+k prop asset=sprite.world.leaves_small angle=20
+1 container kind=shelf loot=loot.common.hardware
+2 container kind=shelf loot=loot.common.workshop
+3 container kind=crate loot=loot.common.garage
+R room size=6x3 daylight=0.4
+
+@level street
+gggggggEgggg
+gkgggggggggg
+gg########gg
+gg#R1ww2w#gg
+gg=wwwwww#gg
+gg#ww3www#gg
+gg####+###gg
+gggggggggggg
+ghghggghghgg
+ggggggEggggg

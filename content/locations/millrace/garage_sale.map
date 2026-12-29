@@ -1,0 +1,29 @@
+// Everything must go. A yard sale with the prices still on. Somebody left the right money.
+@location location.millrace.garage_sale
+@name millrace.place.garage_sale
+@size 13 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+T prop asset=sprite.world.television physics=low
+k prop asset=sprite.world.leaves_small angle=20
+r prop asset=sprite.world.papers angle=30
+s prop asset=sprite.world.suitcase angle=15
+D prop asset=sprite.world.table physics=low
+A prop asset=sprite.world.armchair physics=low angle=200
+R prop asset=sprite.world.rug_blue
+1 container kind=crate loot=loot.common.garage
+2 container kind=crate loot=loot.common.shop
+B prop asset=sprite.world.bookcase physics=low
+
+@level street
+gggggggEggggg
+gkggggggggggg
+ggDgDggggDgDg
+ggggggRgggggg
+g1ggggggggAgg
+ggTggggDg2ggg
+gggggggggggBg
+gsgggrggggggg
+ggggggEgggggg

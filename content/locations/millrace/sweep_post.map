@@ -1,0 +1,30 @@
+// The sweep post. Authority lights, Authority crates. They were in a hurry to be somewhere else.
+@location location.millrace.sweep_post
+@name millrace.place.sweep_post
+@size 14 9
+@tags scene sweep
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+F prop asset=sprite.world.floodlight physics=low
+S prop asset=sprite.world.sandbags physics=low
+D prop asset=sprite.world.desk physics=low
+1 container kind=locker loot=loot.millrace.sweep
+2 container kind=crate loot=loot.common.police
+3 container kind=crate loot=loot.common.pharmacy
+L light colour=#e8f0ff radius_m=8
+G prop asset=sprite.world.generator physics=low
+N prop asset=sprite.world.barrier physics=low
+
+@level street
+gggggggEgggggg
+gISIggggggISIg
+gggFggggggFggg
+gg1ggggLggggGg
+ggggDggggggggg
+gg2ggrgggg3ggg
+gggggggggggggg
+gINIggggggINIg
+ggggggEggggggg

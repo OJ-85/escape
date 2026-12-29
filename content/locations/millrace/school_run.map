@@ -1,0 +1,31 @@
+// The school run. The late bus. It left the road at some speed.
+@location location.millrace.school_run
+@name millrace.place.school_run
+@size 16 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+h prop asset=sprite.world.bush physics=veil angle=40
+y prop asset=sprite.world.tree_dead physics=low angle=70
+k prop asset=sprite.world.leaves_small angle=20
+r prop asset=sprite.world.papers angle=30
+s prop asset=sprite.world.suitcase angle=15
+u prop asset=sprite.world.rubble angle=40
+z spawn enemy=enemy.husk state=dormant
+B prop asset=sprite.world.school_bus physics=low
+1 container kind=crate loot=loot.millrace.school_run
+2 container kind=crate loot=loot.common.trash
+
+@level street
+ggggggggggggEggg
+gggugggggggggkgg
+gyIIIIIIIIIgsggg
+ggIIIIBIIIIggggg
+ggIIIIIIIIIgrggg
+gugggggggzggggg1
+ggggsggggggggggg
+gg2gggrggggggggh
+ggggggggzggkgggg
+gggggggEgggggggg

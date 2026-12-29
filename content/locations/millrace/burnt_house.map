@@ -1,0 +1,30 @@
+// Number eleven. Four walls and a bath. The mailbox is untouched.
+@location location.millrace.burnt_house
+@name millrace.place.burnt_house
+@size 13 11
+@tags scene burnt
+
+@legend
+g tile asset=tile.world.grass
+y prop asset=sprite.world.tree_dead physics=low angle=70
+u prop asset=sprite.world.rubble angle=40
+z spawn enemy=enemy.husk state=dormant
+B prop asset=sprite.world.bathtub physics=low
+F prop asset=sprite.world.fridge physics=low
+1 container kind=crate loot=loot.common.bedroom
+2 container kind=crate loot=loot.common.hardware
+M prop asset=sprite.world.mailbox physics=low
+U tile asset=tile.buffer.scorched
+
+@level street
+gggggggEggggg
+ggggggggggggg
+gg##=###ggggg
+gg#UuUU#U##gg
+gg#1UUUUUuUgg
+gg#UzU#UBU#gg
+ggUUUU#UU2#gg
+gg#F#+####=gg
+ggguggggggggg
+gyggggMgggggg
+gggggEggggggg

@@ -1,0 +1,28 @@
+// The smokehouse. It still smells good, which is not good at all.
+@location location.millrace.smokehouse
+@name millrace.place.smokehouse
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+f prop asset=sprite.world.log physics=low angle=10
+z spawn enemy=enemy.husk state=dormant
+1 container kind=shelf loot=loot.millrace.smokehouse
+2 container kind=shelf loot=loot.common.kitchen
+R room size=4x4 daylight=0.2
+B prop asset=sprite.world.barrel physics=low
+
+@level street
+ggggggEgggg
+ggggggggggT
+gg######ggg
+gg#R1ww#ggg
+gg#wwzw+ggg
+gg#wwww#fgg
+gg#2www#ggg
+gg######ggg
+gBggggggfgg
+gggggEggggg

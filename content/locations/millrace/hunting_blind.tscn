@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from hunting_blind.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "wall", "tile.world.floor_wood")
+ground = PackedStringArray("000000000000....", "000000000000....", "000000000000....", "000010001000....", "000013331000....", "000013331000....", "000011011000....", "000000000000....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "....2...2.......", "....2...2.......", "....2...2.......", "....22.22.......", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(4, 3, 1, 3, 8, 3, 1, 3, 4, 6, 2, 1, 7, 6, 2, 1)
+low = PackedInt32Array(0, 0, 1, 1, 11, 0, 1, 1, 1, 3, 1, 1, 10, 7, 1, 1, 0, 9, 1, 1, 11, 9, 1, 1)
+veil = PackedInt32Array(1, 0, 1, 1, 5, 0, 1, 1, 2, 1, 1, 1, 11, 1, 1, 1, 10, 4, 1, 1, 1, 7, 1, 1, 9, 9, 1, 1)
+walk_points = PackedVector2Array(0, 44, 0, 84, 0, 140, 0, 236, 0, 268, 0, 276, 20, 84, 20, 140, 44, 0, 44, 44, 44, 276, 44, 320, 76, 84, 76, 140, 116, 84, 116, 140, 116, 236, 172, 140, 172, 172, 172, 180, 180, 140, 180, 172, 204, 180, 204, 192, 204, 224, 204, 236, 212, 180, 212, 192, 212, 224, 212, 236, 236, 140, 236, 172, 244, 140, 244, 172, 244, 180, 300, 84, 300, 212, 300, 236, 308, 212, 308, 236, 308, 268, 340, 0, 340, 44, 340, 276, 340, 320, 364, 212, 364, 268, 384, 44, 384, 84, 384, 212, 384, 268, 384, 276)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(8, 41, 42, 9), PackedInt32Array(0, 9, 42, 47, 48, 35, 14, 12, 6, 1), PackedInt32Array(1, 6, 7, 2), PackedInt32Array(12, 14, 15, 13), PackedInt32Array(35, 48, 49, 45, 38, 36), PackedInt32Array(2, 7, 13, 15, 16, 3), PackedInt32Array(17, 20, 21, 18), PackedInt32Array(30, 32, 33, 31), PackedInt32Array(18, 21, 31, 33, 34, 26, 22, 19), PackedInt32Array(22, 26, 27, 23), PackedInt32Array(36, 38, 39, 37), PackedInt32Array(45, 49, 50, 46), PackedInt32Array(24, 28, 29, 25), PackedInt32Array(3, 16, 25, 29, 37, 39, 40, 4), PackedInt32Array(4, 40, 46, 50, 51, 43, 10, 5), PackedInt32Array(10, 43, 44, 11)])
+prop_cells = Array[Vector2i]([Vector2i(0, 0), Vector2i(1, 0), Vector2i(5, 0), Vector2i(11, 0), Vector2i(2, 1), Vector2i(11, 1), Vector2i(1, 3), Vector2i(10, 4), Vector2i(1, 5), Vector2i(6, 5), Vector2i(1, 7), Vector2i(10, 7), Vector2i(4, 8), Vector2i(0, 9), Vector2i(9, 9), Vector2i(11, 9)])
+prop_assets = PackedStringArray("sprite.world.tree_pine", "sprite.world.bush", "sprite.world.bush", "sprite.world.tree_pine", "sprite.world.bush", "sprite.world.bush", "sprite.world.tree_pine", "sprite.world.bush", "sprite.world.leaves_small", "sprite.world.chair", "sprite.world.bush", "sprite.world.tree_pine", "sprite.world.rock_flat", "sprite.world.tree_pine", "sprite.world.bush", "sprite.world.tree_pine")
+prop_angles = PackedFloat32Array(0, 40, 40, 0, 40, 40, 0, 40, 20, 90, 40, 0, 0, 0, 40, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"window", "cell": Vector2i(5, 3), "props": {}}, {"type": &"window", "cell": Vector2i(6, 3), "props": {}}, {"type": &"window", "cell": Vector2i(7, 3), "props": {}}, {"type": &"container", "cell": Vector2i(6, 4), "props": {"kind": "crate", "loot": "loot.millrace.blind"}}, {"type": &"door", "cell": Vector2i(6, 6), "props": {"axis": "x"}, "way": PackedVector2Array(12, 0, 20, 0, 20, 32, 12, 32)}, {"type": &"exit", "cell": Vector2i(5, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(1, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(6, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(10, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="HuntingBlind" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.millrace.hunting_blind"
+name_key = &"millrace.place.hunting_blind"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

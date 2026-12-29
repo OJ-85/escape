@@ -1,0 +1,30 @@
+// The beekeeper's row. Six hives, still humming.
+@location location.millrace.beehives
+@name millrace.place.beehives
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+w tile asset=tile.world.floor_wood
+h prop asset=sprite.world.bush physics=veil angle=40
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+l prop asset=sprite.world.leaves angle=75
+k prop asset=sprite.world.leaves_small angle=20
+B prop asset=sprite.world.filing_cabinets physics=low
+1 container kind=locker loot=loot.millrace.hives
+F prop asset=sprite.world.fence_picket physics=low
+
+@level street
+gggggggEggggg
+gIIFIIgggFIIg
+gkgggggggggkg
+ggBgggBgggBgg
+ggggggggggggg
+ggBgggBgggBgg
+gggggggggglgg
+gg###+##ggggg
+gg#w1ww#ghgTg
+gg######ggggg
+gggggggggEggg

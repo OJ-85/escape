@@ -1,0 +1,27 @@
+// Next point wins. The score is chalked on the ground. It was close.
+@location location.millrace.hoop
+@name millrace.place.hoop
+@size 13 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+a tile asset=tile.world.asphalt
+k prop asset=sprite.world.leaves_small angle=20
+z spawn enemy=enemy.husk state=dormant
+H prop asset=sprite.world.basketball_hoop physics=low angle=90
+1 container kind=crate loot=loot.common.garage
+2 container kind=crate loot=loot.common.trash
+B prop asset=sprite.world.bench_metal physics=low
+
+@level street
+gggggEggggggg
+gaaaaaaaaaaag
+gaaaaaaaaaaag
+gaaaaaaaaaaag
+gHaaaaaaaaaHg
+gaaaaaaazaaag
+gaaaaaaaaaaag
+gaaaaaaaaaaag
+gg1ggBggg2ggg
+gkgggggEggggg

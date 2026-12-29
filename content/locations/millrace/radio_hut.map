@@ -1,0 +1,27 @@
+// The listener's hut. A wire runs from the roof into the trees.
+@location location.millrace.radio_hut
+@name millrace.place.radio_hut
+@size 11 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+1 container kind=shelf loot=loot.common.electronics
+2 container kind=crate loot=loot.common.office
+D prop asset=sprite.world.desk physics=low
+L light colour=#cfe0ff radius_m=4 flicker=0.5
+R room size=5x4 daylight=0.3
+
+@level street
+tggggggEggg
+ggggggggkgg
+gg#######gg
+gg#R1Dww#gg
+gg#wwLww=gg
+gg#wwwww#gg
+gg#2wwww#gg
+gg###+###gg
+ggggEgggggt

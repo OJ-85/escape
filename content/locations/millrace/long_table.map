@@ -1,0 +1,29 @@
+// The wedding. White cloth, forty chairs and one glass that is still full.
+@location location.millrace.long_table
+@name millrace.place.long_table
+@size 15 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+k prop asset=sprite.world.leaves_small angle=20
+z spawn enemy=enemy.husk state=dormant
+D prop asset=sprite.world.table physics=low
+S prop asset=sprite.world.chair
+R prop asset=sprite.world.chair angle=180
+1 container kind=crate loot=loot.common.kitchen
+2 container kind=crate loot=loot.common.bedroom
+
+@level street
+gggggggEggggggg
+gTggggggggggkgg
+gggSgSgSgSgSggg
+ggIIIIIIIIIIIgg
+ggIDIDIDIDIDIgg
+ggIIIIIIIIIIIgg
+gggRgRgRgRgRggg
+gg1gggggggggggT
+ggggzgggggg2ggg
+gggggggEggggggg
