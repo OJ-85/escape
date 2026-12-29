@@ -93,6 +93,15 @@ func night_entrances() -> Array[Node2D]:
 	return result
 
 
+## Windows without boards, which some of the infected climb through.
+func night_windows() -> Array[MapWindow]:
+	var result: Array[MapWindow] = []
+	for place: HideoutBarricade in _system().barricades(area.id):
+		if place.host is MapWindow and not place.is_built:
+			result.append(place.host as MapWindow)
+	return result
+
+
 func _system() -> HideoutSystem:
 	return HideoutSystem.current(get_tree())
 

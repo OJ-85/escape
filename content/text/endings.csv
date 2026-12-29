@@ -24,9 +24,9 @@ ending.epilogue.one,"Two of you came out. For the first week neither lets the ot
 ending.epilogue.many,"The first motel has four rooms. You take all of them, and then everybody ends up sitting in one."
 ending.epilogue.open,"The planes never come. Nobody will tell you why, or that there were planes. The Line stays where it is, and its lights stay on."
 ending.last.clean_alone.lands,"In spring they let people drive up as far as the rope. Somebody has put up a sign with the name of the state on it, and no dates. You stand there until the others have gone."
-ending.last.clean_alone.delayed,"A stranger stops you outside a shop. She came out through a hole in the wire, in the last week. She does not know why there was a last week. You tell her that you are glad."
+ending.last.clean_alone.delayed,"A stranger stops you outside a store. She came out through a hole in the wire, in the last week. She does not know why there was a last week. You tell her that you are glad."
 ending.last.clean_alone.stopped,"In the second year you go back, with a helmet and a work order. There is a line down on Hobart Street. You climb the pole, and you put the lights on."
-ending.last.clean_alone.open,"On clear nights you drive to where you can see the Line. You bring a map and a flask of tea, and you mark every lamp that has gone out."
+ending.last.clean_alone.open,"On clear nights you drive to where you can see the Line. You bring a map and a thermos, and you mark every lamp that has gone out."
 ending.last.clean_together.lands,"Once a year you meet in a diner, halfway. Nobody says why it is that day. You order one plate too many, and nobody touches it."
 ending.last.clean_together.delayed,"There is a list now of everybody who got out in the days that were won. You read it aloud to each other, slowly. It goes on to a second page."
 ending.last.clean_together.stopped,"The first bus back is half empty. You sit together at the front. When the bridge comes, somebody says the name of the town out loud, and nobody tells them to be quiet."
@@ -35,7 +35,7 @@ ending.last.carrier_alone.lands,"The ash comes down on the town where you live n
 ending.last.carrier_alone.delayed,"Others came out in those last days, and you can tell which. You passed one at a station at night. Neither of you stopped. For a moment, neither of you breathed."
 ending.last.carrier_alone.stopped,"They are looking for you, kindly, with posters. There is a number to call, and a cure that is nearly ready. You have stood at the phone three times. It is so quiet when you hang up."
 ending.last.carrier_alone.open,"You sleep by day. At night you walk, always the same way, until you can see the Line. From this side it looks like something built to keep you out."
-ending.last.carrier_together.lands,"They know. They have not said so. They bring the shopping after dark and leave the lamp off, and they sit a little further away than they used to."
+ending.last.carrier_together.lands,"They know. They have not said so. They bring the groceries after dark and leave the lamp off, and they sit a little further away than they used to."
 ending.last.carrier_together.delayed,"You tell them on a Sunday. Nobody gets up. After a while somebody asks how long, and draws the curtain for you. You have won days before."
 ending.last.carrier_together.stopped,"There is a clinic now, in the old school at Millrace, with violet lamps in every room. Somebody who came out with you drives you there each week, and waits. The number goes down."
 ending.last.carrier_together.open,"In the second winter somebody coughs at the table. Nobody looks up. You go to the window and close the curtains, and you start to count."
@@ -55,10 +55,10 @@ credits.thanks,Thank you
 credits.help,Made with the help of
 credits.help_note,"Code, pictures, sound and words"
 credits.engine,Engine
-credits.engine_note,"By Juan Linietsky, Ariel Manzur and the Godot contributors. MIT licence."
+credits.engine_note,"By Juan Linietsky, Ariel Manzur and the Godot contributors. MIT license."
 credits.fonts,Fonts
 credits.fonts_note,SIL Open Font License 1.1
 credits.closing,For everybody who leaves a lamp on.
-credits.licences,Licences
-credits.licence,Licence
+credits.licences,Licenses
+credits.licence,License
 credits.close,Close
