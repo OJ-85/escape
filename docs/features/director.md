@@ -20,7 +20,7 @@ Decides what a night brings: how many infected, when and from where, and which e
 5. **Orders.** Idle infected walk to roughly where the player is. If the player is in a hideout they go to its weakest entrance and beat on it. As soon as one sees the player, its own behaviour takes over.
 6. **Dawn** ends everything. The infected that were sent vanish once the player cannot see it.
 
-The same seed and conditions give the same plan. Waves that were slept through do not come later.
+The same seed and conditions give the same plan. Sleep stops at each wave and event (`minutes_to_next`, `is_attacking`), so none is slept through. A wave that finds no way in for 45 minutes is dropped.
 
 ## Adding an enemy to the nights
 

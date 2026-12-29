@@ -47,7 +47,12 @@ progression.backpack.taken,You have your things back.
 progression.backpack.full,Some of it does not fit.
 progression.backpack.note,My backpack
 progression.death.title.again,You fell
-progression.death.text.again,"You will wake at the next dawn, where you last slept. Your backpack stays where you fell until you go back for it, or fall again."
+progression.death.text.again,"You will wake at the next dawn, where you last slept, weak and with worn weapons. Your backpack stays where you fell until you go back for it, or fall again."
+progression.death.text.mild,"You will wake at the next dawn, where you last slept. Your backpack stays where you fell until you go back for it, or fall again."
+progression.death.text.home,"Nobody holds the door now. You will wake at dawn, weak and with worn weapons, and they will have been at the food, the medicine and the fuel. Your backpack stays where you fell until you go back for it, or fall again."
+progression.death.stash_lost,They were at the stash. Things spoiled or gone: {count}
+progression.death.fitting_lost,They broke something you had set up here.
+progression.death.load,Load the last save
 progression.death.title.over,The end
 progression.death.text.over,"One life, and it lasted until day {day}. This run is over and its save is gone."
 progression.death.wake,Wake at dawn
