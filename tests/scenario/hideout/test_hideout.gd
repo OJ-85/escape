@@ -280,6 +280,72 @@ func test_a_mode_can_forbid_sleep_at_night() -> void:
 	assert_eq(bed.problem(), &"")
 
 
+func _stash() -> ItemGrid:
+	return ItemStorage.of(_find("HideoutStash")).grid
+
+
+## Dying at home used to be the cheapest way through a night.
+func test_a_home_that_falls_at_night_pays_for_it() -> void:
+	Debug.execute("hideout claim")
+	Debug.execute("hideout board")
+	var broken: HideoutBarricade = _system().barricades(_home.area.id)[0]
+	HealthComponent.of(broken).apply_damage(DamageInfo.create(9999.0, DamageInfo.ACID))
+	assert_false(broken.is_built)
+	var lamp: HideoutLamp = (
+		HideoutFitting.place(_box.world, &"fitting.uv_lamp", Vector2(-150, 60), Layers.Level.STREET)
+		as HideoutLamp
+	)
+	_stash().clear()
+	_stash().add(ItemStack.create(&"item.canned_food", 20))
+	_stash().add(ItemStack.create(&"item.scrap", 20))
+	_stash().add(ItemStack.create(&"item.blueprint_gunsmith", 1))
+	var bat: ItemStack = ItemStack.create(&"item.baseball_bat", 1)
+	_inventory().hotbar.clear()
+	_inventory().hotbar.add(bat)
+	GameClock.set_time(3, 23.5)
+	Debug.execute("die")
+	Debug.execute("wake")
+	await bot.frames(3)
+	var food: int = _stash().count_of(&"item.canned_food")
+	assert_between(food, 11, 16, "a quarter to two fifths, and a little chance")
+	assert_eq(_stash().count_of(&"item.scrap"), 20)
+	assert_eq(_stash().count_of(&"item.blueprint_gunsmith"), 1)
+	assert_false(broken.is_built, "broken boards stay broken")
+	assert_true(lamp.is_broken)
+	assert_false(lamp.switch(true))
+	_inventory().give(ItemStack.create(&"item.scrap", 2))
+	assert_true(lamp.mend(bot.player))
+	var weapon: WeaponStack = WeaponStack.of(_inventory().hotbar.at(0))
+	assert_almost_eq(weapon.condition(), 0.85, 0.001)
+	var health: HealthComponent = HealthComponent.of(bot.player)
+	assert_almost_eq(health.health, health.max_health * 0.5, 0.5)
+
+
+func test_dying_by_day_leaves_the_home_alone() -> void:
+	Debug.execute("hideout claim")
+	_stash().clear()
+	_stash().add(ItemStack.create(&"item.canned_food", 20))
+	GameClock.set_time(3, 12.0)
+	Debug.execute("die")
+	assert_false(DeathSystem.current(get_tree()).is_home_lost())
+	Debug.execute("wake")
+	assert_eq(_stash().count_of(&"item.canned_food"), 20)
+
+
+func test_story_keeps_the_mild_rules_of_death() -> void:
+	RunMode.current().set_mode(&"story")
+	Debug.execute("hideout claim")
+	_stash().clear()
+	_stash().add(ItemStack.create(&"item.canned_food", 20))
+	GameClock.set_time(3, 23.5)
+	Debug.execute("die")
+	Debug.execute("wake")
+	var health: HealthComponent = HealthComponent.of(bot.player)
+	assert_almost_eq(health.health, health.max_health * 0.75, 0.5)
+	assert_eq(_stash().count_of(&"item.canned_food"), 20)
+	RunMode.current().set_mode(RunMode.STANDARD)
+
+
 func test_noise_and_kills_near_home_raise_heat_by_day_only() -> void:
 	Debug.execute("hideout claim")
 	var before: float = _home.state.heat

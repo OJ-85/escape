@@ -32,6 +32,7 @@ A location has one hideout at most. Its ID is `hideout.<region>.<name>`. Doors a
 - **Boards** cost wood. They take only a share of each kind of damage, and the door behind them takes none. The action does what is useful: build, repair below 75% if the player has wood, or take down. New boards can only be nailed up from inside the building, so a closed door seen from the street is simply opened.
 - **Power:** a can fills 5 litres. Fuel use is an idle rate plus the load. The generator refuses more than it can carry, and its noise draws the infected.
 - **UV lamps** burn the infected and drive them off for a moment. So does every other light with `uv`. An enemy with the tag `avoids_uv` only takes the damage, because its own behaviour keeps away.
+- **Damage:** when the player dies at home at night, one lamp breaks or one trap is sprung. Two scrap mend a lamp.
 - **Traps** are set off only by the infected. Nail board, jaw trap and fire trap need material after use; the shock plate needs power.
 - **Heat** rises with noises louder than a walk, kills and lit lamps within 25 metres, and cools slowly. It stands still at night and drops at dawn.
 - **Sleep** runs until dusk or morning, one hour at a time, heals 12% of health for each hour, and saves at the end. It is refused during a siege, while hunted, and while an infected is awake within 6 metres. The same things wake the sleeper, without a save.
