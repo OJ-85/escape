@@ -26,8 +26,28 @@
   "generator": {
     "capacity_w": 1000,
     "tank_l": 20,
+    "can_l": 5,
     "idle_l_per_hour": 0.3,
-    "l_per_kwh": 1.0
+    "l_per_kwh": 1.0,
+    "refuel_seconds": 1.0,
+    "noise_seconds": 4
+  },
+  "lamp": {
+    "radius_m": 5,
+    "brightness": 0.9
+  },
+  "uv": {
+    "tick_seconds": 0.5,
+    "least": 0.2,
+    "damage_per_second": 14,
+    "flee_m": 5
+  },
+  "place": {
+    "reach_m": 1.0,
+    "clear_m": 0.3,
+    "apart_m": 0.8,
+    "take_down_seconds": 0.8,
+    "rearm_seconds": 1.0
   },
   "sleep": {
     "hold_seconds": 1.0,
@@ -45,6 +65,7 @@
     "quiet_noise_m": 6,
     "noise_factor": 0.15,
     "per_kill": 3,
+    "per_lamp_hour": 1.0,
     "cooling_per_hour": 1.0,
     "left_after_night": 0.4
   }

@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/hideout/hideout_generator.gd" id="me"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="lvl"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="int"]
+[ext_resource type="Script" path="res://game/core/components/noise_emitter.gd" id="noi"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 18.0
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(34, 26)
+
+[node name="Generator" type="StaticBody2D" groups=["entity"]]
+script = ExtResource("me")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("lvl")
+category = 1
+collides_with = Array[int]([])
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Switch" type="Area2D" parent="."]
+script = ExtResource("int")
+position = Vector2(-14, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="Switch"]
+shape = SubResource("reach")
+
+[node name="Tank" type="Area2D" parent="."]
+script = ExtResource("int")
+position = Vector2(14, 0)
+prompt_key = &"hideout.generator.refuel"
+
+[node name="Shape" type="CollisionShape2D" parent="Tank"]
+shape = SubResource("reach")
+
+[node name="NoiseEmitter" type="Node2D" parent="."]
+script = ExtResource("noi")
+team = &"player"
