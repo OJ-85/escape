@@ -143,6 +143,10 @@ func test_every_way_in_millrace() -> void:
 	await _run_through("millrace")
 
 
+func test_every_way_in_brennock() -> void:
+	await _run_through("brennock")
+
+
 func test_every_way_in_the_stacks() -> void:
 	await _run_through("stacks")
 
