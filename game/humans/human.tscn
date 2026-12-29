@@ -15,6 +15,7 @@
 [node name="Human" type="CharacterBody2D" groups=["entity", "human"]]
 motion_mode = 1
 script = ExtResource("1")
+def_id = &"enemy.scavenger"
 
 [node name="LevelBody" type="Node" parent="."]
 script = ExtResource("2")
