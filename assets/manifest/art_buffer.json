@@ -47,7 +47,7 @@
   {"id": "sprite.buffer.tent", "type": "sprite", "path": "assets/generated/sprites/buffer/tent.tres", "size": [800, 544], "pivot": [400, 272], "origin": "generated", "licence": "project"},
   {"id": "other.buffer.tent.colour", "type": "other", "path": "assets/generated/sprites/buffer/tent.png", "origin": "generated", "licence": "project"},
   {"id": "normal.buffer.tent", "type": "normal", "path": "assets/generated/sprites/buffer/tent_n.png", "origin": "generated", "licence": "project"},
-  {"id": "tile.buffer.scorched", "type": "tile", "path": "assets/generated/sprites/buffer/scorched.tres", "size": [512, 512], "pivot": [0, 0], "origin": "generated", "licence": "project"},
+  {"id": "tile.buffer.scorched", "type": "tile", "path": "assets/generated/sprites/buffer/scorched.tres", "size": [1024, 1024], "pivot": [0, 0], "origin": "generated", "licence": "project"},
   {"id": "other.buffer.scorched.colour", "type": "other", "path": "assets/generated/sprites/buffer/scorched.png", "origin": "generated", "licence": "project"},
   {"id": "normal.buffer.scorched", "type": "normal", "path": "assets/generated/sprites/buffer/scorched_n.png", "origin": "generated", "licence": "project"},
   {"id": "other.buffer.scorched.shine", "type": "other", "path": "assets/generated/sprites/buffer/scorched_s.png", "origin": "generated", "licence": "project"},

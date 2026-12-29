@@ -1,0 +1,13 @@
+[
+  {"id": "tile.brennock.floor", "type": "tile", "path": "assets/generated/sprites/brennock/floor.tres", "size": [768, 768], "pivot": [0, 0], "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.floor.colour", "type": "other", "path": "assets/generated/sprites/brennock/floor.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.brennock.floor", "type": "normal", "path": "assets/generated/sprites/brennock/floor_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.floor.shine", "type": "other", "path": "assets/generated/sprites/brennock/floor_s.png", "origin": "generated", "licence": "project"},
+  {"id": "tile.brennock.roof", "type": "tile", "path": "assets/generated/sprites/brennock/roof.tres", "size": [1024, 1024], "pivot": [0, 0], "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.roof.colour", "type": "other", "path": "assets/generated/sprites/brennock/roof.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.brennock.roof", "type": "normal", "path": "assets/generated/sprites/brennock/roof_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.roof.shine", "type": "other", "path": "assets/generated/sprites/brennock/roof_s.png", "origin": "generated", "licence": "project"},
+  {"id": "tile.brennock.wall", "type": "tile", "path": "assets/generated/sprites/brennock/wall.tres", "size": [512, 512], "pivot": [0, 0], "origin": "generated", "licence": "project"},
+  {"id": "other.brennock.wall.colour", "type": "other", "path": "assets/generated/sprites/brennock/wall.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.brennock.wall", "type": "normal", "path": "assets/generated/sprites/brennock/wall_n.png", "origin": "generated", "licence": "project"}
+]

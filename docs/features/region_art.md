@@ -5,6 +5,7 @@ Pictures that the regions Brennock, The Stacks, Coldwater Valley and The Buffer 
 | Pictures | Generator in `tools/artgen/artgen/generators/` |
 | --- | --- |
 | Roof furniture and street props of Brennock | `brennock_roofs.py` |
+| Walls, floors and roofs of Brennock | `brennock_ground.py` |
 | Dock, refinery and ground of The Stacks | `stacks_dock.py` |
 | Posts of The Buffer, yards of Coldwater Valley | `posts_and_yards.py` |
 | The Foreman: `sprite.infected.foreman_*` | `rigs_foreman.py` |
