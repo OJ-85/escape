@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/stealth/sandbox/gate.tscn" id="1"]
+[ext_resource type="Script" path="res://tests/golden/stealth/takedown.gd" id="2"]
+
+[node name="Golden" instance=ExtResource("1")]
+script = ExtResource("2")
+player_position = Vector2(-160, 0)
