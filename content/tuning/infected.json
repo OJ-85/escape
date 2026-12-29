@@ -1,0 +1,49 @@
+{
+  "detail": {
+    "full_m": 28,
+    "reduced_m": 60,
+    "margin_m": 3,
+    "check_seconds": 0.25,
+    "reduced_frames": 4,
+    "minimal_frames": 30
+  },
+  "think_seconds": {
+    "full": 0.1,
+    "reduced": 0.3,
+    "minimal": 1.0
+  },
+  "sense": {
+    "feel_radius_m": 1.0,
+    "far_notice_share": 0.35,
+    "suspicious_at": 0.4,
+    "track_seconds": 0.5
+  },
+  "idle": {
+    "wander_radius_m": 5,
+    "pause_min_s": 2,
+    "pause_max_s": 7
+  },
+  "dormant": {
+    "sleep_sunlight": 0.5,
+    "wake_spread_s": 8
+  },
+  "investigate": {
+    "give_up_s": 20,
+    "look_s": 4,
+    "spread_m": 0.8
+  },
+  "move": {
+    "arrive_m": 0.4,
+    "home_arrive_m": 0.8,
+    "repath_m": 0.4,
+    "repath_share": 0.1,
+    "stuck_s": 0.8,
+    "stuck_m": 0.12,
+    "neighbour_m": 3,
+    "max_neighbours": 8,
+    "stop_share": 0.75,
+    "knockback_s": 0.15
+  },
+  "poise_recovery_per_s": 12,
+  "corpse_s": 20
+}
