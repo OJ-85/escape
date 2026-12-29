@@ -80,8 +80,8 @@ func new_game(slot: StringName, run_seed: int = random_seed()) -> void:
 	GameClock.reset()
 	Events.app.new_game_started.emit(run_seed)
 	if await _open_world(slot):
-		# Only now, so a world that fails to open does not cost the player the old run.
-		_saves.delete_run(slot)
+		# The old run goes only when the new one is written, so nobody ends up with neither.
+		autosave.replaces_run = true
 		autosave.save_now()
 
 

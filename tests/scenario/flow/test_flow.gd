@@ -225,3 +225,44 @@ func test_console_commands() -> void:
 	assert_eq(Debug.execute("autosave"), "Saved")
 	Debug.execute("menu")
 	assert_true(await _reach(GameFlow.State.MENU))
+
+
+func test_a_new_game_keeps_the_old_run_until_it_is_saved() -> void:
+	await _flow.new_game(SLOT, 5)
+	GameClock.set_time(4, 12.0)
+	Events.hideout.slept.emit(&"hideout.test", 8.0)
+	await wait_process_frames(2)
+	await _flow.open_menu()
+	# A file where the folder should be, so nothing can be written.
+	_saves.folder = FOLDER.path_join("slot_1.save")
+	UiRun.new_game(SLOT)
+	assert_true(await _reach(GameFlow.State.PLAYING))
+	assert_has(_toasts, &"flow.save.failed")
+	_saves.folder = FOLDER
+	assert_eq(_saves.latest().day, 4, "the old run is still there")
+	assert_true(_flow.autosave.save_now())
+	assert_eq(_saves.saves_of(SLOT).size(), 1, "and goes when the new one is written")
+	assert_eq(_saves.latest().day, 1)
+
+
+func test_play_is_saved_every_few_minutes_and_after_a_success() -> void:
+	await _flow.new_game(SLOT, 5)
+	GameClock.set_time(1, 10.0)
+	await wait_process_frames(2)
+	_flow.autosave.save_now()
+	_saves.delete_run(SLOT)
+	var every: float = Content.tuning(&"flow").number("autosave.every_seconds")
+	_flow.autosave._process(every - 1.0)
+	assert_eq(_saves.slots().size(), 0)
+	_player().call(&"set_control_lock", &"test", true)
+	_flow.autosave._process(2.0)
+	assert_eq(_saves.slots().size(), 0, "not in the middle of something")
+	_player().call(&"set_control_lock", &"test", false)
+	_flow.autosave._process(4.0)
+	assert_eq(_saves.slots().size(), 1)
+	_saves.delete_run(SLOT)
+	Events.progress.objective_changed.emit(&"quest.test", &"test")
+	_flow.autosave._process(15.0)
+	assert_eq(_saves.slots().size(), 0, "not twice in a row")
+	_flow.autosave._process(6.0)
+	assert_eq(_saves.slots().size(), 1)

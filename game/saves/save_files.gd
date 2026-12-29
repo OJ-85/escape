@@ -7,6 +7,7 @@ extends SaveService
 
 ## A save could not be read and an older copy was used instead.
 signal recovered(slot: StringName)
+signal deleted(slot: StringName)
 
 enum Problem { NONE, MISSING, DAMAGED, NEWER }
 
@@ -74,10 +75,14 @@ func latest() -> SaveInfo:
 	return result
 
 
-func delete_run(run: StringName) -> void:
+## Deletes every save of a run. `kept` is the first save of the run that takes its place.
+func delete_run(run: StringName, kept: StringName = &"") -> void:
 	for id: StringName in slots():
-		if run_of(id) == run:
+		if run_of(id) == run and id != kept:
 			delete_slot(id)
+	if kept != &"":
+		# Its older copy is still from the run before.
+		SaveFile.delete_backup(_path(kept))
 
 
 ## Null when there is no such save.
@@ -120,6 +125,16 @@ func respawn_missing(world: WorldRoot) -> void:
 	for id: StringName in _records.keys():
 		if not live.has(id) and _records[id].has("scene"):
 			_respawn(world, id, _records[id])
+
+
+## The whole file of a save as text, or empty.
+func export_text(id: StringName) -> String:
+	return SaveFile.export_text(_path(id))
+
+
+## Puts such a text back as a save. Returns false, and changes nothing, if it is damaged.
+func import_text(id: StringName, text: String) -> bool:
+	return SaveFile.import_text(_path(id), text)
 
 
 ## Lets a change of the game's maps rewrite the run between `load_game` and building the world.
@@ -173,6 +188,7 @@ func has_slot(slot: StringName) -> bool:
 
 func delete_slot(slot: StringName) -> void:
 	SaveFile.delete(_path(slot))
+	deleted.emit(slot)
 
 
 func capture() -> Dictionary:
