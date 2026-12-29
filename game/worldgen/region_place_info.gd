@@ -31,16 +31,28 @@ static func of(location_id: StringName) -> RegionPlaceInfo:
 	return _known[location_id]
 
 
+## False for a location that has left the game.
+static func exists(location_id: StringName) -> bool:
+	return _known.has(location_id) or _path_of(location_id) != ""
+
+
 ## The compiled map of a location. Those of a test region are in a folder that starts with _.
 static func load_scene(location_id: StringName) -> PackedScene:
+	var path: String = _path_of(location_id)
+	if path != "":
+		return load(path) as PackedScene
+	push_error("There is no compiled map for %s" % location_id)
+	return null
+
+
+static func _path_of(location_id: StringName) -> String:
 	var words: PackedStringArray = String(location_id).split(".")
 	if words.size() == 3:
 		for folder: String in [words[1], "_" + words[1]]:
 			var path: String = "%s/%s/%s.tscn" % [FOLDER, folder, words[2]]
 			if ResourceLoader.exists(path):
-				return load(path) as PackedScene
-	push_error("There is no compiled map for %s" % location_id)
-	return null
+				return path
+	return ""
 
 
 func _init(location: MapLocation) -> void:

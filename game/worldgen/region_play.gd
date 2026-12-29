@@ -27,7 +27,12 @@ func prepare(report: Callable) -> void:
 	if service.region_id == &"":
 		var entry: ExtensionEntry = Extensions.pick(&"scenes", &"play")
 		service.region_id = StringName(entry.params["region"] as String)
+	var moves: Array[StringName] = []
+	var events: RegionEvents = Events.domain(&"regions") as RegionEvents
+	var note: Callable = func(id: StringName, _move: RegionMove) -> void: moves.append(id)
+	events.region_moved.connect(note)
 	plan = service.plan_of(service.region_id)
+	events.region_moved.disconnect(note)
 	await _next(report, 0.2)
 	fill = RegionFill.new(plan, Rng.run_seed)
 	await _next(report, 0.4)
@@ -55,7 +60,9 @@ func prepare(report: Callable) -> void:
 	await _next(report, 1.0)
 	await _next(report, 1.0)
 	_rescue_from_nowhere()
-	(Events.domain(&"regions") as RegionEvents).region_entered.emit(service.region_id)
+	events.region_entered.emit(service.region_id)
+	if not moves.is_empty():
+		Events.ui.toast_requested.emit(&"worldgen.moved", {})
 
 
 ## Lets the loading screen draw.

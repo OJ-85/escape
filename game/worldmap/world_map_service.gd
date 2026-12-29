@@ -30,6 +30,7 @@ func _ready() -> void:
 	Events.app.new_game_started.connect(func(_run_seed: int) -> void: reset())
 	Events.app.flow_changed.connect(_on_flow_changed)
 	(Events.domain(&"regions") as RegionEvents).region_entered.connect(_on_region_entered)
+	(Events.domain(&"regions") as RegionEvents).region_moved.connect(_on_region_moved)
 
 
 func _process(delta: float) -> void:
@@ -97,6 +98,15 @@ func load_state(state: Dictionary) -> void:
 func _on_region_entered(_region_id: StringName) -> void:
 	var play: RegionPlay = RegionPlay.current(get_tree())
 	open(play.plan, play.player as Node2D)
+
+
+## What was seen of the old streets says nothing about the new ones.
+func _on_region_moved(region_id: StringName, move: RegionMove) -> void:
+	var id: String = String(region_id)
+	_records.erase(id)
+	if _saved.has(id):
+		_saved[id]["size"] = [0, 0]
+		_saved[id]["notes"] = move.moved_notes(_saved[id]["notes"] as Array)
 
 
 ## An older save has no maps, and must not inherit those of another run.

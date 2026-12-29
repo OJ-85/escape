@@ -67,17 +67,29 @@ func to_dict() -> Dictionary:
 	var saved_roads: Array[Array] = []
 	for piece: Vector3i in closed:
 		saved_roads.append([piece.x, piece.y, piece.z])
-	return {"version": VERSION, "places": saved_places, "closed": saved_roads}
+	var data: Dictionary = {"version": VERSION, "places": saved_places, "closed": saved_roads}
+	if def.layout > 1:
+		data["layout"] = def.layout
+	return data
 
 
-## Null when the saved plan no longer fits, because a location is gone or has another size.
+## The number of the ground plan that a saved plan was made from.
+static func layout_of(data: Dictionary) -> int:
+	return int(data.get("layout", 1.0) as float)
+
+
+## Null when the saved plan no longer fits, because the region has a new ground plan, or a
+## location is gone or has another size.
 static func from_dict(region: RegionDef, data: Dictionary) -> RegionPlan:
+	if layout_of(data) != region.layout:
+		return null
 	var plan: RegionPlan = RegionPlan.new()
 	plan.def = region
 	for saved: Array in data["places"]:
-		var info: RegionPlaceInfo = RegionPlaceInfo.of(StringName(saved[0] as String))
-		if info == null:
+		var id: StringName = StringName(saved[0] as String)
+		if not RegionPlaceInfo.exists(id):
 			return null
+		var info: RegionPlaceInfo = RegionPlaceInfo.of(id)
 		var each: RegionPlace = RegionPlace.new()
 		each.location_id = info.id
 		each.kind = StringName(saved[1] as String)
