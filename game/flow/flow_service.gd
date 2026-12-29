@@ -22,6 +22,8 @@ const PROBLEM_KEYS: Dictionary[SaveFiles.Problem, StringName] = {
 var current_slot: StringName = &""
 var autosave: FlowAutosave = FlowAutosave.new()
 var settings: FlowSettings = FlowSettings.new()
+## While the first menu after launch opens. Questions for new players belong there.
+var is_starting: bool = false
 
 var _saves: SaveFiles = null
 var _busy: bool = false
@@ -53,7 +55,9 @@ func start(arguments: PackedStringArray) -> void:
 	if SMOKE_TEST in arguments:
 		await new_game(SMOKE_SLOT)
 	else:
+		is_starting = true
 		await open_menu()
+		is_starting = false
 
 
 # --- What menus call

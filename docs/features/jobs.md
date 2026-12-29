@@ -12,7 +12,7 @@ Small repeatable jobs from five people. Each day a giver has three on offer, no 
 
 ## Templates
 
-A file in `content/jobs/` stands for one giver and holds a `board`, which is what the giver says, and templates. A template and one of its `targets` make one quest. `{name}` in its words stands for the target.
+A file in `content/jobs/` stands for one giver and holds a `board`, which is what the giver says, and templates. A template and one of its `targets` make one quest. `{name}` in its words stands for the target. The `offer` belongs to the target: every job is asked for in words of its own, in the voice of the giver, because the same sentence with another place in it sounds like a machine.
 
 | `kind` | The player has to | A target needs |
 | --- | --- | --- |

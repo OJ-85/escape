@@ -133,8 +133,11 @@ func test_sensors_are_written() -> void:
 	assert_almost_eq(LightSensor.of(dummy).exposure, 0.5 + _night(), 0.001)
 
 
-func test_only_the_nearest_lights_cast_shadows() -> void:
-	var limit: int = Content.tuning(&"senses").integer("lights.max_shadows")
+func test_only_the_nearest_lights_cast_shadows(
+	quality: String = use_parameters(["high", "medium", "low"])
+) -> void:
+	Settings.set_value(LightingSystem.SHADOWS, quality)
+	var limit: int = Content.tuning(&"senses").integer("lights.max_shadows.%s" % quality)
 	var lamps: Array[WorldLight] = []
 	for index: int in limit + 2:
 		lamps.append(_lamp(Vector2(index * 1000.0, 0)))
@@ -148,6 +151,11 @@ func test_only_the_nearest_lights_cast_shadows() -> void:
 	assert_eq(casting.size(), limit)
 	assert_false(lamps[-1].shadow_enabled, "the furthest lost its shadow")
 	assert_false(shadowless.shadow_enabled)
+	Settings.reset_to_default(LightingSystem.SHADOWS)
+	for lamp: WorldLight in lamps:
+		lamp.queue_free()
+	shadowless.queue_free()
+	await wait_process_frames(1)
 
 
 ## The picture leaves out what cannot be lit, so it has to agree with the rule everywhere.

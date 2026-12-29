@@ -23,7 +23,9 @@ They hold for infected and human enemies alike, until one hunts the player. Mach
 
 ## On screen
 
-A diamond over an enemy fills as it grows surer. Red with a stroke means that it hunts, empty with a dot that it searches. An arc around the player points to one that sees them from outside their own sight. An eye at the feet of a crouching player opens with their visibility. The setting `setting.interface.awareness` turns all of it off.
+A diamond over an enemy fills as it grows surer. Red with a stroke means that it hunts, empty with a dot that it searches. An arc around the player points to one that sees them from outside their own sight. An eye at the feet of a crouching player opens with their visibility. 
+
+The setting `setting.interface.awareness` says when. By default (`auto`) enemies get marks and arcs only while the player crouches, or all the time on Story difficulty. `always` and `never` do what they say. The chase music and the sound of being noticed wait until the player has seen a hunter or it is close (`music.felt_m` in `content/tuning/audio.json`), so they give nobody away.
 
 ## Parts
 

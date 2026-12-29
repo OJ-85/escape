@@ -28,6 +28,19 @@ float open_sky(vec2 at) {
 	return 1.0 - step(0.5, texture(cover, (at - cover_corner) / vec2(textureSize(cover, 0))).r);
 }
 
+// 1 where the ground swallows water, such as gravel, with soft borders.
+float drained(vec2 at) {
+	vec2 size = vec2(textureSize(cover, 0));
+	vec2 spot = at - cover_corner - 0.5;
+	vec2 base = floor(spot) + 0.5;
+	vec2 f = spot - floor(spot);
+	return mix(
+		mix(textureLod(cover, base / size, 0.0).g, textureLod(cover, (base + vec2(1.0, 0.0)) / size, 0.0).g, f.x),
+		mix(textureLod(cover, (base + vec2(0.0, 1.0)) / size, 0.0).g, textureLod(cover, (base + 1.0) / size, 0.0).g, f.x),
+		f.y
+	);
+}
+
 // Lays a colour with a coverage over what is already there.
 vec4 over(vec4 below, vec3 colour, float share) {
 	float total = share + below.a * (1.0 - share);

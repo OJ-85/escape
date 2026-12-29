@@ -23,7 +23,7 @@ func golden_setup(params: Dictionary) -> void:
 	sandbox.player.call(&"place", at, Layers.Level.STREET)
 	WorldStreamer.current(get_tree()).load_now(at)
 	if params.get("torch", false) as bool:
-		TorchLight.of(sandbox.player).switch(true)
+		TorchLight.of(sandbox.player).lend(true)
 	for infected: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		infected.queue_free()
 	# Lamps flicker from a random start, which would make every picture differ.

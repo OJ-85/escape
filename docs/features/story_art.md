@@ -2,7 +2,7 @@
 
 What stands behind the slides of the endings, from `story.py` and `story_epilogue.py` in `tools/artgen/artgen/generators/`. A slide names one with `"image": "sprite.story.<name>"` (see [escape.md](escape.md)); without one, the drawn view of its mood shows.
 
-They are 960 by 540 pixels, dark shapes against the light, and quiet in the lower third, where the text stands. Nobody has a face, so that every player can be the one who is meant. Their `.import` files ask for lossy compression, which makes all of them together less than a megabyte in a build.
+They are 960 by 540 pixels, dark shapes against the light, and quiet in the lower third, where the text stands. Nobody has a face, so that every player can be the one who is meant. People come from `artgen/people.py`: each has a build, clothes and a way to stand of their own, chosen by a seed. Their `.import` files ask for lossy compression, which makes all of them together less than a megabyte in a build.
 
 | Picture | Shows | Used by |
 | --- | --- | --- |

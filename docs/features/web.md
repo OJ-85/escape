@@ -18,5 +18,5 @@
 - **Sound.** The browser plays the sounds, so effects on audio buses, such as muffling and echo, are not heard. Volume and direction are.
 - **Music** arrives after the game has started, all but the menu's. Until then play is without music.
 - **Saves** stay in the browser, in IndexedDB. Clearing the site's data deletes them. The browser writes there some time later and not at all while the page closes, so the page also keeps the newest save in `localStorage`, at once (`FlowBrowserSaves`). At the start the newer of the two counts. The game saves when the page is hidden or closed.
-- **When the browser refuses to store** the saves, a bar says so and offers the newest save as a file. The start page can load such a file into a free run.
+- **When the browser refuses to store** the saves, a bar says so and offers the newest save as a file. The start page can load such a file into a free run. On claude.ai the page may not start a download itself: the artifact must declare the capability `downloads: true` beside `ui`, and the page then asks the host to save the file. Without it, the save is copied to the clipboard.
 - **Quit to desktop** is not offered.

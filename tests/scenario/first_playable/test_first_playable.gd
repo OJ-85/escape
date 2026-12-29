@@ -176,6 +176,7 @@ func test_the_whole_room_from_start_to_finish() -> void:
 	assert_eq(GameClock.phase(), GameClock.DUSK)
 	assert_true(await _loot("bedside"), "bedside crate")
 	assert_eq(_inventory().held().item_id, &"item.baseball_bat", "a weapon goes into the hand")
+	InventoryComponent.of(_bot.player).give(ItemStack.create(&"item.torch"))
 	await _bot.press(&"torch")
 	assert_true(TorchLight.of(_bot.player).enabled)
 

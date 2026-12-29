@@ -8,6 +8,7 @@ import numpy as np
 
 from .. import noise
 from .. import palette as p
+from .. import people
 from ..noise import smooth
 from ..palette import rgb
 from ..registry import sprite
@@ -69,22 +70,9 @@ def _tops(c, y, colour, seed, low, high, wide, lit=0.0, light=LAMP):
         x += width + random.random_sample() * 6
 
 
-def _person(c, x, foot, tall, colour, pack=False, lean=0.0, arm=0.0):
-    """Seen from behind, walking away."""
-    h = tall
-    hip, neck = foot - h * 0.47, foot - h * 0.82
-    cx = x + lean * h
-    for side, step in ((-1, 0.03), (1, -0.05)):
-        c.paint(segment(c.x, c.y, x + side * h * 0.035, hip, x + side * h * 0.07, foot + step * h, h * 0.05, h * 0.034), colour)
-    c.paint(segment(c.x, c.y, x, hip, cx, neck + h * 0.09, h * 0.082, h * 0.095), colour)
-    for side in (-1, 1):
-        reach = arm * h if side > 0 else 0
-        c.paint(segment(c.x, c.y, cx + side * h * 0.10, neck + h * 0.06, x + side * h * 0.15 + reach, hip + h * 0.03 - abs(reach) * 0.4,
-                        h * 0.036, h * 0.026), colour)
-    c.paint(circle(c.x, c.y, cx, foot - h * 0.915, h * 0.058), colour)
-    if pack:
-        c.paint(box(c.x, c.y, cx, neck + h * 0.14, h * 0.27, h * 0.32, h * 0.06), colour)
-        c.paint(segment(c.x, c.y, cx - h * 0.12, neck - h * 0.03, cx + h * 0.12, neck - h * 0.03, h * 0.038), colour)
+def _person(c, x, foot, tall, colour, pack=False, lean=0.0, arm=0.0, pose="", seed=0, rim=None):
+    """Seen from behind. Who it is depends on where they stand."""
+    people.standing(c, x, foot, tall, colour, seed or round(x) + 1000, pack, lean, arm, pose, rim)
 
 
 def _tree(c, x, foot, tall, colour, seed):
@@ -513,11 +501,7 @@ def curtains(c):
     c.paint(segment(c.x, c.y, -190, -200, 190, -200, 4), rgb("0a0908"))
     ink = rgb("070606")
     # Somebody sits at the wall beside it.
-    c.paint(circle(c.x, c.y, 214, 6, 17), ink)
-    c.paint(segment(c.x, c.y, 216, 40, 222, 92, 23, 27), ink)
-    c.paint(segment(c.x, c.y, 214, 96, 172, 58, 12, 10), ink)
-    c.paint(segment(c.x, c.y, 172, 58, 158, 112, 10, 8), ink)
-    c.paint(segment(c.x, c.y, 208, 44, 176, 56, 7, 6), ink)
+    people.sitting(c, 226, 112, 116, 258, ink, -1, 3, "knees", "short", 0.09, 0.19)
     c.paint(116 - c.y, rgb("0d0b0a"), cover=0.7)
     _done(c, 0.3)
 
@@ -540,11 +524,7 @@ def ward(c):
         c.paint(box(c.x, c.y, x, 72, 6, 72), ink)
     c.paint(box(c.x, c.y, 196, 40, 6, 60), ink)
     # Whoever it is sits on the edge of the bed and looks out.
-    c.paint(circle(c.x, c.y, -8, -44, 16), ink)
-    c.paint(segment(c.x, c.y, -4, -10, 4, 42, 18, 21), ink)
-    c.paint(segment(c.x, c.y, 2, 50, -42, 54, 12, 10), ink)
-    c.paint(segment(c.x, c.y, -42, 54, -44, 104, 9, 7), ink)
-    c.paint(segment(c.x, c.y, -10, -6, -30, 40, 6.5, 5), ink)
+    people.sitting(c, 2, 58, 108, 250, ink, -1, 5, "lap", "short", 0.07)
     c.paint(segment(c.x, c.y, 262, 106, 262, -96, 2.2), ink)
     c.paint(box(c.x, c.y, 262, -84, 26, 40, 6), rgb("9aa79e"))
     _wire(c, 200, 40, 262, -64, 26, ink, 0.8)
