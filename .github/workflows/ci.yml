@@ -30,8 +30,6 @@ jobs:
         include:
           - name: quick
             stages: lint import validate unit
-          - name: scenario
-            stages: scenario
           # tests/golden/_harness/run.sh holds the number of parts and checks that all are here.
           - name: golden 1
             stages: golden
@@ -63,14 +61,54 @@ jobs:
           path: build
           if-no-files-found: ignore
 
+  # tools/ci/scenario_parts.py holds the number of machines for the scenarios.
+  plan:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      scenario: ${{ steps.parts.outputs.scenario }}
+    steps:
+      - uses: actions/checkout@v6
+      - id: parts
+        run: |
+          parts="$(python3 tools/ci/scenario_parts.py machines)"
+          echo "scenario=$parts" >> "$GITHUB_OUTPUT"
+
+  scenario:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.scenario) }}
+    name: scenario ${{ matrix.part }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/cache@v5
+        with:
+          path: .tools
+          key: tools-${{ hashFiles('tools/get_godot.sh', 'tools/requirements.txt') }}
+      - run: make setup
+      - run: tools/ci/run_all.sh scenario
+        env:
+          SCENARIO_PART: ${{ matrix.part }}
+      - uses: actions/upload-artifact@v6
+        if: failure()
+        with:
+          name: check-output-scenario-${{ strategy.job-index }}
+          path: build
+          if-no-files-found: ignore
+
   # One result to wait for: green only if every stage above is.
   checks:
     if: always() && github.event_name != 'schedule'
-    needs: stages
+    needs: [stages, scenario]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - run: test "${{ needs.stages.result }}" = success
+      - run: test "${{ needs.stages.result }} ${{ needs.scenario.result }}" = "success success"
 
   builds:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'

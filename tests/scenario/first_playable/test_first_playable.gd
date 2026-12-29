@@ -32,6 +32,8 @@ func before_each() -> void:
 	GameFlow.force(GameFlow.State.MENU)
 	_bot = Bot.new(get_tree())
 	await _flow.new_game(SLOT, RUN_SEED)
+	# Switched off in the middle of a build, the engine never finishes the map.
+	await _bot.navigation_settled()
 	_set_background_navigation(false)
 
 
