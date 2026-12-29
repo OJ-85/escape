@@ -3,8 +3,9 @@ extends Node2D
 ## A radio that reaches someone far away. The hideout and maps place it.
 
 const LAMP: Color = Color("#ff5a36")
-const LAMP_AT: Vector2 = Vector2(7.0, -6.0)
-const LAMP_SIZE: float = 2.5
+const SPRITE: StringName = &"sprite.world.radio_set"
+const LAMP_AT: Vector2 = Vector2(4.5, -5.5)
+const LAMP_SIZE: float = 1.6
 ## Quick while somebody has something new to say, slow otherwise.
 const CALLING_SECONDS: float = 0.8
 const RESTING_SECONDS: float = 4.0
@@ -16,13 +17,17 @@ const LIT_SECONDS: float = 0.35
 
 var _lamp: Node2D = Node2D.new()
 var _is_calling: bool = false
-var _age: float = 0.0
+## Starts with a look at who is calling.
+var _age: float = INF
 
 @onready var _interactable: Interactable = $Interactable
 
 
 func _ready() -> void:
 	_interactable.interacted.connect(_on_interacted)
+	var sprite: Sprite2D = Assets.sprite(SPRITE)
+	sprite.light_mask = Layers.light_bit(LevelBody.level_of(self))
+	add_child(sprite)
 	# A lamp is seen in the dark too, so it ignores the light around it.
 	var glow: CanvasItemMaterial = CanvasItemMaterial.new()
 	glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
