@@ -1,6 +1,9 @@
 extends QuestObjective
 ## Get to a place, or into a location.
 
+## Kept once found, because finding a place means going through every map.
+var _spot: StorySpot = null
+
 
 func refresh() -> void:
 	var walker: Node2D = player()
@@ -13,10 +16,11 @@ func refresh() -> void:
 				if location.bounds().has_point(walker.global_position):
 					set_count(needed)
 		return
-	var spot: StorySpot = StorySpot.find(tree(), text("place"))
-	if spot == null or spot.level != LevelBody.level_of(walker):
+	if _spot == null:
+		_spot = StorySpot.find(tree(), text("place"))
+	if _spot == null or _spot.level != LevelBody.level_of(walker):
 		return
 	var usual: float = Content.tuning(&"quests").number("reach_radius_m")
 	var radius: float = Units.m(data.get("radius_m", usual) as float)
-	if walker.global_position.distance_to(spot.position) <= radius:
+	if walker.global_position.distance_to(_spot.position) <= radius:
 		set_count(needed)

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://content/locations/_sandbox/story_yard.tscn" id="2"]
+
+[node name="NpcSandbox" instance=ExtResource("1")]
+player_position = Vector2(300, 330)
+
+[node name="StoryYard" parent="." instance=ExtResource("2")]
