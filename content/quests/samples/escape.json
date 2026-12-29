@@ -1,0 +1,33 @@
+[
+  {
+    "id": "quest.samples.escape_prep",
+    "tags": ["sample"],
+    "title_key": "escape.samples.prep.title",
+    "summary_key": "escape.samples.prep.summary",
+    "auto_start": true,
+    "requires": [{"if": "route", "route": "route.samples.culvert", "state": "chosen"}],
+    "stages": [
+      {"id": "look", "objectives": [
+        {"id": "survey", "type": "interact", "place": "samples.escape.survey", "text_key": "escape.samples.culvert.survey",
+         "on_done": [{"do": "set_flag", "flag": "samples.escape.survey"}, {"do": "learn_cauterize"}]},
+        {"id": "radio", "type": "interact", "place": "samples.escape.radio", "text_key": "escape.samples.culvert.lookout",
+         "on_done": [{"do": "set_flag", "flag": "samples.escape.lookout"}, {"do": "delay_cauterize", "action": "samples.escape.radio", "days": 2}]}
+      ]}
+    ]
+  },
+  {
+    "id": "quest.samples.escape_finale",
+    "tags": ["sample"],
+    "title_key": "escape.samples.finale.title",
+    "summary_key": "escape.samples.finale.summary",
+    "auto_start": true,
+    "requires": [{"if": "route", "route": "route.samples.culvert", "state": "underway"}],
+    "limit_hours": 6,
+    "repeat_after_hours": 0,
+    "on_complete": [{"do": "save_survivor", "npc": "npc.samples.mae"}],
+    "stages": [
+      {"id": "grate", "objectives": [{"id": "grate", "type": "interact", "place": "samples.escape.grate", "text_key": "escape.samples.finale.grate"}]},
+      {"id": "crawl", "objectives": [{"id": "hatch", "type": "interact", "place": "samples.escape.hatch", "text_key": "escape.samples.finale.hatch"}]}
+    ]
+  }
+]

@@ -4,6 +4,11 @@
       "id": "escape",
       "script": "res://game/escape/escape_system.gd",
       "order": 25
+    },
+    {
+      "id": "escape_board_layer",
+      "script": "res://game/escape/board/escape_board_layer.gd",
+      "order": 82
     }
   ]
 }
