@@ -13,7 +13,7 @@ hideout.generator.start,Start the generator
 hideout.generator.stop,Stop the generator
 hideout.generator.refuel,Pour in a can of fuel
 hideout.generator.empty,The tank is empty.
-hideout.power.overload,The generator cannot carry any more.
+hideout.power.overload,The generator can't carry any more.
 hideout.lamp.on,Switch on
 hideout.lamp.off,Switch off
 hideout.lamp.mend,Mend the lamp
@@ -21,14 +21,14 @@ hideout.trap.rearm,Make it ready again
 hideout.trap.needs,You need {count} of this: {item}.
 hideout.place.take_down,Take it down
 hideout.place.not_home,This only works at a hideout of yours.
-hideout.place.no_room,There is no room for it here.
+hideout.place.no_room,There's no room for it here.
 hideout.stash.open,Open the stash
 hideout.stash.title,Stash
 hideout.bed.until_morning,Sleep until morning and save
 hideout.bed.until_evening,Sleep until dusk and save
 hideout.bed.rested,You slept. The run is saved.
 hideout.bed.woken,Something is out there. You are awake.
-hideout.bed.not_at_night,Not tonight. Whoever sleeps now does not wake up.
+hideout.bed.not_at_night,Not tonight. Whoever sleeps now doesn't wake up.
 hideout.bed.not_claimed,Claim this place before you sleep here.
 hideout.bed.siege,Nobody sleeps through this.
 hideout.bed.hunted,Not while something is after you.
@@ -40,13 +40,13 @@ hideout.panel.watts,{watts} W
 hideout.panel.off,off
 hideout.panel.hours,{hours} h
 hideout.item.uv_lamp.name,UV lamp
-hideout.item.uv_lamp.desc,"A work light with the wrong tubes in it, or the right ones. Needs a generator. The Pale cannot bear it."
+hideout.item.uv_lamp.desc,"A work light with the wrong tubes in it, or the right ones. Needs a generator. The Pale can't bear it."
 hideout.item.trap_spikes.name,Nail board
 hideout.item.trap_spikes.desc,"Boards full of nails. Slows whatever walks over it, until the nails bend."
 hideout.item.trap_jaws.name,Jaw trap
 hideout.item.trap_jaws.desc,"Made for bears. Holds one leg, once."
 hideout.item.trap_shock.name,Shock plate
-hideout.item.trap_shock.desc,"Bare metal and mains voltage. Works for as long as the generator does, and draws power only when something steps on it."
+hideout.item.trap_shock.desc,"Bare metal and house current. Works for as long as the generator does, and draws power only when something steps on it."
 hideout.item.trap_fire.name,Fire trap
 hideout.item.trap_fire.desc,A tripwire and a jar of something flammable. Burns everything around it.
 hideout.sandbox.location,Lineman's depot

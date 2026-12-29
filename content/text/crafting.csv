@@ -2,7 +2,7 @@ keys,en
 crafting.hot_meal.name,Hot meal
 crafting.hot_meal.desc,"Beans, heated through. For ten minutes it is an ordinary evening."
 crafting.pine_tea.name,Pine tea
-crafting.pine_tea.desc,Needles and boiled water. Tastes of floor polish and keeps you walking.
+crafting.pine_tea.desc,Needles and boiled water. Tastes like floor polish and keeps you walking.
 crafting.blueprint_crossbow.name,Crossbow plans
 crafting.blueprint_crossbow.desc,"Three folded sheets from a hunting club, with every part to scale."
 crafting.blueprint_electrics.name,Electrician's folder
@@ -15,10 +15,10 @@ crafting.blueprint_suppressant.name,Ostrander lab notes
 crafting.blueprint_suppressant.desc,A process sheet for Suppressant. The first ingredient has been crossed out: bloom.
 crafting.learned,Learned from: {item}
 crafting.done,Made: {item}
-crafting.problem.materials,You do not have the materials.
+crafting.problem.materials,You don't have the materials.
 crafting.problem.tier,This needs a tier {tier} workbench.
 crafting.problem.queue,The queue is full.
-crafting.problem.unknown,You do not know how to make this.
+crafting.problem.unknown,You don't know how to make this.
 crafting.bench.title,Workbench
 crafting.bench.use,Use the workbench
 crafting.stove.title,Stove
@@ -29,7 +29,7 @@ crafting.page,Make
 crafting.section.hand,By hand
 crafting.section.stove,On the stove
 crafting.section.tier,Tier {tier}
-crafting.none,There is nothing you know how to make here.
+crafting.none,There's nothing you know how to make here.
 crafting.needs,Materials
 crafting.cost,"{item} ×{need}, you have {have}"
 crafting.time,Takes {time}
@@ -43,6 +43,6 @@ crafting.queue.cancel,Work goes on when you close this. Choose a job to cancel i
 crafting.tier,Tier {tier} workbench
 crafting.tier.add,Upgrade to tier {tier}
 crafting.wait.power,The work waits for power.
-crafting.wait.overload,The generator cannot carry this as well.
+crafting.wait.overload,The generator can't carry this as well.
 crafting.hud.stopped,Interrupted
 crafting.sandbox.location,Workshop
