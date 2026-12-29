@@ -188,11 +188,13 @@ func _choose_the_river() -> void:
 	await _bot.seconds(0.6)
 
 
-## Sails to the ending. The hull, not the player, is what can be lost here.
+## Sails to the ending. This is about the story, so the hull holds. What a night costs is
+## measured in test_river_balance.gd.
 func _sail() -> void:
 	await _bot.seconds(0.5)
 	assert_true(RiverRun.current(get_tree()).is_open(), "on the water")
 	_expect("finale", "run")
+	RiverRun.current(get_tree()).boat.health.invulnerable = true
 	assert_true(await RiverPilot.new(get_tree()).follow(RiverPilot.SOUTH, 240.0), "got through")
 	var deadline: int = Time.get_ticks_msec() + TIME_LIMIT_MS
 	while not get_tree().current_scene is EndingScreen and Time.get_ticks_msec() < deadline:
@@ -284,7 +286,11 @@ func test_a_lost_boat_costs_the_night_and_not_the_plan() -> void:
 	RiverRun.current(get_tree()).finish(RiverEvents.WRECKED)
 	await _bot.seconds(2.5)
 	assert_eq(_quests.state_of(&"quest.river.finale"), QuestLog.FAILED)
-	assert_eq(_escape().state_of(ROUTE), EscapeSystem.READY, "everything is still packed")
+	assert_eq(_escape().state_of(ROUTE), EscapeSystem.CHOSEN)
+	var fuel: RouteRequirement = RouteDef.find(ROUTE).need(&"fuel")
+	assert_eq(_escape().packed(ROUTE, fuel), 2, "half of the fuel sank with the boat")
+	_give(&"item.fuel", 2)
+	assert_eq(_escape().pack(ROUTE), 2)
 	assert_true(_escape().begin(ROUTE))
 	await _bot.seconds(0.6)
 	_expect("finale", "board")
