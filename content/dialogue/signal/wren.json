@@ -1,0 +1,310 @@
+[
+  {
+    "npc": "npc.main.recorder",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "id": "dialogue.signal.look",
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.look.a_1",
+            "narration": true
+          },
+          {
+            "text_key": "signal.look.a_2",
+            "narration": true
+          },
+          {
+            "text_key": "signal.look.a_3",
+            "narration": true
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.plan_night",
+    "npc": "npc.act1.wren",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.signal.mast",
+        "stage": "wren"
+      }
+    ],
+    "priority": 25,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.plan_night.a_1"
+          },
+          {
+            "text_key": "signal.plan_night.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "signal.plan_night.a_c1",
+            "to": "night"
+          },
+          {
+            "text_key": "signal.plan_night.a_c2",
+            "to": "night"
+          }
+        ]
+      },
+      {
+        "id": "night",
+        "lines": [
+          {
+            "text_key": "signal.plan_night.night_1"
+          },
+          {
+            "text_key": "signal.plan_night.night_2"
+          },
+          {
+            "text_key": "signal.plan_night.night_3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "signal.plan_night.night_c1",
+            "to": "there"
+          },
+          {
+            "text_key": "signal.plan_night.night_c2",
+            "to": "bring"
+          }
+        ]
+      },
+      {
+        "id": "there",
+        "lines": [
+          {
+            "text_key": "signal.plan_night.there_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "trust"
+          }
+        ]
+      },
+      {
+        "id": "bring",
+        "lines": [
+          {
+            "text_key": "signal.plan_night.bring_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "trust"
+          }
+        ]
+      },
+      {
+        "id": "trust",
+        "lines": [
+          {
+            "text_key": "signal.plan_night.trust_1"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "signal.plan_night.trust_c1",
+            "to": "done",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "act1.wren_trust"
+              }
+            ]
+          },
+          {
+            "text_key": "signal.plan_night.trust_c2",
+            "to": "done",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "act1.wren_trust"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "done",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "signal.wren"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "signal.plan_night.done_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.dawn",
+    "npc": "npc.act1.wren",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.signal.finale",
+        "stage": "answer"
+      }
+    ],
+    "priority": 30,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.dawn.a_1"
+          },
+          {
+            "text_key": "signal.dawn.a_2",
+            "when": [
+              {
+                "if": "open_clock",
+                "not": true
+              }
+            ]
+          },
+          {
+            "text_key": "signal.dawn.a_3",
+            "when": [
+              {
+                "if": "open_clock"
+              }
+            ]
+          },
+          {
+            "text_key": "signal.dawn.a_4"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "signal.dawn.a_c1",
+            "to": "names",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "signal.said_names"
+              }
+            ]
+          },
+          {
+            "text_key": "signal.dawn.a_c2",
+            "to": "knew",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "signal.said_knew"
+              }
+            ]
+          },
+          {
+            "text_key": "signal.dawn.a_c3",
+            "to": "gate",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "signal.said_nothing"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "names",
+        "lines": [
+          {
+            "text_key": "signal.dawn.names_1",
+            "narration": true
+          }
+        ],
+        "next": [
+          {
+            "to": "go"
+          }
+        ]
+      },
+      {
+        "id": "knew",
+        "lines": [
+          {
+            "text_key": "signal.dawn.knew_1",
+            "narration": true
+          }
+        ],
+        "next": [
+          {
+            "to": "go"
+          }
+        ]
+      },
+      {
+        "id": "gate",
+        "lines": [
+          {
+            "text_key": "signal.dawn.gate_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "go"
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "lines": [
+          {
+            "text_key": "signal.dawn.go_1"
+          },
+          {
+            "text_key": "signal.dawn.go_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]
