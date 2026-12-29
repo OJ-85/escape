@@ -5,6 +5,8 @@ extends ContentDef
 var name_key: StringName = &""
 var faction: StringName = &""
 var rig: StringName = &"rig.player"
+## The clothes, see ArtRig.wear. `colour` tints them.
+var look: StringName = &"survivor"
 var colour: Color = Color.WHITE
 var health: float = 100.0
 var essential: bool = false

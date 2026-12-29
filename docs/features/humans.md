@@ -35,7 +35,7 @@ On a map: `S spawn enemy=enemy.scavenger`, like infected. A patrol walks or flie
 | `HumanDrops` | What they leave behind |
 | `HumanVoices` | Shouts as subtitles, so that the player knows of a flank or a reload |
 | `HumanGun` | Aim, bursts and reloading, on top of `WeaponShooter` |
-| `HumanRig`, `HumanGear` | The player's rig in other clothes, until item B15 paints them |
+| `HumanRig` | The player's rig in other clothes |
 | `HumanSystem` | One per world: spawns them and knows who fights whom |
 
 ## Rules
@@ -62,7 +62,7 @@ Add it to `content/enemies/humans/` with the tag `human` and the scene `res://ga
 
 | Param | Meaning |
 | --- | --- |
-| `gear`, `holds` | what `HumanGear` draws, and the picture in the hand |
+| `look`, `holds` | the clothes, pictures named `sprite.people.<look>_<part>`, and the picture in the hand |
 | `voice` | whose lines it speaks |
 | `moveset`, `damage_type`, `strike_range_m`, `strike_rest_s`, `block_chance` | hand to hand. Movesets are in the tuning file. |
 | `gun` | `weapon` names a gun of the player, and every other field replaces one of its numbers |
