@@ -1,0 +1,9 @@
+[
+  {
+    "id": "setting.accessibility.screen_shake",
+    "name_key": "player.setting.screen_shake",
+    "category": "accessibility",
+    "type": "range",
+    "default": 1.0
+  }
+]
