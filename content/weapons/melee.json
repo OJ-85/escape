@@ -20,6 +20,7 @@
   {
     "id": "weapon.pipe_wrench",
     "kind": "melee",
+    "tier": 2,
     "durability": 170,
     "repair": {
       "item.scrap": 3
@@ -28,6 +29,7 @@
   {
     "id": "weapon.baseball_bat",
     "kind": "melee",
+    "tier": 2,
     "durability": 120,
     "repair": {
       "item.wood": 3,
@@ -37,6 +39,7 @@
   {
     "id": "weapon.fire_axe",
     "kind": "melee",
+    "tier": 3,
     "durability": 140,
     "repair": {
       "item.scrap": 2,

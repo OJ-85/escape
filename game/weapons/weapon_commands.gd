@@ -41,7 +41,7 @@ func _rounds(words: PackedStringArray) -> String:
 	var hands: WeaponHands = _hands()
 	if hands == null or not hands.weapon.def.is_gun():
 		return "There is no gun in the hand"
-	hands.weapon.set_loaded(words[0].to_int() if words.size() > 0 else hands.weapon.def.magazine)
+	hands.weapon.set_loaded(words[0].to_int() if words.size() > 0 else hands.weapon.magazine())
 	hands.refresh()
 	return _weapon([])
 

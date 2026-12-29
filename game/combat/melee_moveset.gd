@@ -14,6 +14,10 @@ const MOVES: Array[StringName] = [LIGHT, LIGHT_FINISHER, HEAVY, CHARGED, SHOVE]
 ## Multiplies the damage of every move. For perks and worn weapons.
 var damage_scale: float = 1.0
 var type: StringName = DamageInfo.BLUNT
+## Factors on the numbers of every move but the shove, by key, such as {"reach_m": 1.2}. `shape`
+## is what the weapon itself is like, `extra` what mods and perks do to it.
+var shape: Dictionary[String, float] = {}
+var extra: Dictionary[String, float] = {}
 
 var _table: TuningTable = null
 var _prefix: String = ""
@@ -35,7 +39,10 @@ static func tuned(id: StringName) -> MeleeMoveset:
 
 
 func number(move: StringName, key: String) -> float:
-	return _table.number("%s%s.%s" % [_prefix, move, key])
+	var value: float = _table.number("%s%s.%s" % [_prefix, move, key])
+	if move == SHOVE:
+		return value
+	return value * (shape.get(key, 1.0) as float) * (extra.get(key, 1.0) as float)
 
 
 func damage_info(move: StringName, attacker: Node, team: StringName) -> DamageInfo:
