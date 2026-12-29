@@ -215,10 +215,63 @@
             "place": "buffer.drone_shed.log",
             "on_done": [
               {
+                "do": "heist_begin",
+                "heist": "heist.air.instruments"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "away",
+        "need": "any",
+        "objectives": [
+          {
+            "id": "away",
+            "type": "meet",
+            "text_key": "heists.air.away",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.air.instruments",
+                "state": "won"
+              }
+            ],
+            "on_done": [
+              {
                 "do": "give_item",
                 "item": "item.avionics"
               }
             ]
+          },
+          {
+            "id": "dropped",
+            "type": "meet",
+            "text_key": "heists.lost",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.air.instruments",
+                "state": "lost"
+              }
+            ]
+          }
+        ],
+        "next": [
+          {
+            "to": "take",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.air.instruments",
+                "state": "lost"
+              }
+            ]
+          },
+          {
+            "to": "end"
           }
         ]
       }
