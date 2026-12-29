@@ -1,4 +1,5 @@
 {
+  "sfx.coldwater.mine_horn": [-11.1, 1351589012],
   "sfx.infected.caller_attack": [-12.4, 640508338],
   "sfx.infected.caller_call": [-9.6, 694697163],
   "sfx.infected.caller_death": [-9.6, 3963404845],
@@ -15,5 +16,14 @@
   "sfx.infected.cantor_notice": [-10.9, 548121160],
   "sfx.infected.cantor_special": [-14.7, 4211167026],
   "sfx.infected.cantor_step_1": [-24.4, 531588396],
-  "sfx.infected.cantor_step_2": [-22.6, 2907040385]
+  "sfx.infected.cantor_step_2": [-22.6, 2907040385],
+  "sfx.infected.deep_choir_attack": [-14.2, 2422419403],
+  "sfx.infected.deep_choir_broken": [-13.8, 1126026354],
+  "sfx.infected.deep_choir_call": [-14.5, 2058438418],
+  "sfx.infected.deep_choir_death": [-13.7, 519105735],
+  "sfx.infected.deep_choir_hurt": [-14.4, 190098525],
+  "sfx.infected.deep_choir_notice": [-14.3, 644365131],
+  "sfx.infected.deep_choir_song": [-17.4, 1445567703],
+  "sfx.infected.deep_choir_special": [-13.4, 3111578343],
+  "sfx.infected.deep_choir_voices": [-13.5, 4140207646]
 }

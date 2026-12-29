@@ -275,3 +275,16 @@ def boat(c):
     c.paint(segment(c.x, c.y, -170, 26, 90, 44, 4), p.WOOD_PALE, lift=8, bevel=3)
     c.grime(0.5, 50)
     c.finish(shadow=0.8, reach=8)
+
+
+@sprite("coldwater.horn", 144, 128, lamp=p.INK)
+@sprite("coldwater.horn_on", 144, 128, lamp=p.HAZARD)
+def horn(c, lamp):
+    """The shift horn of the mine on its post. The small lamp says whether it has power."""
+    c.paint(box(c.x, c.y, -40, 0, 34, 62, 4), p.STEEL_DARK, lift=16, bevel=5, grain=0.25, shine=0.3)
+    c.paint(segment(c.x, c.y, -26, 0, 46, 0, 9, 38), p.PAINT_YELLOW, lift=22, bevel=16, grain=0.25, shine=0.4)
+    c.paint(ellipse(c.x, c.y, 44, 0, 12, 34), p.INK, lift=-14, bevel=8)
+    c.paint(circle(c.x, c.y, -40, -18, 7), lamp, lift=5, bevel=4, shine=0.8)
+    _rust(c, 0.7, 0.58, 26)
+    c.grime(0.4, 36)
+    c.finish(shadow=0.8, reach=7)

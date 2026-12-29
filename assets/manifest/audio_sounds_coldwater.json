@@ -1,4 +1,13 @@
 [
+  {"id": "sfx.coldwater.mine_horn", "type": "sfx", "path": "assets/generated/audio/coldwater/mine_horn.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_call", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_call.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_notice", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_notice.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_special", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_special.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_attack", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_attack.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_hurt", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_hurt.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_broken", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_broken.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_voices", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_voices.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_death", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_death.wav", "origin": "generated", "licence": "project"},
   {"id": "sfx.infected.caller_call", "type": "sfx", "path": "assets/generated/audio/infected/caller_call.wav", "origin": "generated", "licence": "project"},
   {"id": "sfx.infected.caller_notice", "type": "sfx", "path": "assets/generated/audio/infected/caller_notice.wav", "origin": "generated", "licence": "project"},
   {"id": "sfx.infected.caller_special", "type": "sfx", "path": "assets/generated/audio/infected/caller_special.wav", "origin": "generated", "licence": "project"},
@@ -15,5 +24,6 @@
   {"id": "sfx.infected.cantor_death", "type": "sfx", "path": "assets/generated/audio/infected/cantor_death.wav", "origin": "generated", "licence": "project"},
   {"id": "sfx.infected.cantor_step_1", "type": "sfx", "path": "assets/generated/audio/infected/cantor_step_1.wav", "origin": "generated", "licence": "project"},
   {"id": "sfx.infected.cantor_step_2", "type": "sfx", "path": "assets/generated/audio/infected/cantor_step_2.wav", "origin": "generated", "licence": "project"},
-  {"id": "sfx.infected.cantor_hum", "type": "sfx", "path": "assets/generated/audio/infected/cantor_hum.ogg", "origin": "generated", "licence": "project"}
+  {"id": "sfx.infected.cantor_hum", "type": "sfx", "path": "assets/generated/audio/infected/cantor_hum.ogg", "origin": "generated", "licence": "project"},
+  {"id": "sfx.infected.deep_choir_song", "type": "sfx", "path": "assets/generated/audio/infected/deep_choir_song.ogg", "origin": "generated", "licence": "project"}
 ]

@@ -1,0 +1,67 @@
+// The cold store of the creamery. A Cantor stands beside the heart, with husks between it and the way in.
+@location location.coldwater.den_creamery
+@name dens.coldwater.creamery
+@size 38 18
+@tags den
+
+@legend
+X tile asset=tile.world.wall_block physics=solid
+s link to=below kind=stairs
+u link to=street kind=stairs
+g den_growth
+f tile asset=tile.world.floor_clinic
+b breaker circuit=ripening
+e breaker circuit=freezer
+l den_lamp circuit=ripening radius_m=6
+m den_lamp circuit=freezer radius_m=6
+h den_heart
+N spawn enemy=enemy.cantor state=dormant
+c container kind=crate loot=loot.coldwater.den
+q prop asset=sprite.world.pallet_boxes physics=low
+x tile asset=tile.world.floor_clinic physics=low
+T prop asset=sprite.coldwater.vat physics=low
+p prop asset=sprite.world.puddle
+t prop asset=sprite.world.den_threads
+w prop asset=sprite.world.den_threads_thin
+C prop asset=sprite.world.den_cocoon physics=low angle=20
+H spawn enemy=enemy.husk state=dormant
+
+@level below
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+X.....XffcffffffffffgXfffffffffffffffX
+X.....XfffffffpffHfffXfffHfffffqfffffX
+X.....Xffffffffffffff+ffffffffffffffeX
+X.u...+ffffflffxxxfffXfffffmfffffmfffX
+X.....XffffffffxTxwffXfffffffffffffffX
+X.....XfffqffffxxxfffXcffffffffffffffX
+X.....XffffffffffffffXXXXXXXX+XXXXXXXX
+X.....XXXXXXXX+XXXXXXXfffffffffffffffX
+X..p..XfffHffffffffffXfgffffffqffffffX
+X.....XfffffxxxfHffffXffffwffffffffhfX
+X.....XfffffxTxqfffffXffffffffffftfffX
+X.....XfffffxxxffffffXfffffffmfffffffX
+X.....+fffflfffffflffXfffpfffffffffffX
+X.....Xffffffffffffff+fffffffffffffffX
+X.....XffffffffffffffXffffffffffffNffX
+Xg....XfbffffffffffffXfffffffHfCfffffX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,sE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
