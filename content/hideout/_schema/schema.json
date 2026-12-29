@@ -41,7 +41,7 @@
     "load_w": {
       "type": "number",
       "minimum": 0,
-      "description": "Watts from the generator"
+      "description": "Watts from the generator. A trap draws them only when it goes off."
     },
     "trigger_m": {
       "type": "number",

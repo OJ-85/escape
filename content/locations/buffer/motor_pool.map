@@ -42,6 +42,10 @@ I marker id=buffer.motor_pool.pool_4 patrol=pool step=4
 J marker id=buffer.motor_pool.pool_3 patrol=pool step=3
 K prop asset=sprite.buffer.stump physics=low angle=110
 L marker id=buffer.motor_pool.uniform use=paper.use.uniform hold=3
+M door lock=simple
+N room size=3x3 daylight=0.3
+O container kind=crate loot=loot.buffer.ammunition
+P container kind=crate loot=loot.buffer.fuel
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -53,11 +57,11 @@ aacgeeehhheeeeehhheeeeehhheeeeeeeeecaa
 aaiaeeehhheeeeehhheeeeehhheeeejeeeeiaa
 aaceeeehhheeeeehhheeeeehhhekeeeeeeecaa
 aaceeeehlheeeeehlhmeeeehlheeeeneeeecaa
-aaceeeehhheeeeehhheeeeehhheeeeeeeeecaa
-aaiaeeehhheeeeehhheeeeehhheeeeeeeeaioa
-aaceeeehhheeeeehhheeeeehhheeeeeeeeecaa
-aaceeeeeepeeeeeeeeeeeeeeeeeeeeeeeeecaa
-aaceeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeecaa
+aaceeeehhheeeeehhheeeeehhhee#####eecaa
+aaiaeeehhheeeeehhheeeeehhhee#NxO#eaioa
+aaceeeehhheeeeehhheeeeehhhee#xxx#eecaa
+aaceeeeeepeeeeeeeeeeeeeeeeee#Pxx#eecaa
+aaceeeeeeeeeeeeeeeeeeeeeeeee##M##eecaa
 aaiaeqeeeeeereeeeeeesteeeueeeeeeeeeiaa
 aaceeeeeeeeeveeeeeeeeeeeeee###=####caa
 aaaeeeeeeeeeeeeeeeeeeeeeeee#wxxxxy#aaa

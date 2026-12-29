@@ -42,6 +42,10 @@
         "kill_health": {"type": "number", "minimum": 0, "description": "health back for each kill"},
         "kill_frenzy": {"type": "number", "minimum": 0, "description": "extra share of melee damage for a moment after a kill"},
         "cheat_death": {"type": "number", "minimum": 0, "description": "1 for once a day"},
+        "salvage": {"type": "number", "minimum": 0, "description": "1 for one of the main material back from everything made"},
+        "hidden_home": {"type": "number", "minimum": 0, "description": "Heat below which the first wave of a night does not come"},
+        "light_air": {"type": "number", "minimum": 0, "description": "Viral Load per second of the air that a respirator keeps out without a filter"},
+        "crouch_visibility": {"type": "number", "minimum": 0, "description": "factor while crouching"},
         "sense_m": {"type": "number", "minimum": 0, "description": "metres at which infected are felt"},
         "night_vision": {"type": "number", "minimum": 0, "description": "share of the sight by day that is left in darkness"}
       }

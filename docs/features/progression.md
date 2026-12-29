@@ -43,7 +43,7 @@ A level can hold two perks, and the player learns one of them, for good and when
 ```
 
 - **`tuning`** needs no code: a factor for any number in `content/tuning/`, as `<feature>.<key>`. It works only for numbers that are read with `number()` when they are used, and it applies to everybody who reads them, enemies included.
-- **`effects`** are for the player alone. The schema lists them. A new one is added to the schema and to `skill_body.gd` (`skill_blows.gd` for the player's own blows), and to `PerkDef.FACTORS` if it multiplies. Others can add to them through `SkillBody.extra_sources`.
+- **`effects`** are for the player alone. The schema lists them. A new one is added to the schema and carried out where it belongs (`salvage` by crafting, `light_air` by `ViralBreath`), usually in `skill_body.gd` (`skill_blows.gd` for the player's own blows), and to `PerkDef.FACTORS` if it multiplies. Others can add to them through `SkillBody.extra_sources`.
 - Always write perks in pairs. A unit test checks this and the names in `tuning`.
 
 ## Death

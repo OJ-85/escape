@@ -37,6 +37,9 @@ C prop asset=sprite.world.sandbags physics=low
 D prop asset=sprite.world.skid
 F prop asset=sprite.world.papers
 G prop asset=sprite.world.puddle angle=200
+K door lock=simple
+L container kind=crate loot=loot.buffer.ammunition
+M container kind=shelf loot=loot.buffer.officer
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -46,10 +49,10 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaaa
 aaaaeeeeeeeeeeeeeeeeeeeeeeeeeeeeaaaa
 aaaaeeee####################eeeeaaaa
-aaaaeeee#feeeeeeeeeeegheeee#eeeeaaaa
-aaaaeeee#eegieegieeeeeeeeej#eeeeaaaa
-aaaaeeke#eeeeeeeeeeeeeeeeee#eeeeaaaa
-aaaaeeee#eeeeeeeeeeeleeeeee=eeeeaaaa
+aaaaeeee#feeeeeeeeeeegh#eLe#eeeeaaaa
+aaaaeeee#eegieegieeeeeeKeeM#eeeeaaaa
+aaaaeeke#eeeeeeeeeeeeee#eee#eeeeaaaa
+aaaaeeee#eeeeeeeeeeelee#####eeeeaaaa
 aaaaeeee+eeeeeeeeeeeeeeeeee#eeeeaaaa
 aaaaeeee#eeeeemeeeeeeemeeee#eeeeaaaa
 aaaaeeee#eeeeeeeeeeeeeeeeee#eeeeaaaa

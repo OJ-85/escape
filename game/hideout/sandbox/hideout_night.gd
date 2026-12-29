@@ -23,5 +23,3 @@ func golden_setup(params: Dictionary) -> void:
 		)
 		if fitting is HideoutLamp:
 			(fitting as HideoutLamp).switch(true)
-		else:
-			fitting.home().power.connect_load(fitting.load_id(), fitting.def.load_w)

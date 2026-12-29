@@ -46,6 +46,10 @@ M prop asset=sprite.buffer.stump physics=low
 N prop asset=sprite.world.sandbags physics=low
 O prop asset=sprite.world.oil_stain angle=110
 P prop asset=sprite.world.skid angle=110
+Q door lock=simple
+R tile asset=tile.world.concrete
+S room size=3x3 daylight=0.3
+T container kind=locker loot=loot.buffer.medical
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -57,11 +61,11 @@ aacaaaaddedddedddedddedddedddedaaaaaaa
 aaaaaaffffffffffffffffffffffffffaaaaaa
 aaaaadffffffffffffffffffffffffffaaaaaa
 aaaaadffffffffffffffffgfhiiiiiiiaaaaaa
-aaaaajafffiiiiiifffffffffiiikiiiaaaaaE
-aaaaadffffiiiiiifffffffffiiiiiiiaaaaaa
-aaaaadffffiiiliiffffffmfffffffffaaaaaa
-aaaaadffffiiiiiifffffffffiiiiiiiadaaaa
-aaaaajaffffffffffffffffffiiikiiiadaaaa
+aaaaajafffiiiiii#####ffffiiikiiiaaaaaE
+aaaaadffffiiiiii#SRh#ffffiiiiiiiaaaaaa
+aaaaadffffiiilii#RRR#fmfffffffffaaaaaa
+aaaaadffffiiiiii#TRR#ffffiiiiiiiadaaaa
+aaaaajafffffffff##Q##ffffiiikiiiadaaaa
 aaaaadfffffffffffffffffffiiiiiiiajaaaa
 aaaaadffffffffffffffffffffffffffadaaaa
 aaaaadfffffffffffnffffffopfffqffadaaaa

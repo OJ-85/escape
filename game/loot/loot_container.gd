@@ -8,9 +8,14 @@ extends MapContainer
 const SEARCH: StringName = &"world.container.search"
 const OPEN: StringName = &"loot.open"
 const EMPTY: StringName = &"loot.empty"
+const LOCKED: StringName = &"world.door.locked"
+const HOME: StringName = &"hideout"
 
 ## The loot of the night has been put in.
 var has_night_loot: bool = false
+
+## Opens with a lockpick only. See LockpickSystem.
+var is_locked: bool = false
 
 var _table: LootTable = null
 var _until_noise: float = 0.0
@@ -37,7 +42,8 @@ func _ready() -> void:
 	# Sandbox maps may name tables that do not exist yet.
 	if Content.loot.has(loot()):
 		_table = Content.loot.get_def(loot()) as LootTable
-		_put_in(_table.roll(marker.save_id, scarcity()))
+		is_locked = is_meant_to_be_locked(marker, _table)
+		_put_in(_table.roll(marker.save_id, scarcity(), is_locked))
 	_read_kind()
 	# The night's loot has to be in before the storage announces that it was opened.
 	interactable.interacted.disconnect(_storage.open)
@@ -63,6 +69,18 @@ func _physics_process(delta: float) -> void:
 		emitter.emit_noise(_search_noise)
 
 
+## Decided here and not on the maps, so that every new map has its share of locks. Nobody finds
+## their own home locked up, and sandboxes have no locks of this sort.
+static func is_meant_to_be_locked(at: MapMarker, table: LootTable) -> bool:
+	if at.location == null or at.location.tags.has(String(HOME)):
+		return false
+	var numbers: TuningTable = Content.tuning(&"loot")
+	if not numbers.table("scarcity").has(at.location.region()) or not table.can_be_locked():
+		return false
+	var share: float = numbers.table("lock.containers").get(at.text("kind"), 0.0) as float
+	return Rng.fixed(&"loot_lock", at.save_id).randf() < share
+
+
 ## How much is missing here, from 0 to 1.
 func scarcity() -> float:
 	if marker.location != null:
@@ -75,8 +93,14 @@ func needs_search() -> bool:
 	return not is_opened or _night_waits()
 
 
+func unlock() -> void:
+	is_locked = false
+	_refresh_search()
+
+
 func save_state() -> Dictionary:
 	var state: Dictionary = super()
+	state["locked"] = is_locked
 	state["items"] = _storage.save_state()
 	state["night"] = has_night_loot
 	return state
@@ -85,12 +109,19 @@ func save_state() -> Dictionary:
 func load_state(state: Dictionary) -> void:
 	super(state)
 	has_night_loot = state.get("night", false) as bool
+	# Saves from before containers had locks.
+	is_locked = state.get("locked", false) as bool
 	if state.has("items"):
 		_storage.load_state(state["items"] as Dictionary)
 	_refresh_search()
 
 
 func _on_interacted(actor: Node) -> void:
+	if is_locked:
+		var picking: LockpickSystem = LockpickSystem.current(get_tree())
+		if picking == null or not picking.try_on(self, actor):
+			Events.ui.toast_requested.emit(&"loot.lock.needs_pick", {})
+		return
 	is_opened = true
 	if _night_waits():
 		has_night_loot = true
@@ -123,8 +154,12 @@ func _seconds_to_search() -> float:
 
 
 func _refresh_search() -> void:
-	var searching: bool = needs_search()
+	var searching: bool = needs_search() and not is_locked
 	set_physics_process(searching)
+	if is_locked:
+		interactable.hold_seconds = 0.0
+		interactable.prompt_key = LOCKED
+		return
 	if searching:
 		interactable.hold_seconds = _seconds_to_search()
 		interactable.prompt_key = SEARCH

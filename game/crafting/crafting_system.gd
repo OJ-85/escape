@@ -48,7 +48,7 @@ func hands() -> CraftingStation:
 func station_of(id: StringName, kind: StringName) -> CraftingStation:
 	if not _stations.has(id):
 		var station: CraftingStation = CraftingStation.new(id, kind)
-		station.finished.connect(_on_finished)
+		station.finished.connect(_on_finished.bind(station))
 		_stations[id] = station
 	return _stations[id]
 
@@ -188,9 +188,13 @@ func load_state(data: Dictionary) -> void:
 # --- Finished work
 
 
-func _on_finished(recipe: RecipeDef) -> void:
+func _on_finished(recipe: RecipeDef, station: CraftingStation) -> void:
 	var player: Node = _player()
 	if player != null:
+		var skills: SkillBody = SkillBody.of(player)
+		var left_over: int = roundi(skills.effect(&"salvage")) if skills != null else 0
+		if left_over > 0:
+			station.put_on_tray(ItemStack.create(recipe.main_material(), left_over))
 		Events.items.crafted.emit(player, recipe.product())
 	Events.ui.toast_requested.emit(
 		&"crafting.done", {"item": Localization.text(recipe.item_def().name_key)}

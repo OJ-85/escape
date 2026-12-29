@@ -108,7 +108,7 @@ func advance(minutes: float, power: HideoutPower = null) -> void:
 		left -= step
 		if job.left() <= TINY:
 			jobs.remove_at(0)
-			_put_on_tray(job.recipe.product())
+			put_on_tray(job.recipe.product())
 			finished.emit(job.recipe)
 			changed.emit()
 	if jobs.is_empty() and power != null:
@@ -189,7 +189,7 @@ func _is_fed(power: HideoutPower) -> bool:
 	return power != null and power.connect_load(load_id(), watts) and power.feeds(load_id())
 
 
-func _put_on_tray(stack: ItemStack) -> void:
+func put_on_tray(stack: ItemStack) -> void:
 	for lying: ItemStack in tray:
 		if lying.can_merge(stack):
 			lying.count += stack.count

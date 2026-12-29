@@ -56,7 +56,6 @@ func _fit(words: PackedStringArray) -> String:
 	var at: Vector2 = player.global_position + Vector2.from_angle(player.global_rotation) * 32.0
 	var world: WorldRoot = WorldRoot.current(Debug.get_tree())
 	var fitting: HideoutFitting = HideoutFitting.place(world, id, at, LevelBody.level_of(player))
-	fitting.home().power.connect_load(fitting.load_id(), fitting.def.load_w)
 	if fitting is HideoutLamp:
 		(fitting as HideoutLamp).switch(true)
 	return "Set up %s" % id

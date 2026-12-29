@@ -42,6 +42,8 @@ func _physics_process(delta: float) -> void:
 		_warned = false
 		return
 	var mask: ItemStack = respirator()
+	if mask != null and strength <= _load.effect(&"light_air"):
+		return
 	if mask == null or filter_left(mask) <= 0.0:
 		_cough(delta)
 	if mask == null:

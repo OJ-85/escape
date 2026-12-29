@@ -43,7 +43,15 @@ A lockpick works on doors with `lock=simple`, for a player without the key. Try 
 - The world goes on. Being hurt, walking away or running out of lockpicks ends it, and the pins fall back.
 - **Without the timing:** the setting `setting.accessibility.lock_timing` turns the pointer off. The lock then opens after a while and costs one lockpick.
 
-`LockAttempt` holds the rules, `LockpickSystem` joins them to the door and the input, and `LockpickView` draws them. Containers cannot be locked, because the map format has no key for it.
+`LockAttempt` holds the rules, `LockpickSystem` joins them to the door or container and the input, and `LockpickView` draws them.
+
+## Locked doors
+
+Write a door as a letter with `door lock=simple` instead of `+`. Every region has at least six, and what lies behind them is a table better than what stands in the open. `tools/validate/check_locks.py` counts them. It also makes sure that no person, quest mark, way up, crossing or den can only be reached with a lockpick.
+
+## Locked containers
+
+Maps say nothing about them. `LootContainer` decides by the run, its save ID and its kind (`lock.containers`), so 12 to 15 % of all containers are locked in every run, on new maps too. They hold more that is uncommon or rare (`lock.contents`), and never nothing. Never locked are containers in a location with the tag `hideout`, and tables with something promised (a roll without `chance`), a quest item or a roll of the night.
 
 ## Tuning
 
@@ -61,6 +69,8 @@ A lockpick works on doors with `lock=simple`, for a player without the key. Try 
 | `lock.zone_narrower_per_pin`, `lock.sweep_faster_per_pin` | how each pin gets harder |
 | `lock.slips_per_pick` | slips until a lockpick breaks |
 | `lock.steady_seconds_per_pin` | time for each pin without the timing |
+| `lock.containers.<kind>` | share of the containers of a kind that are locked. A kind that is not listed never is. |
+| `lock.contents.<tier>` | factor on the chances of a tier behind a lock |
 | `lock.leave_m` | how far the player may move before it ends |
 
 The noises are in `content/noise/loot.json`.

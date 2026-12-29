@@ -53,6 +53,18 @@ func connect_load(load_id: StringName, watts: float) -> bool:
 	return true
 
 
+## Whether something that draws power only for a moment could go off now.
+func can_pulse(watts: float) -> bool:
+	return is_powered() and load_w() + watts <= capacity_w()
+
+
+## Burns the fuel for a load of some in-game minutes.
+func pulse(watts: float, minutes: float) -> void:
+	var litres: float = watts / 1000.0 * _tuning.number("generator.l_per_kwh") * minutes / 60.0
+	fuel_l = maxf(fuel_l - litres, 0.0)
+	_report()
+
+
 func disconnect_load(load_id: StringName) -> void:
 	loads.erase(load_id)
 
