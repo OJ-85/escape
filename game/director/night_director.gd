@@ -102,9 +102,14 @@ func living() -> Array[Infected]:
 	var result: Array[Infected] = []
 	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		var infected: Infected = node as Infected
-		if infected != null and _owned.has(infected.save_id()):
+		if infected != null and has_sent(infected):
 			result.append(infected)
 	return result
+
+
+## Whether the night has sent this one, and not the map.
+func has_sent(infected: Infected) -> bool:
+	return _owned.has(infected.save_id())
 
 
 ## Those that search for the player or attack the hideout on its orders. Hordes and hunters

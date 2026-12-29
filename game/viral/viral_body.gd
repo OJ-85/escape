@@ -42,6 +42,8 @@ func _ready() -> void:
 	Events.combat.entity_died.connect(_on_entity_died)
 	Events.hideout.slept.connect(_on_slept)
 	Events.player.respawned.connect(_on_respawned)
+	Events.senses.noise_emitted.connect(_on_noise)
+	Events.world.phase_changed.connect(_on_phase_changed)
 
 
 func _exit_tree() -> void:
@@ -111,26 +113,61 @@ func _join_infected() -> void:
 			system.target_rules.append(_may_target)
 
 
-## Common infected take the player for one of their own, until one of them is hurt.
+## Common infected take the player for one of their own from a distance, until one of them is
+## hurt or the player is loud. The ones that the night sends know whom they were sent for.
 func _may_target(infected: Infected, target: Node2D) -> bool:
 	if target != _player or _load.effect(&"unnoticed") <= 0.0:
 		return true
-	return not infected.def.has_tag(COMMON) or is_provoked(infected)
+	if not infected.def.has_tag(COMMON) or is_provoked(infected):
+		return true
+	var arm: float = Units.m(ViralLoad.tuning().number("unnoticed.arm_m"))
+	if infected.global_position.distance_to(target.global_position) <= arm:
+		return true
+	var director: NightDirector = NightDirector.current(get_tree())
+	return director != null and director.has_sent(infected)
+
+
+func _provoke(infected: Node) -> void:
+	var anger: float = ViralLoad.tuning().number("unnoticed.provoked_seconds")
+	_provoked[infected.get_instance_id()] = _seconds + anger * _load.effect(&"provoke")
+
+
+## Their own kind does not shoot, smash glass or run.
+func _on_noise(noise: NoiseEvent) -> void:
+	if noise.source != _player or _load.effect(&"unnoticed") <= 0.0:
+		return
+	if noise.radius_m < ViralLoad.tuning().number("unnoticed.loud_m"):
+		return
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		var infected: Infected = node as Infected
+		if infected != null and infected.system != null:
+			if infected.perception.loudness_of(noise) > 0.0:
+				_provoke(infected)
+
+
+## The longer one lives among them, the further it goes.
+func _on_phase_changed(_from: StringName, to: StringName) -> void:
+	if to == GameClock.DAWN and _load.is_at_least(ViralLoad.KIN):
+		_load.add(ViralLoad.tuning().number("unnoticed.points_per_night"))
 
 
 func _on_entity_damaged(entity: Node, info: DamageInfo) -> void:
 	if not is_instance_valid(info.source) or info.source != _player or not entity is Infected:
 		return
 	var reach: float = Units.m(ViralLoad.tuning().number("unnoticed.provoked_m"))
-	var anger: float = ViralLoad.tuning().number("unnoticed.provoked_seconds")
-	var until: float = _seconds + anger * _load.effect(&"provoke")
 	var place: Vector2 = (entity as Node2D).global_position
 	for id: int in _provoked.keys():
 		if _provoked[id] <= _seconds:
 			_provoked.erase(id)
 	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		if node is Infected and (node as Node2D).global_position.distance_to(place) <= reach:
-			_provoked[node.get_instance_id()] = until
+			_provoke(node)
+	# It took the player for a friend when the blow fell, and knows better now.
+	var hurt: Infected = entity as Infected
+	if hurt.state != Infected.State.DEAD and hurt.state != Infected.State.STAGGER:
+		if not hurt.perception.sees_target:
+			hurt.perception.alert_to(_player)
+			hurt.set_state(Infected.State.CHASE)
 
 
 func _on_entity_died(entity: Node, info: DamageInfo) -> void:

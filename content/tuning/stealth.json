@@ -43,7 +43,7 @@
     "overkill": 20,
     "experience": 6,
     "hit_stop_seconds": 0.08,
-    "never": ["heavy"]
+    "never": ["heavy", "hunter"]
   },
   "drop": {
     "reach_m": 1.4,

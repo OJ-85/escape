@@ -15,12 +15,16 @@ var sunlight: float = 0.0
 ## Each is called with (infected: Infected, target: Node2D) and returns false to leave the
 ## target alone.
 var target_rules: Array[Callable] = []
+## Those of the map that followed the player out of their part of it, by instance ID, with
+## their markers.
+var strays: Dictionary[int, MapMarker] = {}
 
 var _tuning: TuningTable = Content.tuning(&"infected")
 var _targets: Array[Node2D] = []
 var _frame: int = 0
 var _next_offset: int = 0
 var _intervals: Array[float] = []
+var _until_tidy: float = 0.0
 
 
 static func current(tree: SceneTree) -> InfectedSystem:
@@ -92,6 +96,10 @@ func think_interval(detail: Detail) -> float:
 func _physics_process(delta: float) -> void:
 	_frame += 1
 	_refresh()
+	_until_tidy -= delta
+	if _until_tidy <= 0.0:
+		_until_tidy = _tuning.number("strays.check_seconds")
+		_put_strays_away()
 	var periods: Array[int] = [
 		1, _tuning.integer("detail.reduced_frames"), _tuning.integer("detail.minimal_frames")
 	]
@@ -113,6 +121,28 @@ func _physics_process(delta: float) -> void:
 			if turn % periods[infected.detail] == 0:
 				infected.advance(infected.pending_seconds)
 				infected.pending_seconds = 0.0
+
+
+## They go back into the save, at home, once the player has moved on. Without this a walk through
+## a region gathers up everybody in it.
+func _put_strays_away() -> void:
+	var player: Node2D = get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
+	for id: int in strays.keys():
+		var infected: Infected = instance_from_id(id) as Infected
+		if infected == null or infected.state == Infected.State.DEAD:
+			strays.erase(id)
+			continue
+		if player == null or infected.is_queued_for_deletion():
+			continue
+		var distance: float = infected.global_position.distance_to(player.global_position)
+		if distance < Units.m(_tuning.number("strays.put_away_m")):
+			continue
+		var marker: MapMarker = strays[id]
+		if marker.level == LevelBody.level_of(infected) and is_instance_valid(marker.location):
+			infected.global_position = marker.global_position()
+			infected.home = infected.global_position
+		strays.erase(id)
+		infected.queue_free()
 
 
 func _refresh() -> void:

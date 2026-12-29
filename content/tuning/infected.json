@@ -7,6 +7,10 @@
     "reduced_frames": 4,
     "minimal_frames": 30
   },
+  "strays": {
+    "check_seconds": 1.0,
+    "put_away_m": 45
+  },
   "think_seconds": {
     "full": 0.1,
     "reduced": 0.3,
@@ -34,6 +38,7 @@
   },
   "chase": {
     "patience_s": 35,
+    "give_up_s": 1.0,
     "barrier_search_m": 14
   },
   "move": {

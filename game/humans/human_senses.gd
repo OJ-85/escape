@@ -77,6 +77,8 @@ func notice_rate(candidate: Node2D) -> float:
 		return 0.0
 	var offset: Vector2 = candidate.global_position - _unit.global_position
 	var distance_m: float = Units.to_metres(offset.length())
+	if _unit.is_blind_to(candidate.global_position):
+		return 0.0
 	var is_felt: bool = distance_m <= _tuning.number("sense.feel_radius_m")
 	var reach_m: float = sight_range_m(visibility_of(candidate))
 	if not is_felt:

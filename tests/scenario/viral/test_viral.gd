@@ -29,17 +29,60 @@ func _conditions() -> Array[String]:
 func test_common_infected_ignore_their_kin_until_one_is_hurt() -> void:
 	await _open()
 	_meter.value = 60.0
-	var husk: Infected = _husk(Vector2(96, 0))
-	var other: Infected = _husk(Vector2(96, 96))
+	var husk: Infected = _husk(Vector2(150, 0))
+	var other: Infected = _husk(Vector2(150, 96))
 	await seconds(3.0)
 	assert_ne(husk.state, Infected.State.CHASE)
 	assert_eq(HealthComponent.of(sandbox.player).health, 100.0)
 	HealthComponent.of(husk).apply_damage(
 		DamageInfo.create(5.0, DamageInfo.BLUNT, sandbox.player, &"player")
 	)
-	await seconds(1.5)
-	for each: Infected in [husk, other]:
-		assert_true(each.state in [Infected.State.CHASE, Infected.State.ATTACK], "both hunt now")
+	var both: Callable = func() -> bool: return _is_hunting(husk) and _is_hunting(other)
+	assert_true(await bot.wait_until(both, 5.0), "both hunt now")
+
+
+func _noise(at: Vector2, radius_m: float) -> NoiseEvent:
+	var noise: NoiseEvent = NoiseEvent.new()
+	noise.position = at
+	noise.radius_m = radius_m
+	noise.source = sandbox.player
+	return noise
+
+
+func _is_hunting(husk: Infected) -> bool:
+	return husk.state in [Infected.State.CHASE, Infected.State.ATTACK]
+
+
+func test_kin_are_found_out_at_arms_length() -> void:
+	await _open()
+	_meter.value = 60.0
+	var husk: Infected = _husk(Vector2(70, 0))
+	await seconds(2.0)
+	assert_true(_is_hunting(husk))
+
+
+func test_a_loud_noise_gives_kin_away() -> void:
+	await _open()
+	_meter.value = 60.0
+	var husk: Infected = _husk(Vector2(150, 0))
+	await seconds(1.0)
+	assert_false(_is_hunting(husk))
+	Events.senses.noise_emitted.emit(_noise(sandbox.player.global_position, 3.0))
+	assert_false(husk.system.may_target(husk, sandbox.player), "quiet steps are fine")
+	Events.senses.noise_emitted.emit(_noise(sandbox.player.global_position, 30.0))
+	assert_true(husk.system.may_target(husk, sandbox.player))
+
+
+func test_a_night_among_them_brings_kin_closer_to_turning() -> void:
+	await _open()
+	_meter.value = 60.0
+	await seconds(0.3)
+	Events.world.phase_changed.emit(GameClock.NIGHT, GameClock.DAWN)
+	assert_almost_eq(_meter.value, 62.0, 0.1)
+	_meter.value = 40.0
+	await seconds(0.3)
+	Events.world.phase_changed.emit(GameClock.NIGHT, GameClock.DAWN)
+	assert_almost_eq(_meter.value, 40.0, 0.1, "not before that")
 
 
 func test_a_clean_player_is_hunted() -> void:

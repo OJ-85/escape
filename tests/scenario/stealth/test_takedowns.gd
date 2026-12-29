@@ -53,6 +53,9 @@ func test_no_takedown_from_the_front_or_on_a_brute_or_a_hunter() -> void:
 	await _sneak_up(&"enemy.brute")
 	assert_false(_offered(), "a brute is too big")
 	sandbox.free()
+	await _sneak_up(&"enemy.nightjar")
+	assert_false(_offered(), "a hunter hears it coming")
+	sandbox.free()
 	var husk: Infected = await _sneak_up(&"enemy.husk") as Infected
 	assert_true(_offered())
 	husk.perception.alert_to(sandbox.player)

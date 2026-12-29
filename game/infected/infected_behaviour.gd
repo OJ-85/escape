@@ -20,6 +20,8 @@ var _timer: float = 0.0
 var _looking: bool = false
 ## A closed door it is beating on, or null.
 var _obstacle: Node2D = null
+## How long it has stood still in a chase without knowing where to go.
+var _seconds_lost: float = 0.0
 ## What bars the way to its prey and can be broken, or null. Unlike `_obstacle` it outlasts a blow.
 var _barrier: Node2D = null
 ## Out of the barrier, towards the side it stands on.
@@ -62,6 +64,7 @@ func enter(state: Infected.State) -> void:
 			_timer = _random(tuning.number("idle.pause_min_s"), tuning.number("idle.pause_max_s"))
 		Infected.State.CHASE:
 			_has_set_out = false
+			_seconds_lost = 0.0
 		Infected.State.ATTACK:
 			body.mover.stop()
 			_phase = AttackPhase.WINDUP
@@ -180,6 +183,8 @@ func _think_investigate(delta: float) -> void:
 func _think_chase(delta: float) -> void:
 	var sense: InfectedPerception = body.perception
 	sense.look(delta)
+	if sense.sees_target:
+		_seconds_lost = 0.0
 	var target: Node2D = sense.valid_target()
 	if target == null:
 		sense.forget()
@@ -187,12 +192,16 @@ func _think_chase(delta: float) -> void:
 		return
 	if not sense.sees_target:
 		if _find_barrier():
+			_seconds_lost = 0.0
 			sense.awareness = maxf(sense.awareness, DOGGED)
 			_attack_barrier()
 			return
+		# One that waits behind others at a door is pushed about and may for a moment see no way
+		# on. It gives up only when that lasts.
+		_seconds_lost = 0.0 if body.mover.moving else _seconds_lost + delta
 		var searched: bool = (
 			_has_set_out
-			and not body.mover.moving
+			and _seconds_lost >= tuning.number("chase.give_up_s")
 			and sense.unseen_seconds > tuning.number("sense.track_seconds")
 		)
 		if searched or sense.unseen_seconds > body.def.memory_seconds:
