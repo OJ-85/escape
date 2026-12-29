@@ -92,7 +92,9 @@ func _physics_process(delta: float) -> void:
 func _find_candidate() -> StealthWatcher:
 	var best: StealthWatcher = null
 	var best_distance: float = Units.m(_tuning.number("takedown.reach_m"))
-	for watcher: StealthWatcher in _enemies(LevelBody.level_of(_player)):
+	for watcher: StealthWatcher in _enemies(
+		_player.global_position, best_distance, LevelBody.level_of(_player)
+	):
 		var distance: float = _player.global_position.distance_to(watcher.body.global_position)
 		if distance <= best_distance and _can_grab(watcher):
 			best = watcher
@@ -117,8 +119,9 @@ func _can_grab(watcher: StealthWatcher) -> bool:
 	return SightQuery.is_clear(_player, at, to, LevelBody.level_of(_player))
 
 
-## Enemies on a level that a hand could reach. Some, such as a lurker on its ceiling, cannot be.
-func _enemies(level: Layers.Level) -> Array[StealthWatcher]:
+## Enemies around a place that a hand could reach. Some, such as a lurker on its ceiling, cannot
+## be. The distance comes first, because a horde is mostly far away.
+func _enemies(near: Vector2, reach: float, level: Layers.Level) -> Array[StealthWatcher]:
 	var result: Array[StealthWatcher] = []
 	var system: StealthSystem = StealthSystem.current(get_tree())
 	if system == null:
@@ -126,6 +129,7 @@ func _enemies(level: Layers.Level) -> Array[StealthWatcher]:
 	for watcher: StealthWatcher in system.watchers():
 		if (
 			is_instance_valid(watcher.body)
+			and watcher.body.global_position.distance_squared_to(near) <= reach * reach
 			and not watcher.body.is_queued_for_deletion()
 			and watcher.is_active()
 			and watcher.is_enemy()
@@ -192,7 +196,7 @@ func _on_move_finished(move: TraversalMove) -> void:
 		return
 	var below: StealthWatcher = null
 	var best_distance: float = Units.m(_tuning.number("drop.reach_m"))
-	for watcher: StealthWatcher in _enemies(move.level_to):
+	for watcher: StealthWatcher in _enemies(move.to, best_distance, move.level_to):
 		var distance: float = move.to.distance_to(watcher.body.global_position)
 		if distance <= best_distance:
 			below = watcher

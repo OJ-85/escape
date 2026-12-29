@@ -26,15 +26,21 @@ func _process(delta: float) -> void:
 	if not visible:
 		return
 	var step: float = delta / _tuning.number("marks.fade_seconds")
+	var hunting_limit: float = _tuning.number("marks.hunting_seconds")
 	var present: Dictionary[int, bool] = {}
 	for watcher: StealthWatcher in system.watchers():
 		if not is_instance_valid(watcher.body):
 			continue
 		var id: int = watcher.body.get_instance_id()
 		present[id] = true
-		var is_hunting: bool = watcher.mood() == StealthWatcher.Mood.HUNTING
+		# Most of a horde has hunted for a while, and nothing about it needs to be worked out.
+		var is_old_news: bool = _hunting_for.get(id, 0.0) >= hunting_limit
+		if is_old_news and _shown.get(id, 0.0) <= 0.0 and watcher.is_hunting():
+			continue
+		var mood: StealthWatcher.Mood = watcher.mood()
+		var is_hunting: bool = mood == StealthWatcher.Mood.HUNTING
 		_hunting_for[id] = _hunting_for.get(id, 0.0) + delta if is_hunting else 0.0
-		var target: float = 1.0 if _wants_mark(watcher, _hunting_for[id]) else 0.0
+		var target: float = 1.0 if _wants_mark(mood, _hunting_for[id]) else 0.0
 		_shown[id] = move_toward(_shown.get(id, 0.0), target, step)
 	for id: int in _shown.keys():
 		if not present.has(id):
@@ -52,8 +58,8 @@ func strength_of(creature: Node2D) -> float:
 
 
 ## A hunt shows for a moment only. After that nobody needs telling.
-func _wants_mark(watcher: StealthWatcher, hunting_for: float) -> bool:
-	match watcher.mood():
+func _wants_mark(mood: StealthWatcher.Mood, hunting_for: float) -> bool:
+	match mood:
 		StealthWatcher.Mood.CALM:
 			return false
 		StealthWatcher.Mood.HUNTING:
