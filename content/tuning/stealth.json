@@ -1,0 +1,65 @@
+{
+  "crouch": {
+    "speed": 0.65,
+    "noise": 0.35,
+    "visibility": 0.7,
+    "attention": 0.6
+  },
+  "notice": {
+    "far_share": 0.35,
+    "touch_m": 1.0
+  },
+  "cover": {
+    "near_m": 1.3,
+    "look_over_m": 1.0
+  },
+  "noise": {
+    "awareness": 0.5,
+    "limit": 0.35
+  },
+  "distraction": {
+    "attention": 0.5,
+    "noises": {
+      "noise.weapons.bottle": 7,
+      "noise.weapons.firecrackers": 5
+    }
+  },
+  "search": {
+    "places": 2,
+    "near_m": 3,
+    "far_m": 7,
+    "spread_degrees": 100,
+    "wary_seconds": 25,
+    "attention": 1.5,
+    "never": ["own_orders", "hunter"]
+  },
+  "marks": {
+    "from": 0.05,
+    "lift_m": 1.1,
+    "size_px": 9,
+    "hunting_seconds": 1.2,
+    "fade_seconds": 0.25,
+    "ring_m": 2.0,
+    "arc_degrees": 16,
+    "eye_drop_m": 1.1,
+    "eye_px": 11
+  },
+  "detection_times": {
+    "rows": [
+      {"enemy": "enemy.husk", "distance_m": 2, "hour": 23.5, "crouching": false, "seconds": 0.8},
+      {"enemy": "enemy.husk", "distance_m": 2, "hour": 23.5, "crouching": true, "seconds": 1.4},
+      {"enemy": "enemy.husk", "distance_m": 6, "hour": 23.5, "crouching": false, "seconds": -1},
+      {"enemy": "enemy.sprinter", "distance_m": 4, "hour": 12, "crouching": false, "seconds": 0.4},
+      {"enemy": "enemy.sprinter", "distance_m": 4, "hour": 12, "crouching": true, "seconds": 0.8},
+      {"enemy": "enemy.sprinter", "distance_m": 9, "hour": 12, "crouching": false, "seconds": 0.7},
+      {"enemy": "enemy.sprinter", "distance_m": 9, "hour": 12, "crouching": true, "seconds": 1.5},
+      {"enemy": "enemy.sprinter", "distance_m": 4, "hour": 22.5, "crouching": false, "seconds": 0.5},
+      {"enemy": "enemy.scavenger", "distance_m": 3, "hour": 12, "crouching": false, "seconds": 0.8},
+      {"enemy": "enemy.scavenger", "distance_m": 3, "hour": 12, "crouching": true, "seconds": 1.5},
+      {"enemy": "enemy.scavenger", "distance_m": 8, "hour": 12, "crouching": false, "seconds": 1.3},
+      {"enemy": "enemy.scavenger", "distance_m": 8, "hour": 12, "crouching": true, "seconds": 2.8},
+      {"enemy": "enemy.scavenger", "distance_m": 3, "hour": 23.5, "crouching": false, "seconds": 1.2},
+      {"enemy": "enemy.scavenger", "distance_m": 3, "hour": 23.5, "crouching": true, "seconds": 2.2}
+    ]
+  }
+}
