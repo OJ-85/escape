@@ -30,6 +30,8 @@ All randomness that affects play comes from the run seed.
 
 States are `BOOT`, `MENU`, `LOADING`, `PLAYING`, `PAUSED` and `ENDING`. `change_to(state)` refuses moves that make no sense and emits `Events.app.flow_changed`. It owns `SceneTree.paused`, so nothing else sets it. `force(state)` is for sandboxes and tests.
 
+To start, load or leave a run, call `Services.other(&"flow") as FlowService`, which moves the state and the scenes together: see [the flow feature](../features/flow.md). Features change the state themselves only to pause and resume.
+
 ## Settings
 
 Player preferences, kept apart from saves. Define them in `content/settings/<feature>.json`; the settings screens are built from the definitions. Read with `Settings.number(id)`, `is_on(id)` or `value(id)`, and react to `Events.app.setting_changed`.

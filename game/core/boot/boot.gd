@@ -3,6 +3,8 @@ extends Node
 ## With `-- --smoke-test` it proves that the build runs, then quits.
 
 const SMOKE_TEST_FRAMES: int = 60
+## Loading a world in the background takes a different time on every machine.
+const SMOKE_TEST_LOAD_SECONDS: float = 30.0
 
 
 func _ready() -> void:
@@ -28,6 +30,9 @@ func _first_scene(arguments: PackedStringArray) -> Node:
 
 
 func _run_smoke_test() -> void:
+	var give_up_at: float = Time.get_ticks_msec() + SMOKE_TEST_LOAD_SECONDS * 1000.0
+	while WorldRoot.current(get_tree()) == null and Time.get_ticks_msec() < give_up_at:
+		await get_tree().process_frame
 	for _frame: int in SMOKE_TEST_FRAMES:
 		await get_tree().process_frame
 	if not Content.errors.is_empty() or WorldRoot.current(get_tree()) == null:

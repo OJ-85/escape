@@ -38,6 +38,10 @@ Register once, when the system starts. A section missing from an older save is n
 
 `Services.save.save_game(slot)` and `load_game(slot)`. `reset()` forgets the current run; call it for a new game and before tests that use `Saveable`.
 
-`load_game` works on a world that is already open. To load from a menu, free the old world first, call `load_game`, then build the new world. Freeing the old world last would write its state over the loaded one.
+`load_game` works on a world that is already open. To load from a menu, free the old world first, call `load_game`, then build the new world and call `respawn_missing(world)`. Freeing the old world last would write its state over the loaded one. The flow service does all of this, so features rarely load by hand.
 
-The core service keeps slots in memory. A9 replaces storage by overriding `_write_slot`, `_read_slot`, `delete_slot`, `slots` and `has_slot`, and adds migrations by `version`.
+The base service keeps slots in memory. The game uses `SaveFiles`, which writes files, lists the saves of a run and recovers from damage: see [the saves feature](../features/saves.md). A section registered after a load gets its state at once.
+
+## Changing the shape of saved state
+
+Read new fields with a default. If that is not enough, add a migration script to the `save_migrations` slot, also described there. Never raise a shared version number.
