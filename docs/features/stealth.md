@@ -14,6 +14,13 @@ They hold for infected and human enemies alike, until one hunts the player. Mach
 - **The search:** an enemy that loses the player goes to where it saw them last, then looks in more places near by, rather onwards than back and best of all out of its sight. For a while it notices faster.
 - **Who does not search:** ambushers, which go home, and types with one of the tags in `search.never`, which follow orders or a pack.
 
+### Takedowns
+
+- **From behind:** `interact` kills an enemy that does not know the player is there, almost without a sound. Sleepers can be taken from any side. It takes a moment, in which the player cannot move. Pain makes the player let go, and then the victim knows.
+- **From above:** dropping off a roof onto an enemy kills it if it was unaware, and otherwise hurts and staggers it. Either way it breaks the fall. The landing is loud.
+- **Not everybody:** types with a tag in `takedown.never`, such as the Brute, are only hurt by a drop. Machines cannot be taken down, and people who are no enemies are left alone.
+- Each one gives experience for Wits.
+
 ## On screen
 
 A diamond over an enemy fills as it grows surer. Red with a stroke means that it hunts, empty with a dot that it searches. An arc around the player points to one that sees them from outside their own sight. An eye at the feet of a crouching player opens with their visibility. The setting `setting.interface.awareness` turns all of it off.
@@ -28,6 +35,7 @@ A diamond over an enemy fills as it grows surer. Red with a stroke means that it
 | `StealthSense` | The rules of noticing |
 | `StealthInfectedPerception`, `StealthHumanSenses` | Take the place of `Infected.perception` and `HumanUnit.senses`, and add the rules |
 | `StealthSearch` | Where to look next |
+| `StealthTakedown` | Takedowns and drop attacks, in the `player` slot. Has the signals `finished` and `interrupted`. |
 | `StealthMarks` | What is on screen |
 
 ## For other features
@@ -50,6 +58,8 @@ A diamond over an enemy fills as it grows surer. Red with a stroke means that it
 | `noise.awareness`, `noise.limit` | certainty from a noise at full loudness, and the most that noise can give |
 | `distraction` | share of attention left, and the lures |
 | `search` | places, their distance and spread, and how long and how much more wary |
+| `takedown` | reach, length, how far off its back and off the player's aim it works, and the most awareness a victim may have |
+| `drop` | reach around the landing, and the blow to one that is aware or too big |
 | `marks` | size and timing of what is on screen |
 | `detection_times` | seconds until an enemy is certain, by distance, hour and stance. -1 is never. A scenario measures each row, so correct the rows when you change numbers. |
 

@@ -1,1 +1,4 @@
-{"entries": [{"id": "stealth_crouch", "script": "res://game/stealth/stealth_crouch.gd", "order": 20}]}
+{"entries": [
+  {"id": "stealth_crouch", "script": "res://game/stealth/stealth_crouch.gd", "order": 20},
+  {"id": "stealth_takedown", "script": "res://game/stealth/stealth_takedown.gd", "order": 45}
+]}

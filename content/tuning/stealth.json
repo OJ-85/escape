@@ -33,6 +33,24 @@
     "attention": 1.5,
     "never": ["own_orders", "hunter"]
   },
+  "takedown": {
+    "reach_m": 1.25,
+    "seconds": 0.8,
+    "slack_seconds": 0.3,
+    "back_degrees": 140,
+    "aim_degrees": 150,
+    "awareness": 0.6,
+    "overkill": 20,
+    "experience": 6,
+    "hit_stop_seconds": 0.08,
+    "never": ["heavy"]
+  },
+  "drop": {
+    "reach_m": 1.4,
+    "damage": 55,
+    "stagger": 120,
+    "knockback_m": 1.0
+  },
   "marks": {
     "from": 0.05,
     "lift_m": 1.1,

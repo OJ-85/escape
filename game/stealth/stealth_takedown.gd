@@ -1,0 +1,245 @@
+class_name StealthTakedown
+extends Node2D
+## Kills somebody who does not know the player is there: from behind with the interact button,
+## or by dropping on them from a roof. Attached through the `player` slot.
+
+signal finished(victim: Node2D)
+signal interrupted
+
+const KEY: StringName = &"stealth_takedown"
+const LOCK: StringName = &"stealth_takedown"
+const WITS: StringName = &"wits"
+## Goes before a door or a crate that is also in reach.
+const RANK: int = 10
+const OFFER_RADIUS: float = 8.0
+
+var _player: PlayerController = null
+var _offer: Interactable = Interactable.new()
+## Whom the button would take down now.
+var _candidate: StealthWatcher = null
+## Whom the player holds.
+var _victim: StealthWatcher = null
+var _left: float = 0.0
+## Somebody broke the fall that is just being worked out.
+var _is_cushioned: bool = false
+var _tuning: TuningTable = Content.tuning(&"stealth")
+
+
+static func of(node: Node) -> StealthTakedown:
+	return Components.find(node, KEY) as StealthTakedown
+
+
+func _enter_tree() -> void:
+	Components.register(self, KEY)
+
+
+func _exit_tree() -> void:
+	Components.unregister(self, KEY)
+
+
+func _init() -> void:
+	var circle: CircleShape2D = CircleShape2D.new()
+	circle.radius = OFFER_RADIUS
+	var shape: CollisionShape2D = CollisionShape2D.new()
+	shape.shape = circle
+	_offer.add_child(shape)
+	_offer.prompt_key = &"stealth.takedown"
+	_offer.rank = RANK
+	_offer.enabled = false
+	add_child(_offer)
+
+
+func _ready() -> void:
+	_player = Components.entity_of(self) as PlayerController
+	if _player == null:
+		set_physics_process(false)
+		return
+	_offer.interacted.connect(func(_actor: Node) -> void: _begin())
+	var health: HealthComponent = HealthComponent.of(_player)
+	health.modifiers.append(_soften_fall)
+	health.damaged.connect(func(_info: DamageInfo) -> void: _interrupt())
+	CombatBody.of(_player).staggered.connect(func(_seconds: float) -> void: _interrupt())
+	TraversalComponent.of(_player).finished.connect(_on_move_finished)
+
+
+func is_busy() -> bool:
+	return _victim != null
+
+
+## Whether this one can be killed unawares at all, wherever the player stands.
+func is_unaware(watcher: StealthWatcher) -> bool:
+	for tag: StringName in watcher.def().tags:
+		if String(tag) in (_tuning.table("takedown")["never"] as Array):
+			return false
+	return (
+		watcher.is_living()
+		and not watcher.is_hunting()
+		and watcher.awareness() < _tuning.number("takedown.awareness")
+	)
+
+
+func _physics_process(delta: float) -> void:
+	_is_cushioned = false
+	if _victim != null:
+		_hold(delta)
+		return
+	_candidate = _find_candidate() if _player.has_control() else null
+	_offer.enabled = _candidate != null
+	if _candidate != null:
+		_offer.global_position = _candidate.body.global_position
+
+
+func _find_candidate() -> StealthWatcher:
+	var best: StealthWatcher = null
+	var best_distance: float = Units.m(_tuning.number("takedown.reach_m"))
+	for watcher: StealthWatcher in _enemies(LevelBody.level_of(_player)):
+		var distance: float = _player.global_position.distance_to(watcher.body.global_position)
+		if distance <= best_distance and _can_grab(watcher):
+			best = watcher
+			best_distance = distance
+	return best
+
+
+func _can_grab(watcher: StealthWatcher) -> bool:
+	if not is_unaware(watcher):
+		return false
+	var at: Vector2 = _player.global_position
+	var to: Vector2 = watcher.body.global_position
+	var turned: float = absf(angle_difference(_player.global_rotation, at.angle_to_point(to)))
+	if turned > deg_to_rad(_tuning.number("takedown.aim_degrees")) / 2.0:
+		return false
+	var off_back: float = absf(
+		angle_difference(watcher.body.global_rotation + PI, to.angle_to_point(at))
+	)
+	var is_behind: bool = off_back <= deg_to_rad(_tuning.number("takedown.back_degrees")) / 2.0
+	if not is_behind and not watcher.is_asleep():
+		return false
+	return SightQuery.is_clear(_player, at, to, LevelBody.level_of(_player))
+
+
+## Enemies on a level that a hand could reach. Some, such as a lurker on its ceiling, cannot be.
+func _enemies(level: Layers.Level) -> Array[StealthWatcher]:
+	var result: Array[StealthWatcher] = []
+	var system: StealthSystem = StealthSystem.current(get_tree())
+	if system == null:
+		return result
+	for watcher: StealthWatcher in system.watchers():
+		if (
+			is_instance_valid(watcher.body)
+			and not watcher.body.is_queued_for_deletion()
+			and watcher.is_active()
+			and watcher.is_enemy()
+			and LevelBody.level_of(watcher.body) == level
+			and _hurtbox_of(watcher).enabled
+		):
+			result.append(watcher)
+	return result
+
+
+# --- From behind
+
+
+func _begin() -> void:
+	if _candidate == null or _victim != null or not is_instance_valid(_candidate.body):
+		return
+	_victim = _candidate
+	_left = _tuning.number("takedown.seconds")
+	_offer.enabled = false
+	_player.set_control_lock(LOCK, true)
+	_player.velocity = Vector2.ZERO
+	_player.look_at(_victim.body.global_position)
+	(_player.get_node("Visual") as ArtRig).play(&"attack_heavy", _left)
+	_victim.be_seized(_left + _tuning.number("takedown.slack_seconds"))
+	Events.combat.attack_started.emit(_player, &"takedown")
+
+
+func _hold(delta: float) -> void:
+	if not is_instance_valid(_victim.body) or not _victim.is_active():
+		_let_go()
+		interrupted.emit()
+		return
+	_left -= delta
+	if _left > 0.0:
+		return
+	var victim: StealthWatcher = _victim
+	_let_go()
+	_kill(victim)
+	NoiseEmitter.of(_player).emit_noise(&"noise.stealth.takedown")
+	finished.emit(victim.body)
+
+
+## Pain makes the player let go, and then the victim knows.
+func _interrupt() -> void:
+	if _victim == null:
+		return
+	var victim: StealthWatcher = _victim
+	_let_go()
+	if is_instance_valid(victim.body) and victim.is_active():
+		victim.alert_to(_player)
+	interrupted.emit()
+
+
+func _let_go() -> void:
+	_victim = null
+	_player.set_control_lock(LOCK, false)
+
+
+# --- From above
+
+
+func _on_move_finished(move: TraversalMove) -> void:
+	if move.kind != TraversalMove.DROP:
+		return
+	var below: StealthWatcher = null
+	var best_distance: float = Units.m(_tuning.number("drop.reach_m"))
+	for watcher: StealthWatcher in _enemies(move.level_to):
+		var distance: float = move.to.distance_to(watcher.body.global_position)
+		if distance <= best_distance:
+			below = watcher
+			best_distance = distance
+	if below == null:
+		return
+	_is_cushioned = true
+	if is_unaware(below):
+		_kill(below)
+		finished.emit(below.body)
+	else:
+		_hit(
+			below,
+			_tuning.number("drop.damage"),
+			_tuning.number("drop.stagger"),
+			_tuning.number("drop.knockback_m")
+		)
+
+
+## Landing on somebody does not hurt.
+func _soften_fall(info: DamageInfo) -> void:
+	if _is_cushioned and info.type == DamageInfo.FALL:
+		info.amount = 0.0
+
+
+# --- Both
+
+
+func _kill(victim: StealthWatcher) -> void:
+	var health: HealthComponent = HealthComponent.of(victim.body)
+	# Enough to go through any armour.
+	_hit(victim, health.max_health * _tuning.number("takedown.overkill"), 0.0, 0.0)
+	if health.is_dead():
+		Events.progress.experience_gained.emit(WITS, _tuning.number("takedown.experience"))
+
+
+func _hit(target: StealthWatcher, amount: float, stagger: float, knockback_m: float) -> void:
+	var info: DamageInfo = DamageInfo.create(amount, DamageInfo.BLUNT, _player, &"player")
+	info.level = LevelBody.level_of(target.body)
+	info.position = target.body.global_position
+	info.direction = _player.global_position.direction_to(info.position)
+	info.stagger = stagger
+	info.knockback = knockback_m
+	info.meta[&"takedown"] = true
+	if _hurtbox_of(target).receive(info):
+		CombatImpact.show(self, target.body, info, _tuning.number("takedown.hit_stop_seconds"))
+
+
+func _hurtbox_of(watcher: StealthWatcher) -> Hurtbox:
+	return watcher.body.get_node("Hurtbox") as Hurtbox

@@ -37,10 +37,11 @@ func _init(creature: Node2D) -> void:
 			_human.state_changed.connect(_on_human_state)
 
 
+## One that a save has just brought back gets its system a frame later.
 static func can_watch(creature: Node) -> bool:
 	if creature is Infected:
-		return (creature as Infected).perception != null
-	return creature is HumanUnit and (creature as HumanUnit).senses != null
+		return (creature as Infected).system != null
+	return creature is HumanUnit and (creature as HumanUnit).system != null
 
 
 func def() -> EnemyDef:
@@ -78,6 +79,34 @@ func is_asleep() -> bool:
 	return _infected != null and _infected.state == Infected.State.DORMANT
 
 
+## A living body and not a machine.
+func is_living() -> bool:
+	return _infected != null or _human != null
+
+
+## Whether it would attack the player if it knew.
+func is_enemy() -> bool:
+	return _infected != null or _unit.system.is_against_player(_unit)
+
+
+## Somebody holds it from behind. It forgets what it was after and cannot act.
+func be_seized(seconds: float) -> void:
+	if _infected != null:
+		_infected.perception.forget()
+	else:
+		_unit.senses.forget()
+	forget()
+	distracted_seconds = 0.0
+	CombatBody.of(body).stagger(seconds)
+
+
+func alert_to(entity: Node2D) -> void:
+	if _infected != null:
+		_infected.perception.alert_to(entity)
+	else:
+		_unit.senses.alert_to(entity)
+
+
 ## What it thinks of the player, for the display.
 func mood() -> Mood:
 	var target: Node2D = _target()
@@ -105,7 +134,7 @@ func hear_player(noise: NoiseEvent) -> void:
 	var loudness: float = noise.loudness_at(body.global_position, LevelBody.level_of(body))
 	if not _hears(loudness):
 		return
-	if _unit != null and not _unit.system.is_against_player(_unit):
+	if not is_enemy():
 		return
 	var limit: float = _tuning.number("noise.limit")
 	var surer: float = awareness() + loudness * _tuning.number("noise.awareness")
@@ -139,12 +168,8 @@ func advance(delta: float) -> void:
 
 ## Machines only watch, and neither sleepers nor hunters mind what is going on around them.
 func _hears(loudness: float) -> bool:
-	var is_machine: bool = _infected == null and _human == null
 	return (
-		not is_machine
-		and loudness > def().hearing_threshold
-		and not is_hunting()
-		and not is_asleep()
+		is_living() and loudness > def().hearing_threshold and not is_hunting() and not is_asleep()
 	)
 
 
