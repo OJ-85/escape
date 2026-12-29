@@ -15,14 +15,15 @@ The display shows her health, golden while she is soft. After three blows in the
 
 ## Tuning
 
-`content/enemies/den_mother.json`. The scripted tactics in `tests/scenario/den_mother/den_mother_tactics.gd`, with three bandages, won 10 of 10 runs with the axe, the bat and the hammer. A fight took 50 to 120 seconds. A bot that only blocks and swings dies with her above half health. No person has played it yet.
+`content/enemies/den_mother.json`. The scripted tactics in `tests/scenario/den_mother/den_mother_tactics.gd`, with the fire axe, three bandages and a respirator, won 24 of 24 runs in 84 to 115 seconds. A bot that only blocks and swings dies with her above half health. No person has played it yet.
 
 ## How it works
 
 `DenMotherBehaviour` builds on `InfectedTypeBehaviour`. What is light comes from `DenSystem.lit_by()`, the breaker from `DenBreaker.of_circuit()`, and the end of the den from `boss` in its definition, see [dens.md](dens.md). `DenMotherBar` is the display. Her body is drawn in `tools/artgen/artgen/generators/rigs_den_mother.py`, her voice in `tools/sfxgen/sounds_dens.py`.
 
-## Known gaps
+## Known gaps and pitfalls
 
 - There is no ending scene. She just falls, and the den goes quiet.
 - There is no music of her own.
 - She does not fit behind furniture with a gap of one cell. Keep blocks against the wall, or the player is safe there.
+- A breaker in a corner is a trap, because she comes for it. Leave open floor on both sides.

@@ -19,3 +19,9 @@ func test_the_light_lasts_long_enough_to_be_used() -> void:
 	assert_gt(def.param("lit_factor"), 1.0)
 	var lit: float = Content.tuning(&"dens").number("breaker.lit_seconds")
 	assert_gt(lit, def.param("daze_s") + 4.0)
+
+
+func test_nobody_kills_her_in_her_sleep() -> void:
+	var never: Array = Content.tuning(&"stealth").table("takedown")["never"]
+	var mother: ContentDef = Content.enemies.get_def(&"enemy.den_mother")
+	assert_true(mother.tags.any(func(tag: StringName) -> bool: return String(tag) in never))

@@ -3,7 +3,8 @@
     "id": "enemy.den_mother",
     "tags": [
       "boss_fight",
-      "boss"
+      "boss",
+      "heavy"
     ],
     "name_key": "den_mother.name",
     "scene": "res://game/infected/infected.tscn",
