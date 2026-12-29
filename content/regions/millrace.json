@@ -1,0 +1,196 @@
+{
+  "id": "region.millrace",
+  "name_key": "millrace.region",
+  "origin_m": [0, 0],
+  "blocks": [6, 6],
+  "block_cells": 42,
+  "road_cells": 9,
+  "start": "location.millrace.line_depot",
+  "landmarks": [
+    {
+      "location": "location.millrace.line_depot",
+      "zone": "west",
+      "apart": [
+        {"from": "location.millrace.river_bridge", "blocks": 4},
+        {"from": "location.millrace.school", "blocks": 2}
+      ]
+    },
+    {
+      "location": "location.millrace.firehouse",
+      "near": [{"from": "location.millrace.line_depot", "blocks": 2}]
+    },
+    {
+      "location": "location.millrace.church",
+      "near": [{"from": "location.millrace.line_depot", "blocks": 3}],
+      "apart": [{"from": "location.millrace.school", "blocks": 2}]
+    },
+    {
+      "location": "location.millrace.school",
+      "zone": "east",
+      "apart": [{"from": "location.millrace.house_cedar", "blocks": 2}]
+    },
+    {"location": "location.millrace.strip_mall", "zone": "centre"},
+    {
+      "location": "location.millrace.water_tower",
+      "near": [{"from": "location.millrace.line_depot", "blocks": 3}]
+    },
+    {
+      "location": "location.millrace.station",
+      "zone": "edge",
+      "apart": [
+        {"from": "location.millrace.line_depot", "blocks": 2},
+        {"from": "location.millrace.house_cedar", "blocks": 2}
+      ]
+    },
+    {
+      "location": "location.millrace.radio_shop",
+      "near": [{"from": "location.millrace.clinic", "blocks": 2}],
+      "apart": [{"from": "location.millrace.firehouse", "blocks": 2}]
+    },
+    {
+      "location": "location.millrace.clinic",
+      "apart": [
+        {"from": "location.millrace.line_depot", "blocks": 2},
+        {"from": "location.millrace.church", "blocks": 2},
+        {"from": "location.millrace.house_cedar", "blocks": 2}
+      ]
+    }
+  ],
+  "sites": {
+    "pool": [
+      "location.millrace.house_alder",
+      "location.millrace.house_birch",
+      "location.millrace.house_cedar",
+      "location.millrace.house_dogwood",
+      "location.millrace.duplex",
+      "location.millrace.gas_station",
+      "location.millrace.diner",
+      "location.millrace.laundromat",
+      "location.millrace.auto_shop",
+      "location.millrace.pharmacy",
+      "location.millrace.police_post",
+      "location.millrace.park",
+      "location.millrace.allotments",
+      "location.millrace.storage",
+      "location.millrace.construction"
+    ],
+    "min": 11,
+    "max": 13
+  },
+  "crossings": [
+    {
+      "id": "crossing.millrace_brennock",
+      "to": "region.brennock",
+      "side": "east",
+      "location": "location.millrace.river_bridge",
+      "closed_key": "millrace.crossing.closed"
+    }
+  ],
+  "ground": {
+    "road": "tile.world.asphalt",
+    "verge": "tile.world.concrete",
+    "path": "tile.world.gravel",
+    "border": "tile.world.wall_block"
+  },
+  "roads": {
+    "verge_cells": 1,
+    "closed_share": 0.25,
+    "line": {"asset": "sprite.world.road_line", "every_cells": 4},
+    "lamps": {
+      "asset": "sprite.world.lamp_post",
+      "every_cells": 24,
+      "lit_share": 0.2,
+      "colour": "#ffb366",
+      "radius_m": 7
+    },
+    "clutter": [
+      {
+        "asset": "sprite.world.car_sedan",
+        "per_hectare": 10,
+        "size": [5, 3],
+        "physics": "low",
+        "turn": "along"
+      },
+      {
+        "asset": "sprite.world.car_sedan_cream",
+        "per_hectare": 7,
+        "size": [5, 3],
+        "physics": "low",
+        "turn": "along"
+      },
+      {
+        "asset": "sprite.world.car_burnt",
+        "per_hectare": 9,
+        "size": [5, 3],
+        "physics": "low",
+        "turn": "square"
+      },
+      {"asset": "sprite.world.barrier", "per_hectare": 5, "size": [3, 1], "physics": "low", "turn": "square"},
+      {"asset": "sprite.world.traffic_cone", "per_hectare": 7, "turn": "any"},
+      {"asset": "sprite.world.skid", "per_hectare": 9, "turn": "any"},
+      {"asset": "sprite.world.rubble", "per_hectare": 8, "turn": "any"},
+      {"asset": "sprite.world.puddle", "per_hectare": 12, "turn": "any"},
+      {"asset": "sprite.world.papers", "per_hectare": 22, "turn": "any"},
+      {"asset": "sprite.world.oil_stain", "per_hectare": 14, "turn": "any"},
+      {"asset": "sprite.world.manhole", "per_hectare": 8}
+    ]
+  },
+  "yards": [
+    {
+      "weight": 5,
+      "tile": "tile.world.grass",
+      "clutter": [
+        {"asset": "sprite.world.tree_dead", "per_hectare": 45, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.bush", "per_hectare": 85, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.world.leaves", "per_hectare": 70, "turn": "any"},
+        {"asset": "sprite.world.leaves_small", "per_hectare": 60, "turn": "any"},
+        {"asset": "sprite.world.trash_bag", "per_hectare": 8, "turn": "any"}
+      ],
+      "fence": {"asset": "sprite.world.fence_wood", "length_cells": 4, "share": 0.75}
+    },
+    {
+      "weight": 2,
+      "tile": "tile.world.dirt",
+      "clutter": [
+        {"asset": "sprite.world.tree_dead", "per_hectare": 70, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.bush", "per_hectare": 50, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.world.rubble", "per_hectare": 35, "turn": "any"},
+        {"asset": "sprite.world.puddle", "per_hectare": 14, "turn": "any"},
+        {"asset": "sprite.world.tyre", "per_hectare": 12, "turn": "any"}
+      ],
+      "fence": {"asset": "sprite.world.fence_wood", "length_cells": 4, "share": 0.35}
+    },
+    {
+      "weight": 1.5,
+      "tile": "tile.world.gravel",
+      "clutter": [
+        {
+          "asset": "sprite.world.dumpster",
+          "per_hectare": 12,
+          "size": [3, 1],
+          "physics": "low",
+          "turn": "square"
+        },
+        {
+          "asset": "sprite.world.car_burnt",
+          "per_hectare": 18,
+          "size": [5, 3],
+          "physics": "low",
+          "turn": "square"
+        },
+        {"asset": "sprite.world.barrel", "per_hectare": 14, "physics": "low"},
+        {"asset": "sprite.world.rubble", "per_hectare": 45, "turn": "any"},
+        {"asset": "sprite.world.tyre", "per_hectare": 25, "turn": "any"},
+        {"asset": "sprite.world.trash_bag", "per_hectare": 20, "turn": "any"}
+      ]
+    }
+  ],
+  "population": {
+    "types": [
+      {"enemy": "enemy.husk", "count": 70},
+      {"enemy": "enemy.sprinter", "count": 12},
+      {"enemy": "enemy.shrieker", "count": 2}
+    ],
+    "den_pull": 4
+  }
+}

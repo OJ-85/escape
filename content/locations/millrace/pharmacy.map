@@ -1,0 +1,60 @@
+// Halloran Drugs. The dispensary in the back is locked, and worth the lockpick.
+@location location.millrace.pharmacy
+@name millrace.place.pharmacy
+@size 30 26
+@tags shop medical
+
+@legend
+c tile asset=tile.world.concrete
+l tile asset=tile.world.floor_lino
+S door lock=simple
+R room size=18x11 daylight=0.3
+C container kind=shelf loot=loot.common.pharmacy
+K container kind=locker loot=loot.millrace.clinic
+F container kind=locker loot=loot.common.office
+T tile asset=tile.world.floor_lino physics=low
+t prop asset=sprite.world.shelf physics=low
+J container kind=shelf loot=loot.common.bathroom
+U container kind=shelf loot=loot.common.shop
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.sprinter state=dormant
+a tile asset=tile.world.asphalt
+k prop asset=sprite.world.lamp_post physics=low angle=90
+i light colour=#ffb366 radius_m=8
+V container kind=trash loot=loot.common.trash
+I tile asset=tile.world.asphalt physics=low
+b prop asset=sprite.world.car_burnt physics=low
+o prop asset=sprite.world.papers angle=75
+p prop asset=sprite.world.papers angle=200
+q prop asset=sprite.world.papers
+r prop asset=sprite.world.puddle angle=75
+s prop asset=sprite.world.puddle angle=200
+
+@level street
+cccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccc
+ccccccpcccccpccccccccccccccccc
+ccccccccccccccccccpccccccccccc
+ccocccccccccccccccccccccccqccc
+ccccc#################+##ccccc
+ccccc#RCllClllClll#lllll#ccccc
+ccccc#llllllllllll#lhlll#ccccc
+ccccc#KlllllllllllSllllF#ccVcc
+ccccc#llllllllllll#lllll#ccccc
+ccccc#######S############ccccc
+ccccc#llllllllllllllllll#ccccc
+ccccc#lllzlllllllllllllU#ccccc
+ccccc#ltTtlltlllltTtllll#ccccc
+ccccc#llllllllllllllllll=cccoc
+ccccc#lllllLllllllllzlll#ccccc
+ccccc#JllllllllllllllllJ#ccccc
+ccccc####=##=##+####=####ccccc
+cccccccccccccccccccccccccccccc
+cccckccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccc
+aaaaiaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaIIIIIaaaaa
+aaaaaaaaaaaaaaaaaaaaIIbIIaaaaa
+aaaaaaaaaaraaaaaasaaIIIIIaaaaa
+aaaaaaaaaaaaaaaEaaaaaaaaaaaaaa

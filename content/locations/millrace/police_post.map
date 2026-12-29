@@ -1,0 +1,101 @@
+// Millrace police substation. Cells, a front desk and an armoury behind a lock.
+@location location.millrace.police_post
+@name millrace.place.police_post
+@size 36 30
+@tags civic police
+
+@legend
+c tile asset=tile.world.concrete
+a tile asset=tile.world.asphalt
+l tile asset=tile.world.floor_lino
+S door lock=simple
+R room size=24x13 daylight=0.25
+t prop asset=sprite.world.bed physics=low
+C container kind=locker loot=loot.common.police
+K container kind=safe loot=loot.millrace.armoury
+F container kind=shelf loot=loot.common.office
+T tile asset=tile.world.floor_lino physics=low
+k prop asset=sprite.world.counter physics=low
+b prop asset=sprite.world.table_kitchen physics=low
+J container kind=locker loot=loot.common.trash
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+i light colour=#ffd9a0 radius_m=6
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.sprinter state=dormant
+U container kind=crate loot=loot.millrace.roof_cache
+I tile asset=tile.world.asphalt physics=low
+o prop asset=sprite.world.car_sedan physics=low
+p prop asset=sprite.world.car_burnt physics=low
+x spawn enemy=enemy.crawler state=dormant
+M tile asset=tile.world.concrete physics=low
+q prop asset=sprite.world.barrier physics=low
+r prop asset=sprite.world.papers angle=75
+s prop asset=sprite.world.papers
+n prop asset=sprite.world.papers angle=200
+m prop asset=sprite.world.rubble angle=200
+y prop asset=sprite.world.rubble angle=75
+^ link to=roof kind=pipe
+
+@level street
+cccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccc
+ccccccccccccmcccccccccccccccccmccccc
+cycccccccccccccccccccccccccccccccccc
+cccc##########################cccccc
+cccc#Rll#lll#lll#lCll#lCllllK#cccccc
+cccc#ltl#ltl#ltl#llll#lllllll#cccccc
+cccc#lll#lll#lll#lllC#lllllll#cccccc
+cccc#lll#lll#lhl#llll#llzlFll#^ccccc
+cccc#lll#lzl#lll#llLl#lllllll#cccccc
+cccc#lll#lll#lll#llll#lllllll#cccccc
+cccc##+###+###+###S#####S#####cccccc
+cccc#lllllllllllllllllllllllF#cccccc
+cccc#lllllllllllllllzllllllll#cccccc
+cccc=lllLllkTkTkTklllllblllll+cccccE
+cccc#llzlllllllllllllllllllll#cccccc
+cccc#lllllllllllllllllilllbll#cccccc
+cccc#Jlllllllllllllllllllllll#cccccc
+cccc####=#####+#####=#####=###cccccc
+cccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccc
+ccccccccccccccccccqMqMqccccccccccccc
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaasaaaaaaaaaaasaaaaaaaaaaaaaaaaaaaa
+aaaaaaIIIIIaaaaaaaaaaaaIIIIIaaaaaaaa
+aaaaaaIIoIIaaraaxaaaaaaIIpIIaaaaaaaa
+aaaaaaIIIIIaaaaaaaaaaaaIIIIIaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaanaaaaaaaaaaaaaaaaaaanaaa
+aaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,__________________________,,,,,,
+,,,,_........................_,,,,,,
+,,,,_........................_,,,,,,
+,,,,_........................_,,,,,,
+,,,,_....U....................^,,,,,
+,,,,_............%%%........._,,,,,,
+,,,,_............%%%........._,,,,,,
+,,,,_............%%%........._,,,,,,
+,,,,_........................_,,,,,,
+,,,,_........................_,,,,,,
+,,,,_........................_,,,,,,
+,,,,_........................_,,,,,,
+,,,,_........................_,,,,,,
+,,,,_........................_,,,,,,
+,,,,__________________________,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

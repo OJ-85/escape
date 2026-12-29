@@ -1,0 +1,71 @@
+// 3 Birch Street, a bungalow with a garage. Somebody left in a hurry, and somebody did not leave.
+@location location.millrace.house_birch
+@name millrace.place.house_birch
+@size 32 28
+@tags home
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+c tile asset=tile.world.concrete
+l tile asset=tile.world.floor_lino
+R room size=15x9 daylight=0.4
+A room size=7x7 daylight=0.15
+t prop asset=sprite.world.bed physics=low
+C container kind=locker loot=loot.common.bedroom
+K container kind=crate loot=loot.common.bathroom
+F container kind=fridge loot=loot.common.kitchen
+J container kind=shelf loot=loot.common.kitchen
+k prop asset=sprite.world.sofa physics=low
+L light colour=#ffd9a0 radius_m=6
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.sprinter state=dormant
+U container kind=shelf loot=loot.common.garage
+V container kind=crate loot=loot.common.hardware
+T tile asset=tile.world.concrete physics=low
+b prop asset=sprite.world.shelf physics=low angle=90
+o prop asset=sprite.world.oil_stain
+p prop asset=sprite.world.car_sedan physics=low angle=90
+x spawn enemy=enemy.crawler state=dormant
+I tile asset=tile.world.grass physics=low
+q prop asset=sprite.world.fence_wood physics=low
+r prop asset=sprite.world.fence_wood physics=low angle=90
+s prop asset=sprite.world.tree_dead physics=low
+n prop asset=sprite.world.tree_dead physics=low angle=110
+m prop asset=sprite.world.bush physics=veil angle=110
+y prop asset=sprite.world.bush physics=veil
+f prop asset=sprite.world.leaves angle=200
+e prop asset=sprite.world.leaves
+M prop asset=sprite.world.leaves angle=75
+N prop asset=sprite.world.leaves_small angle=200
+Y prop asset=sprite.world.leaves_small
+
+@level street
+gggggggggggggggggggggggggggggggg
+gggggggfggggggggNggggggggggggggg
+gggggggggggggggggggggggggggggggg
+ggfgIIqIIIqIIIqIIIqIIIqIIIqIgggg
+gggggggggggggggggggggggggggggggg
+ggggggnggeggggmggggggggggggegggg
+gggggggggggggggggggggggggggggggg
+gggg####=#######=####gNggggggggg
+gIgg#RwwwwCw#wwwwwwC#gggggggggYg
+gIgg#wwtwwww#wwtwwww#########ggg
+grgg=wwwwwww#wwwwwzw#AUcccVc#ggg
+gIgg#wwwwwww#Kwwwwww#ccccccc#ggg
+gIgg####+#######+####ccccccb#ggg
+gIgg#FlJlllwLwwwwwww#cccoccT#ggg
+grgg#llllllwwwwwwwww#ccccccb#ggg
+gIgg#llllhlwwwwwkwww+cczcccc#ggg
+gIgg#llllllwwwwwwwww#ccccccc#ggg
+gIgg###=######+###=#####++###ggg
+grggggggggggggccgggggggccccggggg
+gIggggggNgggggccggggyggccccgmggg
+gIgggsggggggggccgMgggggccccggggg
+gIggggggggggggccgggggggcTTTggggg
+grggggggggggmgccgsggggxcTTTggggg
+gIggggggggggggccgggggggcTpTggggg
+ggggggfgggggggccgggggggcTTTggggg
+ggggggggggggggccgggggggcTTTggmgg
+ggggggggggggggccgggggggccccggggg
+ggggggggggggggEcgggggggccEcggggg

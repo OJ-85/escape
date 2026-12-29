@@ -1,0 +1,89 @@
+// Spin City laundromat with a flat upstairs that only the fire ladder reaches now.
+@location location.millrace.laundromat
+@name millrace.place.laundromat
+@size 30 26
+@tags shop
+
+@legend
+c tile asset=tile.world.concrete
+l tile asset=tile.world.floor_lino
+R room size=18x10 daylight=0.35
+T tile asset=tile.world.floor_lino physics=low
+t prop asset=sprite.world.fridge physics=low
+k prop asset=sprite.world.counter physics=low
+C container kind=crate loot=loot.common.bedroom
+K container kind=shelf loot=loot.common.trash
+F container kind=locker loot=loot.common.workshop
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+z spawn enemy=enemy.husk state=dormant
+w tile asset=tile.world.floor_wood
+A room size=7x4 daylight=0.3
+b prop asset=sprite.world.bed physics=low
+J container kind=locker loot=loot.common.bedroom
+U container kind=crate loot=loot.millrace.roof_cache
+a tile asset=tile.world.asphalt
+I tile asset=tile.world.asphalt physics=low
+o prop asset=sprite.world.car_sedan physics=low
+V container kind=trash loot=loot.common.trash
+p prop asset=sprite.world.trash_bag
+q prop asset=sprite.world.papers angle=75
+r prop asset=sprite.world.papers angle=200
+s prop asset=sprite.world.leaves_small angle=200
+n prop asset=sprite.world.leaves_small angle=75
+^ link to=roof kind=ladder
+
+@level street
+cccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccc
+cccccccccccccccqcccccccccccccc
+csccrccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccc
+ccccc################+###ccccc
+cccnc#Rlllllllllll#lllll#ccccc
+ccccc#ltTtTtTtTtll#lKlll#ccccc
+ccccc#llllllllllll#lllll#^cccc
+ccccc#llllllllllll#lllll#ccccc
+ccccc#llkTkllkTkll#llzll#cVccc
+ccccc=llllllllllll#lllll#ccccc
+ccccc#llllzlllzlll+lllll#ccpcc
+ccccc#lllllLllllll#lllll#cpccc
+ccccc#ClllllllllCl#llllF#ccccc
+ccccc#llllllllllll#lllll#ccccc
+ccccc###=##+##=##########cccqc
+ccnccccccccccccccccccccccccccc
+cccccscccrcccccccccccccccccccc
+cccccccccccccccccccccccccccccc
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaIIIIIaaaaaaa
+aaaaaaaaaaaaaaaaaaIIoIIaaaaaaa
+aaaaaaaaaaaaaaaaaaIIIIIaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaEaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,____________________,,,,,
+,,,,,_.................._,,,,,
+,,,,,_.................._,,,,,
+,,,,,_...#########.......^,,,,
+,,,,,_...#AwwwwJw#......_,,,,,
+,,,,,_...#wbwwwww#......_,,,,,
+,,,,,_...#wwwwwww#......_,,,,,
+,,,,,_...#wwwwwwU#......_,,,,,
+,,,,,_...####+####......_,,,,,
+,,,,,_.................._,,,,,
+,,,,,_.................._,,,,,
+,,,,,____________________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

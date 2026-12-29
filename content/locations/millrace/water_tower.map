@@ -1,0 +1,112 @@
+// The town water tower. The walkway around the tank shows the whole neighbourhood on the map,
+// and a cable runs down to the pump house.
+@location location.millrace.water_tower
+@name millrace.place.water_tower
+@size 34 34
+@tags landmark utility
+
+@legend
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+T tile asset=tile.world.grass physics=low
+t prop asset=sprite.world.fence_wood physics=low
+k prop asset=sprite.world.fence_wood physics=low angle=90
+I tile asset=tile.world.concrete physics=solid
+b prop asset=sprite.millrace.tank physics=solid
+^ link to=roof kind=ladder
+C container kind=crate loot=loot.millrace.roof_cache
+0 marker id=millrace.tower.top
+P link to=street kind=zipline line=tower
+Z anchor line=tower
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+z spawn enemy=enemy.husk state=dormant
+o prop asset=sprite.world.barrel physics=low
+p prop asset=sprite.world.barrel_blue physics=low
+c tile asset=tile.world.concrete
+R room size=8x5 daylight=0.25
+K container kind=crate loot=loot.common.workshop
+F container kind=shelf loot=loot.common.hardware
+q prop asset=sprite.world.generator physics=low
+i light colour=#ffd9a0 radius_m=6
+r prop asset=sprite.world.car_sedan_cream physics=low
+s prop asset=sprite.world.tree_dead physics=low angle=110
+n prop asset=sprite.world.tree_dead physics=low
+m prop asset=sprite.world.bush physics=veil
+y prop asset=sprite.world.bush physics=veil angle=110
+f prop asset=sprite.world.leaves
+e prop asset=sprite.world.leaves angle=200
+M prop asset=sprite.world.leaves angle=75
+N prop asset=sprite.world.rubble angle=75
+Y prop asset=sprite.world.rubble
+
+@level street
+gggggggggggggggggggggggggggggggggg
+gggggggggggggggggggggegggggggggggg
+gggggggggggggggggggggggggggggggggg
+ggggggTTtTTTtTTTtTTTtTTTtTgggggggg
+gggggTggggggggggggggggggggTgggyggg
+gggggTggvvvvvvvvvvvvvvvvvgTggggggg
+gggngkggvvvvvvvvvvYvvvvvvgkggggggg
+gggggTggvv##vvvvvvvvv##vvgTggggggg
+gggegTggvv##vvvvvvvvv##vvgTggggmgg
+gggggTggvvvvvvvvvvvovvvvvgTggggggg
+gggggkggvvvvvvvvvvvvpvvvvgkggggggg
+gggggTggvvvvLvvvvvvvvvvvvgTggggggg
+gggggTggvvvvvvvvvvvvvvvvvgTggggggg
+ggyggTggvvvvvvvvvvvvvvvvvgTggggggg
+gggggkggvvvvvvvvvvvvvvvvvgkggggggg
+ggsggTggvvNvvzvvvvvvvvvvvgTggggggg
+gggggTggvvvvvvvvvvvzvNvvvgTggggggg
+gggggTggvvvvvvvvvvvvvvvvvgTggggmgg
+gggggkggvv##vvvvvvvvv##vvgkggzgggg
+gggggTggvv##vvvvvvvvv##vvgTggggggg
+ggegggggvvvvvvvv^vvvvvvvvggggggggE
+ggggggggvvvvvvvvvvvvvvvvvggggggggg
+gggggggggggggggvvvggggggggggnggfgg
+ggggggTTtTTTtTgvvvgTTtTTTtTggggggg
+gggggggggggggggvvvggggggggggmggggg
+gggggggggggggggvvvggggggmggggggggg
+ggg####=#####ggvvvgggggggggggggggg
+ggg#RcccccFc#ggvvvgggggggggggggggg
+ggg#cqcccccc#ggvvvggggTTTTTgggZggg
+ggg#ccczcccc+ggvvvgmggTTrTTggggggg
+ggg#cccciccc#ggvvvggggTTTTTggnggMg
+ggg#Kccccccc#ggvvvgggggggggggggggg
+ggg##########ggvvvggfggggggfgggggg
+gggggggggggggggvEvgggggggggggggggg
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_________________,,,,,,,,,
+,,,,,,,,_.C............._,,,,,,,,,
+,,,,,,,,_..............._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.P_,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIbIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..IIIIIIIIIII.._,,,,,,,,,
+,,,,,,,,_..............._,,,,,,,,,
+,,,,,,,,_.......^......0_,,,,,,,,,
+,,,,,,,,_________________,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

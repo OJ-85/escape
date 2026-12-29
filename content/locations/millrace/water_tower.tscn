@@ -1,0 +1,240 @@
+[gd_scene load_steps=21 format=3]
+
+; Compiled from water_tower.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "tile.world.gravel", "floor", "wall")
+ground = PackedStringArray("0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000011111111", "0000000011111111", "0000000011221111", "0000000011221111", "0000000011111111", "0000000011111111", "0000000011111111", "0000000011111111", "0000000011111111", "0000000011111111", "0000000011111111")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "..........33....", "..........33....", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(10, 7, 2, 2)
+low = PackedInt32Array(6, 3, 10, 1, 5, 4, 1, 12, 3, 6, 1, 1, 2, 15, 1, 1)
+veil = PackedInt32Array(2, 13, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 116, 0, 180, 0, 236, 0, 468, 0, 512, 52, 468, 52, 512, 84, 180, 84, 236, 108, 468, 108, 512, 140, 180, 140, 236, 148, 116, 148, 180, 148, 236, 148, 468, 148, 512, 180, 84, 180, 116, 204, 140, 204, 212, 204, 300, 204, 512, 308, 212, 308, 300, 396, 212, 396, 300, 512, 0, 512, 84, 512, 140, 512, 212, 512, 276, 512, 300, 512, 332, 512, 364, 512, 512)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 30, 31, 20, 1), PackedInt32Array(1, 20, 21, 15, 2), PackedInt32Array(2, 15, 16, 13, 9, 3), PackedInt32Array(22, 32, 33, 28, 26, 23), PackedInt32Array(3, 9, 10, 4), PackedInt32Array(13, 16, 17, 14), PackedInt32Array(23, 26, 27, 24), PackedInt32Array(28, 33, 34, 35, 29), PackedInt32Array(4, 10, 14, 17, 18, 11, 7, 5), PackedInt32Array(24, 27, 29, 35, 36, 37, 38, 25), PackedInt32Array(5, 7, 8, 6), PackedInt32Array(11, 18, 19, 12)])
+prop_cells = Array[Vector2i]([Vector2i(8, 3), Vector2i(12, 3), Vector2i(3, 6), Vector2i(5, 6), Vector2i(3, 8), Vector2i(5, 10), Vector2i(2, 13), Vector2i(5, 14), Vector2i(2, 15), Vector2i(10, 15)])
+prop_assets = PackedStringArray("sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.tree_dead", "sprite.world.fence_wood", "sprite.world.leaves", "sprite.world.fence_wood", "sprite.world.bush", "sprite.world.fence_wood", "sprite.world.tree_dead", "sprite.world.rubble")
+prop_angles = PackedFloat32Array(0, 0, 0, 90, 200, 90, 110, 90, 110, 75)
+markers = Array[Dictionary]([{"type": &"light", "cell": Vector2i(12, 11), "props": {"colour": "#cfe0ff", "flicker": 0.4, "radius_m": 6.0}}, {"type": &"spawn", "cell": Vector2i(13, 15), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"vault", "cell": Vector2i(2, 15), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(3, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(5, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 371, -12, 371, -12, 13)}, {"type": &"vault", "cell": Vector2i(6, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 307, -12, 307, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(3, 6), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 15), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[sub_resource type="Resource" id="street_1_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(1, 0)
+palette = PackedStringArray("tile.world.grass", "tile.world.gravel", "floor", "wall")
+ground = PackedStringArray("0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "1111111110000000", "1111111110000000", "1111122110000000", "1111122110000000", "1111111110000000", "1111111110000000", "1111111110000000", "1111111110000000", "1111111110000000", "1111111110000000", "1111111110000000")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", ".....33.........", ".....33.........", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(5, 7, 2, 2)
+low = PackedInt32Array(0, 3, 10, 1, 10, 4, 1, 12, 3, 9, 1, 1, 4, 10, 1, 1)
+veil = PackedInt32Array(14, 4, 1, 1, 15, 8, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 140, 0, 212, 0, 276, 0, 300, 0, 332, 0, 364, 0, 512, 84, 276, 84, 332, 116, 332, 116, 364, 140, 276, 140, 300, 140, 308, 148, 212, 148, 276, 148, 300, 172, 308, 172, 364, 236, 212, 236, 300, 308, 140, 308, 212, 308, 300, 308, 308, 308, 364, 308, 512, 332, 84, 332, 116, 364, 116, 364, 512, 512, 0, 512, 84, 512, 116, 512, 512)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 33, 34, 29, 1), PackedInt32Array(29, 34, 35, 31, 30), PackedInt32Array(31, 35, 36, 32), PackedInt32Array(2, 23, 24, 21, 16, 3), PackedInt32Array(3, 16, 17, 13, 9, 4), PackedInt32Array(21, 24, 25, 22), PackedInt32Array(4, 9, 10, 6, 5), PackedInt32Array(13, 17, 18, 14), PackedInt32Array(14, 18, 22, 25, 26, 19, 15), PackedInt32Array(19, 26, 27, 20), PackedInt32Array(6, 10, 11, 12, 7), PackedInt32Array(7, 12, 20, 27, 28, 8)])
+prop_cells = Array[Vector2i]([Vector2i(5, 1), Vector2i(0, 3), Vector2i(4, 3), Vector2i(8, 3), Vector2i(14, 4), Vector2i(2, 6), Vector2i(10, 6), Vector2i(15, 8), Vector2i(3, 9), Vector2i(4, 10), Vector2i(10, 10), Vector2i(10, 14)])
+prop_assets = PackedStringArray("sprite.world.leaves", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.bush", "sprite.world.rubble", "sprite.world.fence_wood", "sprite.world.bush", "sprite.world.barrel", "sprite.world.barrel_blue", "sprite.world.fence_wood", "sprite.world.fence_wood")
+prop_angles = PackedFloat32Array(200, 0, 0, 0, 110, 0, 90, 0, 0, 0, 90, 90)
+markers = Array[Dictionary]([{"type": &"vault", "cell": Vector2i(19, 9), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(20, 10), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(26, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 371, -12, 371, -12, 13)}, {"type": &"vault", "cell": Vector2i(16, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 307, -12, 307, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(19, 9), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(20, 10), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[sub_resource type="Resource" id="street_2_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(2, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 116, 0, 512, 64, 0, 64, 512)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 4, 5, 3, 2, 1)])
+
+[sub_resource type="Resource" id="street_0_1"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 1)
+palette = PackedStringArray("tile.world.grass", "tile.world.gravel", "floor", "wall", "tile.world.concrete")
+ground = PackedStringArray("0000000011111111", "0000000011111111", "0000000011221111", "0000000011221111", "0000000011111111", "0000000011111111", "0000000000000001", "0000000000000001", "0000000000000001", "0000000000000001", "0002222022222001", "0002444444442001", "0002444444442001", "0002444444440001", "0002444444442001", "0002444444442001")
+top = PackedStringArray("................", "................", "..........33....", "..........33....", "................", "................", "................", "................", "................", "................", "...3333.33333...", "...3........3...", "...3........3...", "...3............", "...3........3...", "...3........3...")
+solid = PackedInt32Array(10, 2, 2, 2, 3, 10, 4, 1, 8, 10, 5, 1, 3, 11, 1, 5, 12, 11, 1, 2, 12, 14, 1, 2)
+low = PackedInt32Array(5, 0, 1, 4, 6, 7, 8, 1, 5, 12, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 12, 0, 140, 0, 212, 0, 268, 0, 308, 0, 512, 52, 0, 52, 12, 84, 308, 84, 512, 108, 0, 108, 12, 140, 364, 140, 372, 140, 428, 140, 436, 140, 468, 148, 0, 148, 12, 148, 140, 148, 372, 148, 428, 172, 468, 172, 500, 180, 212, 180, 268, 204, 0, 204, 52, 204, 140, 204, 372, 204, 396, 204, 428, 308, 52, 308, 140, 308, 364, 308, 372, 308, 396, 364, 364, 364, 396, 372, 364, 372, 396, 372, 428, 372, 436, 372, 468, 372, 500, 384, 428, 384, 436, 396, 52, 396, 140, 416, 428, 416, 436, 428, 308, 428, 428, 428, 436, 428, 512, 460, 212, 460, 268, 512, 0, 512, 52, 512, 140, 512, 180, 512, 212, 512, 268, 512, 308, 512, 372, 512, 428, 512, 436, 512, 492, 512, 512)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 7, 8, 1), PackedInt32Array(11, 18, 19, 12), PackedInt32Array(27, 58, 59, 48, 33, 28), PackedInt32Array(1, 8, 12, 19, 20, 2), PackedInt32Array(28, 33, 34, 29), PackedInt32Array(48, 59, 60, 49), PackedInt32Array(2, 20, 29, 34, 49, 60, 61, 62, 56, 25, 3), PackedInt32Array(3, 25, 26, 4), PackedInt32Array(56, 62, 63, 57), PackedInt32Array(4, 26, 57, 63, 64, 52, 9, 5), PackedInt32Array(5, 9, 10, 6), PackedInt32Array(52, 64, 65, 66, 53), PackedInt32Array(13, 35, 36, 30, 21, 14), PackedInt32Array(38, 40, 41, 39), PackedInt32Array(14, 21, 22, 15), PackedInt32Array(30, 36, 37, 31), PackedInt32Array(31, 37, 39, 41, 42, 32), PackedInt32Array(15, 22, 32, 42, 46, 47, 43, 16), PackedInt32Array(50, 53, 66, 67, 54, 51), PackedInt32Array(16, 43, 44, 23, 17), PackedInt32Array(54, 67, 68, 69, 55), PackedInt32Array(23, 44, 45, 24)])
+prop_cells = Array[Vector2i]([Vector2i(5, 2), Vector2i(2, 4), Vector2i(8, 7), Vector2i(12, 7), Vector2i(5, 12)])
+prop_assets = PackedStringArray("sprite.world.fence_wood", "sprite.world.leaves", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.generator")
+prop_angles = PackedFloat32Array(90, 200, 0, 0, 0)
+markers = Array[Dictionary]([{"type": &"window", "cell": Vector2i(7, 26), "props": {}}, {"type": &"room", "cell": Vector2i(4, 27), "props": {"daylight": 0.25, "size": "8x5"}}, {"type": &"container", "cell": Vector2i(10, 27), "props": {"kind": "shelf", "loot": "loot.common.hardware"}}, {"type": &"spawn", "cell": Vector2i(7, 29), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"door", "cell": Vector2i(12, 29), "props": {"axis": "y"}, "way": PackedVector2Array(0, 12, 32, 12, 32, 20, 0, 20)}, {"type": &"light", "cell": Vector2i(8, 30), "props": {"colour": "#ffd9a0", "radius_m": 6.0}}, {"type": &"container", "cell": Vector2i(4, 31), "props": {"kind": "crate", "loot": "loot.common.workshop"}}, {"type": &"vault", "cell": Vector2i(5, 16), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 115, -12, 115, -12, 13)}, {"type": &"vault", "cell": Vector2i(5, 28), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 27), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(6, 23), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 243, -12, 243, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(5, 28), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[sub_resource type="Resource" id="street_1_1"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(1, 1)
+palette = PackedStringArray("tile.world.gravel", "tile.world.grass", "floor", "wall")
+ground = PackedStringArray("0000000001111111", "0000000001111111", "0000022001111111", "0000022001111111", "0000000001111111", "0000000001111111", "0011111111111111", "0011111111111111", "0011111111111111", "0011111111111111", "0011111111111111", "0011111111111111", "0011111111111111", "0011111121111111", "0011111111111111", "0011111111111111")
+top = PackedStringArray("................", "................", ".....33.........", ".....33.........", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(5, 2, 2, 2)
+low = PackedInt32Array(10, 0, 1, 4, 12, 6, 1, 1, 3, 7, 8, 1, 6, 12, 5, 3, 13, 14, 1, 1)
+veil = PackedInt32Array(15, 1, 1, 1, 12, 8, 1, 1, 8, 9, 1, 1, 3, 13, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 140, 0, 180, 0, 212, 0, 268, 0, 308, 0, 372, 0, 428, 0, 436, 0, 492, 0, 512, 84, 212, 84, 268, 148, 52, 148, 140, 180, 372, 180, 492, 236, 52, 236, 140, 308, 0, 308, 52, 308, 140, 364, 0, 364, 140, 364, 212, 364, 236, 364, 268, 364, 372, 364, 436, 364, 492, 372, 180, 372, 212, 372, 236, 404, 436, 404, 492, 428, 180, 428, 236, 460, 436, 460, 492, 512, 0, 512, 140, 512, 180, 512, 236, 512, 268, 512, 372, 512, 436, 512, 492, 512, 512)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 20, 21, 18, 14, 1), PackedInt32Array(23, 40, 41, 24), PackedInt32Array(1, 14, 15, 2), PackedInt32Array(18, 21, 22, 19), PackedInt32Array(2, 15, 19, 22, 24, 41, 42, 36, 31, 3), PackedInt32Array(3, 31, 32, 25, 12, 4), PackedInt32Array(36, 42, 43, 37), PackedInt32Array(4, 12, 13, 5), PackedInt32Array(25, 32, 33, 26), PackedInt32Array(26, 33, 37, 43, 44, 27), PackedInt32Array(5, 13, 27, 44, 45, 28, 16, 7, 6), PackedInt32Array(7, 16, 17, 10, 9, 8), PackedInt32Array(28, 45, 46, 38, 34, 29), PackedInt32Array(29, 34, 35, 30), PackedInt32Array(38, 46, 47, 39), PackedInt32Array(10, 17, 30, 35, 39, 47, 48, 11)])
+prop_cells = Array[Vector2i]([Vector2i(5, 0), Vector2i(15, 1), Vector2i(10, 2), Vector2i(12, 6), Vector2i(15, 6), Vector2i(5, 7), Vector2i(9, 7), Vector2i(12, 8), Vector2i(8, 9), Vector2i(3, 13), Vector2i(8, 13), Vector2i(13, 14)])
+prop_assets = PackedStringArray("sprite.world.rubble", "sprite.world.bush", "sprite.world.fence_wood", "sprite.world.tree_dead", "sprite.world.leaves", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.bush", "sprite.world.bush", "sprite.world.bush", "sprite.world.car_sedan_cream", "sprite.world.tree_dead")
+prop_angles = PackedFloat32Array(75, 0, 90, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+markers = Array[Dictionary]([{"type": &"spawn", "cell": Vector2i(19, 16), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"spawn", "cell": Vector2i(29, 18), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"link", "cell": Vector2i(16, 20), "props": {"kind": "ladder", "to": "roof"}}, {"type": &"anchor", "cell": Vector2i(30, 28), "props": {"line": "tower"}}, {"type": &"vault", "cell": Vector2i(26, 16), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 115, -12, 115, -12, 13)}, {"type": &"vault", "cell": Vector2i(28, 22), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(29, 30), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(28, 22), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(19, 23), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 243, -12, 243, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(29, 30), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[sub_resource type="Resource" id="street_2_1"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(2, 1)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............", "00..............")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+walk_points = PackedVector2Array(0, 0, 0, 140, 0, 180, 0, 236, 0, 268, 0, 372, 0, 436, 0, 492, 0, 512, 64, 0, 64, 512)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 9, 10, 8, 7, 6, 5, 4, 3, 2, 1)])
+prop_cells = Array[Vector2i]([Vector2i(0, 14)])
+prop_assets = PackedStringArray("sprite.world.leaves")
+prop_angles = PackedFloat32Array(75)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(33, 20), "props": {}}])
+
+[sub_resource type="Resource" id="street_0_2"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 2)
+palette = PackedStringArray("tile.world.grass", "floor", "wall", "tile.world.gravel")
+ground = PackedStringArray("0001111111111003", "0000000000000003", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("...2222222222...", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(3, 0, 10, 1)
+walk_points = PackedVector2Array(0, 0, 0, 44, 0, 64, 84, 0, 84, 44, 428, 0, 428, 44, 512, 0, 512, 44, 512, 64)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 3, 4, 1), PackedInt32Array(5, 7, 8, 6), PackedInt32Array(1, 4, 6, 8, 9, 2)])
+
+[sub_resource type="Resource" id="street_1_2"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(1, 2)
+palette = PackedStringArray("tile.world.gravel", "tile.world.grass")
+ground = PackedStringArray("0011111111111111", "0011111111111111", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+walk_points = PackedVector2Array(0, 0, 0, 44, 0, 64, 512, 0, 512, 64)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 3, 4, 2, 1)])
+prop_cells = Array[Vector2i]([Vector2i(4, 0), Vector2i(11, 0)])
+prop_assets = PackedStringArray("sprite.world.leaves", "sprite.world.leaves")
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(16, 33), "props": {}}])
+
+[sub_resource type="Resource" id="street_2_2"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(2, 2)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("00..............", "00..............", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+walk_points = PackedVector2Array(0, 0, 0, 64, 64, 0, 64, 64)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 2, 3, 1)])
+
+[sub_resource type="Resource" id="roof_0_0"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("roof", "edge", "tile.world.concrete")
+ground = PackedStringArray("................", "................", "................", "................", "................", "........00000000", "........00000000", "........00000000", "........00022222", "........00022222", "........00022222", "........00022222", "........00022222", "........00022222", "........00022222", "........00022222")
+top = PackedStringArray("................", "................", "................", "................", "................", "........11111111", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......")
+solid = PackedInt32Array(11, 8, 5, 8)
+low = PackedInt32Array(8, 5, 8, 1, 8, 6, 1, 10)
+gap = PackedInt32Array(0, 0, 16, 5, 0, 5, 8, 11)
+walk_points = PackedVector2Array(302, 206, 302, 238, 302, 242, 302, 515, 306, 206, 306, 238, 338, 242, 338, 515, 366, 206, 366, 238, 515, 206, 515, 238, 515, 242)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 4, 5, 1), PackedInt32Array(8, 10, 11, 9), PackedInt32Array(1, 5, 9, 11, 12, 6, 2), PackedInt32Array(2, 6, 7, 3)])
+markers = Array[Dictionary]([{"type": &"container", "cell": Vector2i(10, 6), "props": {"kind": "crate", "loot": "loot.millrace.roof_cache"}}, {"type": &"vault", "cell": Vector2i(10, 6), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}])
+
+[sub_resource type="Resource" id="roof_1_0"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(1, 0)
+palette = PackedStringArray("roof", "edge", "tile.world.concrete")
+ground = PackedStringArray("................", "................", "................", "................", "................", "000000000.......", "000000000.......", "000000000.......", "222222000.......", "222222000.......", "222222000.......", "222222000.......", "222222000.......", "022222000.......", "222222000.......", "222222000.......")
+top = PackedStringArray("................", "................", "................", "................", "................", "111111111.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........1.......")
+solid = PackedInt32Array(0, 8, 6, 8)
+low = PackedInt32Array(0, 5, 9, 1, 8, 6, 1, 10)
+gap = PackedInt32Array(0, 0, 16, 5, 9, 5, 7, 11)
+walk_points = PackedVector2Array(3, 206, 3, 238, 3, 242, 206, 242, 206, 515, 242, 206, 242, 242, 242, 515)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 5, 6, 3, 2, 1), PackedInt32Array(3, 6, 7, 4)])
+prop_cells = Array[Vector2i]([Vector2i(0, 13)])
+prop_assets = PackedStringArray("sprite.millrace.tank")
+markers = Array[Dictionary]([{"type": &"link", "cell": Vector2i(23, 10), "props": {"kind": "zipline", "land": "30 28", "line": "tower", "to": "street"}}])
+
+[sub_resource type="Resource" id="roof_2_0"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(2, 0)
+palette = PackedStringArray()
+ground = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+gap = PackedInt32Array(0, 0, 2, 16)
+
+[sub_resource type="Resource" id="roof_0_1"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(0, 1)
+palette = PackedStringArray("roof", "edge", "tile.world.concrete")
+ground = PackedStringArray("........00022222", "........00022222", "........00022222", "........00000000", "........00000000", "........00000000", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("........1.......", "........1.......", "........1.......", "........1.......", "........1.......", "........11111111", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(11, 0, 5, 3)
+low = PackedInt32Array(8, 0, 1, 5, 8, 5, 8, 1)
+gap = PackedInt32Array(0, 0, 8, 6, 0, 6, 16, 10)
+walk_points = PackedVector2Array(302, 3, 302, 110, 302, 146, 338, 3, 338, 110, 515, 110, 515, 146)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 3, 4, 1), PackedInt32Array(1, 4, 5, 6, 2)])
+
+[sub_resource type="Resource" id="roof_1_1"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(1, 1)
+palette = PackedStringArray("tile.world.concrete", "roof", "edge")
+ground = PackedStringArray("000000111.......", "000000111.......", "000000111.......", "111111111.......", "111111111.......", "111111111.......", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("........2.......", "........2.......", "........2.......", "........2.......", "........2.......", "222222222.......", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(0, 0, 6, 3)
+low = PackedInt32Array(8, 0, 1, 5, 0, 5, 9, 1)
+gap = PackedInt32Array(9, 0, 7, 6, 0, 6, 16, 10)
+walk_points = PackedVector2Array(3, 110, 3, 146, 206, 3, 206, 110, 242, 3, 242, 110, 242, 146)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(2, 4, 5, 3), PackedInt32Array(0, 3, 5, 6, 1)])
+markers = Array[Dictionary]([{"type": &"link", "cell": Vector2i(16, 20), "props": {"kind": "ladder", "to": "street"}}, {"type": &"marker", "cell": Vector2i(23, 20), "props": {"id": "millrace.tower.top"}}])
+
+[sub_resource type="Resource" id="roof_2_1"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(2, 1)
+palette = PackedStringArray()
+ground = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+gap = PackedInt32Array(0, 0, 2, 16)
+
+[sub_resource type="Resource" id="roof_0_2"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(0, 2)
+palette = PackedStringArray()
+ground = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+gap = PackedInt32Array(0, 0, 16, 2)
+
+[sub_resource type="Resource" id="roof_1_2"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(1, 2)
+palette = PackedStringArray()
+ground = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+gap = PackedInt32Array(0, 0, 16, 2)
+
+[sub_resource type="Resource" id="roof_2_2"]
+script = ExtResource("2")
+level = 2
+chunk = Vector2i(2, 2)
+palette = PackedStringArray()
+ground = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+gap = PackedInt32Array(0, 0, 2, 2)
+
+[node name="WaterTower" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.millrace.water_tower"
+name_key = &"millrace.place.water_tower"
+tags = PackedStringArray("landmark", "utility")
+size_cells = Vector2i(34, 34)
+parts = Array[ExtResource("2")]([SubResource("street_0_0"), SubResource("street_1_0"), SubResource("street_2_0"), SubResource("street_0_1"), SubResource("street_1_1"), SubResource("street_2_1"), SubResource("street_0_2"), SubResource("street_1_2"), SubResource("street_2_2"), SubResource("roof_0_0"), SubResource("roof_1_0"), SubResource("roof_2_0"), SubResource("roof_0_1"), SubResource("roof_1_1"), SubResource("roof_2_1"), SubResource("roof_0_2"), SubResource("roof_1_2"), SubResource("roof_2_2")])

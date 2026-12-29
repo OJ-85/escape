@@ -1,0 +1,73 @@
+// 27 Dogwood Drive, a big house around a back porch. The study is locked.
+@location location.millrace.house_dogwood
+@name millrace.place.house_dogwood
+@size 32 30
+@tags home
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+l tile asset=tile.world.floor_lino
+S door lock=simple
+R room size=20x12 daylight=0.4
+t prop asset=sprite.world.bed physics=low
+C container kind=locker loot=loot.common.bedroom
+K container kind=crate loot=loot.common.bathroom
+F container kind=shelf loot=loot.common.office
+J container kind=safe loot=loot.millrace.study
+k prop asset=sprite.world.table_kitchen physics=low
+U container kind=shelf loot=loot.common.electronics
+b prop asset=sprite.world.sofa physics=low
+V container kind=shelf loot=loot.common.trash
+L light colour=#ffd9a0 radius_m=6
+N container kind=fridge loot=loot.common.kitchen
+O container kind=shelf loot=loot.common.kitchen
+i light colour=#cfe0ff radius_m=6 flicker=0.4
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.shrieker state=dormant
+c tile asset=tile.world.concrete
+T tile asset=tile.world.grass physics=low
+o prop asset=sprite.world.fence_wood physics=low
+p prop asset=sprite.world.fence_wood physics=low angle=90
+q prop asset=sprite.world.car_sedan_cream physics=low
+W container kind=trash loot=loot.common.trash
+r prop asset=sprite.world.tree_dead physics=low angle=110
+s prop asset=sprite.world.bush physics=veil angle=110
+n prop asset=sprite.world.bush physics=veil
+m prop asset=sprite.world.leaves
+y prop asset=sprite.world.leaves angle=200
+f prop asset=sprite.world.leaves_small angle=75
+e prop asset=sprite.world.leaves_small angle=200
+I prop asset=sprite.world.leaves_small
+
+@level street
+gggggggggggggggggggggggggggggggg
+ggggTToTTToTTToTTToTTToTTToTggeg
+gggggggggggggggggggggggggggggggg
+gggggggggggggcccccccgggggggggggg
+gggggggggggggcccccccgggygggygggg
+gggfgggggggggcccccccgggggggggTgg
+ggggg###=#######+######=###ggTgg
+gggmg#RCwwww#wwwwwww#wwwwC#ggpgg
+ggggg#wwwwww#wzwwwww#wwwww#ggTgg
+ggggg=wwtwww#wwwbwww+wwtww#ggTgg
+ggWgg#wwwwww+wwwwwww#wwwww#ggTgg
+ggggg#wwwwww#wwwLwww#wwzww#ggpgg
+ggggg#wwwwwK#wwwwzww#######ggTgg
+ggggg####S###wwwwwww#llOlN#ggTgg
+gggng#Jwwwww#wwwkwww#lllll#ggTgg
+ggggg#wwwwww#wwwwwww#lllll+ggpgg
+ggggg=wwwkww#wwwwwww+lllll#ggTgg
+ggggg#wwhwww#wwwwwww#llill#ggTgg
+ggggg#wFwwwU#Vwwwwww#lllll#ggTgg
+ggggg#########=#+#=########ggpgg
+ggggggggggggggggccgggggggggggTgg
+ggggggggggggrgggccgsggggeggggTgg
+ggggggrgggggggggccgggmggggnggTgg
+ggggggggsgggggggccgggggggggggpgg
+ggggggggggggggggccggggTTTTTggTgg
+ggggggggggggIgggccggggTTqTTggggg
+ggggggggggrgggygccggggTTTTTgnggg
+ggggggggggggggggccgggggggggggggg
+ggggggggggggggggccggmggggggggggg
+ggggggggggggggggEcgggggggggggggg

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "npc.millrace.pruitt",
+    "name_key": "millrace.pruitt.name",
+    "faction": "faction.holdouts",
+    "colour": "#a58f7a",
+    "essential": true,
+    "barks": [
+      "millrace.pruitt.bark_1",
+      "millrace.pruitt.bark_2"
+    ]
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {"id": "loot.millrace.depot_locker", "rolls": [
+    {"item": "item.torch"},
+    {"item": "item.battery"},
+    {"item": "item.bandage"},
+    {"item": "item.pipe_wrench", "condition": [0.6, 0.8]}
+  ]},
+  {"id": "loot.millrace.fire_locker", "rolls": [
+    {"item": "item.fire_axe", "condition": [0.45, 0.65]},
+    {"item": "item.first_aid_kit", "chance": 0.6},
+    {"item": "item.padded_jacket", "chance": 0.4},
+    {"item": "item.respirator", "chance": 0.35, "tier": "rare"}
+  ]},
+  {"id": "loot.millrace.nurse", "rolls": [
+    {"item": "item.first_aid_kit"},
+    {"item": "item.bandage", "min": 1, "max": 3},
+    {"item": "item.painkillers", "chance": 0.7, "min": 1, "max": 2},
+    {"item": "item.suppressant", "chance": 0.35, "tier": "rare"}
+  ]},
+  {"id": "loot.millrace.principal", "rolls": [
+    {"item": "item.lockpick", "min": 1, "max": 2},
+    {"item": "item.energy_drink", "chance": 0.6},
+    {"item": "item.pistol", "chance": 0.35, "tier": "rare", "condition": [0.4, 0.8], "loaded": [0, 5]},
+    {"item": "item.blueprint_electrics", "chance": 0.3, "tier": "rare"}
+  ]},
+  {"id": "loot.millrace.ticket_office", "rolls": [
+    {"item": "item.battery", "chance": 0.8, "min": 1, "max": 3},
+    {"item": "item.electronics", "chance": 0.7, "min": 1, "max": 2},
+    {"item": "item.lockpick", "chance": 0.5},
+    {"item": "item.flares", "chance": 0.4, "min": 1, "max": 2}
+  ]},
+  {"id": "loot.millrace.radio_parts", "rolls": [
+    {"item": "item.electronics", "min": 1, "max": 3},
+    {"item": "item.battery", "chance": 0.8, "min": 1, "max": 2},
+    {"item": "item.tape", "chance": 0.7},
+    {"item": "item.uv_strip", "chance": 0.3, "tier": "rare"}
+  ]}
+]
