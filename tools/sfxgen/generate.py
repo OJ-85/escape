@@ -7,7 +7,6 @@ Every sound has its own random seed, taken from its ID, so changing one leaves t
 """
 
 import json
-import struct
 import subprocess
 import sys
 import wave
@@ -43,30 +42,20 @@ def pcm(signal: np.ndarray) -> bytes:
     return np.round(signal * 32767).astype("<i2").tobytes()
 
 
-def write_wav(path: Path, signal: np.ndarray, loops: bool) -> None:
+def write_wav(path: Path, signal: np.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with wave.open(str(path), "wb") as file:
         file.setnchannels(1)
         file.setsampwidth(2)
         file.setframerate(RATE)
         file.writeframes(pcm(signal))
-    if loops:
-        add_loop_marker(path, len(signal))
-
-
-def add_loop_marker(path: Path, frames: int) -> None:
-    """Adds the standard `smpl` chunk, which the engine reads on import."""
-    header = struct.pack("<9I", 0, 0, 1_000_000_000 // RATE, 60, 0, 0, 0, 1, 0)
-    body = header + struct.pack("<6I", 0, 0, 0, frames - 1, 0, 0)
-    data = path.read_bytes() + b"smpl" + struct.pack("<I", len(body)) + body
-    path.write_bytes(data[:4] + struct.pack("<I", len(data) - 8) + data[8:])
 
 
 def write_ogg(path: Path, signal: np.ndarray) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     command = [
         "ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1",
-        "-i", "-", "-c:a", "libvorbis", "-q:a", "4", "-fflags", "+bitexact",
+        "-i", "-", "-c:a", "libvorbis", "-q:a", "7", "-fflags", "+bitexact",
         "-flags:a", "+bitexact", str(path),
     ]
     subprocess.run(command, input=pcm(signal), check=True)
@@ -79,16 +68,10 @@ def make(asset_id: str) -> None:
     if kind == "music":
         write_ogg(target(asset_id), MUSIC_PEAK * unit(RECIPES[name.split(".")[1]](rng)))
     elif name in ONE_SHOTS:
-        write_wav(target(asset_id), PEAK * soften_ends(unit(ONE_SHOTS[name](rng))), loops=False)
-    elif is_long(name):
-        write_ogg(target(asset_id), PEAK * unit(LOOPS[name](rng)))
+        write_wav(target(asset_id), PEAK * soften_ends(unit(ONE_SHOTS[name](rng))))
     else:
-        write_wav(target(asset_id), PEAK * unit(LOOPS[name](rng)), loops=True)
-
-
-def is_long(name: str) -> bool:
-    """Beds of many seconds are compressed. The engine cannot loop short compressed files well."""
-    return name.startswith("ambience.")
+        # The engine reads past the end of a looped WAV file, which clicks. Ogg files loop cleanly.
+        write_ogg(target(asset_id), PEAK * unit(LOOPS[name](rng)))
 
 
 def target(asset_id: str) -> Path:
@@ -96,7 +79,7 @@ def target(asset_id: str) -> Path:
     parts = name.split(".")
     if kind == "music":
         return TARGET / "music" / parts[0] / f"{parts[1]}.ogg"
-    return TARGET / parts[0] / (parts[1] + (".ogg" if is_long(name) else ".wav"))
+    return TARGET / parts[0] / (parts[1] + (".ogg" if name in LOOPS else ".wav"))
 
 
 def entry(asset_id: str) -> dict:

@@ -1,0 +1,32 @@
+{
+  "voices": {
+    "world": 32,
+    "same_sound": 5,
+    "ui": 4,
+    "attenuation": 1.6,
+    "stop_seconds": 0.03
+  },
+  "occlusion": {
+    "check_seconds": 0.1,
+    "wall_loss_db": 5,
+    "level_loss_db": 9,
+    "db_per_second": 40
+  },
+  "cues": {
+    "hurt_minimum": 3
+  },
+  "ambience": {
+    "fade_seconds": 2.5,
+    "check_seconds": 0.25,
+    "night_wind": 0.5,
+    "outside_heard_inside": 0.2
+  },
+  "music": {
+    "rise_seconds": 1.2,
+    "fall_seconds": 5,
+    "suite_fade_seconds": 4,
+    "uneasy_seconds": 12,
+    "explore": {"dawn": 0.7, "day": 0.7, "dusk": 0.4, "night": 0},
+    "tension": {"dawn": 0, "day": 0, "dusk": 0.3, "night": 0.35}
+  }
+}

@@ -174,11 +174,11 @@ def chew(rng: Rng) -> np.ndarray:
 
 
 def generator(rng: Rng) -> np.ndarray:
-    """Two seconds at a whole number of turns, so it loops."""
-    t = times(2.0)
+    """A whole number of turns, so it loops."""
+    t = times(6.0)
     beat = 0.6 + 0.4 * np.abs(np.sin(2 * np.pi * 12 * t))
     hum = sum(np.sin(2 * np.pi * 24 * k * t + k * k) / k for k in range(1, 14))
-    rattle = noise(rng, 2.0, 700, 3500) * beat**3
+    rattle = noise(rng, 6.0, 700, 3500) * beat**3
     return unit(hum) * beat + 0.25 * rattle
 
 
@@ -364,7 +364,7 @@ ONE_SHOTS: dict[str, Recipe] = {
     # Interface
     "ui.move": lambda r: blips(0.08, 0.012, (0, 520)),
     "ui.accept": lambda r: blips(0.25, 0.035, (0, 440), (0.06, 660)),
-    "ui.cancel": lambda r: blips(0.25, 0.035, (0, 440), (0.06, 294)),
+    "ui.back": lambda r: blips(0.25, 0.035, (0, 440), (0.06, 294)),
     "ui.error": lambda r: blips(0.3, 0.04, (0, 185), (0.1, 175)),
     "ui.toast": lambda r: blips(0.5, 0.08, (0, 587), (0.09, 880)),
     "ui.open": lambda r: 0.6 * rustle(r, 0.25, 900, 6000, 15),
