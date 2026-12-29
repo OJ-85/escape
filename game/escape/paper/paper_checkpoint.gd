@@ -13,6 +13,7 @@ const CALLED: StringName = &"paper.called"
 const GAVE_SAMPLE: StringName = &"paper.gave_sample"
 const NELL_HELD: StringName = &"paper.nell_held"
 ## Reyes has given the lieutenant something else to do.
+const SUITE: StringName = &"music.way_out"
 const NO_LIEUTENANT: StringName = &"main.reyes_looks_away"
 
 const MOTT: StringName = &"npc.paper.mott"
@@ -28,6 +29,7 @@ var cast: Dictionary[StringName, Npc] = {}
 var _location: MapLocation = null
 var _patient: StringName = &""
 var _test_left: float = 0.0
+var _has_music: bool = false
 var _drost_stop: int = 0
 var _drost_rest: float = 0.0
 var _has_called_out: bool = false
@@ -87,12 +89,32 @@ func own_place() -> Vector2:
 
 func _check() -> void:
 	if stage() == &"":
+		_stop_music()
 		_send_home()
 		return
 	if cast.is_empty() and _find_location() and _is_near():
 		_open()
 	if not cast.is_empty():
 		_clear_sleepers()
+		_play_music()
+
+
+## Quiet as long as nobody wonders, so that the player hears suspicion before reading it.
+func _play_music() -> void:
+	var audio: AudioWorld = AudioWorld.current(get_tree())
+	if audio == null:
+		return
+	var quiet: float = _tuning.number("shift.music")
+	var suspicion: float = PaperDisguise.current(get_tree()).suspicion
+	audio.hold_music(SUITE, {&"tension": lerpf(quiet, 1.0, suspicion)})
+	_has_music = true
+
+
+func _stop_music() -> void:
+	var audio: AudioWorld = AudioWorld.current(get_tree())
+	if _has_music and audio != null:
+		audio.let_go_music()
+	_has_music = false
 
 
 func _find_location() -> bool:
