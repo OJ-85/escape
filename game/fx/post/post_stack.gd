@@ -10,6 +10,8 @@ const SHADER: Shader = preload("res://game/fx/post/post.gdshader")
 
 ## Shows this grade whatever the time is. Empty follows the clock.
 var forced_grade: StringName = &""
+## Whose tone lies over it, such as &"region.stacks". Follows the region that is played.
+var region: StringName = &""
 
 var _tuning: TuningTable = Content.tuning(&"art")
 var _material: ShaderMaterial = ShaderMaterial.new()
@@ -41,6 +43,9 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_seconds += delta
+	var play: RegionPlay = RegionPlay.current(get_tree())
+	if play != null and play.plan != null:
+		region = play.plan.def.id
 	_hurt = move_toward(_hurt, 0.0, delta / _tuning.number("post.hurt_seconds"))
 	refresh()
 
@@ -61,6 +66,7 @@ func grade() -> PostGrade:
 	var result: PostGrade = (
 		PostGrade.tuned(forced_grade) if forced_grade != &"" else PostGrade.by_clock()
 	)
+	result = result.toned(region)
 	for tint: StringName in _tints:
 		result = result.blend(PostGrade.tuned(tint), _tints[tint])
 	return result

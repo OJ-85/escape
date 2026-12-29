@@ -33,14 +33,34 @@
       "tile.buffer.scorched",
       "tile.millrace.water",
       "tile.brennock.water",
-      "tile.stacks.water"
+      "tile.stacks.water",
+      "tile.millrace.grass",
+      "tile.millrace.dirt",
+      "tile.brennock.gravel",
+      "tile.brennock.grass",
+      "tile.stacks.gravel",
+      "tile.stacks.dirt",
+      "tile.stacks.grass",
+      "tile.coldwater.grass",
+      "tile.coldwater.dirt",
+      "tile.coldwater.gravel",
+      "tile.coldwater.forest",
+      "tile.buffer.gravel",
+      "tile.buffer.dirt"
     ],
     "built": [
       "tile.world.asphalt",
       "tile.world.concrete",
       "tile.world.parking",
-      "tile.stacks.cobbles",
-      "tile.stacks.oily_concrete"
+      "tile.millrace.asphalt",
+      "tile.millrace.concrete",
+      "tile.brennock.asphalt",
+      "tile.brennock.concrete",
+      "tile.brennock.parking",
+      "tile.stacks.asphalt",
+      "tile.stacks.concrete",
+      "tile.buffer.asphalt",
+      "tile.buffer.concrete"
     ]
   }
 }

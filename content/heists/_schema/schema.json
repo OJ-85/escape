@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "away_m", "waves"],
+  "properties": {
+    "id": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "away_m": {
+      "type": "number",
+      "minimum": 0.1,
+      "description": "How far from where it began the player has got away, in metres."
+    },
+    "least_seconds": {"type": "number", "minimum": 0, "description": "It lasts at least this long."},
+    "carry_speed": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 1,
+      "description": "Factor on the player's speed until it is over, for something heavy."
+    },
+    "noise": {
+      "type": "string",
+      "x-ref": "noise",
+      "description": "Made where it begins, and with every wave."
+    },
+    "speaker_key": {
+      "type": "string",
+      "x-text": true,
+      "description": "Who says the texts of the waves. Without it they are plain messages."
+    },
+    "waves": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["after_s", "enemy", "count"],
+        "properties": {
+          "after_s": {"type": "number", "minimum": 0},
+          "enemy": {"type": "string", "x-ref": "enemies"},
+          "count": {"type": "integer", "minimum": 1},
+          "provoked": {
+            "type": "boolean",
+            "description": "People attack the player whatever their side thinks. True if left out. When false, a disguise or peace holds them back."
+          },
+          "text_key": {"type": "string", "x-text": true}
+        }
+      }
+    }
+  }
+}

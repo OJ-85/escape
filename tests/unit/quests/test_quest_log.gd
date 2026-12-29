@@ -215,3 +215,23 @@ func test_a_save_from_before_a_rewrite_still_loads() -> void:
 	quests.load_state(state)
 	assert_eq(quests.stage_of(id), &"one")
 	assert_eq(quests.active().size(), 1)
+
+
+## The first quest asks for the torch, and a player may wear it before the quest gets there.
+func test_a_worn_item_counts_as_collected() -> void:
+	var player: Node2D = add_child_autofree(Node2D.new()) as Node2D
+	player.add_to_group(Groups.PLAYER)
+	player.add_to_group(Groups.ENTITY)
+	var carried: InventoryComponent = InventoryComponent.new()
+	player.add_child(carried)
+	carried.give(ItemStack.create(&"item.torch"))
+	for grid: ItemGrid in [carried.hotbar, carried.backpack]:
+		for index: int in grid.size():
+			if grid.at(index) != null:
+				carried.equip(grid, index)
+	assert_not_null(carried.worn(&"light"), "the torch is on")
+	var goal: Dictionary = {"id": "light", "type": "collect", "text_key": "x", "item": "item.torch"}
+	var id: StringName = _quest(&"quest.test.worn", [{"id": "one", "objectives": [goal]}])
+	quests.start(id)
+	quests.refresh()
+	assert_eq(quests.state_of(id), QuestLog.COMPLETED)

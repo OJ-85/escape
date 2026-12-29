@@ -35,6 +35,8 @@ var paint_names: PackedStringArray = []
 var under_roads: PackedByteArray = []
 ## Each is {cell, asset, angle}.
 var props: Array[Dictionary] = []
+## Scenes of what happened here, as {id, kind, cell}. Their things are in `props`.
+var traces: Array[Dictionary] = []
 ## In the format of MapPart.markers.
 var markers: Array[Dictionary] = []
 ## Stretches of road between two crossroads.
@@ -65,6 +67,7 @@ func _init(from: RegionPlan, run_seed: int) -> void:
 		RegionDrawnGround.new(self, _random).lay()
 	_mix_paint()
 	roofways = RegionRoofways.new(plan, run_seed)
+	traces = RegionTraces.new(self, run_seed).lay()
 
 
 ## Joins the ground of the places to that around them, for RegionGroundLook.

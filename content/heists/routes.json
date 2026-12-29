@@ -1,0 +1,97 @@
+[
+  {
+    "id": "heist.river.gearbox",
+    "away_m": 45,
+    "least_seconds": 10,
+    "carry_speed": 0.75,
+    "noise": "noise.heists.clamor",
+    "waves": [
+      {"after_s": 1, "enemy": "enemy.husk", "count": 2, "text_key": "heists.river.husks"},
+      {
+        "after_s": 6,
+        "enemy": "enemy.fca_drone",
+        "count": 1,
+        "text_key": "heists.river.drone",
+        "provoked": false
+      },
+      {
+        "after_s": 14,
+        "enemy": "enemy.fca_trooper",
+        "count": 2,
+        "text_key": "heists.river.troopers",
+        "provoked": false
+      }
+    ]
+  },
+  {
+    "id": "heist.signal.valve",
+    "away_m": 45,
+    "least_seconds": 10,
+    "carry_speed": 0.8,
+    "noise": "noise.heists.clamor",
+    "waves": [
+      {"after_s": 1, "enemy": "enemy.husk", "count": 3, "text_key": "heists.signal.wake"},
+      {"after_s": 7, "enemy": "enemy.sprinter", "count": 2, "text_key": "heists.signal.runners"},
+      {"after_s": 16, "enemy": "enemy.husk", "count": 2}
+    ]
+  },
+  {
+    "id": "heist.under.sheet",
+    "away_m": 45,
+    "least_seconds": 10,
+    "carry_speed": 1,
+    "noise": "noise.heists.clamor",
+    "waves": [
+      {
+        "after_s": 1,
+        "enemy": "enemy.choir_acolyte",
+        "count": 2,
+        "text_key": "heists.under.choir",
+        "provoked": true
+      },
+      {"after_s": 8, "enemy": "enemy.husk", "count": 3, "text_key": "heists.under.led"},
+      {"after_s": 16, "enemy": "enemy.choir_acolyte", "count": 1, "provoked": true}
+    ]
+  },
+  {
+    "id": "heist.air.instruments",
+    "away_m": 45,
+    "least_seconds": 10,
+    "carry_speed": 0.85,
+    "noise": "noise.heists.clamor",
+    "waves": [
+      {
+        "after_s": 1,
+        "enemy": "enemy.fca_drone",
+        "count": 2,
+        "text_key": "heists.air.drones",
+        "provoked": false
+      },
+      {
+        "after_s": 7,
+        "enemy": "enemy.fca_trooper",
+        "count": 2,
+        "text_key": "heists.air.troopers",
+        "provoked": false
+      },
+      {"after_s": 16, "enemy": "enemy.fca_drone", "count": 1, "provoked": false}
+    ]
+  },
+  {
+    "id": "heist.paper.uniform",
+    "away_m": 40,
+    "least_seconds": 10,
+    "carry_speed": 1,
+    "noise": "noise.heists.clamor",
+    "waves": [
+      {
+        "after_s": 4,
+        "enemy": "enemy.fca_trooper",
+        "count": 2,
+        "text_key": "heists.paper.inspection",
+        "provoked": false
+      },
+      {"after_s": 14, "enemy": "enemy.fca_trooper", "count": 1, "provoked": false}
+    ]
+  }
+]
