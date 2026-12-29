@@ -1,5 +1,5 @@
 extends GutTest
-## Stealth on a real map: the first playable block, with its own cars and infected.
+## Stealth on a real map: the one a new game opens, with its own props and infected.
 
 const FOLDER: String = "user://test_stealth_first_map"
 const SLOT: StringName = &"slot_1"
@@ -62,15 +62,20 @@ func test_a_husk_in_the_bedroom_can_be_taken_down() -> void:
 	assert_true(HealthComponent.of(husk).is_dead())
 
 
-func test_cars_of_the_map_are_cover() -> void:
+func test_low_props_of_the_map_are_cover() -> void:
 	var player: Node2D = _bot.player
 	var space: PhysicsDirectSpaceState2D = player.get_world_2d().direct_space_state
 	var low: int = Layers.bit(Layers.Category.LOW, Layers.Level.STREET)
 	var solid: int = Layers.bit(Layers.Category.SOLID, Layers.Level.STREET)
 	var checked: int = 0
 	for prop: Node in get_tree().root.find_children("*", "StaticBody2D", true, false):
+		if checked >= 5:
+			break
+		# Moving the player makes the region take away the blocks that are now far off.
+		if not is_instance_valid(prop):
+			continue
 		var body: StaticBody2D = prop as StaticBody2D
-		if body.collision_layer & low == 0 or checked >= 5:
+		if body.collision_layer & low == 0:
 			continue
 		var middle: Vector2 = body.global_position
 		var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
@@ -89,4 +94,4 @@ func test_cars_of_the_map_are_cover() -> void:
 		assert_true(StealthSense.is_behind_cover(husk, player), String(body.name))
 		husk.free()
 		checked += 1
-	assert_gt(checked, 0, "the map has cars to hide behind")
+	assert_gt(checked, 0, "the map has something to hide behind")
