@@ -6,11 +6,9 @@
 
 @legend
 c tile asset=tile.world.concrete
-l tile asset=tile.world.floor_lino
+l tile asset=tile.world.floor_school
 R room size=18x10 daylight=0.35
-T tile asset=tile.world.floor_lino physics=low
-t prop asset=sprite.world.fridge physics=low
-k prop asset=sprite.world.counter physics=low
+T tile asset=tile.world.floor_school physics=low
 C container kind=crate loot=loot.common.bedroom
 K container kind=shelf loot=loot.common.trash
 F container kind=locker loot=loot.common.workshop
@@ -23,7 +21,6 @@ J container kind=locker loot=loot.common.bedroom
 U container kind=crate loot=loot.millrace.roof_cache
 a tile asset=tile.world.asphalt
 I tile asset=tile.world.asphalt physics=low
-o prop asset=sprite.world.car_sedan physics=low
 V container kind=trash loot=loot.common.trash
 p prop asset=sprite.world.trash_bag
 q prop asset=sprite.world.papers angle=75
@@ -31,6 +28,15 @@ r prop asset=sprite.world.papers angle=200
 s prop asset=sprite.world.leaves_small angle=200
 n prop asset=sprite.world.leaves_small angle=75
 ^ link to=roof kind=ladder
+B prop asset=sprite.world.washing_machine physics=low
+D prop asset=sprite.world.table_kitchen physics=low
+G prop asset=sprite.world.bench physics=low angle=180
+H prop asset=sprite.world.vending_machine physics=low
+M prop asset=sprite.world.phone_booth physics=low
+N tile asset=tile.world.concrete physics=low
+O prop asset=sprite.world.bench physics=low
+P prop asset=sprite.world.sink physics=low
+Q prop asset=sprite.world.van physics=low
 
 @level street
 cccccccccccccccccccccccccccccc
@@ -39,23 +45,23 @@ cccccccccccccccqcccccccccccccc
 csccrccccccccccccccccccccccccc
 cccccccccccccccccccccccccccccc
 ccccc################+###ccccc
-cccnc#Rlllllllllll#lllll#ccccc
-ccccc#ltTtTtTtTtll#lKlll#ccccc
+cccnc#RllllllllHll#llllP#ccccc
+ccccc#lBBBBBBBBBll#lKlll#ccccc
 ccccc#llllllllllll#lllll#^cccc
 ccccc#llllllllllll#lllll#ccccc
-ccccc#llkTkllkTkll#llzll#cVccc
+ccccc#llDTDllDTDll#llzll#cVccc
 ccccc=llllllllllll#lllll#ccccc
 ccccc#llllzlllzlll+lllll#ccpcc
 ccccc#lllllLllllll#lllll#cpccc
-ccccc#ClllllllllCl#llllF#ccccc
+ccccc#CllTGTllllCl#llllF#ccccc
 ccccc#llllllllllll#lllll#ccccc
 ccccc###=##+##=##########cccqc
-ccnccccccccccccccccccccccccccc
+ccnccccccMccccccNONccccccccccc
 cccccscccrcccccccccccccccccccc
 cccccccccccccccccccccccccccccc
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaIIIIIaaaaaaa
-aaaaaaaaaaaaaaaaaaIIoIIaaaaaaa
+aaaaaaaaaaaaaaaaaaIIQIIaaaaaaa
 aaaaaaaaaaaaaaaaaaIIIIIaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaEaaaaaaaaaaaaaaaaaa

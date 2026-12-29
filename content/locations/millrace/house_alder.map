@@ -23,11 +23,11 @@ L light colour=#ffd9a0 radius_m=6
 z spawn enemy=enemy.husk state=dormant
 c tile asset=tile.world.concrete
 T tile asset=tile.world.grass physics=low
-p prop asset=sprite.world.fence_wood physics=low
-q prop asset=sprite.world.fence_wood physics=low angle=90
+p prop asset=sprite.world.fence_picket physics=low
+q prop asset=sprite.world.fence_picket physics=low angle=90
 N container kind=crate loot=loot.common.garage
 r prop asset=sprite.world.mailbox physics=low
-s prop asset=sprite.world.tree_dead physics=low angle=110
+s prop asset=sprite.world.tree_leafy physics=low angle=110
 n prop asset=sprite.world.tree_dead physics=low
 m prop asset=sprite.world.bush physics=veil
 y prop asset=sprite.world.bush physics=veil angle=110
@@ -35,33 +35,44 @@ f prop asset=sprite.world.leaves angle=75
 e prop asset=sprite.world.leaves angle=200
 I prop asset=sprite.world.leaves
 M prop asset=sprite.world.leaves_small
+A prop asset=sprite.world.rug
+B prop asset=sprite.world.television physics=low
+D prop asset=sprite.world.armchair physics=low angle=150
+G prop asset=sprite.world.nightstand physics=low
+H tile asset=tile.world.floor_wood physics=low
+O prop asset=sprite.world.bookcase physics=low angle=180
+P prop asset=sprite.world.sink physics=low
+Q prop asset=sprite.world.swing_set physics=low
+S prop asset=sprite.world.picnic_table physics=low
+W prop asset=sprite.world.barbecue physics=low
+X prop asset=sprite.world.rock_flat
 
 @level street
 gggggggggggggggggggggggggggggg
-gMggMggggggggggggggggggggggggg
+gMggMgggggggggggggWggggggggggg
 gggggggggggggggggggggggggggmgg
 ggTTpTTTpTTTpTTTpTTTpTTTpTgggg
 ggTggggggggggggggggggggggggggg
 ggTggggggggggggggggggggggggsgg
 ggqggg####=#######=#####gggggg
-ggTggg#RwwwwCw#wUwwwwww#gggggg
+ggTggg#RGwwwCw#wUwwwBww#gggggg
 ggTggg#wwtwwww#wwwwwwww#gggTgg
-ggTggg#wwwwwww+wwwwwbww#gygTgg
-ggqggg#wwwzwww#wwwwwwww#gggqgg
+ggTggg#wwwwwww+wwwAwbww#gygTgg
+ggqggg#wwwzwww#wwwwwDww#gggqgg
 ggTggg#Kwwwwww#wwwwwwww=gggTgg
 ggTggg#########wwowLwww#gggTgg
 ggTggg#llFlJll#wwkwwzww#gggTgg
-ggqggg+lllllll+wwwwwwww#gggqgg
-ggTgfg#lllllll#wwwwwwww#gggTgg
+ggqggg+lllllPl+wwwwwwww#gggqgg
+ggTgfg#lllllll#wwwwHOHw#gggTgg
 ggTggg#llllkll#wwwwwwwV#gggTgg
 ggTggg############+##=##gggTgg
 ggqgggggggggggggggccgggggggqgg
 ggTggggggIggggggggccgggggggTgg
-ggggggggggggggggygccggmgeggggg
-ggggNgggggggggggggccgggggggggg
-ggggggggggggggggggccggggggggeg
+gggggggTTTggggggygccggmgeggggg
+ggggNggTQTggggggggccgggggggggg
+gggggggTTTggggggggccggggggggeg
 gggggggggMgggggeggccggsggggggg
-ggggggggggggMgggggccgggggggmgg
-gggnggggggggggggggccgggggggggg
-gggggggggIggggggggccgrgggggggg
+ggggXgggggggMgggggccgggTTTgmgg
+gggnggggggggggggggccgggTSTgggg
+gggggggggIggggggggccgrgTTTgggg
 ggggggggggggggggggEcgggggggggg

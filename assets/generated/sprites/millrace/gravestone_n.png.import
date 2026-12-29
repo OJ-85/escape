@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b5hed7drkb1p7"
-path="res://.godot/imported/pew.svg-3dc7dc609ae50335ff0497069970e05b.ctex"
+uid="uid://yxlej54x5tmt"
+path="res://.godot/imported/gravestone_n.png-90027e33c9143a8b05888412d66f53f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/generated/millrace/pew.svg"
-dest_files=["res://.godot/imported/pew.svg-3dc7dc609ae50335ff0497069970e05b.ctex"]
+source_file="res://assets/generated/sprites/millrace/gravestone_n.png"
+dest_files=["res://.godot/imported/gravestone_n.png-90027e33c9143a8b05888412d66f53f2.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

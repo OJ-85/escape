@@ -22,12 +22,19 @@ t prop asset=sprite.world.barrel_blue physics=low
 L light colour=#cfe0ff radius_m=6 flicker=0.4
 U container kind=crate loot=loot.common.night_growth
 I tile asset=tile.world.grass physics=low
-k prop asset=sprite.world.fence_wood physics=low
-b prop asset=sprite.world.tree_dead physics=low angle=110
+k prop asset=sprite.world.fence_picket physics=low
+b prop asset=sprite.world.tree_leafy physics=low angle=110
 o prop asset=sprite.world.bush physics=veil angle=110
 p prop asset=sprite.world.leaves angle=200
 q prop asset=sprite.world.leaves angle=75
 r prop asset=sprite.world.leaves
+A tile asset=tile.world.mud
+B prop asset=sprite.world.bench physics=low
+D prop asset=sprite.world.pallet angle=10
+G prop asset=sprite.world.pallet_boxes physics=low
+H prop asset=sprite.world.picnic_table physics=low
+M prop asset=sprite.world.rock_flat
+N prop asset=sprite.world.log physics=low angle=20
 
 @level street
 ggggggggggggggggggEdgggggggggggggggggg
@@ -36,33 +43,33 @@ gIIkIIIkIIIkIIIkIgddgIIkIIIkIIIkIIIkIg
 ggggggggggggggggggddgggggggggggggggggg
 ggggggggggggggggggddgggggggggggggggggg
 ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
-ggggddddxdddddddggddggddZdddddddddgggg
+ggggAAAAxAAAAAAAggddggAAZAAAAAAAAAgggg
 ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
 ggggggggggggggggggddgggggggggggggggggg
 ggggggggpgggogggggddgggggogggggggggggg
-ggggggggggggggggggddgggggggggggggggggg
+ggggggggggggggggggddggggIBIggggggggggg
 ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
-ggggddddddddddddggddggddddzdddddddgggg
+ggggAAAAAAAAAAAAggddggAAAAzAAAAAAAgggg
 ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
-ggqgggggggggggggggddgggggggggggggggggg
-gggggggggggggqggggddLggggggggggggggggg
+ggqggggIBIggggggggddgggggggggggggggggg
+gggggggggggggqggggddLgggggggDggggggggg
 gggg###=###gggggggddgggggg#######ggggg
 gggg#RwwwK#gggggtgddgggggg#RwwwF#ggggg
 gggg#wwwww#gggggggddgtgggg#wwhww#ggggg
 gggg#wwwzw+gggggggddgggggg+wwwww#ggggg
-gggg#Cwwww#gggggggddgggggg#wwwwJ#ggggg
+gggg#Cwwww#ggINIggddgggggg#wwwwJ#ggggg
 gpgg#######gbgggggddgggggg###=###ggggg
-ggggggggggggggggggddgggggggggggggggggg
+ggggggggGgggggggggddgggggggggggggggggg
 ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
-ggggdddddxddddddggddggddddddddddddggqg
+ggggAAAAAxAAAAAAggddggAAAAAAAAAAAAggqg
 ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
-ggggggggggggggggggddgggggggggggggggggg
-grggggggggggggqgggddggggggggggggbggpgg
-ggggggggggggggggggddgggggggggggggggggg
+ggggggggggggggggggddgIIIgggggggggggggg
+grggggggggggggqgggddgIHIggggggggbggpgg
+ggggggggggggggggggddgIIIgggggggggggggg
 ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
-ggggdddddddddzddggddggddddddddzdddgggg
+ggggAAAAAAAAAzAAggddggAAAAAAAAzAAAgggg
 ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgogg
-ggggggggggggggggggddgggggggggggggggggg
+ggggggggggggggggggddggggggggggMggggggg
 gIIkIIIkIIIkIIIkIgddgIIkIIIkIIIkIggUgg
 ggggggggggggggggggddgggggggggggggggggg
 ggggggggggggggggggEdgggggggggggggggggg

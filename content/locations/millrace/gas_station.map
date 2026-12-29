@@ -7,11 +7,11 @@
 @legend
 a tile asset=tile.world.asphalt
 g tile asset=tile.world.grass
-l tile asset=tile.world.floor_lino
+l tile asset=tile.world.floor_school
 c tile asset=tile.world.concrete
 R room size=14x8 daylight=0.35
 A room size=8x9 daylight=0.2
-T tile asset=tile.world.floor_lino physics=low
+T tile asset=tile.world.floor_school physics=low
 t prop asset=sprite.world.shelf physics=low
 C container kind=fridge loot=loot.common.shop
 K container kind=shelf loot=loot.common.shop
@@ -27,7 +27,6 @@ b prop asset=sprite.world.barrel physics=low
 i light colour=#ffd9a0 radius_m=6
 I tile asset=tile.world.asphalt physics=low
 o prop asset=sprite.millrace.pump physics=low
-p prop asset=sprite.world.car_sedan physics=low
 q prop asset=sprite.world.car_burnt physics=low angle=90
 h spawn enemy=enemy.crawler state=dormant
 j light colour=#ffb366 radius_m=8
@@ -43,16 +42,25 @@ f prop asset=sprite.world.puddle angle=200
 e prop asset=sprite.world.papers
 M prop asset=sprite.world.papers angle=200
 ^ link to=roof kind=pipe
+B prop asset=sprite.world.pickup physics=low
+D prop asset=sprite.world.vending_machine physics=low
+G prop asset=sprite.world.phone_booth physics=low
+H prop asset=sprite.world.bench physics=low
+P prop asset=sprite.world.pallet physics=low
+Q prop asset=sprite.world.toilet physics=low
+S prop asset=sprite.world.sink physics=low
+X prop asset=sprite.world.van physics=low angle=90
+Y prop asset=sprite.world.tyre
 
 @level street
 gggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggggg
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaPaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaa##########aaaaaa
 aaaaaa#############+##aa#Accccccc#anaaaa
 aaaaaa#RClCllKlll#lll#aa#VccccccN#aaayaa
-aaaaaa#llllllllll#lll#aa#cccciccc#aaaaaa
+aaaaaa#llllllllll#SlQ#aa#cccciccc#aaaaaa
 aaaaaa#ltTtlltTtl#lJl#aa#cccccccc#aaaafa
 aaaaaa=llllllllll#lll#aa#ccczcccc#anaaaa
 aaaaaa#llllLlllll+lll#aa#cccccccc#aaaaaa
@@ -60,7 +68,7 @@ aaaaaa#lkllllllll#lll#aa#cccccccc#aaaIaa
 aaaaa^#llllllllzl#llU#aa#cbcccccU#aaasaa
 aaaaaa#Flllllllll#lll#aa#cccccccc#aaaIaa
 aaaaaa##=##+##=#######aa####++####aaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaDaaaaaaIHIaaGaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaana
 aaaraaaaaaaaaaaaaaaaaaaaaaaaaamanaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
@@ -71,12 +79,12 @@ aaaaaaMaaaIIoIIaaaaaaaIIoIIaaaaaIIIaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaIqIaaaaa
 aaaaaaaaaaaeaaaaaajaaaaaaaaaaaaaIIIaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaIIIaaaaa
-aaaaaaaaaaIIoIIaaaaaaaIIoIIaaaxaaaaaaaaa
-aaaaaaaaaaaaaaaayaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaIIIIIaaaaaaaaaaamaaaaaaaaaaaaa
-aaaaaaaaaaIIpIIaaaaaeaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaIIIIIhaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaamaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaIIoIIaaaaaaaIIoIIaaaxaaaaaYaaa
+aaaaaaaaaaaaaaaayaaaaaaIIIaaaaaaaaaaaaaa
+aaaaaaaaaaIIIIIaaaaaaaaIIImaaaaaaaaaaaaa
+aaaaaaaaaaIIBIIaaaaaeaaIXIaaaaaaaaaaaaaa
+aaaaaaaaaaIIIIIhaaaaaaaIIIaaaaaaaaaaaaaa
+aaaaaamaaaaaaaaaaaaaaaaIIIaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaEaaaaaaaaaaaaaaaEaaaaaaaaaaa
 

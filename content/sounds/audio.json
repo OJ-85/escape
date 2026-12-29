@@ -5,6 +5,7 @@
   {"id": "sfx.player.hurt", "variants": ["sfx.player.hurt_1", "sfx.player.hurt_2", "sfx.player.hurt_3", "sfx.player.hurt_4"], "volume_db": -6},
   {"id": "sfx.player.death", "volume_db": -4},
   {"id": "sfx.combat.swing", "variants": ["sfx.combat.swing_1", "sfx.combat.swing_2", "sfx.combat.swing_3"], "volume_db": -10, "pitch_spread": 0.1, "reach_m": 12},
+  {"id": "sfx.combat.takedown", "variants": ["sfx.combat.takedown_1", "sfx.combat.takedown_2"], "volume_db": -6, "reach_m": 8, "on_event": "combat.attack_started", "when": {"1": "takedown"}},
   {"id": "sfx.combat.block", "variants": ["sfx.combat.block", "sfx.combat.block_2", "sfx.combat.block_3"], "volume_db": -5},
   {"id": "sfx.combat.hit_blunt", "variants": ["sfx.combat.hit_blunt_1", "sfx.combat.hit_blunt_2", "sfx.combat.hit_blunt_3"], "volume_db": -3, "pitch_spread": 0.1},
   {"id": "sfx.combat.hit_blade", "variants": ["sfx.combat.hit_blade", "sfx.combat.hit_blade_2", "sfx.combat.hit_blade_3"], "volume_db": -4, "pitch_spread": 0.1},

@@ -25,13 +25,12 @@ V container kind=crate loot=loot.common.hardware
 T tile asset=tile.world.concrete physics=low
 b prop asset=sprite.world.shelf physics=low angle=90
 o prop asset=sprite.world.oil_stain
-p prop asset=sprite.world.car_sedan physics=low angle=90
 x spawn enemy=enemy.crawler state=dormant
 I tile asset=tile.world.grass physics=low
-q prop asset=sprite.world.fence_wood physics=low
-r prop asset=sprite.world.fence_wood physics=low angle=90
+q prop asset=sprite.world.fence_picket physics=low
+r prop asset=sprite.world.fence_picket physics=low angle=90
 s prop asset=sprite.world.tree_dead physics=low
-n prop asset=sprite.world.tree_dead physics=low angle=110
+n prop asset=sprite.world.tree_pine physics=low angle=110
 m prop asset=sprite.world.bush physics=veil angle=110
 y prop asset=sprite.world.bush physics=veil
 f prop asset=sprite.world.leaves angle=200
@@ -39,32 +38,41 @@ e prop asset=sprite.world.leaves
 M prop asset=sprite.world.leaves angle=75
 N prop asset=sprite.world.leaves_small angle=200
 Y prop asset=sprite.world.leaves_small
+B prop asset=sprite.world.pickup physics=low angle=90
+D prop asset=sprite.world.rug_blue
+G prop asset=sprite.world.television physics=low angle=180
+H prop asset=sprite.world.nightstand physics=low
+O prop asset=sprite.world.sink physics=low
+P prop asset=sprite.world.armchair physics=low angle=90
+Q prop asset=sprite.world.table physics=low
+S prop asset=sprite.world.picnic_table physics=low
+W prop asset=sprite.world.rock physics=low
 
 @level street
 gggggggggggggggggggggggggggggggg
 gggggggfggggggggNggggggggggggggg
 gggggggggggggggggggggggggggggggg
 ggfgIIqIIIqIIIqIIIqIIIqIIIqIgggg
-gggggggggggggggggggggggggggggggg
-ggggggnggeggggmggggggggggggegggg
-gggggggggggggggggggggggggggggggg
+gggggggggggggggggggggIIIgggggggg
+ggggggnggeggggmggggggISIgggegggg
+gggggggggggggggggggggIIIgggggggg
 gggg####=#######=####gNggggggggg
-gIgg#RwwwwCw#wwwwwwC#gggggggggYg
+gIgg#RHwwwCw#wHwwwwC#gggggggggYg
 gIgg#wwtwwww#wwtwwww#########ggg
 grgg=wwwwwww#wwwwwzw#AUcccVc#ggg
 gIgg#wwwwwww#Kwwwwww#ccccccc#ggg
 gIgg####+#######+####ccccccb#ggg
 gIgg#FlJlllwLwwwwwww#cccoccT#ggg
-grgg#llllllwwwwwwwww#ccccccb#ggg
-gIgg#llllhlwwwwwkwww+cczcccc#ggg
-gIgg#llllllwwwwwwwww#ccccccc#ggg
+grgg#lllOllwwDwwwwPw#ccccccb#ggg
+gIgg#llllhlwwwGwkwww+cczcccc#ggg
+gIgg#lQllllwwwwwwwww#ccccccc#ggg
 gIgg###=######+###=#####++###ggg
 grggggggggggggccgggggggccccggggg
 gIggggggNgggggccggggyggccccgmggg
 gIgggsggggggggccgMgggggccccggggg
 gIggggggggggggccgggggggcTTTggggg
-grggggggggggmgccgsggggxcTTTggggg
-gIggggggggggggccgggggggcTpTggggg
+grggggggWgggmgccgsggggxcTTTggggg
+gIggggggggggggccgggggggcTBTggggg
 ggggggfgggggggccgggggggcTTTggggg
 ggggggggggggggccgggggggcTTTggmgg
 ggggggggggggggccgggggggccccggggg

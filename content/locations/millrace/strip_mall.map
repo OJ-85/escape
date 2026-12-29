@@ -15,7 +15,6 @@ B room size=12x12 daylight=0.12
 D room size=10x12 daylight=0.3
 I room size=8x12 daylight=0.3
 T tile asset=tile.world.floor_lino physics=low
-t prop asset=sprite.world.shelf physics=low
 C container kind=shelf loot=loot.common.shop
 K container kind=fridge loot=loot.common.shop
 k prop asset=sprite.world.counter physics=low
@@ -48,7 +47,6 @@ r prop asset=sprite.world.car_sedan physics=low angle=90
 s prop asset=sprite.world.car_burnt physics=low angle=90
 n prop asset=sprite.world.car_sedan_cream physics=low angle=90
 m prop asset=sprite.world.car_burnt physics=low
-y prop asset=sprite.world.car_sedan_cream physics=low angle=184
 Z spawn enemy=enemy.crawler state=dormant
 f spawn enemy=enemy.husk state=idle
 e prop asset=sprite.world.lamp_post physics=low angle=270
@@ -65,42 +63,67 @@ e prop asset=sprite.world.lamp_post physics=low angle=270
 ] prop asset=sprite.world.puddle
 { prop asset=sprite.world.drain
 ^ link to=roof kind=pipe
+d prop asset=sprite.world.gondola physics=low
+g prop asset=sprite.world.gondola_empty physics=low
+u prop asset=sprite.world.clothes_rack physics=low
+v tile asset=tile.world.floor_carpet
+w tile asset=tile.world.floor_carpet_green
+0 tile asset=tile.world.floor_carpet_green physics=low
+1 prop asset=sprite.world.desk physics=low
+2 tile asset=tile.world.floor_school
+3 tile asset=tile.world.floor_school physics=low
+4 prop asset=sprite.world.checkout physics=low
+5 prop asset=sprite.world.shopping_cart angle=40
+6 prop asset=sprite.world.shopping_cart angle=200
+7 prop asset=sprite.world.shopping_cart angle=75
+8 prop asset=sprite.world.vending_machine physics=low
+9 prop asset=sprite.world.bench physics=low
+Α prop asset=sprite.world.phone_booth physics=low
+Β prop asset=sprite.world.sink physics=low
+Γ prop asset=sprite.world.filing_cabinets physics=low angle=90
+Δ prop asset=sprite.world.pallet_boxes physics=low
+Ε prop asset=sprite.world.pallet physics=low
+Ζ prop asset=sprite.world.pickup physics=low angle=90
+Η prop asset=sprite.world.van physics=low angle=184
+Θ prop asset=sprite.world.barrier physics=low angle=8
+Ι prop asset=sprite.world.air_conditioner physics=low
+Κ prop asset=sprite.world.roof_vent physics=low
 
 @level street
 ccccccccccccccccccccccccccccccccccccccccccccccEccccccccccccccccccccccccccccccccccc
-ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc;<;cccccccccccccccccccc
+ccccccccccccΔcccccccccccccccccccccccΔccΕccccccccccccccccccc;<;cccccccccccccccccccc
 cccccccccccccccccccccccccccc*c:ccccccccccccccccccccccccccccccccccccccccccccccccccc
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaa###+################################S###aaaa##################+############aaa
-aaaa#RlllllllClCllKl#AlUllllll#BlVlVllVllll#aaaa#Dlllllllll#AClMlllll#IllllllQ#aaa
-aaaa#Fllllllllllllll#llllhllll#lllllllllllO#aaaa#Ylllllllll#lllllllll#llllllll#aaa
-aaaa#lllllllllllllll#lllllllll#llllllllllll#ajaa#llllllllll#lkTkTklll#llllllll#aaa
-aaaa#ltTtTtllltTtllK#ltlllltll#ltTtllltTtll#a&aa#ltTtlltTtl#lllllllll#llblllll#aaa
-aaaa#llllzllllllllll#lllllllll#lllllhllllll#ajaa#llllllllll#lllllxlll#llllllll#aaa
-aaaa#lllllllllllllll#lllllllll#llllllllllll#aaaa#llllllllll#lllllllll#lqllllll#^aa
-aaa^#ltTtTtllltTtllC#ltlllltll#ltTtllltTtll#aaaa#ltTtllllll#llblllbll#lllllbll#aaa
-aaaa#lllllllllllllll#lllllllll#llllllllllll#aa*a#lllllllhll#llllillll#lllpllll#aaa
-aaaa#lllllllllllllll+lllllllll#llllllllllll#aaaa#llllllllll#lllllllll#llllllll#aaa
-aaaa#lClklllllllhlll#JlllllllJ#lllllillkllN#a:aa#lllllLlllW#llbllloll#Xlllllll#aaa
-aaaa#lllllllllllllLl#lllllllll#llllllllllll#aaaa#llllllllll#lllllllll#llllllll#aaa
-aaaa#lllllllllllllll#lllllllll#llllllllllll#aaaa#llllllllll#lllllllll#llllllll#aaa
+aaaa#RlllllllClCllKl#AvUvvvvvv#BlVlVllVllll#aaaa#Dwwwwwwwww#AC2M22222#IllllllQ#aaa
+aaaa#Fllllllllllllll#vvvvhvvvv#lllllllllllO#aaaa#Ywwwwwwwww#22Β222Β22#llllllll#aaa
+aaaa#lllllllllllllll#vvvvvvvvv#llllllllllll#ajaa#wwwwwwwwww#2k3k3k222#llllllll#aaa
+aaaa#lTdTlllllTdTllK#vuvvvvuvv#lTgTlllTgTll#a&aa#w0g0ww0g0w#222222222#ll1lllll#aaa
+aaaa#llllzllllllllll#vvvvvvvvv#lllllhllllll#ajaa#wwwwwwwwww#22222x222#llllllll#aaa
+aaaa#lllllllllllllll#vvvvvvvvv#llllllllllll#aaaa#wwwwwwwwww#222222222#lqllllll#^aa
+aaa^#lTdTlllllTdTllC#vuvvvvuvv#lTgTlllTgTll#aaaa#w0g0wwwwww#22b222b22#llllT1ll#aaa
+aaaa#lllllllllllllll#vvvvvvvvv#llllllllllll#aa*a#wwwwwwwhww#2222i2222#lllpΓlll#aaa
+aaaa#lllT4Tlllllllll+vvvvvvvvv#llllllllllll#aaaa#wwwwwwwwww#222222222#llllTlll#aaa
+aaaa#lClklllT4Tlhlll#JvvvvvvvJ#lllllillkllN#a:aa#wwwwwLwwwW#22b282o22#Xlllllll#aaa
+aaaa#lllllllllll5lLl#vvvvvvvvv#llllllllllll#aaaa#wwwwwwwwww#222222222#llllllll#aaa
+aaaa#lllllllllllllll#vvvvvvvvv#llllllllllll#aaaa#wwwwwwwwww#222222222#llllllll#aaa
 aaaa####=###++##=#=###=##+##=####=##S###=###aaaa##=##+##=####=##+##=####=#+#=##aaa
-aaacccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccca[a
+aaaccccc8ccccccccccccccΑcccccccc;9;cccccccccccccccccccccccc;9;cccccc8cccccccccca[a
 apaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaa(aaaaaaaaaa>aaaaaaaaaaaaaaaaaaaaaaa(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaa]aapaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaapaaaaa
+aaaaaaaaaaaaaa6aaaaaaafaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaapaaaaa
 aaaaaaaaajjjaaajjjaaaaaaaaajjjaaaaaaaaaaaaaaaa{aaaajjjaaaaaaaaaaaaaaajjjaaaaaaaaaa
 aaaaaaaaajjjaaajjjaaaaaaaaajjjaaaaapaaaaaaaaaaaaaaajjjaaaaaaaaaaaaaaajjjaaaaaaaaaa
-aaaaaaaaajrjaaajsjaaaaaaaaajnjaaaaaaa)aaaaaaaaaaaaajrjaaaaaaaaaaaaaaajsjaaaaaaaaaa
+aaaaaaaaajΖjaaajsjaaaaaaaaajnjaaaaaaa)aaaaaaaaaaaaajrjaaaaaaaaaaaaaaajsjaaaaaaaaaa
 aaaaaaaaajjjaaajjjaaaaaaaaajjjaaaaaaaaaaaaaaaZaaaaajjjaaaaaaaaaaaaaaajjjaaaaaaaaaa
 aaaaaaaaajjjaZajjjaaaaaaaaajjjapaaaaaaajjjjjaaaaaaajjjaaaaaaaaaaaaaaajjjaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaa?aaaaaaaaaaaaaajjmjjaaaaaaaaaaaaaaaLjjjjjaaaaaaaaa(aaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaahaaaajjjjjaa[aaaaaaaaaaaaajjyjjaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaa7aaa?aaaaaaaaaaaaaajjmjjaaaaaaaaaaaaaaaLjjjjjaaaaaaaaa(aaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaahaaaajjjjjaa[aaaaaaaaaaaaajjΗjjaaaaaaaaaaaaaaaaa
 aaaapaaaaaaa{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaajjjjjaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaajΘjaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>aaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaa>aaaa]aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -115,11 +138,11 @@ aaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa
 ,,,,_......................................_,,,,_............................._,,,
 ,,,,_......................................_,,,,_............................._,,,
 ,,,,_......................................_,,,,_............................._,,,
-,,,,_.......%%%....................H......._,,,,_.......%%%%.................._,,,
-,,,,_.......%%%............................_,,,,_.......%%%%.................._,,,
-,,,,_...................%%................._,,,,_..............................^,,
-,,,^....................%%................._,,,,_............................._,,,
-,,,,_...................%%................._,,,,_............................._,,,
+,,,,_..............................H......._,,,,_.......Κ....................._,,,
+,,,,_........Ι............................._,,,,_.......Ι.Ι..................._,,,
+,,,,_...................Κ.................._,,,,_..............................^,,
+,,,^.....................Ι................._,,,,_............................._,,,
+,,,,_......................................_,,,,_............................._,,,
 ,,,,_......................................_,,,,_.....................G......._,,,
 ,,,,_.................................P...._,,,,_............................._,,,
 ,,,,_......................................_,,,,_............................._,,,

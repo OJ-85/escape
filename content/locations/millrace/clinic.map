@@ -7,19 +7,19 @@
 @legend
 g tile asset=tile.world.grass
 a tile asset=tile.world.asphalt
-l tile asset=tile.world.floor_lino
+l tile asset=tile.world.floor_clinic
 R room size=26x10 daylight=0.02
 A room size=26x7 daylight=0.18
-T tile asset=tile.world.floor_lino physics=low
+T tile asset=tile.world.floor_clinic physics=low
 t prop asset=sprite.world.counter physics=low
 k prop asset=sprite.world.chair angle=90
 L light colour=#cfe0ff radius_m=6 flicker=0.4
 C container kind=shelf loot=loot.common.office
 K container kind=locker loot=loot.common.office
 z spawn enemy=enemy.husk state=dormant
-b prop asset=sprite.world.table_kitchen physics=low
+b prop asset=sprite.world.desk physics=low
 D den
-o prop asset=sprite.world.bed physics=low
+o prop asset=sprite.world.hospital_bed physics=low
 F container kind=shelf loot=loot.common.pharmacy
 J container kind=locker loot=loot.common.pharmacy
 U container kind=safe loot=loot.millrace.clinic
@@ -29,14 +29,14 @@ h spawn enemy=enemy.sprinter state=dormant
 i light colour=#cfe0ff radius_m=7 powered=false
 p prop asset=sprite.world.rubble
 I tile asset=tile.world.asphalt physics=low
-q prop asset=sprite.world.car_sedan_cream physics=low angle=90
+q prop asset=sprite.world.ambulance physics=low angle=90
 r prop asset=sprite.world.car_burnt physics=low
 x spawn enemy=enemy.crawler state=dormant
 Z spawn enemy=enemy.husk state=idle
 O container kind=trash loot=loot.common.trash
 s prop asset=sprite.world.lamp_post physics=low angle=90
 n prop asset=sprite.world.tree_dead physics=low
-m prop asset=sprite.world.tree_dead physics=low angle=110
+m prop asset=sprite.world.tree_leafy physics=low angle=110
 y prop asset=sprite.world.bush physics=veil angle=110
 f prop asset=sprite.world.bush physics=veil
 e prop asset=sprite.world.papers angle=75
@@ -46,6 +46,18 @@ Q prop asset=sprite.world.leaves
 B prop asset=sprite.world.leaves angle=75
 X prop asset=sprite.world.puddle angle=75
 S prop asset=sprite.world.puddle
+G prop asset=sprite.world.medical_cart physics=low
+H prop asset=sprite.world.medical_cart physics=low angle=90
+P prop asset=sprite.world.sink physics=low
+W prop asset=sprite.world.filing_cabinets physics=low
+c prop asset=sprite.world.office_chair angle=200
+d prop asset=sprite.world.vending_machine physics=low
+j prop asset=sprite.world.body_bag angle=5
+u prop asset=sprite.world.body_bag angle=352
+v prop asset=sprite.world.body_bag angle=14
+w prop asset=sprite.world.bench physics=low
+0 prop asset=sprite.world.body_bag angle=80
+1 prop asset=sprite.world.barrier physics=low angle=40
 
 @level street
 gggggggggggggggggggggggggggggggggggg
@@ -53,30 +65,30 @@ gBgggggggggggggggggggggggggggggggggg
 ggggggmggggggggggggggggggggggygggggg
 gggggggggggggggggggggggggggggggggggg
 ggfg############################gYgg
-gggg#RlllllllJ#Vlllllll#Fllllll#gggg
+gggg#RllPllGlJ#VlTWTlll#FlPllll#gggg
 gggg#lllllllll#lllillll#lllllll#gggg
 gggg#llollloll#llllllll#llollol#gggg
-gggg#lllllllll#llllllll#lllllll#gggg
+gggg#lllllllll#llllllll#llllHll#gggg
 gggg#llllillll#llDlllll#llllzll#gggg
 gggg#llollllll+llllplll#lllllll#gggg
 gggg#lllllllll#llllllll#llollll#gggg
-gggg#lllzlllll#llllllll#lllllll#gggg
+gggg#lllzlllll#l0llllll#lllllll#gggg
 gggg#Fllllllll#lllllllU#llhillN#gggg
 gggg#lllllllll#llllllll#lllllll#gggg
 gggg#####+########+########+####gngg
 gggg#Alllllllllllllll#lllllllKl#gggg
-gggg#lltTtlllllllllll#lClllllll#gggg
-gggg#lllllllllllLllll#lllblllll#gggg
+gggg#lltTtlllllllldll#lClTWTlll#gggg
+gggg#lllllllllllLllll#cllblllll#gggg
 gggg=llllllllllllllll+lllllllll+gggE
 gggg#llllllllllllllll#lllllllll#gggg
 ggYg#lkllkllllllklzkl#llllzllll#gggg
 gggg#llllllllllllllll#lllllllll#gggg
 gggg###=####++###=#######=######gggg
 ggfggggggggggggggggggggggggggggggggg
-ggggaaaaaaaaaaaaaaaaaaaaaaaaaaaagggg
-ggggaaaaaaaaaaaaasaaaaaaaSaaaaOagggg
-ggggaaaaIIIaeaaaaaaaaaaaaaaaaaaagggg
-ggggaaaaIIIaaaaaaaaIIIIIIIaaZaaagggg
+ggggaaaaaaaaaIwIaaaaaaaaaaaaaaaagggg
+ggggaaaaaaaaaajaasaaaaaaaSaaaaOagggg
+ggggaaaaIIIaeauaaaaaaaaaaI1Iaaaagggg
+ggggaaaaIIIaaavaaaaIIIIIIIaaZaaagggg
 gQggaaXaIqIaaaaaMaaIIIrIIIaaaaaagggg
 ggggaaaaIIIaaxaaaaaIIIIIIIaaaeaagggg
 ggggaaaaIIIaaaaaaaaaaaaaaaaaaaaagfgg

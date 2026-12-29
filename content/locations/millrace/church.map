@@ -24,7 +24,7 @@ b prop asset=sprite.world.shelf physics=low
 o prop asset=sprite.world.table_kitchen physics=low
 p prop asset=sprite.world.chair
 q prop asset=sprite.world.chair angle=180
-r prop asset=sprite.world.bed physics=low
+r prop asset=sprite.world.mattress physics=low
 s prop asset=sprite.world.barrel physics=low
 0 marker id=millrace.church.hall
 1 marker id=millrace.church.yard
@@ -33,9 +33,9 @@ n prop asset=sprite.world.barricade physics=low
 m prop asset=sprite.world.lamp_post physics=low angle=180
 i light colour=#ffb366 radius_m=8
 y prop asset=sprite.millrace.gravestone physics=low
-f prop asset=sprite.world.fence_wood physics=low
-e prop asset=sprite.world.fence_wood physics=low angle=90
-N prop asset=sprite.world.tree_dead physics=low angle=110
+f prop asset=sprite.world.fence_picket physics=low
+e prop asset=sprite.world.fence_picket physics=low angle=90
+N prop asset=sprite.world.tree_leafy physics=low angle=110
 Y prop asset=sprite.world.tree_dead physics=low
 J prop asset=sprite.world.bush physics=veil
 V prop asset=sprite.world.bush physics=veil angle=110
@@ -46,6 +46,15 @@ D prop asset=sprite.world.leaves_small
 2 spawn npc=npc.act1.dunn
 3 spawn npc=npc.act1.haddad
 4 spawn npc=npc.act1.calloway
+B prop asset=sprite.world.rug_blue angle=90
+F prop asset=sprite.world.mattress angle=3
+G prop asset=sprite.world.suitcase angle=30
+H prop asset=sprite.world.mattress angle=92
+P prop asset=sprite.world.bookcase physics=low
+S prop asset=sprite.world.bench physics=low
+W tile asset=tile.world.concrete physics=low
+X prop asset=sprite.world.bench physics=low angle=180
+Z prop asset=sprite.world.picnic_table physics=low
 
 @level street
 gggggggggggggggggggggggggggggggggggggg
@@ -56,29 +65,29 @@ ggUgggggggggggggggggggggggggggggggJgMg
 gggggg###############gggggggggggggggMg
 ggNgJg#RCwwwwwwwwwww#gggggYgggggggggeg
 gggggg#wwwwwwkwwwwww#gggggggggggggggMg
-gggygg#wwwLwwwwwLwww####=###=####gOgMg
-gggggg=wwwwwwwwwwwww#AbIblllllll#gggMg
+gggygg#wwwLwwBwwLwww####=###=####gOgMg
+gggggg=wwwwwwwwwwwww#AbIblIPIlll#gggMg
 gggggg#wwwwwwwwwwwww#lllllllllLl#gggeg
-gggygg#wtTtwwwwwtTtw#ll2lllzllll#gggMg
+gggygg#wtTtwwBwwtTtw#ll2lllzllll#gggMg
 gggggg#wwwwwwwwwwwww#sllllllllll#gggMg
 gggggg=wtTtwwwwwtTtw#llllkIkIkll#gJgMg
 gggygg#wwwwwwwwwwwww+l0lllllllll#gggeg
-gggggg#wtTtwwwwwtTtw#lllllllllll#gggMg
-gUgggg#wwwwwwwwwwwww#llll3llllll+gggMg
-gggygg=wtTtwwwwwtTtw#lpoqlllllll#gggMg
+gggggg#wtTtwwwwwtTtw#lllllllllGl#gggMg
+gUgggg#wwwwwwwwwwwww#lHll3llllll+gggMg
+gggygg=wtTtwwwwwtTtw#lpoqllFllll#gggMg
 gggggg#wwwwwwwwwwwww#llllllll4lr#gggeg
 gggggg#wtTtwwwwwtTtw########=####gggMg
 gggygg#wwwwwwwwwwwww#gggggggggggggNgMg
 gggggg=wtTtwwwwwtTtw#gggggggVgggggggMg
 gggggg#wwwwwwwwwwwww=gJgggQgggggggggeg
 gggggg#wwwwwwLwwwwKw#gggggggNgggggggMg
-gggggg#wwwwwwwwwwwww#gQgggggggggigmggg
-ggggUg#######++######ggggggggggggggggg
-ggggggggggggccccgggggggggggggggggUgggg
+gggggg#wwwwwwwwwwwww#gQggggMMMggigmggg
+ggggUg#######++######ggggggMZMgggggggg
+ggggggggggggccccMSMggggggggMMMgggUgggg
 ggggggggggggccccgggggggggVgggggggggggg
 gggggnMnMnggcc1cggnMnMnggggggggggggggg
 ggggggggggggccccgggggggggggggggggggggg
-gggccccccccccccccccccccccccccccccccggg
+gggccccccccccccccccccWXWcccccccccccggg
 EcccccccccccDcccccccccccccDccDDccccggg
 gggccccccccccccccccccccccccccccccccggg
 gOggggggggggccccgggggggggggggggggggggg

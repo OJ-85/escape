@@ -338,15 +338,16 @@ def skylight(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.water_tank", 768, 768)
+@sprite("world.water_tank", 1408, 1408)
 def water_tank(c):
     """The bowl of the water tower. Its legs belong to the map."""
-    radius = np.sqrt(c.x**2 + c.y**2)
+    x, y = c.x / 1.83, c.y / 1.83
+    radius = np.sqrt(x**2 + y**2)
     c.paint(np.abs(radius - 352) - 18, p.STEEL_DARK, lift=6, bevel=4, grain=0.2)
     c.paint(np.abs(radius - 366) - 3, p.STEEL, lift=20, bevel=3, shine=0.6)
     c.paint(radius - 330, p.CAR_TEAL, lift=60, bevel=330, grain=0.15, shine=0.3)
     for index in range(12):
-        u, v = turned(c.x, c.y, index * 30)
+        u, v = turned(x, y, index * 30)
         c.carve(np.where(u > 34, np.abs(v), 99.0) + np.where(radius < 330, 0, 99), 3, 0.4, 2.2)
     for ring in (120, 226):
         c.carve(radius - ring, 3, 0.35, 2.2)
