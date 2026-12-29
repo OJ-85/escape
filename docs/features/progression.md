@@ -64,7 +64,7 @@ Infected sent by the night are removed near the bed, and all others forget the p
 | Harsh | more damage, less loot, larger nights |
 | One Life | as Standard, but the first death deletes the save, at once and not when the screen closes |
 
-With the **open clock** the state is never burned. Nothing reads it yet, because the deadline is not built: whoever builds it asks `RunMode.current().has_open_clock`.
+With the **open clock** the state is never burned: it switches off `cauterize.enabled` of the escape feature. Texts that speak of the deadline can ask with the condition `open_clock`.
 
 A mode is an entry in `modes` of the tuning file. `tuning` holds factors for any tuning value, as perks have them. All numbers are first guesses.
 

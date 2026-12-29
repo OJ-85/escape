@@ -52,3 +52,12 @@ func test_a_new_game_takes_the_choice_and_a_save_keeps_it() -> void:
 	_mode.load_state(saved)
 	assert_eq(_mode.id, &"harsh")
 	assert_true(_mode.has_open_clock)
+
+
+func test_an_open_clock_stops_the_deadline() -> void:
+	var clock: CauterizeClock = CauterizeClock.new()
+	assert_true(clock.is_running())
+	_mode.set_mode(&"harsh", true)
+	assert_false(clock.is_running())
+	_mode.set_mode(&"harsh")
+	assert_true(clock.is_running())

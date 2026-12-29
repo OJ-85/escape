@@ -6,6 +6,8 @@ extends Node
 const SERVICE: StringName = &"run_mode"
 const SECTION: StringName = &"run_mode"
 const STANDARD: StringName = &"standard"
+## The switch of the deadline, in the tuning of the escape feature.
+const DEADLINE: String = "escape.cauterize.enabled"
 ## In the order in which they are offered.
 const MODES: Array[StringName] = [&"story", &"standard", &"harsh", &"one_life"]
 
@@ -33,7 +35,10 @@ func _ready() -> void:
 func set_mode(mode: StringName, open_clock: bool = false) -> void:
 	id = mode if mode in MODES else STANDARD
 	has_open_clock = open_clock
-	RunRules.current().set_factors(SERVICE, _values()["tuning"] as Dictionary)
+	var factors: Dictionary = (_values()["tuning"] as Dictionary).duplicate()
+	if open_clock:
+		factors[DEADLINE] = 0.0
+	RunRules.current().set_factors(SERVICE, factors)
 
 
 ## Whether the first death ends the run.
