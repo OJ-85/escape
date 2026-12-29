@@ -1,0 +1,12 @@
+{
+  "about": "The player finds the way into a shop, through a closed door.",
+  "sandbox": "world/corner_shop",
+  "hour": 12,
+  "commands": ["god", "infected kill"],
+  "steps": [
+    {"do": "go_to", "at_m": [-5.5, -2.5], "within": 40},
+    {"do": "expect", "expect": "events('world.door_changed') > 0"},
+    {"do": "expect", "expect": "level('Player') == 'street'"},
+    {"do": "measure", "frames": 60, "median_ms": 16.6}
+  ]
+}

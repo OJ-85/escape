@@ -1,0 +1,13 @@
+{
+  "about": "The player searches a crate, takes the scrap and carries on.",
+  "sandbox": "items",
+  "steps": [
+    {"do": "use", "target": "Crate", "within": 10},
+    {"do": "expect", "expect": "paused() and events('items.container_opened') == 1"},
+    {"do": "press", "action": "inventory"},
+    {"do": "expect", "expect": "not paused()"},
+    {"do": "use", "target": "Bandages", "within": 10},
+    {"do": "expect", "expect": "part('Player', 'Inventory').count_of('item.bandage') == 2"},
+    {"do": "expect", "expect": "not exists('Bandages')"}
+  ]
+}
