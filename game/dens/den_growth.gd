@@ -4,6 +4,8 @@ extends DenThing
 ## A `den_heart` marker is the large one that holds the den together, and beats loud enough to
 ## be found in the dark. Cutting it breaks the den.
 
+const GROUP: StringName = &"den_growths"
+
 @export var is_heart: bool = false
 
 var is_cut: bool = false
@@ -17,6 +19,7 @@ var _tuning: TuningTable = Content.tuning(&"dens")
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_interactable.prompt_key = &"dens.cut_heart" if is_heart else &"dens.harvest"
 	_interactable.hold_seconds = _tuning.number("%s.hold_seconds" % _kind())
 	_interactable.interacted.connect(cut)
@@ -64,7 +67,10 @@ func load_state(state: Dictionary) -> void:
 
 func _refresh() -> void:
 	_interactable.enabled = not is_cut
-	show_sprite(StringName("sprite.dens.%s%s" % [_kind(), "_cut" if is_cut else ""]))
+	if is_heart:
+		show_sprite(&"sprite.dens.heart_cut" if is_cut else &"sprite.dens.heart")
+	else:
+		show_sprite(&"sprite.world.den_bloom_picked" if is_cut else &"sprite.world.den_bloom")
 	if is_heart and not is_cut and _voice == AudioService.NO_VOICE:
 		_voice = Services.audio.play_on(&"sfx.dens.heart", self)
 	elif is_cut and _voice != AudioService.NO_VOICE:

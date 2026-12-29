@@ -1,0 +1,69 @@
+// The den under the station: the maintenance rooms and the flooded passage under the tracks.
+@location location.millrace.den_station
+@name dens.millrace.station
+@size 36 20
+@tags den
+
+@legend
+X tile asset=tile.world.wall_block physics=solid
+s link to=below kind=stairs
+u link to=street kind=stairs
+g den_growth
+H spawn enemy=enemy.husk state=dormant
+b breaker circuit=passage
+d breaker circuit=workshop
+l den_lamp circuit=passage radius_m=6
+m den_lamp circuit=workshop radius_m=6
+h den_heart
+c container kind=crate loot=loot.common.pharmacy
+p prop asset=sprite.world.puddle
+T prop asset=sprite.world.workbench physics=low
+K prop asset=sprite.world.shelf physics=low
+D prop asset=sprite.world.drain
+t prop asset=sprite.world.den_threads
+w prop asset=sprite.world.den_threads_thin
+C prop asset=sprite.world.den_cocoon physics=low angle=70
+
+@level below
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Xu...X.........X.....X......X.....cX
+X....X..T......X..H..X...H..X......X
+X....+.........+.....X......+...H..X
+X.b..X......H..X.....X......X......X
+X....X.........X..c..X...K..X..l...X
+X.l..XXXXXX+XXXXXXXXXXXX+XXXXXXXXXXX
+X....X.............................X
+X.............w....................X
+X.....pp......l.....H.....pp...l...X
+X....ppp...........ppp....ppp......X
+X....X.p............p.......p......X
+XXXXXX+XXXXXXXXXXXXXXXXXXXXXXXXXX+XX
+X..........X........X.w.....X......X
+X..H.......+........X...h...X......X
+X.......T..X........X....t..+......X
+Xg.........X........+.......X..H...X
+X......m...X.H.T....X..H..m.X......X
+X.....cX...X.......dX...C..gX.....DX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,sE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

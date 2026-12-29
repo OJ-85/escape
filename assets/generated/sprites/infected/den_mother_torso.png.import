@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds1fbdpt2q3jc"
-path="res://.godot/imported/growth.svg-cd3c5173eeb86787c29837fb296f35e3.ctex"
+uid="uid://bmpokqp1c7n7h"
+path="res://.godot/imported/den_mother_torso.png-aa6d6f2ebd8d4f94082d57ab9bd49718.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/generated/dens/growth.svg"
-dest_files=["res://.godot/imported/growth.svg-cd3c5173eeb86787c29837fb296f35e3.ctex"]
+source_file="res://assets/generated/sprites/infected/den_mother_torso.png"
+dest_files=["res://.godot/imported/den_mother_torso.png-aa6d6f2ebd8d4f94082d57ab9bd49718.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

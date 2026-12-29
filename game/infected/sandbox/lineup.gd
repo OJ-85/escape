@@ -1,14 +1,16 @@
 extends Sandbox
 ## The drawn placeholder of every type in every state, side by side, to judge how well they
 ## read. Types tagged `special` have rigs of their own, shown in `types_lineup`, and
-## humans are a feature of their own.
+## humans and boss fights are features of their own.
+
+const LEFT_OUT: Array[StringName] = [&"special", &"human", &"boss_fight"]
 
 
 func _ready() -> void:
 	super()
 	var row: int = 0
 	for content: ContentDef in Content.enemies.all():
-		if content.has_tag(&"special") or content.has_tag(&"human"):
+		if LEFT_OUT.any(content.has_tag):
 			continue
 		for state: int in Infected.State.size():
 			var visual: InfectedVisual = InfectedVisual.new(content as EnemyDef)

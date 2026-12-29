@@ -191,6 +191,9 @@ func throw_breaker(circuit: StringName, at: Vector2) -> bool:
 			infected.behaviour.hear(_alarm(at), 1.0)
 		else:
 			CombatBody.of(infected).stagger(_tuning.number("breaker.daze_seconds"))
+	if def.boss != &"" and not unrest.is_awake and not state_of(def.id).is_cleared:
+		# Nobody lights up the lair of a boss unnoticed.
+		wake(at)
 	return true
 
 
@@ -360,11 +363,11 @@ func _on_chunk_loaded(chunk: MapChunk) -> void:
 		if den.unlocks_hideout != &"" and den.unlocks_hideout == chunk.location.location_id:
 			for node: Node in chunk.get_children():
 				if node is Hideout:
-					(node.get_node("Board") as Interactable).condition = _is_quiet.bind(den.id)
+					(node as Hideout).claim_rules.append(_claim_problem.bind(den.id))
 
 
-func _is_quiet(_actor: Node, den_id: StringName) -> bool:
-	return state_of(den_id).is_cleared
+func _claim_problem(den_id: StringName) -> StringName:
+	return &"" if state_of(den_id).is_cleared else &"dens.hideout_shut"
 
 
 # --- The look

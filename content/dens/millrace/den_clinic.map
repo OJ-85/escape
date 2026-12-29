@@ -17,20 +17,23 @@ L spawn enemy=enemy.lurker state=dormant
 c container kind=crate loot=loot.common.pharmacy
 B prop asset=sprite.world.bed physics=low
 K prop asset=sprite.world.shelf physics=low
+t prop asset=sprite.world.den_threads
+w prop asset=sprite.world.den_threads_thin
+C prop asset=sprite.world.den_cocoon physics=low angle=15
 
 @level below
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 Xu..b.X...l....X.............X
 X.....X........X..c......H...X
-X.....X..H..H..+......l......X
+X.....X..H..H..+w.....l......X
 X.....+....K...X.....H.....c.X
 X..l..X....K...X.............X
 XXX.XXX...H....XXXX+XXXXXXXXXX
 XXX.XXX........X..H.....H....X
 XXX.XXXXXX+XXXXX..........H..X
 X......X...........l.........X
-X..l...X..XXX..X.......H.....X
-XB........XXX..X....H......h.X
+X..l...X..XXX..X.......H....CX
+XB........XXX..X....H.....th.X
 X.H....X..XXX..X.............X
 XB...g.X..XXX..X.............X
 XXXXXXXX.......X............gX
