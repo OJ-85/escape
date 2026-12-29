@@ -7,8 +7,8 @@ static var _known: Dictionary[StringName, HumanTraits] = {}
 
 ## The side whose lines it speaks, see content/text/humans.csv.
 var voice: StringName = &""
-## The gear drawn on the rig, see HumanGear.
-var gear: StringName = &""
+## Its clothes, see ArtRig.wear.
+var look: StringName = &""
 ## The picture in its hand.
 var holds: StringName = &""
 
