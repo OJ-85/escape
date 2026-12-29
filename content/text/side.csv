@@ -9,17 +9,17 @@ side.room_12.train_station,Look for the class at the station
 side.room_12.name,"The list ends on the platform. The church keeps the names of the town, for those who come back and look."
 side.room_12.name_done,Bring the register to the church
 side.room_12_register.a_1,"A class register, open on a desk. Room 12, Ms. Adeyemi. Twenty-two names in a careful hand."
-side.room_12_register.a_2,"Under the last date it says: 'All present. Sirens at 10:40. Buses not coming. We are walking to the firehouse, two by two, and we are singing so that I can hear that everybody is there.'"
+side.room_12_register.a_2,"The last entry: 'All present. Sirens at 10:40. No buses. We're walking to the firehouse, two by two, and singing, so that I can hear that everybody is there.'"
 side.room_12_register.a_c1,Take the register along.
 side.room_12_register.a_c2,Leave it.
 side.room_12_register.b_1,It weighs almost nothing.
 side.room_12.register_use,Read the register
-side.room_12_chalk.a_1,"The floor between the engines is covered in chalk. Suns. Dogs. A house with too many windows. Somebody has counted to twenty-two in tally marks, again and again, once for each hour."
-side.room_12_chalk.a_2,"The last drawing is a train, and they all worked on it. Under it, in the careful hand: 'Mr. Orsini says that the 6:15 still runs. Then we shall take the 6:15.'"
+side.room_12_chalk.a_1,"Chalk covers the floor between the engines. Suns. Dogs. A house with too many windows. Somebody has counted to twenty-two in tally marks, once for each hour."
+side.room_12_chalk.a_2,"The last drawing is a train, and they all worked on it. Under it, in the careful hand: 'Mr. Orsini says the 6:15 is still running. Then we'll take the 6:15.'"
 side.room_12_chalk.a_c1,Follow them to the station.
 side.room_12.chalk_use,Look at the chalk drawings
-side.room_12_platform.a_1,"Twenty-two paper name tags, tied together with a shoelace, and a page torn out of a railway timetable."
-side.room_12_platform.a_2,"'They would only take the children. I counted them in. All present. The conductor has a list and I have asked him to read it out at every stop. I stay here, because somebody will come and ask. B. Adeyemi.'"
+side.room_12_platform.a_1,"Twenty-two paper name tags, tied together with a shoelace, and a page torn out of a train schedule."
+side.room_12_platform.a_2,'They would only take the children. I counted them in. All present. The conductor will read the list at every stop. I'm staying. Somebody will come and ask. B. Adeyemi.'
 side.room_12_platform.a_3,There's a raincoat on the bench. It has been here since the sirens.
 side.room_12_platform.a_c1,Tick off the names in the register.
 side.room_12.platform_use,Look under the bench
@@ -38,19 +38,19 @@ side.cold_box.round_tower,Deliver to the keeper of the water tower
 side.cold_box.back,"The driver's note says that the empty box goes back to the clinic, for the next one who does the round."
 side.cold_box.back_clinic,Return the cold box to the clinic
 side.cold_box_driver.a_1,"A man in a pharmacy jacket sits against the wall with his arms around a cold box. He has been dead for a day, or two. The ice inside is not."
-side.cold_box_driver.a_2,"A list is taped to the lid. 'Station, L. Vestry, side door. Tower, knock twice. They cannot come to you, so do not be late.'"
+side.cold_box_driver.a_2,"A list is taped to the lid. 'Station, L. Vestry, side door. Tower, knock twice. They can't come to you, so don't be late.'"
 side.cold_box_driver.a_c1,Take the box.
 side.cold_box_driver.a_c2,Not now.
 side.cold_box_driver.b_1,"His hands let go of it easily, as if he had been waiting for somebody."
 side.cold_box.driver_use,Search the driver
-side.cold_box_depot.a_1,"A camp bed, a wall of old train timetables, and a voice from behind the partition."
-side.cold_box_depot.a_2,"You are not him. No, do not tell me. Put it on the shelf and tell me what day it is."
+side.cold_box_depot.a_1,"A cot, a wall of old train schedules, and a voice from behind the partition."
+side.cold_box_depot.a_2,"Those aren't his feet. He drags the left one. So he's, okay. Put it on the shelf, would you? What day is it?"
 side.cold_box_depot.a_c1,Tell them the day.
-side.cold_box_depot.b_1,"Then he was never late. Not once. Take the shells from the drawer, I cannot hold a gun steady any more."
+side.cold_box_depot.b_1,"Then it isn't even late. He'd have hated to be late. There are shells in the drawer, take them, my hands won't hold still."
 side.cold_box.depot_use,Deliver the insulin
 side.cold_box_church.a_1,"The side door has a flap for letters. Somebody has written 'thank you' on it, once for every visit, and the dates go back for weeks."
 side.cold_box_church.a_c1,Push the vial through the flap.
-side.cold_box_church.b_1,"A hand takes it from the other side. After a moment the hand comes back, and there is a candle in it, and a tin."
+side.cold_box_church.b_1,"A hand takes it from the other side. After a moment the hand comes back, and there is a candle in it, and a can."
 side.cold_box.church_use,Deliver the insulin
 side.cold_box_tower.a_1,You knock twice. Nobody answers. The door is not locked.
 side.cold_box_tower.a_2,An old woman lies on the bed with her shoes on. She has folded the last empty vial into a handkerchief. She was a day short.
@@ -71,7 +71,7 @@ side.locker_31.locker,It is the kind of key that opens a locker. The bus depot h
 side.locker_31.locker_open,Find locker 31 at the line depot
 side.locker_31.letter,The locker held a packed bag and a letter to somebody at the dress shop in Millrace Plaza.
 side.locker_31.letter_told,Take the letter to the dress shop in Millrace Plaza
-side.locker_31_key.a_1,"He made it as far as the ticket hall. Around his neck, on a bootlace, hangs a small flat key. 31."
+side.locker_31_key.a_1,"He made it as far as the ticket hall. Around his neck, on a bootlace, hangs a small key. 31."
 side.locker_31_key.a_c1,Take the key.
 side.locker_31_key.a_c2,Leave it with him.
 side.locker_31.key_use,Look at the key
@@ -83,96 +83,96 @@ side.locker_31_ines.a_1,"If that's Dev, he's five weeks late, and I've been very
 side.locker_31_ines.a_c1,Push the envelope under the door.
 side.locker_31_ines.a_c2,Dev is dead.
 side.locker_31_ines.b_1,"Paper. And then nothing, for a long time."
-side.locker_31_ines.b_2,He packed. I told everybody that he would not. I told him that he would not.
+side.locker_31_ines.b_2,He packed. He actually packed. My mother owes me twenty dollars.
 side.locker_31_ines.b_c1,There were two toothbrushes.
-side.locker_31_ines.b_c2,I am sorry.
-side.locker_31_ines.c_1,Yes. I know what five weeks means. Did he have the tickets with him?
+side.locker_31_ines.b_c2,I'm sorry.
+side.locker_31_ines.c_1,Yes. Well. Nobody's five weeks late. Did he have the tickets on him?
 side.locker_31_ines.c_c1,They were in the locker. Two of them.
-side.locker_31_ines.c_c2,I did not look.
-side.locker_31_ines.d_1,Two. ... There is a tool roll on the shelf by you. He always wanted me to give it to somebody who fixes things.
-side.locker_31_ines.e_1,"Take the tool roll from the shelf. And close the front door, please. It lets in the cold."
+side.locker_31_ines.c_c2,I didn't look.
+side.locker_31_ines.d_1,Two. ... There's a tool roll on the shelf next to you. He kept saying I should give it to somebody who fixes things.
+side.locker_31_ines.e_1,"There's a tool roll on that shelf, take it. And pull the front door shut, please. It sticks. You have to mean it."
 side.locker_31.ines_use,Knock at the back room
 side.ines.name,Rosalie
 side.ines.bark_1,...
 side.garrick.name,Garrick Bell
-side.garrick.bark_1,That wall is mine up to the third brick.
-side.garrick.bark_2,Forty tins. I counted them.
+side.garrick.bark_1,"That wall's mine, up to the third brick."
+side.garrick.bark_2,Thirty-two cans. In syrup!
 side.lorne.name,Lorne Bell
-side.lorne.bark_1,Ask him where the tins are.
-side.lorne.bark_2,My brother is a liar with a very good memory.
-side.two_brothers.title,Forty tins
-side.two_brothers.summary,"Two brothers guard two buildings against each other. Forty tins of food are gone, and each knows who took them."
-side.two_brothers.other,Garrick at the plaza says that Lorne took the tins. Lorne lives in the toll house at the bridge.
+side.lorne.bark_1,"Ask him where the cans are. Go on, ask him."
+side.lorne.bark_2,My brother's a liar with a very good memory.
+side.two_brothers.title,Thirty-two cans
+side.two_brothers.summary,"Two brothers guard two buildings against each other. Thirty-two cans of peaches are gone, and each knows who took them."
+side.two_brothers.other,Garrick at the plaza says that Lorne took the cans. Lorne lives in the toll house at the bridge.
 side.two_brothers.other_lorne,Hear what Lorne has to say at the toll house on the Mill Race bridge
-side.two_brothers.look,"Neither has them. The tins stood in the old school kitchen, and nobody has gone back to look."
-side.two_brothers.look_found,Look for the tins at the school
-side.two_brothers.tell,"Rats, a broken shelf and a child's blanket. Somebody small lived on those tins for a while."
+side.two_brothers.look,"Neither has them. The cans stood in the old school kitchen, and nobody has gone back to look."
+side.two_brothers.look_found,Look for the cans at the school
+side.two_brothers.tell,"Rats, a broken shelf and a child's blanket. Somebody small lived on those peaches for a while."
 side.two_brothers.tell_told,Tell one of the brothers
-side.two_brothers_start.a_1,"You didn't come from the toll house, did you? Good. My brother lives there. Lorne. He's got forty cans of peaches that belong to me."
+side.two_brothers_start.a_1,"You didn't come from the toll house, did you? Good. My brother's in there. Lorne. He's got thirty-two cans of peaches that belong to me."
 side.two_brothers_start.a_c1,I could ask him.
-side.two_brothers_start.a_c2,That is between you two.
+side.two_brothers_start.a_c2,That's between you two.
 side.two_brothers_start.b_1,Ask him. Watch his left eye when he answers.
-side.two_brothers_start.c_1,Everything is between us two. That is what is wrong with it.
+side.two_brothers_start.c_1,Everything's between us two. There's a bridge between us two! He took the good end of it.
 side.two_brothers_lorne.a_1,He sent you. For the peaches. I haven't spoken to him since the first week because of those peaches. I don't have them. He has them.
 side.two_brothers_lorne.a_c1,Where did you last see them?
-side.two_brothers_lorne.b_1,"In the kitchen of the school, on the top shelf, where we both could see them. Then there was a noise and we both ran, and only one of us has been back. He says that it was me."
-side.two_brothers_lorne.b_c1,I will go and look.
-side.two_brothers_tins.a_1,"The shelf has come down. Behind it, in the space under the stairs, lie a child's blanket, a spoon, and forty empty tins, washed, in rows of ten."
+side.two_brothers_lorne.b_1,"School kitchen, top shelf, where we could both see them. Then there was a noise and we both ran, and only one of us went back. He says me."
+side.two_brothers_lorne.b_c1,I'll go and look.
+side.two_brothers_tins.a_1,"The shelf has come down. Behind it, in the space under the stairs, lie a child's blanket, a spoon, and thirty-two empty cans, washed, in rows of eight."
 side.two_brothers_tins.a_2,"On the wall is a height mark with a date, and a second one just above it, four days later. For that one somebody stood on tiptoe."
 side.two_brothers_tins.a_c1,Take the spoon as proof.
 side.two_brothers.tins_use,Search the shelf
 side.two_brothers_tell_garrick.a_1,Well? Where are they?
-side.two_brothers_tell_garrick.a_c1,A child ate them. All forty. And washed the tins.
+side.two_brothers_tell_garrick.a_c1,A child ate them. All thirty-two. And washed the cans.
 side.two_brothers_tell_garrick.a_c2,Lorne had them all along.
 side.two_brothers_tell_garrick.b_1,...
-side.two_brothers_tell_garrick.b_2,Washed them. Our mother used to... Where is the child now?
+side.two_brothers_tell_garrick.b_2,Washed them. Mom used to make us... Where's the kid now?
 side.two_brothers_tell_garrick.b_c1,Gone. The last mark on the wall is two weeks old.
-side.two_brothers_tell_garrick.c_1,I knew it. I knew it! Take these. I will need the rest of them for myself.
-side.two_brothers_tell_garrick.c_2,It is what they both wanted to hear. It is very quiet afterwards.
-side.two_brothers_tell_garrick.d_1,"Then I had better go over and tell Lorne. Before I think about it. Here, take something. It is more than forty tins' worth, and I do not want to count."
+side.two_brothers_tell_garrick.c_1,"I knew it. I knew it! Here, take these. No, not all of them. I'm going to need the rest."
+side.two_brothers_tell_garrick.c_2,It is what they both wanted to hear. It is very quiet after that.
+side.two_brothers_tell_garrick.d_1,"I'd better go over there and tell Lorne. Now, before I think of something. Here, have this. I'm not counting it. See? Not counting."
 side.two_brothers_tell_lorne_end.a_1,Well? Where are they?
-side.two_brothers_tell_lorne_end.a_c1,A child ate them. All forty. And washed the tins.
+side.two_brothers_tell_lorne_end.a_c1,A child ate them. All thirty-two. And washed the cans.
 side.two_brothers_tell_lorne_end.a_c2,Garrick had them all along.
 side.two_brothers_tell_lorne_end.b_1,...
-side.two_brothers_tell_lorne_end.b_2,Washed them. Our mother used to... Where is the child now?
+side.two_brothers_tell_lorne_end.b_2,He washed them? Or she. Huh. Garrick never washed a can in his life... Where's the kid now?
 side.two_brothers_tell_lorne_end.b_c1,Gone. The last mark on the wall is two weeks old.
-side.two_brothers_tell_lorne_end.c_1,I knew it. I knew it! Take these. I will need the rest of them for myself.
-side.two_brothers_tell_lorne_end.c_2,It is what they both wanted to hear. It is very quiet afterwards.
-side.two_brothers_tell_lorne_end.d_1,"Then I had better go over and tell Garrick. Before I think about it. Here, take something. It is more than forty tins' worth, and I do not want to count."
+side.two_brothers_tell_lorne_end.c_1,"There! What did I say? Take these. I'd give you more, but I'll need them, the way he's going to be."
+side.two_brothers_tell_lorne_end.c_2,It is what they both wanted to hear. It is very quiet after that.
+side.two_brothers_tell_lorne_end.d_1,"Well, damn. Somebody has to walk over there and tell Garrick, and it won't be Garrick. Here, this is for you. For the shoes."
 side.craneman.name,Voice from the crane
 side.craneman.bark_1,...
 side.crane_man.title,The man in the crane
-side.crane_man.summary,Somebody has lived at the top of a harbour crane since the first week. A speaker on the crane's leg still works.
+side.crane_man.summary,Somebody has lived at the top of a harbor crane since the first week. A speaker on the crane's leg still works.
 side.crane_man.lamp,He wants to know why the lamp in the pilots' house went out. His wife kept it.
 side.crane_man.lamp_lamp,Look for the lamp keeper at the pilots' house
 side.crane_man.tell,"She stopped writing on a Tuesday. He can see that house from up there, but not the inside of it."
 side.crane_man.tell_told,Tell the man in the crane
-side.crane_man_speaker.a_1,"Don't shout. They hear shouting. Press and talk low. I've been up here since the first week, and I've become very good at low."
+side.crane_man_speaker.a_1,"Don't shout. They hear shouting. Press the button and talk low. I've been up here since the first week, I'm very good at low."
 side.crane_man_speaker.a_c1,What do you live on?
-side.crane_man_speaker.a_c2,Come down. The yard is quiet.
-side.crane_man_speaker.b_1,"Rain and gulls. Listen. There is a lamp in the pilots' house across the water. My Hanne lights it, so that I can see that she is there. It has been out for eight nights."
-side.crane_man_speaker.b_c1,I will go and look.
-side.crane_man_speaker.b_c2,I cannot help you.
-side.crane_man_speaker.c_1,"It is quiet because they are standing still. I can see them. You cannot. My Hanne has the lamp in the pilots' house, and it has been out for eight nights. Will you look?"
+side.crane_man_speaker.a_c2,Come down. The yard's quiet.
+side.crane_man_speaker.b_1,"Rain and gulls. Listen. See the pilots' house, over the water? My Hanne lights a lamp there so I'll know she's in. It's been out eight nights."
+side.crane_man_speaker.b_c1,I'll go and look.
+side.crane_man_speaker.b_c2,I can't help you.
+side.crane_man_speaker.c_1,"It's quiet because they're standing still. I can see them. Listen, my Hanne has a lamp in the pilots' house. It's been out eight nights. Would you look?"
 side.crane_man_speaker.c_c1,I will.
 side.crane_man_speaker.c_c2,No.
 side.crane_man.speaker_use,Press the button on the speaker
 side.crane_man_lamp.a_1,"A signal lamp, clean, with an empty tank. Beside it lies a school notebook. 'Lit at 19:00. He waved.' 'Lit at 19:00. He waved.' Thirty-eight times."
-side.crane_man_lamp.a_2,"The last page: 'No oil. I am going to the refinery for oil. If you read this from up there, you daft man, I will be back before it is dark.'"
+side.crane_man_lamp.a_2,"The last page: 'No oil. Going to the refinery for oil. If you can read this from up there, you old fool, I'll be back before dark.'"
 side.crane_man_lamp.a_c1,Put your own fuel in the lamp and light it.
 side.crane_man_lamp.a_c2,Take the notebook.
 side.crane_man_lamp.lit_1,"It burns yellow, and very steady. Far across the water something small moves at the top of a crane."
 side.crane_man.lamp_use,Read the lamp book
-side.crane_man_answer.lit_1,It is on! It is on. I waved until I nearly fell. How is she?
-side.crane_man_answer.lit_c1,She went for oil. She has not come back. I lit it.
-side.crane_man_answer.lit_c2,She is well. She says that you are a daft man.
-side.crane_man_answer.dark_1,"It is still out. You would have lit it, if it were only the oil. Tell me low."
+side.crane_man_answer.lit_1,"It's on! It's on, I saw it, I waved so hard I nearly came down the quick way. How is she?"
+side.crane_man_answer.lit_c1,She went for oil. She hasn't come back. I lit it.
+side.crane_man_answer.lit_c2,She's fine. She says you're an old fool.
+side.crane_man_answer.dark_1,"Still out. If it was only the oil, you'd have lit it. So tell me. Talk low."
 side.crane_man_answer.dark_c1,"She went to the refinery for oil, eight days ago."
-side.crane_man_answer.dark_c2,She has moved to safety. She could not signal.
+side.crane_man_answer.dark_c2,She's moved somewhere safe. She couldn't signal.
 side.crane_man_answer.truth_1,...
-side.crane_man_answer.truth_2,"Then somebody ought to be up here with a lamp, for when she looks. There is a box at the foot of the ladder. I will not need the line any more. I am not coming down."
-side.crane_man_answer.lie_1,"She says that, yes. That is what she says."
-side.crane_man_answer.lie_2,"There is a box at the foot of the ladder. Take it. And thank you. I will sleep now, I think."
+side.crane_man_answer.truth_2,"She'll look up here first, if she's anywhere. So I'd better have a light on. There's a box by the ladder, take it. I won't be wanting the rope."
+side.crane_man_answer.lie_1,"Ha! That's her. That's her, all right."
+side.crane_man_answer.lie_2,"There's a box at the bottom of the ladder, that's for you. I think I might sleep. I haven't, much. Don't let me keep you."
 side.crane_man.answer_use,Press the button on the speaker
 side.lot_88.title,Lot 88
 side.lot_88.summary,"A frozen man in the cold store died with his back against one crate, to keep it shut."
@@ -197,7 +197,7 @@ side.lot_88_settle.broke_1,"It takes a while. When it is done you tell Dr. Amin,
 side.lot_88_settle.sold_1,"They will know a buyer. They always do. You have told them what it does, and you hope that they tell the buyer."
 side.lot_88_settle.kept_1,You wash off the labels. By tomorrow you will hardly be able to tell them from the others. Your hands are blue.
 side.lot_88.settle_use,Open the crate's service hatch
-side.chalk_marks.title,Signs for travellers
+side.chalk_marks.title,Signs for travelers
 side.chalk_marks.summary,"A chalk mark on the signal box: a cat, an arrow, and a number. Somebody made a road for people who know how to look."
 side.chalk_marks.first,A cat means a kind person. The arrow points along the rails.
 side.chalk_marks.first_yard,Find the next mark in the rail yard
@@ -206,7 +206,7 @@ side.chalk_marks.second_silos,Find the next mark at the grain silos
 side.chalk_marks.third,"A house without a door, and wavy lines over it. A dry place under water."
 side.chalk_marks.third_cache,Find the end of the road in the rail tunnel
 side.chalk_marks_cat.a_1,"A cat, drawn with one line. An arrow. The number 3."
-side.chalk_marks_cat.a_2,Tramps used these signs once. This one is not a year old.
+side.chalk_marks_cat.a_2,Hobos used these signs once. This one is not a year old.
 side.chalk_marks_cat.a_c1,Follow the arrow.
 side.chalk_marks_cat.a_c2,Leave it.
 side.chalk_marks.cat_use,Look at the chalk mark
@@ -227,43 +227,43 @@ side.chalk_marks_cache.some_1,There is a piece of chalk in the box. You leave it
 side.chalk_marks_cache.all_1,Even the chalk. At the way out you notice that the arrow over the niche points both ways.
 side.chalk_marks.cache_use,Open the box
 side.lineman.name,Osk Lindgren
-side.lineman.bark_1,Fifty hertz. You can feel it in your teeth.
-side.lineman.bark_2,"Dark street, that. Used to be mine."
+side.lineman.bark_1,"Sixty hertz. You get it in your fillings, right here."
+side.lineman.bark_2,"Dark street, that. Used to be one of mine."
 side.one_street.title,One street of light
 side.one_street.summary,An old lineman wants to see one street lit again before he stops.
 side.one_street.parts,He needs what a street lamp eats: three pieces of electronics and a roll of tape.
 side.one_street.parts_parts,Bring Osk three electronics and tape at the substation
-side.one_street.switch,The breaker for the dock lights is in the ferry terminal. He cannot walk so far.
+side.one_street.switch,The breaker for the dock lights is in the ferry terminal. He can't walk that far.
 side.one_street.switch_thrown,Throw the breaker at the ferry dock
-side.one_street.see,From the substation one can see the whole dock.
+side.one_street.see,From the substation you can see the whole dock.
 side.one_street.see_seen,Go back and look at it with Osk
-side.one_street_start.a_1,"Hear that? No, you do not. That is what is wrong. Forty-one years I kept this hum going, and now I sit in it and it is not there."
+side.one_street_start.a_1,"Listen. No, go on, listen. Nothing! Thirty-four years I kept a hum in this building, and look at it. You could hear a mouse."
 side.one_street_start.a_c1,What would it take?
 side.one_street_start.a_c2,I have to go.
-side.one_street_start.b_1,"For the whole city? A miracle and two hundred men. For one street? Three pieces of electronics, a roll of tape, and somebody with knees."
+side.one_street_start.b_1,"The whole city? Two hundred men and a miracle. One street? Three pieces of electronics, a roll of tape, and somebody with knees."
 side.one_street_start.b_c1,I have knees.
 side.one_street_start.b_c2,Not today.
-side.one_street_parts.a_1,"Three electronics and tape. I would go myself, but it is the stairs, you understand. It is always the stairs."
+side.one_street_parts.a_1,"Three electronics, one tape. I'd go myself, only there's stairs. I did the stairs in March, and I'm still talking about it."
 side.one_street_parts.a_c1,Here they are.
 side.one_street_parts.a_c2,Not yet.
-side.one_street_parts.b_1,"Give me a moment. ... There. Now the breaker in the ferry terminal, the big grey handle. Up. Not halfway. Up!"
-side.one_street_breaker.a_1,"A big grey handle, and a paper label in an old man's writing: UP. NOT HALFWAY."
+side.one_street_parts.b_1,"Hold that. No, by the edges. ... There! Now the breaker, in the ferry terminal. Big gray handle. Up. Not halfway. Up!"
+side.one_street_breaker.a_1,"A big gray handle, and a paper label in an old man's writing: UP. NOT HALFWAY."
 side.one_street_breaker.a_c1,Up.
 side.one_street.breaker_use,Throw the breaker
-side.one_street_see.a_1,"He does not turn round. Down at the dock eleven lamps are burning in a row, and a twelfth is trying to."
-side.one_street_see.a_2,Look at that. Number twelve. She never was any good.
-side.one_street_see.a_c1,It is beautiful.
-side.one_street_see.a_c2,"They will see it too, you know."
-side.one_street_see.b_1,"It is only a street. ... Yes. It is. Take this coil, I have finished with it."
-side.one_street_see.c_1,"Let them. Let them look at it, too. They must have liked it once. Take this coil, I have finished with it."
+side.one_street_see.a_1,"He does not turn around. Down at the dock nine lamps are burning in a row, and a tenth is trying to."
+side.one_street_see.a_2,Look at that! Except number ten. She was like that in '91.
+side.one_street_see.a_c1,It's beautiful.
+side.one_street_see.a_c2,"They'll see it too, you know."
+side.one_street_see.b_1,"It's a street. ... Yeah. All right. It is. Here, have this coil, I was saving it for number ten, and she can go to hell."
+side.one_street_see.c_1,"Let them. They paid their bills, most of them, once. Here, have this coil. I'm not going up another pole."
 side.the_queen.title,The queen
-side.the_queen.summary,"One hive in the valley is still alive, and its honey is a strange colour."
+side.the_queen.summary,"One hive in the valley is still alive, and its honey is a strange color."
 side.the_queen.smoke,The keeper's book says that the bees feed on the bloom and do not turn. Nobody else in the valley can say that.
 side.the_queen.smoke_sample,Take honey from the living hive
 side.the_queen.give,"Sister Wick would call it a sign. The rangers' doctor, who has a room at Company Row now, would call it a sample."
 side.the_queen.give_choir,Take the honey to Sister Wick
 side.the_queen.give_ranger,Leave the honey for the doctor at Company Row
-side.the_queen_book.a_1,"'Hive 1, dead. Hive 2, dead. Hive 3, on the bloom since the first week, and strong. The honey is grey. I have eaten it for days and I feel nothing. I mean that I feel nothing bad.'"
+side.the_queen_book.a_1,"'Hive 1, dead. Hive 2, dead. Hive 3, on the bloom since the first week, and strong. The honey is gray. I've eaten it for days and I feel nothing. I mean I feel nothing bad.'"
 side.the_queen_book.a_2,"The entries stop in August, in the middle of a sentence about clover."
 side.the_queen_book.a_c1,Look for hive 3.
 side.the_queen_book.a_c2,Close the book.
@@ -272,20 +272,20 @@ side.the_queen_hive.a_1,"It hums. All around it the grass is threaded with bloom
 side.the_queen_hive.a_c1,"Take a comb, slowly."
 side.the_queen_hive.a_c2,Take a comb and the queen.
 side.the_queen_hive.b_1,"You are stung once. It aches in a clean, ordinary way."
-side.the_queen_hive.c_1,You are stung eleven times. In the matchbox she walks round and round. Behind you the hum has changed.
+side.the_queen_hive.c_1,You are stung seven times. In the matchbox she walks around and around. Behind you the hum has changed.
 side.the_queen.hive_use,Open the hive
 side.the_queen_wick.topic,I found honey from a living hive.
 side.the_queen_wick.a_1,"She does not touch it at first. She smells it, with her eyes shut."
-side.the_queen_wick.a_2,It lives in the bloom and stays what it is. Do you know how long we have asked to be shown that?
+side.the_queen_wick.a_2,"It lives in the bloom, and it's still a bee. Oh, we have so hoped somebody would show us that."
 side.the_queen_wick.a_c1,Take it. All of it.
-side.the_queen_wick.a_c2,I have not decided.
-side.the_queen_wick.b_1,"I will keep it on the altar, and I will not let them eat it. Not all at once."
+side.the_queen_wick.a_c2,I haven't decided.
+side.the_queen_wick.b_1,We'll keep it on the altar. They'll all want a taste. We'll have to be quite firm about it.
 side.the_queen_doctor.a_1,"A doctor's bench in a miner's kitchen, with labeled jars in rows. The last label has nothing on it yet. Somebody still sweeps in here."
 side.the_queen_doctor.a_c1,"Leave the honey, and write down where it came from."
 side.the_queen_doctor.a_c2,Leave the honey and the queen.
 side.the_queen_doctor.a_c3,Not yet.
-side.the_queen_doctor.b_1,"When you turn round at the door, the jar has been moved a little into the light."
-side.the_queen_doctor.c_1,"Somebody behind the wall says 'oh', very quietly, the way one does over a cradle."
+side.the_queen_doctor.b_1,"When you turn around at the door, the jar has been moved a little into the light."
+side.the_queen_doctor.c_1,"Somebody behind the wall says 'oh', very quietly, the way people do over a cradle."
 side.the_queen.doctor_use,Leave the honey for the doctor
 side.twelve_tags.title,Twelve tags
 side.twelve_tags.summary,On the tally board at the mine twelve brass tags are missing. They have been missing since 1931.
@@ -299,9 +299,9 @@ side.twelve_tags_board.a_2,Somebody has scratched it with a nail: LIARS.
 side.twelve_tags_board.a_c1,Find out who is right.
 side.twelve_tags_board.a_c2,Leave it.
 side.twelve_tags.board_use,Look at the tally board
-side.twelve_tags_tags.a_1,"A flour tin, and in it eleven brass tags, polished. A child's writing: 'Mama took these from the company man's desk. We are not to say.'"
+side.twelve_tags_tags.a_1,"A flour can, and in it eleven brass tags, polished. A child's writing: 'Mama took these from the company man's desk. We are not to say.'"
 side.twelve_tags_tags.a_2,There is a twelfth. It has been worn on a string for a very long time.
-side.twelve_tags_tags.a_c1,Take the tin.
+side.twelve_tags_tags.a_c1,Take the can.
 side.twelve_tags.tags_use,Lift the floorboard
 side.twelve_tags_paybook.a_1,'Wages for the twelve below in No. 6 stopped at 2:15 p.m. Doors shut at 2:20 to save the seam.' It is written very neatly.
 side.twelve_tags_paybook.a_c1,Tear out the page.
@@ -310,7 +310,7 @@ side.twelve_tags_hang.a_1,"Twelve hooks. You read out each name before you hang 
 side.twelve_tags_hang.a_c1,Nail the page over the Company's plate.
 side.twelve_tags_hang.a_c2,"Put the tags up, and leave it at that."
 side.twelve_tags_hang.b_1,It covers the plate exactly.
-side.twelve_tags_hang.c_1,"They swing for a while, all at the same time, although there is no draught."
+side.twelve_tags_hang.c_1,"They swing for a while, all at the same time, although there is no draft."
 side.twelve_tags.hang_use,Hang up the tags
 side.lookout.name,"Lookout, Tower 4"
 side.lookout.bark_1,...
@@ -321,16 +321,16 @@ side.tower_four.fires_ranger,Light a signal at the ranger station
 side.tower_four.fires_gate,Light a signal at the logging gate
 side.tower_four.report,"Two lights, two angles. Now she knows where it is, and where it is going."
 side.tower_four.report_heard,Hear the report at the fire tower
-side.tower_four_radio.a_1,"Tower Four, fourteen hundred. One smoke, Company Row. One smoke, Tanner's. Something in the trees that is not a smoke. Out."
+side.tower_four_radio.a_1,"Tower Four, fourteen hundred. One smoke, Company Row. One smoke, Tanner's. Something in the trees that's not a smoke. Out."
 side.tower_four_radio.a_c1,"Tower Four, I hear you."
 side.tower_four_radio.a_c2,Let her go on.
 side.tower_four_radio.b_1,...
-side.tower_four_radio.b_2,"Say again? No. Do not say it again, I might have imagined it. Are you on the ground?"
-side.tower_four_radio.b_3,"Then you can do something for me. I need two lights, at the ranger station and at the logging gate. With two lights I can work out how fast it moves."
-side.tower_four_radio.b_c1,I will light them.
+side.tower_four_radio.b_2,"Say again? No, don't. If I made you up I'd like to keep you. Are you on the ground?"
+side.tower_four_radio.b_3,"Then I've got a job for you. I need a light at the ranger station and a light at the logging gate. Give me two bearings, and I'll tell you how fast it's going."
+side.tower_four_radio.b_c1,I'll light them.
 side.tower_four_radio.b_c2,How long have you been up there?
-side.tower_four_radio.c_1,My shift ends when I am relieved. That is what it says on the sheet.
-side.tower_four_radio.c_c1,I will light them.
+side.tower_four_radio.c_1,The sheet says until relieved. I've got a very good book. I've got it nearly by heart.
+side.tower_four_radio.c_c1,I'll light them.
 side.tower_four_radio.c_c2,I have to go.
 side.tower_four.radio_use,Answer the radio
 side.tower_four_light_ranger.a_1,"An oil drum full of kindling, stacked by somebody who knew how, a long time ago. It is still dry."
@@ -343,22 +343,22 @@ side.tower_four_light_gate.a_c1,Light it.
 side.tower_four_light_gate.a_c2,Not yet.
 side.tower_four_light_gate.b_1,"It catches at once. Far away, on the ridge, a mirror flashes twice."
 side.tower_four.light_gate_use,Light the signal
-side.tower_four_report.a_1,"Tower Four. I have both your lights. Thank you. It is the fence. The thing in the trees. It is the Authority's line, and it moves in by a hundred metres every night."
+side.tower_four_report.a_1,"Tower Four. Got both lights, thank you. It's the fence. That thing in the trees, it's the Authority's fence, and it's coming in a hundred yards a night."
 side.tower_four_report.a_c1,"Then come down, while you can."
-side.tower_four_report.a_c2,Whom do you report that to?
-side.tower_four_report.b_1,"And who would tell you, when it gets to Company Row? No. There are flares in the locker under the stairs. I have the mirror."
+side.tower_four_report.a_c2,Who do you report that to?
+side.tower_four_report.b_1,"And who'd tell you when it gets to Company Row? No, I like the view. There are flares in the locker under the stairs. I've got the mirror."
 side.tower_four_report.b_c1,"Good watch, Tower Four."
-side.tower_four_report.c_1,"To you, now. That is a great improvement. There are flares in the locker under the stairs. Take them."
+side.tower_four_report.c_1,"Well, you, now. That's twice as many people as yesterday. There are flares in the locker under the stairs, help yourself."
 side.tower_four_report.c_c1,"Good watch, Tower Four."
 side.tower_four.report_use,Answer the radio
 side.the_wedding.title,The long table
-side.the_wedding.summary,"At the orchard a table is laid for forty. The plates are clean, and nobody has sat down."
+side.the_wedding.summary,"At the orchard a table is laid for sixty. The plates are clean, and nobody has sat down."
 side.the_wedding.ring,"The place cards say Marit and Jonah. There is a ring cushion, and nothing on it."
 side.the_wedding.ring_ring,Look for the ring at the old chapel
 side.the_wedding.ring_bride,Look for Marit at the creamery
 side.the_wedding.table,He waited at the chapel. She was trying to get to him.
 side.the_wedding.table_laid,Go back to the long table
-side.the_wedding_table.a_1,"Forty places, with folded napkins and apples for name cards. Wasps have eaten the names, except for two: Marit, Jonah."
+side.the_wedding_table.a_1,"Sixty places, with folded napkins and apples for name cards. Wasps have eaten the names, except for two: Marit, Jonah."
 side.the_wedding_table.a_2,"A child has drawn the order of the day: chapel, then creamery for the cake, then here, then DANCING."
 side.the_wedding_table.a_c1,Find out how far they got.
 side.the_wedding_table.a_c2,Leave the table as it is.
@@ -387,7 +387,7 @@ side.dead_letters_sack.a_c1,Deliver them.
 side.dead_letters_sack.a_c2,Leave the mail alone.
 side.dead_letters.sack_use,Open the mail sack
 side.dead_letters_to_house.a_1,"Nobody is here. The kettle has boiled dry, and there are two cups on the table."
-side.dead_letters_to_house.a_2,"The letter says: 'Mum, do not wait for me, go with the first bus.' The bus ticket is on the fridge, not used."
+side.dead_letters_to_house.a_2,"The letter says: 'Mom, don't wait for me, take the first bus.' The bus ticket is on the fridge, not used."
 side.dead_letters_to_house.a_c1,Put the letter between the cups.
 side.dead_letters_to_house.a_c2,Take the ticket down and put it into the envelope.
 side.dead_letters.to_house_use,Deliver the letter
@@ -425,15 +425,15 @@ side.pen_six_page.c_1,"It turns once and slides under the wire, the same way she
 side.pen_six_page.d_1,"It is what the rules ask for. The ammunition was on the shelf, and nobody seems to want it."
 side.pen_six.page_use,Decide about the page
 side.walker.name,The string man
-side.walker.bark_1,White string: walk. No string: do not.
+side.walker.bark_1,"White string, walk. No string, stay put."
 side.walker.bark_2,Left foot first. Always the left.
 side.white_string.title,White string
 side.white_string.summary,"White string runs through the mines, from peg to peg. Whoever laid it knew where to step."
-side.white_string.follow,The string leads on from the treeline. There must be more of it where the mines are thickest.
+side.white_string.follow,The string leads on from the tree line. There must be more of it where the mines are thickest.
 side.white_string.follow_belt,Find the next peg in the mine belt
 side.white_string.reel,"The string ends at an empty reel. A name is scratched into it, and 'razed street, cellar'."
 side.white_string.reel_met,Find the string man in the razed street
-side.white_string.cloth,He needs more white. Three pieces of cloth would make sixty metres.
+side.white_string.cloth,He needs more white. Three pieces of cloth would make two hundred feet.
 side.white_string.cloth_done,Bring the string man three pieces of cloth
 side.white_string_peg.a_1,"A tent peg, and white string tied to it, knee high. It runs out into the field in short straight lines, with a knot at every turn."
 side.white_string_peg.a_2,A card hangs on it: 'Safe on my left. Mind the third knot.'
@@ -443,17 +443,17 @@ side.white_string.peg_use,Look at the string
 side.white_string_belt.a_1,"Here it stops, at a wooden reel with nothing left on it. Scratched into the wood: 'OREN. RAZED STREET, CELLAR. BRING WHITE.'"
 side.white_string_belt.a_c1,Take the reel.
 side.white_string.belt_use,Pick up the reel
-side.white_string_meet.a_1,That is my reel. So you walked it. All of it? And the third knot?
+side.white_string_meet.a_1,That's my reel. You walked it? The whole string? What'd you do at the third knot?
 side.white_string_meet.a_c1,I minded the third knot.
 side.white_string_meet.a_c2,Why do you do this?
-side.white_string_meet.b_1,"Good. People do not, as a rule. I need white. White cloth, three pieces, and I can take it on as far as the river."
-side.white_string_meet.b_c1,I will bring some.
-side.white_string_meet.c_1,"I laid the mines. Not all. That belt there. I know where they are, so it is no trouble. ... I need white cloth, three pieces. Then it goes as far as the river."
-side.white_string_meet.c_c1,I will bring some.
-side.white_string_cloth.a_1,Three pieces of cloth. White is best. It need not be clean.
+side.white_string_meet.b_1,"Good. Good. Most don't. I'm out of white. Cloth, three pieces, and I can get her as far as the river."
+side.white_string_meet.b_c1,I'll bring some.
+side.white_string_meet.c_1,"Well, I laid them. That belt there, mostly me. So I know where they are, it's no trouble. ... Three pieces of white cloth, and I'd reach the river."
+side.white_string_meet.c_c1,I'll bring some.
+side.white_string_cloth.a_1,"Three pieces of cloth. White, if you've got it. Doesn't have to be clean."
 side.white_string_cloth.a_c1,Here.
-side.white_string_cloth.a_c2,I am still looking.
-side.white_string_cloth.b_1,"That will do. Take these two, I dug them up and I have no use for them. And tell people: safe on the left."
+side.white_string_cloth.a_c2,I'm still looking.
+side.white_string_cloth.b_1,"That'll do. Have these two. I dug them up, and I keep finding them in my coat. And tell people, would you? Left of the string. Left."
 side.last_edition.title,The last edition
 side.last_edition.summary,"The front page of the Courier is set and locked, except for the headline. The editor left three questions on a card."
 side.last_edition.ask,How many. Who fired. Where did the mayor go. The answers were in three different places.
@@ -463,27 +463,27 @@ side.last_edition.ask_mayor,Where did the mayor go? Look in the Hotel Calder
 side.last_edition.print,"Three answers, one line of type, and a press that can be turned by hand."
 side.last_edition.print_printed,Set the headline at the print works
 side.last_edition_page.a_1,"A whole front page in lead, locked into its frame. There are photographs, there are columns, and at the top there is a gap as wide as a hand."
-side.last_edition_page.a_2,A card is clipped to the frame: 'HOLD FOR HEADLINE. How many? Who fired? Where is the mayor? Do not guess. We do not guess. Gwen.'
+side.last_edition_page.a_2,A card is clipped to the frame: 'HOLD FOR HEADLINE. How many? Who fired? Where is the mayor? Don't guess. We don't guess. Gwen.'
 side.last_edition_page.a_c1,Find out.
 side.last_edition_page.a_c2,Leave the gap.
 side.last_edition.page_use,Read the page
-side.last_edition_many.a_1,"A white board with a tally for each hour. Somebody ran out of board and went on along the wall, and round the corner, in the same neat fives."
+side.last_edition_many.a_1,"A white board with a tally for each hour. Somebody ran out of board and went on along the wall, and around the corner, in the same neat fives."
 side.last_edition_many.a_c1,Count them.
 side.last_edition_many.a_c2,Later.
 side.last_edition.many_use,Read the ward board
-side.last_edition_fired.a_1,"Brass, by the window, all of one kind. From here one can see the whole of the bridge road, and every car on it with its doors open."
+side.last_edition_fired.a_1,"Brass, by the window, all of one kind. From here you can see the whole of the bridge road, and every car on it with its doors open."
 side.last_edition_fired.a_2,"On the sill, scratched with a bayonet: 'we were told they were all infected'."
 side.last_edition_fired.a_c1,Take one of the cases.
 side.last_edition.fired_use,Look at the shell cases
-side.last_edition_mayor.a_1,"The mayor's suite, paid for until the end of the month. Under 'remarks' stands: 'Left by the kitchen at 4 a.m. with the family. Tipped well. Asked us not to alarm the other guests.'"
+side.last_edition_mayor.a_1,"The mayor's suite, paid for until the end of the month. Under 'remarks': 'Left by the kitchen, 4 a.m., with family. Tipped well. Asked us not to alarm the other guests.'"
 side.last_edition_mayor.a_c1,Tear out the page.
 side.last_edition.mayor_use,Read the guest book
 side.last_edition_press.a_1,The letters are heavier than they look. There is room for one line.
 side.last_edition_press.a_c1,THEY KNEW AT 4 A.M.
 side.last_edition_press.a_c2,"9,214. WE COUNTED."
 side.last_edition_press.a_c3,KEEP TO THE ROOFS
-side.last_edition_press.b_1,You pull forty copies before your arms give out. By the evening some of them are gone from the doorstep.
-side.last_edition_press.c_1,"You pull forty copies. You read each one, and in each one it is still the same number."
+side.last_edition_press.b_1,You pull copies until your arms give out. By the evening some of them are gone from the doorstep.
+side.last_edition_press.c_1,"You pull copies until your arms give out. You read each one, and in each one it is still the same number."
 side.last_edition_press.d_1,"It is not news. But somebody will read it who has not yet looked up. Somebody has left a line on the doorstep, in return."
 side.last_edition.press_use,Set the headline
 side.chess.name,Voice behind the mast room
@@ -492,19 +492,19 @@ side.pigeon_chess.title,Check by pigeon
 side.pigeon_chess.summary,A pigeon sits in the loft with a paper on its leg. It says: knight to f6. Your move.
 side.pigeon_chess.answer,"There is a board beside the cage, with a game half played. The other player lives where the bird comes from: the mast of Channel 9."
 side.pigeon_chess.answer_met,Find the other player at the TV mast
-side.pigeon_chess.game,"Whoever kept the pigeons has not moved a piece for eleven days, and the other player does not know why."
+side.pigeon_chess.game,"Whoever kept the pigeons has not moved a piece for nine days, and the other player does not know why."
 side.pigeon_chess.game_over,Decide the game at the loft
 side.pigeon_chess_bird.a_1,"It walks up and down in front of a chess board as if it were late. The paper on its leg says: 'Nf6. Your move, Mr. Abelard. Are you well?'"
 side.pigeon_chess_bird.a_2,"Mr. Abelard sits by the window in his coat. He was thinking about his move for a long time, by the look of him, and then he was not."
 side.pigeon_chess_bird.a_c1,Find the other player.
 side.pigeon_chess_bird.a_c2,Give the bird some crumbs and go.
 side.pigeon_chess.bird_use,Look at the pigeon
-side.pigeon_chess_player.a_1,"If you are from the Authority, I am a transmitter. If you are from Mr. Abelard, tell him that eleven days for one move is showing off."
-side.pigeon_chess_player.a_c1,He is dead. I am sorry.
-side.pigeon_chess_player.a_c2,He says that he is still thinking.
+side.pigeon_chess_player.a_1,"If you're the Authority, I'm a transmitter. If you're from Mr. Abelard, kindly tell him nine days over one move is showing off."
+side.pigeon_chess_player.a_c1,He's dead. I'm sorry.
+side.pigeon_chess_player.a_c2,He says he's still thinking.
 side.pigeon_chess_player.dead_1,...
-side.pigeon_chess_player.dead_2,"Three hundred and six games. I never saw him, you know. Go back and lay his king down for me, would you? Or, if you play, do not."
-side.pigeon_chess_player.lie_1,"He is always still thinking. Tell him it is mate in four, whatever he does. No. Do not tell him. Let him find it."
+side.pigeon_chess_player.dead_2,Three hundred and six games. I never met the man. I think I'd have liked his hat. Would you lay his king down for me? Unless you play.
+side.pigeon_chess_player.lie_1,"Of course he is! It's mate in four, whatever he does. Don't tell him. Oh, he'll be so cross."
 side.pigeon_chess.player_use,Knock at the mast room
 side.pigeon_chess_board.a_1,"You look at it for a while. It is mate in four, for the one in the mast."
 side.pigeon_chess_board.a_c1,"Lay the king down, and send the bird."
@@ -516,38 +516,38 @@ side.driver.name,Ambulance driver
 side.driver.bark_1,...
 side.unit_nine.title,Unit Nine
 side.unit_nine.summary,"A voice on the ambulance channel asks for a clear bay, again and again. Unit Nine never reached the hospital."
-side.unit_nine.find,"Unit Nine is on Fourth Street, in the parking house. It has a patient aboard, and the driver will not leave."
-side.unit_nine.find_found,Find Unit Nine in the Fourth Street parking house
+side.unit_nine.find,"Unit Nine is on Fourth Street, in the parking garage. It has a patient aboard, and the driver won't leave."
+side.unit_nine.find_found,Find Unit Nine in the Fourth Street parking garage
 side.unit_nine.fetch,The patient needs plasma. The hospital has a cold drawer on its own battery.
 side.unit_nine.fetch_plasma,Fetch plasma from the hospital
-side.unit_nine.bring,The driver has said 'stable' eleven times. Nothing in the back of the car has said anything.
+side.unit_nine.bring,The driver has said 'stable' thirteen times. Nothing in the back of the car has said anything.
 side.unit_nine.bring_done,Bring the plasma to Unit Nine
 side.unit_nine_radio.a_1,"Saint Anselm, Unit Nine. One patient, stable, request a bay. Saint Anselm, Unit Nine. ... Anybody."
 side.unit_nine_radio.a_c1,"Unit Nine, where are you?"
 side.unit_nine_radio.a_c2,Switch it off.
-side.unit_nine_radio.b_1,"Oh, thank God. Fourth Street, in the parking house, level one. The ramp is blocked. I cannot carry her alone and I will not leave her alone. Can you come?"
-side.unit_nine_radio.b_c1,I am coming.
+side.unit_nine_radio.b_1,"Oh, thank God. Fourth Street, the parking garage, level one. The ramp's blocked. I can't carry her alone, and I'm not leaving her. Can you come?"
+side.unit_nine_radio.b_c1,I'm coming.
 side.unit_nine_radio.b_c2,No.
 side.unit_nine.radio_use,Answer the radio
-side.unit_nine_car.a_1,"You came. All right. She is stable. She lost blood, but she is stable. I need plasma. There is a cold drawer in the hospital, in the emergency wing."
+side.unit_nine_car.a_1,"You came. Okay. She's stable. She lost some blood, but she's stable. I need plasma. There's a cold drawer at the hospital, in the emergency wing."
 side.unit_nine_car.a_c1,Let me look at her.
-side.unit_nine_car.a_c2,I will get it.
-side.unit_nine_car.b_1,"No. No, she is asleep. Only the plasma, please."
+side.unit_nine_car.a_c2,I'll get it.
+side.unit_nine_car.b_1,"No. No, she's asleep. Just the plasma. Please."
 side.unit_nine_car.b_2,"Something in the back moves against its straps, slowly, and then again at exactly the same pace."
-side.unit_nine_car.b_c1,I will get the plasma.
+side.unit_nine_car.b_c1,I'll get the plasma.
 side.unit_nine.car_use,Knock at the ambulance
 side.unit_nine_drawer.a_1,"Four bags, still cold. On the lid hangs a list of the units that were out on the last night. Eight are ticked. Under Nine somebody has written: 'keep the bay free'."
 side.unit_nine_drawer.a_c1,Take a bag.
 side.unit_nine_drawer.a_c2,"Take a bag, and tick off Unit Nine."
 side.unit_nine.drawer_use,Open the cold drawer
-side.unit_nine_back.a_1,"You have it. Good. Good. She is stable. ... You heard her, did you not? Before."
-side.unit_nine_back.a_c1,She is not asleep. You know that.
-side.unit_nine_back.a_c2,The hospital says that your bay is free.
-side.unit_nine_back.a_c3,Here is the plasma.
-side.unit_nine_back.truth_1,"I have known since the bridge. I only thought that, as long as I kept saying it..."
+side.unit_nine_back.a_1,"You've got it. Good. Good. She's stable. ... You heard her, didn't you? Before."
+side.unit_nine_back.a_c1,She's not asleep. You know that.
+side.unit_nine_back.a_c2,The hospital says your bay is free.
+side.unit_nine_back.a_c3,Here's the plasma.
+side.unit_nine_back.truth_1,"I've known since the bridge. I just thought, if I kept saying it..."
 side.unit_nine_back.truth_2,After a time the engine is switched off. You had not noticed that it was running.
-side.unit_nine_back.bay_1,"Free? ... Then we are only waiting for the ramp. That is all right. We can wait for a ramp. Take the kit from the side door, I have two."
-side.unit_nine_back.give_1,"Hold the bag up. Higher. There, do you see, she is reaching for it."
+side.unit_nine_back.bay_1,"It's free? ... Okay. Then it's just the ramp. Okay. We can wait for a ramp. Take the kit out of the side door, I've got two."
+side.unit_nine_back.give_1,"Hold the bag up. Higher. There, see? She's reaching for it."
 side.unit_nine_back.give_2,You hold it for as long as you can. When you come out there is a scratch on your wrist that you do not remember.
 side.unit_nine.back_use,Speak to the driver
 side.dead_letters_wren.topic,I have a letter for you.
