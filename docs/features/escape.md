@@ -58,7 +58,7 @@ The states are `hidden`, `known`, `chosen`, `ready`, `underway` and `done`, and 
 
 Cauterize falls at dusk of day 40, and up to 10 days later with delays. The player is warned only after learning the date, but in the last three days everyone knows. On the last day the radio counts down. Then the run ends with `ash`, which offers the weekly saves.
 
-For a game without a deadline, override `cauterize.enabled` with 0 in the tuning table `escape`. For another date, override `cauterize.day`.
+The open clock of [progression.md](progression.md) sets `cauterize.enabled` to 0, and then it never falls. In One Life, an ending with `resume` deletes the saves of the run, like a death.
 
 ## Writing an ending
 

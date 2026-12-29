@@ -345,6 +345,14 @@ func _on_ending_reached(ending_id: StringName) -> void:
 	if not _has_ended:
 		_has_ended = true
 		EscapeOutcome.last = EscapeOutcome.capture(ending_id, self)
+		_spend_one_life(EndingDef.find(ending_id))
+
+
+## An ending that the player does not survive counts as death, so nothing brings the run back.
+func _spend_one_life(ending: EndingDef) -> void:
+	var slot: StringName = (Services.other(&"flow") as FlowService).current_slot
+	if ending != null and ending.resume and slot != &"" and RunMode.current().is_one_life():
+		(Services.save as SaveFiles).delete_run(slot)
 
 
 func _check_deadline() -> void:
