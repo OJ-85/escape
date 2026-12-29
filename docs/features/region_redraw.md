@@ -24,7 +24,7 @@ How Millrace was redrawn, for whoever does the next one. The fields are describe
 2. **Raise `layout`** in the region file, in the pull request that brings the first plan. Runs that are under way then move to the new ground. Never change a plan after that, add another one.
 3. **Scenes:** maps of 5 to 15 m with an exit on two sides. Each tells one thing that happened, without words where possible. Grass in a scene takes on the ground around it.
 4. **Conditions:** three, with one or two scenes each that stand only there.
-5. **Packs,** last, because the numbers depend on everything else. Start with those of Millrace and change `on_the_way` first.
+5. **Packs,** last, because the numbers depend on everything else. Start with those of Millrace and change `on_the_way` first. Measure on the newest main, because a change to the fights can double the numbers.
 
 ## What went wrong in Millrace
 
@@ -38,5 +38,5 @@ How Millrace was redrawn, for whoever does the next one. The fields are describe
 
 - The IDs and maps of all places, the cells of doors, crates and spawns, and `origin_m`. Saves find things that way.
 - The locked doors (`door lock=simple`). `check_locks.py` wants six in each region.
-- Ground tiles are named `tile.<region>.<street|pavement|yard|dirt>`, one seamless texture of 4 by 4 m each. Add them to `ground.rough` or `ground.built`.
+- The shared ground IDs, such as `tile.world.grass`, in plans, maps, region files and conditions. Where a region has a texture of its own, that is drawn instead.
 - **The Buffer:** `unless=buffer.list_aired` on one guard of Post Kestrel, and a free cell for the telephone in Wren's room (`content/side/strand.json`).

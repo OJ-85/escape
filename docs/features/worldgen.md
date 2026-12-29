@@ -100,13 +100,13 @@ Register the play scene with a higher order than the current one, and new runs s
 | Field | Meaning |
 | --- | --- |
 | `count`, `apart_m`, `members` | how many, how far apart, and the fewest and most of each enemy |
-| `on_the_way` | how many of them stand on the shortest ways from the start to the crossings. **This matters most:** one more costs a runner about 15 health by day. |
+| `on_the_way` | how many of them stand on the shortest ways from the start to the crossings. **This matters most:** one more costs a runner about 15 health by day. Millrace has none there by day and leaves them to `more_at_night`. |
 | `hear_runner_m` | how far away they hear somebody sprint, by `day` and at `night` |
-| `more_at_night`, `at_night`, `night_speed` | packs, members and speed that only the dark adds |
+| `more_at_night`, `at_night`, `night_speed` | packs on the shortest ways, members of every pack, and speed that only the dark adds |
 
 They are dealt anew every morning, never within 60 m of the start. A pack member that sees or hears a runner goes to where the runner will be and strikes on the run (`Infected.cuts_off_runners`). Against somebody who walks it fights like any other.
 
-**How to tune:** `RegionRunTest.cost_of_running` in `tests/scenario/_harness/` sprints from the start to the farthest crossing without gear or fighting. Aim for 20 to 40 health by day, with nobody dead, and for most runs to be fatal at night, over 20 seeds or more. Millrace has 28 by day, and 86 at night with 14 of 20 dead. `tests/scenario/run_millrace/` keeps watch with three seeds.
+**How to tune:** `RegionRunTest.cost_of_running` in `tests/scenario/_harness/` sprints from the start to the farthest crossing without gear or fighting. Aim for 20 to 40 health by day, with nobody dead, and for most runs to be fatal at night, over 20 seeds or more. Millrace has 29 by day, and 87 at night with 15 of 20 dead. `tests/scenario/run_millrace/` keeps watch with three seeds.
 
 ## How it works
 
