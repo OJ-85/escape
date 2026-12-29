@@ -78,6 +78,30 @@ func knock_back(direction: Vector2, metres: float) -> void:
 	_push = direction.normalized() * Units.m(metres) / _push_left
 
 
+## For one that arrives from a ladder or a leap right on top of its prey. From the same spot no
+## blow lands, so it ends up beside them.
+func step_aside(prey: Node2D) -> void:
+	var room: float = Units.m(_tuning.number("move.elbow_room_m"))
+	if prey == null or _body.global_position.distance_to(prey.global_position) >= room / 2.0:
+		return
+	var circle: CircleShape2D = CircleShape2D.new()
+	var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+	query.shape = circle
+	query.collision_mask = Layers.mask(
+		[Layers.Category.SOLID, Layers.Category.LOW, Layers.Category.GAP], LevelBody.level_of(_body)
+	)
+	# On a narrow ledge it squeezes in.
+	for share: float in [1.0, 0.6]:
+		circle.radius = Units.m(_body.def.radius_m) * share
+		for eighth: int in 8:
+			var way: Vector2 = Vector2.from_angle(_body.global_rotation + eighth * TAU / 8.0)
+			query.transform = Transform2D(0.0, prey.global_position + way * room * share)
+			if _body.get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty():
+				_body.global_position = prey.global_position + way * room * share
+				_body.global_rotation = (-way).angle()
+				return
+
+
 func step(delta: float, speed_scale: float) -> void:
 	_awaiting_avoidance = false
 	if _push_left > 0.0:

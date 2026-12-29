@@ -42,7 +42,7 @@ Every move adds points, a repeated one only half. Points reach three tiers. Each
 - **Events:** `Events.player.traversal_performed(move)` and `flow_tier_changed(tier)`. Agility experience is announced with `Events.progress.experience_gained(&"agility", amount)`; the progression feature has to add it up.
 - **Long jump:** set `TraversalComponent.of(player).has_long_jump`. Whoever unlocks it saves it.
 - **During a move** the player has no control and walls do not count. `is_moving()` and the signals `started`, `finished` and `refused` tell.
-- **Infected:** the tag `vaults` in a definition takes a type over obstacles one cell thick. `climbs` lets it follow prey to another level by a ladder, pipe, ledge, staircase or hatch, for `infected.climb_pursue_seconds`. Neither jumps gaps yet, and closed or smashed windows are not on their paths.
+- **Infected:** the tag `vaults` in a definition takes a type over obstacles one cell thick. Every type follows prey up and down stairs, but for those with a tag in `infected.stay_on_level`. `climbs` adds ladders, pipes, ledges and hatches, slowly: half way it hangs on the edge above, and any damage then throws it back down, hurt and stunned. Types that cannot climb wait below for `infected.gather_seconds`. Nobody jumps gaps, a way up counts only when the prey can be reached from its end, and closed or smashed windows are not on their paths.
 - **Maps:** see `link`, `anchor` and `vault` in [map_blueprints.md](../contracts/map_blueprints.md).
 
 A game saved in the middle of a jump puts the player on the nearest firm ground when it is loaded.
