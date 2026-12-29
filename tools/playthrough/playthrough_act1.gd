@@ -8,6 +8,8 @@ const MARSH_CELL: Vector2i = Vector2i(43, 22)
 ## Tries before a step counts as something nobody can get past.
 const MOST_TRIES: int = 6
 
+const NEXT_REGION: StringName = &"region.brennock"
+
 var last_day: int = 6
 
 
@@ -37,7 +39,7 @@ func play() -> void:
 		if not await _do(step[0] as String, step[1] as Callable):
 			break
 	_log.close_day(GameClock.day(), _me.player() if not _me.is_over() else null)
-	if _log.problem == "" and GameFlow.state != GameFlow.State.ENDING:
+	if _log.problem == "" and not _has_crossed():
 		_log.fail("the act did not end")
 
 
@@ -241,14 +243,29 @@ func _wait_for_sixth() -> bool:
 	return GameClock.day() >= last_day
 
 
+## The act is over when the player stands on the other side, in the next region.
 func _open_bridge() -> bool:
-	if not await _wait_stage("bridge", "gate"):
+	if not _is_done("bridge"):
+		if not await _wait_stage("bridge", "gate"):
+			return false
+		var gate: Vector2 = Vector2.INF
+		for marker: MapMarker in _me.location("river_bridge").markers(StorySpot.MARKER):
+			if marker.text("id") == "millrace.bridge.gate":
+				gate = marker.global_position()
+		if not await _me.go(gate, 3.0) or not await _me.use(_place(&"millrace.bridge.gate")):
+			return false
+		var is_open: Callable = func() -> bool: return _is_done("bridge")
+		if not await _me.bot.wait_until(is_open, 150.0):
+			return false
+	var way_out: Node2D = _me.nearest("RegionCrossing")
+	if way_out == null or not await _me.use(way_out):
 		return false
-	var gate: Vector2 = Vector2.INF
-	for marker: MapMarker in _me.location("river_bridge").markers(StorySpot.MARKER):
-		if marker.text("id") == "millrace.bridge.gate":
-			gate = marker.global_position()
-	if not await _me.go(gate, 3.0) or not await _me.use(_place(&"millrace.bridge.gate")):
-		return false
-	var is_over: Callable = func() -> bool: return GameFlow.state == GameFlow.State.ENDING
-	return await _me.bot.wait_until(is_over, 150.0)
+	return await _me.bot.wait_until(_has_crossed, 30.0)
+
+
+func _has_crossed() -> bool:
+	return (
+		RegionService.current().region_id == NEXT_REGION
+		and GameFlow.state == GameFlow.State.PLAYING
+		and is_instance_valid(_me.player())
+	)
