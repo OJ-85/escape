@@ -21,7 +21,8 @@ const DEFAULT_SUITE: StringName = &"music.millrace"
 const DEN_SUITE: StringName = &"music.den"
 
 var _tuning: TuningTable = Content.tuning(&"audio")
-## By instance ID, because a hunter can be freed without a word.
+## By instance ID, because a hunter can be freed without a word. True once the player knows of
+## it. Music that starts before that would give away what the dark hides.
 var _hunters: Dictionary[int, bool] = {}
 var _besieged: bool = false
 var _uneasy_seconds: float = 0.0
@@ -87,6 +88,11 @@ func is_hunted() -> bool:
 		if not is_instance_id_valid(hunter):
 			_hunters.erase(hunter)
 	return not _hunters.is_empty()
+
+
+## Whether the player knows that something is after them.
+func is_chased() -> bool:
+	return is_hunted() and _hunters.values().has(true)
 
 
 func hunts(who: Node) -> bool:
@@ -192,7 +198,8 @@ func _heart(player: Node2D) -> float:
 
 
 func _choose_music() -> void:
-	if is_hunted():
+	_find_out()
+	if is_chased():
 		_uneasy_seconds = _tuning.number("music.uneasy_seconds")
 	_follow_boss()
 	var layers: Dictionary[StringName, float] = _held_layers if _held_suite != &"" else _layers()
@@ -207,8 +214,8 @@ func _layers() -> Dictionary[StringName, float]:
 		return {&"siege": 1.0, &"tension": 1.0 if _uneasy_seconds > 0.0 else phase}
 	if _uneasy_seconds > 0.0:
 		var layers: Dictionary[StringName, float] = {&"tension": 1.0}
-		layers[&"chase"] = 1.0 if is_hunted() else 0.0
-		layers[&"siege"] = 1.0 if is_hunted() and _is_boss_furious() else 0.0
+		layers[&"chase"] = 1.0 if is_chased() else 0.0
+		layers[&"siege"] = 1.0 if is_chased() and _is_boss_furious() else 0.0
 		return layers
 	var place: StringName = &"den" if _is_in_den() else GameClock.phase()
 	return {
@@ -225,6 +232,8 @@ func _follow_boss() -> void:
 	if _boss != 0:
 		return
 	for id: int in _hunters:
+		if not _hunters[id]:
+			continue
 		var def: EnemyDef = instance_from_id(id).get(&"def") as EnemyDef
 		if def != null and def.has_tag(&"boss") and _suite_of(_short(def.id)) != &"":
 			_boss = id
@@ -241,10 +250,29 @@ func _is_boss_furious() -> bool:
 
 
 func _on_noticed(by: Node) -> void:
+	var id: int = by.get_instance_id()
+	_hunters[id] = _hunters.get(id, false)
+
+
+## The player finds out about a hunter by seeing it, or when it is close enough to feel.
+func _find_out() -> void:
+	if not is_hunted():
+		return
+	var was_chased: bool = is_chased()
+	for id: int in _hunters:
+		_hunters[id] = _hunters[id] or _is_known(instance_from_id(id) as Node2D)
 	# Once for each hunt, not for everyone who joins it.
-	if not is_hunted() and _uneasy_seconds <= 0.0:
+	if not was_chased and is_chased() and _uneasy_seconds <= 0.0:
 		Services.audio.play_ui(&"sfx.progress.noticed")
-	_hunters[by.get_instance_id()] = true
+
+
+func _is_known(hunter: Node2D) -> bool:
+	var ears: Node2D = _audio().listener()
+	var senses: SensesSystem = SensesSystem.current(get_tree())
+	if hunter == null or ears == null or senses == null:
+		return true
+	var away: float = Units.to_metres(hunter.global_position.distance_to(ears.global_position))
+	return away <= _tuning.number("music.felt_m") or senses.player_sees(hunter)
 
 
 func _on_lost(by: Node) -> void:
