@@ -39,7 +39,7 @@ The lamps are plain light on purpose. Ultraviolet would keep all infected away a
 
 ## Trying it
 
-- Sandbox `escape/air_flight` plays the flight alone.
+- Sandbox `escape/flight` plays the flight alone.
 - Console: `air ready` packs everything, `air begin` also starts the last step, `air held` ends the night well, `air fly` takes off.
 
 ## Balance
