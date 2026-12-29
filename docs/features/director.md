@@ -1,0 +1,68 @@
+# Night director
+
+Decides what a night brings: how many infected, when and from where, and which events. It is created with every run through the `play_systems` slot. Sandboxes stay quiet unless they contain `game/director/night_director.tscn`.
+
+| File | Does |
+| --- | --- |
+| `night_conditions.gd` | day, region, Heat and Viral Load, and the budget that follows |
+| `night_plan.gd` | spends the budget on waves and events at nightfall. Plain data, no nodes. |
+| `night_director.gd` | runs the plan: waves, events, clearing up at dawn, saving |
+| `night_entry.gd` | finds places to come from |
+| `night_siege.gd` | gives orders: search for the player, or break into the hideout |
+| `night_event.gd` | base of all events |
+
+## A night
+
+1. **Budget.** `(first_night + per_day x days) x region x Heat x Viral Load`, up to a maximum. A Husk costs 1 point.
+2. **Events** take up to `events.budget_share` of it. An event does not come two nights in a row.
+3. **Waves** share the rest and grow towards morning. What one wave cannot spend goes to the next.
+4. **Entry points** are at least 16 metres away, out of sight, not indoors, and not behind a distant closed door. Exits of the map and dark places are preferred.
+5. **Orders.** Idle infected walk to roughly where the player is. If the player is in a hideout they go to its weakest entrance and beat on it. As soon as one sees the player, its own behaviour takes over.
+6. **Dawn** ends everything. The infected that were sent vanish once the player cannot see it.
+
+The same seed and conditions give the same plan. Waves that were slept through do not come later.
+
+## Adding an enemy to the nights
+
+Add `content/night_spawns/<feature>.json`:
+
+```json
+[{"id": "night_spawn.brute", "enemy": "enemy.brute", "cost": 8, "weight": 1, "min_day": 14,
+  "regions": ["stacks"], "elsewhere_from_day": 22, "max_per_wave": 2}]
+```
+
+`regions` are the region part of location IDs. Empty means everywhere.
+
+## Adding an event
+
+Add `content/night_events/<feature>.json` and a script that extends `NightEvent`: `begin` starts it, or returns false to be tried again later; `tick` runs it; `finish` cleans up. Call `end` when it is over. `director.spawn(...)` and `director.send(...)` bring infected that belong to the night.
+
+| Event | What happens |
+| --- | --- |
+| `power_cut` | Map lamps flicker and go out for a while |
+
+## Hideouts
+
+A claimed hideout is a `Node2D` in the group `night_home`. These methods are optional:
+
+| Method | Default |
+| --- | --- |
+| `night_home_id() -> StringName` | the node's name |
+| `night_home_radius_m() -> float` | `home.radius_m` |
+| `night_entrances() -> Array[Node2D]` | the map doors within the radius |
+
+An entrance is a solid entity with a `HealthComponent`. Its health is its strength; 0 health or an open door means anybody can walk in. The director emits `Events.hideout.siege_started` and `siege_ended`, and reads Heat from `heat_changed`.
+
+## Events
+
+`Events.domain(&"director") as DirectorEvents`: `night_planned`, `wave_released`, `infected_sent`, `event_started`, `event_ended`, and `power_cut(at, radius_m, seconds)`, on which generators should stop.
+
+## Tuning
+
+`content/tuning/director.json`. `bands` are the limits that the tests hold 100 simulated nights to, by day.
+
+## Debug
+
+- `director` shows the conditions, the budget and the plan. `director start`, `wave`, `event <name>` and `end` steer it.
+- `overlay director` shows the same live.
+- Sandbox: `director/town`, a few minutes before nightfall.

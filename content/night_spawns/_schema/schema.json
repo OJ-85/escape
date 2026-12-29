@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "enemy",
+    "cost"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cost": {
+      "type": "number",
+      "description": "Points it takes from the night's budget. A Husk costs 1.",
+      "minimum": 0
+    },
+    "weight": {
+      "type": "number",
+      "description": "How often it is chosen, compared with the others",
+      "minimum": 0
+    },
+    "min_day": {
+      "type": "integer",
+      "description": "First day on which it can appear",
+      "minimum": 1
+    },
+    "regions": {
+      "type": "array",
+      "description": "Regions it belongs to, such as brennock. Empty means everywhere.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "elsewhere_from_day": {
+      "type": "integer",
+      "description": "From this day on it also appears outside its regions. 0 means never.",
+      "minimum": 0
+    },
+    "enemy": {
+      "type": "string",
+      "x-ref": "enemies"
+    },
+    "max_per_wave": {
+      "type": "integer",
+      "description": "The most of them in one wave",
+      "minimum": 1
+    }
+  }
+}

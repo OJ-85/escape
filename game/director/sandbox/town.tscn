@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://content/locations/_sandbox/town_block.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://game/director/night_director.tscn" id="3"]
+
+[node name="DirectorTown" instance=ExtResource("1")]
+player_position = Vector2(0, -368)
+start_hour = 22.9
+clock_running = true
+
+[node name="TownBlock" parent="." instance=ExtResource("2")]
+position = Vector2(-1536, -1024)
+
+[node name="NightDirector" parent="." instance=ExtResource("3")]

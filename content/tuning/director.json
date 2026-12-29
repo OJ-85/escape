@@ -1,0 +1,64 @@
+{
+  "budget": {
+    "first_night": 8,
+    "per_day": 1.2,
+    "full_heat_bonus": 0.6,
+    "full_viral_bonus": 0.4,
+    "maximum": 150,
+    "region": {
+      "default": 1.0,
+      "millrace": 1.0,
+      "brennock": 1.2,
+      "stacks": 1.35,
+      "coldwater": 1.45,
+      "buffer": 1.6
+    }
+  },
+  "waves": {
+    "first_night": 3,
+    "days_per_extra_wave": 8,
+    "maximum": 7,
+    "first_at_minutes": 15,
+    "last_at_minutes": 340,
+    "jitter_minutes": 12,
+    "growth": 0.35,
+    "late_minutes": 45
+  },
+  "events": {
+    "first_night": 1,
+    "days_per_extra_event": 12,
+    "budget_share": 0.3,
+    "late_minutes": 60
+  },
+  "spawn": {
+    "live_limit": 60,
+    "gap_seconds": 0.35,
+    "units_per_entry": 8,
+    "minimum_m": 16,
+    "maximum_m": 25,
+    "in_view_m": 24,
+    "samples": 14,
+    "exit_bonus": 0.5,
+    "light_penalty": 1.0,
+    "distance_penalty": 0.5
+  },
+  "orders": {
+    "every_seconds": 2,
+    "roam_error_m": 9,
+    "siege_error_m": 1,
+    "breach_reach_m": 1.6
+  },
+  "home": {
+    "radius_m": 12
+  },
+  "dawn": {
+    "remove_beyond_m": 17
+  },
+  "bands": {
+    "1": {"budget": [7, 14], "units": [5, 14]},
+    "10": {"budget": [20, 50], "units": [10, 45]},
+    "20": {"budget": [40, 92], "units": [18, 85]},
+    "30": {"budget": [58, 130], "units": [25, 120]},
+    "40": {"budget": [80, 150], "units": [35, 140]}
+  }
+}
