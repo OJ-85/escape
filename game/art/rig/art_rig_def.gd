@@ -11,9 +11,12 @@ var gaits: Array[Dictionary] = []
 var animations: Array[Dictionary] = []
 var shadow_m: float = 0.0
 var lean: float = 0.0
+var looks: Dictionary = {}
 
 ## Index of everything an animation can move.
 var targets: Dictionary[StringName, int] = {}
+## Null for a creature that always looks the same.
+var wardrobe: ArtRigWardrobe = null
 var clips: Dictionary[StringName, ArtRigAnimation] = {}
 
 
@@ -21,6 +24,8 @@ func _loaded() -> void:
 	targets[BODY] = 0
 	for piece: Dictionary in parts + arms:
 		targets[StringName(piece["name"] as String)] = targets.size()
+	if not looks.is_empty():
+		wardrobe = ArtRigWardrobe.new(looks)
 	for data: Dictionary in animations:
 		clips[StringName(data["name"] as String)] = ArtRigAnimation.new(data, targets)
 	for gait: Dictionary in gaits:

@@ -43,6 +43,9 @@ var _action_seconds: float = 1.0
 var _flinch: Vector2 = Vector2.ZERO
 var _flinch_speed: Vector2 = Vector2.ZERO
 var _last_position: Vector2 = Vector2.INF
+## Who it is, for rigs with a wardrobe: how fast it sways, and how it holds itself at rest.
+var _tempo: float = 1.0
+var _slouch: PackedVector3Array = []
 
 
 func _ready() -> void:
@@ -51,6 +54,8 @@ func _ready() -> void:
 		set_process(false)
 		return
 	_build()
+	if def.wardrobe != null:
+		become(_who())
 	_light_up()
 	LevelBody.follow(self, _apply_level)
 	advance(0.0)
@@ -100,6 +105,23 @@ func take_off() -> void:
 		arm.wear(arm.upper, arm.lower)
 
 
+## Makes it somebody: clothes, a head, a build and a posture out of the wardrobe of its
+## definition. The same name always gives the same one.
+func become(who: String) -> void:
+	var person: ArtRigWardrobe.Person = def.wardrobe.pick(who, def.targets)
+	for piece: Dictionary in def.parts:
+		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
+		ArtRigArm.dress(sprite, person.picture(piece["sprite"] as String))
+	for arm: ArtRigArm in _arms.values():
+		arm.wear(person.picture(arm.upper), person.picture(arm.lower))
+	_body.scale = person.build
+	_body.modulate = person.shade
+	_clock = person.clock
+	_phase = person.phase
+	_tempo = person.tempo
+	_slouch = person.slouch
+
+
 ## The posture on top of walking, such as &"aim". Empty for none.
 func set_stance(animation: StringName) -> void:
 	if animation == &"" or (_clip(animation) != null and _clip(animation).loops()):
@@ -147,8 +169,10 @@ func socket(piece: StringName) -> Node2D:
 ## Moves the animation on. Called every frame; tests call it themselves.
 func advance(delta: float) -> void:
 	_refresh_numbers()
-	_clock += delta
+	_clock += delta * _tempo
 	_pose.fill(Vector3.ZERO)
+	for index: int in _slouch.size():
+		_pose[index] = _slouch[index]
 	_add_gait(delta)
 	_add_stances(delta)
 	_add_action(delta)
@@ -176,6 +200,14 @@ func _build() -> void:
 	for piece: Dictionary in def.parts:
 		if piece.get("layer", "body") == "body":
 			_add_part(piece)
+
+
+## The creature it belongs to keeps its name in a save. Anything else is told apart by its place.
+func _who() -> String:
+	var owner_name: String = ""
+	if get_parent().has_method(&"save_id"):
+		owner_name = String(get_parent().call(&"save_id") as StringName)
+	return owner_name if owner_name != "" else str(global_position.round())
 
 
 func _add_part(piece: Dictionary) -> void:

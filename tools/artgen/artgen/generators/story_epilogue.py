@@ -6,6 +6,7 @@ Made with the brushes of story.py, and to the same rules.
 import numpy as np
 
 from .. import noise
+from .. import people
 from ..noise import smooth
 from ..palette import rgb
 from ..shapes import box, circle, ellipse, polygon, segment
@@ -65,10 +66,7 @@ def bus_shelter(c):
     for x in (-230, -70):
         c.paint(box(c.x, c.y, x, 88, 5, 28), ink)
     # The one who waits.
-    c.paint(circle(c.x, c.y, -166, 4, 11), ink)
-    c.paint(segment(c.x, c.y, -166, 26, -168, 64, 12, 13), ink)
-    c.paint(segment(c.x, c.y, -166, 68, -134, 70, 8, 7), ink)
-    c.paint(segment(c.x, c.y, -134, 70, -132, 104, 6, 5), ink)
+    people.sitting(c, -166, 72, 104, 172, ink, 1, 2, "lap", "hat", 0.04)
     c.paint(box(c.x, c.y, -142, 52, 34, 26, 5), ink)
     c.paint(box(c.x, c.y, 20, 16, 4, 178), ink)
     c.paint(circle(c.x, c.y, 20, -76, 17), ink)
@@ -123,10 +121,7 @@ def porch(c):
     c.paint(box(c.x, c.y, -58, 88, 176, 12), INK)
     c.paint(circle(c.x, c.y, -88, -22, 4), rgb("ffe2a8"))
     _glow(c, -88, -20, 150, 120, LAMP, 0.6)
-    c.paint(circle(c.x, c.y, -98, 22, 9.5), INK)
-    c.paint(segment(c.x, c.y, -99, 42, -96, 66, 11, 12), INK)
-    c.paint(segment(c.x, c.y, -96, 68, -70, 66, 7, 6), INK)
-    c.paint(segment(c.x, c.y, -70, 66, -68, 88, 5, 4.5), INK)
+    people.sitting(c, -98, 68, 90, 128, INK, 1, 4, "lap", "bun", -0.01)
     c.paint(segment(c.x, c.y, -114, 28, -110, 88, 2.4), INK)
     _done(c, 0.3)
 
@@ -262,10 +257,8 @@ def diner(c):
     c.paint(box(c.x, c.y, -10, 34, 132, 5), INK)
     c.paint(box(c.x, c.y, -10, 46, 6, 26), INK)
     # One place is laid and stays empty.
-    for x, side in ((-86, 1), (-52, 1), (66, -1)):
-        c.paint(circle(c.x, c.y, x, 6, 9.5), INK)
-        c.paint(segment(c.x, c.y, x, 26, x + side * 2, 54, 11, 12), INK)
-        c.paint(segment(c.x, c.y, x, 24, x + side * 24, 32, 4, 3.4), INK)
+    for x, side, rest, head in ((-92, 1, "table", "long"), (-50, 1, "chin", "cap"), (68, -1, "table", "short")):
+        people.sitting(c, x, 62, 84, 142, INK, side, 6, rest, head, 0.06)
     for x in (-28, 2, 30):
         c.paint(ellipse(c.x, c.y, x, 30, 10, 2), INK)
     for x in (-160, 0, 160):
