@@ -5,6 +5,7 @@
   "soak_per_second": 0.03,
   "dry_per_second": 0.005,
   "ash_settles": 0.6,
+  "puddles": {"none_on": ["gravel", "ballast", "grass", "forest", "corn", "fern", "stubble", "water"]},
   "storm": {
     "from_rain": 0.7,
     "every_least": 9,

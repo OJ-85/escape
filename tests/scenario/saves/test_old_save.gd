@@ -47,3 +47,20 @@ func test_an_old_run_starts_with_every_room_unseen() -> void:
 	await _continue_old()
 	for id: String in SeenRooms.current().save_state():
 		assert_does_not_have(known, id)
+
+
+## Everybody had a light then. Now it takes a torch, so they get one.
+func test_an_old_run_keeps_its_light() -> void:
+	await _continue_old()
+	var items: InventoryComponent = InventoryComponent.of(_bot.player)
+	assert_eq(items.worn(ArsenalEffects.LIGHT_SLOT).item_id, ArsenalEffects.TORCH)
+	var torch: TorchLight = TorchLight.of(_bot.player)
+	torch.switch(true)
+	assert_true(torch.enabled)
+	# Given once: who loses it afterwards has to find another.
+	items.equipment.clear()
+	assert_true(_saves.save_game(OLD_SLOT))
+	await _flow.load_save(OLD_SLOT)
+	await _bot.seconds(1.0)
+	items = InventoryComponent.of(_bot.player)
+	assert_null(items.worn(ArsenalEffects.LIGHT_SLOT))

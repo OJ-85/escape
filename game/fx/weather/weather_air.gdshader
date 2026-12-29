@@ -5,6 +5,8 @@ shader_type canvas_item;
 
 // How much brighter lamps and torches make the air than the ground.
 uniform float glow = 1.0;
+// For slow computers: one layer of drops and flakes instead of two.
+uniform bool is_plain = false;
 
 varying vec2 world;
 
@@ -61,15 +63,18 @@ void fragment() {
 		float haze = texture(noise, (world + seconds * 0.2) / 53.0).r;
 		air = over(air, vec3(0.44, 0.40, 0.36), ash * (0.06 + 0.16 * haze) * outside);
 		float near = flakes(world, 0.62, 0.34, ash);
-		float far = flakes(world + 31.0, 0.41, 0.21, ash * 0.8) * 0.6;
+		float far = is_plain ? 0.0 : flakes(world + 31.0, 0.41, 0.21, ash * 0.8) * 0.6;
 		air = over(air, vec3(0.66, 0.64, 0.61), max(near, far) * 0.8 * outside);
 	}
 	if (rain > 0.0) {
 		vec2 wind = normalize(vec2(-0.42 - 0.3 * storm, 1.0));
 		float amount = 0.15 + 0.7 * rain;
 		float falling = streaks(world, wind, 0.26, 3.4, amount * 0.55);
-		falling = max(falling, 0.7 * streaks(world + 13.0, wind, 0.17, 2.6, amount * 0.5));
-		float landing = splashes(world, 0.55, amount) + 0.8 * splashes(world + 0.27, 0.37, amount * 0.7);
+		float landing = splashes(world, 0.55, amount);
+		if (!is_plain) {
+			falling = max(falling, 0.7 * streaks(world + 13.0, wind, 0.17, 2.6, amount * 0.5));
+			landing += 0.8 * splashes(world + 0.27, 0.37, amount * 0.7);
+		}
 		// Sheets of heavy rain blow across.
 		float sheet = texture(noise, (world - wind * seconds * 5.0) / 37.0).r;
 		air = over(air, vec3(0.50, 0.56, 0.60), smoothstep(0.45, 0.85, sheet) * storm * 0.16 * outside);

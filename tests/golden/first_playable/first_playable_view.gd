@@ -15,7 +15,7 @@ func golden_setup(params: Dictionary) -> void:
 		Layers.Level.STREET
 	)
 	GameClock.set_time(1, params["hour"] as float)
-	TorchLight.of(play.player).switch(params.get("torch", false) as bool)
+	TorchLight.of(play.player).lend(params.get("torch", false) as bool)
 	# The picture is about light and art. Infected that walk would make it depend on timing.
 	for infected: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		infected.process_mode = Node.PROCESS_MODE_DISABLED

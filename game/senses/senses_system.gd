@@ -104,6 +104,20 @@ func player_sees(entity: Node2D) -> bool:
 	)
 
 
+## Shows the creatures that a sudden light has just caught. It is gone before the usual round of
+## measuring and fading would get to them. They fade out again by themselves.
+func flash(at: Vector2, reach: float) -> void:
+	if not _lighting.presented:
+		return
+	for creature: Node2D in _creatures():
+		if creature.global_position.distance_squared_to(at) > reach * reach:
+			continue
+		_measure(LightSensor.of(creature))
+		if player_sees(creature):
+			creature.set_meta(SHOWN, 1.0)
+			creature.modulate.a = 1.0
+
+
 ## Works for entities with and without a LightSensor.
 func exposure_of(entity: Node2D) -> float:
 	var sensor: LightSensor = LightSensor.of(entity)

@@ -128,6 +128,8 @@ func golden_setup(params: Dictionary) -> void:
 					&"ui.saves.replace", &"ui.saves.replace_text", &"ui.saves.replace_action"
 				)
 			)
+		"brightness":
+			menu.screen.push(UiBrightnessScreen.new())
 		"pause":
 			menu.screen.push(UiPauseScreen.new())
 

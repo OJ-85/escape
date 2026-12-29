@@ -28,7 +28,8 @@ func _ready() -> void:
 ## Each shadow starts behind its creature, so that the creature itself stays lit.
 func cast(torch: TorchLight, level: Layers.Level) -> void:
 	var casters: Array[Node2D] = []
-	if torch != null and torch.enabled and torch.shadow_enabled:
+	var is_wanted: bool = LightingSystem.shadow_quality() != LightingSystem.LOW
+	if is_wanted and torch != null and torch.enabled and torch.shadow_enabled:
 		casters = _nearest(torch, level)
 	for index: int in _pool.size():
 		var occluder: LightOccluder2D = _pool[index]

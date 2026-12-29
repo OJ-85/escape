@@ -11,6 +11,8 @@ var current: Vector2 = Vector2.ZERO
 
 var _goal: Vector2 = Vector2.INF
 var _search: float = 0.0
+## Seconds for which the shore has told it where the boat is.
+var _called: float = 0.0
 var _sweep: float = 0.0
 var _way: float = 1.0
 var _numbers: TuningTable = Content.tuning(&"river")
@@ -33,27 +35,45 @@ func set_course(stops: PackedVector2Array) -> void:
 		global_rotation = motor.heading
 
 
+## The shore says where the boat is and how it moves. It goes for the place where it can meet it,
+## and gives its engine everything.
+func summon(at: Vector2, way: Vector2) -> void:
+	if not is_powered:
+		return
+	_called = _numbers.number("patrol.called_seconds")
+	_search = _numbers.number("patrol.search_seconds")
+	var pace: float = Units.m(_numbers.table("patrol.handling")["full_mps"] as float)
+	var seconds: float = global_position.distance_to(at) / (pace + way.length())
+	_goal = at + way * minf(seconds, _numbers.number("patrol.lead_seconds"))
+
+
 func is_calm() -> bool:
 	return super() and _search <= 0.0
 
 
 ## An engine that is not one of theirs.
 func hear(noise: NoiseEvent, _loudness: float) -> void:
-	if is_powered and alert != Alert.CERTAIN:
+	if is_powered and alert != Alert.CERTAIN and _called <= 0.0:
 		_search = _numbers.number("patrol.search_seconds")
 		_goal = noise.position
 
 
 func _work(delta: float) -> void:
 	_search -= delta
+	_called -= delta
+	motor.full_scale = _numbers.number("patrol.called_speed") if _called > 0.0 else 1.0
 	var gear: BoatMotor.Gear = BoatMotor.Gear.SLOW
 	var is_sure: bool = alert == Alert.CERTAIN
 	if is_sure:
 		_search = _numbers.number("patrol.search_seconds")
-		_goal = senses.last_known
+		if _called <= 0.0:
+			_goal = senses.last_known
 		gear = BoatMotor.Gear.FULL
 	var left: float = Units.to_metres(global_position.distance_to(_goal)) if _has_goal() else 0.0
-	if is_sure and senses.sees_target and left < _numbers.number("patrol.close_m"):
+	if _called > 0.0:
+		var is_there: bool = left < _numbers.number("patrol.arrive_m")
+		gear = BoatMotor.Gear.DRIFT if is_there else BoatMotor.Gear.FULL
+	elif is_sure and senses.sees_target and left < _numbers.number("patrol.close_m"):
 		gear = BoatMotor.Gear.DRIFT
 	elif not is_sure and left < _numbers.number("patrol.arrive_m"):
 		# At a place where it heard something it waits, and looks around.
@@ -111,6 +131,9 @@ func _look(delta: float) -> void:
 	if alert != Alert.CALM:
 		towards = global_position.angle_to_point(senses.last_known)
 	else:
+		if _search > 0.0 and _has_goal():
+			# It looks for what it heard, also when it lies right beside it.
+			towards = global_position.angle_to_point(_goal)
 		var half: float = _numbers.number("patrol.sweep_degrees") / 2.0
 		_sweep += _numbers.number("patrol.sweep_dps") * _way * delta
 		if absf(_sweep) >= half:

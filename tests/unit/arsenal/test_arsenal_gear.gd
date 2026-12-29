@@ -177,7 +177,7 @@ func test_lamps_change_the_torch() -> void:
 
 func test_the_ultraviolet_torch_runs_out_and_recovers() -> void:
 	var torch: TorchLight = TorchLight.of(_player)
-	assert_eq(_gear.charge(), -1.0, "the plain torch needs no battery")
+	assert_eq(_gear.charge(), -1.0, "nothing worn")
 	_wear("uv_torch")
 	torch.switch(true)
 	var seconds: float = _item("uv_torch").lamp["seconds"]
@@ -188,6 +188,57 @@ func test_the_ultraviolet_torch_runs_out_and_recovers() -> void:
 	assert_false(torch.enabled)
 	_gear._physics_process(5.0)
 	assert_gt(_gear.charge(), 0.1)
+
+
+func test_there_is_no_light_without_something_that_gives_it() -> void:
+	var torch: TorchLight = TorchLight.of(_player)
+	assert_false(torch.available)
+	torch.switch(true)
+	assert_false(torch.enabled)
+	var inventory: InventoryComponent = InventoryComponent.of(_player)
+	inventory.give(ItemStack.create(&"item.torch"))
+	assert_true(torch.available)
+	torch.switch(true)
+	assert_true(torch.enabled)
+	assert_eq(inventory.worn(&"light").item_id, &"item.torch", "it is put on as well")
+	inventory.equipment.clear()
+	assert_false(torch.enabled, "gone with the torch")
+
+
+func test_a_torch_uses_up_batteries() -> void:
+	var torch: TorchLight = TorchLight.of(_player)
+	var inventory: InventoryComponent = InventoryComponent.of(_player)
+	_wear("torch")
+	inventory.give(ItemStack.create(&"item.battery"))
+	torch.switch(true)
+	var seconds: float = _item("torch").lamp["seconds"]
+	_gear._physics_process(seconds / 2.0)
+	assert_almost_eq(_gear.charge(), 0.5, 0.01)
+	torch.switch(false)
+	_gear._physics_process(seconds)
+	assert_almost_eq(_gear.charge(), 0.5, 0.01, "it does not fill up by itself")
+	torch.switch(true)
+	_gear._physics_process(seconds)
+	assert_true(torch.enabled, "a new battery went in")
+	assert_eq(inventory.count_of(&"item.battery"), 0)
+	_gear._physics_process(seconds + 1.0)
+	assert_false(torch.enabled)
+	torch.switch(true)
+	assert_false(torch.enabled, "empty, and no other battery")
+	inventory.give(ItemStack.create(&"item.battery"))
+	torch.switch(true)
+	assert_true(torch.enabled)
+
+
+func test_a_run_from_before_lights_had_to_be_found_gets_a_torch() -> void:
+	var inventory: InventoryComponent = InventoryComponent.of(_player)
+	_gear.load_state({"buffs": {}, "charge": 1.0})
+	_gear._physics_process(0.1)
+	assert_eq(inventory.worn(&"light").item_id, &"item.torch")
+	inventory.equipment.clear()
+	_gear.load_state(_gear.save_state())
+	_gear._physics_process(0.1)
+	assert_null(inventory.worn(&"light"), "a new run has to find one")
 
 
 func test_an_injection_works_for_a_while_and_is_not_wasted() -> void:

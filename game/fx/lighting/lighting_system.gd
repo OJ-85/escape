@@ -8,6 +8,8 @@ signal weather_changed(fog: float, rain: float)
 ## Sandboxes show plain light unless their root is in this group, so that a screenshot of one
 ## feature does not change with the look of another. Real worlds are always presented.
 const PRESENTED_GROUP: StringName = &"senses_presented"
+const SHADOWS: StringName = &"setting.video.shadows"
+const LOW: String = "low"
 
 ## Off means that light and sight are still measured, but the picture is left alone.
 var presented: bool = true
@@ -58,7 +60,7 @@ func _process(_delta: float) -> void:
 	var is_outside: bool = presented and view_level != Layers.Level.BELOW
 	if is_outside:
 		_modulate.color = _sun.take_from(shown, weather_scale("sky"))
-	_shadows.show_for(_sun, view_level, is_outside)
+	_shadows.show_for(_sun, view_level, is_outside and shadow_quality() != LOW)
 	for node: Node in get_tree().get_nodes_in_group(InteriorShade.GROUP):
 		var interior: InteriorShade = node as InteriorShade
 		if presented:
@@ -66,6 +68,11 @@ func _process(_delta: float) -> void:
 		else:
 			interior.clear()
 	_limit_shadows()
+
+
+## How many and how fine the shadows are. Only the picture: what anyone sees is worked out apart.
+static func shadow_quality() -> String:
+	return Settings.value(SHADOWS) as String
 
 
 ## The hook for a weather feature. It decides when it rains; this decides what that does.
@@ -108,7 +115,8 @@ func _limit_shadows() -> void:
 		var light: WorldLight = node as WorldLight
 		if light != null and light.enabled and light.casts_shadow:
 			lights.append(light)
-	var allowed: int = _tuning.integer("lights.max_shadows")
+	var quality: String = shadow_quality()
+	var allowed: int = _tuning.integer("lights.max_shadows.%s" % quality)
 	if lights.size() > allowed:
 		var view: Transform2D = get_canvas_transform().affine_inverse()
 		var centre: Vector2 = view * get_viewport_rect().get_center()
@@ -118,6 +126,9 @@ func _limit_shadows() -> void:
 		)
 	for index: int in lights.size():
 		lights[index].shadow_enabled = index < allowed
+		lights[index].shadow_filter = (
+			Light2D.SHADOW_FILTER_NONE if quality == LOW else Light2D.SHADOW_FILTER_PCF5
+		)
 
 
 ## Kept for the tick, because every light sensor asks for it.

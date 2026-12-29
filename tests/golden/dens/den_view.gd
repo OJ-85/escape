@@ -14,4 +14,4 @@ func golden_setup(params: Dictionary) -> void:
 		(camera as Camera2D).reset_smoothing()
 	if params.get("lit", false) as bool:
 		Debug.execute("den light")
-	TorchLight.of(player).switch(params.get("torch", true) as bool)
+	TorchLight.of(player).lend(params.get("torch", true) as bool)

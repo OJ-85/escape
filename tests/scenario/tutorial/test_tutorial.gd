@@ -49,6 +49,9 @@ func test_the_dark_brings_up_the_torch() -> void:
 	await seconds(1.0)
 	assert_null(system.shown)
 	await _fall_dark()
+	await seconds(1.0)
+	assert_null(system.shown, "nothing to switch on yet")
+	Debug.execute("give torch")
 	assert_true(await _shows(&"torch"))
 	await press(&"torch")
 	assert_true(system.is_over(&"torch"))
@@ -56,6 +59,7 @@ func test_the_dark_brings_up_the_torch() -> void:
 
 func test_a_player_who_knows_is_not_told() -> void:
 	await _open()
+	Debug.execute("give torch")
 	await _fall_dark()
 	await press(&"torch")
 	assert_true(system.is_over(&"torch"), "it was dark, and they found the button by themselves")

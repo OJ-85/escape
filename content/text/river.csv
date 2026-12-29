@@ -8,16 +8,19 @@ river.panel.hull,Hull
 river.panel.drift,Engine off
 river.panel.slow,Slow ahead
 river.panel.full,Full ahead
+river.panel.shore,Shore
 river.panel.metres,{count} m to go
 river.panel.buoys,Buoys left: {count}
-river.toast.wrecked,The river washed you up at the docks
+river.toast.wrecked,The river washed you up at the docks. {count} cans of fuel went down with the boat.
 river.line.steer,"Point her where you want to go and be patient. Sprint opens the engine up, crouch cuts it."
-river.line.drift,"Hear that? With the engine off, nothing. She keeps going for a while. Remember it."
+river.line.drift,"Hear that? Engine off, nothing. Full ahead, they hear you at the boom. A few seconds, to get away. Then cut it."
 river.line.lights,"Light on the left bank, another on the right further down. Go when they look away."
 river.line.reeds,In the reeds they cannot see us. On the engine they can hear us anyway.
 river.line.bend,"North is wide and lit. South of the island is narrow and full of rocks. Your hands, your choice."
 river.line.boom,"That cable is the boom. One gap in it, up on the left. They know about the gap."
 river.line.gap,"Left. More left. Bow at the gap, and do not touch the floats."
+river.line.heard,"They've got us on the radio. Cut the engine. Cut it, cut it."
+river.line.lost_us,"Nothing. They've lost us. Slow, now."
 river.line.out,"Nothing behind that but water. Go on. Go on, go on."
 river.seat.ask,Ask Brandt what a seat costs
 river.seat.trust,Earn the trust of the Ferrymen

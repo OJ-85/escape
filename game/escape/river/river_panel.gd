@@ -1,14 +1,18 @@
 class_name RiverPanel
 extends PanelContainer
 ## In the top left corner while the player is on the water: the hull, the engine and how much
-## of the way is left.
+## of the way is left. A second bar shows how much of the engine the shore has heard.
 
 const BAR_SIZE: Vector2 = Vector2(150.0, 10.0)
+const SHORE_SIZE: Vector2 = Vector2(90.0, 10.0)
 
 var _bar: ProgressBar = null
+var _shore: ProgressBar = null
+var _shore_name: Label = null
 var _gear: Label = null
 var _way: Label = null
 var _fill: StyleBoxFlat = StyleBoxFlat.new()
+var _shore_fill: StyleBoxFlat = StyleBoxFlat.new()
 
 
 func _ready() -> void:
@@ -18,15 +22,10 @@ func _ready() -> void:
 	row.add_theme_constant_override(&"separation", 14)
 	add_child(row)
 	row.add_child(UiKit.label("river.panel.hull", UiKit.CAPTION))
-	_bar = ProgressBar.new()
-	_bar.show_percentage = false
-	_bar.custom_minimum_size = BAR_SIZE
-	_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	_bar.add_theme_stylebox_override(&"fill", _fill)
-	var back: StyleBoxFlat = StyleBoxFlat.new()
-	back.bg_color = get_theme_color(&"line", &"Palette")
-	_bar.add_theme_stylebox_override(&"background", back)
-	row.add_child(_bar)
+	_bar = _add_bar(row, BAR_SIZE, _fill)
+	_shore_name = UiKit.label("river.panel.shore", UiKit.CAPTION)
+	row.add_child(_shore_name)
+	_shore = _add_bar(row, SHORE_SIZE, _shore_fill)
 	_gear = _word(row, 130.0)
 	_way = _word(row, 110.0)
 	_process(0.0)
@@ -42,9 +41,34 @@ func _process(_delta: float) -> void:
 	_bar.value = hull.health
 	var is_low: bool = hull.health < hull.max_health * 0.35
 	_fill.bg_color = get_theme_color(&"danger" if is_low else &"accent", &"Palette")
+	_show_shore(run)
 	var gear: StringName = BoatMotor.GEAR_NAMES[run.boat.motor.gear]
 	_gear.text = Localization.text(StringName("river.panel.%s" % gear))
 	_way.text = _way_left(run)
+
+
+func _show_shore(run: RiverRun) -> void:
+	# In the backwater nobody listens.
+	_shore.visible = not run.is_harmless()
+	_shore_name.visible = _shore.visible
+	_shore.value = run.alarm.level
+	var colour: StringName = &"danger" if run.alarm.is_raised else &"accent"
+	_shore_fill.bg_color = get_theme_color(colour, &"Palette")
+
+
+func _add_bar(row: HBoxContainer, bar_size: Vector2, fill: StyleBoxFlat) -> ProgressBar:
+	var bar: ProgressBar = ProgressBar.new()
+	bar.show_percentage = false
+	bar.max_value = 1.0
+	bar.step = 0.0
+	bar.custom_minimum_size = bar_size
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	bar.add_theme_stylebox_override(&"fill", fill)
+	var back: StyleBoxFlat = StyleBoxFlat.new()
+	back.bg_color = get_theme_color(&"line", &"Palette")
+	bar.add_theme_stylebox_override(&"background", back)
+	row.add_child(bar)
+	return bar
 
 
 ## Metres to the end of the river, or how many buoys are left.

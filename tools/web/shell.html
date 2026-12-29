@@ -44,7 +44,7 @@ $GODOT_HEAD_INCLUDE
 <div id="touch" class="menu" hidden></div>
 <div id="turn" hidden>Turn the phone sideways to play.</div>
 <div id="refused" role="alert" hidden>
-	<span>This browser does not keep your saves. Download the newest one before you close the page.</span>
+	<span id="told">This browser does not keep your saves. Download the newest one before you close the page.</span>
 	<button id="download">Download save</button>
 	<button id="later" class="plain">Hide</button>
 </div>
@@ -53,7 +53,7 @@ $GODOT_HEAD_INCLUDE
 	<p id="hint"></p>
 	<button id="play">Play</button>
 	<button id="file">Load a save file</button>
-	<input id="chooser" type="file" accept=".save" hidden>
+	<input id="chooser" type="file" accept=".txt,.save" hidden>
 	<div id="bar" hidden><i></i></div>
 	<p id="problem" role="alert" hidden></p>
 </div>
@@ -113,20 +113,57 @@ function savesRefused(error) {
 	$('refused').hidden = false;
 }
 $('later').addEventListener('click', () => { $('refused').hidden = true; $('canvas').focus(); });
-$('download').addEventListener('click', () => {
-	if (!newest) return;
+// A page on claude.ai runs in a frame that ignores downloads, so there the host has to save the
+// file. It takes only known endings, hence .txt. The answer can take a while, so ask at once.
+const SAVE_NAME = 'escape_save.txt';
+const hostFiles = Promise.resolve(window.claude?.use?.('downloads')).catch(() => null);
+let hostReady = !window.claude, host = null;
+hostFiles.then((found) => { host = found; hostReady = true; });
+const tell = (text) => { $('told').textContent = text; };
+function downloadHere(text) {
 	const link = document.createElement('a');
-	link.href = URL.createObjectURL(new Blob([newest.text]));
-	link.download = 'escape.save';
+	link.href = URL.createObjectURL(new Blob([text]));
+	link.download = SAVE_NAME;
 	link.click();
 	setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+async function copySave(text) {
+	try {
+		await navigator.clipboard.writeText(text);
+		tell('This page may not save files, so your save was copied. Paste it into an empty text file and keep that. "Load a save file" on the start page opens it.');
+	} catch (error) {
+		console.warn('The save could not be copied:', error);
+		tell('This page may neither save nor copy your save. Open the game in another browser to keep your progress.');
+	}
+}
+$('download').addEventListener('click', async () => {
+	if (!newest) return tell('There is nothing to save yet.');
+	const text = newest.text;
+	if (!window.claude && window === window.top) {
+		downloadHere(text);
+	} else if (hostReady && !host) {
+		await copySave(text);
+	} else {
+		if (!hostReady) tell('One moment.');
+		try {
+			const files = await hostFiles;
+			if (!files) return await copySave(text);
+			await files.save({ filename: SAVE_NAME, data: text });
+			tell('Your save is a file now. "Load a save file" on the start page opens it.');
+		} catch (error) {
+			if (error?.code === 'declined') tell('The save was not downloaded. Download it before you close the page.');
+			else if (error?.code === 'rate_limited') tell('Wait a moment, then press the button again.');
+			else await copySave(text);
+		}
+	}
 	$('canvas').focus();
 });
 $('file').addEventListener('click', () => $('chooser').click());
 $('chooser').addEventListener('change', async () => {
 	const file = $('chooser').files[0];
 	if (!file) return;
-	chosen = await file.text();
+	// Text that went through an editor may have other line ends, and the last one missing.
+	chosen = (await file.text()).replace(/\r\n?/g, '\n').trim() + '\n';
 	$('file').textContent = `${file.name} is loaded when you press Play`;
 });
 // Closing a tab hides it first. Phones often send only the first of the two.

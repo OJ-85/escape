@@ -11,7 +11,7 @@ func golden_setup(params: Dictionary) -> void:
 	WorldStreamer.current(get_tree()).load_now(player.global_position)
 	for camera: Node in player.find_children("*", "Camera2D", true, false):
 		(camera as Camera2D).reset_smoothing()
-	TorchLight.of(player).switch(true)
+	TorchLight.of(player).lend(true)
 	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		var choir: Infected = node as Infected
 		choir.global_position = place.cell_to_world(Vector2i(24, 9))
