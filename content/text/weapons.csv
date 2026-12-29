@@ -39,3 +39,16 @@ weapons.hud.broken,Broken
 weapons.hud.jammed,Jammed
 weapons.hud.reloading,Reloading
 weapons.hud.worn,Worn
+weapons.bench.title,Weapons
+weapons.bench.none,You carry no weapons
+weapons.bench.weapon,{item}   {condition}%
+weapons.bench.condition,Condition
+weapons.bench.repair,Repair: {cost}
+weapons.bench.cost,{item} {have}/{need}
+weapons.bench.as_new,As good as new
+weapons.bench.mods,Mods
+weapons.bench.free_slot,Empty slot
+weapons.bench.remove,Take off {item}
+weapons.bench.carried,Fit from the backpack
+weapons.bench.fit,Fit {item}
+weapons.bench.no_mods,Nothing you carry fits here
