@@ -1,0 +1,7 @@
+[
+  {"id": "recipe.trap_spikes", "item": "item.trap_spikes", "needs": [{"item": "item.wood", "count": 3}, {"item": "item.scrap", "count": 3}], "station": "workbench", "tier": 1, "minutes": 15},
+  {"id": "recipe.trap_jaws", "item": "item.trap_jaws", "needs": [{"item": "item.scrap", "count": 7}, {"item": "item.blades", "count": 1}], "station": "workbench", "tier": 2, "minutes": 30},
+  {"id": "recipe.trap_fire", "item": "item.trap_fire", "needs": [{"item": "item.chemicals", "count": 2}, {"item": "item.fuel", "count": 1}, {"item": "item.bottle", "count": 1}], "station": "workbench", "tier": 2, "minutes": 20, "blueprint": "item.blueprint_explosives"},
+  {"id": "recipe.trap_shock", "item": "item.trap_shock", "needs": [{"item": "item.electronics", "count": 3}, {"item": "item.scrap", "count": 5}], "station": "workbench", "tier": 3, "minutes": 40, "blueprint": "item.blueprint_electrics"},
+  {"id": "recipe.uv_lamp", "item": "item.uv_lamp", "needs": [{"item": "item.electronics", "count": 3}, {"item": "item.scrap", "count": 4}, {"item": "item.tape", "count": 1}], "station": "workbench", "tier": 2, "minutes": 40}
+]

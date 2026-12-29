@@ -1,0 +1,136 @@
+[
+  {
+    "id": "item.hot_meal",
+    "name_key": "crafting.hot_meal.name",
+    "desc_key": "crafting.hot_meal.desc",
+    "icon": "icon.crafting.hot_meal",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 14,
+    "use_effects": [
+      {
+        "effect": "heal",
+        "amount": 30
+      },
+      {
+        "effect": "stamina",
+        "amount": 60
+      }
+    ],
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "item.pine_tea",
+    "name_key": "crafting.pine_tea.name",
+    "desc_key": "crafting.pine_tea.desc",
+    "icon": "icon.crafting.pine_tea",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 7,
+    "use_effects": [
+      {
+        "effect": "heal",
+        "amount": 8
+      },
+      {
+        "effect": "stamina",
+        "amount": 70
+      }
+    ],
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "item.blueprint_crossbow",
+    "name_key": "crafting.blueprint_crossbow.name",
+    "desc_key": "crafting.blueprint_crossbow.desc",
+    "icon": "icon.crafting.blueprint",
+    "category": "material",
+    "stack_max": 1,
+    "value": 50,
+    "use_effects": [
+      {
+        "effect": "learn_crossbow",
+        "amount": 1
+      }
+    ],
+    "tags": [
+      "blueprint"
+    ]
+  },
+  {
+    "id": "item.blueprint_electrics",
+    "name_key": "crafting.blueprint_electrics.name",
+    "desc_key": "crafting.blueprint_electrics.desc",
+    "icon": "icon.crafting.blueprint",
+    "category": "material",
+    "stack_max": 1,
+    "value": 45,
+    "use_effects": [
+      {
+        "effect": "learn_electrics",
+        "amount": 1
+      }
+    ],
+    "tags": [
+      "blueprint"
+    ]
+  },
+  {
+    "id": "item.blueprint_reloading",
+    "name_key": "crafting.blueprint_reloading.name",
+    "desc_key": "crafting.blueprint_reloading.desc",
+    "icon": "icon.crafting.blueprint",
+    "category": "material",
+    "stack_max": 1,
+    "value": 50,
+    "use_effects": [
+      {
+        "effect": "learn_reloading",
+        "amount": 1
+      }
+    ],
+    "tags": [
+      "blueprint"
+    ]
+  },
+  {
+    "id": "item.blueprint_explosives",
+    "name_key": "crafting.blueprint_explosives.name",
+    "desc_key": "crafting.blueprint_explosives.desc",
+    "icon": "icon.crafting.blueprint",
+    "category": "material",
+    "stack_max": 1,
+    "value": 40,
+    "use_effects": [
+      {
+        "effect": "learn_explosives",
+        "amount": 1
+      }
+    ],
+    "tags": [
+      "blueprint"
+    ]
+  },
+  {
+    "id": "item.blueprint_suppressant",
+    "name_key": "crafting.blueprint_suppressant.name",
+    "desc_key": "crafting.blueprint_suppressant.desc",
+    "icon": "icon.crafting.blueprint",
+    "category": "material",
+    "stack_max": 1,
+    "value": 80,
+    "use_effects": [
+      {
+        "effect": "learn_suppressant",
+        "amount": 1
+      }
+    ],
+    "tags": [
+      "blueprint"
+    ]
+  }
+]

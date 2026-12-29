@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "crafting",
+      "script": "res://game/crafting/crafting_system.gd",
+      "order": 30
+    }
+  ]
+}

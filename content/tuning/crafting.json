@@ -1,0 +1,31 @@
+{
+  "queue_length": 6,
+  "hand": {
+    "interrupt_minutes": 4
+  },
+  "bench": {
+    "watts": [
+      0,
+      0,
+      250,
+      400
+    ],
+    "upgrades": {
+      "2": {
+        "item.wood": 10,
+        "item.scrap": 12
+      },
+      "3": {
+        "item.scrap": 20,
+        "item.electronics": 6,
+        "item.tape": 4
+      },
+      "4": {
+        "item.scrap": 30,
+        "item.electronics": 12,
+        "item.blades": 6,
+        "item.chemicals": 6
+      }
+    }
+  }
+}
