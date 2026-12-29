@@ -135,6 +135,11 @@
       "image": "sprite.story.radio_set",
       "when": [
         {
+          "if": "quest",
+          "quest": "quest.act1.band",
+          "state": "completed"
+        },
+        {
           "if": "flag",
           "flag": "main.knows_wren",
           "not": true
