@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Plays Act 1 from a new game to its end, headless, and writes one CSV row for each day.
-#   tools/playthrough/run.sh [--seed=1] [--skill=0.6] [--out=file.csv]
+#   tools/playthrough/run.sh [--seed=1] [--skill=0.6] [--mode=standard] [--out=file.csv]
 # Two of them may run side by side with different seeds.
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/../ci/lib.sh"

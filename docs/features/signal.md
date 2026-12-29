@@ -48,7 +48,7 @@ All in `content/tuning/signal.json`. `siege.budget_factor` is on top of the usua
 
 - `tests/unit/signal/test_signal_night.gd` holds the budget of 100 nights on each difficulty inside its band.
 - `tests/scenario/signal/` plays a short night with a defender, and the whole route in Brennock.
-- `tools/signal/nightly.sh [seed...]` plays whole nights on all four difficulties and prints what they cost and what hurt the defender. It is day 38, and the defender has a shotgun with 80 shells, a vest, a helmet and boards on the doors, but no companion, trap or lamp. It has to hold more than half of the nights, and at least one on harsh. Run it after changing a number.
+- `tools/signal/nightly.sh [seed...]` plays whole nights on all four difficulties and prints what they cost and what hurt the defender. It is day 28, and the defender has a shotgun with 80 shells, a vest, a helmet and boards on the doors, but no companion, trap or lamp. It has to hold more than half of the nights, and at least one on harsh. Run it after changing a number.
 
 ## For the endings
 

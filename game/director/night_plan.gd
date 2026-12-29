@@ -3,7 +3,8 @@ extends RefCounted
 ## Everything one night will bring, decided at nightfall: waves of infected and events.
 ## Times are minutes since nightfall. Holds only plain data, so it can be saved.
 
-var conditions: NightConditions = null
+## A plan without a night of its own still has some, so that it can be saved.
+var conditions: NightConditions = NightConditions.new()
 var budget: float = 0.0
 ## Each is {"minute": float, "units": {spawn ID: count}, "done": bool}.
 var waves: Array[Dictionary] = []

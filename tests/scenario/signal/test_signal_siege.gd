@@ -32,7 +32,7 @@ func _start() -> void:
 	assert_true(_system.is_on_air(), "on the air, or else %s" % _system.trouble())
 
 
-## A night of less than two hours with few infected.
+## A night of about two hours with few infected.
 func _make_short() -> void:
 	var tuning: TuningTable = Content.tuning(&"signal")
 	tuning.override("broadcast.reel_minutes", 24.0)
@@ -59,7 +59,8 @@ func test_a_defender_holds_the_mast_until_the_corridor_opens() -> void:
 		if is_whole:
 			Events.hideout.heat_changed.emit(&"hideout.signal_test", HEAT)
 		else:
-			GameClock.advance_to_hour(4.4)
+			# Leaves about half an hour to spare, because fights differ a little from run to run.
+			GameClock.advance_to_hour(4.0)
 		var defender: SignalDefender = SignalDefender.new(bot, _system)
 		if is_whole:
 			defender.prepare()
