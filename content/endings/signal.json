@@ -2,6 +2,7 @@
   "id": "ending.signal", "title_key": "ending.signal.title", "escaped": true,
   "slides": [
     {"text_key": "ending.signal.heard", "mood": "dark", "image": "sprite.story.mast_night"},
+    {"text_key": "ending.signal.siren", "mood": "dark", "when": [{"if": "flag", "flag": "signal.decoy"}], "image": "sprite.story.mast_night"},
     {"text_key": "ending.signal.wren", "mood": "dawn", "image": "sprite.story.radio_set", "when": [{"if": "flag", "flag": "main.wren_speaks"}]},
     {"text_key": "ending.signal.voice", "mood": "dark", "image": "sprite.story.radio_set", "when": [{"if": "flag", "flag": "main.wren_speaks", "not": true}]},
     {"text_key": "ending.signal.open", "mood": "dawn", "image": "sprite.story.buses"},

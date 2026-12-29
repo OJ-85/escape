@@ -1,0 +1,50 @@
+[
+  {
+    "id": "quest.heists.mark",
+    "title_key": "heists.mark.title",
+    "summary_key": "heists.mark.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "give_item", "item": "item.fuel", "count": 1},
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 10}
+    ],
+    "stages": [
+      {
+        "id": "drop",
+        "objectives": [
+          {
+            "id": "drop",
+            "type": "meet",
+            "text_key": "heists.mark.drop",
+            "at": "location.brennock.freight_tunnel",
+            "when": [{"if": "flag", "flag": "river.mark"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.heists.rescue",
+    "title_key": "heists.rescue.title",
+    "summary_key": "heists.rescue.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "give_item", "item": "item.respirator", "count": 1},
+      {"do": "give_item", "item": "item.respirator_filter", "count": 1}
+    ],
+    "stages": [
+      {
+        "id": "cabinet",
+        "objectives": [
+          {
+            "id": "cabinet",
+            "type": "meet",
+            "text_key": "heists.rescue.cabinet",
+            "at": "location.brennock.hospital",
+            "when": [{"if": "flag", "flag": "under.cabinet"}]
+          }
+        ]
+      }
+    ]
+  }
+]

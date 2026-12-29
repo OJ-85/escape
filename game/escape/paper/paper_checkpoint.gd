@@ -15,7 +15,9 @@ const NELL_HELD: StringName = &"paper.nell_held"
 ## Reyes has given the lieutenant something else to do.
 const SUITE: StringName = &"music.way_out"
 ## Reyes called the lieutenant away, or Strand did, after a letter from Sayre.
-const NO_LIEUTENANT: Array[StringName] = [&"main.reyes_looks_away", &"strand.sayre_turned"]
+const NO_LIEUTENANT: Array[StringName] = [
+	&"main.reyes_looks_away", &"strand.sayre_turned", PaperDisguise.TRANSFERRED
+]
 
 const MOTT: StringName = &"npc.paper.mott"
 const ILVES: StringName = &"npc.paper.ilves"

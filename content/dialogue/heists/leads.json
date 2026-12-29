@@ -1,0 +1,118 @@
+[
+  {
+    "id": "dialogue.heists.lead_satchel",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.lead.satchel_1", "narration": true},
+          {"text_key": "heists.lead.satchel_2", "narration": true},
+          {"text_key": "heists.lead.satchel_3", "narration": true}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.lead.satchel_take",
+            "to": "end",
+            "effects": [
+              {"do": "set_flag", "flag": "river.heard"},
+              {"do": "start_quest", "quest": "quest.heists.mark"},
+              {"do": "side_reveal", "location": "location.brennock.freight_tunnel"}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.heists.lead_drop",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.lead.drop_1", "narration": true},
+          {"text_key": "heists.lead.drop_2", "narration": true}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.lead.drop_take",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "river.mark"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.heists.lead_survey",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.lead.survey_1", "narration": true},
+          {"text_key": "heists.lead.survey_2", "narration": true},
+          {"text_key": "heists.lead.survey_3", "narration": true}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.lead.survey_take",
+            "to": "end",
+            "effects": [
+              {"do": "set_flag", "flag": "under.heard"},
+              {"do": "start_quest", "quest": "quest.heists.rescue"},
+              {"do": "side_reveal", "location": "location.brennock.hospital"}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.heists.lead_cabinet",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.lead.cabinet_1", "narration": true},
+          {"text_key": "heists.lead.cabinet_2", "narration": true}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.lead.cabinet_take",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "under.cabinet"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.heists.lead_log",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.lead.log_1", "narration": true},
+          {"text_key": "heists.lead.log_2", "narration": true},
+          {"text_key": "heists.lead.log_3", "narration": true}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.lead.log_take",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "air.heard"}]
+          }
+        ]
+      }
+    ]
+  }
+]

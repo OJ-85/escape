@@ -18,3 +18,29 @@ In the middle of every escape route the player takes something that somebody wan
 People of a wave with `"provoked": false` attack only if their side is against the player, so a disguise or a peace holds them back.
 
 A save in the middle goes on where it was. `heist` lists all heists, `heist <name>` begins one here, and `heist won` or `heist lost` ends it.
+
+# One choice per route
+
+Each route offers one choice in a conversation. It changes the last night and has its own picture in the ending.
+
+| Route | Choice | Flag | Good | Bad |
+| --- | --- | --- | --- | --- |
+| River | Ruiz pays the crew of the boom, for one, two or three suppressants as the days go by | `river.boom_paid` | any night will do, and nobody is awake at the boom | upriver the lights are on and there is no storm to hide in |
+| Air | leave the transponder of the drone running | `air.transponder` | drones do not notice the helicopter, and fewer come | the guns of the Line fire faster and closer |
+| Signal | Tran sets off a siren across town | `signal.decoy` | a smaller siege | troopers come for the mast with the second reel |
+| Under | run the old fan of the mine | `under.fan` | no bad air | the lamps last two thirds as long |
+| Paper | Amsel has Lieutenant Drost moved | `paper.drost_moved` | nobody at the gate knows the face | the blood tent watches hands, so a vial needs a calm entrance |
+
+The numbers are in the tuning of each route: `under.json` `fan`, `signal.json` `decoy`, `air.json` `flight.transponder`, `paper.json` `blood.warned_from`.
+
+# Early leads
+
+Side spots in `content/side/heists.json` put a way out on the board before the player has met anybody from the later regions.
+
+| Route | Lead | First step |
+| --- | --- | --- |
+| River | the satchel at the river bridge, Millrace | the marked box at the freight tunnel, Brennock: fuel, and the Ferrymen think better of the player |
+| Under | the surveyor's case at the water tower, Millrace | the mine rescue cabinet in the hospital, Brennock: a respirator and a filter |
+| Air | the crew's log in Meridian Tower, Brennock | the rotor blade on the roof above |
+| Signal | the main story of Millrace | the whole route is in Brennock |
+| Paper | Emmett Sayre, Brennock | Sayre's price |

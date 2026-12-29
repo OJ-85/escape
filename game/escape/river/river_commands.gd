@@ -1,7 +1,7 @@
 extends RefCounted
 ## Console command of the river.
 
-const USAGE: String = "river [night | trial | finish | wreck | blackout | storm]"
+const USAGE: String = "river [night | trial | finish | wreck | blackout | storm | paid]"
 
 
 func _init() -> void:
@@ -26,6 +26,9 @@ func _run(words: PackedStringArray) -> String:
 		"blackout":
 			QuestLog.current(Debug.get_tree()).set_flag(RiverRun.BLACKOUT)
 			return "The lights go out tonight"
+		"paid":
+			QuestLog.current(Debug.get_tree()).set_flag(RiverRun.PAID)
+			return "Nobody is awake at the boom"
 		"storm":
 			GameClock.set_time(
 				GameClock.day() + RiverStorms.days_until(GameClock.day()), GameClock.hour()
