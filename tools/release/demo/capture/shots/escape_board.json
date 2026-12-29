@@ -1,0 +1,19 @@
+{
+  "about": "The board where the way out is planned.",
+  "seed": 1,
+  "day": 4,
+  "hour": 18,
+  "place": "firehouse",
+  "player": [20, 11],
+  "commands": [
+    "quest finish act1.band",
+    "hideout claim",
+    "flag act1.signal_lead",
+    "route known signal",
+    "route choose signal"
+  ],
+  "enemies": [],
+  "steps": [{"do": "command", "line": "board"}, {"do": "wait", "seconds": 4}],
+  "seconds": 5,
+  "still": 3
+}

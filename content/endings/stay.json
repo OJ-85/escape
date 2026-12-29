@@ -1,6 +1,7 @@
 {
   "id": "ending.stay",
   "title_key": "ending.stay.title",
+  "remembered": true,
   "slides": [
     {"text_key": "ending.stay.full", "mood": "dark", "image": "sprite.story.skyline_dark"},
     {"text_key": "ending.stay.door", "mood": "dark", "image": "sprite.story.choir_hall"},

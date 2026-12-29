@@ -1,0 +1,34 @@
+{
+  "about": "The firehouse at nightfall from above. No display.",
+  "seed": 1,
+  "day": 5,
+  "hour": 22,
+  "place": "firehouse",
+  "player": [9, 14],
+  "display": false,
+  "commands": [
+    "hideout claim",
+    "hideout board",
+    "hideout fuel 20",
+    "hideout on",
+    "fit uv_lamp",
+    "senses off"
+  ],
+  "enemies": [
+    {"type": "husk", "at": [2, 24]},
+    {"type": "husk", "at": [5, 27]},
+    {"type": "husk", "at": [8, 25]},
+    {"type": "husk", "at": [11, 28]},
+    {"type": "husk", "at": [14, 26]},
+    {"type": "husk", "at": [17, 24]},
+    {"type": "husk", "at": [20, 27]},
+    {"type": "husk", "at": [23, 25]},
+    {"type": "husk", "at": [26, 28]}
+  ],
+  "camera": [
+    {"t": 0, "at": [17, 12], "zoom": 1.8},
+    {"t": 7, "at": [17, 17], "zoom": 1.1}
+  ],
+  "seconds": 7,
+  "still": 5
+}

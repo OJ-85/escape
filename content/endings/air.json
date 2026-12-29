@@ -25,6 +25,12 @@
       "image": "sprite.story.helicopter"
     },
     {
+      "text_key": "ending.air.carrier",
+      "mood": "dark",
+      "image": "sprite.story.helicopter",
+      "carrier": true
+    },
+    {
       "text_key": "ending.air.empty",
       "mood": "dark",
       "survivors_max": 1,
@@ -39,7 +45,7 @@
     {
       "text_key": "ending.air.down",
       "mood": "dawn",
-      "image": "sprite.story.helicopter"
+      "image": "sprite.story.field_road"
     }
   ]
 }

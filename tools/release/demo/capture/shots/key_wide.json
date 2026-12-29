@@ -1,0 +1,23 @@
+{
+  "about": "Picture for the store: one torch against the dead.",
+  "player": [14, 31],
+  "commands": ["equip item.torch", "equip item.fire_axe", "torch"],
+  "enemies": [
+    {"type": "husk", "at": [19.5, 30], "hunts": true},
+    {"type": "husk", "at": [20.6, 31.8], "hunts": true},
+    {"type": "husk", "at": [21.6, 30.4], "hunts": true},
+    {"type": "sprinter", "at": [18.8, 32.4], "hunts": true},
+    {"type": "husk", "at": [22.8, 31.4], "hunts": true},
+    {"type": "brute", "at": [23.6, 30.6], "hunts": true}
+  ],
+  "steps": [{"do": "aim_at", "at": [20, 31]}, {"do": "wait", "seconds": 3}],
+  "camera": [{"t": 0, "at": [18, 31], "zoom": 4.2}],
+  "seconds": 2,
+  "still": 0.5,
+  "seed": 1,
+  "day": 3,
+  "hour": 22.4,
+  "place": "church",
+  "weather": [0.15, 0.8],
+  "display": false
+}

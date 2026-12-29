@@ -22,6 +22,7 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 - **A setting:** define it in `content/settings/<feature>.json` and it appears on the page of its category. A range is shown as a percentage. The options of a choice need the text keys `<name_key>.<option>`.
 - **A screen:** extend `UiScreen`, fill `content` in `_build()`, set `screen_id`, and open it with `push`. Everything focusable works with a gamepad, a keyboard and a mouse. Check it with a scenario that sends real gamepad events, like `tests/scenario/ui/test_ui_menus.gd`.
 - **A pause tab:** use the `pause_tabs` slot. Give the page something that can take the focus.
+- **An entry of the main menu:** use the `main_menu` slot with a `UiScreen` and `params.title_key`. With `is_available()` it can stay hidden until there is something to show.
 - **A display widget:** use the `hud` slot. Free space: the status tag is bottom left, the hotbar bottom centre with subtitles above it, and notifications top right.
 - **A button prompt:** `UiPrompt.create(&"interact", &"my.text")`, or `UiGlyph.create(&"interact")` for the symbol alone. Both follow the device and the player's bindings.
 - **Notifications and subtitles:** emit `Events.ui.toast_requested` or `subtitle_requested`. The same notification again counts up.

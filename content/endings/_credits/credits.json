@@ -1,0 +1,15 @@
+{
+  "sections": [
+    {"title_key": "credits.by", "names": ["[Studio name]"]},
+    {"title_key": "credits.direction", "names": ["[Your name]"]},
+    {"title_key": "credits.thanks", "names": ["[Names of playtesters]", "[Names of friends and family]"]},
+    {"title_key": "credits.help", "names": ["Claude, by Anthropic"], "note_key": "credits.help_note"},
+    {"title_key": "credits.engine", "names": ["Godot Engine"], "note_key": "credits.engine_note"},
+    {"title_key": "credits.fonts", "names": ["Barlow and Barlow Condensed", "Patrick Hand"], "note_key": "credits.fonts_note"}
+  ],
+  "closing_key": "credits.closing",
+  "licences": [
+    {"name": "Barlow and Barlow Condensed", "author": "The Barlow Project Authors", "file": "barlow.txt"},
+    {"name": "Patrick Hand", "author": "Patrick Wagesreiter", "file": "patrick_hand.txt"}
+  ]
+}
