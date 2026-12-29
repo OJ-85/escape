@@ -1,0 +1,20 @@
+{
+  "explore": {
+    "check_seconds": 0.4,
+    "street_m": 14,
+    "roof_m": 32,
+    "below_m": 3
+  },
+  "view": {
+    "zoom_start": 6.5,
+    "zoom_max": 20,
+    "zoom_step": 1.25,
+    "pan_pixels_per_second": 900,
+    "drag_pixels": 6
+  },
+  "notes": {
+    "most": 60,
+    "most_letters": 28,
+    "reach_pixels": 26
+  }
+}
