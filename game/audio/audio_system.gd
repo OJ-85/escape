@@ -38,6 +38,7 @@ func _ready() -> void:
 	add_child(_ears)
 	music.name = "Music"
 	add_child(music)
+	AudioLateMusic.begin(music)
 	ambience.name = "Ambience"
 	add_child(ambience)
 	add_child(AudioCues.new())

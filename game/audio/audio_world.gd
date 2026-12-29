@@ -11,6 +11,10 @@ const DEN: StringName = &"sfx.ambience.den"
 const HEART: StringName = &"sfx.player.heartbeat_loop"
 const INTERIOR: StringName = &"sfx.ambience.interior"
 const SEWER: StringName = &"sfx.ambience.sewer"
+const MINE: StringName = &"sfx.ambience.mine"
+const ROOFTOP: StringName = &"sfx.ambience.rooftop"
+const RAIN_ROOF: StringName = &"sfx.ambience.rain_roof"
+const BED_PREFIX: String = "sfx.ambience."
 const GROUP: StringName = &"audio_world"
 const SUITE_PREFIX: String = "music."
 const DEFAULT_SUITE: StringName = &"music.millrace"
@@ -28,6 +32,7 @@ var _boss: int = 0
 var _boss_suite: StringName = &""
 ## What a set piece asked for with hold_music. Empty most of the time.
 var _held_suite: StringName = &""
+var _region_bed: StringName = &""
 var _held_layers: Dictionary[StringName, float] = {}
 
 
@@ -52,6 +57,7 @@ func _ready() -> void:
 	Events.hideout.siege_ended.connect(_on_siege.bind(false))
 	_audio().set_music_suite(suite())
 	add_child(AudioCalls.new())
+	add_child(AudioIdle.new())
 
 
 func _exit_tree() -> void:
@@ -83,6 +89,16 @@ func is_hunted() -> bool:
 	return not _hunters.is_empty()
 
 
+func hunts(who: Node) -> bool:
+	return _hunters.has(who.get_instance_id())
+
+
+## The name of the open region without its domain, such as &"stacks". Empty elsewhere.
+static func region() -> StringName:
+	var regions: RegionService = RegionService.current()
+	return StringName(String(regions.region_id).get_slice(".", 1)) if regions != null else &""
+
+
 ## Gives the music to a set piece, such as the run for a way out, until let_go_music. Layers that
 ## are not named are silent. Call it again to change the layers.
 func hold_music(suite_id: StringName, layers: Dictionary[StringName, float]) -> void:
@@ -105,18 +121,21 @@ func suite() -> StringName:
 		return _boss_suite
 	if _is_in_den():
 		return DEN_SUITE
-	var regions: RegionService = RegionService.current()
-	var own: StringName = _suite_of(regions.region_id if regions != null else &"")
+	var own: StringName = _suite_of(region())
 	return own if own != &"" else DEFAULT_SUITE
 
 
-## The suite named like a region or an enemy, or &"" when there is none.
+## The suite with the name of a region or an enemy, or &"" when there is none.
 static func _suite_of(id: StringName) -> StringName:
-	var wanted: String = SUITE_PREFIX + String(id).get_slice(".", 1)
+	var wanted: String = SUITE_PREFIX + id
 	for layer: StringName in AudioMusic.LAYERS:
 		if Assets.has(StringName("%s.%s" % [wanted, layer])):
 			return StringName(wanted)
 	return &""
+
+
+static func _short(id: StringName) -> StringName:
+	return StringName(String(id).get_slice(".", 1))
 
 
 func _is_in_den() -> bool:
@@ -139,12 +158,28 @@ func _choose_beds() -> void:
 	beds.set_bed(DAWN, outside if GameClock.phase() == &"dawn" else 0.0)
 	beds.set_bed(DAY, outside if GameClock.phase() == &"day" else 0.0)
 	var lighting: LightingSystem = LightingSystem.current(get_tree())
-	beds.set_bed(RAIN, outside * lighting.rain if lighting != null else 0.0)
+	var rain: float = lighting.rain if lighting != null else 0.0
+	beds.set_bed(RAIN, outside * rain)
+	beds.set_bed(RAIN_ROOF, rain if space == &"interior" else 0.0)
+	_choose_region_bed(outside)
+	var is_high: bool = ears != null and LevelBody.level_of(ears) == Layers.Level.ROOF
+	beds.set_bed(ROOFTOP, outside if is_high and space == &"" else 0.0)
 	beds.set_bed(INTERIOR, 1.0 if space == &"interior" else 0.0)
 	var in_den: bool = _is_in_den()
 	beds.set_bed(DEN, 1.0 if in_den else 0.0)
 	beds.set_bed(SEWER, 1.0 if space == &"sewer" and not in_den else 0.0)
+	beds.set_bed(MINE, 1.0 if space == &"mine" and not in_den else 0.0)
 	beds.set_bed(HEART, _heart(ears))
+
+
+## A region has a bed of its own when there is one with its name.
+func _choose_region_bed(amount: float) -> void:
+	var bed: StringName = StringName(BED_PREFIX + region()) if region() != &"" else &""
+	if bed != _region_bed and _region_bed != &"":
+		_audio().ambience.set_bed(_region_bed, 0.0)
+	_region_bed = bed if Assets.has(bed) else &""
+	if _region_bed != &"":
+		_audio().ambience.set_bed(_region_bed, amount)
 
 
 ## How loud the player's own heart is: only when little health is left.
@@ -191,9 +226,9 @@ func _follow_boss() -> void:
 		return
 	for id: int in _hunters:
 		var def: EnemyDef = instance_from_id(id).get(&"def") as EnemyDef
-		if def != null and def.has_tag(&"boss") and _suite_of(def.id) != &"":
+		if def != null and def.has_tag(&"boss") and _suite_of(_short(def.id)) != &"":
 			_boss = id
-			_boss_suite = _suite_of(def.id)
+			_boss_suite = _suite_of(_short(def.id))
 			return
 
 

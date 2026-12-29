@@ -35,6 +35,7 @@
     "attack_windup_s": 0.5,
     "attack_recover_s": 0.8,
     "poise": 40,
+    "sound_call": "sfx.infected.drift_call",
     "sound_notice": "sfx.infected.drift_notice",
     "sound_attack": "sfx.infected.drift_attack",
     "sound_hurt": "sfx.infected.drift_hurt",

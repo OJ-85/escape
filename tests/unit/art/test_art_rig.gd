@@ -122,3 +122,16 @@ func test_unknown_animation_is_reported() -> void:
 	var rig: ArtRig = _rig("husk")
 	rig.play(&"dance")
 	assert_push_error("dance")
+
+
+func test_other_clothes_come_off_again() -> void:
+	var rig: ArtRig = _rig("player")
+	var torso: Sprite2D = rig.socket(&"torso") as Sprite2D
+	var pack: Sprite2D = rig.socket(&"pack") as Sprite2D
+	var own: Texture2D = torso.texture
+	rig.wear(&"survivor")
+	assert_ne(torso.texture, own)
+	assert_false(pack.visible, "this look has no pack")
+	rig.take_off()
+	assert_eq(torso.texture, own)
+	assert_true(pack.visible)

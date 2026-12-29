@@ -54,7 +54,10 @@ const CONFIG = $GODOT_CONFIG;
 const FILES = {};
 const $ = (id) => document.getElementById(id);
 const isTouch = matchMedia('(pointer: coarse)').matches;
-const size = Object.values(CONFIG.fileSizes).reduce((a, b) => a + b, 0);
+// The music follows when the game runs, so nobody waits for it.
+const MUSIC = 'music.pck';
+const first = Object.entries(FILES).filter(([name]) => name !== MUSIC).map(([, file]) => file);
+const size = first.reduce((sum, file) => sum + file.size, 0);
 
 function fail(error) {
 	console.error(error);
@@ -119,15 +122,38 @@ async function start() {
 	const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
 	if (missing.length) throw new Error('this browser lacks ' + missing.join(', '));
 	if (isTouch) CONFIG.args = CONFIG.args.concat('--', '--touch');
-	await new Engine(CONFIG).startGame();
+	const engine = new Engine(CONFIG);
+	await engine.startGame();
 	$('start').remove();
 	if (isTouch) {
 		$('touch').hidden = $('turn').hidden = false;
 	}
 	$('canvas').focus();
+	addMusic(engine).catch((error) => console.warn('Playing without music:', error));
+}
+// game/audio/audio_late_music.gd takes it from here.
+async function addMusic(engine) {
+	let music = null;
+	for (let tries = 1; !music; tries++) {
+		try {
+			// Unpacked by the browser itself, because the game keeps this thread busy.
+			const parts = await Promise.all(FILES[MUSIC].parts.map((part) => fetch(part).then((response) => {
+				if (!response.ok) throw new Error(`${part}: ${response.status}`);
+				return response.blob();
+			})));
+			const whole = new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+			music = await new Response(whole).arrayBuffer();
+		} catch (error) {
+			if (tries === 4) throw error;
+			await new Promise((done) => setTimeout(done, tries * 5000));
+		}
+	}
+	engine.copyToFS('/tmp/' + MUSIC, music);
+	window.escapeMusicHere = true;
+	window.escapeMusicArrived?.();
 }
 $('hint').textContent = isTouch
-	? `Left thumb moves, right thumb aims, and a tap strikes there. Best with sound. About ${Math.round(Object.values(FILES).reduce((sum, file) => sum + file.packed, 0) / 1e6)} MB to load.`
+	? `Left thumb moves, right thumb aims, and a tap strikes there. Best with sound. About ${Math.round(first.reduce((sum, file) => sum + file.packed, 0) / 1e6)} MB to load.`
 	: 'WASD and mouse, or a gamepad. Best with sound. Your progress is kept in this browser.';
 $('play').addEventListener('click', () => {
 	if (isTouch) enterFullscreen();

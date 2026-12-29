@@ -1,0 +1,15 @@
+[
+  {
+    "id": "item.contractor_uniform",
+    "name_key": "paper.item.uniform.name",
+    "desc_key": "paper.item.uniform.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "tags": [
+      "disguise"
+    ],
+    "stack_max": 1,
+    "value": 40,
+    "equip_slot": "body"
+  }
+]

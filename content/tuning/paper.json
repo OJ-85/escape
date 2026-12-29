@@ -1,0 +1,33 @@
+{
+  "watch": {
+    "check_seconds": 0.1,
+    "least_attention": 0.35,
+    "decay_per_s": 0.09,
+    "seen_linger_s": 1.5,
+    "gunshot_m": 45
+  },
+  "blown": {
+    "seconds": 45,
+    "call_m": 25
+  },
+  "conduct": {
+    "weapon": 0.4,
+    "sprint": 0.3,
+    "sneak": 0.22,
+    "face": 0.45,
+    "line": 0.16,
+    "trespass": 0.07,
+    "veins": 0.1,
+    "close": 0.05
+  },
+  "close_m": 1.6,
+  "veins": {
+    "load": 50,
+    "within_m": 5
+  },
+  "blood": {
+    "clean_below": 20,
+    "eyes_from": 75,
+    "watched_from": 0.6
+  }
+}

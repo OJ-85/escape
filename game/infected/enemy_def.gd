@@ -52,6 +52,8 @@ var sound_attack: StringName = &""
 var sound_hurt: StringName = &""
 var sound_death: StringName = &""
 var sound_step: StringName = &""
+## Heard now and then while it suspects nothing.
+var sound_call: StringName = &""
 ## Distance between two steps.
 var step_m: float = 0.8
 

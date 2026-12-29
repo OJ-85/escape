@@ -21,6 +21,7 @@
     "hearing_threshold": 0.05,
     "poise": 65,
     "stagger_seconds": 0.6,
+    "sound_call": "sfx.humans.trooper_call",
     "sound_notice": "sfx.humans.trooper_notice",
     "sound_attack": "sfx.humans.trooper_attack",
     "sound_hurt": "sfx.humans.trooper_hurt",

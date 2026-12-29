@@ -15,12 +15,39 @@
   "cues": {
     "hurt_minimum": 3,
     "heart_below": 0.3,
-    "used": {"item.water_bottle": "sfx.items.drink", "item.energy_drink": "sfx.items.drink"}
+    "used": {
+      "item.water_bottle": "sfx.items.drink",
+      "item.energy_drink": "sfx.items.drink",
+      "item.pine_tea": "sfx.items.drink",
+      "item.moonshine": "sfx.items.flask",
+      "item.bloom_extract": "sfx.items.flask",
+      "item.canned_food": "sfx.items.can",
+      "item.bandage": "sfx.items.bandage",
+      "item.splint": "sfx.items.splint",
+      "item.first_aid_kit": "sfx.items.kit",
+      "item.trauma_kit": "sfx.items.kit",
+      "item.painkillers": "sfx.items.pills",
+      "item.caffeine_pills": "sfx.items.pills",
+      "item.prophylactic": "sfx.items.pills",
+      "item.suppressant": "sfx.items.injector",
+      "item.adrenaline_shot": "sfx.items.injector",
+      "item.clotting_powder": "sfx.items.powder",
+      "item.respirator_filter": "sfx.items.filter",
+      "item.blueprint_bladesmith": "sfx.items.paper",
+      "item.blueprint_heavy_tools": "sfx.items.paper",
+      "item.blueprint_gunsmith": "sfx.items.paper",
+      "item.blueprint_field_medicine": "sfx.items.paper",
+      "item.blueprint_armour": "sfx.items.paper"
+    },
+    "heavy_stagger": 50,
+    "quick_seconds": 0.11
   },
   "surfaces": {
     "wood": ["floor_wood", "floor_gym", "wall_wood"],
     "gravel": ["gravel", "ballast", "roof"],
-    "grass": ["grass", "growth", "forest", "dirt", "floor_carpet", "floor_carpet_green"],
+    "grass": ["grass", "growth", "forest", "dirt"],
+    "carpet": ["floor_carpet", "floor_carpet_green"],
+    "ash": ["scorched"],
     "metal": ["floor_grate", "roof_metal"],
     "tile": ["floor_lino", "floor_school", "floor_clinic"],
     "wet": ["mud", "tunnel"]
@@ -43,7 +70,31 @@
         "sfx.world.distant_owl": 3, "sfx.world.distant_scream": 2, "sfx.world.distant_dog": 2,
         "sfx.world.distant_metal": 2, "sfx.world.distant_shots": 1, "sfx.world.creak": 1
       }
+    },
+    "by_region": {
+      "millrace": {"sfx.millrace.far_mill": 2, "sfx.millrace.far_shutter": 2},
+      "brennock": {
+        "sfx.brennock.far_alarm": 3, "sfx.brennock.far_subway": 2, "sfx.brennock.far_glass": 3,
+        "sfx.brennock.far_shouts": 2, "sfx.brennock.far_sheet": 2
+      },
+      "stacks": {
+        "sfx.stacks.far_ship": 3, "sfx.stacks.far_gulls": 3, "sfx.stacks.far_buoy": 2,
+        "sfx.stacks.far_steam": 2, "sfx.stacks.far_hull": 2, "sfx.stacks.far_hammer": 2
+      },
+      "coldwater": {
+        "sfx.coldwater.far_hymn": 3, "sfx.coldwater.far_coyote": 2, "sfx.coldwater.far_pump": 2,
+        "sfx.coldwater.far_cowbell": 2, "sfx.coldwater.far_chapel": 2, "sfx.coldwater.far_chant": 1
+      },
+      "buffer": {
+        "sfx.buffer.far_shelling": 3, "sfx.buffer.far_speaker": 3, "sfx.buffer.far_jets": 2,
+        "sfx.buffer.far_convoy": 2, "sfx.buffer.far_mine": 2, "sfx.buffer.far_siren": 1
+      }
     }
+  },
+  "idle": {
+    "from_seconds": 5,
+    "to_seconds": 14,
+    "reach_m": 20
   },
   "ambience": {
     "fade_seconds": 2.5,
