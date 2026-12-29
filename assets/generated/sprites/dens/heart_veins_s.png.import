@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dv7ekvvo8kbi5"
-path="res://.godot/imported/lamp.svg-cb4247effa4cd7fe9dd7793866c469cb.ctex"
+uid="uid://djoaog2lgyesf"
+path="res://.godot/imported/heart_veins_s.png-e4bc7ccbedb8f15fe9f299c13664602d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/generated/dens/lamp.svg"
-dest_files=["res://.godot/imported/lamp.svg-cb4247effa4cd7fe9dd7793866c469cb.ctex"]
+source_file="res://assets/generated/sprites/dens/heart_veins_s.png"
+dest_files=["res://.godot/imported/heart_veins_s.png-e4bc7ccbedb8f15fe9f299c13664602d.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false
