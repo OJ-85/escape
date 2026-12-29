@@ -1,0 +1,1079 @@
+[
+ {
+  "id": "dialogue.brennock.job_shelf",
+  "npc": "npc.brennock.novak",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_shelf",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_shelf.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_shelf.ask_1"
+     },
+     {
+      "text_key": "brennock.job_shelf.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job_shelf.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_shelf"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_shelf.no",
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_shelf_done",
+  "npc": "npc.brennock.novak",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_shelf",
+    "stage": "do"
+   },
+   {
+    "if": "item",
+    "item": "item.canned_food",
+    "count": 6
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_shelf.done_1"
+     },
+     {
+      "text_key": "brennock.job_shelf.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_hotel",
+  "npc": "npc.brennock.novak",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_hotel",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_hotel.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_hotel.ask_1"
+     },
+     {
+      "text_key": "brennock.job_hotel.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job.already",
+      "to": "done",
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.hotel"
+       }
+      ],
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_hotel"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_hotel.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_hotel"
+       }
+      ],
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.hotel",
+        "not": true
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_hotel.no",
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "done",
+    "lines": [
+     {
+      "text_key": "brennock.job_hotel.done_1"
+     },
+     {
+      "text_key": "brennock.job_hotel.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_hotel_done",
+  "npc": "npc.brennock.novak",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_hotel",
+    "stage": "tell"
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_hotel.done_1"
+     },
+     {
+      "text_key": "brennock.job_hotel.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_ledger",
+  "npc": "npc.brennock.novak",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_ledger",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_ledger.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_ledger.ask_1"
+     },
+     {
+      "text_key": "brennock.job_ledger.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job_ledger.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_ledger"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_ledger.no",
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_ledger_done",
+  "npc": "npc.brennock.novak",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_ledger",
+    "stage": "tell"
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_ledger.done_1"
+     },
+     {
+      "text_key": "brennock.job_ledger.done_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job_ledger.burn",
+      "to": "burn",
+      "effects": [
+       {
+        "do": "set_flag",
+        "flag": "brennock.ledger_burned"
+       },
+       {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 4
+       },
+       {
+        "do": "give_item",
+        "item": "item.pistol_rounds",
+        "count": 12
+       },
+       {
+        "do": "give_item",
+        "item": "item.electronics",
+        "count": 4
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_ledger.read",
+      "to": "read",
+      "effects": [
+       {
+        "do": "set_flag",
+        "flag": "brennock.ledger_read"
+       },
+       {
+        "do": "reputation",
+        "faction": "faction.holdouts",
+        "amount": 14
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "burn",
+    "lines": [
+     {
+      "text_key": "brennock.job_ledger.burn_1"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "read",
+    "lines": [
+     {
+      "text_key": "brennock.job_ledger.read_1"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_morgue",
+  "npc": "npc.brennock.raman",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_morgue",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_morgue.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_morgue.ask_1"
+     },
+     {
+      "text_key": "brennock.job_morgue.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job.already",
+      "to": "done",
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.hospital"
+       }
+      ],
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_morgue"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_morgue.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_morgue"
+       }
+      ],
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.hospital",
+        "not": true
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_morgue.no",
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "done",
+    "lines": [
+     {
+      "text_key": "brennock.job_morgue.done_1"
+     },
+     {
+      "text_key": "brennock.job_morgue.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_morgue_done",
+  "npc": "npc.brennock.raman",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_morgue",
+    "stage": "tell"
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_morgue.done_1"
+     },
+     {
+      "text_key": "brennock.job_morgue.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_records",
+  "npc": "npc.brennock.raman",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_records",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_records.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_records.ask_1"
+     },
+     {
+      "text_key": "brennock.job_records.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job_records.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_records"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_records.no",
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_records_done",
+  "npc": "npc.brennock.raman",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_records",
+    "stage": "tell"
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_records.done_1"
+     },
+     {
+      "text_key": "brennock.job_records.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_dressings",
+  "npc": "npc.brennock.raman",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_dressings",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_dressings.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_dressings.ask_1"
+     },
+     {
+      "text_key": "brennock.job_dressings.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job_dressings.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_dressings"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_dressings.no",
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_dressings_done",
+  "npc": "npc.brennock.raman",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_dressings",
+    "stage": "do"
+   },
+   {
+    "if": "item",
+    "item": "item.bandage",
+    "count": 4
+   },
+   {
+    "if": "item",
+    "item": "item.splint",
+    "count": 1
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_dressings.done_1"
+     },
+     {
+      "text_key": "brennock.job_dressings.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_parts",
+  "npc": "npc.brennock.pike",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_parts",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_parts.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_parts.ask_1"
+     },
+     {
+      "text_key": "brennock.job_parts.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job_parts.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_parts"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_parts.no",
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_parts_done",
+  "npc": "npc.brennock.pike",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_parts",
+    "stage": "do"
+   },
+   {
+    "if": "item",
+    "item": "item.scrap",
+    "count": 10
+   },
+   {
+    "if": "item",
+    "item": "item.electronics",
+    "count": 4
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_parts.done_1"
+     },
+     {
+      "text_key": "brennock.job_parts.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_platforms",
+  "npc": "npc.brennock.pike",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_platforms",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_platforms.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_platforms.ask_1"
+     },
+     {
+      "text_key": "brennock.job_platforms.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job.already",
+      "to": "done",
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.subway"
+       }
+      ],
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_platforms"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_platforms.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_platforms"
+       }
+      ],
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.subway",
+        "not": true
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_platforms.no",
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "done",
+    "lines": [
+     {
+      "text_key": "brennock.job_platforms.done_1"
+     },
+     {
+      "text_key": "brennock.job_platforms.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_platforms_done",
+  "npc": "npc.brennock.pike",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_platforms",
+    "stage": "tell"
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_platforms.done_1"
+     },
+     {
+      "text_key": "brennock.job_platforms.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_marks",
+  "npc": "npc.brennock.alvarado",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_marks",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_marks.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_marks.ask_1"
+     },
+     {
+      "text_key": "brennock.job_marks.ask_2"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job_marks.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_marks"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_marks.no",
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_marks_done",
+  "npc": "npc.brennock.alvarado",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_marks",
+    "stage": "tell"
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_marks.done_1"
+     },
+     {
+      "text_key": "brennock.job_marks.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_roost",
+  "npc": "npc.brennock.alvarado",
+  "mode": "topic",
+  "when": [
+   {
+    "if": "quest",
+    "quest": "quest.brennock.job_roost",
+    "state": "available"
+   }
+  ],
+  "priority": 10,
+  "topic_key": "brennock.job_roost.topic",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_roost.ask_1"
+     },
+     {
+      "text_key": "brennock.job_roost.ask_2"
+     },
+     {
+      "text_key": "brennock.job_roost.ask_3"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.job.already",
+      "to": "done",
+      "when": [
+       {
+        "if": "flag",
+        "flag": "brennock.roost_cleared"
+       }
+      ],
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_roost"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_roost.yes",
+      "to": "end",
+      "effects": [
+       {
+        "do": "start_quest",
+        "quest": "quest.brennock.job_roost"
+       }
+      ],
+      "when": [
+       {
+        "if": "flag",
+        "flag": "brennock.roost_cleared",
+        "not": true
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.job_roost.no",
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "done",
+    "lines": [
+     {
+      "text_key": "brennock.job_roost.done_1"
+     },
+     {
+      "text_key": "brennock.job_roost.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.job_roost_done",
+  "npc": "npc.brennock.alvarado",
+  "when": [
+   {
+    "if": "stage",
+    "quest": "quest.brennock.job_roost",
+    "stage": "tell"
+   }
+  ],
+  "priority": 15,
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "a",
+    "lines": [
+     {
+      "text_key": "brennock.job_roost.done_1"
+     },
+     {
+      "text_key": "brennock.job_roost.done_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "end"
+     }
+    ]
+   }
+  ]
+ }
+]

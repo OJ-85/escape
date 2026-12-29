@@ -95,6 +95,8 @@ $ link to=roof kind=pipe
 Δ prop asset=sprite.world.air_conditioner physics=low
 Ε link to=roof kind=zipline line=wing
 Ζ anchor line=wing
+Η marker id=brennock.hospital.records use=brennock.use.records hold=1
+Θ marker id=brennock.mark.hospital use=brennock.use.mark hold=2
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -128,7 +130,7 @@ aaa#cccccccccccc#333333333336#333333333333#aaaaaaa#NNNNNNNNNNNNNNNNNNN#ccccccccc
 aaa#ccknkccknkcc+3333v*33333:#333333333336#aaaaaaa#NNNNNNNNNNNNNNNNNNN+cccccccccccccccccc#aaa
 aaa=cccccccocccc#;3673333673T#63693336933<=aaaaaaa=NNNNNNNNN>NNNNNNNNN#ccknkccknkccknkccc=aaa
 aaa#cccoqccccccc#333333333333#(33333333336#aaCaaaa+NNNrNNN)NNNNNNNNNNN#ccUrcccccccccccccc#aaa
-aaa#ccknkccknkcc#333333333333#633333333333#aa[aaaa#NNNNNNNNNNNNNNNNNNN#ccccccccccrcccccci#aaa
+aaa#ccknkccknkcc#333333333333#63333333Η333#aa[aaaa#NNNNNNNNNNNNNNNNNNN#ccccccccccrcccccci#aaa
 aaa#jccccccccccc#333333333333#333333333333#aaCaaaa#NNNNNNNNNNNNNNNNXNN#ccknkccknkccknkccc#aaa
 aaa=cccccocccccc#336733336733+336933369333=aaaaaaa=NNNNNN]NNNNNNNNNNNQ#ccccccccccoccccccc=aaa
 aaa#ccknkccknkcc#3333]33333r3#333333333333#aaaaaaa#NNNNNNNNNNNNNNNNNN{#cccccccccocccccccc#aaa
@@ -159,7 +161,7 @@ aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 ,,,_......................................_,,,,,,,_........................-............._,,,
 ,,,_......................................_,,,,,,,_......................................_,,,
 ,,,_......................................_,,,,,,,_......................................_,,,
-,,,_......................................_,,,,,,,_............Α........................._,,,
+,,,_..........................Θ..........._,,,,,,,_............Α........................._,,,
 ,,,_......................................_,,,,,,,_......................................_,,,
 ,,,_......................................_,,,,,,,_......ΒΓΒ..................Δ.........._,,,
 ,,,_......................................_,,,,,,,_...................................-.._,,,

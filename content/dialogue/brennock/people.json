@@ -1,0 +1,484 @@
+[
+ {
+  "id": "dialogue.brennock.novak",
+  "npc": "npc.brennock.novak",
+  "start": [
+   {
+    "when": [
+     {
+      "if": "flag",
+      "flag": "brennock.novak.met"
+     }
+    ],
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "first",
+    "effects": [
+     {
+      "do": "set_flag",
+      "flag": "brennock.novak.met"
+     }
+    ],
+    "lines": [
+     {
+      "text_key": "brennock.novak.look",
+      "narration": true
+     },
+     {
+      "text_key": "brennock.novak.first_1"
+     },
+     {
+      "text_key": "brennock.novak.first_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "hub",
+    "topics": true,
+    "lines": [
+     {
+      "text_key": "brennock.novak.sick",
+      "when": [
+       {
+        "if": "can_trade",
+        "trader": "trader.brennock.novak",
+        "not": true
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.novak.hub",
+      "when": [
+       {
+        "if": "can_trade",
+        "trader": "trader.brennock.novak"
+       }
+      ]
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.novak.trade",
+      "to": "end",
+      "when": [
+       {
+        "if": "can_trade",
+        "trader": "trader.brennock.novak"
+       }
+      ],
+      "effects": [
+       {
+        "do": "trade",
+        "trader": "trader.brennock.novak"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.novak.ask_1",
+      "to": "ask_1"
+     },
+     {
+      "text_key": "brennock.novak.ask_2",
+      "to": "ask_2"
+     },
+     {
+      "text_key": "brennock.novak.ask_burned",
+      "to": "burned",
+      "when": [
+       {
+        "if": "flag",
+        "flag": "brennock.ledger_burned"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.novak.ask_read",
+      "to": "read",
+      "when": [
+       {
+        "if": "flag",
+        "flag": "brennock.ledger_read"
+       }
+      ]
+     },
+     {
+      "text_key": "brennock.novak.bye",
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "ask_1",
+    "lines": [
+     {
+      "text_key": "brennock.novak.ask_1_1"
+     },
+     {
+      "text_key": "brennock.novak.ask_1_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "ask_2",
+    "lines": [
+     {
+      "text_key": "brennock.novak.ask_2_1"
+     },
+     {
+      "text_key": "brennock.novak.ask_2_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "burned",
+    "lines": [
+     {
+      "text_key": "brennock.novak.ledger_burned"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "read",
+    "lines": [
+     {
+      "text_key": "brennock.novak.ledger_read"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.raman",
+  "npc": "npc.brennock.raman",
+  "start": [
+   {
+    "when": [
+     {
+      "if": "flag",
+      "flag": "brennock.raman.met"
+     }
+    ],
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "first",
+    "effects": [
+     {
+      "do": "set_flag",
+      "flag": "brennock.raman.met"
+     }
+    ],
+    "lines": [
+     {
+      "text_key": "brennock.raman.look",
+      "narration": true
+     },
+     {
+      "text_key": "brennock.raman.first_1"
+     },
+     {
+      "text_key": "brennock.raman.first_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "hub",
+    "topics": true,
+    "lines": [
+     {
+      "text_key": "brennock.raman.hub"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.raman.ask_1",
+      "to": "ask_1"
+     },
+     {
+      "text_key": "brennock.raman.ask_2",
+      "to": "ask_2"
+     },
+     {
+      "text_key": "brennock.raman.bye",
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "ask_1",
+    "lines": [
+     {
+      "text_key": "brennock.raman.ask_1_1"
+     },
+     {
+      "text_key": "brennock.raman.ask_1_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "ask_2",
+    "lines": [
+     {
+      "text_key": "brennock.raman.ask_2_1"
+     },
+     {
+      "text_key": "brennock.raman.ask_2_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.pike",
+  "npc": "npc.brennock.pike",
+  "start": [
+   {
+    "when": [
+     {
+      "if": "flag",
+      "flag": "brennock.pike.met"
+     }
+    ],
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "first",
+    "effects": [
+     {
+      "do": "set_flag",
+      "flag": "brennock.pike.met"
+     }
+    ],
+    "lines": [
+     {
+      "text_key": "brennock.pike.look",
+      "narration": true
+     },
+     {
+      "text_key": "brennock.pike.first_1"
+     },
+     {
+      "text_key": "brennock.pike.first_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "hub",
+    "topics": true,
+    "lines": [
+     {
+      "text_key": "brennock.pike.hub"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.pike.ask_1",
+      "to": "ask_1"
+     },
+     {
+      "text_key": "brennock.pike.ask_2",
+      "to": "ask_2"
+     },
+     {
+      "text_key": "brennock.pike.bye",
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "ask_1",
+    "lines": [
+     {
+      "text_key": "brennock.pike.ask_1_1"
+     },
+     {
+      "text_key": "brennock.pike.ask_1_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "ask_2",
+    "lines": [
+     {
+      "text_key": "brennock.pike.ask_2_1"
+     },
+     {
+      "text_key": "brennock.pike.ask_2_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dialogue.brennock.alvarado",
+  "npc": "npc.brennock.alvarado",
+  "start": [
+   {
+    "when": [
+     {
+      "if": "flag",
+      "flag": "brennock.alvarado.met"
+     }
+    ],
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": [
+   {
+    "id": "first",
+    "effects": [
+     {
+      "do": "set_flag",
+      "flag": "brennock.alvarado.met"
+     }
+    ],
+    "lines": [
+     {
+      "text_key": "brennock.alvarado.look",
+      "narration": true
+     },
+     {
+      "text_key": "brennock.alvarado.first_1"
+     },
+     {
+      "text_key": "brennock.alvarado.first_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "hub",
+    "topics": true,
+    "lines": [
+     {
+      "text_key": "brennock.alvarado.hub"
+     }
+    ],
+    "choices": [
+     {
+      "text_key": "brennock.alvarado.ask_1",
+      "to": "ask_1"
+     },
+     {
+      "text_key": "brennock.alvarado.ask_2",
+      "to": "ask_2"
+     },
+     {
+      "text_key": "brennock.alvarado.bye",
+      "to": "end"
+     }
+    ]
+   },
+   {
+    "id": "ask_1",
+    "lines": [
+     {
+      "text_key": "brennock.alvarado.ask_1_1"
+     },
+     {
+      "text_key": "brennock.alvarado.ask_1_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "ask_2",
+    "lines": [
+     {
+      "text_key": "brennock.alvarado.ask_2_1"
+     },
+     {
+      "text_key": "brennock.alvarado.ask_2_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   }
+  ]
+ }
+]

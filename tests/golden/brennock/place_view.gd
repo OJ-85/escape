@@ -1,6 +1,7 @@
 extends Node
 ## Looks down on one place of Brennock. `params` give the "place" or "den", the "level", the "hour",
 ## the "zoom" and "at": the cell in the middle of the picture. Left out, the place fills it.
+## "lit" switches on the floodlight of that circuit in the Roost.
 
 const SANDBOX: PackedScene = preload("res://game/core/sandbox/sandbox.tscn")
 const PLACES: String = "res://content/locations/brennock/%s.tscn"
@@ -34,7 +35,18 @@ func golden_setup(params: Dictionary) -> void:
 	camera.make_current()
 	for infected: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		infected.process_mode = Node.PROCESS_MODE_DISABLED
+	for lamp: Node in get_tree().get_nodes_in_group(RoostLight.GROUP):
+		var at_lamp: MapMarker = _marker_of(map, lamp as Node2D)
+		if at_lamp != null and at_lamp.text("circuit") == params.get("lit", ""):
+			(lamp as RoostLight).switch_on()
 	# Lamps flicker from a random start, which would make every picture differ.
 	for lamp: WorldLight in find_children("*", "WorldLight", true, false):
 		lamp.flicker = 0.0
 		lamp.energy = lamp.brightness
+
+
+func _marker_of(map: MapLocation, lamp: Node2D) -> MapMarker:
+	for marker: MapMarker in map.markers(&"roost_light"):
+		if marker.global_position().is_equal_approx(lamp.global_position):
+			return marker
+	return null

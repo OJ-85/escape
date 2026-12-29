@@ -70,6 +70,8 @@ Z prop asset=sprite.world.rubble
 $ container kind=crate loot=loot.brennock.roof_cache
 & link to=roof kind=zipline line=yard
 * anchor line=yard
+( tile asset=tile.world.concrete physics=low
+) prop asset=sprite.world.car_sedan_cream physics=low
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -99,9 +101,9 @@ aaa#AjBlBAALA#aaaaaaaaaaaaaa#FFFoOFFFF#aaa
 aaa=APAAAAAAA+aaaaQQQaaaaaaa+FFFFFFFFF=aaa
 aRa#AAAAAAAAA#aaaaQQQaaaaaaa#FFFjFFFFI#aaa
 aaa#AABlBAAAA#aaaaQQQaaaaaaa#FFFFFFFFS#aaa
-aaa#AAAAAAAAD#aaaaQTQaaaaaaa#FFFFFFFFF#aaa
-aaa=AAAoAoAAA=aaaaQQQaaaaaaa=FFFFFFFFF=aaa
-aaa#AABlBAAAA#aaaaQQQaaaaaaa#FFFFFFFFF#aaa
+aaa#AAAAAAAAD#aaaaQTQ(((((aa#FFFFFFFFF#aaa
+aaa=AAAoAoAAA=aaaaQQQ(()((aa=FFFFFFFFF=aaa
+aaa#AABlBAAAA#aaaaQQQ(((((aa#FFFFFFFFF#aaa
 aaa+AAAAAAAAA#aaaaaUaaaVaaaa#FFFFFFFFF+aaa
 aaa#AAAAAAAAA#aaaaaaaaaaaaaa#FFFFFFFFF#aaa
 aaa=AABlBAAAA=aaaaaaaaaaaaaa=FFFFFFFFF=aaa
