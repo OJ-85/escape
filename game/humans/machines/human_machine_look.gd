@@ -1,7 +1,7 @@
 class_name HumanMachineLook
 extends Node2D
-## Draws a machine, until item B15 paints it. The eye tells what it thinks: white is calm,
-## amber is suspicious, red has found somebody.
+## Draws a machine: its picture, and what changes on it. The eye tells what it thinks: white is
+## calm, amber is suspicious, red has found somebody.
 
 const EYES: Array[Color] = [Color(0.8, 0.9, 1.0), Color(1.0, 0.7, 0.2), Color(1.0, 0.2, 0.15)]
 const DARK: Color = Color(0.09, 0.1, 0.12)
@@ -19,6 +19,7 @@ var _is_broken: bool = false
 var _laser: float = 0.0
 var _steadiness: float = 0.0
 var _spin: float = 0.0
+var _pictures: Dictionary[StringName, Texture2D] = {}
 
 
 func _ready() -> void:
@@ -65,45 +66,38 @@ func _draw() -> void:
 			draw_rect(Rect2(way, Vector2(4, 3)), DARK.lightened(0.15))
 
 
-func _paint() -> Color:
-	return colour.darkened(0.7 if _is_broken else 0.35)
-
-
 func _draw_turret() -> void:
 	if not _is_broken and _laser > 0.0:
 		var beam: Color = EYES[2]
 		beam.a = 0.12 + 0.5 * _steadiness
 		draw_line(Vector2(22, 0), Vector2(_laser, 0), beam, 1.0 + _steadiness)
-	for index: int in 3:
-		draw_line(Vector2.ZERO, Vector2.from_angle(index * TAU / 3.0 + 0.5) * 18.0, DARK, 5.0)
-	draw_circle(Vector2.ZERO, 12.5, DARK)
-	draw_circle(Vector2.ZERO, 11.0, _paint())
-	for side: float in [-1.0, 1.0]:
-		draw_rect(Rect2(4, side * 4.0 - 1.8, 20, 3.6), DARK)
-		draw_rect(Rect2(5, side * 4.0 - 0.8, 17, 1.6), _paint().lightened(0.2))
-	draw_rect(Rect2(-9, -6, 13, 12), _paint().lightened(0.12))
-	_draw_eye(Vector2(2, 0), 2.6)
+	_draw_picture(&"sprite.machines.turret_base")
+	_draw_picture(&"sprite.machines.turret_gun")
+	_draw_eye(Vector2(6, 0), 2.4)
 
 
 func _draw_searchlight() -> void:
-	draw_rect(Rect2(-12, -9, 14, 18), DARK)
-	draw_rect(Rect2(-10.5, -7.5, 11, 15), _paint())
-	draw_circle(Vector2(3, 0), 12.0, DARK)
-	draw_circle(Vector2(3, 0), 10.4, _paint().lightened(0.1))
-	var glass: Color = Color(0.95, 0.98, 1.0) if is_lit and not _is_broken else DARK.lightened(0.2)
-	draw_arc(Vector2(3, 0), 8.6, -1.2, 1.2, 20, glass, 4.0)
+	_draw_picture(&"sprite.machines.searchlight")
+	if is_lit and not _is_broken:
+		draw_arc(Vector2(2, 0), 7.8, -1.1, 1.1, 20, Color(0.95, 0.98, 1.0), 2.6)
 	_draw_eye(Vector2(-5, 0), 2.2)
 
 
 func _draw_drone() -> void:
 	for corner: Vector2 in [Vector2(8, 8), Vector2(8, -8), Vector2(-8, 8), Vector2(-8, -8)]:
-		draw_line(Vector2.ZERO, corner, DARK, 3.0)
-		draw_circle(corner, 5.4, Color(0.7, 0.75, 0.8, 0.0 if _is_broken else 0.22))
-		var blade: Vector2 = Vector2.from_angle(_spin + corner.x) * 5.0
+		draw_circle(corner, 4.6, Color(0.7, 0.75, 0.8, 0.0 if _is_broken else 0.18))
+		var blade: Vector2 = Vector2.from_angle(_spin + corner.x) * 4.4
 		draw_line(corner - blade, corner + blade, DARK.lightened(0.35), 1.2)
-	draw_circle(Vector2.ZERO, 6.4, DARK)
-	draw_circle(Vector2.ZERO, 5.2, _paint())
-	_draw_eye(Vector2(3, 0), 2.2)
+	_draw_picture(&"sprite.machines.drone")
+	_draw_eye(Vector2(3, 0), 2.0)
+
+
+func _draw_picture(id: StringName) -> void:
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE * Units.ART_SCALE)
+	# Drawing keeps no hold on the texture, and a released one shows as a white box.
+	_pictures[id] = Assets.texture(id)
+	draw_texture(_pictures[id], -Assets.pivot(id), colour.darkened(0.55 if _is_broken else 0.0))
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_eye(at: Vector2, radius: float) -> void:
