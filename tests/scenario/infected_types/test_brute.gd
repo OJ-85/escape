@@ -89,3 +89,13 @@ func test_fire_gets_between_the_plates() -> void:
 	var before: float = health_of(brute).health
 	hit(brute, 20.0, DamageInfo.FIRE)
 	assert_gt(before - health_of(brute).health, cut * 4.0)
+
+
+func test_an_infected_turns_to_prey_that_stands_behind_it() -> void:
+	await open_yard()
+	var husk: Infected = await spawn(&"enemy.husk", Vector2(-375, 0), 0.0)
+	hunt(husk)
+	assert_true(
+		await bot.wait_until(func() -> bool: return health_of(player()).health < 100.0, 4.0),
+		"it turns round and strikes"
+	)
