@@ -1,0 +1,27 @@
+[
+  {"id": "loot.millrace.roof_cache", "rolls": [
+    {"item": "item.energy_drink", "chance": 0.7},
+    {"item": "item.bandage", "chance": 0.7, "min": 1, "max": 2},
+    {"item": "item.bolts", "chance": 0.4, "min": 2, "max": 4},
+    {"item": "item.crossbow", "chance": 0.12, "tier": "rare", "condition": [0.5, 0.9]},
+    {"item": "item.pistol_rounds", "chance": 0.5, "min": 3, "max": 7},
+    {"item": "item.uv_flare", "chance": 0.25, "tier": "night"},
+    {"item": "item.suppressant", "chance": 0.2, "tier": "rare"}
+  ]},
+  {"id": "loot.millrace.den", "rolls": [
+    {"item": "item.suppressant"},
+    {"item": "item.chemicals", "chance": 0.8, "min": 1, "max": 3},
+    {"item": "item.pistol_rounds", "chance": 0.6, "min": 3, "max": 8},
+    {"item": "item.uv_flare", "chance": 0.4},
+    {"item": "item.respirator", "chance": 0.4, "tier": "rare"},
+    {"item": "item.bloom", "chance": 0.8, "tier": "night", "min": 1, "max": 3}
+  ]},
+  {"id": "loot.millrace.scavengers", "rolls": [
+    {"item": "item.pistol_rounds", "min": 4, "max": 9},
+    {"item": "item.fuel", "min": 1, "max": 2},
+    {"item": "item.canned_food", "chance": 0.8, "min": 2, "max": 4},
+    {"item": "item.shotgun", "chance": 0.4, "tier": "rare", "condition": [0.5, 0.8], "loaded": [0, 2]},
+    {"item": "item.shells", "chance": 0.6, "min": 2, "max": 4},
+    {"item": "item.trap_jaws", "chance": 0.4}
+  ]}
+]

@@ -1,0 +1,107 @@
+// Millrace commuter station: a hall, two platforms and a derailed train.
+// The stairs on the south platform go down to the underpass, a den.
+@location location.millrace.station
+@name millrace.place.station
+@size 84 40
+@tags landmark den rail
+
+@legend
+c tile asset=tile.world.concrete
+v tile asset=tile.world.gravel
+t prop asset=sprite.millrace.track
+g tile asset=tile.world.grass
+a tile asset=tile.world.asphalt
+l tile asset=tile.world.floor_lino
+R room size=18x3 daylight=0.25
+A room size=16x3 daylight=0.25
+T tile asset=tile.world.floor_lino physics=low
+k prop asset=sprite.world.counter physics=low
+C container kind=crate loot=loot.common.bedroom
+z spawn enemy=enemy.husk state=dormant
+K container kind=crate loot=loot.common.car
+F container kind=crate loot=loot.common.night_cache
+h spawn enemy=enemy.sprinter state=dormant
+B room size=12x9 daylight=0.3
+D room size=17x9 daylight=0.35
+I room size=11x9 daylight=0.25
+L light colour=#ffd9a0 radius_m=6
+b prop asset=sprite.world.papers
+o prop asset=sprite.world.papers angle=60
+J container kind=safe loot=loot.millrace.ticket_office
+U container kind=locker loot=loot.common.office
+V container kind=shelf loot=loot.common.office
+N container kind=fridge loot=loot.common.shop
+O container kind=shelf loot=loot.common.shop
+W container kind=shelf loot=loot.common.kitchen
+p prop asset=sprite.world.lamp_post physics=low
+i light colour=#cfe0ff radius_m=6 flicker=0.4
+M den
+q prop asset=sprite.world.rubble
+Y tile asset=tile.world.asphalt physics=low
+r prop asset=sprite.world.car_sedan_cream physics=low
+s prop asset=sprite.world.car_burnt physics=low
+n prop asset=sprite.world.car_sedan physics=low
+x spawn enemy=enemy.crawler state=dormant
+Z spawn enemy=enemy.husk state=idle
+m prop asset=sprite.world.lamp_post physics=low angle=90
+j light colour=#ffb366 radius_m=8
+y prop asset=sprite.world.mailbox physics=low
+Q tile asset=tile.world.concrete physics=low
+f prop asset=sprite.world.fence_wood physics=low
+X container kind=trash loot=loot.common.trash
+e prop asset=sprite.world.dumpster physics=low
+S tile asset=tile.millrace.hedge physics=veil
+H prop asset=sprite.world.tree_dead physics=low angle=110
+G prop asset=sprite.world.tree_dead physics=low
+P prop asset=sprite.world.bush physics=veil
+? prop asset=sprite.world.bush physics=veil angle=110
+& prop asset=sprite.world.papers angle=130
+* prop asset=sprite.world.leaves
+: prop asset=sprite.world.leaves angle=130
+; prop asset=sprite.world.rubble angle=130
+< prop asset=sprite.world.puddle
+> prop asset=sprite.world.puddle angle=130
+( prop asset=sprite.world.leaves_small angle=130
+) prop asset=sprite.world.leaves_small
+
+@level street
+gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+ggggSSSSSSgggggggggggggggg*gggSSSSSgggggggggg*ggggggggggggggg:ggggggggSSSSSSSggggggg
+ggggSSSSSSgggggPgggGggggggggGgSSSSSgPgggg?gHg:ggPg:ggggggg?g*ggg::ggPgSSSSSSSggggggg
+gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvqvvv;vvvvvvvvvvvvvvvvvvv;vvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvqvvvqvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+ccccccccccccpcccccccccccccccccccccccccccccccccccccc&ccccccccccccccccccccicpccccccccc
+cccccccccccccccccccc&cccZcccccccccccccccccccccccccccccccccccccccc&cccccccccccccccccc
+ccccccccccccccccccccccccccccccccccccc)cccccccccccccccccccccccccccccccccccccccccbcccc
+cccccccccccccccccccccccccccccccccccccccccccccccccccc###=##=##+##=##=##cccccccccccccc
+vvvvvvvv###=##=##+##=##=####v###=##=##=##=##=####vvv#Alllllllllllllll#vvvvvvvvvvvvvv
+vvvvvvvv#Rlkllkllllllkllkll#v#Rllllllllllllzllll#vvv#lllhlllllllllllF#vvvvvvvvvvvvvv
+vvtvvvtv#Cllllllllllllllllz#v+lllllllllllllllllK#vtv#llllllllllllllll#tvvvtvvvtvvvtv
+vvvvvvvv#llllllllllllllllll#v#llklllklllllllklll#vvv###=##=#+=##=##=##vvvvvvvvvvvvvv
+vvvvvvvv###=##=##=+#=##=####v###=##=##=+#=##=####vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccc(ccccccbccccccccqcccccZccccccccccccccccccccccccccccccc
+ccccccccccccpcicccccccccccccccccccccccccccccMcccccccccccccccccccccccccccccpccccc(ccc
+EcccccccccccccccccccccccccccccccccccccccccbcccccccccccccccccccccccccXccccccccccccccc
+cccccccccccccccccccc#################=###++###=#################ccccccccccccbccccbcc
+cccccccccccccccccccc#BlllllllUlVl#Dllllllllllllllll#IllllllOlNl#cccccccccccccccccccc
+ccQQfQQQfQQQfQQQfQcc#llllllllllll#lllllllllllllllll#lllllllllll#ccQQfQQQfQcccccccccc
+cccccccccccccccccccc#lkTkTkllllll#llkTkllllllkTklll#lllllllllll#cccccccccccccccccccc
+cccccc(ccccccccccccc#llllllllllll#llllllbllllllllll#llllkTkTkll#cccccccccccccccccccc
+cccccccccccccccccccc#llllllllllll#llllllllLllllllll#lllllllllll=cccccccccccccccccccc
+cccccccccccccccccccc#lllzllllllll+lllllllllllllllll+lllllllllll#cccccccccccc)ccccccc
+cccccXccccccc)cccccc#Jlllllllllll#llkTkllllllkTklll#lllllllllll#cccccczccccccccccccc
+cccccccQeQcccccccccc#llllllllllll#lllllllllolllllll#llzllllllll#cccccccccccccccccccc
+cccccccccccccccccccc#llllllllllll#lllllllllllllllll#llllllllllW#cccccccccccccccccccc
+ccccccccccccccccccmc####=##+#########=###++###=###########=#####ccyccccccccccccccccc
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaYYYYYaaajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaYYYYYaa>aaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaYYrYYaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaaaaaaaYYnYYaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaYYYYYaxaaaaaaaaaaaaaYYsYYaaaZaaaaaaaaaaaaaaaYYYYYaaaa<aaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<aaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,80 @@
+// Founders Park: a bandstand, a playground and hedges that hide you as well as them.
+@location location.millrace.park
+@name millrace.place.park
+@size 40 40
+@tags open
+
+@legend
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+c tile asset=tile.world.concrete
+T tile asset=tile.world.concrete physics=low
+t prop asset=sprite.world.barricade physics=low
+C container kind=crate loot=loot.common.night_cache
+L light colour=#ffd9a0 radius_m=6
+I tile asset=tile.millrace.hedge physics=veil
+d tile asset=tile.world.dirt
+M tile asset=tile.world.dirt physics=low
+k prop asset=sprite.millrace.swing physics=low
+b prop asset=sprite.millrace.pew physics=low
+o prop asset=sprite.world.lamp_post physics=low
+i light colour=#ffb366 radius_m=8
+j light colour=#cfe0ff radius_m=6 flicker=0.4
+K container kind=trash loot=loot.common.trash
+F container kind=crate loot=loot.common.night_growth
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.husk state=idle
+x spawn enemy=enemy.crawler state=dormant
+Z spawn enemy=enemy.sprinter state=dormant
+p prop asset=sprite.world.tree_dead physics=low angle=110
+q prop asset=sprite.world.tree_dead physics=low
+r prop asset=sprite.world.bush physics=veil
+s prop asset=sprite.world.bush physics=veil angle=110
+n prop asset=sprite.world.leaves angle=200
+m prop asset=sprite.world.leaves
+y prop asset=sprite.world.leaves angle=75
+f prop asset=sprite.world.leaves_small angle=75
+e prop asset=sprite.world.leaves_small
+N prop asset=sprite.world.leaves_small angle=200
+
+@level street
+gggggggggggggggggggvEvgggggggggggggggggg
+gggggggggggggggggggvfvgggggggggggggggggg
+gggggggggggggggggggvvvgggggqgggggggggggg
+gggggggggggggggggggvvvgggggggggggggggggg
+ggggggIIIIIIIIIggggvvvgmggIIIIIIIIIggggg
+ggggggIggggggggggpgvvvggggggggggggIggggg
+ggggqgIggggggggggggvfvgoigggggggggIgnggg
+ggggggIggggggggggggvvvgggggddddddgIggggg
+ggggggIgggbggnggmggvvvgggggddddddgIggggg
+ggggggIgFggggggngggvNvgggggdMMkMMgIggggg
+ggggggIggggzgggggggvevgngggddddddgIggggg
+ggggggIggggggggggqgvvvgggggdddzddgIggggg
+ggggggIggggggbgggggvvvgggggddddddgIggggg
+ggggggggxggggggggggvvvgggggddMkMdggggsgg
+gggggggggggggggggggvvvgggggddddddggggggg
+gggggggggggggggcccccccccccgggggggggqgggg
+gggggggggpgggggcctTtTtTtccgggggggggggggg
+gggggsgggggggggcccccccccccggggqgggoggggg
+gggggggggggggggcccCcccccccgggggggggggggg
+vvvvvvvvvvvvvvvcccccccccccvvvvvvvvvvvvvv
+EvvvNfvvvvvvvvvcccccLcccccvvfNvvvvvvvvvE
+vvvvvvvvvvvvvvvcccccccccccvvvvvvvvvvvvvv
+gggggggggggggggcccccccccccgggggggggggggg
+ggggsgoggggggggcccccccccccggqggggggggpgg
+ggggggjggggggggcctcccctcccgggggggggggggg
+gggggggggggggggcccccccccccgggggggggggggg
+gggggggggrgggggggggvvvgggggggggggggggggg
+ggggggIggggggggggggvvvggggggggggggIggrgg
+ggrgggIggggghggggggvvvggggggggggggIggggg
+ggggggIggggggggggggvvvgghgggzgrgZgIggggg
+ggggygIgggbggggggggvvvggggygbgggggIggggg
+ggggggIgggggmggggggvvvggggggggggggIggggg
+ggggggIggggggggggggvvvgggggggKggggIggggg
+gggrggIgggggKggggggvvvggggggggggggIggggg
+ggggggIggggggggggogvvvggggggggggggIggggg
+ggggggIIIIIIIIIggggvvvggmgIIIIIIIIIggggg
+gggggggggggggggggggvvvgggggggggggggggggg
+ggggggggggnggggggggvvvggggngggggggggmggg
+ggggggggmggggggggggvvvgggggggggggggggggg
+gggggggggggggggggggvEvgggggggggggggggggg

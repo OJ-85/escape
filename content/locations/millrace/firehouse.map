@@ -1,0 +1,141 @@
+// Engine House 3, the first hideout: an engine bay, a watch room and bunks.
+// Clear the three husks, shut the doors and claim it at the board.
+@location location.millrace.firehouse
+@name millrace.place.firehouse
+@size 38 36
+@tags landmark hideout civic
+
+@legend
+g tile asset=tile.world.grass
+a tile asset=tile.world.asphalt
+c tile asset=tile.world.concrete
+l tile asset=tile.world.floor_lino
+R room size=26x12 daylight=0.4
+H hideout size=26x12 offset=13x1
+G generator
+S stash
+W workbench tier=1
+T tile asset=tile.world.concrete physics=low
+t prop asset=sprite.world.shelf physics=low
+C container kind=shelf loot=loot.common.hardware
+k prop asset=sprite.world.car_burnt physics=low angle=180
+b prop asset=sprite.world.oil_stain
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+K container kind=locker loot=loot.common.garage
+o prop asset=sprite.world.tyre
+B rest
+p prop asset=sprite.world.bed physics=low
+F container kind=locker loot=loot.common.bedroom
+J container kind=locker loot=loot.millrace.fire_locker
+i light colour=#ffd9a0 radius_m=6
+O stove
+U container kind=fridge loot=loot.common.kitchen
+q prop asset=sprite.world.table_kitchen physics=low
+r prop asset=sprite.world.chair
+V container kind=shelf loot=loot.common.kitchen
+e escape_board
+N container kind=shelf loot=loot.common.office
+s prop asset=sprite.world.chair angle=90
+z spawn enemy=enemy.husk state=dormant
+0 marker id=millrace.firehouse.radio
+Y container kind=crate loot=loot.common.hardware
+I container kind=crate loot=loot.common.night_cache
+M tile asset=tile.world.asphalt physics=low
+n prop asset=sprite.world.car_sedan physics=low angle=90
+m prop asset=sprite.world.hydrant physics=low
+y prop asset=sprite.world.lamp_post physics=low
+j light colour=#ffb366 radius_m=8
+f prop asset=sprite.world.mailbox physics=low
+Q container kind=trash loot=loot.common.trash
+D tile asset=tile.world.grass physics=low
+A prop asset=sprite.world.dumpster physics=low
+X prop asset=sprite.world.fence_wood physics=low
+P prop asset=sprite.world.fence_wood physics=low angle=90
+h tile asset=tile.millrace.hedge physics=veil
+x prop asset=sprite.world.tree_dead physics=low angle=110
+? prop asset=sprite.world.tree_dead physics=low
+& prop asset=sprite.world.bush physics=veil
+* prop asset=sprite.world.bush physics=veil angle=110
+: prop asset=sprite.world.leaves angle=200
+; prop asset=sprite.world.leaves
+< prop asset=sprite.world.leaves angle=75
+> prop asset=sprite.world.puddle angle=200
+( prop asset=sprite.world.puddle angle=75
+) prop asset=sprite.world.manhole angle=200
+^ link to=roof kind=pipe
+
+@level street
+gggggggggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggggg:ggg
+gggggggggggggggggggggggggggggggggggggg
+ggDDXDDDXDDDXDDDXDDDXDDDXDDDXDDDXDgggg
+gggggggggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggggggggg
+gggg##################=#####=###gggggg
+gggg#RcccWcctTtcCcc#lllllllllll#gggggg
+g:gg#cGcccccccccccH#FlllllllBll#gggggg
+gggg#cccccccccccccc#Jllllilllll+gggggg
+gggg#cccccccccccccc+lllllllllll#gDADgg
+gggg#ccccccccccLccc#llplllzlpll#gggggg
+gggg=ccTTTTTTTccccc#lllllllllll#gggggg
+gggg#ccTTTkTTTccccc####+########gg?ggg
+gggg#ccTTTTTTTbcccc#OlUll#lel0l#^ggggg
+gggg#cccccccccccccc#lllll#lllzl#gggggg
+gg*g#ccccccczcccccc+lllll+llsll=gggggg
+gggg#cocccccccccccc#lrqll#llqll#gggDgg
+gggg#KcccccccccccSc#Vllll#lillN#gggDgg
+gggg####++###=##########+#######gggPgg
+gg;ggaaaaaaaaaaaaaagggggccgggggggggDgg
+gggggaaaaaaaaaaaaaagggggccgggggggggDgg
+gggggaaaaaaaaaaaaaagggggccgfgggggggDgg
+gggggaaaaaaaaaaaaaag*gggccggggggg&gPgg
+ggggmaaaaaaaaaaaaaagggggccgg<gxggggDgg
+gggggaaaaaaMMMaaa(agggggccgggggggQgDgg
+gggggaaaaaaMMMaaaaagggggccgggggggggDgg
+g;gggaaa>aaMnMaaaaagggggccgggggg&ggPgg
+gggggaaaaaaMMMaaaaagg:ggccgg<ggggggDgg
+gggxgaaaaaaMMMaaaaagggggccgggggggggggg
+gggggaaaaaaaaaaaa)agyjggccghhhhggggggg
+gggggaaaaaaaaaaaaaagggggccghhhhggg&ggg
+gggggaaaaaaaaaaaaaagggggccgggggggggggg
+gggggaaaaaaaaaaaaaagggggccgggggggggggg
+gggggaaaaaaaaaaaaaagggggccgggggggggggg
+gggggaaaaaaaEaaaaaagggggEcgggggggggggg
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,____________________________,,,,,,
+,,,,_.........................._,,,,,,
+,,,,_.......................Y.._,,,,,,
+,,,,_..I......................._,,,,,,
+,,,,_.........................._,,,,,,
+,,,,_.........%%%%............._,,,,,,
+,,,,_.........%%%%............._,,,,,,
+,,,,_.........%%%%............._,,,,,,
+,,,,_...........................^,,,,,
+,,,,_.........................._,,,,,,
+,,,,_.........................._,,,,,,
+,,,,_.........................._,,,,,,
+,,,,_.........................._,,,,,,
+,,,,____________________________,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

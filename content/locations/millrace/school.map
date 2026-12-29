@@ -1,0 +1,221 @@
+// Millrace Middle School. The gym doors at the east end of the corridor lead to the den of the first boss.
+// Quiet ways in: the kitchen door in the south and the west door by the bike racks.
+@location location.millrace.school
+@name millrace.place.school
+@size 86 70
+@tags landmark den school
+
+@legend
+g tile asset=tile.world.grass
+a tile asset=tile.world.asphalt
+c tile asset=tile.world.concrete
+l tile asset=tile.world.floor_lino
+w tile asset=tile.world.floor_wood
+R room size=11x10 daylight=0.35
+t prop asset=sprite.millrace.desk physics=low angle=9
+k prop asset=sprite.millrace.desk physics=low
+b prop asset=sprite.world.papers
+o prop asset=sprite.world.table_kitchen physics=low
+A room size=10x10 daylight=0.35
+C container kind=locker loot=loot.common.office
+K container kind=locker loot=loot.common.trash
+F container kind=shelf loot=loot.common.electronics
+B room size=46x4 daylight=0.12
+D room size=25x13 daylight=0.3
+I room size=9x13 daylight=0.15
+M room size=10x13 daylight=0.2
+J container kind=locker loot=loot.common.bedroom
+T tile asset=tile.world.floor_lino physics=low
+U container kind=trash loot=loot.common.trash
+p prop asset=sprite.world.papers angle=70
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+q prop asset=sprite.world.counter physics=low
+V container kind=fridge loot=loot.common.kitchen
+N container kind=shelf loot=loot.common.kitchen
+i light colour=#ffd9a0 radius_m=6
+r prop asset=sprite.world.chair angle=270
+O container kind=locker loot=loot.millrace.nurse
+W container kind=safe loot=loot.millrace.principal
+s prop asset=sprite.world.bed physics=low
+Y tile asset=tile.world.roof_tar physics=solid
+Q room size=4x4 daylight=0.02
+X den
+n prop asset=sprite.world.rubble
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.sprinter state=dormant
+x spawn enemy=enemy.shrieker state=dormant
+S container kind=crate loot=loot.common.hardware
+H container kind=crate loot=loot.millrace.roof_cache
+G container kind=crate loot=loot.common.night_cache
+0 marker id=millrace.school.roof
+P tile asset=tile.world.asphalt physics=low
+m prop asset=sprite.world.car_sedan physics=low angle=90
+y prop asset=sprite.world.car_burnt physics=low angle=90
+f prop asset=sprite.world.car_sedan_cream physics=low angle=90
+e prop asset=sprite.world.car_sedan physics=low
+j prop asset=sprite.world.car_burnt physics=low
+? prop asset=sprite.world.car_burnt physics=low angle=4
+Z spawn enemy=enemy.crawler state=dormant
+& spawn enemy=enemy.husk state=idle
+* prop asset=sprite.world.lamp_post physics=low angle=270
+: light colour=#ffb366 radius_m=8
+; prop asset=sprite.world.mailbox physics=low
+< tile asset=tile.world.grass physics=low
+> prop asset=sprite.world.fence_wood physics=low
+( tile asset=tile.world.concrete physics=low
+) tile asset=tile.millrace.hedge physics=veil
+[ prop asset=sprite.world.tree_dead physics=low angle=110
+] prop asset=sprite.world.tree_dead physics=low
+{ prop asset=sprite.world.bush physics=veil
+} prop asset=sprite.world.bush physics=veil angle=110
+| prop asset=sprite.world.leaves
+$ prop asset=sprite.world.leaves angle=130
+" prop asset=sprite.world.papers angle=130
+' prop asset=sprite.world.puddle angle=130
+` prop asset=sprite.world.oil_stain
+- prop asset=sprite.world.oil_stain angle=130
+^ link to=roof kind=pipe
+
+@level street
+gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+ggggggggggggggggggggggggggg|gggggggggggggggggggggggggggggggg$ggggggggggggggggggggggggg
+ggggggggggggggggggggggg|gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+ggggggggggggggggggggggggggggggggggggggggggggggg|gggggggggggggggggggggg|g[ggggggggggggg
+ggggggggggggggggggggggggggggggggggggg}gggggggggggggggggggggggggggggggggggggggggggggggg
+ggggg{ggggggg|gg}ggggggg]ggggggggggggggggggggggggggggggggggggggggggggggggggg|ggggggggg
+ggggggggggggggggggggggggggggggg{ggggggggggggggggggggggggggggggggggggggggggggggggg|gggg
+gggggggggggggggggggggggggggggggggggggggggggggggggggggg}ggggggggggggggggggg[ggggggggggg
+ggggg####=###=#######=###=#######=###=#######=###=###ggggggggggggggggggggggg{gggg[gggg
+ggggg#RlCllllllll#RlllllllllC#Rllllllllll#Alllllllll#ggggggg|ggggg|ggggggggggggggggggg
+g|ggg#lllllolllll#lllllolllll#lllllolllll#lllllollll#ggggggggggggggggggggggggggggggggg
+ggggg#lllllllllll#lllllllllll#lllllllllll#llllllllll#gggggggggggggggggggggggggggggg}gg
+ggggg#lltllblltll#llklltllbll#lltllklltll#llklltllkl##############################gggg
+ggggg#lllllllllll#lllllllllll#lllllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg=llkllbllkll#lltllkllbll#llklltllkll#lltllklltl#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggg$g#lllllllllll#lllllllllll#lllllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lltlzblltll#llklltllbll#lltllklltll#llklhtllkl#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllll#lllllllllll#lllllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllll#lllllllllll#llllzlllllK#lllllllllF#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg######+###########+###########+##########+###########YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#BlJllllllKllllJllllllKlllKllllllJllllKlllllKll#Qnww#YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg+llllllllllllllllllllllllllllllllzlllllllllllll+wwww#YYYYYYYYYYYYYYYYYYYYYYY#g}gg
+ggggg+llllllllllllllllllzlllllllllllllllllllllllllll+wwXw#YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#llllllllllllllllllllllllllllllllllllllllllllll#wwww#YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#########+#########+###########+#########+###########YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#Dllllllllllllllllllllllll#IVllllllN#MOlllllllW#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#llllllzllllllllllllllllll#lllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+gggg^#lllllllllllllllllllllllll#lllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lloTollloTollloTolloTolll#lqTqTqlll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllllllllllllllllll#lllllllll#lllllollll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg=llllllllllllllllllpllllll+lllllllll#lllllrllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllllllllllllllllll#lllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lloTollloTollloTolloTolll#lllllllll#llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllllllllllllllllll#llllllill#llslllxlll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#lllllllllllllllllllllllll#lllllllll+llllllllll#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#llllllblllllllllzllllllll#lllllllll#llllllllll##############################gggg
+ggggg#lUlllllllllllllllllllllLl#lllllllll#llslllllLl#ggggggggggggggggggggggggggggggggg
+ggggg#lllllllllllllllllllllllll#lVllllllN#llllllllll#ggggggggggggggggggggggggggggggggg
+gg}gg#####=#######++######=#########+##########=#####gggggggggggggggggggggggggggggg|gg
+gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
+ggccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccgggg
+Ecccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccgggg
+ggccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccgggg
+ggggggggggggggggggggggggggggggccccggggggggggggggggggggggggggggggggcccggggggggggggggggg
+gggggggggggggggg|gggggggggggg*ccccg;ggggggg$ggggggggggggggggg$g*ggcccggggggggggggggggg
+ggggggggggggggggggggggggggggggccccggggggggggggggggggggggggggggggggcccggggggggggggggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggcccg<<><<<><<<><gggg
+ggggg$ggaaaaaaaaaaaaaaaaaaaaa:ccccaaaaaaaaaaaaaaaaaabaaaaaaaaaggggcccggggggggggggggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaa&aaaaaaaaaaaaaaaaaaaaaaaaaggggcccggggggggggggggggg
+ggggggggabaaaPPPaaaaaaaaaaaaaaccccaaaa"aaaaPPPaaaaaaaaaaaaaaaaggggcccggggggggggggggggg
+ggggggggaaaaaPPPaaaPPPaaaaaaaaccccaaaaaaaaaPPPa`aaaaaaaaa&aaaaggggcccggg)))))gg{gggggg
+ggggggggaaaaaPmPaaaPPPaaaaa"aaccccaaaaaaaaaPfPaaaaaaaaaaaaaaaaggggcccggg)))))ggggggggg
+ggggggggaaaaaPPPaaaPyPaaaaaaaaccccaaaaaaaaaPPPaaaaaaaaaaaaaaaaggggcccggg)))))ggggggggg
+ggggggggaaaaaPPPa'aPPPaaaaaaaaccccaaaaaaaaaPPPaaaaaaaaaa"aa'aaggggcccgggggggggg[gggggg
+ggggggggaaaaaaaaaaaPPPaaaaaaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggcccggg{ggggggggggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaZaaaaaaaaaaaaaagg|gcccggggggggggggggggg
+g|ggggggaaaaaaaaaZaa-aaaa`aaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggcccggggggg))))gggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaPPPPPaaaaaaaaggggcccggggggg))))gggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaPPPPPPPPPaaaaaPPePPaaaaaaaaggggcccggggggg))))gggggg
+gggg}gggaaaaaaaaaaaaaaPPPPPaaaccccaPPPP?PPPPaaaaaPPPPPaaaaaaaaggggcccggggggggggggggggg
+ggggggggaaaaaaaaaaaaaaPPjPPaaaccccaPPPPPPPPPaaaaaaaaaaaaaaaaaaggggcccggggggggggggggggg
+ggggggggaaaaaaaaaaaaaaPPPPPaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaagg}gcccggggggggggggggggg
+ggggggggaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaa'aaaaaaaaaaaaaaaaaaaaggggcccg<<><<<><<<><gggg
+gggggg{gaaaaaaaaaaaaaaaaaaaaaaccccaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggcccggggggggggggggggg
+ggg[ggggggggggggggggggggggggggccccggggggggggggggggggggggggggggggggcccggggg{ggggggggggg
+ggggggggggggggggggggggggggggggccccggg|ggggggggggggggggggggggggggggcccggggggggggggggggg
+g$gggggg<<><<<><gggggggg<<><<<>(ccgggggg<<><<<><ggggggggggggggggggcccg[ggggggggggggggg
+gggggggggggggggggggggg]gggggggccccgg}gggggggggggggggggggggggggg|ggcccggggggg]ggggggggg
+ggggggggggggggggggggggggggggggccccggggggggggggggggggggggggggggggggcccggggggggggggggggg
+ggggggggggggggggggggggggggggggcEccggggggggggggggggggggggggggggggggcEcggggggggggggggggg
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,______________________________________________,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,_............................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,_............................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,_............................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,_............................................_,,,____________________________,,,,
+,,,,,_......%%%%.................................._,,,_.........................._,,,,
+,,,,,_......%%%%........................%%........_,,,_.........................._,,,,
+,,,,,_..................................%%........_,,,_.........................._,,,,
+,,,,,_..................................%%........_,,,_.........................._,,,,
+,,,,,_..................................%%........_,,,_.........................._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_..................S........................._,,,_.......%%%%%%%%..........._,,,,
+,,,,,_............................................_,,,_.......%%%%%%%%..........._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_..........................................0._,,,_.........................._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,^............................................._,,,_.......%%%%%%%%..........._,,,,
+,,,,,_........................%%%................._,,,_.......%%%%%%%%..........._,,,,
+,,,,,_........................%%%................._,,,_.........................._,,,,
+,,,,,_........................%%%................._,,,_.........................._,,,,
+,,,,,_............................................_,,,_.....................H...._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_.......................................G...._,,,_.........................._,,,,
+,,,,,_............................................_,,,____________________________,,,,
+,,,,,_............................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,_............................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,______________________________________________,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

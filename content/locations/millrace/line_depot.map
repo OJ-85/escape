@@ -1,0 +1,134 @@
+// Calder Power line depot, where a new run begins: a bunk room, a kitchen and a truck bay.
+// Two husks in the yard and one in the bay. The gates face south and east.
+@location location.millrace.line_depot
+@name millrace.place.line_depot
+@size 38 36
+@tags landmark start utility
+
+@legend
+v tile asset=tile.world.gravel
+c tile asset=tile.world.concrete
+a tile asset=tile.world.asphalt
+l tile asset=tile.world.floor_lino
+w tile asset=tile.world.floor_wood
+R room size=20x12 daylight=0.4
+1 start
+t prop asset=sprite.world.bed physics=low
+k prop asset=sprite.world.shelf physics=low
+C container kind=locker loot=loot.millrace.depot_locker
+0 marker id=millrace.depot.radio
+b prop asset=sprite.world.papers
+o prop asset=sprite.world.counter physics=low
+K container kind=fridge loot=loot.common.kitchen
+F container kind=shelf loot=loot.common.kitchen
+p prop asset=sprite.world.table_kitchen physics=low
+q prop asset=sprite.world.chair angle=90
+r prop asset=sprite.world.chair angle=270
+L light colour=#ffd9a0 radius_m=6
+I tile asset=tile.world.concrete physics=low
+J container kind=shelf loot=loot.common.garage
+U container kind=crate loot=loot.common.hardware
+W workbench tier=1
+V container kind=crate loot=loot.common.workshop
+s prop asset=sprite.world.car_sedan physics=low
+n prop asset=sprite.world.oil_stain
+i light colour=#cfe0ff radius_m=6 flicker=0.4
+m prop asset=sprite.world.tyre
+z spawn enemy=enemy.husk state=dormant
+M tile asset=tile.world.asphalt physics=low
+y prop asset=sprite.world.car_sedan_cream physics=low angle=90
+f prop asset=sprite.world.car_burnt physics=low angle=90
+h spawn enemy=enemy.crawler state=dormant
+N tile asset=tile.world.gravel physics=low
+e prop asset=sprite.world.fence_wood physics=low
+Y prop asset=sprite.world.fence_wood physics=low angle=90
+O prop asset=sprite.world.barricade physics=low
+Q prop asset=sprite.world.barrel physics=low
+D prop asset=sprite.world.barrel_blue physics=low
+B container kind=trash loot=loot.common.trash
+A prop asset=sprite.world.lamp_post physics=low angle=270
+j light colour=#ffb366 radius_m=8
+x spawn enemy=enemy.husk state=idle
+X container kind=crate loot=loot.common.night_cache
+S prop asset=sprite.world.rubble
+H prop asset=sprite.world.rubble angle=75
+G prop asset=sprite.world.papers angle=75
+P prop asset=sprite.world.puddle
+? prop asset=sprite.world.puddle angle=200
+^ link to=roof kind=pipe
+
+@level street
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+NNeNNNeNNNeNNNeNNNeNNNeNNNeNNNeNNNeNvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vNvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vNvv####=#########=#######aaaaaaaaaaav
+vYvv#RwwwwkwC#cckIkIkcJcU#aaaaaaaaaaav
+vNvv#www0wwww#ccccccccccc#aaaaMMMaaaav
+vNvv=wtwwwwww#ccccccccccc#^aaaMMMaaaav
+vNvv#ww1wwbww+ciccccccczc#aaaaMyMaaaav
+vYvv#wtwwwwww#cccIIIIIccc#aaaaMMMaaaav
+vNvv#wwwwwwww#cccIIsIIccc+aaaaMMMaaaav
+vNvv######+###cccIIIIIccc+aaaaaaaaaaav
+vNvv#KFllllll#ccccccccccc#aaaaaaaahaav
+vYvv#llllqlll#ccccccncccc#aaaaaaaaaaav
+vNvv=llllplll+ccccccccmmc#aaaaaaaaaaav
+vNvv#llllrlll#ccccccccccc#aaaaMMMaaaav
+vNvv#olllllLl#ccWcccccccV#aaaaMMMaaaav
+vYvv####+#########=#######aaaaMfMaaaav
+vNvvvvvvvvvvvvvvvvvvvvvvvvaaPaMMMaaaav
+vvvvvvvvvvvvvvvvvvvHvvvvvvaaaaMMMaaaav
+vvvvvvvvvGvvvvvvSvvvvvvvvvaaaaaaaaaaav
+vvvvvvvvvvvBvvvvvvvvvvvvvvaaaaaaaaaaaE
+vvvvHvvvvvvvvvvvvvvvvvbvvvaaa?aaaaaaav
+vNvvvvvvQvvvvvvvvvUvvvvvvvaaaaaaaaaaav
+vNvvvvQvvvvvvvvvvvvvvvvvvvaaaOMOMOaaav
+vYvvvvvDvvvvNNeNNvvvvvvvvvaaaaaaaaaaav
+vNvvvvvvvvvvvvvvvvvvvvvGvvaaaaaaaaaaav
+vNvvvvvvvvvvvvvvvvvvvvvvvvaajaaaaaaaav
+vNvvvvvvvzvvvHvvvvvvxvvvvvaaaaaaaaaaav
+vYvvvvvvvvvvvvvvvvvvvvvvvvaaAaaaaaaaav
+vNvAvvvvvvvvvvvvvvvvvvvvvvaaaaaaaaaaav
+cccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccccc
+ccccccccccccccccccEccccccccccccccccccc
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,______________________,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,_.....................^,,,,,,,,,,,
+,,,,_....%%%............._,,,,,,,,,,,,
+,,,,_....%%%............._,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,_................X..._,,,,,,,,,,,,
+,,,,_...................._,,,,,,,,,,,,
+,,,,______________________,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
