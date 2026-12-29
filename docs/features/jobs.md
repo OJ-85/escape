@@ -22,6 +22,8 @@ A file in `content/jobs/` stands for one giver and holds a `board`, which is wha
 | `hunt` | kill some of a kind, anywhere | `enemy`, `count` |
 | `scout` | go to a place | `location` |
 
+`rewards` are paid each time. A target can have `rewards` of its own, which it pays instead. `first_reward` names one item that is given on top, once in a run, for the first job of the template. `check_jobs.py` holds what each kind of job should pay in each part of the state, and refuses rewards that stray more than 25 % from it.
+
 After every change run `python3 tools/jobs/expand.py`. It writes `content/quests/jobs/`, `content/dialogue/jobs/` and `content/text/jobs.csv`. Do not edit those by hand: `check_jobs.py` compares them.
 
 The objective types `clear_out` and `handle` and the condition `job_offered` can be used by any quest or conversation.
@@ -30,7 +32,7 @@ The objective types `clear_out` and `handle` and the condition `job_offered` can
 
 - Places are landmarks, which every run has. A unit test draws twelve regions of each kind to make sure.
 - The pack of a `clear` job comes when the player is there. Whoever is lost on the way is replaced.
-- A `clear` job never names a place that can be a hideout, or the pack would come to the player's own home.
+- No job names a place that can be a hideout, which is the player's own home, or the place where the giver stands. A unit test checks both.
 - What is hunted must be among the night spawns, so that more of them come.
 - Jobs have no time limit, and the givers cannot be killed.
 

@@ -53,13 +53,46 @@ func test_whatever_is_hunted_comes_back_with_the_nights() -> void:
 				assert_true(nightly.has(enemy), "%s hunts %s" % [each.id, enemy])
 
 
-func test_no_pack_moves_into_a_hideout() -> void:
+## Neither a pack nor a parcel for a stranger belongs into the player's home, and nobody sends the
+## player to the place where they are standing.
+func test_no_job_leads_to_a_hideout_or_to_the_giver() -> void:
 	for each: ContentDef in Content.registry(JobBoard.KIND).all():
-		if (each as JobDef).kind != &"clear":
-			continue
-		for target: Dictionary in (each as JobDef).targets:
+		var job: JobDef = each as JobDef
+		for target: Dictionary in job.targets:
+			if not target.has("location"):
+				continue
 			var parts: PackedStringArray = (target["location"] as String).split(".")
-			var map: String = "res://content/locations/%s/%s.tscn" % [parts[1], parts[2]]
-			var location: MapLocation = (load(map) as PackedScene).instantiate() as MapLocation
+			var base: String = "res://content/locations/%s/%s" % [parts[1], parts[2]]
+			var location: MapLocation = (
+				(load(base + ".tscn") as PackedScene).instantiate() as MapLocation
+			)
 			assert_does_not_have(location.tags, "hideout", target["location"] as String)
 			location.free()
+			var map: String = FileAccess.get_file_as_string(base + ".map")
+			assert_false(
+				"npc=%s\n" % _giver_of(job) in map, "%s to %s" % [job.id, target["location"]]
+			)
+
+
+func _giver_of(job: JobDef) -> StringName:
+	var faction: String = String(job.id).get_slice(".", 1)
+	return (
+		(Content.registry(JobBoard.KIND).get_def(StringName("job.%s.board" % faction)) as JobDef)
+		. giver
+	)
+
+
+func test_the_grapple_line_of_the_scouting_job_is_paid_once() -> void:
+	Services.save.reset()
+	var player: Node2D = ComponentFixture.entity()
+	player.add_to_group(Groups.PLAYER)
+	var inventory: InventoryComponent = InventoryComponent.new()
+	player.add_child(inventory)
+	add_child_autofree(player)
+	add_child_autofree(QuestLog.new())
+	var template: JobDef = Content.registry(JobBoard.KIND).get_def(&"job.terminal.scout") as JobDef
+	for quest: StringName in template.quests():
+		StoryRules.apply_all((Content.quests.get_def(quest) as QuestDef).on_complete)
+	assert_eq(inventory.count_of(&"item.grapple_line"), 1)
+	assert_eq(inventory.count_of(&"item.hot_meal"), template.quests().size(), "the rest each time")
+	Services.save.reset()

@@ -28,7 +28,7 @@
             "to": "b",
             "effects": [
               {"do": "set_flag", "flag": "side.the_queen.sample"},
-              {"do": "side_reveal", "location": "location.coldwater.ranger_station"},
+              {"do": "side_reveal", "location": "location.coldwater.company_row"},
               {"do": "viral_load", "amount": 2}
             ]
           },
@@ -38,7 +38,7 @@
             "effects": [
               {"do": "set_flag", "flag": "side.the_queen.sample"},
               {"do": "set_flag", "flag": "side.the_queen.queen"},
-              {"do": "side_reveal", "location": "location.coldwater.ranger_station"},
+              {"do": "side_reveal", "location": "location.coldwater.company_row"},
               {"do": "viral_load", "amount": 4}
             ]
           }

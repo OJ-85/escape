@@ -36,7 +36,8 @@ func reset() -> void:
 	_crowds.clear()
 
 
-## The layout of a region in this run. It is made on the first visit and then kept.
+## The layout of a region in this run. It is made on the first visit and then kept. When an
+## update has changed the region, the run moves to a new layout, so ask before building the world.
 func plan_of(id: StringName) -> RegionPlan:
 	var def: RegionDef = RegionDef.find(id)
 	if def == null:
@@ -46,9 +47,18 @@ func plan_of(id: StringName) -> RegionPlan:
 		plan = RegionPlan.from_dict(def, _plans[String(id)])
 	if plan == null:
 		plan = RegionGenerator.generate(def, Rng.run_seed)
+		if plan != null and _plans.has(String(id)):
+			_move_run(id, RegionMove.new(_plans[String(id)], plan))
 	if plan != null:
 		_plans[String(id)] = plan.to_dict()
 	return plan
+
+
+func _move_run(id: StringName, move: RegionMove) -> void:
+	(Services.save as SaveFiles).edit_loaded(move.apply)
+	# They roamed streets that are gone.
+	_crowds.erase(String(id))
+	(Events.domain(&"regions") as RegionEvents).region_moved.emit(id, move)
 
 
 # --- Crossings

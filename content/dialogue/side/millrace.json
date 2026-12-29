@@ -106,7 +106,7 @@
             "to": "b",
             "effects": [
               {"do": "start_quest", "quest": "quest.side.cold_box"},
-              {"do": "side_reveal", "location": "location.millrace.line_depot"},
+              {"do": "side_reveal", "location": "location.millrace.station"},
               {"do": "side_reveal", "location": "location.millrace.church"},
               {"do": "side_reveal", "location": "location.millrace.water_tower"}
             ]
@@ -226,7 +226,7 @@
           {
             "text_key": "side.locker_31_locker.a_c1",
             "to": "end",
-            "effects": [{"do": "set_flag", "flag": "side.locker_31.open"}, {"do": "side_reveal", "location": "location.millrace.radio_shop"}]
+            "effects": [{"do": "set_flag", "flag": "side.locker_31.open"}, {"do": "side_reveal", "location": "location.millrace.strip_mall"}]
           },
           {
             "text_key": "side.locker_31_locker.a_c2",
@@ -235,7 +235,7 @@
               {"do": "set_flag", "flag": "side.locker_31.open"},
               {"do": "set_flag", "flag": "side.locker_31.robbed"},
               {"do": "give_item", "item": "item.padded_jacket"},
-              {"do": "side_reveal", "location": "location.millrace.radio_shop"}
+              {"do": "side_reveal", "location": "location.millrace.strip_mall"}
             ]
           }
         ]
@@ -290,7 +290,7 @@
           {
             "text_key": "side.two_brothers_start.a_c1",
             "to": "b",
-            "effects": [{"do": "start_quest", "quest": "quest.side.two_brothers"}, {"do": "side_reveal", "location": "location.millrace.firehouse"}]
+            "effects": [{"do": "start_quest", "quest": "quest.side.two_brothers"}, {"do": "side_reveal", "location": "location.millrace.river_bridge"}]
           },
           {"text_key": "side.two_brothers_start.a_c2", "to": "c"}
         ]

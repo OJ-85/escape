@@ -14,6 +14,8 @@ const SCHEMA: String = "res://content/regions/_schema/schema.json"
 static var _sandbox: Dictionary[StringName, RegionDef] = {}
 
 var name_key: StringName = &""
+## Raise it when the ground plan changes, so that saved runs are moved to the new one.
+var layout: int = 1
 var origin_m: Vector2 = Vector2.ZERO
 var blocks: Vector2i = Vector2i.ONE
 var block_cells: int = 0

@@ -27,7 +27,12 @@ func prepare(report: Callable) -> void:
 	if service.region_id == &"":
 		var entry: ExtensionEntry = Extensions.pick(&"scenes", &"play")
 		service.region_id = StringName(entry.params["region"] as String)
+	var moves: Array[StringName] = []
+	var events: RegionEvents = Events.domain(&"regions") as RegionEvents
+	var note: Callable = func(id: StringName, _move: RegionMove) -> void: moves.append(id)
+	events.region_moved.connect(note)
 	plan = service.plan_of(service.region_id)
+	events.region_moved.disconnect(note)
 	await _next(report, 0.2)
 	fill = RegionFill.new(plan, Rng.run_seed)
 	await _next(report, 0.4)
@@ -51,7 +56,13 @@ func prepare(report: Callable) -> void:
 	service.arriving_by = &""
 	streamer.load_now(player.global_position)
 	_remove_strangers()
-	(Events.domain(&"regions") as RegionEvents).region_entered.emit(service.region_id)
+	# A den or a boat that was saved with the player in it opens in the next two frames.
+	await _next(report, 1.0)
+	await _next(report, 1.0)
+	_rescue_from_nowhere()
+	events.region_entered.emit(service.region_id)
+	if not moves.is_empty():
+		Events.ui.toast_requested.emit(&"worldgen.moved", {})
 
 
 ## Lets the loading screen draw.
@@ -68,3 +79,26 @@ func _remove_strangers() -> void:
 		var is_made_in_play: bool = (node as Saveable).respawn_scene != ""
 		if is_made_in_play and not plan.def.bounds().has_point(entity.global_position):
 			entity.queue_free()
+
+
+## A save can hold a player who stands on no map, when something about their place has changed or
+## went wrong. They wake beside their bed instead, or where the region begins.
+func _rescue_from_nowhere() -> void:
+	if is_on_ground(player.global_position):
+		return
+	push_warning("The player was saved at %s, where nothing is" % player.global_position)
+	var at: Vector2 = player_position
+	var level: Layers.Level = Layers.Level.STREET
+	var death: DeathSystem = DeathSystem.current(get_tree())
+	if death != null and death.wake_region == plan.def.id and is_on_ground(death.wake_at):
+		at = death.wake_at
+		level = death.wake_level
+	player.call(&"place", at, level)
+	WorldStreamer.current(get_tree()).load_now(at)
+
+
+## Whether some map of the world covers a point.
+func is_on_ground(at: Vector2) -> bool:
+	return get_tree().get_nodes_in_group(MapLocation.GROUP).any(
+		func(node: Node) -> bool: return (node as MapLocation).bounds().has_point(at)
+	)

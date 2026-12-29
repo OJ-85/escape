@@ -160,7 +160,7 @@
     "repeat_after_hours": 60,
     "on_complete": [
       {"do": "reputation", "faction": "faction.ferrymen", "amount": 4},
-      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.shells", "count": 4},
       {"do": "give_item", "item": "item.electronics", "count": 2}
     ],
     "stages": [
@@ -187,7 +187,7 @@
     "repeat_after_hours": 60,
     "on_complete": [
       {"do": "reputation", "faction": "faction.ferrymen", "amount": 4},
-      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.shells", "count": 4},
       {"do": "give_item", "item": "item.electronics", "count": 2}
     ],
     "stages": [
@@ -214,7 +214,7 @@
     "repeat_after_hours": 60,
     "on_complete": [
       {"do": "reputation", "faction": "faction.ferrymen", "amount": 4},
-      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.shells", "count": 4},
       {"do": "give_item", "item": "item.electronics", "count": 2}
     ],
     "stages": [
@@ -234,9 +234,9 @@
     ]
   },
   {
-    "id": "quest.jobs.ferrymen_scout_signal_box",
-    "title_key": "jobs.ferrymen_scout_signal_box.title",
-    "summary_key": "jobs.ferrymen_scout_signal_box.summary",
+    "id": "quest.jobs.ferrymen_scout_refinery",
+    "title_key": "jobs.ferrymen_scout_refinery.title",
+    "summary_key": "jobs.ferrymen_scout_refinery.summary",
     "faction": "faction.ferrymen",
     "repeat_after_hours": 36,
     "on_complete": [
@@ -250,9 +250,9 @@
         "objectives": [
           {
             "id": "work",
-            "text_key": "jobs.ferrymen_scout_signal_box.work",
+            "text_key": "jobs.ferrymen_scout_refinery.work",
             "type": "reach",
-            "location": "location.stacks.signal_box"
+            "location": "location.stacks.refinery"
           }
         ]
       },
@@ -300,7 +300,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
       {"do": "give_item", "item": "item.fuel"},
-      {"do": "give_item", "item": "item.canned_food", "count": 2}
+      {"do": "give_item", "item": "item.canned_food", "count": 3}
     ],
     "stages": [
       {
@@ -333,7 +333,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
       {"do": "give_item", "item": "item.fuel"},
-      {"do": "give_item", "item": "item.canned_food", "count": 2}
+      {"do": "give_item", "item": "item.canned_food", "count": 3}
     ],
     "stages": [
       {
@@ -366,7 +366,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
       {"do": "give_item", "item": "item.fuel"},
-      {"do": "give_item", "item": "item.canned_food", "count": 2}
+      {"do": "give_item", "item": "item.canned_food", "count": 3}
     ],
     "stages": [
       {

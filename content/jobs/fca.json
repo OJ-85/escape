@@ -89,7 +89,7 @@
     ],
     "rewards": [
       {"do": "give_item", "item": "item.respirator_filter", "count": 2},
-      {"do": "give_item", "item": "item.rifle_rounds", "count": 8}
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 4}
     ],
     "reputation": 5,
     "rest_hours": 60
@@ -135,7 +135,7 @@
     ],
     "rewards": [
       {"do": "give_item", "item": "item.electronics", "count": 2},
-      {"do": "give_item", "item": "item.suppressant"}
+      {"do": "give_item", "item": "item.painkillers", "count": 2}
     ],
     "reputation": 4,
     "rest_hours": 48,

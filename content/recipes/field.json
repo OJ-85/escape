@@ -1,6 +1,6 @@
 [
   {"id": "recipe.bandage", "item": "item.bandage", "needs": [{"item": "item.cloth", "count": 2}], "station": "hand", "minutes": 4},
   {"id": "recipe.splint", "item": "item.splint", "needs": [{"item": "item.wood", "count": 2}, {"item": "item.cloth", "count": 1}], "station": "hand", "minutes": 6},
-  {"id": "recipe.lockpick", "item": "item.lockpick", "count": 2, "needs": [{"item": "item.scrap", "count": 2}], "station": "hand", "minutes": 8},
+  {"id": "recipe.lockpick", "item": "item.lockpick", "needs": [{"item": "item.scrap", "count": 3}], "station": "hand", "minutes": 8},
   {"id": "recipe.petrol_bomb", "item": "item.petrol_bomb", "needs": [{"item": "item.bottle", "count": 1}, {"item": "item.cloth", "count": 1}, {"item": "item.fuel", "count": 1}], "station": "hand", "minutes": 6}
 ]

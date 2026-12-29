@@ -36,6 +36,7 @@ Look at them with `make run ARGS="--sandbox=side"`. Set `region_id` in the scene
 ## Rules
 
 - Use landmarks only. Other places are drawn anew for every run, and may be missing.
+- Nobody may live or speak in a location tagged `hideout`, or in the depot where the player wakes up. A unit test checks it.
 - Make people `essential`, so that nobody can kill the end of a story.
 - Every answer in a step that must lead on sets the flag of that step, or leaves the thing there for another try.
 

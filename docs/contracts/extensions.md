@@ -43,4 +43,4 @@ In `services` and `scenes`, several entries can share an ID and the highest `ord
 | `scenes` | `main` | the sandbox room, the first scene after start | A9, which opens `main_menu` |
 | `scenes` | `main_menu`, `loading`, `play`, `death`, `ending` | plain screens and a plain room from [the flow feature](../features/flow.md) | A7, B11, B14. `play` is the [first playable map](../features/first_playable.md) until the region replaces it with a higher order. |
 
-A replacement service extends the default class and overrides its methods. Reach services with `Services.save`, `Services.audio` and `Services.platform`. A feature can add a service under a new ID and reach it with `Services.other(&"id")`.
+A replacement service extends the default class and overrides its methods. Reach services with `Services.save`, `Services.audio` and `Services.platform`. A feature can add a service under a new ID and reach it with `Services.other(&"id")`. All services start with the game, before the first scene, so one that only listens to events misses nothing.

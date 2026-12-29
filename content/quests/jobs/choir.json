@@ -130,7 +130,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 4},
       {"do": "give_item", "item": "item.pine_tea", "count": 2},
-      {"do": "give_item", "item": "item.chemicals", "count": 2}
+      {"do": "give_item", "item": "item.chemicals", "count": 3}
     ],
     "stages": [
       {
@@ -157,7 +157,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 4},
       {"do": "give_item", "item": "item.pine_tea", "count": 2},
-      {"do": "give_item", "item": "item.chemicals", "count": 2}
+      {"do": "give_item", "item": "item.chemicals", "count": 3}
     ],
     "stages": [
       {
@@ -184,7 +184,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 4},
       {"do": "give_item", "item": "item.pine_tea", "count": 2},
-      {"do": "give_item", "item": "item.chemicals", "count": 2}
+      {"do": "give_item", "item": "item.chemicals", "count": 3}
     ],
     "stages": [
       {
@@ -210,8 +210,8 @@
     "repeat_after_hours": 36,
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 3},
-      {"do": "give_item", "item": "item.hot_meal"},
-      {"do": "give_item", "item": "item.bloom", "count": 2}
+      {"do": "give_item", "item": "item.pine_tea"},
+      {"do": "give_item", "item": "item.bloom"}
     ],
     "stages": [
       {
@@ -239,8 +239,8 @@
     "repeat_after_hours": 36,
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 3},
-      {"do": "give_item", "item": "item.hot_meal"},
-      {"do": "give_item", "item": "item.bloom", "count": 2}
+      {"do": "give_item", "item": "item.pine_tea"},
+      {"do": "give_item", "item": "item.bloom"}
     ],
     "stages": [
       {
@@ -268,8 +268,8 @@
     "repeat_after_hours": 36,
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 3},
-      {"do": "give_item", "item": "item.hot_meal"},
-      {"do": "give_item", "item": "item.bloom", "count": 2}
+      {"do": "give_item", "item": "item.pine_tea"},
+      {"do": "give_item", "item": "item.bloom"}
     ],
     "stages": [
       {
@@ -290,15 +290,15 @@
     ]
   },
   {
-    "id": "quest.jobs.choir_lamp_old_chapel",
-    "title_key": "jobs.choir_lamp_old_chapel.title",
-    "summary_key": "jobs.choir_lamp_old_chapel.summary",
+    "id": "quest.jobs.choir_lamp_creamery",
+    "title_key": "jobs.choir_lamp_creamery.title",
+    "summary_key": "jobs.choir_lamp_creamery.summary",
     "faction": "faction.choir",
     "repeat_after_hours": 48,
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 4},
       {"do": "give_item", "item": "item.flares", "count": 2},
-      {"do": "give_item", "item": "item.bandage"}
+      {"do": "give_item", "item": "item.bandage", "count": 2}
     ],
     "stages": [
       {
@@ -306,11 +306,11 @@
         "objectives": [
           {
             "id": "work",
-            "text_key": "jobs.choir_lamp_old_chapel.work",
+            "text_key": "jobs.choir_lamp_creamery.work",
             "type": "handle",
-            "location": "location.coldwater.old_chapel",
+            "location": "location.coldwater.creamery",
             "column": 10,
-            "row": 15,
+            "row": 16,
             "use_key": "jobs.choir_lamp.use",
             "prop": "sprite.world.nightstand"
           }
@@ -331,7 +331,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 4},
       {"do": "give_item", "item": "item.flares", "count": 2},
-      {"do": "give_item", "item": "item.bandage"}
+      {"do": "give_item", "item": "item.bandage", "count": 2}
     ],
     "stages": [
       {
@@ -364,7 +364,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.choir", "amount": 4},
       {"do": "give_item", "item": "item.flares", "count": 2},
-      {"do": "give_item", "item": "item.bandage"}
+      {"do": "give_item", "item": "item.bandage", "count": 2}
     ],
     "stages": [
       {

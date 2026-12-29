@@ -147,6 +147,7 @@ func save_state() -> Dictionary:
 		"experience": experience,
 		"perks": _perks.map(func(perk: PerkDef) -> String: return String(perk.id)),
 		"searched": sources.save_state(),
+		"made": sources.made.map(func(id: StringName) -> String: return String(id)),
 		"cheated_on_day": cheated_on_day,
 	}
 
@@ -158,6 +159,9 @@ func load_state(state: Dictionary) -> void:
 	for tree: String in experience:
 		_experience[StringName(tree)] = experience[tree] as float
 	sources.load_state(state["searched"] as Array)
+	sources.made.clear()
+	for id: String in state.get("made", []):
+		sources.made.append(StringName(id))
 	cheated_on_day = int(state.get("cheated_on_day", 0.0) as float)
 	_perks.clear()
 	for id: String in state["perks"]:
