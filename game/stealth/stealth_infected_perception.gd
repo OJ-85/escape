@@ -14,6 +14,7 @@ func _init(body: Infected, watcher: StealthWatcher) -> void:
 	sees_target = before.sees_target
 	last_known = before.last_known
 	unseen_seconds = before.unseen_seconds
+	quiet_seconds = before.quiet_seconds
 
 
 func notice_rate(candidate: Node2D) -> float:

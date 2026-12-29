@@ -29,7 +29,7 @@ How the Pale sense, decide and move, plus the first two types: the Husk and the 
 
 - **Sight** needs the same height level, a clear line, the cone and the range. The target's `LightSensor.exposure` shrinks the range in the dark. Certainty builds up over `notice_seconds`, slower at a distance.
 - **Hearing** uses `NoiseEvent.loudness_at`, which ignores walls. Noises of the team `infected` are ignored.
-- **Doors:** while it chases, it beats on a closed door in its way until the door breaks.
+- **Doors:** while it chases, it beats on a closed door or boards in its way until they break, then searches behind them. It gives up after `chase.patience_s` without seeing or hearing its prey. `InfectedBehaviour.barrier_on_way(place)` finds what is shut on a path. Hands do only `door.claw_share` of their damage to a door (`content/tuning/world.json`), so it holds one Husk for about 45 seconds and three for about 25.
 - **Footsteps** play `sound_step` every `step_m` metres, and their ripples show the player what walks behind a wall.
 - **Sunlight** slows it by `daylight_speed`, scaled by its own exposure, so dark interiors do not slow it.
 
