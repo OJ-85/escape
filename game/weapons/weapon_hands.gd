@@ -1,7 +1,7 @@
 class_name WeaponHands
 extends Node2D
-## The weapon in the player's hand: aims, fires and reloads guns, wears every weapon with use and
-## brings in its mods. Attached through the `player` slot. Unaimed, a gun is a club.
+## The weapon or throwable in the player's hand: aims, fires, reloads and throws, wears every
+## weapon with use and brings in its mods. In the `player` slot. Unaimed, a gun is a club.
 
 ## Anything the display shows has changed.
 signal changed
@@ -13,6 +13,10 @@ const KEY: StringName = &"weapon_hands"
 
 ## The weapon in the hand, or null.
 var weapon: WeaponStack = null
+## What flies in an arc from the hand or the gun in it, or null.
+var throwable: ThrowableDef = null
+## Where that would land, while aiming. Null for guns that shoot straight.
+var preview: WeaponFlight = null
 var is_aiming: bool = false
 var is_jammed: bool = false
 
@@ -63,16 +67,20 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	_trigger_buffer = maxf(_trigger_buffer - delta, 0.0)
 	var able: bool = _is_able()
-	_set_aiming(able and _has_gun() and Input.is_action_pressed(&"block"))
+	_set_aiming(able and (_has_gun() or throwable != null) and Input.is_action_pressed(&"block"))
 	_unrest = move_toward(_unrest, 0.0, delta / _number("aim.settle_seconds"))
-	if not able or not _has_gun():
+	preview = _plan() if is_aiming and throwable != null else null
+	if not able or not (_has_gun() or throwable != null):
 		_cancel_reload()
 		return
 	if is_aiming and Input.is_action_just_pressed(&"attack_light"):
 		_trigger_buffer = _number("aim.buffer_seconds")
 	if _trigger_buffer > 0.0 and _cooldown <= 0.0:
 		_trigger_buffer = 0.0
-		pull_trigger()
+		if _has_gun():
+			pull_trigger()
+		else:
+			throw()
 	if _wants_reload():
 		reload()
 	_advance_reload(delta)
@@ -94,13 +102,40 @@ func pull_trigger() -> bool:
 		jammed.emit()
 		return false
 	weapon.set_loaded(weapon.loaded() - 1)
-	_shooter.shoot(weapon.def, Vector2.from_angle(global_rotation), spread_scale(), weapon)
+	var direction: Vector2 = Vector2.from_angle(global_rotation)
+	_shooter.shoot(weapon.def, direction, spread_scale(), weapon, aim_point())
 	_cooldown = weapon.def.fire_seconds
 	_unrest = minf(_unrest + weapon.def.recoil, 1.0)
 	_wear(1.0)
 	fired.emit()
 	changed.emit()
 	return true
+
+
+## Throws one of what is in the hand to where the player aims.
+func throw() -> void:
+	var what: ThrowableDef = throwable
+	var target: Vector2 = aim_point()
+	_cooldown = _number("throw.seconds")
+	Services.audio.play_at(&"sfx.combat.swing", global_position, LevelBody.level_of(self))
+	WeaponThrown.launch(what, _player, target, _shooter.team)
+	_inventory.hotbar.take(_inventory.selected, 1)
+
+
+## The place the player points at, within the range of what is thrown. A stick sets the distance
+## by how far it is tilted.
+func aim_point() -> Vector2:
+	var reach: float = Units.m(throwable.range_m if throwable != null else 0.0)
+	var nearest: float = Units.m(_number("throw.nearest_m"))
+	var aim: PlayerAim = _player.get_node_or_null(^"Aim") as PlayerAim
+	if aim != null and aim.mouse_used_last:
+		var offset: Vector2 = get_global_mouse_position() - global_position
+		return global_position + offset.normalized() * clampf(offset.length(), nearest, reach)
+	var tilt: float = aim.reach().length() if aim != null else 0.0
+	if tilt == 0.0:
+		tilt = _number("throw.untilted_share")
+	var facing: Vector2 = Vector2.from_angle(global_rotation)
+	return global_position + facing * clampf(reach * tilt, nearest, reach)
 
 
 ## Starts to reload, or to clear a jam. Returns false when there is no reason or no ammunition.
@@ -159,6 +194,13 @@ func _is_able() -> bool:
 
 func _has_gun() -> bool:
 	return weapon != null and weapon.def.is_gun()
+
+
+func _plan() -> WeaponFlight:
+	var level: Layers.Level = LevelBody.level_of(self)
+	var flight: WeaponFlight = WeaponFlight.plan(_player, global_position, level, aim_point())
+	flight.finish()
+	return flight
 
 
 func _set_aiming(wanted: bool) -> void:
@@ -237,6 +279,10 @@ func _take(stack: ItemStack) -> void:
 	is_jammed = false
 	_trigger_buffer = 0.0
 	weapon = WeaponStack.of(stack)
+	throwable = ThrowableDef.of(stack)
+	preview = null
+	if _has_gun() and weapon.def.launches != &"":
+		throwable = ThrowableDef.by_id(weapon.def.launches)
 	refresh()
 
 

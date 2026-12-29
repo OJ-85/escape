@@ -1,6 +1,7 @@
 class_name ArtEffectsSandbox
 extends Sandbox
-## Shows every effect side by side, again and again.
+## Shows every effect of the art kit side by side, again and again. Those of other features are
+## left out, or each new one would change the golden picture.
 
 const COLUMNS: int = 4
 const STEP: Vector2 = Vector2(110.0, 90.0)
@@ -17,7 +18,10 @@ func _process(delta: float) -> void:
 
 
 func show_all() -> void:
-	var ids: Array[StringName] = Content.registry(&"effects").ids()
+	var ids: Array[StringName] = []
+	for def: ContentDef in Content.registry(&"effects").all():
+		if def.origin.get_file() == "art.json":
+			ids.append(def.id)
 	for index: int in ids.size():
 		var cell: Vector2 = Vector2(index % COLUMNS - 1.5, floorf(float(index) / COLUMNS) - 0.5)
 		var params: Dictionary = {}

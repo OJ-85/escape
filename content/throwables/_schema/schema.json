@@ -1,0 +1,255 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "range_m",
+    "picture"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "throwable.<name> for the item item.<name>"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "range_m": {
+      "type": "number",
+      "minimum": 1
+    },
+    "picture": {
+      "type": "string",
+      "x-asset": true
+    },
+    "picture_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "bursts_on_contact": {
+      "type": "boolean",
+      "description": "Goes off when it touches a wall or a body"
+    },
+    "fuse_seconds": {
+      "type": "number",
+      "minimum": 0,
+      "description": "On the ground before it goes off"
+    },
+    "hit": {
+      "type": "object",
+      "required": [
+        "type",
+        "amount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "blunt",
+            "slash",
+            "pierce",
+            "fire",
+            "shock",
+            "uv",
+            "acid"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0
+        },
+        "knockback_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "description": "For whoever it hits in flight"
+    },
+    "blast": {
+      "type": "object",
+      "required": [
+        "type",
+        "amount",
+        "radius_m"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "radius_m": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "blunt",
+            "slash",
+            "pierce",
+            "fire",
+            "shock",
+            "uv",
+            "acid"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0
+        },
+        "knockback_m": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "description": "For everybody near when it goes off"
+    },
+    "zone": {
+      "type": "object",
+      "required": [
+        "seconds"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "seconds": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "radius_m": {
+          "type": "number",
+          "minimum": 0.1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "blunt",
+            "slash",
+            "pierce",
+            "fire",
+            "shock",
+            "uv",
+            "acid"
+          ]
+        },
+        "damage_per_second": {
+          "type": "number",
+          "minimum": 0
+        },
+        "light": {
+          "type": "object",
+          "required": [
+            "radius_m",
+            "brightness",
+            "colour"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "radius_m": {
+              "type": "number",
+              "minimum": 0
+            },
+            "brightness": {
+              "type": "number",
+              "minimum": 0
+            },
+            "uv": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "flicker": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "colour": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          }
+        },
+        "flames": {
+          "type": "array",
+          "description": "Glowing clouds over the whole ground",
+          "items": {
+            "type": "object",
+            "required": [
+              "colour",
+              "size_m",
+              "count",
+              "seconds",
+              "opacity"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "colour": {
+                "type": "string",
+                "pattern": "^#[0-9a-f]{6}$"
+              },
+              "size_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "seconds": {
+                "type": "number",
+                "minimum": 0.05
+              },
+              "opacity": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          }
+        },
+        "effect": {
+          "type": "string",
+          "x-ref": "effects"
+        },
+        "sound": {
+          "type": "string",
+          "x-asset": true
+        },
+        "noise": {
+          "type": "string",
+          "x-ref": "noise"
+        },
+        "noise_seconds": {
+          "type": "number",
+          "minimum": 0.05
+        }
+      },
+      "description": "What stays for a while. Damage needs radius_m and type, noise needs noise_seconds."
+    },
+    "noise": {
+      "type": "string",
+      "x-ref": "noise"
+    },
+    "sound": {
+      "type": "string",
+      "x-asset": true
+    },
+    "effect": {
+      "type": "string",
+      "x-ref": "effects"
+    },
+    "shake": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  }
+}

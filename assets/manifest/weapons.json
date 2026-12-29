@@ -180,6 +180,66 @@
     "licence": "project"
   },
   {
+    "id": "icon.weapons.flare_gun",
+    "type": "sprite",
+    "path": "assets/generated/weapons/flare_gun.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.weapons.flares",
+    "type": "sprite",
+    "path": "assets/generated/weapons/flares.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.weapons.pipe_bomb",
+    "type": "sprite",
+    "path": "assets/generated/weapons/pipe_bomb.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.weapons.uv_flare",
+    "type": "sprite",
+    "path": "assets/generated/weapons/uv_flare.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
     "id": "sprite.weapons.pistol",
     "type": "sprite",
     "path": "assets/generated/weapons/held_pistol.svg",
@@ -235,6 +295,21 @@
     "pivot": [
       24,
       48
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.weapons.flare_gun",
+    "type": "sprite",
+    "path": "assets/generated/weapons/held_flare_gun.svg",
+    "size": [
+      48,
+      20
+    ],
+    "pivot": [
+      10,
+      10
     ],
     "origin": "generated",
     "licence": "project"

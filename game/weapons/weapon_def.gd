@@ -24,6 +24,8 @@ var fire_seconds: float = 0.3
 var reload_seconds: float = 1.5
 ## Loads one round after the other, and can be interrupted between them.
 var reload_single: bool = false
+## Launches this instead of shooting, such as &"throwable.flare".
+var launches: StringName = &""
 ## Damage of one pellet, up to `near_m`. It falls to `far_damage` of that at `range_m`.
 var damage: float = 0.0
 var damage_type: StringName = DamageInfo.PIERCE

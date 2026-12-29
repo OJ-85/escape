@@ -10,6 +10,13 @@ const GEAR: Dictionary[StringName, int] = {
 	&"item.shells": 24,
 	&"item.rifle_rounds": 20,
 	&"item.bolts": 10,
+	&"item.flare_gun": 1,
+	&"item.flares": 6,
+	&"item.bottle": 5,
+	&"item.firecrackers": 5,
+	&"item.petrol_bomb": 3,
+	&"item.pipe_bomb": 3,
+	&"item.uv_flare": 3,
 }
 
 
@@ -18,9 +25,7 @@ func _ready() -> void:
 	var inventory: InventoryComponent = InventoryComponent.of(player)
 	for id: StringName in GEAR:
 		var stack: ItemStack = ItemStack.create(id, GEAR[id])
-		if ItemDef.of(stack).is_holdable():
-			inventory.hotbar.add(stack)
-		else:
+		if not ItemDef.of(stack).is_holdable() or inventory.hotbar.add(stack) > 0:
 			inventory.give(stack)
 	Debug.execute("rounds")
 
