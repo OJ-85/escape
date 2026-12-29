@@ -12,7 +12,7 @@ d prop asset=sprite.world.tree_dead physics=low angle=200
 e prop asset=sprite.world.tree_dead physics=low angle=110
 f prop asset=sprite.world.tree_dead physics=low
 g prop asset=sprite.millrace.gravestone physics=low
-h marker id=coldwater.company_row.graves
+h marker id=coldwater.company_row.graves use=coldwater.use.names hold=3
 i spawn enemy=enemy.husk state=idle
 j container kind=crate loot=loot.common.night_cache
 k room size=8x10 daylight=0.3

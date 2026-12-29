@@ -1,0 +1,845 @@
+[
+  {
+    "id": "dialogue.coldwater.job_food",
+    "npc": "npc.coldwater.loam",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_food",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_food.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_food.a_1"
+          },
+          {
+            "text_key": "coldwater.job_food.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_food.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_food"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_food.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_food_done",
+    "npc": "npc.coldwater.loam",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_food",
+        "stage": "bring"
+      },
+      {
+        "if": "item",
+        "item": "item.canned_food",
+        "count": 4
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_food.done_1"
+          },
+          {
+            "text_key": "coldwater.job_food.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_hives",
+    "npc": "npc.coldwater.loam",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_hives",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_hives.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_hives.a_1"
+          },
+          {
+            "text_key": "coldwater.job_hives.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_hives.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_hives"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_hives.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_hives_done",
+    "npc": "npc.coldwater.loam",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_hives",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_hives.done_1"
+          },
+          {
+            "text_key": "coldwater.job_hives.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_creamery",
+    "npc": "npc.coldwater.loam",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_creamery",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_creamery.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_creamery.a_1"
+          },
+          {
+            "text_key": "coldwater.job_creamery.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_creamery.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_creamery"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_creamery.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_creamery_done",
+    "npc": "npc.coldwater.loam",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_creamery",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_creamery.done_1"
+          },
+          {
+            "text_key": "coldwater.job_creamery.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_graves",
+    "npc": "npc.coldwater.edda",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_graves",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_graves.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_graves.a_1"
+          },
+          {
+            "text_key": "coldwater.job_graves.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_graves.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_graves"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_graves.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_graves_done",
+    "npc": "npc.coldwater.edda",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_graves",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_graves.done_1"
+          },
+          {
+            "text_key": "coldwater.job_graves.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_altar",
+    "npc": "npc.coldwater.edda",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_altar",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_altar.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_altar.a_1"
+          },
+          {
+            "text_key": "coldwater.job_altar.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_altar.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_altar"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_altar.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_altar_done",
+    "npc": "npc.coldwater.edda",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_altar",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_altar.done_1"
+          },
+          {
+            "text_key": "coldwater.job_altar.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_sawmill",
+    "npc": "npc.coldwater.edda",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_sawmill",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_sawmill.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_sawmill.a_1"
+          },
+          {
+            "text_key": "coldwater.job_sawmill.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_sawmill.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_sawmill"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_sawmill.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_sawmill_done",
+    "npc": "npc.coldwater.edda",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_sawmill",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_sawmill.done_1"
+          },
+          {
+            "text_key": "coldwater.job_sawmill.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_tower",
+    "npc": "npc.coldwater.tobin",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_tower",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_tower.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_tower.a_1"
+          },
+          {
+            "text_key": "coldwater.job_tower.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_tower.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_tower"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_tower.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_tower_done",
+    "npc": "npc.coldwater.tobin",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_tower",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_tower.done_1"
+          },
+          {
+            "text_key": "coldwater.job_tower.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_callers",
+    "npc": "npc.coldwater.tobin",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_callers",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_callers.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_callers.a_1"
+          },
+          {
+            "text_key": "coldwater.job_callers.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_callers.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_callers"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_callers.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_callers_done",
+    "npc": "npc.coldwater.tobin",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_callers",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_callers.done_1"
+          },
+          {
+            "text_key": "coldwater.job_callers.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_mine",
+    "npc": "npc.coldwater.tobin",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_mine",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_mine.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_mine.a_1"
+          },
+          {
+            "text_key": "coldwater.job_mine.a_2"
+          },
+          {
+            "text_key": "coldwater.job_mine.a_3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_mine.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_mine"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_mine.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_mine_done",
+    "npc": "npc.coldwater.tobin",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_mine",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_mine.done_1"
+          },
+          {
+            "text_key": "coldwater.job_mine.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_bloom",
+    "npc": "npc.coldwater.wick",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_bloom",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "coldwater.job_bloom.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_bloom.a_1"
+          },
+          {
+            "text_key": "coldwater.job_bloom.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.job_bloom.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.coldwater.job_bloom"
+              }
+            ]
+          },
+          {
+            "text_key": "coldwater.job_bloom.no",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.job_bloom_done",
+    "npc": "npc.coldwater.wick",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.coldwater.job_bloom",
+        "stage": "bring"
+      },
+      {
+        "if": "item",
+        "item": "item.bloom",
+        "count": 3
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "coldwater.job_bloom.done_1"
+          },
+          {
+            "text_key": "coldwater.job_bloom.done_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

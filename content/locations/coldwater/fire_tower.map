@@ -43,7 +43,7 @@ J spawn enemy=enemy.husk state=idle
 K prop asset=sprite.world.leaves angle=110
 L spawn enemy=enemy.caller state=dormant
 M container kind=locker loot=loot.coldwater.lookout
-N marker id=coldwater.fire_tower.top
+N marker id=coldwater.fire_tower.top use=coldwater.use.radio hold=2
 
 @level street
 abbbaaaaaaaacdbbbbbaaaabcaaabbaaaaaa

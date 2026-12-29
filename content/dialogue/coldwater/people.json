@@ -1,0 +1,296 @@
+[
+  {
+    "id": "dialogue.coldwater.loam",
+    "npc": "npc.coldwater.loam",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "coldwater.loam.met"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "coldwater.loam.met"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "coldwater.loam.look",
+            "narration": true
+          },
+          {
+            "text_key": "coldwater.loam.hello_1"
+          },
+          {
+            "text_key": "coldwater.loam.hello_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "coldwater.loam.hub"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.loam.ask_garden",
+            "to": "garden"
+          },
+          {
+            "text_key": "coldwater.loam.ask_before",
+            "to": "before"
+          },
+          {
+            "text_key": "coldwater.loam.bye",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "garden",
+        "lines": [
+          {
+            "text_key": "coldwater.loam.garden_1"
+          },
+          {
+            "text_key": "coldwater.loam.garden_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "before",
+        "lines": [
+          {
+            "text_key": "coldwater.loam.before_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.edda",
+    "npc": "npc.coldwater.edda",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "coldwater.edda.met"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "coldwater.edda.met"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "coldwater.edda.look",
+            "narration": true
+          },
+          {
+            "text_key": "coldwater.edda.hello_1"
+          },
+          {
+            "text_key": "coldwater.edda.hello_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "coldwater.edda.hub"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.edda.ask_names",
+            "to": "names"
+          },
+          {
+            "text_key": "coldwater.edda.ask_why",
+            "to": "why"
+          },
+          {
+            "text_key": "coldwater.edda.bye",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "names",
+        "lines": [
+          {
+            "text_key": "coldwater.edda.names_1"
+          },
+          {
+            "text_key": "coldwater.edda.names_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "lines": [
+          {
+            "text_key": "coldwater.edda.why_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.coldwater.tobin",
+    "npc": "npc.coldwater.tobin",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "coldwater.tobin.met"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "coldwater.tobin.met"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "coldwater.tobin.look",
+            "narration": true
+          },
+          {
+            "text_key": "coldwater.tobin.hello_1"
+          },
+          {
+            "text_key": "coldwater.tobin.hello_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "coldwater.tobin.hub"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "coldwater.tobin.ask_hear",
+            "to": "hear"
+          },
+          {
+            "text_key": "coldwater.tobin.ask_callers",
+            "to": "callers"
+          },
+          {
+            "text_key": "coldwater.tobin.bye",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "hear",
+        "lines": [
+          {
+            "text_key": "coldwater.tobin.hear_1"
+          },
+          {
+            "text_key": "coldwater.tobin.hear_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "callers",
+        "lines": [
+          {
+            "text_key": "coldwater.tobin.callers_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  }
+]

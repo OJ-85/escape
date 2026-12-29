@@ -1,0 +1,522 @@
+[
+  {
+    "id": "quest.coldwater.job_food",
+    "title_key": "coldwater.job_food.title",
+    "summary_key": "coldwater.job_food.summary",
+    "faction": "faction.choir",
+    "requires": [],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 8
+      },
+      {
+        "do": "give_item",
+        "item": "item.bandage",
+        "count": 3
+      },
+      {
+        "do": "give_item",
+        "item": "item.hot_meal",
+        "count": 1
+      }
+    ],
+    "stages": [
+      {
+        "id": "bring",
+        "objectives": [
+          {
+            "id": "tins",
+            "type": "deliver",
+            "text_key": "coldwater.job_food.bring",
+            "item": "item.canned_food",
+            "count": 4,
+            "npc": "npc.coldwater.loam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_hives",
+    "title_key": "coldwater.job_hives.title",
+    "summary_key": "coldwater.job_hives.summary",
+    "faction": "faction.choir",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_food",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 10
+      },
+      {
+        "do": "give_item",
+        "item": "item.first_aid_kit",
+        "count": 1
+      },
+      {
+        "do": "give_item",
+        "item": "item.chemicals",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "look",
+        "objectives": [
+          {
+            "id": "hives",
+            "type": "interact",
+            "text_key": "coldwater.job_hives.look",
+            "place": "coldwater.beekeeper.hives"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "loam",
+            "type": "talk",
+            "text_key": "coldwater.job_hives.tell",
+            "npc": "npc.coldwater.loam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_creamery",
+    "title_key": "coldwater.job_creamery.title",
+    "summary_key": "coldwater.job_creamery.summary",
+    "faction": "faction.choir",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_food",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 14
+      },
+      {
+        "do": "give_item",
+        "item": "item.suppressant",
+        "count": 1
+      },
+      {
+        "do": "give_item",
+        "item": "item.pine_tea",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "den",
+        "objectives": [
+          {
+            "id": "heart",
+            "type": "meet",
+            "text_key": "coldwater.job_creamery.den",
+            "when": [
+              {
+                "if": "den_cleared",
+                "den": "den.coldwater.creamery"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "loam",
+            "type": "talk",
+            "text_key": "coldwater.job_creamery.tell",
+            "npc": "npc.coldwater.loam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_graves",
+    "title_key": "coldwater.job_graves.title",
+    "summary_key": "coldwater.job_graves.summary",
+    "faction": "faction.choir",
+    "requires": [],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 8
+      },
+      {
+        "do": "give_item",
+        "item": "item.cloth",
+        "count": 4
+      },
+      {
+        "do": "give_item",
+        "item": "item.painkillers",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "tie",
+        "objectives": [
+          {
+            "id": "row",
+            "type": "interact",
+            "text_key": "coldwater.job_graves.tie_1",
+            "place": "coldwater.company_row.graves"
+          },
+          {
+            "id": "chapel",
+            "type": "interact",
+            "text_key": "coldwater.job_graves.tie_2",
+            "place": "coldwater.chapel.graves"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "edda",
+            "type": "talk",
+            "text_key": "coldwater.job_graves.tell",
+            "npc": "npc.coldwater.edda"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_altar",
+    "title_key": "coldwater.job_altar.title",
+    "summary_key": "coldwater.job_altar.summary",
+    "faction": "faction.choir",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_graves",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 8
+      },
+      {
+        "do": "give_item",
+        "item": "item.fuel",
+        "count": 2
+      },
+      {
+        "do": "give_item",
+        "item": "item.wood",
+        "count": 6
+      }
+    ],
+    "stages": [
+      {
+        "id": "light",
+        "objectives": [
+          {
+            "id": "altar",
+            "type": "interact",
+            "text_key": "coldwater.job_altar.light",
+            "place": "coldwater.chapel.altar"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "edda",
+            "type": "talk",
+            "text_key": "coldwater.job_altar.tell",
+            "npc": "npc.coldwater.edda"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_sawmill",
+    "title_key": "coldwater.job_sawmill.title",
+    "summary_key": "coldwater.job_sawmill.summary",
+    "faction": "faction.choir",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_altar",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 14
+      },
+      {
+        "do": "give_item",
+        "item": "item.fire_axe",
+        "count": 1
+      },
+      {
+        "do": "give_item",
+        "item": "item.serrated_edge",
+        "count": 1
+      }
+    ],
+    "stages": [
+      {
+        "id": "den",
+        "objectives": [
+          {
+            "id": "heart",
+            "type": "meet",
+            "text_key": "coldwater.job_sawmill.den",
+            "when": [
+              {
+                "if": "den_cleared",
+                "den": "den.coldwater.sawmill"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "edda",
+            "type": "talk",
+            "text_key": "coldwater.job_sawmill.tell",
+            "npc": "npc.coldwater.edda"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_tower",
+    "title_key": "coldwater.job_tower.title",
+    "summary_key": "coldwater.job_tower.summary",
+    "faction": "faction.choir",
+    "requires": [],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 8
+      },
+      {
+        "do": "give_item",
+        "item": "item.battery",
+        "count": 2
+      },
+      {
+        "do": "give_item",
+        "item": "item.electronics",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "off",
+        "objectives": [
+          {
+            "id": "radio",
+            "type": "interact",
+            "text_key": "coldwater.job_tower.off",
+            "place": "coldwater.fire_tower.top"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "tobin",
+            "type": "talk",
+            "text_key": "coldwater.job_tower.tell",
+            "npc": "npc.coldwater.tobin"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_callers",
+    "title_key": "coldwater.job_callers.title",
+    "summary_key": "coldwater.job_callers.summary",
+    "faction": "faction.choir",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_tower",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 12
+      },
+      {
+        "do": "give_item",
+        "item": "item.firecrackers",
+        "count": 4
+      },
+      {
+        "do": "give_item",
+        "item": "item.uv_flare",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "kill",
+        "objectives": [
+          {
+            "id": "callers",
+            "type": "kill",
+            "text_key": "coldwater.job_callers.kill",
+            "enemy": "enemy.caller",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "tobin",
+            "type": "talk",
+            "text_key": "coldwater.job_callers.tell",
+            "npc": "npc.coldwater.tobin"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_mine",
+    "title_key": "coldwater.job_mine.title",
+    "summary_key": "coldwater.job_mine.summary",
+    "faction": "faction.choir",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.coldwater.job_callers",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 20
+      },
+      {
+        "do": "give_item",
+        "item": "item.blueprint_suppressant",
+        "count": 1
+      },
+      {
+        "do": "give_item",
+        "item": "item.suppressant",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "den",
+        "objectives": [
+          {
+            "id": "heart",
+            "type": "meet",
+            "text_key": "coldwater.job_mine.den",
+            "when": [
+              {
+                "if": "den_cleared",
+                "den": "den.coldwater.mine"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "tobin",
+            "type": "talk",
+            "text_key": "coldwater.job_mine.tell",
+            "npc": "npc.coldwater.tobin"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.coldwater.job_bloom",
+    "title_key": "coldwater.job_bloom.title",
+    "summary_key": "coldwater.job_bloom.summary",
+    "faction": "faction.choir",
+    "requires": [],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.choir",
+        "amount": 8
+      },
+      {
+        "do": "give_item",
+        "item": "item.suppressant",
+        "count": 1
+      },
+      {
+        "do": "give_item",
+        "item": "item.water_bottle",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "bring",
+        "objectives": [
+          {
+            "id": "bloom",
+            "type": "deliver",
+            "text_key": "coldwater.job_bloom.bring",
+            "item": "item.bloom",
+            "count": 3,
+            "npc": "npc.coldwater.wick"
+          }
+        ]
+      }
+    ]
+  }
+]

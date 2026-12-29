@@ -23,11 +23,11 @@ o tile asset=tile.world.floor_wood
 p container kind=locker loot=loot.coldwater.chapel
 q prop asset=sprite.world.bush physics=veil angle=200
 r tile asset=tile.world.floor_wood physics=low
-s prop asset=sprite.world.counter physics=low
+s prop asset=sprite.coldwater.altar physics=low
 t light colour=#ffd9a0 radius_m=5 flicker=0.4
 u prop asset=sprite.world.fence_picket physics=low angle=90
 v prop asset=sprite.millrace.gravestone physics=low
-w marker id=coldwater.chapel.altar
+w marker id=coldwater.chapel.altar use=coldwater.use.candle hold=2
 x prop asset=sprite.world.log physics=low angle=200
 y spawn enemy=enemy.husk state=dormant
 z prop asset=sprite.millrace.pew physics=low
@@ -35,7 +35,7 @@ A prop asset=sprite.world.rug angle=90
 B spawn enemy=enemy.husk state=idle
 C prop asset=sprite.world.rock_flat angle=110
 D spawn enemy=enemy.lurker state=dormant
-F marker id=coldwater.chapel.graves
+F marker id=coldwater.chapel.graves use=coldwater.use.names hold=3
 G container kind=crate loot=loot.common.night_growth
 H tile asset=tile.world.dirt
 I prop asset=sprite.world.rock_flat

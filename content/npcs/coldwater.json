@@ -5,6 +5,45 @@
     "faction": "faction.choir",
     "colour": "#8f8a9c",
     "essential": true,
-    "barks": ["coldwater.wick.bark_1", "coldwater.wick.bark_2"]
+    "barks": [
+      "coldwater.wick.bark_1",
+      "coldwater.wick.bark_2"
+    ]
+  },
+  {
+    "id": "npc.coldwater.loam",
+    "name_key": "coldwater.loam.name",
+    "faction": "faction.choir",
+    "look": "acolyte",
+    "colour": "#8f9a7c",
+    "essential": true,
+    "barks": [
+      "coldwater.loam.bark_1",
+      "coldwater.loam.bark_2"
+    ]
+  },
+  {
+    "id": "npc.coldwater.edda",
+    "name_key": "coldwater.edda.name",
+    "faction": "faction.choir",
+    "look": "acolyte",
+    "colour": "#a59aa8",
+    "essential": true,
+    "barks": [
+      "coldwater.edda.bark_1",
+      "coldwater.edda.bark_2"
+    ]
+  },
+  {
+    "id": "npc.coldwater.tobin",
+    "name_key": "coldwater.tobin.name",
+    "faction": "faction.choir",
+    "look": "acolyte",
+    "colour": "#7f8f9e",
+    "essential": true,
+    "barks": [
+      "coldwater.tobin.bark_1",
+      "coldwater.tobin.bark_2"
+    ]
   }
 ]

@@ -37,6 +37,19 @@ Every marker below is in a place that is always there and starts with `coldwater
 - **Nothing infected** and nobody armed is placed in the settlement.
 - **Infected of the valley:** the [Caller](caller.md) and the [Cantor](cantor.md).
 
+## The Choir and its jobs
+
+Three more people live in the settlement, besides Wick and the people of the main story. All ten jobs are in `content/quests/coldwater/jobs.json` as `quest.coldwater.job_<name>`. They change only what the Choir thinks of the player, which is -20 at the start of a run, and touch nothing of the main story. `test_coldwater_jobs.gd` does them all.
+
+| Person | Jobs, in the order they open |
+| --- | --- |
+| Brother Loam, in the garden | `food`, then `hives` and `creamery` |
+| Edda, in the hall | `graves`, `altar`, `sawmill` |
+| Tobin, by the fire | `tower`, `callers`, `mine` (the [Deep Choir](deep_choir.md)) |
+| Sister Wick, in the hall | `bloom` |
+
+To give one of them something new to talk about, add a conversation with `"mode": "topic"` for `npc.coldwater.loam`, `.edda`, `.tobin` or `.wick`.
+
 ## Dens
 
 | Den | Below | What is there |

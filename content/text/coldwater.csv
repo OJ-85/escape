@@ -49,3 +49,156 @@ dens.coldwater.sawmill,Sawmill cellar
 dens.coldwater.sawmill.enter,Go down under the saws
 dens.coldwater.creamery,Creamery cold store
 dens.coldwater.creamery.enter,Go down to the cold store
+coldwater.loam.name,Brother Loam
+coldwater.loam.bark_1,Mind the beans.
+coldwater.loam.bark_2,The soil hears you coming.
+coldwater.loam.look,A big man kneels in the mud and presses seeds in with his thumb. He does not look up.
+coldwater.loam.hello_1,"Walk between the rows, please. Not on them."
+coldwater.loam.hello_2,"Loam. It is not the name I was born with, but it is the one I answer to."
+coldwater.loam.hub,Something you need?
+coldwater.loam.ask_garden,Does anything grow here?
+coldwater.loam.ask_before,What were you before?
+coldwater.loam.bye,I will leave you to it.
+coldwater.loam.garden_1,"Beans. Onions. Forty people eat twice a day, if I am careful and nobody else comes."
+coldwater.loam.garden_2,So far somebody else has always come.
+coldwater.loam.before_1,"A deacon, two valleys over. I had an answer for everything. It is quieter now."
+coldwater.edda.name,Edda
+coldwater.edda.bark_1,I am counting. Do not tell me a number.
+coldwater.edda.bark_2,"They had names, all of them."
+coldwater.edda.look,A young woman writes names on strips of cloth and ties them to a cord. There are a great many strips.
+coldwater.edda.hello_1,Do you know how any of these are spelled? No. Nobody does.
+coldwater.edda.hello_2,I am Edda. I look after the ones who are gone. Someone has to stay angry about it.
+coldwater.edda.hub,Did you find a name for me?
+coldwater.edda.ask_names,Who are all these names?
+coldwater.edda.ask_why,Do you believe what Aurel says?
+coldwater.edda.bye,Not today.
+coldwater.edda.names_1,"Harker, Tanner, the Company Row. Everybody the county stopped counting in the second week."
+coldwater.edda.names_2,The Choir says they are not lost. I say write it down anyway.
+coldwater.edda.why_1,I believe she held my mother until it was over. That will do for me.
+coldwater.tobin.name,Tobin
+coldwater.tobin.bark_1,Shh. There. Did you hear it? No.
+coldwater.tobin.bark_2,It changed key last night.
+coldwater.tobin.look,A boy of about seventeen sits by the fire with his eyes shut. His head turns a moment before each sound.
+coldwater.tobin.hello_1,You have a loose buckle. Left side. I heard you from the road.
+coldwater.tobin.hello_2,They call me the Listener. Tobin is fine.
+coldwater.tobin.hub,I am listening. That was a joke.
+coldwater.tobin.ask_hear,What is it that you hear?
+coldwater.tobin.ask_callers,Something out there used my name.
+coldwater.tobin.bye,Keep listening.
+coldwater.tobin.hear_1,"The infected, mostly. Each one has a pitch. A crowd of them is almost a chord."
+coldwater.tobin.hear_2,And under that the other thing. It never stops for breath.
+coldwater.tobin.callers_1,A Caller. It keeps what it hears and gives it back. Do not open a door because it says please.
+coldwater.job_food.bring,Bring Brother Loam 4 tins of food
+coldwater.job_food.title,Forty bowls
+coldwater.job_food.summary,Brother Loam feeds the Choir from a garden that is too small.
+coldwater.job_food.topic,You look short of food.
+coldwater.job_food.a_1,The beans need three more weeks. The people do not have three more weeks.
+coldwater.job_food.a_2,"Tins, if you find any. Four would carry us to Sunday. We will not ask where they are from."
+coldwater.job_food.yes,I will find some.
+coldwater.job_food.no,I barely feed myself.
+coldwater.job_food.done_1,"Four. I counted them twice, because I did not believe it."
+coldwater.job_food.done_2,Take these bandages. And eat with us. I insist on that part.
+coldwater.job_hives.look,Look into the hives at the beekeeper's cottage
+coldwater.job_hives.tell,Tell Brother Loam about the hives
+coldwater.job_hives.title,What the bees left
+coldwater.job_hives.summary,The bees at the old cottage survived the winter. Loam wants to know if they still do.
+coldwater.job_hives.topic,Is there more I can do for the garden?
+coldwater.job_hives.a_1,There is a cottage with two dozen hives. Without bees I have flowers and no beans.
+coldwater.job_hives.a_2,"Something hums there that is not a bee, so I have not gone. I am ashamed of that."
+coldwater.job_hives.yes,I will look at the hives.
+coldwater.job_hives.no,Not my kind of trouble.
+coldwater.job_hives.done_1,"Alive? Three of them? Then we will move them at night, wrapped in wet cloth."
+coldwater.job_hives.done_2,Honey keeps a wound clean. This is the last of my old kit. You have earned it.
+coldwater.job_creamery.den,Destroy the heart of the den below the creamery
+coldwater.job_creamery.tell,Tell Brother Loam that the creamery is quiet
+coldwater.job_creamery.title,The cold store
+coldwater.job_creamery.summary,Whatever nests below the creamery comes to the garden at night.
+coldwater.job_creamery.topic,What trampled your rows?
+coldwater.job_creamery.a_1,Something comes through my rows at night. It comes from the creamery. From below it.
+coldwater.job_creamery.a_2,It has a heart down there. Mother Aurel says let it be. She does not have to rake the footprints.
+coldwater.job_creamery.yes,I will put a stop to it.
+coldwater.job_creamery.no,Ask somebody else.
+coldwater.job_creamery.done_1,I slept. A whole night. I had forgotten that you can.
+coldwater.job_creamery.done_2,"Do not tell Aurel I asked. She knows, but do not tell her."
+coldwater.job_graves.tie_1,Tie the names to the graves at Company Row
+coldwater.job_graves.tie_2,Tie the names to the graves at the old chapel
+coldwater.job_graves.tell,Go back to Edda
+coldwater.job_graves.title,Names for the Row
+coldwater.job_graves.summary,The miners' families were buried without names. Edda has the names.
+coldwater.job_graves.topic,Those strips of cloth.
+coldwater.job_graves.a_1,"There are two rows of graves out there with nothing on them. Company Row, and the old chapel."
+coldwater.job_graves.a_2,I have the names on cord. I cannot walk that far and come back. My lungs are not mine any more.
+coldwater.job_graves.yes,Give me the cord.
+coldwater.job_graves.no,The dead can wait.
+coldwater.job_graves.done_1,"Was the ground still soft at the Row? No, do not tell me."
+coldwater.job_graves.done_2,Thank you. Now somebody has said them out of doors.
+coldwater.job_altar.light,Light the candle on the altar of the old chapel
+coldwater.job_altar.tell,Tell Edda that it burns
+coldwater.job_altar.title,One candle
+coldwater.job_altar.summary,Edda wants a light in the chapel where her mother sang.
+coldwater.job_altar.topic,Is there anything else for the dead?
+coldwater.job_altar.a_1,My mother sang at the chapel. Badly. Every Sunday for thirty years.
+coldwater.job_altar.a_2,"We do not keep flames here, they make the others restless. But I would like one to burn for her there."
+coldwater.job_altar.yes,I will light it.
+coldwater.job_altar.no,A light draws them in.
+coldwater.job_altar.done_1,For how long? An hour? That is a long hymn. She would have taken it slowly.
+coldwater.job_altar.done_2,Here. We have no use for fuel in this house.
+coldwater.job_sawmill.den,Destroy the heart of the den below the sawmill
+coldwater.job_sawmill.tell,Tell Edda that it is over
+coldwater.job_sawmill.title,The night shift
+coldwater.job_sawmill.summary,Nine people hid below the sawmill. What is there now is not them.
+coldwater.job_sawmill.topic,You left one name off the cord.
+coldwater.job_sawmill.a_1,The night shift hid under the sawmill in the first week. My brother had the key.
+coldwater.job_sawmill.a_2,"I know what is there now. I have a strip of cloth for him, and I will not tie it while that thing still beats."
+coldwater.job_sawmill.yes,I will end it.
+coldwater.job_sawmill.no,I am sorry. I cannot.
+coldwater.job_sawmill.done_1,Then I can tie it.
+coldwater.job_sawmill.done_2,He kept this behind the door. He said it was for bears. Take it with you.
+coldwater.job_tower.off,Switch off the radio on top of the fire tower
+coldwater.job_tower.tell,Tell Tobin that the radio is off
+coldwater.job_tower.title,A clean silence
+coldwater.job_tower.summary,"A radio at the top of the fire tower hisses day and night, and Tobin cannot hear past it."
+coldwater.job_tower.topic,You keep rubbing your ears.
+coldwater.job_tower.a_1,"There is a radio on the fire tower. It hisses. All day and all night, one long hiss."
+coldwater.job_tower.a_2,You cannot hear it from here. I can. Please go up and turn it off.
+coldwater.job_tower.yes,I will go up.
+coldwater.job_tower.no,Try to ignore it.
+coldwater.job_tower.done_1,It stopped just after you got there. I nearly cried.
+coldwater.job_tower.done_2,"Now I can hear the road again. Two trucks last night, a long way east. Soldiers."
+coldwater.job_callers.kill,Kill 2 Callers
+coldwater.job_callers.tell,Go back to Tobin
+coldwater.job_callers.title,Borrowed voices
+coldwater.job_callers.summary,A Caller has learned the voices of the Choir. Tobin wants them back.
+coldwater.job_callers.topic,What was that voice last night?
+coldwater.job_callers.a_1,Two Callers sit out there and use our voices. One of them does Edda's mother.
+coldwater.job_callers.a_2,"She walked out to it last week, barefoot. We caught her at the fence. Next time we might not."
+coldwater.job_callers.yes,They will stop.
+coldwater.job_callers.no,Lock your doors.
+coldwater.job_callers.done_1,Quiet. I mean really quiet. Edda slept until noon.
+coldwater.job_callers.done_2,These are too loud for us. You seem to like loud things.
+coldwater.job_mine.den,Silence the Deep Choir at the bottom of the No. 6 mine
+coldwater.job_mine.tell,Tell Tobin what you did
+coldwater.job_mine.title,Eleven voices
+coldwater.job_mine.summary,The first singers of the Choir went down the No. 6 mine and never came up. They still sing.
+coldwater.job_mine.topic,You do not like the song from the mine.
+coldwater.job_mine.a_1,Everyone here thinks the eleven in the mine are singing. I hear better than they do. They are screaming.
+coldwater.job_mine.a_2,"A shift horn is louder than they are. It breaks the song. While it is broken, they can be hurt."
+coldwater.job_mine.a_3,Put stone between you and them when they breathe in. And do not tell Aurel until it is done.
+coldwater.job_mine.yes,I will let them rest.
+coldwater.job_mine.no,I am not going down there.
+coldwater.job_mine.done_1,"I heard it end. Eleven people breathed out, one after the other. I counted."
+coldwater.job_mine.done_2,Aurel has not spoken since. I think she knew. Solvay left these for whoever did it.
+coldwater.job_bloom.bring,Bring Sister Wick 3 bloom
+coldwater.job_bloom.title,Pale harvest
+coldwater.job_bloom.summary,Sister Wick makes something out of bloom that lets the sick sleep.
+coldwater.job_bloom.topic,Is anyone here ill?
+coldwater.job_bloom.a_1,Six of ours do not sleep any more. There is a tea for it. It is made from bloom.
+coldwater.job_bloom.a_2,"Cut it where it grows, below, and bring me three. I pay for it with something better."
+coldwater.job_bloom.yes,I will bring you some.
+coldwater.job_bloom.no,I am keeping mine.
+coldwater.job_bloom.done_1,"Still wet. Good, it has not turned."
+coldwater.job_bloom.done_2,"They will sleep tonight. This is suppressant. I do not use it, and I do not judge you for wanting to."
+coldwater.use.hives,Look into the hives
+coldwater.use.names,Tie the names
+coldwater.use.candle,Light the candle
+coldwater.use.radio,Switch off the radio
