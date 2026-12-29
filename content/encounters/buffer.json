@@ -1,0 +1,49 @@
+[
+  {
+    "id": "encounter.deserter",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "once": true,
+    "hint_key": "encounters.deserter.hint",
+    "speaker_key": "encounters.deserter.name",
+    "pieces": [{"prop": "sprite.buffer.stump", "at": [0, -1]}, {"person": "npc.encounters.deserter", "at": [0, 0]}]
+  },
+  {
+    "id": "encounter.parachute",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "pieces": [
+      {"prop": "sprite.buffer.ammo_crate", "at": [0, 0]},
+      {"prop": "sprite.world.papers", "at": [2, 0]},
+      {"prop": "sprite.world.papers", "at": [-2, 1], "angle": 80},
+      {
+        "dialogue": "dialogue.encounters.parachute",
+        "at": [0, 1],
+        "use_key": "encounters.parachute.use",
+        "hold": 2
+      }
+    ]
+  },
+  {
+    "id": "encounter.papers",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "hint_key": "encounters.papers.hint",
+    "speaker_key": "encounters.patrol.name",
+    "pieces": [
+      {"prop": "sprite.buffer.barrier", "at": [0, 1.0], "size": [2.4, 0.6]},
+      {"person": "npc.encounters.patrol", "at": [0, 0], "turns": "enemy.fca_trooper"},
+      {"person": "npc.encounters.patrol_b", "at": [3, -1], "turns": "enemy.fca_trooper"}
+    ]
+  },
+  {
+    "id": "encounter.sweeper",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "pieces": [
+      {"prop": "sprite.buffer.mine_sign", "at": [-2, -2]},
+      {"prop": "sprite.buffer.mine_sign", "at": [2, -2]},
+      {"person": "npc.encounters.sweeper", "at": [0, 0]}
+    ]
+  }
+]

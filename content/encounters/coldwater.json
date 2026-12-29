@@ -1,0 +1,65 @@
+[
+  {
+    "id": "encounter.pilgrims",
+    "regions": ["coldwater"],
+    "min_day": 17,
+    "pieces": [
+      {"person": "npc.encounters.pilgrim", "at": [0, 0]},
+      {"person": "npc.encounters.pilgrim_b", "at": [2, 0]},
+      {"enemy": "enemy.husk", "at": [0, -3], "asleep": true},
+      {"enemy": "enemy.husk", "at": [4, -2], "asleep": true},
+      {"enemy": "enemy.husk", "at": [-3, -2], "asleep": true}
+    ]
+  },
+  {
+    "id": "encounter.firewood",
+    "regions": ["coldwater"],
+    "min_day": 16,
+    "pieces": [
+      {"prop": "sprite.world.log", "at": [0, -1]},
+      {"prop": "sprite.world.log", "at": [1, -2], "angle": 20},
+      {"person": "npc.encounters.widow", "at": [0, 1]}
+    ]
+  },
+  {
+    "id": "encounter.snare",
+    "regions": ["coldwater"],
+    "min_day": 16,
+    "once": true,
+    "hint_key": "encounters.snare.hint",
+    "speaker_key": "encounters.hunter.name",
+    "pieces": [
+      {"prop": "sprite.world.log", "at": [1.0, 0]},
+      {"person": "npc.encounters.hunter", "at": [0, 1]},
+      {"enemy": "enemy.sprinter", "at": [0, 0], "count": 2, "group": "heard", "arrives": true}
+    ]
+  },
+  {
+    "id": "encounter.voice_in_the_ditch",
+    "regions": ["coldwater"],
+    "elsewhere_from_day": 26,
+    "min_day": 16,
+    "hint_key": "encounters.voice_in_the_ditch.hint",
+    "pieces": [
+      {"prop": "sprite.world.suitcase", "at": [0, -1]},
+      {"prop": "sprite.world.leaves", "at": [1, 0]},
+      {"enemy": "enemy.caller", "at": [0, 0]},
+      {"item": "item.suppressant", "at": [0, 1]}
+    ]
+  },
+  {
+    "id": "encounter.effigy",
+    "regions": ["coldwater"],
+    "min_day": 16,
+    "pieces": [
+      {"prop": "sprite.coldwater.effigy", "at": [0, 0]},
+      {"prop": "sprite.world.puddle", "at": [2, 2]},
+      {
+        "dialogue": "dialogue.encounters.effigy",
+        "at": [0, 1],
+        "use_key": "encounters.effigy.use",
+        "hold": 1.5
+      }
+    ]
+  }
+]
