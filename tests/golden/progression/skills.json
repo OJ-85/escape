@@ -1,0 +1,10 @@
+{
+  "scene": "res://game/progression/sandbox/progression.tscn",
+  "size": [1920, 1080],
+  "frames": 20,
+  "params": {
+    "page": true,
+    "experience": 40,
+    "commands": ["perk long_wind", "skill agility 4", "perk heavy_hands", "skill wits 1"]
+  }
+}

@@ -1,0 +1,4 @@
+{"entries": [
+  {"id": "skill", "script": "res://game/progression/progression_rules.gd", "params": {"fields": {"tree": "one_of:agility|force|wits", "min": "number?", "max": "number?"}}},
+  {"id": "perk", "script": "res://game/progression/progression_rules.gd", "params": {"fields": {"perk": "ref:perks"}}}
+]}

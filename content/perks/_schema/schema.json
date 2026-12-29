@@ -1,0 +1,32 @@
+{
+  "type": "object",
+  "required": ["id", "tree", "level", "name_key", "desc_key"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "description": "perk.<name>"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "tree": {"type": "string", "enum": ["agility", "force", "wits"]},
+    "level": {"type": "integer", "minimum": 1, "maximum": 10, "description": "Two perks share a level, and the player gets one of them"},
+    "name_key": {"type": "string", "x-text": true},
+    "desc_key": {"type": "string", "x-text": true},
+    "effects": {
+      "type": "object",
+      "description": "What the player's body does differently. A new effect is carried out in skill_body.gd.",
+      "additionalProperties": false,
+      "properties": {
+        "stamina_cost": {"type": "number", "minimum": 0, "description": "factor"},
+        "stamina_regen": {"type": "number", "minimum": 0, "description": "factor"},
+        "damage_taken": {"type": "number", "minimum": 0, "description": "factor"},
+        "melee_damage": {"type": "number", "minimum": 0, "description": "factor"},
+        "kill_stamina": {"type": "number", "minimum": 0, "description": "stamina back for each kill"},
+        "healing": {"type": "number", "minimum": 0, "description": "extra share of what a healing item gives"},
+        "backpack_rows": {"type": "number", "minimum": 0},
+        "long_jump": {"type": "number", "minimum": 0, "description": "1 for yes"}
+      }
+    },
+    "tuning": {
+      "type": "object",
+      "description": "Factors on tuning numbers, by <feature>.<key>. They must be read when they are used."
+    }
+  }
+}

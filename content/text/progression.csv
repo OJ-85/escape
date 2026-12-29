@@ -1,0 +1,44 @@
+keys,en
+progression.title,Skills
+progression.tree.agility,Agility
+progression.tree.agility.from,"Grows with vaults, climbs and jumps."
+progression.tree.force,Force
+progression.tree.force.from,Grows with fighting.
+progression.tree.wits,Wits
+progression.tree.wits.from,"Grows with searching, making and reading."
+progression.level,Level {level}
+progression.level.next,{have} of {need} to the next level
+progression.level.last,Mastered
+progression.choose,Level {level}: choose one
+progression.locked,From level {level}
+progression.chosen,Level {level}
+progression.take,Learn it
+progression.level_up,{tree} is now level {level}.
+progression.level_up.choice,{tree} is now level {level}. Choose a skill in the pause menu.
+progression.refused.locked,This tree has to grow first.
+progression.refused.passed,You chose the other one.
+progression.refused.taken,You know this already.
+progression.perk.long_wind,Long wind
+progression.perk.long_wind.desc,Everything costs 15% less stamina.
+progression.perk.soft_steps,Soft steps
+progression.perk.soft_steps.desc,Walking and jogging can be heard only 60% as far.
+progression.perk.long_jump,Long jump
+progression.perk.long_jump.desc,Jump gaps of up to 5.5 metres instead of 4.
+progression.perk.second_wind,Second wind
+progression.perk.second_wind.desc,Stamina comes back 30% faster.
+progression.perk.heavy_hands,Heavy hands
+progression.perk.heavy_hands.desc,Blows deal 15% more damage.
+progression.perk.thick_skin,Thick skin
+progression.perk.thick_skin.desc,You lose 12% less health to every harm.
+progression.perk.adrenaline,Adrenaline
+progression.perk.adrenaline.desc,Every kill gives back 25 stamina.
+progression.perk.iron_guard,Iron guard
+progression.perk.iron_guard.desc,Blocking costs 40% less stamina.
+progression.perk.deep_pockets,Deep pockets
+progression.perk.deep_pockets.desc,One more row in the backpack.
+progression.perk.steady_hands,Steady hands
+progression.perk.steady_hands.desc,Locks forgive more when you pick them.
+progression.perk.caretaker,Caretaker
+progression.perk.caretaker.desc,Worn weapons keep more of their strength and jam half as often.
+progression.perk.field_medic,Field medic
+progression.perk.field_medic.desc,Healing items give back 35% more health.

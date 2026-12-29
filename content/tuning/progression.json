@@ -1,0 +1,15 @@
+{
+  "experience": {
+    "level_costs": [60, 90, 130, 180, 240, 310, 390, 480, 580, 700],
+    "night_factor": 2.0,
+    "force": {
+      "per_damage": 0.1,
+      "per_enemy_health": 0.1
+    },
+    "wits": {
+      "search": 4,
+      "craft": 8,
+      "blueprint": 30
+    }
+  }
+}
