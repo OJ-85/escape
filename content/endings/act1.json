@@ -1,0 +1,13 @@
+{
+  "id": "ending.act1", "title_key": "ending.act1.title",
+  "slides": [
+    {"text_key": "ending.act1.gate", "mood": "dawn"},
+    {"text_key": "ending.act1.behind", "mood": "dawn"},
+    {
+      "text_key": "ending.act1.lyle", "mood": "dawn",
+      "when": [{"if": "den_cleared", "den": "den.millrace.school"}]
+    },
+    {"text_key": "ending.act1.ahead", "mood": "dark"},
+    {"text_key": "ending.act1.end", "mood": "dark"}
+  ]
+}

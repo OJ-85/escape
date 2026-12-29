@@ -1,5 +1,9 @@
 [
   {
+    "id": "item.bridge_key", "name_key": "act1.item.bridge_key.name",
+    "desc_key": "act1.item.bridge_key.desc", "icon": "icon.items.gate_key", "category": "quest"
+  },
+  {
     "id": "item.courier_bag", "name_key": "act1.item.courier_bag.name",
     "desc_key": "act1.item.courier_bag.desc", "icon": "icon.items.cloth", "category": "quest"
   }

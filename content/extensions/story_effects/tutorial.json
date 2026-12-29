@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {
+      "id": "open_crossing", "script": "res://game/tutorial/story/act_rules.gd",
+      "params": {"fields": {"crossing": "string", "ending": "string"}}
+    }
+  ]
+}

@@ -568,6 +568,7 @@ top = PackedStringArray("........11......", "........11......", "...............
 low = PackedInt32Array(8, 0, 2, 2, 0, 12, 1, 3)
 walk_points = PackedVector2Array(3, 3, 3, 78, 3, 114, 3, 174, 3, 370, 3, 494, 3, 515, 46, 370, 46, 494, 242, 3, 242, 78, 334, 3, 334, 78, 515, 3, 515, 78, 515, 370, 515, 494, 515, 515)
 walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 9, 10, 1), PackedInt32Array(11, 13, 14, 12), PackedInt32Array(1, 10, 12, 14, 15, 7, 4, 3, 2), PackedInt32Array(7, 15, 16, 8), PackedInt32Array(5, 8, 16, 17, 6)])
+markers = Array[Dictionary]([{"type": &"spawn", "cell": Vector2i(45, 21), "props": {"npc": "npc.act1.marsh"}}])
 
 [sub_resource type="Resource" id="roof_3_1"]
 script = ExtResource("2")

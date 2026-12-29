@@ -1,1 +1,63 @@
-[]
+[
+  {
+    "id": "dialogue.act1.marsh", "npc": "npc.act1.marsh",
+    "start": [{"when": [{"if": "flag", "flag": "act1.marsh_met"}], "to": "hub"}, {"to": "first"}],
+    "nodes": [
+      {
+        "id": "first", "effects": [{"do": "set_flag", "flag": "act1.marsh_met"}],
+        "lines": [
+          {"text_key": "act1.marsh.first_1", "narration": true},
+          {"text_key": "act1.marsh.first_2"},
+          {"text_key": "act1.marsh.first_3"}
+        ],
+        "next": [{"to": "hub"}]
+      },
+      {
+        "id": "hub", "topics": true,
+        "lines": [
+          {
+            "text_key": "act1.marsh.hub_1",
+            "when": [{"if": "den_cleared", "den": "den.millrace.school", "not": true}]
+          },
+          {
+            "text_key": "act1.marsh.hub_2",
+            "when": [{"if": "den_cleared", "den": "den.millrace.school"}]
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "act1.marsh.hub_c1", "to": "she", "once": true,
+            "when": [{"if": "den_cleared", "den": "den.millrace.school", "not": true}]
+          },
+          {
+            "text_key": "act1.marsh.hub_c2", "to": "how",
+            "when": [{"if": "den_cleared", "den": "den.millrace.school", "not": true}]
+          },
+          {"text_key": "act1.marsh.hub_c3", "to": "stay", "once": true},
+          {
+            "text_key": "act1.marsh.hub_c4", "to": "down", "once": true,
+            "when": [{"if": "den_cleared", "den": "den.millrace.school"}]
+          },
+          {"text_key": "act1.marsh.hub_c5", "to": "end"}
+        ]
+      },
+      {"id": "she", "lines": [{"text_key": "act1.marsh.she_1"}], "next": [{"to": "hub"}]},
+      {
+        "id": "how",
+        "lines": [
+          {"text_key": "act1.marsh.how_1"},
+          {"text_key": "act1.marsh.how_2"},
+          {"text_key": "act1.marsh.how_3"},
+          {"text_key": "act1.marsh.how_4"}
+        ],
+        "next": [{"to": "hub"}]
+      },
+      {
+        "id": "stay",
+        "lines": [{"text_key": "act1.marsh.stay_1"}, {"text_key": "act1.marsh.stay_2"}],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "down", "lines": [{"text_key": "act1.marsh.down_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]

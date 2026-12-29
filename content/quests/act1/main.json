@@ -104,7 +104,8 @@
     "id": "quest.act1.tower", "title_key": "act1.tower.title", "summary_key": "act1.tower.summary",
     "on_complete": [
       {"do": "radio", "dialogue": "dialogue.act1.pinned"},
-      {"do": "experience", "tree": "wits", "amount": 40}
+      {"do": "experience", "tree": "wits", "amount": 40},
+      {"do": "start_quest", "quest": "quest.act1.gym"}
     ],
     "stages": [
       {
@@ -130,6 +131,84 @@
       {
         "id": "pin",
         "objectives": [{"id": "board", "type": "open_board", "text_key": "act1.tower.board"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.gym", "title_key": "act1.gym.title", "summary_key": "act1.gym.summary",
+    "on_complete": [
+      {"do": "radio", "dialogue": "dialogue.act1.key"},
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 15},
+      {"do": "experience", "tree": "force", "amount": 80},
+      {"do": "start_quest", "quest": "quest.act1.bridge"}
+    ],
+    "stages": [
+      {
+        "id": "trail",
+        "objectives": [
+          {
+            "id": "calloway", "type": "talk", "text_key": "act1.gym.calloway",
+            "npc": "npc.act1.calloway"
+          }
+        ]
+      },
+      {
+        "id": "roof",
+        "objectives": [
+          {"id": "marsh", "type": "talk", "text_key": "act1.gym.marsh", "npc": "npc.act1.marsh"}
+        ]
+      },
+      {
+        "id": "den",
+        "objectives": [
+          {
+            "id": "mother", "type": "meet", "text_key": "act1.gym.mother",
+            "when": [{"if": "den_cleared", "den": "den.millrace.school"}]
+          }
+        ],
+        "on_done": [{"do": "give_item", "item": "item.bridge_key", "count": 1}]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.bridge", "title_key": "act1.bridge.title",
+    "summary_key": "act1.bridge.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "open_crossing", "crossing": "crossing.millrace_brennock", "ending": "act1"}
+    ],
+    "stages": [
+      {
+        "id": "wait",
+        "objectives": [
+          {
+            "id": "day", "type": "meet", "text_key": "act1.bridge.day",
+            "when": [{"if": "day", "min": 6}]
+          }
+        ],
+        "on_done": [{"do": "radio", "dialogue": "dialogue.act1.sixth"}]
+      },
+      {
+        "id": "gate",
+        "objectives": [
+          {
+            "id": "bolt", "type": "interact", "text_key": "act1.bridge.bolt",
+            "place": "millrace.bridge.gate"
+          }
+        ],
+        "on_done": [
+          {"do": "take_item", "item": "item.bridge_key", "count": 1},
+          {"do": "radio", "dialogue": "dialogue.act1.bridge"}
+        ]
+      },
+      {
+        "id": "over",
+        "objectives": [
+          {
+            "id": "wren", "type": "meet", "text_key": "act1.bridge.wren",
+            "when": [{"if": "flag", "flag": "act1.bridge_open"}]
+          }
+        ]
       }
     ]
   }

@@ -1,6 +1,6 @@
 # Act 1: the story of Millrace
 
-The first days in Millrace: a voice on the radio, a house to hold, the people in the church and the first pin on the escape board. It is content for [quests.md](quests.md), [dialogue.md](dialogue.md) and [npc.md](npc.md). The hints that teach the controls are in [tutorial.md](tutorial.md).
+Six days in Millrace: a voice on the radio, a house to hold, the people in the church, the first pin on the escape board, and the key that lies in the school. It is content for [quests.md](quests.md), [dialogue.md](dialogue.md) and [npc.md](npc.md). The hints that teach the controls are in [tutorial.md](tutorial.md).
 
 Start a new game to play it, or stand among the people of the church with `make run ARGS="--sandbox=act1"`. `quest` in the console starts and finishes quests, and `route known signal` pins the first route.
 
@@ -12,6 +12,8 @@ Start a new game to play it, or stand among the people of the church with `make 
 | `engine_house` | `band` | claims it and lives until morning |
 | `hall` | the first dawn | finds the bell at Saint Brendan's and meets the Holdouts |
 | `tower` | `hall` | splices the relay on the water tower, calls Wren from home, opens the board |
+| `gym` | `tower` | asks Calloway about the key, finds Lyle Marsh on the school roof, breaks the den in the gym and gets the bridge key |
+| `bridge` | `gym` | waits for the morning of day 6 and unlocks the gate |
 
 All IDs begin with `quest.act1.`. Running ahead is fine: whatever can be done early uses `meet` with a condition, which also counts what already happened.
 
@@ -41,6 +43,10 @@ Answering "I trust you" at the board sets the flag `act1.wren_trust`.
 | `region`: `region` | the player is in this region |
 | `hideout_claimed`, `hideout_powered`, `hideout_boarded`: `hideout` | it is ours, its generator runs, it has a barricade. The last one only knows doors near the player. |
 
+| Effect | Does |
+| --- | --- |
+| `open_crossing`: `crossing`, `ending` | opens the way to the next region. While that region is not in the game, the run ends with the ending instead, because travelling there would leave a save that cannot be opened. |
+
 The objective `open_board` waits until the player opens an escape board.
 
 ## Style
@@ -50,7 +56,7 @@ The objective `open_board` waits until the player opens an escape board.
 
 ## Known gaps
 
-- The story stops after the board. The school, the key and the bridge follow with the boss's den.
+- Act 1 ends the run (`ending.act1`) until `region.brennock` exists. Then the gate opens the way there by itself.
 - `route.signal` cannot be finished, because the mast stands in Brennock, which does not exist yet. Its finale and ending are stand-ins until that route is built.
 - Nothing is spoken aloud.
 - People have no portraits and wear the player's rig with a tint.

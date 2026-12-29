@@ -90,6 +90,48 @@
   },
   {
     "id": "dialogue.act1.pinned", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
-    "nodes": [{"id": "a", "lines": [{"text_key": "act1.pinned.a_1"}], "next": [{"to": "end"}]}]
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "act1.pinned.a_1"}, {"text_key": "act1.pinned.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.key", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.key.a_1"},
+          {"text_key": "act1.key.a_2"},
+          {"text_key": "act1.key.a_3", "when": [{"if": "day", "max": 5}]},
+          {"text_key": "act1.key.a_4", "when": [{"if": "day", "min": 6}]}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.last_night", "npc": "npc.act1.wren", "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "act1.last_night.a_1"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.act1.sixth", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "act1.sixth.a_1"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.act1.bridge", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "act1.bridge.a_1"}, {"text_key": "act1.bridge.a_2"}],
+        "next": [{"to": "b"}]
+      },
+      {
+        "id": "b", "effects": [{"do": "set_flag", "flag": "act1.bridge_open"}],
+        "lines": [{"text_key": "act1.bridge.b_1"}], "next": [{"to": "end"}]
+      }
+    ]
   }
 ]

@@ -13,5 +13,9 @@
   {
     "id": "npc.act1.haddad", "name_key": "act1.haddad.name", "faction": "faction.holdouts",
     "colour": "#9db4bd", "essential": true, "barks": ["act1.haddad.bark_1"]
+  },
+  {
+    "id": "npc.act1.marsh", "name_key": "act1.marsh.name", "faction": "faction.holdouts",
+    "colour": "#8a8d92", "essential": true, "barks": ["act1.marsh.bark_1"]
   }
 ]

@@ -32,5 +32,22 @@
       {"id": "gate", "lines": [{"text_key": "act1.calloway.gate_1"}], "next": [{"to": "hub"}]},
       {"id": "ankle", "lines": [{"text_key": "act1.calloway.ankle_1"}], "next": [{"to": "hub"}]}
     ]
+  },
+  {
+    "id": "dialogue.act1.calloway_key", "npc": "npc.act1.calloway",
+    "when": [{"if": "stage", "quest": "quest.act1.gym", "stage": "trail"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "effects": [{"do": "set_flag", "flag": "act1.calloway_met"}],
+        "lines": [
+          {"text_key": "act1.calloway_key.a_1"},
+          {"text_key": "act1.calloway_key.a_2"},
+          {"text_key": "act1.calloway_key.a_3"},
+          {"text_key": "act1.calloway_key.a_4"}
+        ],
+        "choices": [{"text_key": "act1.calloway_key.a_c1", "to": "end"}]
+      }
+    ]
   }
 ]

@@ -36,7 +36,7 @@ i light colour=#ffb366 radius_m=8
 m prop asset=sprite.world.lamp_post physics=low angle=270
 j light colour=#ff5a46 radius_m=5
 F container kind=crate loot=loot.common.police
-0 marker id=millrace.bridge.gate
+0 marker id=millrace.bridge.gate use=act1.use.gate hold=2
 N tile asset=tile.millrace.hedge physics=veil
 y prop asset=sprite.world.tree_dead physics=low
 f prop asset=sprite.world.tree_dead physics=low angle=110
