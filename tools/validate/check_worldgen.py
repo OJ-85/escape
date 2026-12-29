@@ -49,6 +49,22 @@ def blocks_for(region: dict, blueprint: Blueprint) -> tuple[int, int]:
     )
 
 
+def check_roof_ports(region: dict, locations: dict[str, Blueprint]) -> list[str]:
+    """Catwalks are as wide as a port, so every port has to have the same width."""
+    if "roofways" not in region:
+        return []
+    problems = []
+    fixed = [entry["location"] for entry in region["landmarks"] + region.get("crossings", [])]
+    for place in fixed + region["sites"]["pool"]:
+        found = locations[place].markers() if place in locations else ()
+        cells = {(x, y) for _, x, y, kind in found if kind.type == "roof_port"}
+        for x, y in cells:
+            steps = ((1, 0), (-1, 0), (0, 1), (0, -1))
+            if sum((x + dx, y + dy) in cells for dx, dy in steps) != 1:
+                problems.append(f"{place}: the roof port at {x + 1}, {y + 1} is not 2 cells wide")
+    return problems
+
+
 def check_places(region: dict, locations: dict[str, Blueprint], used: dict[str, str]) -> list[str]:
     problems = []
     fixed = [entry["location"] for entry in region["landmarks"] + region.get("crossings", [])]
@@ -135,6 +151,7 @@ def main() -> int:
     problems = check_overlaps(regions)
     for name, region in regions.items():
         found = check_places(region, locations, used) + check_crossings(region, regions, locations)
+        found += check_roof_ports(region, locations)
         problems += [f"{name}: {text}" for text in found]
     for problem in problems:
         print(f"ERROR: {problem}")

@@ -31,6 +31,16 @@ A region is laid out at the start of a run from its rules and the seed: hand-bui
 - **Ground:** `roads.closed_share` leaves out roads between empty blocks. `yards` are the kinds of ground inside blocks. `per_hectare` counts things on 100 by 100 metres. An odd `road_cells` puts the line in the middle of the road.
 - `origin_m` is where the region lies in the state. Regions share one coordinate system and may not overlap.
 
+## Ways between the roofs
+
+With `roofways` in the region file, neighbours are joined from roof to roof across the street: by a catwalk, by a catwalk with a piece missing that takes a jump, or by a pair of ziplines. Which ones there are follows from the seed, but every place that takes part can always be reached from every other one by roof. Leave `roofways` out and nothing changes.
+
+- A place takes part when its roof has ports: `<letter> roof_port`, on two cells side by side at the edge of the map. It is the only floor that `mapc` allows at the edge of a roof. Give a place a port on each side, or it can only be joined on some.
+- Every step from port to port has to be possible: no floor of the roof may be cut off, except by a jump, a vault or a zipline.
+- Catwalks run over the road between two facing places, from port to port. Ports at the same height give a straight one.
+- A place without ports is left out and can cut others off, so a region like this needs few of those and few empty blocks. The generator tries again until all are joined.
+- `RoofRunner` in `tests/scenario/worldgen/` takes the bot over the roofs. Try it by hand in the sandbox `worldgen/roofs`.
+
 ## Playing a region
 
 Register the play scene with a higher order than the current one, and new runs start there:
@@ -61,6 +71,7 @@ Register the play scene with a higher order than the current one, and new runs s
 | `RegionPlan` | Which location stands where. Saved with the run. |
 | `RegionFill` | The ground between them, cell by cell. Follows from the plan and the seed. |
 | `RegionGround` | Turns the ground into a `MapLocation`, with walkable area and collision |
+| `RegionRoofways` | The ways between the roofs. Follows from the plan and the seed. |
 | `RegionBuilder` | Puts the ground and the locations into the world |
 | `RegionCheck` | Lists what is wrong with a layout |
 | `RegionService`, `RegionPlay`, `RegionCrossing` | Regions in a run, see above |

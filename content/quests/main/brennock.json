@@ -1,0 +1,116 @@
+[
+  {
+    "id": "quest.main.terminal", "title_key": "main.terminal.title",
+    "summary_key": "main.terminal.summary", "auto_start": true,
+    "requires": [{"if": "region", "region": "region.brennock"}],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.main.over"}],
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "experience", "tree": "wits", "amount": 40},
+      {"do": "start_quest", "quest": "quest.main.rooftops"}
+    ],
+    "stages": [
+      {
+        "id": "hall",
+        "objectives": [
+          {
+            "id": "there", "type": "reach", "text_key": "main.terminal.there",
+            "place": "brennock.terminal.hall", "radius_m": 8
+          }
+        ]
+      },
+      {
+        "id": "meet",
+        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.terminal.osei", "npc": "npc.main.osei"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.rooftops", "title_key": "main.rooftops.title",
+    "summary_key": "main.rooftops.summary",
+    "on_complete": [
+      {"do": "radio", "dialogue": "dialogue.main.crash_call"},
+      {"do": "start_quest", "quest": "quest.main.date"}
+    ],
+    "stages": [
+      {
+        "id": "way",
+        "objectives": [{"id": "tran", "type": "talk", "text_key": "main.rooftops.tran", "npc": "npc.main.tran"}]
+      },
+      {
+        "id": "crash",
+        "on_done": [
+          {"do": "give_item", "item": "item.evidence_orders", "count": 1},
+          {"do": "talk", "dialogue": "dialogue.main.crash"},
+          {"do": "experience", "tree": "agility", "amount": 60}
+        ],
+        "objectives": [
+          {
+            "id": "recorder", "type": "interact", "text_key": "main.rooftops.recorder",
+            "place": "brennock.crash.recorder"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.date", "title_key": "main.date.title", "summary_key": "main.date.summary",
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "start_quest", "quest": "quest.main.ways"}
+    ],
+    "stages": [
+      {
+        "id": "play",
+        "objectives": [{"id": "wren", "type": "talk", "text_key": "main.date.wren", "npc": "npc.act1.wren"}]
+      },
+      {
+        "id": "tell",
+        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.date.osei", "npc": "npc.main.osei"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.ways", "title_key": "main.ways.title", "summary_key": "main.ways.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "start_quest", "quest": "quest.main.tunnel"}
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [
+          {"id": "tran", "type": "talk", "text_key": "main.ways.tran", "npc": "npc.main.tran"},
+          {"id": "sayre", "type": "talk", "text_key": "main.ways.sayre", "npc": "npc.main.sayre"},
+          {"id": "board", "type": "open_board", "text_key": "main.ways.board", "optional": true}
+        ]
+      },
+      {
+        "id": "proof",
+        "objectives": [{"id": "osei", "type": "talk", "text_key": "main.ways.osei", "npc": "npc.main.osei"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.tunnel", "title_key": "main.tunnel.title",
+    "summary_key": "main.tunnel.summary",
+    "on_complete": [
+      {"do": "radio", "dialogue": "dialogue.main.tunnel_open"},
+      {"do": "experience", "tree": "wits", "amount": 60},
+      {"do": "start_quest", "quest": "quest.main.toll"},
+      {"do": "open_crossing", "crossing": "crossing.brennock_stacks", "ending": "main_pause"}
+    ],
+    "stages": [
+      {
+        "id": "power",
+        "objectives": [
+          {
+            "id": "switch", "type": "interact", "text_key": "main.tunnel.switch",
+            "place": "brennock.tunnel.switch"
+          }
+        ]
+      }
+    ]
+  }
+]

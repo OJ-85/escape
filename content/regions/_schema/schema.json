@@ -243,6 +243,34 @@
         }
       }
     },
+    "roofways": {
+      "type": "object",
+      "description": "Ways between the roofs of neighbours, from one `roof_port` to the next",
+      "required": ["tile", "spare_share", "cables_share", "broken_share", "broken_cells"],
+      "additionalProperties": false,
+      "properties": {
+        "tile": {"type": "string", "x-asset": true},
+        "spare_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Share of the ways that exist though the roofs are joined without them"
+        },
+        "cables_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Share that are a pair of ziplines, one in each direction"
+        },
+        "broken_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Share that are a catwalk with a piece missing"
+        },
+        "broken_cells": {"type": "integer", "minimum": 1, "maximum": 4, "description": "How far to jump there"}
+      }
+    },
     "population": {
       "type": "object",
       "required": ["types"],

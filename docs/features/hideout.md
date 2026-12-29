@@ -47,7 +47,7 @@ home.power.disconnect_load(&"workbench")
 ```
 
 - **Night director:** claimed hideouts are in the group `night_home`, with `night_home_id()`, `night_home_radius_m()` and `night_entrances()`. The director emits `siege_started` and `siege_ended`; this feature only listens. A `power_cut` event of the domain `director` stops the generator.
-- **Death and respawn:** `system.last_slept` and `system.last_bed`.
+- **Death and respawn:** `system.last_slept` and `system.last_bed`. When the player wakes at home after a death, infected that got in and are awake are gone.
 - **Crafting and loot:** the items are `item.uv_lamp`, `item.trap_spikes`, `item.trap_jaws`, `item.trap_shock` and `item.trap_fire`. They are in the `loot.common` tables, see [loot.md](loot.md).
 - **A new trap** is an entry in `content/hideout/`, an item with the effect `place_<name>`, and that effect in the `item_effects` slot.
 

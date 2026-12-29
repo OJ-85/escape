@@ -26,6 +26,8 @@ var ground: Dictionary = {}
 var roads: Dictionary = {}
 var yards: Array[Dictionary] = []
 var population: Dictionary = {}
+## The ways between the roofs, or empty when each roof is on its own.
+var roofways: Dictionary = {}
 
 
 ## Like Content, but also knows the test regions, whose IDs start with `region.sandbox.`.
