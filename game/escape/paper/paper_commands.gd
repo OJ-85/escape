@@ -1,0 +1,22 @@
+extends RefCounted
+## Console commands for the disguise.
+
+
+func _init() -> void:
+	Debug.register(&"disguise", "disguise [on|off|blow]", "Wear the uniform", _disguise)
+
+
+func _disguise(args: PackedStringArray) -> String:
+	var disguise: PaperDisguise = PaperDisguise.current(Engine.get_main_loop() as SceneTree)
+	var inventory: InventoryComponent = StoryRule.inventory()
+	if disguise == null or inventory == null:
+		return "There is no player"
+	match "" if args.is_empty() else args[0]:
+		"on":
+			PaperDisguise.dress(inventory)
+		"off":
+			PaperDisguise.undress(inventory)
+		"blow":
+			disguise.blow()
+	var state: String = "blown" if disguise.is_blown() else "worn" if disguise.is_worn() else "off"
+	return "%s, suspicion %.2f %s" % [state, disguise.suspicion, disguise.fault]
