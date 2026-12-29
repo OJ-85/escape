@@ -1,6 +1,9 @@
 class_name TraversalSystem
 extends Node
-## One per world. Dims the street while the player is on a roof.
+## One per world. Dims the street while the player is on a roof, and gives new infected their
+## moves.
+
+const CHECK_FRAMES: int = 10
 
 var _tuning: TuningTable = Content.tuning(&"traversal")
 var _world: WorldRoot = null
@@ -14,6 +17,22 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_follow_player()
+	if Engine.get_physics_frames() % CHECK_FRAMES == 0:
+		equip_infected()
+
+
+## Adds the moves to every infected whose type has a tag for them.
+func equip_infected() -> void:
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		var infected: Infected = node as Infected
+		if infected == null or infected.def == null:
+			continue
+		var is_able: bool = (
+			infected.def.has_tag(TraversalClimber.VAULTS)
+			or infected.def.has_tag(TraversalClimber.CLIMBS)
+		)
+		if is_able and not infected.has_node(NodePath(TraversalClimber.NAME)):
+			infected.add_child(TraversalClimber.new())
 
 
 ## The street seen from a roof lies in the haze below, so that roofs stand out from it.
