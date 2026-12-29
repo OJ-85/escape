@@ -1,0 +1,86 @@
+keys,en
+items.scrap.name,Scrap metal
+items.scrap.desc,"Bent brackets, bolts and sheet. Everything starts here."
+items.wood.name,Wood
+items.wood.desc,Boards pried from floors and fences. Good for barricades.
+items.cloth.name,Cloth
+items.cloth.desc,"Torn sheets and shirts, mostly clean."
+items.chemicals.name,Chemicals
+items.chemicals.desc,"Bleach, drain cleaner, pool acid. Do not breathe in."
+items.electronics.name,Electronics
+items.electronics.desc,Boards and wire stripped from dead machines.
+items.tape.name,Tape
+items.tape.desc,Holds a weapon together for one more night.
+items.blades.name,Blades
+items.blades.desc,"Saw teeth, razors, broken shears."
+items.fuel.name,Fuel
+items.fuel.desc,"One litre of petrol. An hour of light, or a fire."
+items.bloom.name,Bloom
+items.bloom.desc,Pale growth cut from the infected at night. It is still warm.
+items.bandage.name,Bandage
+items.bandage.desc,Stops bleeding and closes small wounds.
+items.first_aid_kit.name,First aid kit
+items.first_aid_kit.desc,"A sealed kit from an ambulance. Rare, and worth a detour."
+items.painkillers.name,Painkillers
+items.painkillers.desc,"Takes the edge off, for a while."
+items.splint.name,Splint
+items.splint.desc,Two slats and a strap. Sets a broken bone.
+items.suppressant.name,Suppressant
+items.suppressant.desc,"An Ostrander autoinjector. Pushes Pallor back, never out."
+items.canned_food.name,Canned food
+items.canned_food.desc,The label is gone. It is probably beans.
+items.water_bottle.name,Water bottle
+items.water_bottle.desc,"Boiled, filtered and boiled again."
+items.energy_drink.name,Energy drink
+items.energy_drink.desc,"Warm, flat and two years out of date. Still works."
+items.kitchen_knife.name,Kitchen knife
+items.kitchen_knife.desc,Quick and quiet. You have to get close.
+items.claw_hammer.name,Claw hammer
+items.claw_hammer.desc,Built for nails.
+items.pipe_wrench.name,Pipe wrench
+items.pipe_wrench.desc,"Slow, heavy and hard to break."
+items.baseball_bat.name,Baseball bat
+items.baseball_bat.desc,"Millrace Little League, 2019. Long reach."
+items.fire_axe.name,Fire axe
+items.fire_axe.desc,"Opens doors, and everything behind them."
+items.bottle.name,Glass bottle
+items.bottle.desc,Throw it. They will go and look.
+items.firecrackers.name,Firecrackers
+items.firecrackers.desc,Ten seconds of noise somewhere you are not.
+items.petrol_bomb.name,Petrol bomb
+items.petrol_bomb.desc,"A bottle, a rag and a bad idea."
+items.torch.name,Torch
+items.torch.desc,"It shows you the dark, and shows you to the dark."
+items.lockpick.name,Lockpick
+items.lockpick.desc,Bent wire. Breaks when you hurry.
+items.battery.name,Battery
+items.battery.desc,"Half charged, if you are lucky."
+items.respirator.name,Respirator
+items.respirator.desc,Makes den air safe to breathe. Listen to the filter.
+items.padded_jacket.name,Padded jacket
+items.padded_jacket.desc,Magazines taped inside the sleeves. Teeth hate it.
+items.full,No room for {item}
+items.no_effect,{item} would do nothing now
+items.no_healing,Nothing to heal with
+items.cannot_drop,You should keep {item}
+items.prompt.pick_up,Take
+items.prompt.search,Search
+items.container,Container
+items.crate,Crate
+items.screen.backpack,Backpack
+items.screen.hotbar,Hotbar
+items.screen.equipment,Worn
+items.screen.use,Use
+items.screen.equip,Equip
+items.screen.stow,Put away
+items.screen.split,Split
+items.screen.drop,Drop
+items.screen.transfer,Move
+items.screen.take_all,Take all
+items.screen.sort,Sort
+items.screen.close,Close
+items.screen.empty,Select an item to see what it does.
+items.slot.head,Head
+items.slot.body,Body
+items.slot.tool,Tool
+items.slot.light,Light

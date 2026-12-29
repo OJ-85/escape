@@ -50,6 +50,36 @@
     "value": {
       "type": "number",
       "minimum": 0
+    },
+    "equip_slot": {
+      "type": "string",
+      "enum": [
+        "head",
+        "body",
+        "tool",
+        "light"
+      ]
+    },
+    "use_effects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "effect",
+          "amount"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "effect": {
+            "type": "string",
+            "description": "An entry of the item_effects extension slot."
+          },
+          "amount": {
+            "type": "number"
+          }
+        }
+      }
     }
   }
 }

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "item.respirator",
+    "name_key": "items.respirator.name",
+    "desc_key": "items.respirator.desc",
+    "icon": "icon.items.respirator",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 30,
+    "equip_slot": "head"
+  },
+  {
+    "id": "item.padded_jacket",
+    "name_key": "items.padded_jacket.name",
+    "desc_key": "items.padded_jacket.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 25,
+    "equip_slot": "body"
+  }
+]

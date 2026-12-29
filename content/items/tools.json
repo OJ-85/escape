@@ -1,0 +1,21 @@
+[
+  {
+    "id": "item.torch",
+    "name_key": "items.torch.name",
+    "desc_key": "items.torch.desc",
+    "icon": "icon.items.torch",
+    "category": "tool",
+    "stack_max": 1,
+    "value": 10,
+    "equip_slot": "light"
+  },
+  {
+    "id": "item.lockpick",
+    "name_key": "items.lockpick.name",
+    "desc_key": "items.lockpick.desc",
+    "icon": "icon.items.lockpick",
+    "category": "tool",
+    "stack_max": 10,
+    "value": 4
+  }
+]

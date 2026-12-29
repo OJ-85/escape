@@ -1,0 +1,29 @@
+[
+  {
+    "id": "item.bottle",
+    "name_key": "items.bottle.name",
+    "desc_key": "items.bottle.desc",
+    "icon": "icon.items.bottle",
+    "category": "throwable",
+    "stack_max": 5,
+    "value": 1
+  },
+  {
+    "id": "item.firecrackers",
+    "name_key": "items.firecrackers.name",
+    "desc_key": "items.firecrackers.desc",
+    "icon": "icon.items.firecrackers",
+    "category": "throwable",
+    "stack_max": 5,
+    "value": 5
+  },
+  {
+    "id": "item.petrol_bomb",
+    "name_key": "items.petrol_bomb.name",
+    "desc_key": "items.petrol_bomb.desc",
+    "icon": "icon.items.petrol_bomb",
+    "category": "throwable",
+    "stack_max": 3,
+    "value": 12
+  }
+]
