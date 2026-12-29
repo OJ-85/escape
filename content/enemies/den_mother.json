@@ -66,7 +66,7 @@
     "sound_attack": "sfx.infected.den_mother_attack",
     "sound_hurt": "sfx.infected.den_mother_hurt",
     "sound_death": "sfx.infected.den_mother_death",
-    "sound_step": "sfx.infected.brute_step"
+    "sound_step": "sfx.infected.den_mother_step"
   },
   {
     "id": "enemy.den_brood",
@@ -95,9 +95,11 @@
     "poise": 15,
     "stagger_seconds": 0.8,
     "step_m": 0.5,
-    "sound_notice": "sfx.infected.crawler_notice",
-    "sound_attack": "sfx.infected.crawler_attack",
-    "sound_hurt": "sfx.infected.crawler_hurt",
-    "sound_death": "sfx.infected.crawler_death"
+    "sound_call": "sfx.infected.den_brood_call",
+    "sound_step": "sfx.infected.den_brood_step",
+    "sound_notice": "sfx.infected.den_brood_notice",
+    "sound_attack": "sfx.infected.den_brood_attack",
+    "sound_hurt": "sfx.infected.den_brood_hurt",
+    "sound_death": "sfx.infected.den_brood_death"
   }
 ]

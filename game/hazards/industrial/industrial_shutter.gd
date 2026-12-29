@@ -46,7 +46,7 @@ func _physics_process(_delta: float) -> void:
 	if wants_up == is_up or (not wants_up and _is_occupied()):
 		return
 	_set_up(wants_up)
-	Services.audio.play_at(&"sfx.world.metal_groan", global_position, level())
+	Services.audio.play_at(&"sfx.industrial.shutter", global_position, level())
 
 
 func _set_up(value: bool) -> void:

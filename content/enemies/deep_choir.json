@@ -66,7 +66,7 @@
     "sound_attack": "sfx.infected.deep_choir_attack",
     "sound_hurt": "sfx.infected.deep_choir_hurt",
     "sound_death": "sfx.infected.deep_choir_death",
-    "sound_step": "sfx.infected.brute_step"
+    "sound_step": "sfx.infected.deep_choir_step"
   },
   {
     "id": "enemy.deep_choir_voice",
@@ -95,9 +95,11 @@
     "poise": 15,
     "stagger_seconds": 0.8,
     "step_m": 0.5,
-    "sound_notice": "sfx.infected.cantor_notice",
-    "sound_attack": "sfx.infected.cantor_attack",
-    "sound_hurt": "sfx.infected.cantor_hurt",
-    "sound_death": "sfx.infected.cantor_death"
+    "sound_call": "sfx.infected.deep_choir_voice_call",
+    "sound_notice": "sfx.infected.deep_choir_voice_notice",
+    "sound_attack": "sfx.infected.deep_choir_voice_attack",
+    "sound_hurt": "sfx.infected.deep_choir_voice_hurt",
+    "sound_death": "sfx.infected.deep_choir_voice_death",
+    "sound_step": "sfx.infected.husk_step"
   }
 ]

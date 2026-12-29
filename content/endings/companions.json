@@ -46,6 +46,28 @@
       "text_key": "companions.rusk.dead",
       "mood": "ash",
       "when": [{"if": "companion", "npc": "npc.companions.rusk", "state": "dead"}]
+    },
+    {"text_key": "companions.imani.saved", "mood": "dawn", "survivor": "npc.companions.imani"},
+    {
+      "text_key": "companions.imani.left",
+      "mood": "dark",
+      "when": [{"if": "companion", "npc": "npc.companions.imani", "state": "left"}]
+    },
+    {
+      "text_key": "companions.imani.dead",
+      "mood": "ash",
+      "when": [{"if": "companion", "npc": "npc.companions.imani", "state": "dead"}]
+    },
+    {"text_key": "companions.kit.saved", "mood": "dawn", "survivor": "npc.companions.kit"},
+    {
+      "text_key": "companions.kit.left",
+      "mood": "dark",
+      "when": [{"if": "companion", "npc": "npc.companions.kit", "state": "left"}]
+    },
+    {
+      "text_key": "companions.kit.dead",
+      "mood": "ash",
+      "when": [{"if": "companion", "npc": "npc.companions.kit", "state": "dead"}]
     }
   ]
 }

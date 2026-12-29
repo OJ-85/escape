@@ -8,12 +8,15 @@ const SANDBOXES: Dictionary[String, String] = {
 	"buffer": "buffer/region",
 	"stacks": "stacks/stacks",
 	"coldwater": "coldwater",
+	"brennock": "brennock",
 }
 const NEEDS: Dictionary[StringName, StringName] = {
 	&"npc.companions.teo": &"item.bandage",
 	&"npc.companions.thole": &"item.suppressant",
 	&"npc.companions.dahl": &"item.fuel",
 	&"npc.companions.rusk": &"item.water_bottle",
+	&"npc.companions.imani": &"item.first_aid_kit",
+	&"npc.companions.kit": &"item.canned_food",
 }
 const FINALE: StringName = &"quest.samples.escape_finale"
 

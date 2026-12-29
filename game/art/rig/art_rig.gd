@@ -86,6 +86,16 @@ func wear(look: StringName) -> void:
 		arm.wear(_picture_of(look, arm.upper), _picture_of(look, arm.lower))
 
 
+## Back into the clothes that the rig came with.
+func take_off() -> void:
+	for piece: Dictionary in def.parts:
+		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
+		sprite.visible = true
+		ArtRigArm.dress(sprite, StringName(piece["sprite"] as String))
+	for arm: ArtRigArm in _arms.values():
+		arm.wear(arm.upper, arm.lower)
+
+
 ## The posture on top of walking, such as &"aim". Empty for none.
 func set_stance(animation: StringName) -> void:
 	if animation == &"" or (_clip(animation) != null and _clip(animation).loops()):

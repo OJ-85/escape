@@ -269,3 +269,23 @@ func test_a_save_brings_everything_back() -> void:
 	assert_true(_barricade_near(DOOR).is_built)
 	var lamp: HideoutLamp = _find("HideoutLamp") as HideoutLamp
 	assert_true(_home.state.power.feeds(lamp.load_id()))
+
+
+## Boards that wanted a repair could only be repaired. Without wood they locked the player in.
+func test_damaged_boards_come_down_without_wood() -> void:
+	var place: HideoutBarricade = _barricade_near(DOOR)
+	var tuning: TuningTable = Content.tuning(&"hideout")
+	assert_true(await bot.go_to(DOOR + Vector2(14, -26), 4.0))
+	await bot.frames(2)
+	await bot.hold(&"interact", tuning.number("barricade.build_seconds") + 0.1)
+	assert_true(place.is_built)
+	var health: HealthComponent = HealthComponent.of(place)
+	health.apply_damage(DamageInfo.create(health.max_health * 0.5, DamageInfo.ACID))
+	var wood: StringName = HideoutBarricade.MATERIAL_ITEM
+	_inventory().spend(wood, _inventory().count_of(wood))
+	await bot.frames(2)
+	var board: Interactable = place.get_node("Interactable") as Interactable
+	assert_eq(board.prompt_key, &"hideout.barricade.remove")
+	assert_true(await bot.use(place))
+	assert_false(place.is_built)
+	assert_between(_inventory().count_of(wood), 1, tuning.integer("barricade.returned"))

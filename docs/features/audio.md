@@ -18,6 +18,9 @@ Each module gets a manifest `assets/manifest/audio_<module>.json` and a loudness
 | `sounds_people.py` | more takes of the infected, the Nightjar, the Drift, human voices, machines |
 | `sounds_actions.py` | steps by ground, climbing, reloading, looting, crafting, building, traps |
 | `sounds_places.py` | far away sounds, the night, the story, the radio, the player's body |
+| `sounds_signatures.py` | idle calls and more takes, so that every enemy is known by ear |
+| `sounds_regions.py` | the bed and far calls of each region, the mine, the rooftops, rain on a roof |
+| `sounds_things.py` | weapons by weight, muffled shots, items, doors, industrial machines, more ground |
 | `music.py` | the suite of Millrace and shared instruments. It is 96 seconds long: twelve chords in three parts, a full one, a thin one and the fullest. All layers follow the same chords, so any of them can fade in at any moment. |
 
 Each sound is seeded by its own ID, so changing one recipe leaves the other files as they are.
@@ -74,7 +77,11 @@ A sound works without a definition. To set how it is played, add it to `content/
 
 **Steps** depend on the ground. `surfaces` in the tuning file lists tile names by surface, and `sfx.step.<surface>` and `sfx.step.<surface>_run` play instead of the plain steps. Add new floor tiles there.
 
-**Other voices.** People and infected take `sound_notice`, `sound_attack`, `sound_hurt`, `sound_death` and `sound_step` from their definition. A machine has a loop in its param `hum`. A weapon reloads with `sfx.weapon.reload_<weapon>` when there is one. `cues.used` names the sounds of single items.
+**Blows and shots.** A swing sounds quick or heavy by the weapon's numbers, and a hit sounds of steel, of weight or of a point by what hit and what was hit. A shot with a strong silencer uses the muffled sound. New weapons need nothing.
+
+**Doors.** `AudioCues` plays one sound for opening and one for closing. The noise of a door has no sound of its own.
+
+**Other voices.** People and infected take `sound_notice`, `sound_attack`, `sound_hurt`, `sound_death` and `sound_step` from their definition. An enemy that suspects nothing says its `sound_call` now and then (`AudioIdle`, `idle` in the tuning file), so the player can tell who waits behind a door. Leave it empty for a type whose behaviour already calls, such as the Caller. A new type needs its own `sound_notice`, `sound_hurt` and `sound_step`: a unit test fails when it borrows the voice of another. A machine has a loop in its param `hum`. A weapon reloads with `sfx.weapon.reload_<weapon>` when there is one. `cues.used` names the sounds of single items.
 
 **Loops** go on until you call `stop`, their node is freed or the world closes. Keep the voice that `play_on` returns.
 
@@ -120,7 +127,7 @@ The menu plays `music.title`. The ending screen plays `music.ending` after an es
 
 Beds for wind, dawn, day, night, rain, interiors, sewers and dens follow the clock, the weather in `LightingSystem`, the reverb zones and `DenSystem`. A `room` on a map makes a reverb zone. The player's heart is heard below the share of health in `cues.heart_below`.
 
-`AudioCalls` plays a single far sound now and then, such as dogs, shots or a helicopter. `calls` in the tuning file sets how often, and which ones by phase of the day. They mean nothing in play and make no ripple.
+`AudioCalls` plays a single far sound now and then, such as dogs, shots or a helicopter. `calls` in the tuning file sets how often, and which ones by phase of the day. They mean nothing in play and make no ripple. `calls.by_region` adds calls that only one region has. A region also has a bed of its own, `sfx.ambience.<region>`, such as `sfx.ambience.stacks`.
 
 ## A crash in the engine, and how to avoid it
 

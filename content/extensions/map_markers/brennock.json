@@ -1,0 +1,7 @@
+{"entries": [
+  {"id": "weak_roof", "script": "res://game/hazards/downtown/downtown_weak_roof.gd", "order": 10},
+  {"id": "car_alarm", "script": "res://game/hazards/downtown/downtown_car_alarm.gd", "order": 10},
+  {"id": "roost", "script": "res://game/bosses/roost/roost_fight.gd", "order": 10},
+  {"id": "roost_light", "script": "res://game/bosses/roost/roost_light.gd", "order": 10},
+  {"id": "roost_nest", "script": "res://game/bosses/roost/roost_nest.gd", "order": 10}
+]}

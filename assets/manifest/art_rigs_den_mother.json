@@ -1,0 +1,10 @@
+[
+  {"id": "sprite.infected.den_mother_head", "type": "sprite", "path": "assets/generated/sprites/infected/den_mother_head.tres", "size": [104, 112], "pivot": [44, 56], "origin": "generated", "licence": "project"},
+  {"id": "other.infected.den_mother_head.colour", "type": "other", "path": "assets/generated/sprites/infected/den_mother_head.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.infected.den_mother_head", "type": "normal", "path": "assets/generated/sprites/infected/den_mother_head_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.infected.den_mother_head.shine", "type": "other", "path": "assets/generated/sprites/infected/den_mother_head_s.png", "origin": "generated", "licence": "project"},
+  {"id": "sprite.infected.den_mother_torso", "type": "sprite", "path": "assets/generated/sprites/infected/den_mother_torso.tres", "size": [300, 276], "pivot": [150, 138], "origin": "generated", "licence": "project"},
+  {"id": "other.infected.den_mother_torso.colour", "type": "other", "path": "assets/generated/sprites/infected/den_mother_torso.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.infected.den_mother_torso", "type": "normal", "path": "assets/generated/sprites/infected/den_mother_torso_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.infected.den_mother_torso.shine", "type": "other", "path": "assets/generated/sprites/infected/den_mother_torso_s.png", "origin": "generated", "licence": "project"}
+]

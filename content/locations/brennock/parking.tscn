@@ -209,7 +209,7 @@ walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 11, 12, 13, 14, 9, 
 prop_cells = Array[Vector2i]([Vector2i(10, 3), Vector2i(4, 11), Vector2i(13, 12)])
 prop_assets = PackedStringArray("sprite.world.den_threads_thin", "sprite.world.den_threads_thin", "sprite.world.pickup")
 prop_angles = PackedFloat32Array(40, 40, 0)
-markers = Array[Dictionary]([{"type": &"roost_nest", "cell": Vector2i(29, 18), "props": {}}, {"type": &"roost", "cell": Vector2i(20, 20), "props": {}}, {"type": &"roost_nest", "cell": Vector2i(18, 31), "props": {}}])
+markers = Array[Dictionary]([{"type": &"roost_nest", "cell": Vector2i(29, 18), "props": {}}, {"type": &"roost", "cell": Vector2i(20, 20), "props": {"deck": "34x34"}}, {"type": &"spawn", "cell": Vector2i(21, 20), "props": {"enemy": "enemy.roost_alpha", "state": "dormant"}}, {"type": &"roost_nest", "cell": Vector2i(18, 31), "props": {}}])
 
 [sub_resource type="Resource" id="roof_2_1"]
 script = ExtResource("2")

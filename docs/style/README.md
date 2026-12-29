@@ -1,6 +1,6 @@
 # Style guide
 
-What Escape looks like and how its art is made. `make art` draws every picture again from code in `tools/artgen/`; [sheet.png](sheet.png) shows them all. The reference pictures are in `tests/golden/art/`, and the scene behind them is `art/style_test`.
+What Escape looks like and how its art is made. `make art` draws every picture again from code in `tools/artgen/`; [sheets/](sheets/) shows them all, one picture for each generator file. The reference pictures are in `tests/golden/art/`, and the scene behind them is `art/style_test`.
 
 - [rigs.md](rigs.md): characters and how they move
 - [Art feature page](../features/art.md): effects, screen looks, debug commands
@@ -51,7 +51,7 @@ def crate(c):
 - Medical things carry a green or white cross. A red cross on white and a white cross on red are emblems protected by law, and games are not allowed to use them.
 - The ID becomes `sprite.world.crate`. Several decorators on one function draw variants with different options.
 - `lift` is the height in pixels and `bevel` the width of the rounded edge. Together they make the relief.
-- `tools/artgen/run.sh --only crate` draws just that one. Finish with `make art`, `make import`, and look at the sheet.
-- Commit the pictures and their `.import` files. Never edit `assets/manifest/art.json` or anything in `assets/generated/sprites/` by hand.
+- `tools/artgen/run.sh --only crate` draws just that one. Finish with `make art`, `make import`, and look at its sheet.
+- Commit the pictures and their `.import` files. Each file in `generators/` has its own manifest and sheet, so put new things in a new file and branches do not conflict. If a merge still does, take either side and run `make art`. Never edit `assets/manifest/art_*.json` or anything in `assets/generated/sprites/` by hand.
 
 `make validate` draws everything again and fails if a single byte differs. To keep that true on every machine, do not use `np.sin`, `np.power` with fractions, `np.dot` or the clock. `shapes.turned` is the way to rotate.

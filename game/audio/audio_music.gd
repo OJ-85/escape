@@ -67,6 +67,14 @@ func set_suite(id: StringName) -> void:
 	AudioServer.unlock()
 
 
+## Starts the wanted suite if it could not play before, because its files were not here yet.
+func try_again() -> void:
+	_decks = _decks.filter(func(deck: Deck) -> bool: return not deck.players.is_empty())
+	var id: StringName = suite
+	suite = &""
+	set_suite(id)
+
+
 func set_layer(layer: StringName, intensity: float) -> void:
 	if not _wanted.has(layer):
 		push_error("Unknown music layer: %s" % layer)
@@ -94,7 +102,7 @@ func playing_suites() -> Array[StringName]:
 
 ## Overridden by the render check, which needs plain tones.
 func _stream_of(id: StringName) -> AudioStream:
-	return Assets.sound(id)
+	return null if AudioLateMusic.is_missing(id) else Assets.sound(id)
 
 
 func _is_over(deck: Deck) -> bool:

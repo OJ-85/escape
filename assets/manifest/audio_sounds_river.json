@@ -1,0 +1,11 @@
+[
+  {"id": "sfx.boat.bump", "type": "sfx", "path": "assets/generated/audio/boat/bump.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.boat.hit", "type": "sfx", "path": "assets/generated/audio/boat/hit.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.boat.wreck", "type": "sfx", "path": "assets/generated/audio/boat/wreck.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.boat.gate", "type": "sfx", "path": "assets/generated/audio/boat/gate.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.boat.patrol_notice", "type": "sfx", "path": "assets/generated/audio/boat/patrol_notice.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.boat.slow", "type": "sfx", "path": "assets/generated/audio/boat/slow.ogg", "origin": "generated", "licence": "project"},
+  {"id": "sfx.boat.full", "type": "sfx", "path": "assets/generated/audio/boat/full.ogg", "origin": "generated", "licence": "project"},
+  {"id": "sfx.boat.drift", "type": "sfx", "path": "assets/generated/audio/boat/drift.ogg", "origin": "generated", "licence": "project"},
+  {"id": "sfx.boat.patrol", "type": "sfx", "path": "assets/generated/audio/boat/patrol.ogg", "origin": "generated", "licence": "project"}
+]

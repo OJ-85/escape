@@ -117,7 +117,7 @@ func throw() -> void:
 	var what: ThrowableDef = throwable
 	var target: Vector2 = aim_point()
 	_cooldown = _number("throw.seconds")
-	Services.audio.play_at(&"sfx.combat.swing", global_position, LevelBody.level_of(self))
+	Services.audio.play_at(&"sfx.weapon.throw", global_position, LevelBody.level_of(self))
 	WeaponThrown.launch(what, _player, target, _shooter.team, _number("throw.reach"))
 	_inventory.hotbar.take(_inventory.selected, 1)
 

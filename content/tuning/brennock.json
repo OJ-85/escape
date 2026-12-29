@@ -1,0 +1,41 @@
+{
+  "weak_roof": {
+    "jog_per_s": 0.32,
+    "sprint_per_s": 0.8,
+    "dodge_per_s": 0.8,
+    "landing": 0.5,
+    "infected_per_s": 0.12,
+    "infected_damage": 45,
+    "warnings": [
+      0.3,
+      0.65
+    ]
+  },
+  "car_alarm": {
+    "touch_m": 0.7,
+    "shake_share": 0.14,
+    "shake_least_m": 9,
+    "ring_seconds": 16,
+    "every_seconds": 1.6,
+    "disarm_seconds": 3,
+    "light_m": 6
+  },
+  "roost": {
+    "reset_seconds": 6,
+    "experience": 150,
+    "rewards": {
+      "item.bloom": 6,
+      "item.uv_strip": 1,
+      "item.electronics": 4
+    }
+  },
+  "roost_light": {
+    "radius_m": 4.5,
+    "lit_seconds": 10,
+    "rest_seconds": 16,
+    "hold_seconds": 0.4
+  },
+  "roost_nest": {
+    "tear_seconds": 3
+  }
+}

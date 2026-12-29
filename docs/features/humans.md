@@ -81,6 +81,7 @@ Add it to `content/enemies/humans/` with the tag `human` and the scene `res://ga
 
 - **Spawn:** `HumanSystem.current(tree).spawn(id, position, level)`.
 - **Who is whose foe:** `HumanSystem.is_foe(unit, entity)`.
+- **To be left alone:** append a rule to `HumanSystem.player_rules`. It gets the unit and returns false when that one should not take the player for an enemy. It does not hold back a unit that the player harmed.
 - **Events:** `Events.senses.player_noticed` and `player_lost`, `Events.combat.attack_started`.
 
 `content/tuning/humans.json` holds what all types share.

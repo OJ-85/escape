@@ -67,3 +67,28 @@ func test_a_set_piece_holds_the_music() -> void:
 	world.let_go_music()
 	assert_eq(_music().suite, AudioWorld.DEFAULT_SUITE)
 	assert_gt(_music().wanted(&"explore"), 0.0)
+
+
+func test_infected_that_suspect_nothing_are_heard() -> void:
+	await open_sandbox("audio/yard")
+	var husk: Hunter = _hunter(&"enemy.husk")
+	husk.add_to_group(Groups.INFECTED)
+	husk.global_position = sandbox.player.global_position + Vector2(100, 0)
+	var idle: AudioIdle = null
+	for child: Node in AudioWorld.current(get_tree()).get_children():
+		idle = child as AudioIdle if child is AudioIdle else idle
+	assert_eq(idle.speak(), husk)
+	Events.senses.player_noticed.emit(husk)
+	assert_null(idle.speak(), "it hunts now, and has other sounds")
+
+
+func test_a_region_has_its_own_background() -> void:
+	RegionService.current().region_id = &"region.stacks"
+	await open_sandbox("audio/yard")
+	await seconds(0.4)
+	var beds: AudioAmbience = (Services.audio as AudioSystem).ambience
+	assert_eq(beds.wanted(&"sfx.ambience.stacks"), 1.0)
+	RegionService.current().region_id = &"region.buffer"
+	await seconds(0.4)
+	assert_eq(beds.wanted(&"sfx.ambience.stacks"), 0.0)
+	assert_eq(beds.wanted(&"sfx.ambience.buffer"), 1.0)

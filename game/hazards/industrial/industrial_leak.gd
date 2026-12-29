@@ -101,6 +101,7 @@ func _burn() -> void:
 	burst(global_position, "blast", DamageInfo.FIRE, strength)
 	_noise.emit_noise(&"noise.industrial.blast")
 	Services.audio.play_at(&"sfx.weapon.explosion", global_position, level())
+	Services.audio.play_at(&"sfx.industrial.ignite", global_position, level())
 	Events.fx.effect_requested.emit(&"fx.industrial.blast", global_position, level(), {})
 	Events.fx.shake_requested.emit(0.8, 0.4)
 	IndustrialEvents.bus().gas_burned.emit(global_position, level(), strength)
@@ -141,7 +142,7 @@ func _show() -> void:
 	_clouds.modulate.a = pocket.fill
 	_clouds.visible = pocket.fill > 0.02
 	if plant.is_open(line) and _voice == AudioService.NO_VOICE:
-		_voice = Services.audio.play_on(&"sfx.infected.gas", self)
+		_voice = Services.audio.play_on(&"sfx.industrial.leak", self)
 	elif not plant.is_open(line):
 		_hush()
 
