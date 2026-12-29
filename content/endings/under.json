@@ -1,0 +1,29 @@
+{
+  "id": "ending.under",
+  "title_key": "ending.under.title",
+  "escaped": true,
+  "slides": [
+    {
+      "text_key": "ending.under.dust",
+      "mood": "dark"
+    },
+    {
+      "text_key": "ending.under.field",
+      "mood": "dawn"
+    },
+    {
+      "text_key": "ending.under.ruth",
+      "mood": "dawn"
+    },
+    {
+      "text_key": "ending.under.wren",
+      "mood": "dark",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.wren_ally"
+        }
+      ]
+    }
+  ]
+}

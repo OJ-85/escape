@@ -1,0 +1,213 @@
+[
+  {
+    "id": "dialogue.paper.price_ask",
+    "npc": "npc.main.sayre",
+    "mode": "topic",
+    "topic_key": "paper.price_ask.topic",
+    "when": [{"if": "stage", "quest": "quest.paper.price", "stage": "ask"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "paper.price_ask.a_1"},
+          {"text_key": "paper.price_ask.a_2"},
+          {"text_key": "paper.price_ask.a_3"}
+        ],
+        "choices": [
+          {
+            "text_key": "paper.price_ask.yes",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "paper.agreed"}]
+          },
+          {"text_key": "paper.not_now", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.paper.price_pay",
+    "npc": "npc.main.sayre",
+    "mode": "topic",
+    "topic_key": "paper.price_pay.topic",
+    "when": [
+      {"if": "stage", "quest": "quest.paper.price", "stage": "pay"},
+      {"if": "item", "item": "item.tape", "count": 2},
+      {"if": "item", "item": "item.electronics", "count": 2}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {"do": "take_item", "item": "item.tape", "count": 2},
+          {"do": "take_item", "item": "item.electronics", "count": 2},
+          {"do": "set_flag", "flag": "paper.paid"}
+        ],
+        "lines": [
+          {"text_key": "paper.price_pay.a_1"},
+          {"text_key": "paper.price_pay.a_2"},
+          {"text_key": "paper.price_pay.a_3"},
+          {"text_key": "paper.price_pay.a_4"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.paper.crew",
+    "npc": "npc.main.sayre",
+    "mode": "topic",
+    "topic_key": "paper.crew.topic",
+    "when": [
+      {"if": "quest", "quest": "quest.paper.price", "state": "completed"},
+      {"if": "companions", "min": 1},
+      {"if": "flag", "flag": "paper.crew", "not": true}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "paper.crew.a_1"}, {"text_key": "paper.crew.a_2"}],
+        "choices": [
+          {
+            "text_key": "paper.crew.yes",
+            "to": "done",
+            "when": [{"if": "item", "item": "item.tape", "count": 3}],
+            "effects": [
+              {"do": "take_item", "item": "item.tape", "count": 3},
+              {"do": "set_flag", "flag": "paper.crew"}
+            ]
+          },
+          {"text_key": "paper.not_now", "to": "end"}
+        ]
+      },
+      {"id": "done", "lines": [{"text_key": "paper.crew.done_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.paper.name_ask",
+    "npc": "npc.buffer.amsel",
+    "mode": "topic",
+    "topic_key": "paper.name_ask.topic",
+    "when": [
+      {"if": "stage", "quest": "quest.paper.name", "stage": "ask"},
+      {"if": "item", "item": "item.paper_stamped", "count": 1}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "paper.name_ask.look", "narration": true},
+          {"text_key": "paper.name_ask.a_1"},
+          {"text_key": "paper.name_ask.a_2"},
+          {"text_key": "paper.name_ask.a_3"}
+        ],
+        "choices": [
+          {
+            "text_key": "paper.name_ask.yes",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "paper.named"}]
+          },
+          {"text_key": "paper.name_ask.why", "to": "why"}
+        ]
+      },
+      {
+        "id": "why",
+        "effects": [{"do": "set_flag", "flag": "paper.named"}],
+        "lines": [{"text_key": "paper.name_ask.why_1"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.paper.blood_ask",
+    "npc": "npc.buffer.okafor",
+    "mode": "topic",
+    "topic_key": "paper.blood_ask.topic",
+    "when": [
+      {"if": "quest", "quest": "quest.paper.price", "state": "completed"},
+      {"if": "item", "item": "item.blood_sample", "count": 1, "not": true},
+      {"if": "quest", "quest": "quest.paper.blood", "state": "completed", "not": true}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "paper.blood_ask.a_1"},
+          {"text_key": "paper.blood_ask.a_own", "when": [{"if": "paper_blood", "give": "arm"}]},
+          {
+            "text_key": "paper.blood_ask.a_other",
+            "when": [{"if": "paper_blood", "give": "arm", "not": true}]
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "paper.blood_ask.own",
+            "to": "done",
+            "when": [{"if": "paper_blood", "give": "arm"}],
+            "effects": [
+              {"do": "start_quest", "quest": "quest.paper.blood"},
+              {"do": "pass_time", "minutes": 30},
+              {"do": "set_flag", "flag": "paper.vial"}
+            ]
+          },
+          {
+            "text_key": "paper.blood_ask.pay",
+            "to": "done",
+            "when": [
+              {"if": "paper_blood", "give": "arm", "not": true},
+              {"if": "item", "item": "item.suppressant", "count": 1}
+            ],
+            "effects": [
+              {"do": "start_quest", "quest": "quest.paper.blood"},
+              {"do": "take_item", "item": "item.suppressant", "count": 1},
+              {"do": "set_flag", "flag": "paper.vial"}
+            ]
+          },
+          {"text_key": "paper.not_now", "to": "end"}
+        ]
+      },
+      {"id": "done", "lines": [{"text_key": "paper.blood_ask.done_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.paper.spare",
+    "npc": "npc.buffer.doyle",
+    "mode": "topic",
+    "topic_key": "paper.spare.topic",
+    "when": [
+      {"if": "quest", "quest": "quest.paper.uniform", "state": "completed"},
+      {"if": "route", "route": "route.paper", "state": "chosen"},
+      {"if": "item", "item": "item.contractor_uniform", "count": 1, "not": true},
+      {"if": "disguised", "not": true}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "paper.spare.a_1"}],
+        "choices": [
+          {
+            "text_key": "paper.spare.yes",
+            "to": "end",
+            "when": [{"if": "item", "item": "item.cloth", "count": 2}],
+            "effects": [
+              {"do": "take_item", "item": "item.cloth", "count": 2},
+              {"do": "give_item", "item": "item.contractor_uniform"}
+            ]
+          },
+          {"text_key": "paper.not_now", "to": "end"}
+        ]
+      }
+    ]
+  }
+]

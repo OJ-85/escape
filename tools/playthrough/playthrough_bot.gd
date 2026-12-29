@@ -117,10 +117,26 @@ func go(point: Vector2, reach_m: float = 1.0) -> bool:
 			tries = 0
 		else:
 			tries += 1
+			await _step_around(next, tries)
 	if player().global_position.distance_to(point) <= Units.m(reach_m):
 		return true
 	log_book.say("cannot get to %s from %s" % [describe(point), describe(here_now())], player())
 	return false
+
+
+## Things that an encounter puts on a road are not part of the navigation, so the way may lead
+## straight into them. A person would walk around.
+func _step_around(next: Vector2, turn: int) -> void:
+	var body: CharacterBody2D = player() as CharacterBody2D
+	var ahead: Vector2 = here_now().direction_to(next)
+	if not body.test_move(body.global_transform, ahead * 16.0):
+		return
+	var side: Vector2 = ahead.orthogonal() * (1.0 if turn % 2 == 0 else -1.0)
+	bot.steer((side - ahead * 0.5).normalized())
+	await bot.seconds(0.4 * turn)
+	bot.steer((side * 0.5 + ahead).normalized())
+	await bot.seconds(0.6)
+	bot.steer(Vector2.ZERO)
 
 
 func here_now() -> Vector2:
@@ -372,6 +388,9 @@ func hold_best_weapon() -> void:
 
 ## A choice of a mutation takes the first one, and any other menu is closed.
 func _leave_menu() -> void:
+	if DialogueStage.current(tree) != null and DialogueStage.current(tree).is_open():
+		await _hear_out()
+		return
 	for node: Node in things("ViralChoiceLayer"):
 		if (node as ViralChoiceLayer).screen != null:
 			await _press_button(&"ui_accept")
@@ -526,6 +545,21 @@ func say(answers: Array[String], goodbyes: Array[String]) -> bool:
 		return false
 	await bot.seconds(0.6)
 	return true
+
+
+## Somebody started a conversation, which cannot be waved away. The last answer usually ends it.
+func _hear_out() -> void:
+	var stage: DialogueStage = DialogueStage.current(tree)
+	for _step: int in 200:
+		if not stage.is_open():
+			break
+		var choices: Array = stage.screen.runner.choices
+		if stage.screen.is_revealed() and not choices.is_empty():
+			stage.screen.answer(choices.size() - 1)
+		else:
+			stage.screen.proceed()
+		await bot.frames(2)
+	await bot.seconds(0.6)
 
 
 func _pick(choices: Array, left: Array[String], goodbyes: Array[String]) -> int:

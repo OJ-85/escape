@@ -1,0 +1,47 @@
+{
+  "defence": {
+    "hull": 500,
+    "work_seconds": 330,
+    "skilled_help": 1.25,
+    "away_m": 45,
+    "lamp": {"radius_m": 14, "brightness": 1.3},
+    "faults": {"at": [0.2, 0.46, 0.74], "spread": 0.06},
+    "restart_seconds": 2.5,
+    "patch": {"seconds": 4, "health": 70},
+    "spool_seconds": 24,
+    "hurt_below": 0.5,
+    "wave": {"first_s": 14, "every_s": 32, "budget": 2.5, "growth": 0.45, "last_budget": 9, "living_max": 14},
+    "kinds": [
+      {"enemy": "enemy.husk", "cost": 1, "weight": 6, "from_wave": 0},
+      {"enemy": "enemy.sprinter", "cost": 2, "weight": 3, "from_wave": 2},
+      {"enemy": "enemy.brute", "cost": 6, "weight": 1.5, "from_wave": 6}
+    ],
+    "modes": {"story": 0.7, "standard": 1.0, "harsh": 1.3, "one_life": 1.0},
+    "orders": {"every_s": 1.0, "reach_m": 70}
+  },
+  "flight": {
+    "course": {
+      "length_m": 2700, "half_width_m": 105, "burnt_from_m": 850, "line_m": 2250,
+      "masts": 26, "mast_apart_m": 42, "smokes": 13, "smoke_radius_m": [20, 34],
+      "lights": 15, "light_reach_m": [45, 75], "light_radius_m": 15,
+      "drone_waves_m": [420, 900, 1300, 1700, 2050], "drones_per_wave": [1, 2, 2, 3, 3]
+    },
+    "craft": {
+      "hull": 100, "skilled_help": 25, "slow_mps": 20, "cruise_mps": 30, "fast_mps": 42,
+      "side_mps": 27, "accel_mps2": 60, "radius_m": 3.2, "flares": 4
+    },
+    "seen": {
+      "lit_per_s": 1.0, "near_drone_per_s": 0.35, "near_drone_m": 32, "smoke_per_s": 1.6,
+      "fade_per_s": 0.2, "certain": 0.5, "light_follow_mps": 19
+    },
+    "drone": {
+      "speed_mps": 46, "accel_mps2": 55, "keep_m": 24, "ahead_m": 230, "battery_s": 20,
+      "fire_m": 70, "burst": 3, "burst_gap_s": 0.13, "rest_s": 2.7, "aim_error_m": 7.0,
+      "shot_mps": 105, "shot_life_s": 1.0, "shot_damage": 4
+    },
+    "flare": {"seconds": 5, "draws_m": 130},
+    "mast": {"radius_m": 2.4, "damage": 26, "grace_s": 1.2},
+    "guns": {"from_line_m": 420, "to_line_m": 60, "every_s": 1.15, "delay_s": 1.25, "radius_m": 13, "damage": 14, "error_m": 13},
+    "view_height_m": 150
+  }
+}

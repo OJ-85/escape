@@ -1,6 +1,6 @@
 # Playthrough
 
-A bot that plays Act 1 in the real region, from a new game to the open bridge: it walks through the town, talks, searches, fights, boards up its home, sleeps, dies and tries again. It finds what the tests of single features cannot, such as a door nobody can open or a day nobody can survive.
+A bot that plays Act 1 in the real region, from a new game across the bridge into Brennock: it walks through the town, talks, searches, fights, boards up its home, sleeps, dies and tries again. It finds what the tests of single features cannot, such as a door nobody can open or a day nobody can survive.
 
 ```bash
 tools/playthrough/run.sh --seed=1        # one run, about five minutes
@@ -19,7 +19,7 @@ Each run prints what the bot does and what hurts it, and ends with `PASSED`, or 
 
 ## State on 2026-12-29
 
-With `--unhurt=yes` seeds 1, 2 and 7 play the whole act to its ending, on day 6. With damage on, seeds 1, 2 and 4 reach the ending on days 7 to 10. The bot dies on the way, mostly at night at home. In one run the bot could not leave the firehouse for two days, and the reason is not known: it did not happen again. Read the deaths as a warning about difficulty, not as proof: see below.
+With `--unhurt=yes` seeds 1, 2 and 7 play the whole act to its ending, on day 6. The act now ends in Brennock, on the other side of the bridge. With damage on, seeds 1, 2 and 4 reach the ending on days 7 to 10. The bot dies on the way, mostly at night at home. Read the deaths as a warning about difficulty, not as proof: see below.
 
 ## What it does not show
 

@@ -1,50 +1,5 @@
 [
   {
-    "id": "tile.brennock.wall",
-    "type": "tile",
-    "path": "assets/generated/sprites/world/wall_block.tres",
-    "size": [
-      512,
-      512
-    ],
-    "pivot": [
-      0,
-      0
-    ],
-    "origin": "generated",
-    "licence": "project"
-  },
-  {
-    "id": "tile.brennock.floor",
-    "type": "tile",
-    "path": "assets/generated/sprites/world/concrete.tres",
-    "size": [
-      512,
-      512
-    ],
-    "pivot": [
-      0,
-      0
-    ],
-    "origin": "generated",
-    "licence": "project"
-  },
-  {
-    "id": "tile.brennock.roof",
-    "type": "tile",
-    "path": "assets/generated/sprites/world/roof_tar.tres",
-    "size": [
-      512,
-      512
-    ],
-    "pivot": [
-      0,
-      0
-    ],
-    "origin": "generated",
-    "licence": "project"
-  },
-  {
     "id": "tile.brennock.water",
     "type": "tile",
     "path": "assets/generated/sprites/millrace/water.tres",

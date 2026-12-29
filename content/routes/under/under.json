@@ -1,0 +1,77 @@
+{
+  "id": "route.under",
+  "name_key": "under.name",
+  "plan_key": "under.plan",
+  "order": 20,
+  "known_when": [
+    {
+      "if": "flag",
+      "flag": "main.under_lead"
+    }
+  ],
+  "finale": "quest.under.finale",
+  "ending": "ending.under",
+  "requirements": [
+    {
+      "id": "map",
+      "kind": "knowledge",
+      "text_key": "under.need.map",
+      "hint_key": "under.need.map_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "under.map"
+        }
+      ]
+    },
+    {
+      "id": "charges",
+      "kind": "gear",
+      "text_key": "under.need.charges",
+      "hint_key": "under.need.charges_hint",
+      "item": "item.blasting_charge",
+      "count": 3
+    },
+    {
+      "id": "mask",
+      "kind": "gear",
+      "text_key": "under.need.mask",
+      "hint_key": "under.need.mask_hint",
+      "item": "item.respirator",
+      "count": 1
+    },
+    {
+      "id": "filters",
+      "kind": "gear",
+      "text_key": "under.need.filters",
+      "hint_key": "under.need.filters_hint",
+      "item": "item.respirator_filter",
+      "count": 3
+    },
+    {
+      "id": "den",
+      "kind": "condition",
+      "text_key": "under.need.den",
+      "hint_key": "under.need.den_hint",
+      "faction": "faction.choir",
+      "when": [
+        {
+          "if": "den_cleared",
+          "den": "den.coldwater.mine"
+        }
+      ]
+    },
+    {
+      "id": "lamps",
+      "kind": "knowledge",
+      "text_key": "under.need.lamps",
+      "hint_key": "under.need.lamps_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "under.lamps"
+        }
+      ]
+    }
+  ]
+}

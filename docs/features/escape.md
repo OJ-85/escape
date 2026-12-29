@@ -88,4 +88,4 @@ An ending starts with the effect `ending` or `Events.progress.ending_reached`, b
 ## Known gaps
 
 - Items in the stash do not count when packing. Carry them.
-- The view behind the slides is drawn by a shader until there are pictures.
+- Slides that name no `image`, such as the sample ending, still show the shader drawn view. The pictures there are: [story_art.md](story_art.md).

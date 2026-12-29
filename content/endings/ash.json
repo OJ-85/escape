@@ -3,10 +3,10 @@
   "title_key": "ending.ash.title",
   "resume": true,
   "slides": [
-    {"text_key": "ending.ash.planes", "mood": "dark"},
-    {"text_key": "ending.ash.fire", "mood": "fire"},
-    {"text_key": "ending.ash.bought", "mood": "fire", "cauterize": ["delayed"]},
-    {"text_key": "ending.ash.after", "mood": "ash"},
-    {"text_key": "ending.ash.report", "mood": "ash"}
+    {"text_key": "ending.ash.planes", "mood": "dark", "image": "sprite.story.planes_high"},
+    {"text_key": "ending.ash.fire", "mood": "fire", "image": "sprite.story.town_burning"},
+    {"text_key": "ending.ash.bought", "mood": "fire", "image": "sprite.story.town_burning", "cauterize": ["delayed"]},
+    {"text_key": "ending.ash.after", "mood": "ash", "image": "sprite.story.ash_field"},
+    {"text_key": "ending.ash.report", "mood": "ash", "image": "sprite.story.ash_field"}
   ]
 }
