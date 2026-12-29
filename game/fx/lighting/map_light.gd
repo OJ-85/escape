@@ -54,13 +54,13 @@ static func burns_at(hour: float, turn: float) -> bool:
 	return hour >= from or hour < tuning.number("lights.off_hour")
 
 
-static func is_under_the_sky(marker: MapMarker) -> bool:
-	if marker.level == Layers.Level.BELOW:
+static func is_under_the_sky(lamp: MapMarker) -> bool:
+	if lamp.level == Layers.Level.BELOW:
 		return false
-	for room: MapMarker in marker.location.markers(&"room"):
+	for room: MapMarker in lamp.location.markers(&"room"):
 		var size: PackedStringArray = room.text("size").split("x")
 		var area: Rect2i = Rect2i(room.cell, Vector2i(size[0].to_int(), size[1].to_int()))
-		if room.level == marker.level and area.has_point(marker.cell):
+		if room.level == lamp.level and area.has_point(lamp.cell):
 			return false
 	return true
 

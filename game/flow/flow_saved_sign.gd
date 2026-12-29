@@ -9,9 +9,6 @@ var _left: float = 0.0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 24)
-	grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	grow_vertical = Control.GROW_DIRECTION_BEGIN
 	modulate.a = 0.0
 	text = &"flow.save.saved"
 	Services.save.saved.connect(_on_saved)
@@ -20,6 +17,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	_left -= delta
 	modulate.a = clampf(_left / 0.4, 0.0, 0.7)
+	visible = _left > 0.0
 
 
 func _on_saved(_slot: StringName) -> void:

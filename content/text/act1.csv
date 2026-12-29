@@ -1,7 +1,7 @@
 keys,en
 act1.static.a_1,Any station. Any station on the utility band.
 act1.static.a_2,"If you can hear this, find the set and key it. I will wait."
-act1.torch.a_1,Good. Use it indoors and keep it off in the street. Light shows you to everything that looks.
+act1.flashlight.a_1,Good. Use it indoors and keep it off in the street. Light shows you to everything that looks.
 act1.arrived.a_1,"That is the place. There will be some inside. By day they sleep, so go slowly and strike first."
 act1.claimed.a_1,Good work. Now the doors. Boards hold longer than hinges do.
 act1.claimed.a_2,"The generator runs the lamps, but it is loud. Use it when you need it."
@@ -49,7 +49,7 @@ act1.wren_first.out_c1,Where is a good door?
 act1.wren_first.out_c2,Why are you helping me?
 act1.wren_first.why_1,Because you answered.
 act1.wren_first.where_1,"Engine House 3. Brick walls, real doors, a generator. It is a few blocks from you."
-act1.wren_first.where_2,Take a torch first. A line depot has torches in the lockers.
+act1.wren_first.where_2,Take a flashlight first. A line depot has flashlights in the lockers.
 act1.wren_first.where_c1,I am on my way.
 act1.wren_board.a_1,"That is your own set. Good. Sit down, this takes a minute."
 act1.wren_board.a_2,"I keep a board here, with every way out that anybody has tried. You should have one too."
@@ -70,7 +70,7 @@ act1.wren_board.first_c1,Yes. I trust you.
 act1.wren_board.first_c2,I will decide that when it happens.
 act1.wren_board.yes_1,Then I will try to deserve it.
 act1.wren_board.no_1,Good. That is what I would say.
-act1.wren.early_1,"Find that torch, then get to Engine House 3. We can talk when you have a door to shut."
+act1.wren.early_1,"Find that flashlight, then get to Engine House 3. We can talk when you have a door to shut."
 act1.wren.hub_1,Wren here. Go ahead.
 act1.wren.hub_c1,"Where are you, Wren?"
 act1.wren.hub_c2,How do you know about the timer on the gate?
@@ -116,7 +116,7 @@ act1.marsh.hub_c4,You can come down now.
 act1.marsh.hub_c5,"Stay safe, Lyle."
 act1.marsh.she_1,"I do not know who she was. One of the sixty. The others lie down around her, like children."
 act1.marsh.how_1,"She hardly sees. She goes by sound, and she runs straight at it. So step aside."
-act1.marsh.how_2,In the dark nothing you do will hurt her. The gym lamps make her soft. A torch does not.
+act1.marsh.how_2,In the dark nothing you do will hurt her. The gym lamps make her soft. A flashlight does not.
 act1.marsh.how_3,"There are three breakers. Each one lights its part of the floor for a short while, and each one is loud."
 act1.marsh.how_4,"The growths in the gym are her nests. Cut them down first, and she has nobody to call."
 act1.marsh.how_5,"The air is foul down there. Bring a respirator. And do not leave halfway, or she mends."
@@ -173,7 +173,7 @@ act1.job_letters_done.a_1,All of them. Even the wet ones.
 act1.job_letters_done.a_2,"There is one for this hall, for Noor. I will let her read it first."
 act1.job_letters_done.a_3,Take the firecrackers. I used to throw them behind me.
 act1.band.radio,Answer the radio in the bunk room
-act1.band.light,Find a torch in the lockers
+act1.band.light,Find a flashlight in the lockers
 act1.band.there,Go to Engine House 3
 act1.band.title,The utility band
 act1.band.summary,Somebody is calling on the depot radio.

@@ -4,7 +4,7 @@ extends Node
 ## house is dark, which is also why the infected like it there.
 
 var _power: HideoutPower = null
-var _light: WorldLight = null
+var _lamp: MapLight = null
 
 
 ## The lamp of a map, if it hangs in this building. Otherwise null.
@@ -13,7 +13,8 @@ static func create(lamp: MapLight, area: HideoutArea, power: HideoutPower) -> Hi
 		return null
 	var wired: HideoutCeilingLamp = HideoutCeilingLamp.new()
 	wired._power = power
-	wired._light = lamp.get_node("Light") as WorldLight
+	wired._lamp = lamp
+	lamp.on_generator = true
 	return wired
 
 
@@ -23,4 +24,4 @@ func _ready() -> void:
 
 
 func _on_changed(powered: bool) -> void:
-	_light.enabled = powered
+	_lamp.has_power = powered
