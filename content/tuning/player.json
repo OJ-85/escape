@@ -1,0 +1,44 @@
+{
+  "walk": {
+    "speed_mps": 2.5,
+    "stick_tilt": 0.6,
+    "step_m": 1.5,
+    "noise_scale": 1.0
+  },
+  "jog": {
+    "speed_mps": 4.5,
+    "step_m": 1.5,
+    "noise_scale": 1.6
+  },
+  "sprint": {
+    "speed_mps": 6.5,
+    "step_m": 2.0,
+    "stamina_per_second": 8
+  },
+  "acceleration_mps2": 32,
+  "braking_mps2": 40,
+  "turn_degrees_per_second": 1080,
+  "dodge": {
+    "distance_m": 2.5,
+    "seconds": 0.25,
+    "invulnerable_seconds": 0.2,
+    "cooldown_seconds": 0.35,
+    "buffer_seconds": 0.12,
+    "stamina": 18
+  },
+  "stamina": {
+    "maximum": 100,
+    "regen_per_second": 14,
+    "regen_delay_seconds": 1.0,
+    "recover_at": 20
+  },
+  "camera": {
+    "view_width_m": 30,
+    "aim_ahead_m": 3.0,
+    "move_ahead_m": 1.0,
+    "follow_rate": 6,
+    "zoom_rate": 5,
+    "shake_m": 0.35,
+    "shake_speed": 22
+  }
+}
