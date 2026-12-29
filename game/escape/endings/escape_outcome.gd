@@ -3,6 +3,9 @@ extends RefCounted
 ## How a run ended. The ending is shown after the world is gone, so everything it needs is
 ## written down here in the moment it is decided.
 
+## What became of Operation Cauterize in a game without a deadline: it was never flown.
+const OPEN: StringName = &"open"
+
 ## The latest one. The ending screen reads it.
 static var last: EscapeOutcome = null
 
@@ -20,7 +23,7 @@ static func capture(ending: StringName, escape: EscapeSystem) -> EscapeOutcome:
 	var outcome: EscapeOutcome = EscapeOutcome.new()
 	outcome.ending_id = ending
 	outcome.day = GameClock.day()
-	outcome.cauterize = escape.clock.fate()
+	outcome.cauterize = fate_of(escape.clock)
 	outcome.survivors = escape.survivors()
 	var load_meter: MeterComponent = MeterComponent.of(StoryRule.player(), &"viral_load")
 	if load_meter != null:
@@ -39,6 +42,10 @@ static func of_ending(ending: StringName) -> EscapeOutcome:
 	outcome.day = GameClock.day()
 	outcome.resolve()
 	return outcome
+
+
+static func fate_of(clock: CauterizeClock) -> StringName:
+	return clock.fate() if clock.is_running() or clock.is_stopped else OPEN
 
 
 func resolve() -> void:

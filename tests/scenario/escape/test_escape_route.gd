@@ -116,9 +116,10 @@ func test_from_the_board_to_the_ending() -> void:
 			[
 				&"ending.samples.culvert.out",
 				&"ending.samples.culvert.mae",
-				&"ending.epilogue.together",
+				&"ending.epilogue.one",
 				&"ending.epilogue.delayed",
 				&"ending.epilogue.clean",
+				&"ending.last.clean_together.delayed",
 			]
 			as Array[StringName]
 		)

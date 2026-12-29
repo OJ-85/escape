@@ -67,11 +67,13 @@ The open clock of [progression.md](progression.md) sets `cauterize.enabled` to 0
 | Field | True when |
 | --- | --- |
 | `carrier` | the player left with a Viral Load of 50 or more, or did not |
-| `cauterize` | its fate is in the list |
+| `cauterize` | its fate is in the list: `lands`, `delayed`, `stopped`, or `open` in a run without a deadline |
 | `survivor`, `survivors_min`, `survivors_max` | this person was saved, or this many people |
 | `when` | any story conditions |
 
 A file with `"role": "epilogue"` adds its slides after those of every ending that is an escape, in `order`. So a companion brings their own slide in a file of their own.
+
+The endings and epilogues of the game are listed in [endings.md](endings.md).
 
 An ending starts with the effect `ending` or `Events.progress.ending_reached`, both without the prefix `ending.`. One without a definition shows only the summary, titled `ending.<id>.title` if that text exists.
 

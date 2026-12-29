@@ -4,7 +4,10 @@
   "resume": true,
   "slides": [
     {"text_key": "ending.ash.planes", "mood": "dark", "image": "sprite.story.planes_high"},
+    {"text_key": "ending.ash.wren", "mood": "dark", "image": "sprite.story.radio_set", "when": [{"if": "flag", "flag": "main.wren_ally"}]},
     {"text_key": "ending.ash.fire", "mood": "fire", "image": "sprite.story.town_burning"},
+    {"text_key": "ending.ash.ready", "mood": "fire", "image": "sprite.story.town_burning", "when": [{"if": "any_route", "state": "ready"}]},
+    {"text_key": "ending.ash.hand", "mood": "fire", "image": "sprite.story.town_burning", "when": [{"if": "companions", "min": 1}]},
     {"text_key": "ending.ash.bought", "mood": "fire", "image": "sprite.story.town_burning", "cauterize": ["delayed"]},
     {"text_key": "ending.ash.after", "mood": "ash", "image": "sprite.story.ash_field"},
     {"text_key": "ending.ash.report", "mood": "ash", "image": "sprite.story.ash_field"}
