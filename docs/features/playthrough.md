@@ -19,7 +19,7 @@ Each run prints what the bot does and what hurts it, and ends with `PASSED`, or 
 
 ## State on 2026-12-29
 
-With `--unhurt=yes` seeds 1, 2 and 7 play the whole act to its ending, on day 6. With damage on, seed 4 reached the ending on day 9 after two deaths. Others die often, mostly at night at home and to the Den Mother, and run out of medicine. In one run the bot could not leave the firehouse for two days, and the reason is not known: it did not happen again. Read the deaths as a warning about difficulty, not as proof: see below.
+With `--unhurt=yes` seeds 1, 2 and 7 play the whole act to its ending, on day 6. With damage on, seeds 1, 2 and 4 reach the ending on days 7 to 9. The bot dies on the way, mostly at night at home. In one run the bot could not leave the firehouse for two days, and the reason is not known: it did not happen again. Read the deaths as a warning about difficulty, not as proof: see below.
 
 ## What it does not show
 
