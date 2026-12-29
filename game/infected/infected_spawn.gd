@@ -11,6 +11,10 @@ func map_setup(marker: MapMarker) -> void:
 
 
 func _ready() -> void:
+	var system: InfectedSystem = InfectedSystem.current(get_tree())
+	var stray: Infected = _find()
+	if stray != null and system != null:
+		system.strays.erase(stray.get_instance_id())
 	# Characters are placed by the feature that owns them.
 	if _marker.props.has("enemy") and _is_wanted():
 		var infected: Infected = InfectedSystem.current(get_tree()).spawn(
@@ -25,9 +29,14 @@ func _ready() -> void:
 
 func _exit_tree() -> void:
 	var infected: Infected = _find()
-	# One that is near the player has left its home behind and stays in play.
-	if infected != null and infected.detail != InfectedSystem.Detail.FULL:
+	if infected == null:
+		return
+	# One that is near the player has left its home behind and stays in play for now.
+	var system: InfectedSystem = InfectedSystem.current(get_tree())
+	if infected.detail != InfectedSystem.Detail.FULL or system == null:
 		infected.queue_free()
+	else:
+		system.strays[infected.get_instance_id()] = _marker
 
 
 func _is_wanted() -> bool:

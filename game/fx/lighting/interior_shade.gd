@@ -47,6 +47,15 @@ func _ready() -> void:
 	LevelBody.follow(self, _apply_level)
 
 
+## Whether a place on a level is under a roof.
+static func is_over(tree: SceneTree, point: Vector2, on_level: Layers.Level) -> bool:
+	for node: Node in tree.get_nodes_in_group(GROUP):
+		var roof: InteriorShade = node as InteriorShade
+		if roof.level == on_level and roof.covers(point):
+			return true
+	return false
+
+
 func area() -> Rect2:
 	return Rect2(global_position - size / 2.0, size)
 

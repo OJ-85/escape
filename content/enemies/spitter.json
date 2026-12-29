@@ -18,7 +18,9 @@
     "spit_nearest_m": 2.5,
     "lead_seconds": 0.35,
     "keep_near_m": 4.5,
-    "keep_far_m": 8.5
+    "keep_far_m": 8.5,
+    "burn_enough": 25,
+    "close_in_seconds": 14
   },
   "health": 55,
   "colour": "#c8cf9e",

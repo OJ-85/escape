@@ -10,7 +10,7 @@ People who fight the player, the infected and each other. Try them with `make ru
 | `enemy.choir_acolyte` | the Choir | with a knife, and calls every infected in earshot. Infected leave the Choir alone. |
 | `enemy.fca_turret` | Containment Authority | stands still, sweeps, and fires bursts at what it finds |
 | `enemy.fca_searchlight` | Containment Authority | unarmed. Sees only what its beam lights, and calls the others. |
-| `enemy.fca_drone` | Containment Authority | unarmed. Flies a route with a spotlight, follows who it finds and calls the others. |
+| `enemy.fca_drone` | Containment Authority | unarmed. Flies a route with a spotlight, follows who it finds and calls the others. It neither sees nor follows anybody under a roof. |
 
 On a map: `S spawn enemy=enemy.scavenger`, like infected. A patrol walks or flies past the nearest `marker` tiles that share a `patrol` word, in the order of their `step`: `1 marker id=gate_1 patrol=gate step=1`.
 
