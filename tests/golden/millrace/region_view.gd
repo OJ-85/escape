@@ -22,3 +22,7 @@ func golden_setup(params: Dictionary) -> void:
 	camera.make_current()
 	for infected: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		infected.process_mode = Node.PROCESS_MODE_DISABLED
+	# Lamps flicker from a random start, which would make every picture differ.
+	for lamp: WorldLight in find_children("*", "WorldLight", true, false):
+		lamp.flicker = 0.0
+		lamp.energy = lamp.brightness
