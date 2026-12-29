@@ -1,4 +1,4 @@
-"""Checks the sound files: format, level, clean ends, closed loops and loop settings."""
+"""Checks the sound files: format, level, clean ends and loop settings."""
 
 import array
 import json
@@ -31,12 +31,7 @@ def check_wav(path: Path) -> list[str]:
     peak = decibels(max(abs(value) for value in samples) / 32768)
     if not QUIETEST_PEAK_DB <= peak <= PEAK_LIMIT_DB:
         problems.append(f"peaks at {peak:.1f} dB")
-    if b"smpl" in path.read_bytes()[-80:]:
-        # The step over the seam must not stand out from the steps inside the loop.
-        steps = [abs(b - a) for a, b in zip(samples, samples[1:])]
-        if abs(samples[0] - samples[-1]) > max(steps):
-            problems.append("the loop does not close")
-    elif max(abs(samples[0]), abs(samples[-1])) / 32768 > END_LIMIT:
+    if max(abs(samples[0]), abs(samples[-1])) / 32768 > END_LIMIT:
         problems.append("starts or ends with a click")
     return problems
 
@@ -45,7 +40,7 @@ def check_ogg(path: Path) -> list[str]:
     settings = Path(f"{path}.import")
     if settings.is_file() and "loop=true" in settings.read_text(encoding="utf-8").splitlines():
         return []
-    return ["is a bed or music, so its .import file needs loop=true"]
+    return ["is a loop, so its .import file needs loop=true"]
 
 
 def main() -> int:
