@@ -24,6 +24,7 @@ const STORY_MARKS: Dictionary[String, Array] = {
 	["buffer.checkpoint.gate", "buffer.checkpoint.blood_test", "buffer.checkpoint.office"],
 	"relay_station": ["buffer.relay.radio", "buffer.relay.beacon", "buffer.relay.wren"],
 	"burnt_post": ["buffer.parley"],
+	"motor_pool": ["buffer.motor_pool.uniform"],
 	"gavel_field": ["buffer.gavel.nest", "buffer.gavel.centre"],
 }
 

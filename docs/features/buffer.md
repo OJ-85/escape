@@ -18,7 +18,8 @@ The files are `content/locations/buffer/<place>.map`, the rules `content/regions
 
 ## What other work can build on
 
-- **Checkpoint 9:** `buffer.checkpoint.gate`, `buffer.checkpoint.blood_test`, `buffer.checkpoint.office`. The crossing `crossing.buffer_line` leads to `region.line`, which does not exist, so it stays shut. An escape route may use the marker instead.
+- **Motor pool:** `buffer.motor_pool.uniform`, a locker in the workshop, for the Paper route.
+- **Checkpoint 9:** `buffer.checkpoint.gate`, `buffer.checkpoint.blood_test`, `buffer.checkpoint.office`, where the Paper route stamps its sheet. The crossing `crossing.buffer_line` leads to `region.line`, which does not exist, so it stays shut. An escape route may use the marker instead.
 - **Relay station:** `buffer.relay.radio`, `buffer.relay.beacon`, `buffer.relay.wren`. Wren's room has a door to the west that the troops on the road do not see.
 - **Neutral ground:** `buffer.parley` in `burnt_post`. No post or trooper stands in `burnt_post`, `culvert_camp`, `field_hospital` or `treeline`, and a test keeps it that way.
 - **River:** `buffer.river.jetty` and `buffer.river.winch` in `river_boom`, for an escape by water.

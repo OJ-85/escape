@@ -60,7 +60,7 @@ Y tile asset=tile.world.floor_lino physics=low
 Z prop asset=sprite.world.filing_cabinets physics=low
 0 light colour=#ffd9a0 radius_m=6
 1 prop asset=sprite.buffer.army_truck physics=low angle=90
-2 marker id=buffer.checkpoint.office
+2 marker id=buffer.checkpoint.office use=paper.use.stamp hold=4
 3 prop asset=sprite.world.office_chair physics=low
 4 prop asset=sprite.world.desk physics=low
 5 container kind=locker loot=loot.buffer.officer
