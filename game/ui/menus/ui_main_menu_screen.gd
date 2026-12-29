@@ -50,7 +50,8 @@ func _fill() -> void:
 	_add("ui.menu.new_game", _open_slots.bind(true), ready_to_play)
 	_add("ui.menu.load_game", _open_slots.bind(false), ready_to_play and UiRun.has_saves())
 	_add("ui.menu.settings", _open_settings)
-	_add("ui.menu.quit", UiRun.quit_game)
+	if UiRun.can_quit():
+		_add("ui.menu.quit", UiRun.quit_game)
 	var again: Button = _menu.get_child(focused) as Button if focused >= 0 else null
 	if again != null and not again.disabled:
 		again.grab_focus.call_deferred()

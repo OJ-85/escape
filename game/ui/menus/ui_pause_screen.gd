@@ -47,7 +47,8 @@ func _menu_page() -> Control:
 	var leave: Button = _add(page, "ui.pause.menu", _ask.bind(&"ui.pause.menu", UiRun.open_menu))
 	leave.disabled = UiRun.flow() == null
 	leave.focus_mode = Control.FOCUS_NONE if leave.disabled else Control.FOCUS_ALL
-	_add(page, "ui.menu.quit", _ask.bind(&"ui.menu.quit", UiRun.quit_game))
+	if UiRun.can_quit():
+		_add(page, "ui.menu.quit", _ask.bind(&"ui.menu.quit", UiRun.quit_game))
 	return page
 
 
