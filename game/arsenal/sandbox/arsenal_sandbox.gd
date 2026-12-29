@@ -30,5 +30,5 @@ func golden_setup(params: Dictionary) -> void:
 				break
 	for buff: String in params.get("buffs", []):
 		ArsenalEffects.of(player).start(StringName(buff), 99.5)
-	TorchLight.of(player).switch(params.get("torch", false) as bool)
+	TorchLight.of(player).lend(params.get("torch", false) as bool)
 	super(params)

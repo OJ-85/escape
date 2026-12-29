@@ -39,6 +39,7 @@ func test_the_torch_shows_creatures_and_gives_the_player_away() -> void:
 	assert_true(_shown("UnderUv"), "a lamp shows it from afar")
 	var hidden: float = senses.visibility
 
+	Debug.execute("give torch")
 	await press(&"torch")
 	await seconds(SETTLE)
 	assert_true(_shown("InSight"))

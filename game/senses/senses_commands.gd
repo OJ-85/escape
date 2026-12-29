@@ -4,7 +4,7 @@ extends RefCounted
 
 func _init() -> void:
 	Debug.register(&"senses", "senses [on|off]", "Show or hide darkness and memory", _senses)
-	Debug.register(&"torch", "torch", "Switch the player's torch", _torch)
+	Debug.register(&"torch", "torch", "Switch a light that needs no torch or battery", _torch)
 	Debug.register(&"weather", "weather <fog> <rain>", "Set both from 0 to 1", _weather)
 
 
@@ -31,7 +31,7 @@ func _torch(_words: PackedStringArray) -> String:
 	var torch: TorchLight = TorchLight.of(player) if player != null else null
 	if torch == null:
 		return "The player has no torch"
-	torch.switch(not torch.enabled)
+	torch.lend(not torch.enabled)
 	return "Torch is %s" % ("on" if torch.enabled else "off")
 
 

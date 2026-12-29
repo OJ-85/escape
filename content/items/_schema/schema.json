@@ -130,6 +130,10 @@
           "type": "number",
           "minimum": 1,
           "description": "How long a full charge lasts. Without it the lamp never goes out."
+        },
+        "battery": {
+          "type": "string",
+          "description": "The item that fills it again. Without it the lamp fills up by itself while it is off."
         }
       }
     }

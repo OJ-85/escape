@@ -10,7 +10,7 @@ func golden_setup(params: Dictionary) -> void:
 	WorldStreamer.current(get_tree()).load_now(player.global_position)
 	for camera: Node in player.find_children("*", "Camera2D", true, false):
 		(camera as Camera2D).reset_smoothing()
-	TorchLight.of(player).switch(true)
+	TorchLight.of(player).lend(true)
 	Debug.execute("den light")
 	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		var boss: Infected = node as Infected
