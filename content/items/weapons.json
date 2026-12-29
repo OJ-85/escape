@@ -1,0 +1,67 @@
+[
+  {
+    "id": "item.kitchen_knife",
+    "name_key": "items.kitchen_knife.name",
+    "desc_key": "items.kitchen_knife.desc",
+    "icon": "icon.items.kitchen_knife",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 8,
+    "tags": [
+      "melee",
+      "blade"
+    ]
+  },
+  {
+    "id": "item.claw_hammer",
+    "name_key": "items.claw_hammer.name",
+    "desc_key": "items.claw_hammer.desc",
+    "icon": "icon.items.claw_hammer",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 10,
+    "tags": [
+      "melee",
+      "blunt"
+    ]
+  },
+  {
+    "id": "item.pipe_wrench",
+    "name_key": "items.pipe_wrench.name",
+    "desc_key": "items.pipe_wrench.desc",
+    "icon": "icon.items.pipe_wrench",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 12,
+    "tags": [
+      "melee",
+      "blunt"
+    ]
+  },
+  {
+    "id": "item.baseball_bat",
+    "name_key": "items.baseball_bat.name",
+    "desc_key": "items.baseball_bat.desc",
+    "icon": "icon.items.baseball_bat",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 14,
+    "tags": [
+      "melee",
+      "blunt"
+    ]
+  },
+  {
+    "id": "item.fire_axe",
+    "name_key": "items.fire_axe.name",
+    "desc_key": "items.fire_axe.desc",
+    "icon": "icon.items.fire_axe",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 24,
+    "tags": [
+      "melee",
+      "blade"
+    ]
+  }
+]

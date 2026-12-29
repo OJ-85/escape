@@ -1,0 +1,156 @@
+[
+  {
+    "id": "item.bandage",
+    "name_key": "items.bandage.name",
+    "desc_key": "items.bandage.desc",
+    "icon": "icon.items.bandage",
+    "category": "consumable",
+    "stack_max": 5,
+    "value": 6,
+    "use_effects": [
+      {
+        "effect": "heal",
+        "amount": 20
+      },
+      {
+        "effect": "stop_bleeding",
+        "amount": 1
+      }
+    ],
+    "tags": [
+      "healing"
+    ]
+  },
+  {
+    "id": "item.first_aid_kit",
+    "name_key": "items.first_aid_kit.name",
+    "desc_key": "items.first_aid_kit.desc",
+    "icon": "icon.items.first_aid_kit",
+    "category": "consumable",
+    "stack_max": 2,
+    "value": 20,
+    "use_effects": [
+      {
+        "effect": "heal",
+        "amount": 70
+      },
+      {
+        "effect": "stop_bleeding",
+        "amount": 1
+      }
+    ],
+    "tags": [
+      "healing"
+    ]
+  },
+  {
+    "id": "item.painkillers",
+    "name_key": "items.painkillers.name",
+    "desc_key": "items.painkillers.desc",
+    "icon": "icon.items.painkillers",
+    "category": "consumable",
+    "stack_max": 5,
+    "value": 8,
+    "use_effects": [
+      {
+        "effect": "heal",
+        "amount": 10
+      },
+      {
+        "effect": "stamina",
+        "amount": 30
+      }
+    ],
+    "tags": [
+      "healing"
+    ]
+  },
+  {
+    "id": "item.splint",
+    "name_key": "items.splint.name",
+    "desc_key": "items.splint.desc",
+    "icon": "icon.items.splint",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 8,
+    "use_effects": [
+      {
+        "effect": "mend_fracture",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "item.suppressant",
+    "name_key": "items.suppressant.name",
+    "desc_key": "items.suppressant.desc",
+    "icon": "icon.items.suppressant",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 40,
+    "use_effects": [
+      {
+        "effect": "viral_load",
+        "amount": -25
+      }
+    ]
+  },
+  {
+    "id": "item.canned_food",
+    "name_key": "items.canned_food.name",
+    "desc_key": "items.canned_food.desc",
+    "icon": "icon.items.canned_food",
+    "category": "consumable",
+    "stack_max": 5,
+    "value": 5,
+    "use_effects": [
+      {
+        "effect": "heal",
+        "amount": 12
+      },
+      {
+        "effect": "stamina",
+        "amount": 20
+      }
+    ],
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "item.water_bottle",
+    "name_key": "items.water_bottle.name",
+    "desc_key": "items.water_bottle.desc",
+    "icon": "icon.items.water_bottle",
+    "category": "consumable",
+    "stack_max": 5,
+    "value": 4,
+    "use_effects": [
+      {
+        "effect": "stamina",
+        "amount": 40
+      }
+    ],
+    "tags": [
+      "food"
+    ]
+  },
+  {
+    "id": "item.energy_drink",
+    "name_key": "items.energy_drink.name",
+    "desc_key": "items.energy_drink.desc",
+    "icon": "icon.items.energy_drink",
+    "category": "consumable",
+    "stack_max": 5,
+    "value": 6,
+    "use_effects": [
+      {
+        "effect": "stamina",
+        "amount": 80
+      }
+    ],
+    "tags": [
+      "food"
+    ]
+  }
+]

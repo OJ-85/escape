@@ -1,0 +1,92 @@
+[
+  {
+    "id": "item.scrap",
+    "name_key": "items.scrap.name",
+    "desc_key": "items.scrap.desc",
+    "icon": "icon.items.scrap",
+    "category": "material",
+    "stack_max": 20,
+    "value": 1
+  },
+  {
+    "id": "item.wood",
+    "name_key": "items.wood.name",
+    "desc_key": "items.wood.desc",
+    "icon": "icon.items.wood",
+    "category": "material",
+    "stack_max": 20,
+    "value": 1
+  },
+  {
+    "id": "item.cloth",
+    "name_key": "items.cloth.name",
+    "desc_key": "items.cloth.desc",
+    "icon": "icon.items.cloth",
+    "category": "material",
+    "stack_max": 20,
+    "value": 1
+  },
+  {
+    "id": "item.chemicals",
+    "name_key": "items.chemicals.name",
+    "desc_key": "items.chemicals.desc",
+    "icon": "icon.items.chemicals",
+    "category": "material",
+    "stack_max": 10,
+    "value": 3
+  },
+  {
+    "id": "item.electronics",
+    "name_key": "items.electronics.name",
+    "desc_key": "items.electronics.desc",
+    "icon": "icon.items.electronics",
+    "category": "material",
+    "stack_max": 10,
+    "value": 4
+  },
+  {
+    "id": "item.tape",
+    "name_key": "items.tape.name",
+    "desc_key": "items.tape.desc",
+    "icon": "icon.items.tape",
+    "category": "material",
+    "stack_max": 10,
+    "value": 2
+  },
+  {
+    "id": "item.blades",
+    "name_key": "items.blades.name",
+    "desc_key": "items.blades.desc",
+    "icon": "icon.items.blades",
+    "category": "material",
+    "stack_max": 10,
+    "value": 3
+  },
+  {
+    "id": "item.fuel",
+    "name_key": "items.fuel.name",
+    "desc_key": "items.fuel.desc",
+    "icon": "icon.items.fuel",
+    "category": "material",
+    "stack_max": 5,
+    "value": 5
+  },
+  {
+    "id": "item.bloom",
+    "name_key": "items.bloom.name",
+    "desc_key": "items.bloom.desc",
+    "icon": "icon.items.bloom",
+    "category": "material",
+    "stack_max": 5,
+    "value": 12
+  },
+  {
+    "id": "item.battery",
+    "name_key": "items.battery.name",
+    "desc_key": "items.battery.desc",
+    "icon": "icon.items.battery",
+    "category": "material",
+    "stack_max": 5,
+    "value": 6
+  }
+]

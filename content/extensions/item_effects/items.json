@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "id": "heal",
+      "script": "res://game/items/effects/heal_effect.gd"
+    },
+    {
+      "id": "stamina",
+      "script": "res://game/items/effects/meter_effect.gd",
+      "params": {
+        "meter": "stamina"
+      }
+    },
+    {
+      "id": "viral_load",
+      "script": "res://game/items/effects/meter_effect.gd",
+      "params": {
+        "meter": "viral_load"
+      }
+    }
+  ]
+}
