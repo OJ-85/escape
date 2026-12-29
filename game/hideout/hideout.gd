@@ -77,6 +77,10 @@ func night_home_radius_m() -> float:
 	return Units.to_metres(area.world_rect().size.length() / 2.0) + margin
 
 
+func night_home_rect() -> Rect2:
+	return area.world_rect()
+
+
 ## Doors, or the barricades in front of them. Changes whenever one is built or falls.
 func night_entrances() -> Array[Node2D]:
 	var result: Array[Node2D] = []

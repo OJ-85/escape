@@ -52,6 +52,7 @@ func enter(state: Infected.State) -> void:
 		return
 	if _special:
 		_special = false
+		_obstacle = null
 		_rest = body.def.param("special_rest_s")
 		_special_ends()
 	super(state)
@@ -84,6 +85,8 @@ func _act_attack(delta: float) -> void:
 	match _phase:
 		AttackPhase.WINDUP:
 			var target: Node2D = body.perception.valid_target()
+			if is_instance_valid(_obstacle):
+				target = _obstacle
 			if target != null:
 				body.mover.face(target.global_position)
 			if _timer <= 0.0:
@@ -97,6 +100,7 @@ func _act_attack(delta: float) -> void:
 				_special_ends()
 		AttackPhase.RECOVER:
 			if _timer <= 0.0:
+				_obstacle = null
 				resume_hunt()
 
 

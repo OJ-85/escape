@@ -40,7 +40,7 @@ The building is a home for the night director from the moment it has power, so i
 | `SignalFeed` | `signal_feed` on a map. The breaker on the roof |
 | `SignalPanel` | The panel at the top of the screen |
 
-The infected walk as if every door were open, and the director lets them beat only on the goal it gave them. `SignalMast.beat_on_doors()` lets them beat on any shut door of the building that they stand at. Without it a crowd of twenty waits in front of a door for the whole night.
+`night_entrances()` names one goal at a time once they are inside: the next shut door on the way, then the transmitter. The night siege lets them beat on any shut door on their way there.
 
 ## Numbers
 
