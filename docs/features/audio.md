@@ -14,6 +14,8 @@ Each module gets a manifest `assets/manifest/audio_<module>.json` and a loudness
 | File | Holds |
 | --- | --- |
 | `synth.py` | oscillators, filters, envelopes, reverb |
+| `wide.py` | two channels: places, rooms that differ from ear to ear, the high layer of air and scrapes, and the finish of every piece of music |
+| `character.py` | measures width, brightness, small speakers and how alike two voices are |
 | `sounds.py`, `sounds_infected.py` | the first recipes, and shared ones such as `hit`, `step`, `voice` and `throat` |
 | `sounds_people.py` | more takes of the infected, the Nightjar, the Drift, human voices, machines |
 | `sounds_actions.py` | steps by ground, climbing, reloading, looting, crafting, building, traps |
@@ -31,11 +33,13 @@ Each sound is seeded by its own ID, so changing one recipe leaves the other file
 - "never measured" or "has changed": run `tools/sfxgen/run.sh --measure`. This also covers files that replace generated ones.
 - A sound that is loud on purpose gets a line of its own in `mix.json`, above the general one.
 
-**Formats.** Sound effects are 16 bit mono WAV at 44100 Hz. Music and every other loop are Ogg Vorbis with `loop=true` in their `.import` file, because the engine clicks at the seam of a looped WAV file. A replacement by a sound designer keeps the ID and the loop.
+**Character.** `tools/sfxgen/character.json` holds what loudness does not tell. `tools/validate/check_character.py` fails when music or a background is nearly mono or dull, when a chase loses its weight on a small speaker, or when two infected have the same voice. A new infected needs a sound that is not another throat: the Foreman is steel and steam, the Den Mother is wet movement, the Nightjar rattles its wings.
+
+**Formats.** Sound effects are 16 bit mono WAV at 44100 Hz, because they get their place from the world. Music and backgrounds (`sfx.ambience.*`) have two channels. They and every other loop are Ogg Vorbis with `loop=true` in their `.import` file, because the engine clicks at the seam of a looped WAV file. A replacement by a sound designer keeps the ID and the loop.
 
 `tools/validate/check_audio.py` checks format, level, clean starts and ends, loop settings and complete suites. `tools/sfxgen/check.sh` records fades and the seam of every loop offline and fails when there is a click.
 
-**Music.** A suite has up to four layers of equal length on the same chords. Each region needs all four.
+**Music.** A suite has up to four layers of equal length on the same chords. Each region needs all four, and `explore_2`, a second calm piece on the same chords. The recipe writes parts into a `Score` or `mix_wide`, which give every note a place: loud parts stay in the middle, long ones wander. `wide.finished` then adds what all music shares.
 
 | Module | Suites | Character |
 | --- | --- | --- |
@@ -44,6 +48,7 @@ Each sound is seeded by its own ID, so changing one recipe leaves the other file
 | `music_stacks.py` | `stacks` | foghorn, bowed plate, pipes; hammers and pistons |
 | `music_coldwater.py` | `coldwater` | a hymn on harmonium, fiddle and banjo, that the Choir takes over |
 | `music_buffer.py` | `buffer` | cold tones and Morse; a sequencer and snare drums |
+| `music_second.py` | the five regions | `explore_2`: music box, night bus, accordion, porch, dead channel |
 | `music_bosses.py` | one for each boss | one engine; each boss has a tempo, scale, drums and a sound of its own |
 | `music_scenes.py` | `title`, `den`, `way_out`, `ending` | the main theme, in minor, at a run and in major |
 
@@ -115,6 +120,10 @@ What infected hear is separate and ignores walls. That comes from the radius in 
 | `tension` | at dusk and night, and for a while after a hunt |
 | `chase` | something has noticed the player |
 | `siege` | the hideout is under siege |
+
+**Silence is the default.** Calm music, that is `explore` and the `tension` of dusk and night, comes as single pieces with minutes of silence between them (`AudioPasses`, `music.passes` in the tuning file). Arriving in a region or a den, finding a place for the first time and dawn bring the next piece early. Danger ends a piece, and silence follows it. The last minutes before night are always silent. The two calm pieces of a region take turns.
+
+**Music gives way.** `AudioDuck` lowers it by `music.duck.db` under the sounds named in `music.duck.sounds`: attacks, screams, notices and radio speech, if they are near enough to matter. Add the pattern of a new warning there.
 
 Which suite plays, first match first:
 

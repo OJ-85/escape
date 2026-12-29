@@ -21,7 +21,9 @@ import zlib
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+import character
 import numpy as np
+import wide
 from loudness import integrated, loudest_moment, read
 from synth import RATE, unit
 
@@ -34,8 +36,9 @@ PEAK = 10 ** (-3 / 20)
 # Loudness of the music by layer, so that every suite sits at the same place in the mix.
 MUSIC_LUFS = {"explore": -23.0, "tension": -24.0, "chase": -18.0, "siege": -18.0}
 MUSIC_PEAK = 10 ** (-2 / 20)
-MUSIC_QUALITY = 1
+MUSIC_QUALITY = 0
 EFFECT_QUALITY = 7
+BED_QUALITY = 4
 IMPORT = '[remap]\n\nimporter="oggvorbisstr"\ntype="AudioStreamOggVorbis"\n\n[params]\n\nloop=true\n'
 
 
@@ -71,7 +74,8 @@ def soften_ends(signal: np.ndarray) -> np.ndarray:
 
 
 def pcm(signal: np.ndarray) -> bytes:
-    return np.round(signal * 32767).astype("<i2").tobytes()
+    """One row or two, with the channels of each moment side by side."""
+    return np.round(signal * 32767).astype("<i2").tobytes(order="F")
 
 
 def write_wav(path: Path, signal: np.ndarray) -> None:
@@ -86,7 +90,7 @@ def write_wav(path: Path, signal: np.ndarray) -> None:
 def write_ogg(path: Path, signal: np.ndarray, quality: int) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     command = [
-        "ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(RATE), "-ac", "1",
+        "ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(RATE), "-ac", str(signal.ndim),
         "-i", "-", "-c:a", "libvorbis", "-q:a", str(quality), "-fflags", "+bitexact",
         "-flags:a", "+bitexact", str(path),
     ]
@@ -95,6 +99,11 @@ def write_ogg(path: Path, signal: np.ndarray, quality: int) -> None:
     if not settings.exists():
         # The engine fills in the rest when it imports the file.
         settings.write_text(IMPORT, encoding="utf-8")
+
+
+def layer_of(name: str) -> str:
+    """`explore_2` is a second piece for the layer `explore`."""
+    return name.partition("_")[0]
 
 
 def levelled(signal: np.ndarray, layer: str) -> np.ndarray:
@@ -112,7 +121,11 @@ def make(module_name: str, asset_id: str) -> None:
     path = target(asset_id, module)
     if kind == "music":
         suite, layer = name.split(".")
-        write_ogg(path, levelled(module.suites[suite][layer](rng), layer), MUSIC_QUALITY)
+        piece = wide.finished(rng, module.suites[suite][layer](rng), layer_of(layer))
+        write_ogg(path, levelled(piece, layer_of(layer)), MUSIC_QUALITY)
+    elif name.startswith("ambience."):
+        # Backgrounds have no place in the world, so they can surround the player.
+        write_ogg(path, PEAK * unit(wide.bed(rng, module.loops[name])), BED_QUALITY)
     elif name in module.one_shots:
         write_wav(path, PEAK * soften_ends(unit(module.one_shots[name](rng))))
     else:
@@ -152,11 +165,13 @@ def write_tables(pool: ProcessPoolExecutor) -> None:
     """One table for each manifest that has sounds, so replaced files are measured too."""
     TABLES.mkdir(exist_ok=True)
     wanted = set()
+    files: dict[str, Path] = {}
     for manifest in sorted(MANIFESTS.glob("*.json")):
         entries = json.loads(manifest.read_text(encoding="utf-8"))
         paths = {e["id"]: ROOT / e["path"] for e in entries if e["type"] in ("sfx", "music")}
         if not paths:
             continue
+        files |= paths
         rows = zip(sorted(paths), pool.map(measure, [paths[key] for key in sorted(paths)], chunksize=8))
         text = ",\n".join(f'  "{key}": [{value}, {checksum}]' for key, (value, checksum) in rows)
         table = TABLES / manifest.name
@@ -164,6 +179,9 @@ def write_tables(pool: ProcessPoolExecutor) -> None:
         wanted.add(table)
     for stale in set(TABLES.glob("*.json")) - wanted:
         stale.unlink()
+    # An enemy with a notice cry has a voice. A brood or a loose voice belongs to its mother.
+    kinds = {key.split(".")[2].removesuffix("_notice") for key in files if key.startswith("sfx.infected.") and key.endswith("_notice")}
+    character.write(pool, files, sorted(kinds))
 
 
 def main() -> None:

@@ -120,6 +120,23 @@
     "uneasy_seconds": 12,
     "felt_m": 5,
     "fury_below": 0.5,
+    "passes": {
+      "seconds": 88,
+      "rest_seconds": 60,
+      "hush_minutes": 40,
+      "pause": {"dawn": [120, 240], "day": [120, 300], "dusk": [90, 150], "night": [50, 150], "den": [40, 90]}
+    },
+    "duck": {
+      "db": 5,
+      "attack_seconds": 0.08,
+      "hold_seconds": 0.7,
+      "release_seconds": 1.2,
+      "share_of_reach": 0.8,
+      "sounds": [
+        "sfx.infected.*_attack", "sfx.infected.*_special", "sfx.infected.*_notice", "sfx.infected.*_scream",
+        "sfx.humans.*_attack", "sfx.humans.*_notice", "sfx.gavel.notice", "sfx.dens.wake", "sfx.radio.speech"
+      ]
+    },
     "explore": {"dawn": 0.7, "day": 0.7, "dusk": 0.4, "night": 0, "den": 0.8},
     "tension": {"dawn": 0, "day": 0, "dusk": 0.3, "night": 0.35, "den": 0.15}
   }

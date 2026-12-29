@@ -82,7 +82,7 @@ func test_a_set_piece_holds_the_music() -> void:
 	assert_eq(_music().wanted(&"explore"), 0.0)
 	world.let_go_music()
 	assert_eq(_music().suite, AudioWorld.DEFAULT_SUITE)
-	assert_gt(_music().wanted(&"explore"), 0.0)
+	assert_eq(_music().wanted(&"tension"), 0.0)
 
 
 func test_infected_that_suspect_nothing_are_heard() -> void:

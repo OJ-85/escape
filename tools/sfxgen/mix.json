@@ -1,5 +1,5 @@
 [
-  ["music.*.explore", -25, -21],
+  ["music.*.explore*", -25, -21],
   ["music.*.tension", -26, -21],
   ["music.*", -20, -16],
   ["sfx.weapon.explosion", -10, -7],

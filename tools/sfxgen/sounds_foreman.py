@@ -1,10 +1,10 @@
-"""The Foreman of the refinery: a voice inside a steel drum, and the plate he wears."""
+"""The Foreman of the refinery: the plate he wears speaks for him."""
 
 from collections.abc import Callable
 
 import numpy as np
 from sounds_infected import burst, heavy_step, swell, throat, thud
-from synth import crackle, filtered, mix, struck
+from synth import crackle, curve, filtered, mix, noise, resonant, struck, tone, unit, wobble
 
 Rng = np.random.Generator
 Recipe = Callable[[Rng], np.ndarray]
@@ -13,11 +13,34 @@ DRUM = [(150, 50, 1.0), (390, 90, 0.9), (880, 160, 0.4)]
 STEEL = [1.0, 1.83, 2.71, 3.9, 5.36]
 
 
+def groan(rng: Rng, seconds: float, start: float, end: float) -> np.ndarray:
+    """Plate that bends: it sticks, slips and rings, and the slips come faster as it gives."""
+    slips = tone(curve(seconds, (0, start), (seconds * 0.6, end), (seconds, start)) * (1 + 0.25 * wobble(rng, seconds, 7)), "saw")
+    base = rng.uniform(390, 470)
+    plate = [(base * ratio, 26 + 9 * index, 1.0 / (1 + 0.25 * index)) for index, ratio in enumerate(STEEL)]
+    return unit(resonant(slips, plate))
+
+
+def chain(rng: Rng, seconds: float, links: int) -> np.ndarray:
+    parts = []
+    for at in np.sort(rng.uniform(0, seconds * 0.85, links)):
+        parts.append((at, rng.uniform(0.3, 1), struck(0.16, rng.uniform(1900, 3600), [1, 1.41, 2.2], 0.02)))
+    return mix(seconds, *parts)
+
+
 def voice(rng: Rng, seconds: float, pitch: list, loud: list, ring: float = 0.25) -> np.ndarray:
-    """A deep throat. The plate around it rings along."""
-    parts = [(0, 1.0, throat(rng, seconds, pitch, loud, DRUM, 1.2, 0.5))]
+    """Not a throat: the plate he wears groans, a chain runs, and a valve lets go of his breath.
+    What is left of the man is far behind it."""
+    slowest, fastest = min(value for _, value in pitch), max(value for _, value in pitch)
+    steam = noise(rng, seconds, 1600, 7000) * curve(seconds, (0, 0), (seconds * 0.55, 0.15), (seconds * 0.7, 1), (seconds, 0))
+    parts = [
+        (0, 1.0, groan(rng, seconds, slowest * 0.4, fastest * 0.8) * curve(seconds, *loud)),
+        (0, 0.22, throat(rng, seconds, pitch, loud, DRUM, 1.2, 0.5)),
+        (0, 0.3, chain(rng, seconds, max(3, round(9 * seconds)))),
+        (0, 0.22, steam),
+    ]
     for at in rng.uniform(0, seconds * 0.7, 3):
-        parts.append((at, ring * rng.uniform(0.5, 1), struck(0.5, rng.uniform(150, 260), STEEL, 0.12)))
+        parts.append((at, 1.6 * ring * rng.uniform(0.5, 1), struck(0.5, rng.uniform(300, 560), STEEL, 0.12)))
     return mix(seconds + 0.3, *parts)
 
 
