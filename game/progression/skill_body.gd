@@ -159,8 +159,9 @@ func _on_died(entity: Node, info: DamageInfo) -> void:
 
 ## A home without much Heat is overlooked by the first wave of the night.
 func _on_night_planned(plan: NightPlan) -> void:
-	if plan.conditions.heat < effect(&"hidden_home") and not plan.waves.is_empty():
-		plan.waves[0]["done"] = true
+	# Taken out rather than marked as over, because the clock of a sleeper stops at every wave.
+	if not plan.waves.is_empty() and plan.conditions.heat < effect(&"hidden_home"):
+		plan.waves.remove_at(0)
 
 
 func _on_used(entity: Node, stack: ItemStack) -> void:

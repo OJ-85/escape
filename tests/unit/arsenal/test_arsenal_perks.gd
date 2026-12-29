@@ -226,11 +226,9 @@ func test_quiet_house_holds_back_the_first_wave_while_heat_is_low() -> void:
 		var plan: NightPlan = NightPlan.make(
 			NightConditions.create(9, &"brennock", heat), Rng.fixed(&"test", &"night")
 		)
+		var planned: int = plan.waves.size()
 		NightDirector.events().night_planned.emit(plan)
-		var coming: Array[Dictionary] = plan.waves.filter(
-			func(wave: Dictionary) -> bool: return not wave["done"]
-		)
-		waves.append(plan.waves.size() - coming.size())
+		waves.append(planned - plan.waves.size())
 		if waves.size() == 1:
 			_take("quiet_house")
 	assert_eq(waves, [0, 1, 0] as Array[int])
