@@ -1,0 +1,22 @@
+{
+  "hull": 130,
+  "helm_m": -0.35,
+  "handling": {
+    "slow_mps": 3.6,
+    "full_mps": 6.8,
+    "acceleration_mps2": 2.6,
+    "drift_drag": 0.45,
+    "side_drag": 1.6,
+    "turn_dps": 95,
+    "turn_at_rest": 0.4
+  },
+  "bump": {
+    "from_mps": 2.0,
+    "damage": 5,
+    "rest_seconds": 0.7,
+    "shake": 0.4
+  },
+  "moonlight": {"radius_m": 26, "energy": 0.9},
+  "hit_shake": 0.25,
+  "noise_seconds": 0.8
+}
