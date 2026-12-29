@@ -1,0 +1,30 @@
+{
+  "about": "They got into the firehouse. A violet lamp and a bat.",
+  "seed": 1,
+  "day": 5,
+  "hour": 21.9,
+  "place": "firehouse",
+  "player": [9, 14],
+  "commands": [
+    "quest finish act1.band",
+    "quest finish act1.engine_house",
+    "hideout claim",
+    "hideout fuel 20",
+    "hideout on",
+    "fit uv_lamp",
+    "equip item.fire_axe"
+  ],
+  "enemies": [
+    {"type": "husk", "at": [13, 15], "hunts": true},
+    {"type": "husk", "at": [14, 13], "hunts": true},
+    {"type": "husk", "at": [10, 18], "hunts": true},
+    {"type": "sprinter", "at": [16, 16], "hunts": true}
+  ],
+  "steps": [
+    {"do": "fight", "target": "@infected", "within": 8},
+    {"do": "fight", "target": "@infected", "within": 8},
+    {"do": "fight", "target": "@infected", "within": 8}
+  ],
+  "seconds": 8,
+  "still": 1.6
+}
