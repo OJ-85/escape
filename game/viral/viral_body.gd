@@ -20,6 +20,7 @@ var _infected: InfectedSystem = null
 var _provoked: Dictionary[int, float] = {}
 var _seconds: float = 0.0
 var _until_burn: float = 0.0
+var _bled_for: float = 0.0
 
 @onready var _load: ViralLoad = get_parent() as ViralLoad
 @onready var _player: Node2D = Components.entity_of(self) as Node2D
@@ -53,6 +54,7 @@ func _physics_process(delta: float) -> void:
 	_seconds += delta
 	_join_infected()
 	_burn(delta)
+	_knit(delta)
 	_count_down(delta)
 
 
@@ -157,6 +159,18 @@ func _burn(delta: float) -> void:
 	if spare > 0.0:
 		var amount: float = minf(per_second * _until_burn, spare)
 		_health.apply_damage(DamageInfo.create(amount, SUNLIGHT))
+
+
+## A mutation closes cuts after a while.
+func _knit(delta: float) -> void:
+	var seconds: float = _load.effect(&"bleed_stop_seconds")
+	var wounds: CombatWounds = CombatWounds.of(self)
+	if seconds <= 0.0 or wounds == null or not wounds.has(CombatWounds.BLEEDING):
+		_bled_for = 0.0
+		return
+	_bled_for += delta
+	if _bled_for >= seconds:
+		wounds.treat(CombatWounds.BLEEDING)
 
 
 ## A full load is the end, but leaves a moment to take a suppressant.

@@ -211,3 +211,39 @@ func test_state_and_health_survive_a_save() -> void:
 	assert_almost_eq(_health.max_health, 75.0, 0.01, "the lower maximum counts once")
 	assert_almost_eq(_health.health, 45.0, 0.01)
 	assert_signal_not_emitted(Events.progress, "viral_state_changed")
+
+
+func test_a_mutation_works_only_above_its_threshold() -> void:
+	assert_eq(_viral.pending_choice(), &"")
+	_set_load(30.0)
+	assert_eq(_viral.pending_choice(), ViralLoad.ATTUNED)
+	assert_eq(ViralMutationDef.offered_by(ViralLoad.ATTUNED).size(), 3)
+	_viral.choose(ViralMutationDef.find(&"mutation.cold_stride"))
+	assert_eq(_viral.pending_choice(), &"", "picked once")
+	assert_almost_eq(_viral.effect(&"speed"), 1.08, 0.001)
+	_set_load(10.0)
+	assert_eq(_viral.effect(&"speed"), 1.0, "sleeps when the load falls")
+	_set_load(60.0)
+	assert_almost_eq(_viral.effect(&"speed"), 1.08, 0.001, "and wakes again")
+
+
+func test_mutations_survive_a_save() -> void:
+	_set_load(30.0)
+	var before: float = _viral.effect(&"sense_m")
+	_viral.choose(ViralMutationDef.find(&"mutation.long_sense"))
+	assert_gt(_viral.effect(&"sense_m"), before)
+	assert_true(Services.save.save_game(&"viral"))
+	_viral.mutations.clear()
+	assert_true(Services.save.load_game(&"viral"))
+	assert_eq(_viral.mutations[ViralLoad.ATTUNED], &"mutation.long_sense")
+
+
+func test_knitting_flesh_closes_cuts() -> void:
+	_set_load(30.0)
+	_viral.choose(ViralMutationDef.find(&"mutation.knitting_flesh"))
+	var wounds: CombatWounds = CombatWounds.of(_player)
+	wounds.inflict(CombatWounds.BLEEDING)
+	_viral.body._physics_process(4.0)
+	assert_true(wounds.has(CombatWounds.BLEEDING))
+	_viral.body._physics_process(1.5)
+	assert_false(wounds.has(CombatWounds.BLEEDING))

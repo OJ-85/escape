@@ -1,1 +1,4 @@
-{"entries": [{"id": "viral_conditions", "script": "res://game/viral/ui/viral_conditions.gd", "order": 21}]}
+{"entries": [
+  {"id": "viral_sense", "script": "res://game/viral/ui/viral_sense.gd", "order": 4},
+  {"id": "viral_conditions", "script": "res://game/viral/ui/viral_conditions.gd", "order": 21}
+]}

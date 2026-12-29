@@ -1,0 +1,75 @@
+class_name ViralScreen
+extends CanvasLayer
+## How the world looks through infected eyes: pale veins from the edges, washed-out colour,
+## lighter darkness and glaring daylight. It also announces new states.
+
+const GROUP: StringName = &"viral_screen"
+const SHADER: Shader = preload("res://game/viral/ui/viral_screen.gdshader")
+const LOOKS: Array[StringName] = [&"veins", &"pallor", &"lift", &"glare", &"closing"]
+
+var _material: ShaderMaterial = ShaderMaterial.new()
+var _cover: ColorRect = ColorRect.new()
+var _shown: Dictionary[StringName, float] = {}
+var _seconds: float = 0.0
+var _tuning: TuningTable = ViralLoad.tuning()
+
+
+static func current(tree: SceneTree) -> ViralScreen:
+	return tree.get_first_node_in_group(GROUP) as ViralScreen
+
+
+func _init() -> void:
+	# Like PostStack, which is created earlier and so lies below this.
+	layer = 0
+	add_to_group(GROUP)
+	_material.shader = SHADER
+
+
+func _ready() -> void:
+	_cover.material = _material
+	_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cover.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_cover)
+	Events.progress.viral_state_changed.connect(_on_state_changed)
+	snap()
+
+
+func _process(delta: float) -> void:
+	_seconds += delta
+	_blend(delta / _tuning.number("screen.blend_seconds"))
+
+
+## Shows the look of the present state at once.
+func snap() -> void:
+	_blend(1.0)
+
+
+func strength(look: StringName) -> float:
+	return _shown.get(look, 0.0)
+
+
+func _blend(step: float) -> void:
+	var viral: ViralLoad = _viral()
+	var state: StringName = viral.state if viral != null else ViralLoad.CLEAN
+	var total: float = 0.0
+	for look: StringName in LOOKS:
+		var goal: float = _tuning.number("screen.%s.%s" % [state, look])
+		if look == &"glare" and viral != null:
+			goal *= viral.body.sun()
+		_shown[look] = move_toward(_shown.get(look, 0.0), goal, step)
+		_material.set_shader_parameter(look, _shown[look])
+		total += _shown[look]
+	_material.set_shader_parameter(&"seconds", _seconds)
+	# The clean player should not pay for a pass over the whole screen.
+	_cover.visible = total > 0.0
+
+
+func _viral() -> ViralLoad:
+	var player: Node = get_tree().get_first_node_in_group(Groups.PLAYER)
+	return ViralLoad.of(player) if player != null else null
+
+
+func _on_state_changed(from: StringName, to: StringName) -> void:
+	var rises: bool = ViralLoad.STATES.find(to) > ViralLoad.STATES.find(from)
+	var key: String = "viral.toast.%s.%s" % ["up" if rises else "down", to]
+	Events.ui.toast_requested.emit(StringName(key), {})

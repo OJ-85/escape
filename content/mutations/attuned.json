@@ -1,0 +1,29 @@
+[
+  {
+    "id": "mutation.long_sense",
+    "name_key": "viral.mutation.long_sense.name",
+    "desc_key": "viral.mutation.long_sense.desc",
+    "state": "attuned",
+    "effects": {
+      "sense_m": 5
+    }
+  },
+  {
+    "id": "mutation.knitting_flesh",
+    "name_key": "viral.mutation.knitting_flesh.name",
+    "desc_key": "viral.mutation.knitting_flesh.desc",
+    "state": "attuned",
+    "effects": {
+      "bleed_stop_seconds": 5
+    }
+  },
+  {
+    "id": "mutation.cold_stride",
+    "name_key": "viral.mutation.cold_stride.name",
+    "desc_key": "viral.mutation.cold_stride.desc",
+    "state": "attuned",
+    "effects": {
+      "speed": 1.08
+    }
+  }
+]

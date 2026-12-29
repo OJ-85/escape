@@ -1,0 +1,5 @@
+{"entries": [
+  {"id": "viral_screen", "script": "res://game/viral/ui/viral_screen.gd", "order": 10},
+  {"id": "viral_visions", "script": "res://game/viral/viral_visions.gd", "order": 20},
+  {"id": "viral_choice", "script": "res://game/viral/ui/viral_choice_layer.gd", "order": 30}
+]}

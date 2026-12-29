@@ -1,23 +1,28 @@
 {
   "states": {
     "clean": {"from": 0, "effects": {}},
-    "attuned": {"from": 25, "effects": {"sense_m": 6}},
+    "attuned": {"from": 25, "effects": {"sense_m": 6, "false_ripples_per_minute": 1.5}},
     "kin": {
       "from": 50,
-      "effects": {"sense_m": 6, "night_vision": 0.5, "stamina_regen": 1.5, "unnoticed": 1, "glare": 0.35, "price": 1.5}
+      "effects": {
+        "sense_m": 6, "night_vision": 0.5, "stamina_regen": 1.5, "unnoticed": 1, "glare": 0.35, "price": 1.5,
+        "false_ripples_per_minute": 2.5, "phantoms_per_minute": 1
+      }
     },
     "turning": {
       "from": 75,
       "effects": {
         "sense_m": 6, "night_vision": 1.0, "stamina_regen": 1.5, "unnoticed": 1, "glare": 0.5, "price": 2.0,
-        "trade_refused": 1, "melee_damage": 1.4, "max_health": 0.75, "daylight_damage_per_second": 0.5
+        "trade_refused": 1, "melee_damage": 1.4, "max_health": 0.75, "daylight_damage_per_second": 0.5,
+        "false_ripples_per_minute": 4, "phantoms_per_minute": 2
       }
     },
     "lost": {
       "from": 100,
       "effects": {
         "sense_m": 6, "night_vision": 1.0, "stamina_regen": 1.5, "unnoticed": 1, "glare": 0.5, "price": 2.0,
-        "trade_refused": 1, "melee_damage": 1.4, "max_health": 0.75, "daylight_damage_per_second": 0.5
+        "trade_refused": 1, "melee_damage": 1.4, "max_health": 0.75, "daylight_damage_per_second": 0.5,
+        "false_ripples_per_minute": 4, "phantoms_per_minute": 2
       }
     }
   },
@@ -30,5 +35,21 @@
   "uv_sleep": {"points": 3, "full_hours": 7, "least_uv": 0.2},
   "unnoticed": {"provoked_seconds": 20, "provoked_m": 8},
   "daylight": {"tick_seconds": 2, "least_sun": 0.5, "leaves_health": 15},
-  "lost": {"seconds": 20, "ally": "faction.choir", "ending": "stay", "load_after_respawn": 70}
+  "lost": {"seconds": 20, "ally": "faction.choir", "ending": "stay", "load_after_respawn": 70},
+  "visions": {
+    "ripple_near_m": 4, "ripple_far_m": 11, "ripple_sound_chance": 0.5,
+    "phantom_near_m": 6, "phantom_far_m": 11, "phantom_most": 2, "phantom_seconds": 7,
+    "phantom_vanish_m": 3.5, "phantom_fade_seconds": 0.8, "phantom_opacity": 0.8, "phantom_walk_mps": 0.5,
+    "tries": 12
+  },
+  "sense": {"pulse_seconds": 1.6, "radius_m": 0.55, "dormant_strength": 0.45},
+  "choice": {"calm_seconds": 4, "hunter_m": 25},
+  "screen": {
+    "blend_seconds": 2.5,
+    "clean": {"veins": 0, "pallor": 0, "lift": 0, "glare": 0, "closing": 0},
+    "attuned": {"veins": 0.3, "pallor": 0.12, "lift": 0, "glare": 0, "closing": 0},
+    "kin": {"veins": 0.55, "pallor": 0.3, "lift": 0.35, "glare": 0.45, "closing": 0.1},
+    "turning": {"veins": 0.85, "pallor": 0.55, "lift": 0.7, "glare": 0.8, "closing": 0.3},
+    "lost": {"veins": 1, "pallor": 0.9, "lift": 0.8, "glare": 1, "closing": 0.8}
+  }
 }

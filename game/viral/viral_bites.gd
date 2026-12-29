@@ -37,11 +37,12 @@ func _maybe_bite(info: DamageInfo) -> void:
 
 func _on_damaged(info: DamageInfo) -> void:
 	# A crawler that holds on bites again and again, but infects once per grip.
-	if info.type != DamageInfo.BITE or _pause > 0.0 or not _breaks_skin(info):
+	if _pause > 0.0 or info.type != DamageInfo.BITE or not _breaks_skin(info):
 		return
 	_pause = ViralLoad.tuning().number("bite.repeat_seconds")
 	_load.add(ViralLoad.tuning().number("bite.points"))
 	bitten.emit()
+	Events.ui.toast_requested.emit(&"viral.toast.bitten", {})
 
 
 func _breaks_skin(info: DamageInfo) -> bool:
