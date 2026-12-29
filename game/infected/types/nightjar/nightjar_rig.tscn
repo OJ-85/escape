@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://game/art/rig/sprinter_rig.tscn" id="1"]
+
+[node name="Rig" instance=ExtResource("1")]
+modulate = Color(0.5, 0.53, 0.68, 1)
+scale = Vector2(1.2, 1.2)

@@ -130,7 +130,17 @@ func begin_night(with: NightPlan = null) -> void:
 	_recent_events.clear()
 	for planned: Dictionary in plan.events:
 		_recent_events.append(StringName(planned["id"] as String))
+	_prepare_climbers()
 	events().night_planned.emit(plan)
+
+
+## Works out the climbing routes now, because it takes a few frames and nothing hunts yet.
+func _prepare_climbers() -> void:
+	if player() == null:
+		return
+	var here: MapLocation = NightMapGrid.location_at(get_tree(), player().global_position)
+	if here != null:
+		NightjarClimbMap.of(here)
 
 
 func end_night() -> void:

@@ -20,5 +20,46 @@
     "from_hour": 0,
     "to_hour": 3.5,
     "params": {"smallest": 20, "largest": 60, "per_day": 1.2, "gap_seconds": 0.12, "pass_m": 9}
+  },
+  {
+    "id": "night_event.roof_hunters",
+    "script": "res://game/director/events/roof_hunters.gd",
+    "cost": 12,
+    "weight": 4,
+    "min_day": 6,
+    "regions": ["brennock", "stacks", "buffer"],
+    "elsewhere_from_day": 14,
+    "from_hour": 0,
+    "to_hour": 4,
+    "params": {"smallest": 2, "largest": 4, "days_per_extra": 12}
+  },
+  {
+    "id": "night_event.heavy_at_the_door",
+    "script": "res://game/director/events/heavy_at_the_door.gd",
+    "cost": 8,
+    "weight": 4,
+    "min_day": 4,
+    "needs_home": true,
+    "from_hour": 0,
+    "to_hour": 4.5,
+    "params": {"enemies": {"enemy.brute": 1, "enemy.sprinter": 3}, "sound": "sfx.world.metal_groan"}
+  },
+  {
+    "id": "night_event.knock",
+    "script": "res://game/director/events/knock.gd",
+    "cost": 2,
+    "weight": 5,
+    "needs_home": true,
+    "from_hour": 23.5,
+    "to_hour": 4,
+    "params": {
+      "survivor_share": 0.5,
+      "knocks": 6,
+      "every_seconds": 7,
+      "line_seconds": 4,
+      "sound": "sfx.world.locked",
+      "gifts": ["item.bandage", "item.first_aid_kit"],
+      "enemies": ["enemy.sprinter", "enemy.sprinter", "enemy.husk"]
+    }
   }
 ]

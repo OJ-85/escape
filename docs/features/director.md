@@ -41,6 +41,9 @@ Add `content/night_events/<feature>.json` and a script that extends `NightEvent`
 | --- | --- |
 | `power_cut` | Map lamps flicker and go out for a while |
 | `drift_passes` | A Drift of 20 to 60 crosses the area close to the player |
+| `roof_hunters` | Two to four Nightjars land on a roof nearby and hunt the player |
+| `heavy_at_the_door` | A door breaker comes for the hideout. `params.enemies` is a list of preference: the first type that exists is sent, so the Brute takes over once it is in the game. |
+| `knock` | Somebody knocks at a hideout door. A survivor says something new each time and leaves a gift when let in. The other voice repeats one line, and opening the door brings infected. |
 
 ## The Drift
 
@@ -50,6 +53,14 @@ Add `content/night_events/<feature>.json` and a script that extends `NightEvent`
 - Those in front slow down and those behind hurry, which keeps the horde together.
 - When one is certain of the player, all of them come. A loud noise lures the horde away once nobody sees the player.
 - `horde.route` holds places to visit in turn. Without one it wanders.
+
+## The Nightjar
+
+`enemy.nightjar` hunts in packs of up to four, in `game/infected/types/nightjar/`.
+
+- **Climbing.** `NightjarClimbMap` works out from the compiled map where a wall can be climbed and which roofs are within a leap. It takes about 45 ms for the largest sandbox map, so the director does it at nightfall. Outside maps a Nightjar only walks.
+- **Pack.** What one of them sees all of them know. They wait around the prey and strike one at a time (`strikers`). They feel prey on another level within `feel_m`.
+- **Ultraviolet light** above `uv_fear`, on itself, ahead of it or on its prey, ends the hunt for `afraid_seconds`. The pack keeps `flee_m` away. The light itself does no damage here; that belongs to the lamp.
 
 An enemy with the tag `own_orders` gets no orders from the director and does not count as an attacker of the hideout.
 
@@ -77,4 +88,4 @@ An entrance is a solid entity with a `HealthComponent`. Its health is its streng
 
 - `director` shows the conditions, the budget and the plan. `director start`, `wave`, `event <name>` and `end` steer it.
 - `overlay director` shows the same live.
-- Sandboxes: `director/town`, a few minutes before nightfall, and `director/drift`.
+- Sandboxes: `director/town`, a few minutes before nightfall, `director/drift` and `director/nightjars`.
