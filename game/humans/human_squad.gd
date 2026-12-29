@@ -14,10 +14,18 @@ var _contact_seconds: float = 0.0
 var _until_orders: float = 0.0
 
 
-func _init(caller: Human) -> void:
-	target = caller.senses.valid_target()
-	last_known = caller.senses.last_known
-	add(caller)
+func _init(foe: Node2D, at: Vector2) -> void:
+	target = foe
+	last_known = at
+
+
+## Somebody says where the target is, such as a drone above it.
+func report(at: Vector2) -> void:
+	last_known = at
+	unseen_seconds = 0.0
+	for member: Human in members:
+		if is_instance_valid(member) and not member.senses.sees_target:
+			member.senses.alert_to(target, at)
 
 
 func add(human: Human) -> void:
@@ -40,9 +48,7 @@ func advance(delta: float) -> void:
 			last_known = member.senses.last_known
 			unseen_seconds = 0.0
 	if unseen_seconds <= 0.0:
-		for member: Human in members:
-			if not member.senses.sees_target:
-				member.senses.alert_to(target, last_known)
+		report(last_known)
 	_until_orders -= delta
 	if _until_orders <= 0.0:
 		_until_orders = _tuning.number("squad.orders_seconds")

@@ -20,6 +20,20 @@ var weight: float = 1.0
 var call_seconds: float = 1.0
 var call_m: float = 14.0
 
+# --- Machines
+
+## The light it carries: {"radius_m", "cone_degrees", "brightness"}. Only on while it is dark.
+var lamp: Dictionary = {}
+## Sees nothing but what its own lamp shows.
+var needs_lamp: bool = false
+## How far it turns to and fro, and how fast.
+var sweep_degrees: float = 90.0
+var sweep_dps: float = 22.0
+## Share of each damage type that harms it. A type left out does all of its damage.
+var resistance: Dictionary = {}
+
+# --- People
+
 ## Share of its health at which it gives up. 0 never does.
 var break_share: float = 0.0
 ## Chance that it surrenders to the player instead of running.

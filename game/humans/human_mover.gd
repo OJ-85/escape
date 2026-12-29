@@ -1,12 +1,13 @@
 class_name HumanMover
 extends RefCounted
-## Moves one person: paths on their own height level, doors, avoidance and turning. People can
-## walk one way and face another.
+## Moves one person or drone: paths on their own height level, doors, avoidance and turning. People
+## can walk one way and face another.
 
 var moving: bool = false
 var goal: Vector2 = Vector2.ZERO
 
-var _body: Human = null
+var _body: HumanUnit = null
+var _ways: Array[Layers.NavKind] = []
 var _agent: NavigationAgent2D = null
 var _tuning: TuningTable = Content.tuning(&"humans")
 var _speed_mps: float = 0.0
@@ -18,8 +19,11 @@ var _stuck_seconds: float = 0.0
 var _awaiting_avoidance: bool = false
 
 
-func _init(body: Human, agent: NavigationAgent2D) -> void:
+func _init(
+	body: HumanUnit, agent: NavigationAgent2D, ways: Array[Layers.NavKind] = [Layers.NavKind.WALK]
+) -> void:
 	_body = body
+	_ways = ways
 	_agent = agent
 	_agent.velocity_computed.connect(_on_velocity_computed)
 
@@ -32,7 +36,9 @@ func apply_def(def: EnemyDef) -> void:
 
 
 func apply_level(level: Layers.Level) -> void:
-	_agent.navigation_layers = Layers.nav_bit(Layers.NavKind.WALK, level)
+	_agent.navigation_layers = 0
+	for way: Layers.NavKind in _ways:
+		_agent.navigation_layers |= Layers.nav_bit(way, level)
 	_agent.avoidance_layers = 1 << level
 	_agent.avoidance_mask = 1 << level
 
@@ -88,7 +94,7 @@ func _on_velocity_computed(safe_velocity: Vector2) -> void:
 	_awaiting_avoidance = false
 	_body.velocity = safe_velocity
 	_body.move_and_slide()
-	if moving:
+	if moving and _body is Human:
 		_open_doors()
 
 

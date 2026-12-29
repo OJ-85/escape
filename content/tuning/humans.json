@@ -2,6 +2,17 @@
   "think_seconds": 0.12,
   "sleep_m": 60,
   "corpse_s": 90,
+  "patrol_near_m": 8,
+  "machine": {
+    "lamp_below": 0.35,
+    "lamp_check_s": 0.5,
+    "lit_at": 0.06,
+    "report_s": 2.0,
+    "hover_m": 3.0,
+    "search_s": 6,
+    "roam_m": 8,
+    "pause_s": 1.5
+  },
   "foes": {
     "scavengers": ["infected", "fca", "choir"],
     "fca": ["infected", "scavengers", "choir"],

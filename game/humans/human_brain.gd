@@ -127,6 +127,9 @@ func _think_idle(delta: float) -> void:
 
 ## Where it strolls next.
 func _next_stop() -> Vector2:
+	var stop: Vector2 = body.next_on_route()
+	if stop.is_finite():
+		return stop
 	var reach: float = Units.m(tuning.number("idle.wander_radius_m"))
 	return body.home + Vector2.from_angle(_draw(0.0, TAU)) * _draw(0.0, reach)
 
@@ -202,6 +205,8 @@ func _act_fight(delta: float) -> void:
 		_until_call -= delta
 		if _until_call < 0.0 and body.squad == null:
 			body.system.raise_alarm(body)
+			NoiseEmitter.of(body).emit_noise(&"noise.humans.shout")
+			body.say(&"contact")
 	var target: Node2D = body.senses.valid_target()
 	if target == null:
 		return

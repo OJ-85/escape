@@ -121,22 +121,34 @@ func is_against_player(unit: HumanUnit) -> bool:
 
 
 ## Somebody calls out a foe: everybody of that side in earshot joins the fight as one squad.
-func raise_alarm(caller: Human) -> void:
+## Machines call too, and keep telling the squad where the foe is.
+func raise_alarm(caller: HumanUnit) -> void:
 	var target: Node2D = caller.senses.valid_target()
 	if target == null:
 		return
-	var squad: HumanSquad = HumanSquad.new(caller)
-	_squads.append(squad)
+	var at: Vector2 = caller.senses.last_known
+	var squad: HumanSquad = _squad_against(caller.team(), target)
+	if squad == null:
+		squad = HumanSquad.new(target, at)
+		_squads.append(squad)
+	squad.report(at)
+	if caller is Human:
+		squad.add(caller as Human)
 	for mate: HumanUnit in mates_of(caller, caller.traits.call_m):
 		if caller.is_provoked:
 			mate.provoke()
 		if not is_foe(mate, target):
 			continue
-		if mate is Human:
+		mate.warn(target, at)
+		if mate is Human and (mate as Human).state == Human.State.FIGHT:
 			squad.add(mate as Human)
-		mate.warn(target, caller.senses.last_known)
-	NoiseEmitter.of(caller).emit_noise(&"noise.humans.shout")
-	caller.say(&"contact")
+
+
+func _squad_against(team: StringName, target: Node2D) -> HumanSquad:
+	for squad: HumanSquad in _squads:
+		if squad.target == target and not squad.is_over() and squad.members[0].team() == team:
+			return squad
+	return null
 
 
 ## The player attacked one of them, and the others nearby take their side.

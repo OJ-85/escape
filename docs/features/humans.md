@@ -8,8 +8,11 @@ People who fight the player, the infected and each other. Try them with `make ru
 | `enemy.scavenger_gunman` | scavengers | with a pistol, at a distance |
 | `enemy.fca_trooper` | Containment Authority | in armour, with a carbine, from cover and in squads. Carries a torch. |
 | `enemy.choir_acolyte` | the Choir | with a knife, and calls every infected in earshot. Infected leave the Choir alone. |
+| `enemy.fca_turret` | Containment Authority | stands still, sweeps, and fires bursts at what it finds |
+| `enemy.fca_searchlight` | Containment Authority | unarmed. Sees only what its beam lights, and calls the others. |
+| `enemy.fca_drone` | Containment Authority | unarmed. Flies a route with a spotlight, follows who it finds and calls the others. |
 
-On a map: `S spawn enemy=enemy.scavenger`, like infected.
+On a map: `S spawn enemy=enemy.scavenger`, like infected. A patrol walks or flies past the nearest `marker` tiles that share a `patrol` word, in the order of their `step`: `1 marker id=gate_1 patrol=gate step=1`.
 
 ## Parts
 
@@ -17,6 +20,9 @@ On a map: `S spawn enemy=enemy.scavenger`, like infected.
 | --- | --- |
 | `HumanUnit` | Anything that fights on a human side: definition, health, side, saving |
 | `Human` | One person: state, reactions to hits, steps |
+| `HumanMachine` | What drone, turret and searchlight share: lamp, alert, power, reports |
+| `HumanSentry`, `HumanDrone` | The machines that stand, and the one that flies |
+| `HumanMachineLook` | Draws the machines. The eye and the lamp turn amber when suspicious and red when certain. |
 | `HumanBrain` | Decisions |
 | `HumanSenses` | Who it sees, how sure it is, where the target last was |
 | `HumanMover` | Paths, doors, walking one way while facing another |
@@ -46,6 +52,8 @@ On a map: `S spawn enemy=enemy.scavenger`, like infected.
 - **Giving up:** below `break_share` of its health somebody has had enough, sooner when it is the last of its squad. Near the player it may surrender. Otherwise, and from infected, it runs until it is out of sight and gone for good.
 - **Mercy:** whoever surrenders drops the weapon and kneels. Holding `interact` lets them go, which their faction likes. Killing them costs reputation as always.
 - **The call of the Choir** takes a few seconds in which the acolyte stands still. A stagger ends it before anybody hears.
+- **Machines** work only while `is_powered`, which a generator or a fuse box may switch off. Infected do not attack them.
+- **Lamps** are real lights: they raise the player's visibility, and so what everybody else sees.
 - **Doors:** people open closed doors. Locked ones stop them.
 
 ## Adding a type
@@ -64,6 +72,9 @@ Add it to `content/enemies/humans/` with the tag `human` and the scene `res://ga
 | `break_share`, `surrender_chance` | when it gives up, and the chance that it surrenders to the player instead of running |
 | `drops` | `item`, `chance`, `min`, `max`. What is `held` falls at a surrender, the rest at death. |
 | `chant_rest_s` | time between two calls to the infected. 0 for everybody but the Choir. |
+| `lamp`, `needs_lamp` | the light of a machine, and whether it sees only inside it |
+| `sweep_degrees`, `sweep_dps` | how far and how fast it looks around |
+| `resistance` | factor on the damage it takes, by damage type |
 | `torch`, `weight` | carries a torch, and how hard it is to push |
 
 ## For other features

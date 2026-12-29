@@ -12,8 +12,6 @@ var awareness: float = 0.0
 var sees_target: bool = false
 var last_known: Vector2 = Vector2.ZERO
 var unseen_seconds: float = 0.0
-## Multiplies its sight range, such as for a machine that only sees by its own lamp.
-var range_scale: float = 1.0
 
 var _unit: HumanUnit = null
 var _tuning: TuningTable = Content.tuning(&"humans")
@@ -61,7 +59,13 @@ func look(delta: float) -> void:
 		last_known = best.global_position
 		unseen_seconds = 0.0
 		awareness = minf(awareness + best_rate * delta / _unit.def.notice_seconds, 1.0)
-		return
+	else:
+		look_away(delta)
+
+
+## Time passes without a sight of anybody.
+func look_away(delta: float) -> void:
+	sees_target = false
 	unseen_seconds += delta
 	awareness = maxf(awareness - delta / maxf(_unit.def.memory_seconds, 0.1), 0.0)
 
@@ -91,7 +95,7 @@ func notice_rate(candidate: Node2D) -> float:
 ## Range in metres at which somebody this visible is seen.
 func sight_range_m(visibility: float) -> float:
 	var share: float = lerpf(_unit.def.dark_sight_share, 1.0, visibility)
-	return _unit.def.sight_range_m * share * range_scale
+	return _unit.def.sight_range_m * share
 
 
 static func visibility_of(candidate: Node2D) -> float:
