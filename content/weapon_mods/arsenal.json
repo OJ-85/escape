@@ -1,0 +1,10 @@
+[
+  {"id": "mod.weighted_head", "fits": ["melee"], "damage_scale": 1.2, "stagger_scale": 1.35, "stamina_scale": 1.15, "wear_scale": 1.1},
+  {"id": "mod.grip_tape", "fits": ["melee"], "stamina_scale": 0.75},
+  {"id": "mod.reinforced_core", "fits": ["melee"], "wear_scale": 0.55},
+  {"id": "mod.barbed_wire", "fits": ["melee"], "wear_scale": 1.1, "extra_hit": {"type": "slash", "amount": 4}, "wounds": {"bleeding": 0.15}},
+  {"id": "mod.caustic_edge", "fits": ["melee"], "wear_scale": 1.4, "extra_hit": {"type": "acid", "amount": 11}},
+  {"id": "mod.suppressor", "fits": ["gun"], "noise_scale": 0.33, "damage_scale": 0.92, "wear_scale": 1.25},
+  {"id": "mod.laser_sight", "fits": ["gun"], "spread_scale": 0.6},
+  {"id": "mod.extended_magazine", "fits": ["gun"], "magazine_scale": 1.5}
+]

@@ -40,6 +40,7 @@ inventory.spend(&"item.scrap", 5)         # all or nothing
 | `value` | for barter |
 | `equip_slot` | where it is worn: `head`, `body`, `tool` or `light` |
 | `use_effects` | what using it does, as `{"effect": "heal", "amount": 20}` |
+| `worn_effects`, `worn_tuning`, `lamp` | what wearing it does, see [arsenal.md](arsenal.md) |
 | `tags` | `healing` items are considered by the quick heal action |
 
 An item is used up only when at least one effect would do something. Effects are `ItemEffect` scripts in the `item_effects` extension slot. `heal`, `stamina` and `viral_load` are here; `stop_bleeding` and `mend_fracture` come from combat.

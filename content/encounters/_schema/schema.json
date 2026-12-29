@@ -1,0 +1,169 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "pieces"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "regions": {
+      "type": "array",
+      "description": "Such as millrace. Empty means everywhere.",
+      "items": {
+        "type": "string"
+      }
+    },
+    "elsewhere_from_day": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "min_day": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "weight": {
+      "type": "number",
+      "minimum": 0
+    },
+    "from_hour": {
+      "type": "number",
+      "minimum": 6,
+      "maximum": 23
+    },
+    "to_hour": {
+      "type": "number",
+      "minimum": 6,
+      "maximum": 23
+    },
+    "when": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "if"
+        ],
+        "properties": {
+          "if": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "once": {
+      "type": "boolean",
+      "description": "At most once in a run, counted from when the player comes close."
+    },
+    "hint_key": {
+      "type": "string",
+      "description": "Said when the player comes close.",
+      "x-text": true
+    },
+    "speaker_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "minutes": {
+      "type": "number",
+      "minimum": 30,
+      "description": "In-game minutes until they give up waiting."
+    },
+    "pieces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "at": {
+            "type": "array",
+            "description": "Metres from the middle, right and down. It is turned as a whole.",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "group": {
+            "type": "string",
+            "description": "Comes only when the effect encounter_release names it."
+          },
+          "arrives": {
+            "type": "boolean",
+            "description": "Comes from out of sight instead of standing at `at`."
+          },
+          "prop": {
+            "type": "string",
+            "x-asset": true
+          },
+          "angle": {
+            "type": "number"
+          },
+          "size": {
+            "type": "array",
+            "description": "Width and height in metres of what cannot be walked through.",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "light_m": {
+            "type": "number",
+            "description": "Radius of the light it gives."
+          },
+          "light_colour": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          },
+          "person": {
+            "type": "string",
+            "x-ref": "npcs"
+          },
+          "turns": {
+            "type": "string",
+            "description": "What the person becomes with the effect encounter_turn.",
+            "x-ref": "enemies"
+          },
+          "enemy": {
+            "type": "string",
+            "x-ref": "enemies"
+          },
+          "asleep": {
+            "type": "boolean",
+            "description": "Infected only."
+          },
+          "item": {
+            "type": "string",
+            "x-ref": "items"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "dialogue": {
+            "type": "string",
+            "description": "What looking into it opens.",
+            "x-ref": "dialogue"
+          },
+          "use_key": {
+            "type": "string",
+            "x-text": true
+          },
+          "hold": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

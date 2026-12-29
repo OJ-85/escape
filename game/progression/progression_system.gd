@@ -20,6 +20,9 @@ const TREES: Array[StringName] = [AGILITY, FORCE, WITS]
 
 var sources: SkillSources = SkillSources.new()
 
+## The day on which the player last cheated death, or 0.
+var cheated_on_day: int = 0
+
 var _experience: Dictionary[StringName, float] = {}
 var _perks: Array[PerkDef] = []
 
@@ -144,6 +147,7 @@ func save_state() -> Dictionary:
 		"experience": experience,
 		"perks": _perks.map(func(perk: PerkDef) -> String: return String(perk.id)),
 		"searched": sources.save_state(),
+		"cheated_on_day": cheated_on_day,
 	}
 
 
@@ -154,6 +158,7 @@ func load_state(state: Dictionary) -> void:
 	for tree: String in experience:
 		_experience[StringName(tree)] = experience[tree] as float
 	sources.load_state(state["searched"] as Array)
+	cheated_on_day = int(state.get("cheated_on_day", 0.0) as float)
 	_perks.clear()
 	for id: String in state["perks"]:
 		if Content.registry(PerkDef.KIND).has(StringName(id)):

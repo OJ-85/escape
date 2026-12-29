@@ -1,0 +1,5 @@
+[
+  {"id": "mutation.ash_skin", "name_key": "arsenal.mutation.ash_skin.name", "desc_key": "arsenal.mutation.ash_skin.desc", "state": "turning", "effects": {"daylight_damage_per_second": -0.5}},
+  {"id": "mutation.pale_carapace", "name_key": "arsenal.mutation.pale_carapace.name", "desc_key": "arsenal.mutation.pale_carapace.desc", "state": "turning", "effects": {"max_health": 1.3334}},
+  {"id": "mutation.rending_hands", "name_key": "arsenal.mutation.rending_hands.name", "desc_key": "arsenal.mutation.rending_hands.desc", "state": "turning", "effects": {"melee_damage": 1.3}}
+]

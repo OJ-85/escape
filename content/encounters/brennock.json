@@ -1,0 +1,39 @@
+[
+  {
+    "id": "encounter.rope_bet",
+    "regions": ["brennock"],
+    "min_day": 6,
+    "pieces": [{"person": "npc.encounters.jumper", "at": [0, 0]}, {"prop": "sprite.world.barrel", "at": [2, 0]}]
+  },
+  {
+    "id": "encounter.concierge",
+    "regions": ["brennock"],
+    "min_day": 6,
+    "once": true,
+    "pieces": [
+      {"prop": "sprite.world.suitcase", "at": [-1, 1]},
+      {"prop": "sprite.world.suitcase", "at": [0, 1], "angle": 40},
+      {"prop": "sprite.world.suitcase", "at": [1, 1], "angle": 90},
+      {"person": "npc.encounters.concierge", "at": [0, 0]}
+    ]
+  },
+  {
+    "id": "encounter.stretcher",
+    "regions": ["brennock"],
+    "min_day": 7,
+    "hint_key": "encounters.stretcher.hint",
+    "pieces": [
+      {"prop": "sprite.world.ambulance", "at": [0, 0], "size": [5, 2.2]},
+      {"prop": "sprite.world.hospital_bed", "at": [4, 1]},
+      {"enemy": "enemy.sprinter", "at": [4, 2], "asleep": true},
+      {"enemy": "enemy.husk", "at": [-4, 2], "asleep": true},
+      {"enemy": "enemy.husk", "at": [0, 3], "asleep": true},
+      {
+        "dialogue": "dialogue.encounters.stretcher",
+        "at": [-1, 2],
+        "use_key": "encounters.stretcher.use",
+        "hold": 1
+      }
+    ]
+  }
+]

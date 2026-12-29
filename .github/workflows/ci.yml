@@ -18,10 +18,23 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  checks:
+  # The long stages get a machine each. On one machine they slow each other down so much
+  # that they no longer fit in the time limit of a Godot run.
+  stages:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: quick
+            stages: lint import validate unit
+          - name: scenario
+            stages: scenario
+          - name: golden
+            stages: golden
+    name: stages (${{ matrix.name }})
     steps:
       - uses: actions/checkout@v6
       - uses: actions/cache@v5
@@ -29,13 +42,22 @@ jobs:
           path: .tools
           key: tools-${{ hashFiles('tools/get_godot.sh', 'tools/requirements.txt') }}
       - run: make setup
-      - run: tools/ci/run_all.sh
+      - run: tools/ci/run_all.sh ${{ matrix.stages }}
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: check-output
+          name: check-output-${{ matrix.name }}
           path: build
           if-no-files-found: ignore
+
+  # One result to wait for: green only if every stage above is.
+  checks:
+    if: always() && github.event_name != 'schedule'
+    needs: stages
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: test "${{ needs.stages.result }}" = success
 
   builds:
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'

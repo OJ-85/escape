@@ -1,5 +1,6 @@
 {
   "wear": {
+    "per_use": 1,
     "weakens_below": 0.5,
     "worn_damage": 0.6,
     "broken_damage": 0.3,
@@ -22,6 +23,7 @@
   "shake_seconds": 0.18,
   "tracer_seconds": 0.09,
   "throw": {
+    "reach": 1,
     "seconds": 0.5,
     "nearest_m": 1.5,
     "untilted_share": 0.5

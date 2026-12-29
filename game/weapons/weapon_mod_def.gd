@@ -11,6 +11,10 @@ var damage_scale: float = 1.0
 var wear_scale: float = 1.0
 var noise_scale: float = 1.0
 var spread_scale: float = 1.0
+## On what a swing costs, and on how far it throws somebody off balance.
+var stamina_scale: float = 1.0
+var stagger_scale: float = 1.0
+var magazine_scale: float = 1.0
 
 ## A second hit with every hit of the weapon: {"type", "amount", "stagger"}.
 var extra_hit: Dictionary = {}

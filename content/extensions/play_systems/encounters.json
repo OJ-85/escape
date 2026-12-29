@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "encounters",
+      "script": "res://game/encounters/encounter_director.gd",
+      "order": 40
+    }
+  ]
+}
