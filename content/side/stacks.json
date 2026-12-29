@@ -1,0 +1,114 @@
+[
+  {
+    "id": "side_spot.crane_man_speaker",
+    "location": "location.stacks.container_port",
+    "cell": [47, 36],
+    "prop": "sprite.buffer.desk_radio",
+    "use_key": "side.crane_man.speaker_use",
+    "dialogue": "dialogue.side.crane_man_speaker",
+    "when": [{"if": "quest", "quest": "quest.side.crane_man", "state": "available"}]
+  },
+  {
+    "id": "side_spot.crane_man_lamp",
+    "location": "location.stacks.pilot_house",
+    "cell": [24, 7],
+    "prop": "sprite.world.desk",
+    "use_key": "side.crane_man.lamp_use",
+    "dialogue": "dialogue.side.crane_man_lamp",
+    "when": [{"if": "stage", "quest": "quest.side.crane_man", "stage": "lamp"}]
+  },
+  {
+    "id": "side_spot.crane_man_answer",
+    "location": "location.stacks.container_port",
+    "cell": [51, 34],
+    "prop": "sprite.world.papers",
+    "use_key": "side.crane_man.answer_use",
+    "dialogue": "dialogue.side.crane_man_answer",
+    "when": [{"if": "stage", "quest": "quest.side.crane_man", "stage": "tell"}]
+  },
+  {
+    "id": "side_spot.lot_88_crate",
+    "location": "location.stacks.cold_store",
+    "cell": [21, 13],
+    "prop": "sprite.world.body_bag",
+    "angle": 180,
+    "use_key": "side.lot_88.crate_use",
+    "dialogue": "dialogue.side.lot_88_crate",
+    "when": [{"if": "quest", "quest": "quest.side.lot_88", "state": "available"}]
+  },
+  {
+    "id": "side_spot.lot_88_file",
+    "location": "location.stacks.campus",
+    "cell": [34, 25],
+    "prop": "sprite.world.filing_cabinets",
+    "use_key": "side.lot_88.file_use",
+    "dialogue": "dialogue.side.lot_88_file",
+    "when": [{"if": "stage", "quest": "quest.side.lot_88", "stage": "read"}]
+  },
+  {
+    "id": "side_spot.lot_88_settle",
+    "location": "location.stacks.cold_store",
+    "cell": [15, 6],
+    "prop": "sprite.world.container",
+    "use_key": "side.lot_88.settle_use",
+    "dialogue": "dialogue.side.lot_88_settle",
+    "when": [{"if": "stage", "quest": "quest.side.lot_88", "stage": "decide"}],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.chalk_marks_cat",
+    "location": "location.stacks.signal_box",
+    "cell": [20, 9],
+    "prop": "sprite.world.papers",
+    "angle": 75,
+    "use_key": "side.chalk_marks.cat_use",
+    "dialogue": "dialogue.side.chalk_marks_cat",
+    "when": [{"if": "quest", "quest": "quest.side.chalk_marks", "state": "available"}]
+  },
+  {
+    "id": "side_spot.chalk_marks_yard",
+    "location": "location.stacks.rail_yard",
+    "cell": [22, 37],
+    "prop": "sprite.world.papers",
+    "angle": 10,
+    "use_key": "side.chalk_marks.yard_use",
+    "dialogue": "dialogue.side.chalk_marks_yard",
+    "when": [{"if": "stage", "quest": "quest.side.chalk_marks", "stage": "first"}]
+  },
+  {
+    "id": "side_spot.chalk_marks_silos",
+    "location": "location.stacks.grain_silos",
+    "cell": [15, 27],
+    "prop": "sprite.world.papers",
+    "angle": 120,
+    "use_key": "side.chalk_marks.silos_use",
+    "dialogue": "dialogue.side.chalk_marks_silos",
+    "when": [{"if": "stage", "quest": "quest.side.chalk_marks", "stage": "second"}]
+  },
+  {
+    "id": "side_spot.chalk_marks_cache",
+    "location": "location.stacks.rail_tunnel",
+    "cell": [10, 16],
+    "prop": "sprite.world.suitcase",
+    "use_key": "side.chalk_marks.cache_use",
+    "dialogue": "dialogue.side.chalk_marks_cache",
+    "when": [{"if": "stage", "quest": "quest.side.chalk_marks", "stage": "third"}],
+    "hold": 1.5
+  },
+  {
+    "id": "side_spot.lineman",
+    "location": "location.stacks.substation",
+    "cell": [17, 32],
+    "person": "npc.side.lineman"
+  },
+  {
+    "id": "side_spot.one_street_breaker",
+    "location": "location.stacks.ferry_dock",
+    "cell": [34, 8],
+    "prop": "sprite.world.breaker_box",
+    "use_key": "side.one_street.breaker_use",
+    "dialogue": "dialogue.side.one_street_breaker",
+    "when": [{"if": "stage", "quest": "quest.side.one_street", "stage": "switch"}],
+    "hold": 2
+  }
+]

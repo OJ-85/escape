@@ -1,0 +1,393 @@
+[
+  {
+    "id": "quest.jobs.ferrymen_clear_rail_yard",
+    "title_key": "jobs.ferrymen_clear_rail_yard.title",
+    "summary_key": "jobs.ferrymen_clear_rail_yard.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 8},
+      {"do": "give_item", "item": "item.scrap", "count": 5}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_clear_rail_yard.work",
+            "type": "clear_out",
+            "location": "location.stacks.rail_yard",
+            "enemy": "enemy.husk",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_clear_container_port",
+    "title_key": "jobs.ferrymen_clear_container_port.title",
+    "summary_key": "jobs.ferrymen_clear_container_port.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 8},
+      {"do": "give_item", "item": "item.scrap", "count": 5}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_clear_container_port.work",
+            "type": "clear_out",
+            "location": "location.stacks.container_port",
+            "enemy": "enemy.sprinter",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_clear_substation",
+    "title_key": "jobs.ferrymen_clear_substation.title",
+    "summary_key": "jobs.ferrymen_clear_substation.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 8},
+      {"do": "give_item", "item": "item.scrap", "count": 5}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_clear_substation.work",
+            "type": "clear_out",
+            "location": "location.stacks.substation",
+            "enemy": "enemy.spitter",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_hunt_spitter",
+    "title_key": "jobs.ferrymen_hunt_spitter.title",
+    "summary_key": "jobs.ferrymen_hunt_spitter.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 6},
+      {"do": "give_item", "item": "item.pipe_bomb", "count": 2},
+      {"do": "give_item", "item": "item.flares", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_hunt_spitter.work",
+            "type": "kill",
+            "enemy": "enemy.spitter",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_hunt_bloater",
+    "title_key": "jobs.ferrymen_hunt_bloater.title",
+    "summary_key": "jobs.ferrymen_hunt_bloater.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 6},
+      {"do": "give_item", "item": "item.pipe_bomb", "count": 2},
+      {"do": "give_item", "item": "item.flares", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_hunt_bloater.work",
+            "type": "kill",
+            "enemy": "enemy.bloater",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_bring_fuel",
+    "title_key": "jobs.ferrymen_bring_fuel.title",
+    "summary_key": "jobs.ferrymen_bring_fuel.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 4},
+      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.electronics", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_bring_fuel.work",
+            "type": "deliver",
+            "item": "item.fuel",
+            "count": 2,
+            "npc": "npc.stacks.tam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_bring_scrap",
+    "title_key": "jobs.ferrymen_bring_scrap.title",
+    "summary_key": "jobs.ferrymen_bring_scrap.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 4},
+      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.electronics", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_bring_scrap.work",
+            "type": "deliver",
+            "item": "item.scrap",
+            "count": 8,
+            "npc": "npc.stacks.tam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_bring_tape",
+    "title_key": "jobs.ferrymen_bring_tape.title",
+    "summary_key": "jobs.ferrymen_bring_tape.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 4},
+      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.electronics", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_bring_tape.work",
+            "type": "deliver",
+            "item": "item.tape",
+            "count": 2,
+            "npc": "npc.stacks.tam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_scout_signal_box",
+    "title_key": "jobs.ferrymen_scout_signal_box.title",
+    "summary_key": "jobs.ferrymen_scout_signal_box.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 3},
+      {"do": "give_item", "item": "item.energy_drink", "count": 2},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_scout_signal_box.work",
+            "type": "reach",
+            "location": "location.stacks.signal_box"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_scout_grain_silos",
+    "title_key": "jobs.ferrymen_scout_grain_silos.title",
+    "summary_key": "jobs.ferrymen_scout_grain_silos.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 3},
+      {"do": "give_item", "item": "item.energy_drink", "count": 2},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_scout_grain_silos.work",
+            "type": "reach",
+            "location": "location.stacks.grain_silos"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_crate_campus",
+    "title_key": "jobs.ferrymen_crate_campus.title",
+    "summary_key": "jobs.ferrymen_crate_campus.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
+      {"do": "give_item", "item": "item.fuel"},
+      {"do": "give_item", "item": "item.canned_food", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_crate_campus.work",
+            "type": "handle",
+            "location": "location.stacks.campus",
+            "column": 78,
+            "row": 5,
+            "use_key": "jobs.ferrymen_crate.use",
+            "prop": "sprite.world.pallet_boxes"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_crate_refinery",
+    "title_key": "jobs.ferrymen_crate_refinery.title",
+    "summary_key": "jobs.ferrymen_crate_refinery.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
+      {"do": "give_item", "item": "item.fuel"},
+      {"do": "give_item", "item": "item.canned_food", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_crate_refinery.work",
+            "type": "handle",
+            "location": "location.stacks.refinery",
+            "column": 79,
+            "row": 26,
+            "use_key": "jobs.ferrymen_crate.use",
+            "prop": "sprite.world.pallet_boxes"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.ferrymen_crate_cold_store",
+    "title_key": "jobs.ferrymen_crate_cold_store.title",
+    "summary_key": "jobs.ferrymen_crate_cold_store.summary",
+    "faction": "faction.ferrymen",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
+      {"do": "give_item", "item": "item.fuel"},
+      {"do": "give_item", "item": "item.canned_food", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.ferrymen_crate_cold_store.work",
+            "type": "handle",
+            "location": "location.stacks.cold_store",
+            "column": 23,
+            "row": 6,
+            "use_key": "jobs.ferrymen_crate.use",
+            "prop": "sprite.world.pallet_boxes"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+      }
+    ]
+  }
+]

@@ -1,0 +1,164 @@
+[
+  {
+    "id": "quest.side.the_queen",
+    "title_key": "side.the_queen.title",
+    "summary_key": "side.the_queen.summary",
+    "on_complete": [{"do": "experience", "tree": "wits", "amount": 120}],
+    "stages": [
+      {
+        "id": "smoke",
+        "text_key": "side.the_queen.smoke",
+        "objectives": [
+          {
+            "id": "sample",
+            "type": "meet",
+            "text_key": "side.the_queen.smoke_sample",
+            "when": [{"if": "flag", "flag": "side.the_queen.sample"}]
+          }
+        ]
+      },
+      {
+        "id": "give",
+        "text_key": "side.the_queen.give",
+        "need": "any",
+        "objectives": [
+          {
+            "id": "choir",
+            "type": "meet",
+            "text_key": "side.the_queen.give_choir",
+            "when": [{"if": "flag", "flag": "side.the_queen.choir"}]
+          },
+          {
+            "id": "ranger",
+            "type": "meet",
+            "text_key": "side.the_queen.give_ranger",
+            "when": [{"if": "flag", "flag": "side.the_queen.ranger"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.twelve_tags",
+    "title_key": "side.twelve_tags.title",
+    "summary_key": "side.twelve_tags.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "force", "amount": 130},
+      {"do": "give_item", "item": "item.flares", "count": 3}
+    ],
+    "stages": [
+      {
+        "id": "search",
+        "text_key": "side.twelve_tags.search",
+        "objectives": [
+          {
+            "id": "row",
+            "type": "meet",
+            "text_key": "side.twelve_tags.search_row",
+            "when": [{"if": "flag", "flag": "side.twelve_tags.row"}]
+          },
+          {
+            "id": "office",
+            "type": "meet",
+            "text_key": "side.twelve_tags.search_office",
+            "when": [{"if": "flag", "flag": "side.twelve_tags.office"}]
+          }
+        ]
+      },
+      {
+        "id": "hang",
+        "text_key": "side.twelve_tags.hang",
+        "objectives": [
+          {
+            "id": "hung",
+            "type": "meet",
+            "text_key": "side.twelve_tags.hang_hung",
+            "when": [{"if": "flag", "flag": "side.twelve_tags.hung"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.tower_four",
+    "title_key": "side.tower_four.title",
+    "summary_key": "side.tower_four.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 120},
+      {"do": "give_item", "item": "item.uv_flare", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "fires",
+        "text_key": "side.tower_four.fires",
+        "objectives": [
+          {
+            "id": "ranger",
+            "type": "meet",
+            "text_key": "side.tower_four.fires_ranger",
+            "when": [{"if": "flag", "flag": "side.tower_four.ranger"}]
+          },
+          {
+            "id": "gate",
+            "type": "meet",
+            "text_key": "side.tower_four.fires_gate",
+            "when": [{"if": "flag", "flag": "side.tower_four.gate"}]
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "text_key": "side.tower_four.report",
+        "objectives": [
+          {
+            "id": "heard",
+            "type": "meet",
+            "text_key": "side.tower_four.report_heard",
+            "when": [{"if": "flag", "flag": "side.tower_four.heard"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.the_wedding",
+    "title_key": "side.the_wedding.title",
+    "summary_key": "side.the_wedding.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "force", "amount": 130},
+      {"do": "give_item", "item": "item.hot_meal", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "ring",
+        "text_key": "side.the_wedding.ring",
+        "objectives": [
+          {
+            "id": "ring",
+            "type": "meet",
+            "text_key": "side.the_wedding.ring_ring",
+            "when": [{"if": "flag", "flag": "side.the_wedding.ring"}]
+          },
+          {
+            "id": "bride",
+            "type": "meet",
+            "text_key": "side.the_wedding.ring_bride",
+            "when": [{"if": "flag", "flag": "side.the_wedding.bride"}]
+          }
+        ]
+      },
+      {
+        "id": "table",
+        "text_key": "side.the_wedding.table",
+        "objectives": [
+          {
+            "id": "laid",
+            "type": "meet",
+            "text_key": "side.the_wedding.table_laid",
+            "when": [{"if": "flag", "flag": "side.the_wedding.laid"}]
+          }
+        ]
+      }
+    ]
+  }
+]

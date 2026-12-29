@@ -1,0 +1,352 @@
+[
+  {
+    "id": "dialogue.jobs.ferrymen_offer",
+    "npc": "npc.stacks.tam",
+    "mode": "topic",
+    "topic_key": "jobs.ferrymen.topic",
+    "start": [{"to": "list"}],
+    "nodes": [
+      {
+        "id": "list",
+        "lines": [{"text_key": "jobs.ferrymen.hello"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen_clear_rail_yard.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_clear_rail_yard"}],
+            "to": "job_ferrymen_clear_rail_yard"
+          },
+          {
+            "text_key": "jobs.ferrymen_clear_container_port.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_clear_container_port"}],
+            "to": "job_ferrymen_clear_container_port"
+          },
+          {
+            "text_key": "jobs.ferrymen_clear_substation.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_clear_substation"}],
+            "to": "job_ferrymen_clear_substation"
+          },
+          {
+            "text_key": "jobs.ferrymen_hunt_spitter.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_hunt_spitter"}],
+            "to": "job_ferrymen_hunt_spitter"
+          },
+          {
+            "text_key": "jobs.ferrymen_hunt_bloater.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_hunt_bloater"}],
+            "to": "job_ferrymen_hunt_bloater"
+          },
+          {
+            "text_key": "jobs.ferrymen_bring_fuel.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_bring_fuel"}],
+            "to": "job_ferrymen_bring_fuel"
+          },
+          {
+            "text_key": "jobs.ferrymen_bring_scrap.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_bring_scrap"}],
+            "to": "job_ferrymen_bring_scrap"
+          },
+          {
+            "text_key": "jobs.ferrymen_bring_tape.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_bring_tape"}],
+            "to": "job_ferrymen_bring_tape"
+          },
+          {
+            "text_key": "jobs.ferrymen_scout_signal_box.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_scout_signal_box"}],
+            "to": "job_ferrymen_scout_signal_box"
+          },
+          {
+            "text_key": "jobs.ferrymen_scout_grain_silos.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_scout_grain_silos"}],
+            "to": "job_ferrymen_scout_grain_silos"
+          },
+          {
+            "text_key": "jobs.ferrymen_crate_campus.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_crate_campus"}],
+            "to": "job_ferrymen_crate_campus"
+          },
+          {
+            "text_key": "jobs.ferrymen_crate_refinery.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_crate_refinery"}],
+            "to": "job_ferrymen_crate_refinery"
+          },
+          {
+            "text_key": "jobs.ferrymen_crate_cold_store.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.ferrymen_crate_cold_store"}],
+            "to": "job_ferrymen_crate_cold_store"
+          },
+          {"text_key": "jobs.ferrymen.leave", "to": "end"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_clear_rail_yard",
+        "lines": [{"text_key": "jobs.ferrymen_clear_rail_yard.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_clear_rail_yard"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_clear_container_port",
+        "lines": [{"text_key": "jobs.ferrymen_clear_container_port.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_clear_container_port"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_clear_substation",
+        "lines": [{"text_key": "jobs.ferrymen_clear_substation.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_clear_substation"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_hunt_spitter",
+        "lines": [{"text_key": "jobs.ferrymen_hunt_spitter.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_hunt_spitter"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_hunt_bloater",
+        "lines": [{"text_key": "jobs.ferrymen_hunt_bloater.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_hunt_bloater"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_bring_fuel",
+        "lines": [{"text_key": "jobs.ferrymen_bring_fuel.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_bring_fuel"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_bring_scrap",
+        "lines": [{"text_key": "jobs.ferrymen_bring_scrap.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_bring_scrap"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_bring_tape",
+        "lines": [{"text_key": "jobs.ferrymen_bring_tape.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_bring_tape"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_scout_signal_box",
+        "lines": [{"text_key": "jobs.ferrymen_scout_signal_box.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_scout_signal_box"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_scout_grain_silos",
+        "lines": [{"text_key": "jobs.ferrymen_scout_grain_silos.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_scout_grain_silos"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_crate_campus",
+        "lines": [{"text_key": "jobs.ferrymen_crate_campus.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_crate_campus"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_crate_refinery",
+        "lines": [{"text_key": "jobs.ferrymen_crate_refinery.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_crate_refinery"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_ferrymen_crate_cold_store",
+        "lines": [{"text_key": "jobs.ferrymen_crate_cold_store.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.ferrymen.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.ferrymen_crate_cold_store"}]
+          },
+          {"text_key": "jobs.ferrymen.other", "to": "list"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_clear_rail_yard_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_clear_rail_yard", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_clear_container_port_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_clear_container_port", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_clear_substation_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_clear_substation", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_hunt_spitter_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_hunt_spitter", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_hunt_bloater_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_hunt_bloater", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_bring_fuel_done",
+    "npc": "npc.stacks.tam",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.ferrymen_bring_fuel", "stage": "work"},
+      {"if": "item", "item": "item.fuel", "count": 2}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_bring_scrap_done",
+    "npc": "npc.stacks.tam",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.ferrymen_bring_scrap", "stage": "work"},
+      {"if": "item", "item": "item.scrap", "count": 8}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_bring_tape_done",
+    "npc": "npc.stacks.tam",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.ferrymen_bring_tape", "stage": "work"},
+      {"if": "item", "item": "item.tape", "count": 2}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_scout_signal_box_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_scout_signal_box", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_scout_grain_silos_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_scout_grain_silos", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_crate_campus_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_crate_campus", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_crate_refinery_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_crate_refinery", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.ferrymen_crate_cold_store_done",
+    "npc": "npc.stacks.tam",
+    "when": [{"if": "stage", "quest": "quest.jobs.ferrymen_crate_cold_store", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.ferrymen.thanks"}], "next": [{"to": "end"}]}]
+  }
+]

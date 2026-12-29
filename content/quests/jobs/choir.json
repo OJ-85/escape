@@ -1,0 +1,391 @@
+[
+  {
+    "id": "quest.jobs.choir_quiet_company_row",
+    "title_key": "jobs.choir_quiet_company_row.title",
+    "summary_key": "jobs.choir_quiet_company_row.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 5},
+      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.pine_tea"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_quiet_company_row.work",
+            "type": "clear_out",
+            "location": "location.coldwater.company_row",
+            "enemy": "enemy.husk",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_quiet_orchard_farm",
+    "title_key": "jobs.choir_quiet_orchard_farm.title",
+    "summary_key": "jobs.choir_quiet_orchard_farm.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 5},
+      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.pine_tea"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_quiet_orchard_farm.work",
+            "type": "clear_out",
+            "location": "location.coldwater.orchard_farm",
+            "enemy": "enemy.sprinter",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_hunt_shrieker",
+    "title_key": "jobs.choir_hunt_shrieker.title",
+    "summary_key": "jobs.choir_hunt_shrieker.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 6},
+      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.bolts", "count": 6}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_hunt_shrieker.work",
+            "type": "kill",
+            "enemy": "enemy.shrieker",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_hunt_spitter",
+    "title_key": "jobs.choir_hunt_spitter.title",
+    "summary_key": "jobs.choir_hunt_spitter.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 6},
+      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.bolts", "count": 6}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_hunt_spitter.work",
+            "type": "kill",
+            "enemy": "enemy.spitter",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_bring_bandage",
+    "title_key": "jobs.choir_bring_bandage.title",
+    "summary_key": "jobs.choir_bring_bandage.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 4},
+      {"do": "give_item", "item": "item.pine_tea", "count": 2},
+      {"do": "give_item", "item": "item.chemicals", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_bring_bandage.work",
+            "type": "deliver",
+            "item": "item.bandage",
+            "count": 4,
+            "npc": "npc.coldwater.wick"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_bring_water_bottle",
+    "title_key": "jobs.choir_bring_water_bottle.title",
+    "summary_key": "jobs.choir_bring_water_bottle.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 4},
+      {"do": "give_item", "item": "item.pine_tea", "count": 2},
+      {"do": "give_item", "item": "item.chemicals", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_bring_water_bottle.work",
+            "type": "deliver",
+            "item": "item.water_bottle",
+            "count": 3,
+            "npc": "npc.coldwater.wick"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_bring_cloth",
+    "title_key": "jobs.choir_bring_cloth.title",
+    "summary_key": "jobs.choir_bring_cloth.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 4},
+      {"do": "give_item", "item": "item.pine_tea", "count": 2},
+      {"do": "give_item", "item": "item.chemicals", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_bring_cloth.work",
+            "type": "deliver",
+            "item": "item.cloth",
+            "count": 5,
+            "npc": "npc.coldwater.wick"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_walk_beekeeper",
+    "title_key": "jobs.choir_walk_beekeeper.title",
+    "summary_key": "jobs.choir_walk_beekeeper.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 3},
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.bloom", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_walk_beekeeper.work",
+            "type": "reach",
+            "location": "location.coldwater.beekeeper"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_walk_fire_tower",
+    "title_key": "jobs.choir_walk_fire_tower.title",
+    "summary_key": "jobs.choir_walk_fire_tower.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 3},
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.bloom", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_walk_fire_tower.work",
+            "type": "reach",
+            "location": "location.coldwater.fire_tower"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_walk_spillway",
+    "title_key": "jobs.choir_walk_spillway.title",
+    "summary_key": "jobs.choir_walk_spillway.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 3},
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.bloom", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_walk_spillway.work",
+            "type": "reach",
+            "location": "location.coldwater.spillway"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_lamp_old_chapel",
+    "title_key": "jobs.choir_lamp_old_chapel.title",
+    "summary_key": "jobs.choir_lamp_old_chapel.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 4},
+      {"do": "give_item", "item": "item.flares", "count": 2},
+      {"do": "give_item", "item": "item.bandage"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_lamp_old_chapel.work",
+            "type": "handle",
+            "location": "location.coldwater.old_chapel",
+            "column": 10,
+            "row": 15,
+            "use_key": "jobs.choir_lamp.use",
+            "prop": "sprite.world.nightstand"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_lamp_mine",
+    "title_key": "jobs.choir_lamp_mine.title",
+    "summary_key": "jobs.choir_lamp_mine.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 4},
+      {"do": "give_item", "item": "item.flares", "count": 2},
+      {"do": "give_item", "item": "item.bandage"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_lamp_mine.work",
+            "type": "handle",
+            "location": "location.coldwater.mine",
+            "column": 8,
+            "row": 21,
+            "use_key": "jobs.choir_lamp.use",
+            "prop": "sprite.world.nightstand"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.choir_lamp_sawmill",
+    "title_key": "jobs.choir_lamp_sawmill.title",
+    "summary_key": "jobs.choir_lamp_sawmill.summary",
+    "faction": "faction.choir",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.choir", "amount": 4},
+      {"do": "give_item", "item": "item.flares", "count": 2},
+      {"do": "give_item", "item": "item.bandage"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.choir_lamp_sawmill.work",
+            "type": "handle",
+            "location": "location.coldwater.sawmill",
+            "column": 26,
+            "row": 21,
+            "use_key": "jobs.choir_lamp.use",
+            "prop": "sprite.world.nightstand"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+      }
+    ]
+  }
+]

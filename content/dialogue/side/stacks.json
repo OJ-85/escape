@@ -1,0 +1,355 @@
+[
+  {
+    "id": "dialogue.side.crane_man_speaker",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.crane_man_speaker.a_1", "speaker": "npc.side.craneman"}],
+        "choices": [{"text_key": "side.crane_man_speaker.a_c1", "to": "b"}, {"text_key": "side.crane_man_speaker.a_c2", "to": "c"}]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.crane_man_speaker.b_1", "speaker": "npc.side.craneman"}],
+        "choices": [
+          {
+            "text_key": "side.crane_man_speaker.b_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.crane_man"}, {"do": "side_reveal", "location": "location.stacks.pilot_house"}]
+          },
+          {"text_key": "side.crane_man_speaker.b_c2", "to": "end"}
+        ]
+      },
+      {
+        "id": "c",
+        "lines": [{"text_key": "side.crane_man_speaker.c_1", "speaker": "npc.side.craneman"}],
+        "choices": [
+          {
+            "text_key": "side.crane_man_speaker.c_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.crane_man"}, {"do": "side_reveal", "location": "location.stacks.pilot_house"}]
+          },
+          {"text_key": "side.crane_man_speaker.c_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.crane_man_lamp",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.crane_man_lamp.a_1", "narration": true}, {"text_key": "side.crane_man_lamp.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.crane_man_lamp.a_c1",
+            "to": "lit",
+            "when": [{"if": "item", "item": "item.fuel"}],
+            "effects": [
+              {"do": "take_item", "item": "item.fuel"},
+              {"do": "set_flag", "flag": "side.crane_man.lamp"},
+              {"do": "set_flag", "flag": "side.crane_man.lit"},
+              {"do": "experience", "tree": "force", "amount": 40}
+            ]
+          },
+          {"text_key": "side.crane_man_lamp.a_c2", "to": "end", "effects": [{"do": "set_flag", "flag": "side.crane_man.lamp"}]}
+        ]
+      },
+      {"id": "lit", "lines": [{"text_key": "side.crane_man_lamp.lit_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.crane_man_answer",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {"id": "a", "next": [{"to": "lit", "when": [{"if": "flag", "flag": "side.crane_man.lit"}]}, {"to": "dark"}]},
+      {
+        "id": "lit",
+        "lines": [{"text_key": "side.crane_man_answer.lit_1", "speaker": "npc.side.craneman"}],
+        "choices": [
+          {
+            "text_key": "side.crane_man_answer.lit_c1",
+            "to": "truth",
+            "effects": [{"do": "set_flag", "flag": "side.crane_man.told"}, {"do": "experience", "tree": "force", "amount": 30}]
+          },
+          {"text_key": "side.crane_man_answer.lit_c2", "to": "lie", "effects": [{"do": "set_flag", "flag": "side.crane_man.told"}]}
+        ]
+      },
+      {
+        "id": "dark",
+        "lines": [{"text_key": "side.crane_man_answer.dark_1", "speaker": "npc.side.craneman"}],
+        "choices": [
+          {
+            "text_key": "side.crane_man_answer.dark_c1",
+            "to": "truth",
+            "effects": [{"do": "set_flag", "flag": "side.crane_man.told"}, {"do": "experience", "tree": "force", "amount": 30}]
+          },
+          {"text_key": "side.crane_man_answer.dark_c2", "to": "lie", "effects": [{"do": "set_flag", "flag": "side.crane_man.told"}]}
+        ]
+      },
+      {
+        "id": "truth",
+        "lines": [{"text_key": "side.crane_man_answer.truth_1", "speaker": "npc.side.craneman"}, {"text_key": "side.crane_man_answer.truth_2", "speaker": "npc.side.craneman"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "lie",
+        "lines": [{"text_key": "side.crane_man_answer.lie_1", "speaker": "npc.side.craneman"}, {"text_key": "side.crane_man_answer.lie_2", "speaker": "npc.side.craneman"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.lot_88_crate",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.lot_88_crate.a_1", "narration": true}, {"text_key": "side.lot_88_crate.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.lot_88_crate.a_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.lot_88"}, {"do": "side_reveal", "location": "location.stacks.campus"}]
+          },
+          {"text_key": "side.lot_88_crate.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.lot_88_file",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.lot_88_file.a_1", "narration": true}, {"text_key": "side.lot_88_file.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.lot_88_file.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.lot_88.learned"}, {"do": "experience", "tree": "wits", "amount": 40}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.lot_88_settle",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.lot_88_settle.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.lot_88_settle.a_c1",
+            "to": "broke",
+            "effects": [{"do": "set_flag", "flag": "side.lot_88.settled"}, {"do": "experience", "tree": "force", "amount": 60}]
+          },
+          {
+            "text_key": "side.lot_88_settle.a_c2",
+            "to": "sold",
+            "effects": [
+              {"do": "set_flag", "flag": "side.lot_88.settled"},
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": 10},
+              {"do": "give_item", "item": "item.rifle_rounds", "count": 10}
+            ]
+          },
+          {
+            "text_key": "side.lot_88_settle.a_c3",
+            "to": "kept",
+            "effects": [{"do": "set_flag", "flag": "side.lot_88.settled"}, {"do": "give_item", "item": "item.suppressant", "count": 3}, {"do": "viral_load", "amount": 6}]
+          }
+        ]
+      },
+      {"id": "broke", "lines": [{"text_key": "side.lot_88_settle.broke_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "sold", "lines": [{"text_key": "side.lot_88_settle.sold_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "kept", "lines": [{"text_key": "side.lot_88_settle.kept_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.chalk_marks_cat",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.chalk_marks_cat.a_1", "narration": true}, {"text_key": "side.chalk_marks_cat.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.chalk_marks_cat.a_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.chalk_marks"}, {"do": "side_reveal", "location": "location.stacks.rail_yard"}]
+          },
+          {"text_key": "side.chalk_marks_cat.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.chalk_marks_yard",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.chalk_marks_yard.a_1", "narration": true}, {"text_key": "side.chalk_marks_yard.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.chalk_marks_yard.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.chalk_marks.yard"}, {"do": "side_reveal", "location": "location.stacks.grain_silos"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.chalk_marks_silos",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.chalk_marks_silos.a_1", "narration": true}, {"text_key": "side.chalk_marks_silos.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.chalk_marks_silos.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.chalk_marks.silos"}, {"do": "side_reveal", "location": "location.stacks.rail_tunnel"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.chalk_marks_cache",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.chalk_marks_cache.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.chalk_marks_cache.a_c1",
+            "to": "fair",
+            "when": [{"if": "item", "item": "item.canned_food"}],
+            "effects": [
+              {"do": "take_item", "item": "item.canned_food"},
+              {"do": "set_flag", "flag": "side.chalk_marks.cache"},
+              {"do": "give_item", "item": "item.first_aid_kit"},
+              {"do": "give_item", "item": "item.pistol_rounds", "count": 10},
+              {"do": "experience", "tree": "force", "amount": 60}
+            ]
+          },
+          {
+            "text_key": "side.chalk_marks_cache.a_c2",
+            "to": "some",
+            "effects": [{"do": "set_flag", "flag": "side.chalk_marks.cache"}, {"do": "give_item", "item": "item.first_aid_kit"}]
+          },
+          {
+            "text_key": "side.chalk_marks_cache.a_c3",
+            "to": "all",
+            "effects": [
+              {"do": "set_flag", "flag": "side.chalk_marks.cache"},
+              {"do": "give_item", "item": "item.first_aid_kit", "count": 2},
+              {"do": "give_item", "item": "item.pistol_rounds", "count": 16},
+              {"do": "give_item", "item": "item.canned_food", "count": 3},
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": -5}
+            ]
+          }
+        ]
+      },
+      {"id": "fair", "lines": [{"text_key": "side.chalk_marks_cache.fair_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "some", "lines": [{"text_key": "side.chalk_marks_cache.some_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "all", "lines": [{"text_key": "side.chalk_marks_cache.all_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.one_street_start",
+    "npc": "npc.side.lineman",
+    "when": [{"if": "quest", "quest": "quest.side.one_street", "state": "available"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.one_street_start.a_1"}],
+        "choices": [{"text_key": "side.one_street_start.a_c1", "to": "b"}, {"text_key": "side.one_street_start.a_c2", "to": "end"}]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.one_street_start.b_1"}],
+        "choices": [
+          {"text_key": "side.one_street_start.b_c1", "to": "end", "effects": [{"do": "start_quest", "quest": "quest.side.one_street"}]},
+          {"text_key": "side.one_street_start.b_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.one_street_parts",
+    "npc": "npc.side.lineman",
+    "when": [{"if": "stage", "quest": "quest.side.one_street", "stage": "parts"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.one_street_parts.a_1"}],
+        "choices": [
+          {
+            "text_key": "side.one_street_parts.a_c1",
+            "to": "b",
+            "when": [{"if": "item", "item": "item.electronics", "count": 3}, {"if": "item", "item": "item.tape"}],
+            "effects": [
+              {"do": "take_item", "item": "item.electronics", "count": 3},
+              {"do": "take_item", "item": "item.tape"},
+              {"do": "set_flag", "flag": "side.one_street.parts"},
+              {"do": "side_reveal", "location": "location.stacks.ferry_dock"}
+            ]
+          },
+          {"text_key": "side.one_street_parts.a_c2", "to": "end"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.one_street_parts.b_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.one_street_breaker",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.one_street_breaker.a_1", "narration": true}],
+        "choices": [{"text_key": "side.one_street_breaker.a_c1", "to": "end", "effects": [{"do": "set_flag", "flag": "side.one_street.thrown"}]}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.one_street_see",
+    "npc": "npc.side.lineman",
+    "when": [{"if": "stage", "quest": "quest.side.one_street", "stage": "see"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.one_street_see.a_1", "narration": true}, {"text_key": "side.one_street_see.a_2"}],
+        "choices": [
+          {"text_key": "side.one_street_see.a_c1", "to": "b", "effects": [{"do": "set_flag", "flag": "side.one_street.seen"}]},
+          {"text_key": "side.one_street_see.a_c2", "to": "c", "effects": [{"do": "set_flag", "flag": "side.one_street.seen"}]}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.one_street_see.b_1"}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.one_street_see.c_1"}], "next": [{"to": "end"}]}
+    ]
+  }
+]

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "side_spot.dead_letters_sack",
+    "location": "location.buffer.convoy_wreck",
+    "cell": [22, 16],
+    "prop": "sprite.world.trash_bag",
+    "use_key": "side.dead_letters.sack_use",
+    "dialogue": "dialogue.side.dead_letters_sack",
+    "when": [{"if": "quest", "quest": "quest.side.dead_letters", "state": "available"}],
+    "hold": 1
+  },
+  {
+    "id": "side_spot.dead_letters_to_house",
+    "location": "location.buffer.last_house",
+    "cell": [21, 8],
+    "prop": "sprite.world.table_kitchen",
+    "use_key": "side.dead_letters.to_house_use",
+    "dialogue": "dialogue.side.dead_letters_to_house",
+    "when": [
+      {"if": "stage", "quest": "quest.side.dead_letters", "stage": "deliver"},
+      {"if": "flag", "flag": "side.dead_letters.house", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.dead_letters_to_trench",
+    "location": "location.buffer.trench_line",
+    "cell": [19, 20],
+    "prop": "sprite.world.sandbags",
+    "use_key": "side.dead_letters.to_trench_use",
+    "dialogue": "dialogue.side.dead_letters_to_trench",
+    "when": [
+      {"if": "stage", "quest": "quest.side.dead_letters", "stage": "deliver"},
+      {"if": "flag", "flag": "side.dead_letters.trench", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.dead_letters_to_relay",
+    "location": "location.buffer.relay_station",
+    "cell": [17, 12],
+    "prop": "sprite.world.papers",
+    "use_key": "side.dead_letters.to_relay_use",
+    "dialogue": "dialogue.side.dead_letters_to_relay",
+    "when": [
+      {"if": "stage", "quest": "quest.side.dead_letters", "stage": "deliver"},
+      {"if": "flag", "flag": "side.dead_letters.relay", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.pen_six_list",
+    "location": "location.buffer.quarantine_pens",
+    "cell": [13, 20],
+    "prop": "sprite.world.papers",
+    "angle": 12,
+    "use_key": "side.pen_six.list_use",
+    "dialogue": "dialogue.side.pen_six_list",
+    "when": [{"if": "quest", "quest": "quest.side.pen_six", "state": "available"}]
+  },
+  {
+    "id": "side_spot.pen_six_record",
+    "location": "location.buffer.field_hospital",
+    "cell": [15, 13],
+    "prop": "sprite.world.filing_cabinets",
+    "use_key": "side.pen_six.record_use",
+    "dialogue": "dialogue.side.pen_six_record",
+    "when": [{"if": "stage", "quest": "quest.side.pen_six", "stage": "trace"}]
+  },
+  {
+    "id": "side_spot.pen_six_pit",
+    "location": "location.buffer.burn_pit",
+    "cell": [12, 14],
+    "prop": "sprite.world.barrel",
+    "use_key": "side.pen_six.pit_use",
+    "dialogue": "dialogue.side.pen_six_pit",
+    "when": [{"if": "stage", "quest": "quest.side.pen_six", "stage": "ash"}],
+    "hold": 1
+  },
+  {
+    "id": "side_spot.pen_six_page",
+    "location": "location.buffer.river_boom",
+    "cell": [28, 26],
+    "prop": "sprite.world.table",
+    "use_key": "side.pen_six.page_use",
+    "dialogue": "dialogue.side.pen_six_page",
+    "when": [{"if": "stage", "quest": "quest.side.pen_six", "stage": "page"}]
+  },
+  {
+    "id": "side_spot.walker",
+    "location": "location.buffer.razed_street",
+    "cell": [17, 7],
+    "person": "npc.side.walker"
+  },
+  {
+    "id": "side_spot.white_string_peg",
+    "location": "location.buffer.treeline",
+    "cell": [16, 15],
+    "prop": "sprite.world.papers",
+    "use_key": "side.white_string.peg_use",
+    "dialogue": "dialogue.side.white_string_peg",
+    "when": [{"if": "quest", "quest": "quest.side.white_string", "state": "available"}]
+  },
+  {
+    "id": "side_spot.white_string_belt",
+    "location": "location.buffer.mine_belt",
+    "cell": [18, 16],
+    "prop": "sprite.stacks.cable_drum",
+    "use_key": "side.white_string.belt_use",
+    "dialogue": "dialogue.side.white_string_belt",
+    "when": [{"if": "stage", "quest": "quest.side.white_string", "stage": "follow"}],
+    "hold": 1
+  }
+]

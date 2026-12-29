@@ -1,0 +1,147 @@
+[
+  {
+    "id": "side_spot.room_12_register",
+    "location": "location.millrace.school",
+    "cell": [38, 23],
+    "prop": "sprite.world.papers",
+    "angle": 20,
+    "use_key": "side.room_12.register_use",
+    "dialogue": "dialogue.side.room_12_register",
+    "when": [{"if": "quest", "quest": "quest.side.room_12", "state": "available"}]
+  },
+  {
+    "id": "side_spot.room_12_chalk",
+    "location": "location.millrace.firehouse",
+    "cell": [20, 17],
+    "prop": "sprite.world.papers",
+    "angle": 200,
+    "use_key": "side.room_12.chalk_use",
+    "dialogue": "dialogue.side.room_12_chalk",
+    "when": [{"if": "stage", "quest": "quest.side.room_12", "stage": "follow"}]
+  },
+  {
+    "id": "side_spot.room_12_platform",
+    "location": "location.millrace.station",
+    "cell": [45, 17],
+    "prop": "sprite.world.suitcase",
+    "angle": 15,
+    "use_key": "side.room_12.platform_use",
+    "dialogue": "dialogue.side.room_12_platform",
+    "when": [{"if": "stage", "quest": "quest.side.room_12", "stage": "train"}]
+  },
+  {
+    "id": "side_spot.room_12_church",
+    "location": "location.millrace.church",
+    "cell": [10, 16],
+    "prop": "sprite.world.table",
+    "use_key": "side.room_12.church_use",
+    "dialogue": "dialogue.side.room_12_church",
+    "when": [{"if": "stage", "quest": "quest.side.room_12", "stage": "name"}]
+  },
+  {
+    "id": "side_spot.cold_box_driver",
+    "location": "location.millrace.strip_mall",
+    "cell": [58, 8],
+    "prop": "sprite.world.body_bag",
+    "angle": 90,
+    "use_key": "side.cold_box.driver_use",
+    "dialogue": "dialogue.side.cold_box_driver",
+    "when": [{"if": "quest", "quest": "quest.side.cold_box", "state": "available"}]
+  },
+  {
+    "id": "side_spot.cold_box_depot",
+    "location": "location.millrace.line_depot",
+    "cell": [9, 5],
+    "prop": "sprite.world.nightstand",
+    "use_key": "side.cold_box.depot_use",
+    "dialogue": "dialogue.side.cold_box_depot",
+    "when": [
+      {"if": "stage", "quest": "quest.side.cold_box", "stage": "round"},
+      {"if": "flag", "flag": "side.cold_box.depot", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.cold_box_church",
+    "location": "location.millrace.church",
+    "cell": [7, 19],
+    "prop": "sprite.world.papers",
+    "use_key": "side.cold_box.church_use",
+    "dialogue": "dialogue.side.cold_box_church",
+    "when": [
+      {"if": "stage", "quest": "quest.side.cold_box", "stage": "round"},
+      {"if": "flag", "flag": "side.cold_box.church", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.cold_box_tower",
+    "location": "location.millrace.water_tower",
+    "cell": [9, 27],
+    "prop": "sprite.world.body_bag",
+    "use_key": "side.cold_box.tower_use",
+    "dialogue": "dialogue.side.cold_box_tower",
+    "when": [
+      {"if": "stage", "quest": "quest.side.cold_box", "stage": "round"},
+      {"if": "flag", "flag": "side.cold_box.tower", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.cold_box_return",
+    "location": "location.millrace.clinic",
+    "cell": [22, 12],
+    "prop": "sprite.world.medical_cart",
+    "use_key": "side.cold_box.return_use",
+    "dialogue": "dialogue.side.cold_box_return",
+    "when": [{"if": "stage", "quest": "quest.side.cold_box", "stage": "back"}]
+  },
+  {
+    "id": "side_spot.locker_31_key",
+    "location": "location.millrace.station",
+    "cell": [62, 31],
+    "prop": "sprite.world.body_bag",
+    "angle": 15,
+    "use_key": "side.locker_31.key_use",
+    "dialogue": "dialogue.side.locker_31_key",
+    "when": [{"if": "quest", "quest": "quest.side.locker_31", "state": "available"}]
+  },
+  {
+    "id": "side_spot.locker_31_locker",
+    "location": "location.millrace.line_depot",
+    "cell": [23, 16],
+    "prop": "sprite.world.suitcase",
+    "use_key": "side.locker_31.locker_use",
+    "dialogue": "dialogue.side.locker_31_locker",
+    "when": [{"if": "stage", "quest": "quest.side.locker_31", "stage": "locker"}],
+    "hold": 1.5
+  },
+  {
+    "id": "side_spot.locker_31_ines",
+    "location": "location.millrace.radio_shop",
+    "cell": [22, 7],
+    "prop": "sprite.world.rug",
+    "use_key": "side.locker_31.ines_use",
+    "dialogue": "dialogue.side.locker_31_ines",
+    "when": [{"if": "stage", "quest": "quest.side.locker_31", "stage": "letter"}]
+  },
+  {
+    "id": "side_spot.garrick",
+    "location": "location.millrace.strip_mall",
+    "cell": [66, 7],
+    "person": "npc.side.garrick"
+  },
+  {
+    "id": "side_spot.lorne",
+    "location": "location.millrace.firehouse",
+    "cell": [28, 18],
+    "person": "npc.side.lorne"
+  },
+  {
+    "id": "side_spot.two_brothers_tins",
+    "location": "location.millrace.school",
+    "cell": [16, 20],
+    "prop": "sprite.world.trash_bag",
+    "angle": 40,
+    "use_key": "side.two_brothers.tins_use",
+    "dialogue": "dialogue.side.two_brothers_tins",
+    "when": [{"if": "stage", "quest": "quest.side.two_brothers", "stage": "look"}]
+  }
+]

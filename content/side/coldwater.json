@@ -1,0 +1,163 @@
+[
+  {
+    "id": "side_spot.the_queen_book",
+    "location": "location.coldwater.beekeeper",
+    "cell": [13, 14],
+    "prop": "sprite.world.papers",
+    "angle": 30,
+    "use_key": "side.the_queen.book_use",
+    "dialogue": "dialogue.side.the_queen_book",
+    "when": [{"if": "quest", "quest": "quest.side.the_queen", "state": "available"}]
+  },
+  {
+    "id": "side_spot.the_queen_hive",
+    "location": "location.coldwater.beekeeper",
+    "cell": [25, 14],
+    "prop": "sprite.coldwater.beehive",
+    "use_key": "side.the_queen.hive_use",
+    "dialogue": "dialogue.side.the_queen_hive",
+    "when": [{"if": "stage", "quest": "quest.side.the_queen", "stage": "smoke"}],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.the_queen_doctor",
+    "location": "location.coldwater.ranger_station",
+    "cell": [9, 7],
+    "prop": "sprite.world.medical_cart",
+    "use_key": "side.the_queen.doctor_use",
+    "dialogue": "dialogue.side.the_queen_doctor",
+    "when": [{"if": "stage", "quest": "quest.side.the_queen", "stage": "give"}]
+  },
+  {
+    "id": "side_spot.twelve_tags_board",
+    "location": "location.coldwater.mine",
+    "cell": [22, 9],
+    "prop": "sprite.world.papers",
+    "use_key": "side.twelve_tags.board_use",
+    "dialogue": "dialogue.side.twelve_tags_board",
+    "when": [{"if": "quest", "quest": "quest.side.twelve_tags", "state": "available"}]
+  },
+  {
+    "id": "side_spot.twelve_tags_tags",
+    "location": "location.coldwater.company_row",
+    "cell": [24, 11],
+    "prop": "sprite.world.rug",
+    "use_key": "side.twelve_tags.tags_use",
+    "dialogue": "dialogue.side.twelve_tags_tags",
+    "when": [
+      {"if": "stage", "quest": "quest.side.twelve_tags", "stage": "search"},
+      {"if": "flag", "flag": "side.twelve_tags.row", "not": true}
+    ],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.twelve_tags_paybook",
+    "location": "location.coldwater.assay_office",
+    "cell": [15, 7],
+    "prop": "sprite.world.papers",
+    "angle": 60,
+    "use_key": "side.twelve_tags.paybook_use",
+    "dialogue": "dialogue.side.twelve_tags_paybook",
+    "when": [
+      {"if": "stage", "quest": "quest.side.twelve_tags", "stage": "search"},
+      {"if": "flag", "flag": "side.twelve_tags.office", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.twelve_tags_hang",
+    "location": "location.coldwater.mine",
+    "cell": [28, 8],
+    "prop": "sprite.world.table",
+    "use_key": "side.twelve_tags.hang_use",
+    "dialogue": "dialogue.side.twelve_tags_hang",
+    "when": [{"if": "stage", "quest": "quest.side.twelve_tags", "stage": "hang"}],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.tower_four_radio",
+    "location": "location.coldwater.fire_tower",
+    "cell": [23, 10],
+    "prop": "sprite.buffer.desk_radio",
+    "use_key": "side.tower_four.radio_use",
+    "dialogue": "dialogue.side.tower_four_radio",
+    "when": [{"if": "quest", "quest": "quest.side.tower_four", "state": "available"}]
+  },
+  {
+    "id": "side_spot.tower_four_light_ranger",
+    "location": "location.coldwater.ranger_station",
+    "cell": [33, 14],
+    "prop": "sprite.world.barrel",
+    "use_key": "side.tower_four.light_ranger_use",
+    "dialogue": "dialogue.side.tower_four_light_ranger",
+    "when": [
+      {"if": "stage", "quest": "quest.side.tower_four", "stage": "fires"},
+      {"if": "flag", "flag": "side.tower_four.ranger", "not": true}
+    ],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.tower_four_light_gate",
+    "location": "location.coldwater.logging_gate",
+    "cell": [33, 17],
+    "prop": "sprite.world.barrel",
+    "use_key": "side.tower_four.light_gate_use",
+    "dialogue": "dialogue.side.tower_four_light_gate",
+    "when": [
+      {"if": "stage", "quest": "quest.side.tower_four", "stage": "fires"},
+      {"if": "flag", "flag": "side.tower_four.gate", "not": true}
+    ],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.tower_four_report",
+    "location": "location.coldwater.fire_tower",
+    "cell": [28, 11],
+    "prop": "sprite.world.chair",
+    "use_key": "side.tower_four.report_use",
+    "dialogue": "dialogue.side.tower_four_report",
+    "when": [{"if": "stage", "quest": "quest.side.tower_four", "stage": "report"}]
+  },
+  {
+    "id": "side_spot.the_wedding_table",
+    "location": "location.coldwater.orchard_farm",
+    "cell": [33, 16],
+    "prop": "sprite.world.picnic_table",
+    "use_key": "side.the_wedding.table_use",
+    "dialogue": "dialogue.side.the_wedding_table",
+    "when": [{"if": "quest", "quest": "quest.side.the_wedding", "state": "available"}]
+  },
+  {
+    "id": "side_spot.the_wedding_jonah",
+    "location": "location.coldwater.old_chapel",
+    "cell": [17, 7],
+    "prop": "sprite.world.body_bag",
+    "angle": 90,
+    "use_key": "side.the_wedding.jonah_use",
+    "dialogue": "dialogue.side.the_wedding_jonah",
+    "when": [
+      {"if": "stage", "quest": "quest.side.the_wedding", "stage": "ring"},
+      {"if": "flag", "flag": "side.the_wedding.ring", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.the_wedding_anneke",
+    "location": "location.coldwater.creamery",
+    "cell": [18, 8],
+    "prop": "sprite.world.body_bag",
+    "use_key": "side.the_wedding.anneke_use",
+    "dialogue": "dialogue.side.the_wedding_anneke",
+    "when": [
+      {"if": "stage", "quest": "quest.side.the_wedding", "stage": "ring"},
+      {"if": "flag", "flag": "side.the_wedding.bride", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.the_wedding_lay",
+    "location": "location.coldwater.orchard_farm",
+    "cell": [6, 25],
+    "prop": "sprite.world.chair",
+    "use_key": "side.the_wedding.lay_use",
+    "dialogue": "dialogue.side.the_wedding_lay",
+    "when": [{"if": "stage", "quest": "quest.side.the_wedding", "stage": "table"}]
+  }
+]
