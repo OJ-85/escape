@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/escape/signal/signal_feed.gd" id="me"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="lvl"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="int"]
+[ext_resource type="Script" path="res://game/fx/lighting/world_light.gd" id="lit"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 28.0
+
+[node name="SignalFeed" type="Node2D" groups=["entity"]]
+script = ExtResource("me")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("lvl")
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("int")
+prompt_key = &"signal.use.breaker"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("reach")
+
+[node name="Pilot" type="PointLight2D" parent="."]
+color = Color(1, 0.35, 0.25, 1)
+script = ExtResource("lit")
+radius_m = 4.0
+brightness = 0.7
+casts_shadow = false

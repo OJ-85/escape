@@ -315,6 +315,7 @@ func _enter_den(place: String) -> bool:
 		return false
 	_me.hold_best_weapon()
 	if not await _me.use(_me.nearest("DenEntrance", 4.0)):
+		_log.say("found no way into the den from %s" % _me.describe(_me.here_now()), _me.player())
 		return false
 	await _me.bot.seconds(0.5)
 	return DenSystem.current(_tree).is_open()
@@ -346,17 +347,40 @@ func _cut_heart() -> bool:
 		if heart == null or _den_state(CLINIC).is_broken:
 			break
 		await _me.use(heart, 10.0)
-	# Whoever is still awake has to be fought.
+	# Whoever is left has to be fought, also one that lost the trail and stands in a corner.
 	for _try: int in 30:
 		if _den_state(CLINIC).is_cleared:
 			break
 		if not await _me.cope():
 			return false
 		var last: Node2D = _me.threat(60.0)
-		if last != null:
-			await _me.bot.go_to_node(last, Units.m(1.5), 8.0)
+		if last == null and not _pack().is_empty():
+			last = _pack()[0]
+		if last != null and await _me.bot.go_to_node(last, Units.m(1.5), 8.0):
+			await _me.bot.fight(last, 6.0, _me.skill)
 		await _me.bot.seconds(1.0)
-	return _den_state(CLINIC).is_cleared and await _leave_den()
+	if not _den_state(CLINIC).is_cleared:
+		_note_pack()
+	return await _leave_den() and _den_state(CLINIC).is_cleared
+
+
+func _pack() -> Array[Infected]:
+	var result: Array[Infected] = []
+	for node: Node in _tree.get_nodes_in_group(Groups.INFECTED):
+		var infected: Infected = node as Infected
+		if infected != null and LevelBody.level_of(infected) == Layers.Level.BELOW:
+			if not HealthComponent.of(infected).is_dead():
+				result.append(infected)
+	return result
+
+
+## Whoever is left keeps a den from being cleared, so the log has to say who and where.
+func _note_pack() -> void:
+	_log.say("the den is not cleared, broken: %s" % _den_state(CLINIC).is_broken, _me.player())
+	for infected: Infected in _pack():
+		var state: String = Infected.State.keys()[infected.state]
+		var words: Array[String] = [infected.def_id, state, _me.describe(infected.global_position)]
+		_log.say("  left: %s, %s, at %s" % words, _me.player())
 
 
 ## Slowly, unless somebody has already noticed.

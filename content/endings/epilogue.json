@@ -1,12 +1,12 @@
 {
   "id": "ending.epilogue",
   "role": "epilogue",
+  "order": 20,
   "slides": [
-    {"text_key": "ending.epilogue.alone", "mood": "dark", "image": "sprite.story.phone_box", "survivors_max": 0},
-    {"text_key": "ending.epilogue.together", "mood": "dawn", "image": "sprite.story.companions", "survivors_min": 1},
     {"text_key": "ending.epilogue.lands", "mood": "fire", "image": "sprite.story.motel", "cauterize": ["lands"]},
     {"text_key": "ending.epilogue.delayed", "mood": "ash", "image": "sprite.story.ash_field", "cauterize": ["delayed"]},
     {"text_key": "ending.epilogue.stopped", "mood": "dawn", "image": "sprite.story.buses", "cauterize": ["stopped"]},
+    {"text_key": "ending.epilogue.open", "mood": "dark", "image": "sprite.story.skyline_dark", "cauterize": ["open"]},
     {"text_key": "ending.epilogue.clean", "mood": "dawn", "image": "sprite.story.ward", "carrier": false},
     {"text_key": "ending.epilogue.carrier", "mood": "dark", "image": "sprite.story.curtains", "carrier": true}
   ]

@@ -1,0 +1,44 @@
+{
+  "broadcast": {
+    "reel_minutes": 110,
+    "margin_m": 4,
+    "spare_minutes": 20
+  },
+  "feed": {
+    "trips_at": [0.45, 0.8],
+    "reset_seconds": 2.5
+  },
+  "power": {
+    "first_fuel_l": 10,
+    "load_w": 500
+  },
+  "corridor": {
+    "hour": 6,
+    "reyes_hour": 5
+  },
+  "transmitter": {
+    "health": 500,
+    "mend_below": 0.75,
+    "mend_share": 0.25,
+    "rebuild_share": 0.5,
+    "without_parts": 0.4,
+    "companion_per_second": 3,
+    "start_seconds": 2,
+    "load_seconds": 1.5,
+    "mend_seconds": 1.5,
+    "rebuild_seconds": 4,
+    "hum_seconds": 4
+  },
+  "siege": {
+    "least_day": 25,
+    "budget_factor": 0.9,
+    "ally_factor": 0.85,
+    "maximum": 130,
+    "live_limit": 26,
+    "gap_seconds": 0.5,
+    "units_per_side": 6,
+    "ring_m": 3,
+    "step_m": 3,
+    "reach_m": 25
+  }
+}

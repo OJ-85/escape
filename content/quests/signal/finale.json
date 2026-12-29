@@ -1,12 +1,120 @@
 [
   {
-    "id": "quest.signal.finale", "title_key": "act1.signal.finale.title",
-    "summary_key": "act1.signal.finale.summary", "auto_start": true, "repeat_after_hours": 0,
-    "requires": [{"if": "route", "route": "route.signal", "state": "underway"}],
+    "id": "quest.signal.finale",
+    "title_key": "signal.finale.title",
+    "summary_key": "signal.finale.summary",
+    "auto_start": true,
+    "repeat_after_hours": 0,
+    "limit_hours": 72,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.signal",
+        "state": "underway"
+      }
+    ],
+    "fail_when": [
+      {
+        "if": "flag",
+        "flag": "signal.lost"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "set_flag",
+        "flag": "signal.lost",
+        "value": false
+      },
+      {
+        "do": "set_flag",
+        "flag": "signal.on_air",
+        "value": false
+      },
+      {
+        "do": "set_flag",
+        "flag": "signal.corridor",
+        "value": false
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "stop_cauterize"
+      }
+    ],
+    "on_fail": [
+      {
+        "do": "radio",
+        "dialogue": "dialogue.signal.lost"
+      }
+    ],
     "stages": [
       {
+        "id": "there",
+        "on_done": [
+          {
+            "do": "muster_companions",
+            "place": "brennock.mast.transmitter",
+            "order": "hide"
+          },
+          {
+            "do": "radio",
+            "dialogue": "dialogue.signal.before"
+          }
+        ],
+        "objectives": [
+          {
+            "id": "there",
+            "type": "reach",
+            "text_key": "signal.finale.there",
+            "place": "brennock.mast.transmitter",
+            "radius_m": 16
+          }
+        ]
+      },
+      {
+        "id": "ready",
+        "text_key": "signal.finale.ready_text",
+        "objectives": [
+          {
+            "id": "start",
+            "type": "meet",
+            "text_key": "signal.finale.start",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "signal.on_air"
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "hold",
-        "objectives": [{"id": "hold", "type": "survive", "text_key": "act1.signal.hold"}]
+        "text_key": "signal.finale.hold_text",
+        "objectives": [
+          {
+            "id": "hold",
+            "type": "meet",
+            "text_key": "signal.finale.hold",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "signal.corridor"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "objectives": [
+          {
+            "id": "answer",
+            "type": "talk",
+            "text_key": "signal.finale.answer",
+            "npc": "npc.act1.wren"
+          }
+        ]
       }
     ]
   }

@@ -1,0 +1,359 @@
+[
+  {
+    "id": "dialogue.signal.carrier",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.carrier.a_1"
+          },
+          {
+            "text_key": "signal.carrier.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.before",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.before.a_1"
+          },
+          {
+            "text_key": "signal.before.a_2"
+          },
+          {
+            "text_key": "signal.before.a_3"
+          },
+          {
+            "text_key": "signal.before.a_4"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.reel_orders",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.reel_orders.a_1"
+          },
+          {
+            "text_key": "signal.reel_orders.a_2",
+            "speaker": "npc.main.recorder"
+          },
+          {
+            "text_key": "signal.reel_orders.a_3",
+            "speaker": "npc.main.recorder"
+          },
+          {
+            "text_key": "signal.reel_orders.a_4",
+            "speaker": "npc.main.recorder"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.sent_orders",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.sent_orders.a_1"
+          },
+          {
+            "text_key": "signal.sent_orders.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.reel_ledger",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.reel_ledger.a_1",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.wren_speaks"
+              }
+            ]
+          },
+          {
+            "text_key": "signal.reel_ledger.a_2",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.wren_speaks",
+                "not": true
+              }
+            ]
+          },
+          {
+            "text_key": "signal.reel_ledger.a_3"
+          },
+          {
+            "text_key": "signal.reel_ledger.a_4"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.sent_ledger",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.sent_ledger.a_1"
+          },
+          {
+            "text_key": "signal.sent_ledger.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.reel_tape",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.reel_tape.a_1",
+            "speaker": "npc.main.solvay"
+          },
+          {
+            "text_key": "signal.reel_tape.a_2",
+            "speaker": "npc.main.solvay"
+          },
+          {
+            "text_key": "signal.reel_tape.a_3",
+            "speaker": "npc.main.solvay"
+          },
+          {
+            "text_key": "signal.reel_tape.a_4"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.sent_tape",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.sent_tape.a_1"
+          },
+          {
+            "text_key": "signal.sent_tape.a_2"
+          },
+          {
+            "text_key": "signal.sent_tape.a_3",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.reyes_ally"
+              }
+            ]
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.trip",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.trip.a_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.corridor_open",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.corridor_open.a_1"
+          },
+          {
+            "text_key": "signal.corridor_open.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.lost",
+    "npc": "npc.act1.wren",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.lost.a_1"
+          },
+          {
+            "text_key": "signal.lost.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,153 @@
+keys,en
+signal.name,Signal
+signal.plan,"Put the proof on the air from the Brennock mast, all of it, in one night. Then hold the mast until the Line has to open."
+signal.need.orders,The flight recorder
+signal.need.orders_hint,It hangs in the helicopter on the tower in Brennock.
+signal.need.ledger,The head count
+signal.need.ledger_hint,Ostrander wrote it down. Their campus is in The Stacks.
+signal.need.tape,The testimony of Dr. Solvay
+signal.need.tape_hint,"He is in Coldwater Valley, if he is anywhere."
+signal.need.transmitter,A transmitter that works
+signal.need.transmitter_hint,It stands in the Channel 9 building in Brennock. Something in it burned out.
+signal.need.power,Power for the transmitter
+signal.need.power_hint,"Channel 9 has a generator of its own, and a dry tank."
+signal.need.feed,The feed line up to the mast
+signal.need.feed_hint,It hangs loose on the roof of Channel 9.
+signal.need.wren,Wren on the channel
+signal.need.wren_hint,Talk the night through with Wren first. Any radio will do.
+signal.item.valve.name,Transmitter valve
+signal.item.valve.desc,"A glass valve as long as a forearm, out of an X-ray machine. Channel 9 burned one like it every spring."
+signal.mast.title,Channel 9
+signal.mast.summary,The mast in Brennock could reach over the Line. Make it work again.
+signal.mast.look,Look at the transmitter in the Channel 9 building
+signal.mast.xray,Take the valve out of the X-ray machine in Saint Anselm Hospital
+signal.mast.parts,Find electronics for the driver stage
+signal.mast.fit,Fit the valve into the transmitter
+signal.mast.fuel,Find fuel for the generator of Channel 9
+signal.toast.home,"Channel 9 has power. Boards, lamps and traps can go up there now."
+signal.mast.power,Get the generator beside the control room going
+signal.mast.feed,"Hang the feed line back on the mast, on the roof"
+signal.mast.wren,Plan the night with Wren on the radio
+signal.mast.osei,Tell Osei what you are going to do
+signal.mast.tran,Ask Josie Tran about the mast
+signal.finale.title,The longest night
+signal.finale.summary,The proof goes on the air tonight. The mast has to stand until morning.
+signal.finale.there,Bring the reels to Channel 9 in Brennock
+signal.finale.ready_text,"By day the wave dies at the hills. Board up the three doors, fill the generator, and start after eleven."
+signal.finale.start,Start the transmitter after nightfall
+signal.finale.hold_text,"Send all three reels. Keep the transmitter whole, the generator fed and the feed line up until the Line opens."
+signal.finale.hold,Keep Channel 9 on the air until the Line opens
+signal.finale.answer,Answer Wren on the radio
+signal.use.look,Work on the transmitter
+signal.use.xray,Take the valve out of the X-ray machine
+signal.use.power,Fill and start the generator
+signal.use.feed,Hang up the feed line
+signal.use.start,Start the broadcast
+signal.use.load,Put on the next reel
+signal.use.mend,Mend the transmitter
+signal.use.rebuild,Rebuild the transmitter
+signal.use.breaker,Push the breaker back in
+signal.reel.orders,First reel: the flight recorder
+signal.reel.ledger,Second reel: the head count
+signal.reel.tape,Third reel: Dr. Solvay
+signal.panel.carrier,All sent. Hold the carrier until the Line opens.
+signal.panel.transmitter,Transmitter
+signal.panel.state_none,On the air
+signal.panel.state_broken,Off the air: the transmitter is broken
+signal.panel.state_power,Off the air: no power
+signal.panel.state_feed,Off the air: the feed line on the roof has tripped
+signal.panel.state_nobody,Off the air: nobody is at the mast
+signal.panel.state_reel,Off the air: put on the next reel
+signal.toast.too_light,Not yet. By day the wave dies at the hills. Start after eleven at night.
+signal.toast.too_late,Too little of the night is left to send all of it. Wait for the next one.
+signal.toast.no_power,The transmitter is dead. Switch on the generator next door.
+signal.toast.no_mend,"No scrap to mend it with. It holds, but not well."
+signal.toast.no_rebuild,"No electronics to rebuild it with. It holds, but not well."
+signal.toast.broken,The transmitter is broken.
+signal.toast.feed_down,"The feed line has tripped. The breaker is on the roof, beside the mast."
+signal.toast.feed_up,The feed line is up again.
+signal.carrier.a_1,There is a hum on my board that was not there before. That is you.
+signal.carrier.a_2,I had forgotten what an empty channel sounds like when somebody is standing in it. Call me when you are off the roof.
+signal.before.a_1,"You are there. Good. Listen, before it gets dark."
+signal.before.a_2,"Three doors lead outside. Board them. The generator is one room over, and it will want fuel before morning."
+signal.before.a_3,"By day a wave dies at the hills. After eleven it goes over the Line, and over everything behind it. Not before."
+signal.before.a_4,"They will hear the hum. All of them, from the river to the ridge. I am sorry. There is no quiet way to say this."
+signal.reel_orders.a_1,"This is Channel 9 in Brennock, Calder. We are alive. Stay on this channel."
+signal.reel_orders.a_2,"Marking run four, Brennock centre. Fuel load confirmed for all squares."
+signal.reel_orders.a_3,And the people down there? I saw washing on a line.
+signal.reel_orders.a_4,There are no people down there. Read your sheet.
+signal.sent_orders.a_1,"The first one is out. A trucker in the next state has just read it back to me, word for word."
+signal.sent_orders.a_2,"Next reel. Quick, while they are still listening."
+signal.reel_ledger.a_1,"This is Lieutenant Ellis Wren, Signals. I read the bulletin. I am going to read the right one now."
+signal.reel_ledger.a_2,I will read this one. No name. The number is what counts.
+signal.reel_ledger.a_3,"Day twelve, thirty-one thousand alive. Day thirty, nine thousand. Day forty, four thousand three hundred and six."
+signal.reel_ledger.a_4,"Somebody counted lamps every evening, and somebody else wrote underneath: no survivors. Both sheets have the same stamp."
+signal.sent_ledger.a_1,The number is out. The switchboard at the Authority has gone down. Too many calls.
+signal.sent_ledger.a_2,They are shouting in the corridor here. Put on Solvay.
+signal.reel_tape.a_1,"My name is Imre Solvay, and I drew the graph."
+signal.reel_tape.a_2,"PX-4 was ours. It left our building, and we waited three days before we said so."
+signal.reel_tape.a_3,I told them that forty thousand people were alive. They asked me to sign for none.
+signal.reel_tape.a_4,"That is his voice. Anybody who ever worked with him knows it. Hold on. Hold on, all of you."
+signal.sent_tape.a_1,"That was all of it. When, how many, and who."
+signal.sent_tape.a_2,"Now do not let go of the carrier. The hum is how they know you are still there. If it stops tonight, it was a trick."
+signal.sent_tape.a_3,"Captain Reyes is on the wire. Reyes says that a gate is a thing with a handle, and that there is a hand on it."
+signal.trip.a_1,"I have lost you. I have your hum and no voice. That is the feed line, up on the roof. Go."
+signal.corridor_open.a_1,Stop. Listen. Do you hear that? That is not them. Those are engines.
+signal.corridor_open.a_2,"They have opened the Line at the river road. Answer me, please. There is a set by the transmitter."
+signal.lost.a_1,"You went quiet, and by seven they were calling it a prank."
+signal.lost.a_2,"The reels are still good. So are you, I think. Say something. Then we do it again."
+signal.look.a_1,The cabinet is as tall as you are and almost clean. Somebody dusted it on the last day.
+signal.look.a_2,One glass valve is black from end to end. The boards around it are cooked.
+signal.look.a_3,"A label inside the door: IF IT IS THE BIG ONE AGAIN, ASK SAINT ANSELM. SAME AS IN THEIR X-RAY."
+signal.plan_night.a_1,You are loud. I had to turn you down. I have never had to turn anybody down.
+signal.plan_night.a_2,So. Say it to me. What are we doing?
+signal.plan_night.a_c1,"I send all three reels, in one night."
+signal.plan_night.a_c2,I am tired of whispering.
+signal.plan_night.night_1,"Then it is one night, and it cannot stop. They can jam a minute. They cannot jam seven hours."
+signal.plan_night.night_2,People will not believe the first reel. They will call somebody for the second. The third is for the ones they called.
+signal.plan_night.night_3,And at dawn somebody has to stand at the Line and either open it or shoot. I would like them to have heard a name first.
+signal.plan_night.night_c1,Will you be there the whole night?
+signal.plan_night.night_c2,What will it bring down on me?
+signal.plan_night.there_1,Until the last of you is through. I told you that I would call. I did not say for how long.
+signal.plan_night.bring_1,"Everything that has ears. The mast hums, and they come to a hum. Do it with boards on the doors."
+signal.plan_night.trust_1,"One more thing. When I say go to the roof, you go to the roof. I can hear what you cannot see."
+signal.plan_night.trust_c1,I will listen.
+signal.plan_night.trust_c2,"You say it, I do it."
+signal.plan_night.done_1,Then pack the reels and pick your night. Tell Osei first. She will want to count.
+signal.dawn.a_1,"There you are. I have a room full of people behind me, and nobody has told me to stop."
+signal.dawn.a_2,They stood down the planes at four. Nobody would sign the sheet.
+signal.dawn.a_3,The planes are staying on the ground. Nobody would sign the sheet.
+signal.dawn.a_4,"Every set in the country is on this channel, and it is your microphone. What do you want to say to them?"
+signal.dawn.a_c1,Read them the names.
+signal.dawn.a_c2,"You knew. All of you who signed it, you knew."
+signal.dawn.a_c3,Nothing. Open the gate.
+signal.dawn.names_1,"You read from the back of a timetable, in a hand that is not yours. It takes eleven minutes. Nobody interrupts."
+signal.dawn.knew_1,"You say it once, and not loudly. Then you let the hum run, so that they can hear that you are still there."
+signal.dawn.gate_1,That will do. That is the best speech I have heard on this band.
+signal.dawn.go_1,"Now put it down. It can hum by itself for a while. Go and stand in the road, where they can see you."
+signal.dawn.go_2,I am taking off the headphones.
+signal.osei.a_1,All night? With that hum? Every one of them between here and the river will walk to you.
+signal.osei.a_2,"She turns the timetable over, and then she turns it back."
+signal.osei.a_3,Then they will not be walking to us. I do not like how good that sounds.
+signal.osei.a_c1,I need boards.
+signal.osei.a_c2,"When it opens, be ready to go."
+signal.osei.boards_1,Take the benches from bay six. Nobody waits there any more.
+signal.osei.go_1,"Two hundred and six, in one line, in eleven minutes. We have practised with the lights off."
+signal.osei.go_2,And we will ring the depot bell on the far side until our arms fall off. Some of them will turn round.
+signal.osei.topic,I am going to use the mast.
+signal.tran.a_1,"The feed line has a breaker where it meets the steel. It trips when the steel gets hot, or when it is in a mood."
+signal.tran.a_2,"Take the stairs in the studio. Go up, push it in, come down. Do not stop to look at the view. Everybody stops."
+signal.tran.a_c1,Anything for the doors?
+signal.tran.kit_1,"A violet lamp off the north roof. It hates being moved, so do it once. And two boards with nails, from me."
+signal.tran.topic,What do I have to know about the mast?
+ending.signal.title,Signal
+ending.signal.heard,Every set in the country says it at once. There are people alive in Calder. Then it says how many.
+ending.signal.wren,"Lieutenant Wren reads one more bulletin that morning. It has a name at the top and a name at the bottom, and it is true."
+ending.signal.voice,Nobody ever finds out whose voice it was between the reels. Forty people say that they know. One of them has stopped saying anything.
+ending.signal.open,"By noon there is a gap in the Line, and buses in it."
+ending.signal.reyes,Captain Reyes had the gate open an hour before the order came. The order is dated an hour early to match.
+ending.signal.osei,Two hundred and six people cross in one line. Marguerite Osei stands on the step of the first bus and counts them twice.
+ending.signal.terminal,"The people of the bus terminal hear it on a kitchen radio. They do not believe it either, at first. Then somebody opens a door."
+ending.signal.names,"For years, strangers send you letters with a name in them. It is always somebody from the list. They want to know how it was said."
+ending.signal.knew,"There are hearings. They play the end of the tape on the first day, and nobody on the long table looks up."
+ending.signal.quiet,"They ask you afterwards what you were thinking, when the whole country was listening. You were thinking about the door."

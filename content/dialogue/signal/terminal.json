@@ -1,0 +1,198 @@
+[
+  {
+    "id": "dialogue.signal.osei",
+    "npc": "npc.main.osei",
+    "mode": "topic",
+    "topic_key": "signal.osei.topic",
+    "priority": 20,
+    "when": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "quest",
+            "quest": "quest.signal.mast",
+            "state": "active"
+          },
+          {
+            "if": "quest",
+            "quest": "quest.signal.mast",
+            "state": "completed"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "signal.repaired"
+      },
+      {
+        "if": "flag",
+        "flag": "signal.osei",
+        "not": true
+      }
+    ],
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.osei.a_1"
+          },
+          {
+            "text_key": "signal.osei.a_2",
+            "narration": true
+          },
+          {
+            "text_key": "signal.osei.a_3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "signal.osei.a_c1",
+            "to": "boards"
+          },
+          {
+            "text_key": "signal.osei.a_c2",
+            "to": "go"
+          }
+        ]
+      },
+      {
+        "id": "boards",
+        "lines": [
+          {
+            "text_key": "signal.osei.boards_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "go"
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "signal.osei"
+          },
+          {
+            "do": "give_item",
+            "item": "item.wood",
+            "count": 16
+          },
+          {
+            "do": "give_item",
+            "item": "item.scrap",
+            "count": 6
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "signal.osei.go_1"
+          },
+          {
+            "text_key": "signal.osei.go_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.signal.tran",
+    "npc": "npc.main.tran",
+    "mode": "topic",
+    "topic_key": "signal.tran.topic",
+    "priority": 20,
+    "when": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "quest",
+            "quest": "quest.signal.mast",
+            "state": "active"
+          },
+          {
+            "if": "quest",
+            "quest": "quest.signal.mast",
+            "state": "completed"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "signal.repaired"
+      },
+      {
+        "if": "flag",
+        "flag": "signal.tran",
+        "not": true
+      }
+    ],
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "signal.tran.a_1"
+          },
+          {
+            "text_key": "signal.tran.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "signal.tran.a_c1",
+            "to": "kit"
+          }
+        ]
+      },
+      {
+        "id": "kit",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "signal.tran"
+          },
+          {
+            "do": "give_item",
+            "item": "item.uv_lamp",
+            "count": 1
+          },
+          {
+            "do": "give_item",
+            "item": "item.trap_spikes",
+            "count": 2
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "signal.tran.kit_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]
