@@ -1,5 +1,6 @@
-// Channel 9 and its mast, the highest thing in Calder. The studio is dark, the transmitter room is upstairs of nothing:
-// the mast itself stands on the roof. The Signal route ends here.
+// Channel 9 and its mast, the highest thing in Calder. The studio is dark. The transmitter stands in the north-east
+// room, its generator in the control room next door, and the feed line goes up through the roof to the mast.
+// The Signal route ends here, see docs/features/signal.md.
 @location location.brennock.tv_mast
 @name brennock.place.tv_mast
 @size 42 42
@@ -59,29 +60,35 @@ Y prop asset=sprite.world.roof_vent physics=low
 Z tile asset=tile.world.concrete physics=solid
 0 light colour=#ff5a46 radius_m=7 flicker=0.3
 1 prop asset=sprite.brennock.mast physics=solid
-2 marker id=brennock.mast.top
+2 marker id=brennock.mast.top use=signal.use.feed hold=3
 3 container kind=crate loot=loot.brennock.roof_cache
 4 tile asset=tile.world.roof_tar physics=low
 5 prop asset=sprite.world.skylight physics=low
+6 signal_transmitter
+7 marker id=brennock.mast.transmitter use=signal.use.look hold=2
+8 generator
+9 marker id=brennock.mast.generator use=signal.use.power hold=4
+! signal_feed
+$ marker id=brennock.mast.radio radio=npc.act1.wren
 
 @level street
 aaaaaaaaaaaaaaabacaaaaaaaaaaaaaaaaaaaaaaEa
 Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaa##=####=####=####=####=####=####=###aaa
-aaa#deeeeeeeeee#feeeegeeeeee#heeeieeej#aaa
-aaa=eeeeeeeeeee#eeeeeeeeeeee#eeeeeeeee=aaa
+aaa#deeeeeeeeee#feeeegeeeee8#heeeieeej#aaa
+aaa=eeeeeeeeeee#eeeeeeeeee9e#eeeeeeeee=aaa
 aaa#eeklkeeeeee#eekmeekmeeee#eeklkeeee#aaa
 aaa#eeeeeeeeeee#eeeeeeeeeeee#eeeeeeeee#aaa
 aaa#eeeeeeeeeee#eeeeeeeeeeee#eeeeneeee#aaa
 aaa#eeeeeeeeeee+eekmeekmeeee#eeeeeeeee#aaa
 aaa=eoklkeeeeee#eeeeeeeeeeee#eeklkeeee=aaa
-aaa#eeeeeeeeeee#eeeeeeeeeeee#eeeeeeeee#aaa
+aaa#eeeeeeeeeee#eeeeeeeeeeee#eeeeeee76#aaa
 aaa#eeeeeeeeeee#eekmeekmeeee+eeeeeeeee#aaa
 aaa#eeeeeeeeeee#ieeeeeeeeeee#peeeeeeee#aaa
 aaa#eeklkeeeeee#keeeeeeqeeer#eeklkeeee#aaa
 aaa=eeeeeeeeeee#sekmeekmeeee#eeeeeeeee=aaa
-aaa#eeeeeeeeeep#keeeeeeeeeee#eeepeeeee#aaa
+aaa#eeeeeeeeeep#keeeeeeeeeee#eeepeeee$#aaa
 aaa#teeeeeeeeee#eeeeeeeeeeen#eeeeeeeee#aaa
 aaa#eeeeneeeeee#eneeeeeeeeee#eeeeeeeeu#aaa
 aaa#iveeueeeeee#wxeyekzkeeee#eeeeeeeev#aaa
@@ -129,7 +136,7 @@ aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 ,,,_..........ZZZZZZZZZZZZ............_,,,
 ,,,_..........ZZZZZZZZZZZZ............_,,,
 ,,,_..........ZZZZZZZZZZZZ............_,,,
-VWWW........0.ZZZZZZ1ZZZZZ.2..........WWWV
+VWWW........0.ZZZZZZ1ZZZZZ!2..........WWWV
 VWWW..........ZZZZZZZZZZZZ............WWWV
 ,,,_..........ZZZZZZZZZZZZ............_,,,
 ,,,_..........ZZZZZZZZZZZZ............_,,,

@@ -219,28 +219,12 @@ act1.job_letters.bag,Find the bag in the station hall
 act1.job_letters.letters,Bring Ines Calloway her bag
 act1.job_letters.title,Forty letters
 act1.job_letters.summary,Ines Calloway left her bag in the hall of the commuter station.
-act1.signal.finale.title,The longest night
-act1.signal.finale.summary,The evidence is on the air. The mast has to stand until morning.
-act1.signal.hold,Hold the mast until dawn
-act1.signal.name,Signal
-act1.signal.plan,"Broadcast from the Brennock mast that people are alive in Calder, and hold it until the Line has to open."
-act1.signal.mast,"Be in Brennock, near the mast"
-act1.signal.mast_hint,It stands across the river. Start from a hideout there.
-act1.signal.wren,Wren on the channel
-act1.signal.wren_hint,Wren has to know that you will listen.
-act1.signal.parts,Electronics for the transmitter
-act1.signal.parts_hint,"Radio shops, offices, the station."
-act1.signal.fuel,Fuel for its generator
-act1.signal.fuel_hint,Garages and the gas station.
 ending.act1.title,The far bank
-ending.signal.title,Signal
 ending.act1.gate,"The gate rolls back on its own weight. The bridge is long, and the river under it is the first thing in weeks that sounds clean."
 ending.act1.behind,Behind you somebody rings a handbell at Saint Brendan's. It is six o'clock.
 ending.act1.lyle,Lyle Marsh has locked the school. He walks home by the middle of the road.
 ending.act1.ahead,"Ahead is Brennock. Tall, dark, and nowhere near empty."
 ending.act1.end,This is the end of Act 1.
-ending.signal.heard,Every set in the country says it at once. There are people alive in Calder. Then it says their names.
-ending.signal.open,"By noon there is a gap in the Line, and buses in it."
 act1.wren.name,Wren
 act1.voice.name,Radio
 act1.bulletin.name,Authority bulletin

@@ -95,6 +95,7 @@ $ link to=roof kind=pipe
 Δ prop asset=sprite.world.air_conditioner physics=low
 Ε link to=roof kind=zipline line=wing
 Ζ anchor line=wing
+Ξ marker id=brennock.hospital.xray use=signal.use.xray hold=3
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -105,7 +106,7 @@ aaa#bccccccccccc#bccccccccccc#bccccccccccc#aaaaaaa#dcccccccccccc#effffffffffg#hc
 aaa=cccccccccccc#cccccccccccj#ccjccccccccc=aaaaaaa=ccccccccccccc#ffffffffffff#ccccccccccc=aaa
 aaa#ccklkccccccc#mcknkccknkcc#ccknkccknkcc#aaaaaaa#ccknkocknkccc#ffpffffpffff#ccknkcccccc#aaa
 aaa#cccccccccccq#cccccccccccc#cccccccccocc#aaaaaaa#mcccccccccccc#rsffffffffff#ccccccccccc#aat
-aaa#ccccccoccccc#cccccccccccc+cccccccccccc#aaaaaaa#ccccccccccccc#ffffffffffff#cccccoccccc#aaa
+aaa#ccccccoccccc#cccccccccccc+cccccccccccc#aaaaaaa#Ξcccccccccccc#ffffffffffff#cccccoccccc#aaa
 aaa=cccccccccccc#ccknkccknkcc#ccknkccknkcu=aaaaaaa=ccknkccknkccv#ffffffffffff#ccknkwccccc=aaa
 aaa#ccklkccccccc#ccccccoccccc#cccccccccccc#aaaaaaa#ccccccccccccc+fffffxffffff#ccccccccccc#aaa
 aaa#cccccccccccc#cccccccccccc#cccccccccccc#aaaaaaa#ccoccccccycci#ffpffffpfffu#ccccccccccc#aaa

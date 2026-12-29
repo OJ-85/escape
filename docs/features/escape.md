@@ -88,5 +88,4 @@ An ending starts with the effect `ending` or `Events.progress.ending_reached`, b
 ## Known gaps
 
 - Items in the stash do not count when packing. Carry them.
-- No real route exists yet, so the board is empty in the game.
 - The view behind the slides is drawn by a shader until there are pictures.
