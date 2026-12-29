@@ -1,0 +1,6 @@
+{
+  "scene": "res://tests/golden/traversal/cable.tscn",
+  "size": [1600, 900],
+  "frames": 20,
+  "params": {"hour": 12, "commands": ["flow 5"]}
+}

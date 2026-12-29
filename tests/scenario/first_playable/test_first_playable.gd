@@ -184,6 +184,8 @@ func test_the_roof_can_be_reached() -> void:
 	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		node.queue_free()
 	assert_true(await _bot.use(_things("MapLink")[0] as Node2D))
-	assert_eq(LevelBody.level_of(_bot.player), Layers.Level.ROOF)
+	var is_up: Callable = func() -> bool:
+		return LevelBody.level_of(_bot.player) == Layers.Level.ROOF
+	assert_true(await _bot.wait_until(is_up, 2.0), "climbing takes a moment")
 	assert_true(await _loot("roof"))
 	assert_gt(_inventory().count_of(&"item.fire_axe"), 0)
