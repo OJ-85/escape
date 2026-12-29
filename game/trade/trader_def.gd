@@ -38,4 +38,5 @@ func minutes_between_deliveries() -> float:
 	var hours: float = restock_hours
 	if hours <= 0.0:
 		hours = Content.tuning(&"trade").number("restock_hours")
-	return hours * 60.0
+	# A difficulty mode may make them wait longer.
+	return hours * Content.tuning(&"trade").number("restock_factor") * 60.0
