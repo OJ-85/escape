@@ -256,7 +256,7 @@
         "next": [{"to": "hub"}]
       },
       {"id": "line", "lines": [{"text_key": "main.wren.line_1"}], "next": [{"to": "hub"}]},
-      {"id": "well", "lines": [{"text_key": "main.wren.well_1"}], "next": [{"to": "hub"}]},
+      {"id": "well", "lines": [{"text_key": "main.wren.well_1", "when": [{"if": "flag", "flag": "main.wren_unforgiven", "not": true}]}, {"text_key": "aftermath.well.curt", "when": [{"if": "flag", "flag": "main.wren_unforgiven"}]}], "next": [{"to": "hub"}]},
       {
         "id": "long",
         "lines": [

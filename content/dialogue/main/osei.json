@@ -104,7 +104,8 @@
             "text_key": "main.osei.hub_1",
             "when": [{"if": "flag", "flag": "main.told_terminal", "not": true}]
           },
-          {"text_key": "main.osei.hub_2", "when": [{"if": "flag", "flag": "main.told_terminal"}]}
+          {"text_key": "main.osei.hub_2", "when": [{"if": "flag", "flag": "main.told_terminal"}]},
+          {"text_key": "aftermath.osei.hub_found", "when": [{"if": "flag", "flag": "main.terminal_found_out"}]}
         ],
         "choices": [
           {"text_key": "main.osei.hub_c1", "to": "how", "once": true},

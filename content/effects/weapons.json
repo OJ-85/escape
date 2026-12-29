@@ -36,9 +36,10 @@
     ],
     "flash": {
       "colour": "#ffcf8a",
-      "radius_m": 5.0,
-      "seconds": 0.09,
-      "energy": 1.1
+      "radius_m": 13.0,
+      "seconds": 0.13,
+      "energy": 1.7,
+      "casts_shadow": true
     }
   },
   {
@@ -78,9 +79,10 @@
     ],
     "flash": {
       "colour": "#ffcf8a",
-      "radius_m": 7.5,
-      "seconds": 0.09,
-      "energy": 1.5
+      "radius_m": 17.0,
+      "seconds": 0.16,
+      "energy": 2.1,
+      "casts_shadow": true
     }
   },
   {
@@ -253,9 +255,10 @@
     },
     "flash": {
       "colour": "#ffcf8a",
-      "radius_m": 14,
-      "seconds": 0.25,
-      "energy": 2.2
+      "radius_m": 20,
+      "seconds": 0.4,
+      "energy": 2.6,
+      "casts_shadow": true
     }
   }
 ]

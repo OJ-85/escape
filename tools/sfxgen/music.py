@@ -7,9 +7,9 @@ that a layer can fade in at any moment and still belong to what is playing.
 
 import numpy as np
 from synth import (
-    RATE, crackle, curve, decay, drive, filtered, mix_loop, noise, resonant, space, struck, sweep, times,
-    tone, unit, wobble,
+    RATE, crackle, curve, decay, drive, filtered, noise, resonant, struck, sweep, times, tone, unit, wobble,
 )
+from wide import hall, mix_wide
 
 Rng = np.random.Generator
 
@@ -79,7 +79,7 @@ def explore(rng: Rng) -> np.ndarray:
     )
     for start, seconds, pitch in strings:
         parts.append((start, 0.17, bowed(rng, pitch, seconds)))
-    return space(rng, mix_loop(SECONDS, *parts), 1.2, 0.45)
+    return hall(rng, mix_wide(SECONDS, *parts), 1.2, 0.45)
 
 
 def tension(rng: Rng) -> np.ndarray:
@@ -109,7 +109,7 @@ def tension(rng: Rng) -> np.ndarray:
         parts.append((start - 4.0, 0.16, filtered(scrape, 150, 3000)))
     for start, pitch in ((22, 1), (54, 6), (70, 1), (86, 13)):
         parts.append((start, 0.07, bowed(rng, pitch, 5.0, 3200)))
-    return space(rng, 0.09 * cluster + mix_loop(SECONDS, *parts), 0.9, 0.35)
+    return hall(rng, 0.09 * cluster + mix_wide(SECONDS, *parts), 0.9, 0.35)
 
 
 def drum(rng: Rng, low: float, half: float) -> np.ndarray:
@@ -156,7 +156,7 @@ def chase(rng: Rng) -> np.ndarray:
             top = CHORDS[index][3] + 12 + (eighth % 8 == 6)
             short = bowed(rng, top, 0.6, 2600) * decay(0.6, 0.09, 0.01)
             parts.append((index * CHORD + eighth * BEAT / 2, 0.22, unit(short)))
-    return space(rng, drive(mix_loop(SECONDS, *parts), 1.6), 0.3, 0.15)
+    return hall(rng, drive(mix_wide(SECONDS, *parts), 1.6), 0.3, 0.15)
 
 
 def voices(rng: Rng, pitch: int, seconds: float) -> np.ndarray:
@@ -195,7 +195,7 @@ def siege(rng: Rng) -> np.ndarray:
         siren = sweep(5.0, 311, 466, "saw") * curve(5.0, (0, 0), (2.5, 1), (5.0, 0))
         parts.append((start - 5.0, 0.07, filtered(siren, 250, 1400)))
     embers = 0.05 * crackle(rng, SECONDS, 6, 0.003)
-    return space(rng, mix_loop(SECONDS, *parts) + embers, 0.9, 0.3)
+    return hall(rng, mix_wide(SECONDS, *parts) + embers, 0.9, 0.3)
 
 
 SUITES = {"millrace": {"explore": explore, "tension": tension, "chase": chase, "siege": siege}}

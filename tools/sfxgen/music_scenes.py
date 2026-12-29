@@ -10,7 +10,8 @@ from band import (
 )
 from music import pad, pluck
 from sounds_infected import bubbles
-from synth import drive, space
+from synth import drive
+from wide import hall
 
 BEAT = 0.5
 TITLE = chords("D2 A2 F3 A3", "Bb1 F2 D3 A3", "G2 D3 Bb3 D4", "A2 E3 A3 D4", "D2 A2 F3 C4", "F2 C3 A3 E4", "G2 D3 Bb3 F4", "A2 E3 B3 D4")
@@ -35,7 +36,7 @@ def title(rng: Rng) -> np.ndarray:
     for beat, _, name in THEME[:7]:
         score.add(2 * beat * BEAT + 16, 0.26, pluck(n(name)))
     play_theme(rng, score, 32.0, 0.2)
-    return space(rng, score.sound, 1.6, 0.46)
+    return hall(rng, score.sound, 1.6, 0.46)
 
 
 def den_calm(rng: Rng) -> np.ndarray:
@@ -47,7 +48,7 @@ def den_calm(rng: Rng) -> np.ndarray:
         score.add(start, 0.12, crowd(rng, n("D3") + rng.integers(-1, 3), 7.0))
     for start in rng.uniform(0, 64, 12):
         score.add(start, 0.12, bubbles(rng, 0.8, 4, 150, 600))
-    return space(rng, score.sound, 1.9, 0.55)
+    return hall(rng, score.sound, 1.9, 0.55)
 
 
 def den_unease(rng: Rng) -> np.ndarray:
@@ -58,7 +59,7 @@ def den_unease(rng: Rng) -> np.ndarray:
         if beat % 8 >= 5:
             score.add(beat + 0.5, 0.08, fiddle(rng, n("G#5") + beat % 2, 0.6, 0.0, 4200))
     score.add(0, 0.12, cluster((n("A3"), n("Bb3"), n("E4"), n("Eb4")), 64.0))
-    return space(rng, score.sound, 1.3, 0.42)
+    return hall(rng, score.sound, 1.3, 0.42)
 
 
 def out_tension(rng: Rng) -> np.ndarray:
@@ -70,7 +71,7 @@ def out_tension(rng: Rng) -> np.ndarray:
             score.add(step * BEAT / 2, 0.55, score.once(kick, 44, 0.08))
     for index, chord in enumerate(TITLE):
         score.add(index * 8.0, 0.22, pad(rng, chord[1:], 10.0, 600))
-    return space(rng, score.sound, 0.8, 0.3)
+    return hall(rng, score.sound, 0.8, 0.3)
 
 
 def out_chase(rng: Rng) -> np.ndarray:
@@ -94,7 +95,7 @@ def out_chase(rng: Rng) -> np.ndarray:
                 score.add(at, 0.1, score.once(brass, pitch + 12, 0.25, 1700))
     for start in (0.0, 32.0):
         play_theme(rng, score, start, 0.24, 12 if start else 0)
-    return space(rng, drive(score.sound, 1.5), 0.4, 0.18)
+    return hall(rng, drive(score.sound, 1.5), 0.4, 0.18)
 
 
 def out_siege(rng: Rng) -> np.ndarray:
@@ -107,7 +108,7 @@ def out_siege(rng: Rng) -> np.ndarray:
         for pitch, gain in zip(chord, (0.34, 0.26, 0.26, 0.2)):
             score.add(index * 8.0, gain, crowd(rng, pitch + 12, 8.6, "a"))
         score.add(index * 8.0, 0.32, brass(chord[0], 7.0, 620, 2.4))
-    return space(rng, score.sound, 1.1, 0.32)
+    return hall(rng, score.sound, 1.1, 0.32)
 
 
 HOME = chords(
@@ -132,7 +133,7 @@ def ending(rng: Rng) -> np.ndarray:
         score.add(beat, 0.2, fiddle(rng, n(name), length + 0.4, bright=2400))
         if beat >= 64:
             score.add(beat, 0.14, crowd(rng, n(name) - 12, length + 0.5, "a"))
-    return space(rng, score.sound, 1.7, 0.42)
+    return hall(rng, score.sound, 1.7, 0.42)
 
 
 SUITES = {

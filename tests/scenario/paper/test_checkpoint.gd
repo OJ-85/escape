@@ -174,6 +174,12 @@ func test_the_lieutenant_knows_the_face_but_not_the_back() -> void:
 
 
 func test_reyes_can_keep_the_lieutenant_away() -> void:
-	quests.set_flag(PaperCheckpoint.NO_LIEUTENANT)
+	quests.set_flag(&"main.reyes_looks_away")
+	await _set_out()
+	assert_false(shift.cast.has(PaperCheckpoint.DROST))
+
+
+func test_a_letter_from_sayre_can_do_the_same() -> void:
+	quests.set_flag(&"strand.sayre_turned")
 	await _set_out()
 	assert_false(shift.cast.has(PaperCheckpoint.DROST))

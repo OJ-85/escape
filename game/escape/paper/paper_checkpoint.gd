@@ -14,7 +14,8 @@ const GAVE_SAMPLE: StringName = &"paper.gave_sample"
 const NELL_HELD: StringName = &"paper.nell_held"
 ## Reyes has given the lieutenant something else to do.
 const SUITE: StringName = &"music.way_out"
-const NO_LIEUTENANT: StringName = &"main.reyes_looks_away"
+## Reyes called the lieutenant away, or Strand did, after a letter from Sayre.
+const NO_LIEUTENANT: Array[StringName] = [&"main.reyes_looks_away", &"strand.sayre_turned"]
 
 const MOTT: StringName = &"npc.paper.mott"
 const ILVES: StringName = &"npc.paper.ilves"
@@ -145,7 +146,7 @@ func _open() -> void:
 	_drost_stop = 0
 	_bring(MOTT, _cell("cells.mott"))
 	_bring(ILVES, _cell("cells.ilves"))
-	if not _has(NO_LIEUTENANT):
+	if not NO_LIEUTENANT.any(_has):
 		_bring(DROST, _drost_route()[0])
 	var people: Array[StringName] = []
 	if not _has(CALLED):

@@ -24,14 +24,14 @@ func tick(delta: float) -> void:
 	_seconds += delta
 	var flickers: bool = _seconds < def.param("flicker_seconds")
 	for light: WorldLight in _living_lights():
-		light.enabled = flickers and fmod(_seconds, 0.3) < 0.15
+		(light.get_parent() as MapLight).has_power = flickers and fmod(_seconds, 0.3) < 0.15
 	if _seconds >= def.param("seconds"):
 		end()
 
 
 func finish() -> void:
 	for light: WorldLight in _living_lights():
-		light.enabled = true
+		(light.get_parent() as MapLight).has_power = true
 
 
 ## Lights vanish with their chunk, and come back lit.

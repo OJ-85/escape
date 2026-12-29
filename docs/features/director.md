@@ -79,6 +79,12 @@ Those who get in beat on every shut door on their way to the player, or to the f
 
 An entrance is a solid entity with a `HealthComponent`. Its health is its strength; 0 health or an open door means anybody can walk in. The director emits `Events.hideout.siege_started` and `siege_ended`, and reads Heat from `heat_changed`.
 
+## Roofs
+
+`NightRoofWatch` counts how long the player stays in one place on a roof. After `roof.known_after_s` those of the night who can climb come up. After `roof.hunter_after_s` a hunter comes for the player alone, by day as listed in `roof.hunters`, and another every `roof.again_after_s`.
+
+`NightMapGrid` of a region's ground holds the roofs and links of all places on it, so Nightjars know their way everywhere. It takes about 0.3 seconds, while the region loads.
+
 ## Events
 
 `Events.domain(&"director") as DirectorEvents`: `night_planned`, `wave_released`, `infected_sent`, `event_started`, `event_ended`, and `power_cut(at, radius_m, seconds)`, on which generators should stop.

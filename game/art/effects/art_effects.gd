@@ -157,9 +157,20 @@ func _add_flash(data: Dictionary, host: Node2D, at: Vector2, level: Layers.Level
 	light.range_z_min = -4096
 	light.range_z_max = 4096
 	light.position = at
+	# At 0 it would graze flat ground and light nothing.
+	light.height = WorldLight.HEIGHT
+	if data.get("casts_shadow", false) as bool:
+		light.energy *= Settings.number(WeatherLightning.FLASHES)
+		light.shadow_enabled = true
+		# Whatever it lights can be seen, for as long as it lasts.
+		light.add_to_group(Groups.LIGHT_SOURCE)
+	light.shadow_item_cull_mask = Layers.light_bit(level)
+	light.shadow_filter = Light2D.SHADOW_FILTER_PCF5
 	host.add_child(light)
 	var tween: Tween = light.create_tween()
-	tween.tween_property(light, ^"energy", 0.0, data["seconds"] as float)
+	# Full for a moment, so that the eye catches what it shows.
+	tween.tween_interval(data["seconds"] as float * 0.35)
+	tween.tween_property(light, ^"energy", 0.0, data["seconds"] as float * 0.65)
 	tween.tween_callback(light.queue_free)
 
 

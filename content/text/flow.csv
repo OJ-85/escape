@@ -23,6 +23,10 @@ flow.load.newer,That save was made by a newer version of the game.
 flow.load.no_world,The world could not be opened.
 flow.load.recovered,"The latest save was damaged, so an older copy was loaded."
 flow.save.failed,The game could not be saved. Check your disk space.
+flow.save.saved,Saved
+flow.load.imported,Your save file is under Continue now.
+flow.load.import_full,"All three runs are taken. Delete one, then load the file again."
+flow.load.import_damaged,That file is not a save of this game.
 flow.settings.failed,Your settings could not be saved.
 flow.setting.window_mode,Window mode
 flow.setting.window_mode.windowed,Windowed

@@ -46,10 +46,14 @@ func _init(place: MapLocation) -> void:
 		for x: int in grid.size.x:
 			if grid.is_open(Vector2i(x, y), Layers.Level.ROOF):
 				_add_links_from_roof(Vector2i(x, y))
-	for marker: MapMarker in place.markers(&"link"):
-		if marker.text("kind") != "zipline":
-			var to: Layers.Level = Layers.level_from_name(StringName(marker.text("to", "street")))
-			_add_link(marker.cell, marker.level, marker.cell, to)
+	for each: MapLocation in grid.places:
+		for marker: MapMarker in each.markers(&"link"):
+			if marker.text("kind") != "zipline":
+				var to: Layers.Level = Layers.level_from_name(
+					StringName(marker.text("to", "street"))
+				)
+				var cell: Vector2i = grid.offset_of(each) + marker.cell
+				_add_link(cell, marker.level, cell, to)
 
 
 func area_at(at: Vector2, level: Layers.Level) -> int:
@@ -65,10 +69,11 @@ func links_from(area: int) -> Array:
 func next_link(
 	at: Vector2, level: Layers.Level, target: Vector2, target_level: Layers.Level
 ) -> Link:
-	var here: int = area_at(at, level)
+	# Somebody on the head of a ladder or against a wall stands in a cell that is not open.
+	var here: int = area_at(settle(at, level), level)
 	var goal: int = outdoors
 	if location.bounds().has_point(target):
-		goal = area_at(target, target_level)
+		goal = area_at(settle(target, target_level), target_level)
 	if here == goal or here == NO_AREA or goal == NO_AREA:
 		return null
 	var hops: Dictionary = _hops_to(goal)

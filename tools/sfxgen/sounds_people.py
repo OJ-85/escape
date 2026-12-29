@@ -50,6 +50,21 @@ def trill(rng: Rng, seconds: float, start: float, end: float, speed: float) -> n
     return low * beat
 
 
+def rattle(rng: Rng, seconds: float, loud: list) -> np.ndarray:
+    """Wing cases that beat against each other, dry as a snake's tail."""
+    beat = np.clip(np.sin(2 * np.pi * np.cumsum(curve(seconds, (0, 38), (seconds, 62))) / RATE) * 3, 0, 1)
+    return unit(noise(rng, seconds, 3800, 11000) * beat) * curve(seconds, *loud)
+
+
+def jar(rng: Rng, seconds: float, pitch: list, loud: list, rough: float, breath: float) -> np.ndarray:
+    """The Nightjar cries through its wings. The Shrieker has a throat and nothing else."""
+    low = [(at, hertz * 0.42) for at, hertz in pitch]
+    cry_part = throat(rng, seconds, low, loud, NIGHTJAR, rough, breath)
+    thrum = tone(np.full(round(seconds * RATE), 74.0) * (1 + 0.1 * wobble(rng, seconds, 6)), "saw")
+    thrum = unit(filtered(thrum, 50, 260)) * curve(seconds, *loud)
+    return mix(seconds, (0, 0.6, cry_part), (0, 0.75, rattle(rng, seconds, loud)), (0, 0.4, thrum))
+
+
 def wing_step(rng: Rng) -> np.ndarray:
     claw = struck(0.08, 2600 * rng.uniform(0.9, 1.1), [1, 1.6], 0.006)
     return mix(0.16, (0, 0.5, claw), (0.01, 0.4, noise(rng, 0.1, 1800, 8000) * decay(0.1, 0.01)))
@@ -134,17 +149,17 @@ ONE_SHOTS: dict[str, Recipe] = {
     "infected.nightjar_call_2": lambda r: distant(r, trill(r, 2.2, 720, 590, 31), 3.2),
     "infected.nightjar_notice": lambda r: mix(
         1.5, (0, 0.8, trill(r, 0.6, 620, 1150, 34)),
-        (0.4, 1.0, throat(r, 1.0, [(0, 1100), (0.2, 1500), (1.0, 780)], burst(1.0), NIGHTJAR, 0.6, 0.4))),
-    "infected.nightjar_attack": lambda r: throat(
-        r, 0.45, [(0, 900), (0.45, 1400)], burst(0.45), NIGHTJAR, 0.7, 0.6),
-    "infected.nightjar_attack_2": lambda r: throat(
-        r, 0.5, [(0, 1250), (0.5, 700)], burst(0.5), NIGHTJAR, 0.8, 0.6),
-    "infected.nightjar_hurt": lambda r: throat(
-        r, 0.3, [(0, 1500), (0.3, 1000)], burst(0.3), NIGHTJAR, 0.4, 0.4),
-    "infected.nightjar_hurt_2": lambda r: throat(
-        r, 0.36, [(0, 1300), (0.36, 820)], burst(0.36), NIGHTJAR, 0.5, 0.5),
+        (0.4, 1.0, jar(r, 1.0, [(0, 1100), (0.2, 1500), (1.0, 780)], burst(1.0), 0.6, 0.4))),
+    "infected.nightjar_attack": lambda r: jar(
+        r, 0.45, [(0, 900), (0.45, 1400)], burst(0.45), 0.7, 0.6),
+    "infected.nightjar_attack_2": lambda r: jar(
+        r, 0.5, [(0, 1250), (0.5, 700)], burst(0.5), 0.8, 0.6),
+    "infected.nightjar_hurt": lambda r: jar(
+        r, 0.3, [(0, 1500), (0.3, 1000)], burst(0.3), 0.4, 0.4),
+    "infected.nightjar_hurt_2": lambda r: jar(
+        r, 0.36, [(0, 1300), (0.36, 820)], burst(0.36), 0.5, 0.5),
     "infected.nightjar_death": lambda r: mix(
-        2.2, (0, 1, throat(r, 1.6, [(0, 1500), (0.5, 900), (1.6, 140)], burst(1.6), NIGHTJAR, 0.7, 0.6)),
+        2.2, (0, 1, jar(r, 1.6, [(0, 1500), (0.5, 900), (1.6, 140)], burst(1.6), 0.7, 0.6)),
         (1.2, 0.5, trill(r, 0.9, 240, 120, 17))),
     "infected.nightjar_step_1": wing_step,
     "infected.nightjar_step_2": wing_step,

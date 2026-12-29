@@ -1,0 +1,215 @@
+[
+  {
+    "id": "quest.main.air_strand_first",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "quest",
+            "quest": "quest.main.fuel",
+            "state": "completed"
+          },
+          {
+            "if": "quest",
+            "quest": "quest.main.doctor",
+            "state": "completed"
+          }
+        ]
+      },
+      {
+        "if": "flag",
+        "flag": "strand.refused",
+        "not": true
+      },
+      {
+        "if": "phase",
+        "phase": "night"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "set_flag",
+        "flag": "strand.heard"
+      },
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.strand_first"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_strand_rumors",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.main.line",
+        "state": "completed"
+      },
+      {
+        "if": "flag",
+        "flag": "strand.heard"
+      },
+      {
+        "if": "phase",
+        "phase": "dusk"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.strand_rumors"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_strand_reward",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "strand.refused"
+      },
+      {
+        "if": "phase",
+        "phase": "dawn"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.strand_reward"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_strand_drost",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "strand.sayre_turned"
+      },
+      {
+        "if": "phase",
+        "phase": "dusk"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.strand_drost"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.telephone",
+    "title_key": "strand.telephone.title",
+    "summary_key": "strand.telephone.summary",
+    "stages": [
+      {
+        "id": "answer",
+        "objectives": [
+          {
+            "id": "answer",
+            "type": "meet",
+            "text_key": "strand.telephone.answer",
+            "at": "location.buffer.relay_station",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "strand.refused"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

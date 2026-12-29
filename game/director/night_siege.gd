@@ -9,6 +9,8 @@ const HOMES: StringName = &"night_home"
 
 ## The hideout under attack, or null.
 var home: Node2D = null
+## Whether those who can climb have found out that the player is on a roof.
+var knows_roof: bool = false
 
 var _tuning: TuningTable = Content.tuning(&"director")
 
@@ -85,7 +87,12 @@ func command(all: Array[Infected], player: Node2D, random: RandomNumberGenerator
 		if not entrances.is_empty() and strength_of(entrances[0]) > 0.0:
 			goal = entrances[0].global_position
 	for infected: Infected in all:
+		if _change_level(infected, player):
+			continue
 		if LevelBody.level_of(infected) != Layers.Level.STREET:
+			if infected.state == Infected.State.IDLE:
+				if LevelBody.level_of(infected) == LevelBody.level_of(player):
+					infected.behaviour.investigate(player.global_position)
 			continue
 		if home != null and (_breach(infected, entrances) or _go_on(infected, shut, goal)):
 			continue
@@ -96,6 +103,22 @@ func command(all: Array[Infected], player: Node2D, random: RandomNumberGenerator
 			error = _tuning.number("orders.siege_error_m")
 		var offset: Vector2 = Vector2.from_angle(random.randf() * TAU) * random.randf()
 		infected.behaviour.investigate(goal + offset * Units.m(error))
+
+
+## Sends one up to a player on a roof, or back down again. Nobody follows below the ground.
+func _change_level(infected: Infected, player: Node2D) -> bool:
+	var level: Layers.Level = LevelBody.level_of(player)
+	if level == LevelBody.level_of(infected) or level == Layers.Level.BELOW:
+		return false
+	if level == Layers.Level.ROOF and not knows_roof:
+		return false
+	if not infected.state in [Infected.State.IDLE, Infected.State.INVESTIGATE]:
+		return false
+	if not TraversalClimber.can_follow(infected, player):
+		return false
+	infected.perception.alert_to(player)
+	infected.set_state(Infected.State.CHASE)
+	return true
 
 
 ## Lets one that stands at a closed entrance beat on it. Returns whether it does.

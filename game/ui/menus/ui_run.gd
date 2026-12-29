@@ -30,10 +30,9 @@ static func load_save(id: StringName) -> void:
 	flow().call(&"load_save", id)
 
 
-## Starts over in a slot, with a world that nobody has seen before.
+## Starts over in a slot, with a world that nobody has seen before. The flow deletes the old run
+## once the new one is saved.
 static func new_game(slot: StringName) -> void:
-	if not saves_of(slot).is_empty():
-		_saves().call(&"delete_run", slot)
 	flow().call(&"new_game", slot, randi())
 
 
