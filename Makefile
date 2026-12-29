@@ -1,6 +1,6 @@
 # Every target is a thin wrapper, so local runs and continuous integration match.
 # Add FEATURE=<name> to unit, scenario and golden to run one feature's tests.
-.PHONY: setup lint import validate unit scenario golden golden-update test run run-headless export-linux export-windows format clean help
+.PHONY: setup lint import validate unit scenario golden golden-update test art run run-headless export-linux export-windows format clean help
 
 GODOT ?= .tools/godot/godot
 export GODOT := $(abspath $(GODOT))
@@ -19,6 +19,9 @@ test: ## Run every check a pull request must pass
 
 golden-update: ## Re-render golden screenshots and accept them as the new baseline
 	GOLDEN_UPDATE=1 tools/ci/run_all.sh golden
+
+art: ## Draw all generated art again. See docs/style/README.md
+	tools/artgen/run.sh
 
 format: ## Format all GDScript
 	find game tools tests -name '*.gd' -not -path '*/.*' -print0 | xargs -0 .tools/venv/bin/gdformat
