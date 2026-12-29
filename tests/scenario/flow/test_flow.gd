@@ -52,10 +52,11 @@ func _empty_folder() -> void:
 
 ## Counts frames itself, because GUT's own waiting stops while the game is paused.
 func _reach(state: GameFlow.State) -> bool:
-	var frames_left: int = roundi(TIME_LIMIT * Engine.physics_ticks_per_second)
-	while GameFlow.state != state and frames_left > 0:
+	# Real time, because the world loads on another thread. Headless frames take almost none, so
+	# counting them gives up too early on a busy machine.
+	var deadline: int = Time.get_ticks_msec() + roundi(TIME_LIMIT * 1000.0)
+	while GameFlow.state != state and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
-		frames_left -= 1
 	for _frame: int in 3:
 		await get_tree().process_frame
 	return GameFlow.state == state

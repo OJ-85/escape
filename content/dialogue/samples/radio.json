@@ -1,0 +1,73 @@
+[
+  {
+    "id": "dialogue.samples.broadcast",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.voice",
+    "mode": "radio",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "samples.heard_broadcast"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "npc.samples.broadcast_1"
+          },
+          {
+            "text_key": "npc.samples.broadcast_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.samples.call",
+    "tags": [
+      "sample"
+    ],
+    "npc": "npc.samples.voice",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "samples.heard_broadcast"
+      }
+    ],
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "npc.samples.call"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "dialogue.samples.bye",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

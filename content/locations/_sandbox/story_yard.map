@@ -1,0 +1,37 @@
+// A walled yard with two people, a radio and one place for everything a quest can ask for.
+@location location.sandbox.story_yard
+@name npc.samples.yard
+@size 32 20
+@tags sample
+
+@legend
+A spawn npc=npc.samples.mae
+B spawn npc=npc.samples.abel
+b marker id=samples.bench
+f marker id=samples.fire
+d marker id=samples.dock
+p marker id=samples.pump use=quests.samples.pump.use hold=1
+r marker id=samples.radio radio=npc.samples.voice
+h spawn enemy=enemy.husk state=dormant
+
+@level street
+E...............................
+................................
+..############################..
+..#........#.................#..
+..#.A......#.................#..
+..#........+.............p...#..
+..#....r...#.................#..
+..#........#.................#..
+..###+######.................#..
+..#..........................#..
+..#......................b...#..
+..+..........................#..
+..#..........................#..
+..#..f...B..........##########..
+..#.................#........#..
+..#.................+......h.#..
+..#.................#........#..
+..############+###############..
+.............................d..
+...............................E

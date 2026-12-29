@@ -13,6 +13,7 @@ signal conversation_started(dialogue_id: StringName)
 signal conversation_ended(dialogue_id: StringName)
 ## The player has spoken with someone, and the conversation is over.
 signal npc_talked(npc_id: StringName)
+signal npc_died(npc_id: StringName)
 
 
 static func bus() -> StoryEvents:

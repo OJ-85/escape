@@ -1,0 +1,16 @@
+{
+  "check_seconds": 0.5,
+  "unseen_m": 20,
+  "arrive_m": 0.4,
+  "acceleration_mps2": 8,
+  "turn_speed_dps": 420,
+  "line": {
+    "characters_per_second": 14,
+    "minimum_seconds": 2.5
+  },
+  "radio": {
+    "delay_seconds": 1.5,
+    "pause_seconds": 1.0,
+    "history": 60
+  }
+}
