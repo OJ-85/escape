@@ -7,9 +7,7 @@ func golden_setup(params: Dictionary) -> void:
 	super(params)
 	var at: Array = params["cell"]
 	var place: MapLocation = get_tree().get_nodes_in_group(MapLocation.GROUP)[0] as MapLocation
-	player.global_position = place.cell_to_world(
-		Vector2i(int(at[0] as float), int(at[1] as float))
-	)
+	player.global_position = place.cell_to_world(Vector2i(int(at[0] as float), int(at[1] as float)))
 	player.rotation_degrees = params["look"] as float
 	WorldStreamer.current(get_tree()).load_now(player.global_position)
 	for camera: Node in player.find_children("*", "Camera2D", true, false):

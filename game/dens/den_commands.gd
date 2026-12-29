@@ -17,27 +17,31 @@ func _run(words: PackedStringArray) -> String:
 		return _enter(system, words[1])
 	if not system.is_open():
 		return "Not in a den. %s" % USAGE
+	return _act(system, what)
+
+
+func _act(system: DenSystem, what: String) -> String:
+	var done: String = "Usage: " + USAGE
 	match what:
 		"":
-			return (
+			done = (
 				"%s: %d of the pack left, unrest %d"
 				% [system.def.id, system.pack_left(), system.unrest.value]
 			)
 		"leave":
-			var player: Node2D = _player()
-			WorldRoot.current(Debug.get_tree()).change_level(player, Layers.Level.STREET)
-			return "Back on the street"
+			WorldRoot.current(Debug.get_tree()).change_level(_player(), Layers.Level.STREET)
+			done = "Back on the street"
 		"wake":
 			system.wake(_player().global_position)
-			return "They are up"
+			done = "They are up"
 		"light":
 			for node: Node in Debug.get_tree().get_nodes_in_group(DenBreaker.GROUP):
 				(node as DenBreaker).throw()
-			return "Threw every breaker"
+			done = "Threw every breaker"
 		"break":
 			system.break_den()
-			return "Broken"
-	return "Usage: " + USAGE
+			done = "Broken"
+	return done
 
 
 ## A den in the place where the player stands, whatever is above it.
