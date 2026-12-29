@@ -7,6 +7,7 @@ extends Control
 const SETTING: StringName = &"setting.interface.awareness"
 const OUTLINE: Color = Color(0.05, 0.05, 0.06, 0.8)
 const HUNTING: Color = Color(0.86, 0.24, 0.18)
+const MIN_EDGE_PX: float = 0.5
 
 ## How visible each mark is, and how long its creature has been hunting.
 var _shown: Dictionary[int, float] = {}
@@ -95,23 +96,27 @@ func _draw() -> void:
 func _draw_mark(at: Vector2, watcher: StealthWatcher, alpha: float) -> void:
 	if alpha <= 0.0:
 		return
+	# Shapes are built around zero. Far off the screen their corners would round to the same spot.
+	draw_set_transform(at)
 	var size_px: float = _tuning.number("marks.size_px")
 	var mood: StealthWatcher.Mood = watcher.mood()
 	var colour: Color = _colour(mood, alpha)
-	var corners: PackedVector2Array = _diamond(at, size_px + 2.0)
+	var corners: PackedVector2Array = _diamond(size_px + 2.0)
 	draw_colored_polygon(corners, Color(OUTLINE, OUTLINE.a * alpha))
 	var share: float = 1.0 if mood == StealthWatcher.Mood.HUNTING else watcher.awareness()
-	if mood != StealthWatcher.Mood.SEARCHING and share > 0.02:
-		draw_colored_polygon(_filled(at, size_px, minf(share, 1.0)), colour)
-	var outline: PackedVector2Array = _diamond(at, size_px)
+	var fill: PackedVector2Array = filled(size_px, share)
+	if mood != StealthWatcher.Mood.SEARCHING and not fill.is_empty():
+		draw_colored_polygon(fill, colour)
+	var outline: PackedVector2Array = _diamond(size_px)
 	outline.append(outline[0])
 	draw_polyline(outline, colour, 1.5, true)
 	if mood == StealthWatcher.Mood.HUNTING:
 		var ink: Color = Color(1.0, 1.0, 1.0, alpha)
-		draw_line(at + Vector2(0.0, -5.0), at + Vector2(0.0, 1.0), ink, 2.0)
-		draw_circle(at + Vector2(0.0, 4.5), 1.2, ink)
+		draw_line(Vector2(0.0, -5.0), Vector2(0.0, 1.0), ink, 2.0)
+		draw_circle(Vector2(0.0, 4.5), 1.2, ink)
 	elif mood == StealthWatcher.Mood.SEARCHING:
-		draw_circle(at, 2.2, colour)
+		draw_circle(Vector2.ZERO, 2.2, colour)
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_arc_to(
@@ -157,27 +162,28 @@ func _colour(mood: StealthWatcher.Mood, alpha: float) -> Color:
 	return Color(get_theme_color(&"accent", &"Palette"), alpha)
 
 
-func _diamond(at: Vector2, half: float) -> PackedVector2Array:
-	return [
-		at + Vector2(0.0, -half),
-		at + Vector2(half, 0.0),
-		at + Vector2(0.0, half),
-		at + Vector2(-half, 0.0)
-	]
+func _diamond(half: float) -> PackedVector2Array:
+	return [Vector2(0.0, -half), Vector2(half, 0.0), Vector2(0.0, half), Vector2(-half, 0.0)]
 
 
-## The lower part of the diamond, up to a share of its height.
-func _filled(at: Vector2, half: float, share: float) -> PackedVector2Array:
-	var top: float = half - 2.0 * half * share
+## The lower part of the diamond, up to a share of its height. Empty when there is nothing to see.
+## Corners closer than half a pixel become one, because the engine cannot fill a shape with
+## corners on top of each other.
+static func filled(half: float, share: float) -> PackedVector2Array:
+	var top: float = half - 2.0 * half * clampf(share, 0.0, 1.0)
 	var width: float = half - absf(top)
-	var points: PackedVector2Array = [at + Vector2(0.0, half), at + Vector2(-half, 0.0)]
-	if top >= 0.0:
-		points = [at + Vector2(0.0, half)]
-	points.append(at + Vector2(-width, top))
-	if width > 0.01:
-		points.append(at + Vector2(width, top))
-	if top < 0.0:
-		points.append(at + Vector2(half, 0.0))
+	if top > 0.0 and width < MIN_EDGE_PX:
+		return []
+	var points: PackedVector2Array = [Vector2(0.0, half)]
+	if top <= -MIN_EDGE_PX:
+		points.append(Vector2(-half, 0.0))
+	if width < MIN_EDGE_PX:
+		points.append(Vector2(0.0, -half))
+	else:
+		points.append(Vector2(-width, top))
+		points.append(Vector2(width, top))
+	if top <= -MIN_EDGE_PX:
+		points.append(Vector2(half, 0.0))
 	return points
 
 
