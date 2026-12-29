@@ -18,10 +18,23 @@ var _looking: bool = false
 ## A closed door it is beating on, or null.
 var _obstacle: Node2D = null
 var _phase: AttackPhase = AttackPhase.WINDUP
+## How much longer hits can still hold up the blow under way.
+var _delay_left: float = 0.0
 
 
 func setup(infected: Infected) -> void:
 	body = infected
+
+
+## Whether the player runs into it. Not while it is in the air.
+func is_in_the_way() -> bool:
+	return true
+
+
+## Until the blow it is winding up lands, or INF when none is under way.
+func seconds_to_blow() -> float:
+	var winds_up: bool = body.state == Infected.State.ATTACK and _phase == AttackPhase.WINDUP
+	return _timer if winds_up else INF
 
 
 ## Speed of the chase in metres per second. Called often.
@@ -53,6 +66,7 @@ func enter(state: Infected.State) -> void:
 			body.mover.stop()
 			_phase = AttackPhase.WINDUP
 			_timer = body.def.attack_windup_s
+			_delay_left = tuning.number("strike_delay_limit_s")
 			body.play(body.def.sound_attack)
 			Events.combat.attack_started.emit(body, body.def.id)
 		Infected.State.STAGGER, Infected.State.DEAD:
@@ -107,6 +121,15 @@ func investigate(point: Vector2) -> void:
 func stagger(seconds: float) -> void:
 	body.set_state(Infected.State.STAGGER)
 	_timer = seconds
+
+
+## A hit during the wind-up puts the blow off for a moment, but not for ever.
+func delay_attack(seconds: float) -> void:
+	if _phase != AttackPhase.WINDUP:
+		return
+	var given: float = minf(seconds, _delay_left)
+	_delay_left -= given
+	_timer += given
 
 
 ## Back to the chase after an interruption, or to looking around when the prey is gone.

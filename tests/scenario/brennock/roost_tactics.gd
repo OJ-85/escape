@@ -1,7 +1,7 @@
 class_name RoostTactics
 extends RefCounted
 ## Plays the fight the way the player should: wait beside a floodlight, switch it on when the
-## alpha crouches, step aside while it flies, and strike while it lies in the light.
+## alpha crouches, step aside while it flies, strike while it lies in the light, and parry its claws.
 
 const STRIKE_EVERY: int = 40
 const REACH: float = 58.0
@@ -9,6 +9,8 @@ const PEST_REACH: float = 90.0
 const BREATH: float = 20.0
 ## It is up again as soon as the light goes out, so be gone by then.
 const LEAVES_BEFORE: float = 0.7
+## A guard raised this long before the claws land is a parry.
+const PARRIES_BEFORE: float = 0.13
 
 var _bot: Bot = null
 var _alpha: Infected = null
@@ -57,12 +59,18 @@ func _answer_choice() -> void:
 func _act(frame: int) -> void:
 	Input.action_release(&"attack_light")
 	Input.action_release(&"quick_heal")
+	Input.action_release(&"block")
 	_pause -= 1
 	var here: Vector2 = _bot.player.global_position
 	var mind: RoostAlphaBehaviour = _alpha.behaviour as RoostAlphaBehaviour
 	var lamp: RoostLight = _lamp(here)
 	var pest: Infected = _nearest_pest(here)
-	if mind.is_flying():
+	if _is_struck_at(here, mind):
+		_let_go()
+		_bot.aim_at(_alpha.global_position)
+		_bot.steer(Vector2.ZERO)
+		Input.action_press(&"block")
+	elif mind.is_flying():
 		_let_go()
 		_step_aside(here, mind.landing())
 	elif mind.is_open():
@@ -90,6 +98,11 @@ func _act(frame: int) -> void:
 	else:
 		_let_go()
 		_bot.steer(Vector2.ZERO)
+
+
+func _is_struck_at(here: Vector2, mind: RoostAlphaBehaviour) -> bool:
+	var is_near: bool = here.distance_to(_alpha.global_position) < Units.m(3.0)
+	return is_near and not mind.is_special() and mind.seconds_to_blow() < PARRIES_BEFORE
 
 
 func _use(frame: int, here: Vector2, lamp: RoostLight) -> void:

@@ -337,7 +337,8 @@ func test_no_mercy_for_those_off_balance() -> void:
 	var usual: float = HealthComponent.of(dummy).apply_damage(blow.copy())
 	CombatBody.of(dummy).stagger(1.0)
 	var now: float = HealthComponent.of(dummy).apply_damage(blow.copy())
-	assert_almost_eq(now, usual * 1.4, 0.01)
+	var staggered: float = CombatDamage.tuning().number("bodies.default.staggered_damage")
+	assert_almost_eq(now, usual * staggered * 1.4, 0.01)
 
 
 func test_grim_harvest_heals_on_a_kill() -> void:

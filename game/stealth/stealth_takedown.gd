@@ -147,7 +147,8 @@ func _begin() -> void:
 	if _candidate == null or _victim != null or not is_instance_valid(_candidate.body):
 		return
 	_victim = _candidate
-	_left = _tuning.number("takedown.seconds")
+	var quickness: float = MeleeAttacker.of(_player).moveset.trait_number("takedown_seconds", 1.0)
+	_left = _tuning.number("takedown.seconds") * quickness
 	_offer.enabled = false
 	_player.set_control_lock(LOCK, true)
 	_player.velocity = Vector2.ZERO

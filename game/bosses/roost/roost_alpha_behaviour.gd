@@ -40,6 +40,10 @@ func is_flying() -> bool:
 	return _is_flying
 
 
+func is_in_the_way() -> bool:
+	return not is_flying()
+
+
 ## Where its pounce comes down. Only means something while it is special.
 func landing() -> Vector2:
 	return _to
