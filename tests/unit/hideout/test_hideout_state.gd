@@ -24,6 +24,21 @@ func test_heat_stays_in_range_and_reports_whole_steps() -> void:
 	assert_eq(state.heat, 0.0)
 
 
+func test_there_are_four_traps_and_every_fitting_has_an_item_that_places_it() -> void:
+	var traps: int = 0
+	for def: ContentDef in Content.registry(HideoutFitting.KIND).all():
+		var fitting: HideoutFittingDef = def as HideoutFittingDef
+		traps += 1 if fitting.damage > 0.0 else 0
+		var item: ItemDef = Content.items.get_def(fitting.item) as ItemDef
+		var effect: StringName = StringName(item.use_effects[0]["effect"] as String)
+		var entry: ExtensionEntry = Extensions.pick(&"item_effects", effect)
+		assert_eq(StringName(entry.params["fitting"] as String), fitting.id)
+		if fitting.uses > 0:
+			assert_true(Content.items.has(fitting.rearm_item), fitting.id)
+			assert_ne(fitting.sprite_spent, &"", fitting.id)
+	assert_eq(traps, 4)
+
+
 func test_a_full_tank_lasts_a_night_with_every_lamp_it_can_feed() -> void:
 	var power: HideoutPower = HideoutPower.new()
 	power.add_fuel(power.tank_l())

@@ -41,6 +41,22 @@ func _system() -> HideoutSystem:
 	return HideoutSystem.current(get_tree())
 
 
+## Puts one of an item into the hand and uses it, facing right.
+func _place(item: StringName) -> HideoutFitting:
+	bot.player.global_rotation = 0.0
+	bot.aim_at(bot.player.global_position + Vector2(100, 0))
+	await bot.seconds(0.4)
+	Debug.execute("equip " + String(item))
+	assert_eq(_inventory().held().item_id, item)
+	var before: Array[Node] = get_tree().get_nodes_in_group(HideoutFitting.GROUP)
+	await bot.press(&"attack_light")
+	bot.stop_aiming()
+	for node: Node in get_tree().get_nodes_in_group(HideoutFitting.GROUP):
+		if node not in before:
+			return node as HideoutFitting
+	return null
+
+
 func test_the_map_puts_a_barricade_at_every_way_in_and_none_inside() -> void:
 	var places: Array[HideoutBarricade] = _system().barricades(_home.area.id)
 	assert_eq(places.size(), 4, "two doors and two windows, not the door between the rooms")
@@ -97,6 +113,67 @@ func test_boards_are_built_repaired_and_taken_down_by_hand() -> void:
 	assert_false(place.is_built, "sound boards come down")
 	await bot.frames(2)
 	assert_true(door.interactable.can_interact(bot.player))
+
+
+func test_fuel_light_and_a_burning_husk() -> void:
+	Debug.execute("hideout claim")
+	var generator: HideoutGenerator = _find("HideoutGenerator") as HideoutGenerator
+	assert_true(await bot.go_to(generator.global_position + Vector2(3, 32), 4.0))
+	await bot.frames(2)
+	await bot.hold(&"interact", 1.2)
+	assert_almost_eq(_home.state.power.fuel_l, 5.0, 0.01, "one can")
+	assert_true(await bot.go_to(generator.global_position + Vector2(-16, 32), 4.0))
+	await bot.frames(2)
+	await bot.press(&"interact")
+	assert_true(_home.state.power.is_on)
+
+	assert_true(await bot.go_to(Vector2(80, 64), 6.0))
+	var lamp: HideoutLamp = await _place(&"item.uv_lamp") as HideoutLamp
+	assert_not_null(lamp)
+	assert_true(_home.state.power.feeds(lamp.load_id()))
+	assert_eq(_inventory().count_of(&"item.uv_lamp"), 2, "one of three")
+	var husk: Infected = InfectedSystem.current(get_tree()).spawn(
+		&"enemy.husk", lamp.global_position + Vector2(0, -60), Layers.Level.STREET
+	)
+	await bot.seconds(4.0)
+	assert_lt(HealthComponent.of(husk).health, husk.def.health, "it burns")
+	assert_gt(husk.global_position.distance_to(lamp.global_position), 70.0, "it is driven off")
+	_home.state.power.switch(false)
+	await bot.frames(3)
+	assert_false((lamp.get_node("Light") as WorldLight).enabled)
+
+
+func test_each_trap_hurts_what_steps_on_it() -> void:
+	Debug.execute("hideout claim")
+	Debug.execute("hideout fuel 10")
+	Debug.execute("hideout on")
+	var world: WorldRoot = _box.world
+	var at: Vector2 = Vector2(-300, 240)
+	for name_of: String in ["spikes", "jaws", "shock", "fire"]:
+		at.x += 110.0
+		var id: StringName = StringName("fitting.trap_" + name_of)
+		var trap: HideoutTrap = HideoutFitting.place(world, id, at, Layers.Level.STREET)
+		trap.home().power.connect_load(trap.load_id(), trap.def.load_w)
+		var husk: Infected = InfectedSystem.current(get_tree()).spawn(
+			&"enemy.husk", at, Layers.Level.STREET
+		)
+		await bot.seconds(0.5)
+		var left: float = HealthComponent.of(husk).health
+		assert_almost_eq(left, husk.def.health - trap.def.damage, 0.5, name_of)
+		if trap.def.uses == 1:
+			assert_false(trap.is_ready(), "%s is spent" % name_of)
+			assert_true(trap.def.rearm_item == &"item.chemicals" or trap.rearm(bot.player))
+		husk.free()
+
+
+func test_traps_only_stand_at_home_and_can_be_taken_back() -> void:
+	assert_null(await _place(&"item.trap_spikes"), "not claimed yet")
+	Debug.execute("hideout claim")
+	var trap: HideoutTrap = await _place(&"item.trap_spikes") as HideoutTrap
+	assert_not_null(trap)
+	var left: int = _inventory().count_of(&"item.trap_spikes")
+	assert_true(await bot.use(trap))
+	assert_eq(_inventory().count_of(&"item.trap_spikes"), left + 1)
 
 
 func test_sleep_is_refused_while_enemies_are_near() -> void:
@@ -161,11 +238,13 @@ func test_a_save_brings_everything_back() -> void:
 	Debug.execute("hideout fuel 7")
 	Debug.execute("hideout on")
 	Debug.execute("hideout board")
+	Debug.execute("fit uv_lamp")
 	await bot.frames(2)
 	assert_true(Services.save.save_game(&"test"))
 	Debug.execute("hideout off")
 	_home.state.set_heat(80.0)
 	_barricade_near(DOOR).load_state({"built": false, "health": 0.0})
+	(_find("HideoutLamp") as HideoutLamp).switch(false)
 	assert_true(Services.save.load_game(&"test"))
 	await bot.frames(2)
 	assert_true(_home.state.is_claimed)
@@ -173,3 +252,5 @@ func test_a_save_brings_everything_back() -> void:
 	assert_almost_eq(_home.state.power.fuel_l, 7.0, 0.1)
 	assert_lt(_home.state.heat, 20.0)
 	assert_true(_barricade_near(DOOR).is_built)
+	var lamp: HideoutLamp = _find("HideoutLamp") as HideoutLamp
+	assert_true(_home.state.power.feeds(lamp.load_id()))

@@ -1,5 +1,110 @@
 [
   {
+    "id": "sprite.hideout.trap_spikes",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_spikes.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.hideout.trap_spikes_spent",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_spikes_spent.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.hideout.trap_jaws",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_jaws.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.hideout.trap_jaws_spent",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_jaws_spent.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.hideout.trap_shock",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_shock.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.hideout.trap_fire",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_fire.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.hideout.trap_fire_spent",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_fire_spent.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
     "id": "sprite.hideout.board_free",
     "type": "sprite",
     "path": "assets/generated/hideout/board_free.svg",
@@ -18,6 +123,81 @@
     "id": "sprite.hideout.board_claimed",
     "type": "sprite",
     "path": "assets/generated/hideout/board_claimed.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.hideout.uv_lamp",
+    "type": "sprite",
+    "path": "assets/generated/hideout/uv_lamp.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.hideout.trap_spikes",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_spikes.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.hideout.trap_jaws",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_jaws.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.hideout.trap_shock",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_shock.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.hideout.trap_fire",
+    "type": "sprite",
+    "path": "assets/generated/hideout/trap_fire.svg",
     "size": [
       128,
       128

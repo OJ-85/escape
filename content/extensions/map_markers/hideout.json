@@ -9,6 +9,16 @@
       "id": "rest",
       "scene": "res://game/hideout/hideout_bed.tscn",
       "order": 10
+    },
+    {
+      "id": "generator",
+      "scene": "res://game/hideout/hideout_generator.tscn",
+      "order": 10
+    },
+    {
+      "id": "stash",
+      "scene": "res://game/hideout/hideout_stash.tscn",
+      "order": 10
     }
   ]
 }

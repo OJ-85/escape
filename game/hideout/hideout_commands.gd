@@ -7,6 +7,7 @@ func _init() -> void:
 		&"hideout", "hideout [claim|board|fuel <litres>|on|off]", "Show or change it", _hideout
 	)
 	Debug.register(&"heat", "heat <0-100>", "Set hideout heat", _heat)
+	Debug.register(&"fit", "fit <fitting>", "Set up a trap or lamp before the player", _fit)
 
 
 func _hideout(words: PackedStringArray) -> String:
@@ -45,6 +46,20 @@ func _heat(words: PackedStringArray) -> String:
 		return "Usage: heat <0-100>, near a hideout"
 	hideout.state.set_heat(words[0].to_float())
 	return "Heat is %.0f" % hideout.state.heat
+
+
+func _fit(words: PackedStringArray) -> String:
+	var id: StringName = StringName("fitting." + (words[0] if not words.is_empty() else ""))
+	var player: Node2D = Debug.get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
+	if player == null or not Content.registry(HideoutFitting.KIND).has(id):
+		return "Known: %s" % ", ".join(Content.registry(HideoutFitting.KIND).ids())
+	var at: Vector2 = player.global_position + Vector2.from_angle(player.global_rotation) * 32.0
+	var world: WorldRoot = WorldRoot.current(Debug.get_tree())
+	var fitting: HideoutFitting = HideoutFitting.place(world, id, at, LevelBody.level_of(player))
+	fitting.home().power.connect_load(fitting.load_id(), fitting.def.load_w)
+	if fitting is HideoutLamp:
+		(fitting as HideoutLamp).switch(true)
+	return "Set up %s" % id
 
 
 func _system() -> HideoutSystem:

@@ -1,0 +1,104 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "name_key",
+    "scene",
+    "sprite",
+    "item"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "scene": {
+      "type": "string",
+      "description": "Extends HideoutFitting"
+    },
+    "sprite": {
+      "type": "string",
+      "x-asset": true
+    },
+    "sprite_spent": {
+      "type": "string",
+      "x-asset": true
+    },
+    "item": {
+      "type": "string",
+      "x-ref": "items"
+    },
+    "load_w": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Watts from the generator"
+    },
+    "trigger_m": {
+      "type": "number",
+      "minimum": 0,
+      "description": "How near an infected sets it off"
+    },
+    "burst_m": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Hits everything this near. 0 hits only what set it off."
+    },
+    "damage": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Health points"
+    },
+    "damage_type": {
+      "type": "string",
+      "enum": [
+        "blunt",
+        "slash",
+        "pierce",
+        "fire",
+        "shock",
+        "uv",
+        "acid"
+      ]
+    },
+    "stagger_s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Seconds"
+    },
+    "cooldown_s": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Seconds between two hits"
+    },
+    "uses": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Before it must be made ready again. 0 is without limit."
+    },
+    "rearm_item": {
+      "type": "string",
+      "x-ref": "items"
+    },
+    "rearm_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "sound": {
+      "type": "string",
+      "x-asset": true
+    },
+    "effect": {
+      "type": "string"
+    }
+  }
+}
