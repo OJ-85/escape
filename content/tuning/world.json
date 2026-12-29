@@ -1,0 +1,23 @@
+{
+  "stream": {
+    "load_radius_m": 26,
+    "unload_radius_m": 34,
+    "check_seconds": 0.1,
+    "budget_ms": 2
+  },
+  "door": {
+    "health": 120,
+    "path_cost_closed_m": 4,
+    "path_cost_locked_m": 30
+  },
+  "window": {
+    "health": 10,
+    "smash_seconds": 0.6
+  },
+  "container": {
+    "search_seconds": 0.8
+  },
+  "link": {
+    "hold_seconds": 0.5
+  }
+}

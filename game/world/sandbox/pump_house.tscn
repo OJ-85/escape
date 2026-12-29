@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://content/locations/_sandbox/pump_house.tscn" id="2"]
+
+[node name="PumpHouseSandbox" instance=ExtResource("1")]
+player_position = Vector2(-256, 160)
+
+[node name="PumpHouse" parent="." instance=ExtResource("2")]
+position = Vector2(-320, -224)

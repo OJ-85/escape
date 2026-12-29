@@ -1,0 +1,35 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/world/things/map_container.gd" id="1"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="2"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="3"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="4"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 16.0
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(32, 32)
+
+[node name="Container" type="StaticBody2D" groups=["entity"]]
+script = ExtResource("1")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("2")
+category = 1
+collides_with = Array[int]([])
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("3")
+prompt_key = &"world.container.search"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("reach")
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("4")
