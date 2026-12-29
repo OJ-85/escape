@@ -121,6 +121,38 @@ func test_a_drone_flies_its_route_and_follows_who_it_finds() -> void:
 	assert_lt(Units.to_metres(gap), 5.0, "it stays with the player")
 
 
+func _noise(at: Vector2, radius_m: float) -> NoiseEvent:
+	var noise: NoiseEvent = NoiseEvent.new()
+	noise.position = at
+	noise.radius_m = radius_m
+	noise.source = sandbox.player
+	return noise
+
+
+func test_a_drone_loses_who_goes_indoors() -> void:
+	await open_sandbox("humans/yard")
+	sandbox.player.global_position = Vector2(-250, 60)
+	var roof: InteriorShade = InteriorShade.new()
+	roof.size = Vector2(320, 320)
+	roof.position = Vector2(-500, 60)
+	sandbox.world.add_child(roof)
+	var drone: HumanDrone = _machine(&"enemy.fca_drone", Vector2(-3, 2)) as HumanDrone
+	drone.senses.alert_to(sandbox.player)
+	await seconds(1.0)
+	assert_eq(drone.alert, HumanMachine.Alert.CERTAIN)
+	(sandbox.player as PlayerController).place(roof.position, Layers.Level.STREET)
+	await seconds(0.5)
+	assert_false(drone.senses.sees_target, "it does not call others in")
+	var entered: Array[bool] = [false]
+	var calm: Callable = func() -> bool:
+		entered[0] = entered[0] or roof.covers(drone.global_position)
+		return drone.alert == HumanMachine.Alert.CALM
+	assert_true(await until(calm, 20.0))
+	drone.hear(_noise(roof.position, 10.0), 1.0)
+	await seconds(4.0)
+	assert_false(entered[0] or roof.covers(drone.global_position), "it stays outside")
+
+
 func test_infected_leave_machines_alone() -> void:
 	await open_sandbox("humans/yard")
 	hide_player()

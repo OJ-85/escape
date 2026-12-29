@@ -126,6 +126,12 @@ func stagger(seconds: float) -> void:
 		behaviour.stagger(seconds)
 
 
+## Holds up the blow it is winding up.
+func delay_attack(seconds: float) -> void:
+	if state == State.ATTACK:
+		behaviour.delay_attack(seconds)
+
+
 func knock_back(direction: Vector2, metres: float) -> void:
 	if state != State.DEAD and metres > 0.0:
 		mover.knock_back(direction, metres)

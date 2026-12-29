@@ -51,8 +51,12 @@ func _process(delta: float) -> void:
 	if _until_save > 0.0:
 		return
 	# Looks again soon while somebody hunts the player, or when nothing could be written.
-	if not is_calm() or not save_now():
-		_until_save = _tuning().number("autosave.look_again_seconds")
+	_until_save = _tuning().number("autosave.look_again_seconds")
+	if is_calm() and not suspended:
+		var id: StringName = SaveFiles.autosave_of(_slot)
+		var result: Error = await (Services.save as SaveFiles).save_over_frames(id)
+		if result != ERR_SKIP:
+			_after_save(id, result == OK)
 
 
 func _physics_process(_delta: float) -> void:
@@ -140,7 +144,11 @@ func _save_due() -> void:
 func _save(id: StringName) -> bool:
 	if suspended or not is_running():
 		return false
-	if not Services.save.save_game(id):
+	return _after_save(id, Services.save.save_game(id))
+
+
+func _after_save(id: StringName, written: bool) -> bool:
+	if not written:
 		Events.ui.toast_requested.emit(&"flow.save.failed", {})
 		return false
 	if id == SaveFiles.autosave_of(_slot):

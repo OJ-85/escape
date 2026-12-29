@@ -1,5 +1,6 @@
 {"entries": [
   {"id": "combat", "scene": "res://game/combat/player_combat.tscn", "order": 10},
   {"id": "combat_hands", "script": "res://game/combat/combat_hands.gd", "order": 20},
-  {"id": "combat_mercy", "script": "res://game/combat/combat_mercy.gd", "order": 30}
+  {"id": "combat_mercy", "script": "res://game/combat/combat_mercy.gd", "order": 30},
+  {"id": "combat_contact", "script": "res://game/combat/combat_contact.gd", "order": 35}
 ]}

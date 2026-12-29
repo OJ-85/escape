@@ -20,6 +20,7 @@
       "wakes_at_m": 3.5,
       "circle_m": 8,
       "pounce_nearest_m": 3,
+      "held_up_s": 1,
       "pounce_reach_m": 17,
       "flight_mps": 17,
       "flight_seconds_min": 0.45,
@@ -95,7 +96,13 @@
       "flee_m": 5,
       "leap_from_m": 0.6,
       "leap_mps": 9,
-      "leap_seconds_min": 0.45
+      "leap_seconds_min": 0.45,
+      "weak_blow": 12,
+      "strong_blow": 45,
+      "weak_blow_share": 1.0,
+      "slip_seconds": 0,
+      "slip_mps": 6,
+      "slip_m": 5
     },
     "health": 40,
     "colour": "#8f95b5",

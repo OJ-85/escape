@@ -106,6 +106,24 @@ func test_a_spitter_burns_flesh_and_weapon_from_afar() -> void:
 	)
 
 
+func test_a_spitter_that_has_burnt_enough_comes_closer() -> void:
+	await open_yard()
+	var spitter: Infected = await spawn(&"enemy.spitter", Vector2(-180, 0), PI)
+	hunt(spitter)
+	# Boxed, because a lambda cannot change a plain number.
+	var burnt: Array[float] = [0.0]
+	health_of(player()).damaged.connect(
+		func(info: DamageInfo) -> void:
+			burnt[0] += info.amount if info.type == DamageInfo.ACID else 0.0
+	)
+	var is_near: Callable = func() -> bool:
+		var way: float = spitter.global_position.distance_to(player().global_position)
+		return way < Units.m(2.0)
+	assert_true(await bot.wait_until(is_near, 25.0), "it does not kill from afar")
+	assert_gt(burnt[0], 20.0)
+	assert_lt(burnt[0], 45.0)
+
+
 func test_a_wall_is_cover_from_a_spitter() -> void:
 	await open_yard()
 	place_player(Vector2(-40, 0))

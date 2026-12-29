@@ -13,6 +13,8 @@ var broken: int = 0
 var least_health: float = 1.0
 var least_transmitter: float = 1.0
 var trips: int = 0
+## Health lost to each kind of enemy, or to a kind of damage that nobody dealt.
+var losses: Dictionary[String, float] = {}
 
 ## Not while it prepares.
 var _is_on: bool = false
@@ -28,6 +30,7 @@ func _init(bot: Bot, system: SignalSystem) -> void:
 	_bot.interrupted = func() -> bool: return _is_over() or _target() != null
 	Events.combat.entity_died.connect(_on_died)
 	_system.broadcast.feed_tripped.connect(func() -> void: trips += 1)
+	HealthComponent.of(bot.player).damaged.connect(_on_hurt)
 	_transmitter().health.died.connect(func(_info: DamageInfo) -> void: broken += 1)
 
 
@@ -56,9 +59,21 @@ func run() -> bool:
 
 func report() -> String:
 	return (
-		"kills %d, broken %d, least health %.2f, least transmitter %.2f, trips %d, shells %d"
-		% [kills, broken, least_health, least_transmitter, trips, _shells()]
+		"kills %d, broken %d, least health %.2f, least transmitter %.2f, trips %d, shells %d, hurt by %s"
+		% [kills, broken, least_health, least_transmitter, trips, _shells(), _worst()]
 	)
+
+
+func _worst() -> String:
+	var parts: PackedStringArray = []
+	for cause: String in losses:
+		parts.append("%s %.0f" % [cause, losses[cause]])
+	return ", ".join(parts) if not parts.is_empty() else "nobody"
+
+
+func _on_hurt(info: DamageInfo) -> void:
+	var cause: String = String(info.meta.get(&"enemy", info.type)).trim_prefix("enemy.")
+	losses[cause] = (losses.get(cause, 0.0) as float) + info.amount
 
 
 func _act() -> void:
@@ -191,12 +206,14 @@ func _target() -> Node2D:
 
 func _is_over() -> bool:
 	var has_ended: bool = _is_on and not _system.is_siege()
-	return has_ended or HealthComponent.of(_bot.player).is_dead()
+	# After a death the player wakes elsewhere, and the mast is no longer loaded.
+	return has_ended or _transmitter() == null or HealthComponent.of(_bot.player).is_dead()
 
 
 func _note() -> void:
 	least_health = minf(least_health, _share(_bot.player))
-	least_transmitter = minf(least_transmitter, _share(_transmitter()))
+	if _transmitter() != null:
+		least_transmitter = minf(least_transmitter, _share(_transmitter()))
 
 
 func _share(node: Node) -> float:

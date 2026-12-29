@@ -20,6 +20,8 @@ var _timer: float = 0.0
 var _looking: bool = false
 ## A closed door it is beating on, or null.
 var _obstacle: Node2D = null
+## How long it has stood still in a chase without knowing where to go.
+var _seconds_lost: float = 0.0
 ## What bars the way to its prey and can be broken, or null. Unlike `_obstacle` it outlasts a blow.
 var _barrier: Node2D = null
 ## Out of the barrier, towards the side it stands on.
@@ -29,10 +31,23 @@ var _barrier_goal: Vector2 = Vector2.ZERO
 ## Whether it has started to walk since the chase began or went on.
 var _has_set_out: bool = false
 var _phase: AttackPhase = AttackPhase.WINDUP
+## How much longer hits can still hold up the blow under way.
+var _delay_left: float = 0.0
 
 
 func setup(infected: Infected) -> void:
 	body = infected
+
+
+## Whether the player runs into it. Not while it is in the air.
+func is_in_the_way() -> bool:
+	return true
+
+
+## Until the blow it is winding up lands, or INF when none is under way.
+func seconds_to_blow() -> float:
+	var winds_up: bool = body.state == Infected.State.ATTACK and _phase == AttackPhase.WINDUP
+	return _timer if winds_up else INF
 
 
 ## Speed of the chase in metres per second. Called often.
@@ -67,10 +82,12 @@ func enter(state: Infected.State) -> void:
 			_timer = _random(tuning.number("idle.pause_min_s"), tuning.number("idle.pause_max_s"))
 		Infected.State.CHASE:
 			_has_set_out = false
+			_seconds_lost = 0.0
 		Infected.State.ATTACK:
 			body.mover.stop()
 			_phase = AttackPhase.WINDUP
 			_timer = body.def.attack_windup_s
+			_delay_left = tuning.number("strike_delay_limit_s")
 			body.play(body.def.sound_attack)
 			Events.combat.attack_started.emit(body, body.def.id)
 		Infected.State.STAGGER, Infected.State.DEAD:
@@ -129,6 +146,15 @@ func stagger(seconds: float) -> void:
 	_timer = seconds
 
 
+## A hit during the wind-up puts the blow off for a moment, but not for ever.
+func delay_attack(seconds: float) -> void:
+	if _phase != AttackPhase.WINDUP:
+		return
+	var given: float = minf(seconds, _delay_left)
+	_delay_left -= given
+	_timer += given
+
+
 ## Back to the chase after an interruption, or to looking around when the prey is gone.
 func resume_hunt() -> void:
 	if body.perception.valid_target() != null and body.perception.awareness > 0.0:
@@ -185,6 +211,8 @@ func _think_investigate(delta: float) -> void:
 func _think_chase(delta: float) -> void:
 	var sense: InfectedPerception = body.perception
 	sense.look(delta)
+	if sense.sees_target:
+		_seconds_lost = 0.0
 	var target: Node2D = sense.valid_target()
 	if target == null:
 		sense.forget()
@@ -192,12 +220,16 @@ func _think_chase(delta: float) -> void:
 		return
 	if not sense.sees_target:
 		if _find_barrier():
+			_seconds_lost = 0.0
 			sense.awareness = maxf(sense.awareness, DOGGED)
 			_attack_barrier()
 			return
+		# One that waits behind others at a door is pushed about and may for a moment see no way
+		# on. It gives up only when that lasts.
+		_seconds_lost = 0.0 if body.mover.moving else _seconds_lost + delta
 		var searched: bool = (
 			_has_set_out
-			and not body.mover.moving
+			and _seconds_lost >= tuning.number("chase.give_up_s")
 			and sense.unseen_seconds > tuning.number("sense.track_seconds")
 		)
 		if searched or sense.unseen_seconds > body.def.memory_seconds:

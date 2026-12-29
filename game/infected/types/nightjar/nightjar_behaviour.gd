@@ -1,7 +1,8 @@
 class_name NightjarBehaviour
 extends InfectedBehaviour
 ## The apex hunter of the night. It climbs any wall, leaps between roofs and hunts in a pack
-## that circles its prey. Ultraviolet light is the one thing it does not face.
+## that circles its prey. Ultraviolet light is the one thing it does not face. Alone it does not
+## stand and trade blows: once hit it slips away into the dark and comes back from another side.
 
 var pack: NightjarPack = null
 
@@ -13,10 +14,25 @@ var _leap_length: float = 0.0
 var _has_settled: bool = false
 ## Circles until then instead of striking.
 var _strikes_after: float = 0.0
+var _was_hit: bool = false
+var _slips_until: float = -INF
+var _slip_to: Vector2 = Vector2.ZERO
+
+
+func setup(infected: Infected) -> void:
+	super(infected)
+	var health: HealthComponent = HealthComponent.of(body)
+	# Before the body's own, which turns the blow into stagger and broken limbs.
+	health.modifiers.push_front(_shrug_off)
+	health.damaged.connect(_on_hit)
 
 
 func is_leaping() -> bool:
 	return _leap_to != Vector2.INF
+
+
+func is_in_the_way() -> bool:
+	return not is_leaping()
 
 
 func enter(state: Infected.State) -> void:
@@ -46,6 +62,8 @@ func think(delta: float) -> void:
 	_check_light()
 	if pack.is_afraid():
 		_flee()
+	elif pack.prey() != null and _is_slipping(pack.prey()):
+		body.mover.go_to(_slip_to, body.def.param("slip_mps"))
 	elif pack.prey() != null:
 		if body.state != Infected.State.CHASE:
 			body.perception.alert_to(pack.prey())
@@ -53,6 +71,62 @@ func think(delta: float) -> void:
 		_hunt()
 	else:
 		super(delta)
+
+
+## Its hide turns a light blow, unless ultraviolet light has softened it. Nothing stops a leap at
+## the prey, and only a shove stops it from crouching for one or slipping away.
+func _shrug_off(info: DamageInfo) -> void:
+	if not info.meta.has(CombatDamage.META_MOVE):
+		return
+	var is_shove: bool = info.meta[CombatDamage.META_MOVE] == MeleeMoveset.SHOVE
+	if body.state == Infected.State.ATTACK and _phase != AttackPhase.RECOVER:
+		if _phase == AttackPhase.ACTIVE or not is_shove:
+			info.stagger = 0.0
+	if NightjarPack.now() < _slips_until and not is_shove:
+		info.stagger = 0.0
+	if _burns(body.global_position, LevelBody.level_of(body)):
+		return
+	var least: float = body.def.param("weak_blow_share")
+	var weight: float = inverse_lerp(
+		body.def.param("weak_blow"), body.def.param("strong_blow"), info.amount
+	)
+	info.amount *= lerpf(least, 1.0, clampf(weight, 0.0, 1.0))
+
+
+func _on_hit(info: DamageInfo) -> void:
+	_was_hit = _was_hit or (info.amount > 0.0 and info.meta.has(CombatDamage.META_MOVE))
+
+
+func _is_slipping(prey: Node2D) -> bool:
+	if _was_hit:
+		_was_hit = false
+		if pack.size() == 1:
+			var time: float = body.def.param("slip_seconds")
+			_slips_until = NightjarPack.now() + _random(time * 0.7, time * 1.3)
+			_strikes_after = 0.0
+			_slip_to = _darkest_side(prey.global_position)
+	return NightjarPack.now() < _slips_until
+
+
+## Of the places around the prey that it can run to, the one with the least light.
+func _darkest_side(around: Vector2) -> Vector2:
+	var level: Layers.Level = LevelBody.level_of(body)
+	var senses: SensesSystem = SensesSystem.current(body.get_tree())
+	var away: float = around.angle_to_point(body.global_position)
+	var best: Vector2 = body.global_position
+	var least: float = INF
+	for turn: float in [-1.4, -0.7, 0.0, 0.7, 1.4]:
+		var reach: float = Units.m(body.def.param("slip_m"))
+		var place: Vector2 = around + Vector2.from_angle(away + turn) * reach
+		if not SightQuery.is_clear(body, body.global_position, place, level):
+			continue
+		var light: float = senses.light_at(place, level).x if senses != null else 0.0
+		# A little chance, so that it does not return from the same side every time.
+		light += _random(0.0, 0.1)
+		if light < least:
+			least = light
+			best = place
+	return best
 
 
 ## Looks, and feels prey that is close on another level.
