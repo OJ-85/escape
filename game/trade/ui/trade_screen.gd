@@ -12,7 +12,7 @@ const STOCK_HEIGHT: float = 480.0
 ## Kept free around the panel.
 const EDGE: float = 24.0
 const DIM: float = 0.7
-const SOUND_DEAL: StringName = &"sfx.items.pickup"
+const SOUND_DEAL: StringName = &"sfx.trade.deal"
 
 var deal: TradeDeal = null
 

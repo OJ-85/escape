@@ -46,6 +46,8 @@ func _on_changed(value: float, _maximum: float) -> void:
 		_delay = _tuning.number("stamina.regen_delay_seconds")
 	_last = value
 	if value <= EMPTY:
+		if not exhausted:
+			Services.audio.play_ui(&"sfx.player.winded")
 		exhausted = true
 	elif value >= _tuning.number("stamina.recover_at"):
 		exhausted = false

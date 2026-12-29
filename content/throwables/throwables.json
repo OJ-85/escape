@@ -39,7 +39,7 @@
       "knockback_m": 0
     },
     "noise": "noise.weapons.petrol_bomb",
-    "sound": "sfx.world.bottle",
+    "sound": "sfx.weapon.petrol_bomb",
     "effect": "fx.scorch",
     "zone": {
       "seconds": 9,
@@ -93,7 +93,7 @@
     "range_m": 14,
     "picture": "icon.weapons.uv_flare",
     "noise": "noise.weapons.uv_flare",
-    "sound": "sfx.weapon.flare",
+    "sound": "sfx.weapon.uv_flare",
     "zone": {
       "seconds": 14,
       "radius_m": 3.5,

@@ -50,13 +50,17 @@ func switch() -> void:
 		Events.ui.toast_requested.emit(&"hideout.generator.empty", {})
 		return
 	power.switch(not power.is_on)
-	Services.audio.play_at(&"sfx.world.switch", global_position, LevelBody.level_of(self))
+	var sound: StringName = &"sfx.hideout.generator_start"
+	if not power.is_on:
+		sound = &"sfx.hideout.generator_stop"
+	Services.audio.play_at(sound, global_position, LevelBody.level_of(self))
 
 
 ## Pours in one can.
 func refuel(actor: Node) -> void:
 	if InventoryComponent.of(actor).spend(FUEL_ITEM, 1):
 		home().power.add_fuel(_tuning.number("generator.can_l"))
+		Services.audio.play_at(&"sfx.hideout.refuel", global_position, LevelBody.level_of(self))
 
 
 ## Only when a whole can fits, so that no fuel is wasted.

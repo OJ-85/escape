@@ -13,5 +13,9 @@ var reach_m: float = 25.0
 var bus: StringName = &"world"
 ## Play it by itself whenever this noise is emitted.
 var on_noise: StringName = &""
+## Play it by itself whenever this signal is sent, written `<domain>.<signal>`.
+var on_event: String = ""
+## Only when the values of the signal are these, by position: {"1": "done"}.
+var when: Dictionary = {}
 ## How far away it is still drawn as a ripple. 0 means never.
 var ripple_m: float = 0.0

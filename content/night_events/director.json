@@ -42,7 +42,7 @@
     "needs_home": true,
     "from_hour": 0,
     "to_hour": 4.5,
-    "params": {"enemies": {"enemy.brute": 1, "enemy.sprinter": 3}, "sound": "sfx.world.metal_groan"}
+    "params": {"enemies": {"enemy.brute": 1, "enemy.sprinter": 3}, "sound": "sfx.world.pound"}
   },
   {
     "id": "night_event.knock",
@@ -57,7 +57,7 @@
       "knocks": 6,
       "every_seconds": 7,
       "line_seconds": 4,
-      "sound": "sfx.world.locked",
+      "sound": "sfx.world.knock",
       "gifts": ["item.bandage", "item.first_aid_kit"],
       "enemies": ["enemy.sprinter", "enemy.sprinter", "enemy.husk"]
     }

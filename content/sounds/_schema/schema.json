@@ -20,6 +20,14 @@
       "type": "string",
       "description": "ID of a noise. The sound plays by itself whenever it is emitted."
     },
+    "on_event": {
+      "type": "string", "pattern": "^[a-z_]+\\.[a-z_]+$",
+      "description": "A signal, as domain.signal. The sound plays by itself whenever it is sent."
+    },
+    "when": {
+      "type": "object",
+      "description": "Only when the signal has these values, by position: {\"1\": \"done\"}. A list allows several."
+    },
     "ripple_m": {
       "type": "number", "minimum": 0,
       "description": "How far away it is still drawn as a ripple. 0 means never."

@@ -1,0 +1,20 @@
+[
+  {"id": "sfx.hideout.hammer", "variants": ["sfx.hideout.hammer_1", "sfx.hideout.hammer_2", "sfx.hideout.hammer_3"], "volume_db": -3, "reach_m": 32},
+  {"id": "sfx.hideout.board_hit", "variants": ["sfx.hideout.board_hit_1", "sfx.hideout.board_hit_2"], "volume_db": -3, "reach_m": 32, "ripple_m": 26},
+  {"id": "sfx.hideout.generator_start", "volume_db": -4, "reach_m": 30},
+  {"id": "sfx.hideout.generator_stop", "volume_db": -6, "reach_m": 25},
+  {"id": "sfx.hideout.refuel", "volume_db": -9, "reach_m": 12},
+  {"id": "sfx.hideout.claimed", "volume_db": -6, "bus": "ui", "on_event": "hideout.claimed"},
+  {"id": "sfx.trap.spikes", "volume_db": -2, "reach_m": 32, "ripple_m": 26},
+  {"id": "sfx.trap.jaws", "volume_db": -2, "reach_m": 32, "ripple_m": 26},
+  {"id": "sfx.trap.shock", "volume_db": -2, "reach_m": 32, "ripple_m": 26},
+  {"id": "sfx.trap.fire", "volume_db": -2, "reach_m": 32, "ripple_m": 26},
+  {"id": "sfx.trap.rearm", "volume_db": -9, "reach_m": 14},
+  {"id": "sfx.night.siege_start", "volume_db": -5, "bus": "ambience", "on_event": "hideout.siege_started"},
+  {"id": "sfx.night.siege_end", "volume_db": -7, "bus": "ambience", "on_event": "hideout.siege_ended"},
+  {"id": "sfx.night.power_on", "volume_db": -12, "bus": "ambience", "on_event": "hideout.power_changed", "when": {"1": "true"}},
+  {"id": "sfx.night.power_cut", "volume_db": -6, "bus": "ambience", "on_event": "director.power_cut"},
+  {"id": "sfx.night.wave", "volume_db": -7, "bus": "ambience", "on_event": "director.wave_released"},
+  {"id": "sfx.night.dusk", "volume_db": -9, "bus": "ambience", "on_event": "world.phase_changed", "when": {"1": "dusk"}},
+  {"id": "sfx.night.dawn", "volume_db": -9, "bus": "ambience", "on_event": "world.phase_changed", "when": {"1": "dawn"}}
+]

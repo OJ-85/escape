@@ -20,6 +20,10 @@
     "hearing_threshold": 0.05,
     "poise": 45,
     "stagger_seconds": 0.7,
+    "sound_notice": "sfx.humans.scavenger_notice",
+    "sound_attack": "sfx.humans.scavenger_attack",
+    "sound_hurt": "sfx.humans.scavenger_hurt",
+    "sound_death": "sfx.humans.scavenger_death",
     "sound_step": "sfx.humans.step",
     "step_m": 0.8,
     "params": {
@@ -60,6 +64,10 @@
     "hearing_threshold": 0.05,
     "poise": 40,
     "stagger_seconds": 0.8,
+    "sound_notice": "sfx.humans.scavenger_notice",
+    "sound_attack": "sfx.humans.scavenger_attack",
+    "sound_hurt": "sfx.humans.scavenger_hurt",
+    "sound_death": "sfx.humans.scavenger_death",
     "sound_step": "sfx.humans.step",
     "step_m": 0.8,
     "params": {

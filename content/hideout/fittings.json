@@ -22,7 +22,7 @@
     "uses": 10,
     "rearm_item": "item.scrap",
     "rearm_count": 2,
-    "sound": "sfx.combat.hit_blade"
+    "sound": "sfx.trap.spikes"
   },
   {
     "id": "fitting.trap_jaws",
@@ -38,7 +38,7 @@
     "uses": 1,
     "rearm_item": "item.scrap",
     "rearm_count": 1,
-    "sound": "sfx.world.metal_groan"
+    "sound": "sfx.trap.jaws"
   },
   {
     "id": "fitting.trap_shock",
@@ -52,7 +52,7 @@
     "stagger_s": 1.2,
     "cooldown_s": 2.5,
     "load_w": 300,
-    "sound": "sfx.combat.hit_shock",
+    "sound": "sfx.trap.shock",
     "effect": "fx.sparks"
   },
   {
@@ -70,7 +70,7 @@
     "uses": 1,
     "rearm_item": "item.chemicals",
     "rearm_count": 1,
-    "sound": "sfx.combat.hit_fire",
+    "sound": "sfx.trap.fire",
     "effect": "fx.scorch"
   }
 ]

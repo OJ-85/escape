@@ -1,11 +1,11 @@
 [
-  {"id": "sfx.traversal.vault", "variants": ["sfx.player.dodge", "sfx.combat.swing_2"], "volume_db": -10, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.vault"},
-  {"id": "sfx.traversal.slide", "variants": ["sfx.player.dodge", "sfx.combat.swing_2"], "volume_db": -9, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.slide"},
-  {"id": "sfx.traversal.roll", "variants": ["sfx.player.dodge", "sfx.combat.swing_2"], "volume_db": -9, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.roll"},
-  {"id": "sfx.traversal.climb", "variants": ["sfx.player.step_1", "sfx.player.step_2", "sfx.player.step_3", "sfx.player.step_4"], "volume_db": -12, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.climb"},
-  {"id": "sfx.traversal.mantle", "variants": ["sfx.player.run_1", "sfx.player.run_2", "sfx.player.run_3", "sfx.player.run_4"], "volume_db": -9, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.mantle"},
-  {"id": "sfx.traversal.jump", "variants": ["sfx.player.run_1", "sfx.player.run_2", "sfx.player.run_3", "sfx.player.run_4"], "volume_db": -6, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.jump"},
+  {"id": "sfx.traversal.vault", "variants": ["sfx.traversal.vault_1", "sfx.traversal.vault_2"], "volume_db": -10, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.vault"},
+  {"id": "sfx.traversal.slide", "variants": ["sfx.traversal.slide_1", "sfx.traversal.slide_2"], "volume_db": -9, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.slide"},
+  {"id": "sfx.traversal.roll", "variants": ["sfx.traversal.roll_1", "sfx.traversal.roll_2"], "volume_db": -9, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.roll"},
+  {"id": "sfx.traversal.climb", "variants": ["sfx.traversal.climb_1", "sfx.traversal.climb_2", "sfx.traversal.climb_3"], "volume_db": -12, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.climb"},
+  {"id": "sfx.traversal.mantle", "variants": ["sfx.traversal.mantle_1", "sfx.traversal.mantle_2"], "volume_db": -9, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.mantle"},
+  {"id": "sfx.traversal.jump", "variants": ["sfx.traversal.jump_1", "sfx.traversal.jump_2"], "volume_db": -6, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.jump"},
   {"id": "sfx.traversal.zipline", "variants": ["sfx.player.run_1", "sfx.player.run_2", "sfx.player.run_3", "sfx.player.run_4"], "volume_db": -6, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.zipline"},
-  {"id": "sfx.traversal.drop", "variants": ["sfx.player.run_1", "sfx.player.run_2", "sfx.player.run_3", "sfx.player.run_4"], "volume_db": -3, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.drop"},
-  {"id": "sfx.traversal.grapple", "variants": ["sfx.combat.swing_1", "sfx.combat.swing_2"], "volume_db": -8, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.grapple"}
+  {"id": "sfx.traversal.drop", "variants": ["sfx.traversal.drop_1", "sfx.traversal.drop_2"], "volume_db": -3, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.drop"},
+  {"id": "sfx.traversal.grapple", "variants": ["sfx.traversal.grapple_1", "sfx.traversal.grapple_2"], "volume_db": -8, "pitch_spread": 0.1, "reach_m": 16, "on_noise": "noise.traversal.grapple"}
 ]

@@ -235,7 +235,9 @@ func _click(toast: StringName) -> void:
 
 func _start_reload(for_seconds: float) -> void:
 	_reload_left = for_seconds
-	Services.audio.play_at(&"sfx.weapon.reload", global_position, LevelBody.level_of(self))
+	var own: String = "sfx.weapon.reload_%s" % String(weapon.def.id).get_slice(".", 1)
+	var sound: StringName = StringName(own) if Assets.has(StringName(own)) else &"sfx.weapon.reload"
+	Services.audio.play_at(sound, global_position, LevelBody.level_of(self))
 	changed.emit()
 
 

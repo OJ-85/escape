@@ -7,7 +7,10 @@
 | File | Holds |
 | --- | --- |
 | `synth.py` | oscillators, filters, envelopes, reverb |
-| `sounds.py` | one recipe for each sound effect. The key is the asset ID without `sfx.` |
+| `sounds.py`, `sounds_infected.py`, `sounds_dens.py` | the first recipes, and shared ones such as `hit`, `step` and `voice`. The key is the asset ID without `sfx.` |
+| `sounds_people.py` | more takes of the infected, the Nightjar, the Drift, human voices, machines |
+| `sounds_actions.py` | steps by ground, climbing, reloading, looting, crafting, building, traps |
+| `sounds_places.py` | far away sounds, the night, the story, the radio, the player's body |
 | `music.py` | the music suites. A suite has the layers `explore`, `tension`, `chase` and `siege`, all of the same length. |
 
 Each sound is seeded by its own ID, so changing one recipe leaves the other files as they are.
@@ -29,9 +32,22 @@ A sound works without a definition. To set how it is played, add it to `content/
 | `reach_m` | where the player stops hearing it | 25 |
 | `bus` | `world`, or `ambience`, `ui` or `voice`, which skip walls and echoes | `world` |
 | `on_noise` | a noise ID. The sound plays by itself whenever that noise is emitted. | none |
+| `on_event`, `when` | a signal, as `domain.signal`. The sound plays by itself whenever it is sent, or only for some values of it. | none |
 | `ripple_m` | how far away it is drawn as a ripple | 0, never |
 
 **You may not need to call anything.** `AudioCues` already plays sounds for footsteps, dodging, doors and breaking glass (through `on_noise`), for the core item events, for the player being hurt and dying, and for toasts. If your feature emits a noise and has one matching sound, set `on_noise` and do not call `play_at` as well.
+
+**Sounds for signals** need no code either. This one plays when a quest is completed, because the second value of `Events.progress.quest_changed` is the new state:
+
+```json
+{"id": "sfx.progress.quest_done", "bus": "ui", "on_event": "progress.quest_changed", "when": {"1": "completed"}}
+```
+
+`when` counts the values from 0, and a list allows several. With the bus `world` the sound comes from the first value that is a `Node2D`, or else from the player. On any other bus it has no place.
+
+**Steps** depend on the ground. `surfaces` in the tuning file lists tile names by surface, and `sfx.step.<surface>` and `sfx.step.<surface>_run` play instead of the plain steps. Add new floor tiles there.
+
+**Other voices.** People and infected take `sound_notice`, `sound_attack`, `sound_hurt`, `sound_death` and `sound_step` from their definition. A machine has a loop in its param `hum`. A weapon reloads with `sfx.weapon.reload_<weapon>` when there is one. `cues.used` names the sounds of single items.
 
 **Loops** go on until you call `stop`, their node is freed or the world closes. Keep the voice that `play_on` returns.
 
@@ -68,7 +84,9 @@ What infected hear is separate and ignores walls. That comes from the radius in 
 
 It sets the layers four times a second, so a feature that wants other music has to change `AudioWorld` or its tuning. For now it always asks for the suite `music.millrace`.
 
-Beds for wind, night, interiors and sewers follow the clock and the reverb zones. A `room` on a map makes a reverb zone. Rain is not wired to the weather yet: `(Services.audio as AudioSystem).ambience.set_bed(&"sfx.ambience.rain", 0.5)`.
+Beds for wind, dawn, day, night, rain, interiors, sewers and dens follow the clock, the weather in `LightingSystem`, the reverb zones and `DenSystem`. A `room` on a map makes a reverb zone. The player's heart is heard below the share of health in `cues.heart_below`.
+
+`AudioCalls` plays a single far sound now and then, such as dogs, shots or a helicopter. `calls` in the tuning file sets how often, and which ones by phase of the day. They mean nothing in play and make no ripple.
 
 ## A crash in the engine, and how to avoid it
 

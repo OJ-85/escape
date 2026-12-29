@@ -13,7 +13,37 @@
     "db_per_second": 40
   },
   "cues": {
-    "hurt_minimum": 3
+    "hurt_minimum": 3,
+    "heart_below": 0.3,
+    "used": {"item.water_bottle": "sfx.items.drink", "item.energy_drink": "sfx.items.drink"}
+  },
+  "surfaces": {
+    "wood": ["floor_wood", "floor_gym", "wall_wood"],
+    "gravel": ["gravel", "ballast", "roof"],
+    "grass": ["grass", "growth", "forest", "dirt", "floor_carpet", "floor_carpet_green"],
+    "metal": ["floor_grate", "roof_metal"],
+    "tile": ["floor_lino", "floor_school", "floor_clinic"],
+    "wet": ["mud", "tunnel"]
+  },
+  "calls": {
+    "from_seconds": 40,
+    "to_seconds": 130,
+    "distance_m": 45,
+    "by_phase": {
+      "dawn": {"sfx.world.distant_crows": 3, "sfx.world.distant_bell": 1, "sfx.world.distant_train": 1},
+      "day": {
+        "sfx.world.distant_crows": 4, "sfx.world.distant_shots": 2, "sfx.world.distant_helicopter": 2,
+        "sfx.world.distant_dog": 1, "sfx.world.distant_siren": 1, "sfx.world.distant_metal": 1
+      },
+      "dusk": {
+        "sfx.world.distant_dog": 3, "sfx.world.distant_shots": 2, "sfx.world.distant_metal": 2,
+        "sfx.world.distant_siren": 1, "sfx.world.distant_bell": 1
+      },
+      "night": {
+        "sfx.world.distant_owl": 3, "sfx.world.distant_scream": 2, "sfx.world.distant_dog": 2,
+        "sfx.world.distant_metal": 2, "sfx.world.distant_shots": 1, "sfx.world.creak": 1
+      }
+    }
   },
   "ambience": {
     "fade_seconds": 2.5,

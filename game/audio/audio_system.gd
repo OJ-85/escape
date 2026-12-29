@@ -110,6 +110,7 @@ func play_ui(id: StringName) -> void:
 	var player: AudioStreamPlayer = _ui_players[_next_ui]
 	_next_ui = (_next_ui + 1) % _ui_players.size()
 	player.stream = stream
+	player.bus = DIRECT_BUSES.get(def.bus, &"Ui")
 	player.volume_db = def.volume_db  # unlocked: the old sound is gone
 	player.pitch_scale = _pitch(def)
 	player.play()
