@@ -1,6 +1,6 @@
 # Millrace
 
-The first region: a small mill town of 6 by 6 blocks. New game opens it. A run starts in the line depot in the west, and the way on to Brennock is the river bridge in the east. Every seed deals the town anew.
+The first region: a small mill town between a creek and the river: a main street, loops of houses with cul-de-sacs, a railway in the south and woods all around. New game opens it. A run starts in the line depot, and the way on to Brennock is the river bridge in the east. Every seed deals the town anew.
 
 ![One dealing of the town](millrace/region.jpg)
 
@@ -30,7 +30,7 @@ Ordinary containers use the `loot.common` tables. `content/loot/millrace/` holds
 
 ## Add a place
 
-1. Draw `content/locations/millrace/<place>.map`. It must fit one block of 42 cells, or two with the road between them.
+1. Draw `content/locations/millrace/<place>.map`. Up to 40 by 40 cells it finds room anywhere along a road. A larger one should get a spot in the ground plans.
 2. Run `python3 tools/mapc/mapc.py content/locations/millrace/<place>.map` and `make import`.
 3. Add its name to `content/text/millrace.csv` and its ID to the pool in the region file.
 4. Run `make unit FEATURE=millrace` and `make scenario FEATURE=millrace`. The first deals 200 seeds, the second walks from the start to the bridge and up and down every ladder, pipe and stair.

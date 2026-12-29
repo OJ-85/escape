@@ -31,7 +31,7 @@ def read_locations() -> dict[str, Blueprint]:
 def read_regions() -> dict[str, dict]:
     found = {}
     for path in sorted((ROOT / "content/regions").rglob("*.json")):
-        if path.parent.name != "_schema":
+        if path.parent.name != "_schema" and "_plans" not in path.parts:
             data = json.loads(path.read_text(encoding="utf-8"))
             for region in data if isinstance(data, list) else [data]:
                 found[region["id"]] = region
@@ -65,11 +65,21 @@ def check_roof_ports(region: dict, locations: dict[str, Blueprint]) -> list[str]
     return problems
 
 
+def places_of(region: dict) -> tuple[list[str], list[str]]:
+    """The places that are always there, and those that a run may have."""
+    fixed = [entry["location"] for entry in region["landmarks"] + region.get("crossings", [])]
+    drawn = region.get("drawn", {})
+    chosen = region["sites"]["pool"] + drawn.get("scenes", {}).get("pool", [])
+    for condition in drawn.get("conditions", []):
+        chosen = chosen + condition.get("scenes", [])
+    return fixed, chosen
+
+
 def check_places(region: dict, locations: dict[str, Blueprint], used: dict[str, str]) -> list[str]:
     problems = []
-    fixed = [entry["location"] for entry in region["landmarks"] + region.get("crossings", [])]
+    fixed, chosen = places_of(region)
     pool = region["sites"]["pool"]
-    for place in fixed + pool:
+    for place in fixed + chosen:
         if place not in locations:
             problems.append(f"{place} does not exist")
             continue
@@ -93,8 +103,12 @@ def check_places(region: dict, locations: dict[str, Blueprint], used: dict[str, 
         across, down = blocks_for(region, locations[place])
         taken += across * down
     room = region["blocks"][0] * region["blocks"][1]
-    if taken + region["sites"]["min"] > room:
+    # On a drawn ground plan places do not take whole blocks.
+    if taken + region["sites"]["min"] > room and "drawn" not in region:
         problems.append(f"{taken} blocks of landmarks and the fewest sites do not fit in {room}")
+    scenes = region.get("drawn", {}).get("scenes")
+    if scenes and not scenes["min"] <= scenes["max"] <= len(scenes["pool"]):
+        problems.append("scenes.min and max do not fit the size of the pool")
     known = set(fixed) | set(pool)
     for entry in region["landmarks"]:
         for rule in entry.get("apart", []) + entry.get("near", []):

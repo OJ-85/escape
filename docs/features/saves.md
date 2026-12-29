@@ -9,7 +9,7 @@ A run lives in one of three slots, `SaveFiles.RUN_SLOTS`. Each slot can hold sev
 | ID | Kind | Written |
 | --- | --- | --- |
 | `slot_1` | manual | when the player sleeps |
-| `slot_1.auto` | autosave | at dawn and dusk, and when leaving to the menu or quitting |
+| `slot_1.auto` | autosave | every few minutes, after a success, at dawn and dusk, and when leaving to the menu or quitting |
 | `slot_1.keep_0008` | keepsake | every seventh day, and never overwritten by a later day |
 
 [flow.md](flow.md) decides when. `Services.save as SaveFiles` offers:
@@ -20,6 +20,7 @@ A run lives in one of three slots, `SaveFiles.RUN_SLOTS`. Each slot can hold sev
 | `latest()` | what "continue" opens, or null |
 | `problem_with(id)` | why a save cannot be loaded: missing, damaged or from a newer game |
 | `delete_run(slot)` | |
+| `save_over_frames(id)` | like `save_game`, spread over three frames so that play does not stop; `ERR_SKIP` when something newer happened meanwhile |
 | `recovered` signal | an older copy was loaded because the newest was damaged |
 
 ## Files
@@ -40,6 +41,8 @@ Prefer `state.get("new_field", default)` in `load_state`. When that is not enoug
 2. Register it in `content/extensions/save_migrations/<feature>.json` with an ID that will never change, such as `quests.split_stages`.
 
 Every save lists the migrations it already has. On loading, the missing ones run in `order`. There is no shared version number to collide over. A save that lists an unknown migration comes from a newer game and is refused, not damaged.
+
+`tests/scenario/saves/test_old_save.gd` opens a real run that an older version saved. When it fails, saves that people have would break: add a migration, never renew the fixture. A service that gets a new section also needs a line in `game/saves/save_blank_sections.gd`, or an older save inherits what the service knows from the run before.
 
 ## Loading order
 

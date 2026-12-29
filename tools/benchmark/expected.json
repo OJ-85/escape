@@ -1,0 +1,146 @@
+{
+  "speed_ms": {
+    "brennock, every place": 2.81,
+    "buffer, every place": 2.66,
+    "coldwater, every place": 2.93,
+    "millrace, every place": 4.11,
+    "stacks, every place": 2.75,
+    "brennock, walk by day": 2.98,
+    "brennock, walk in a wet night": 2.98,
+    "buffer, walk by day": 2.98,
+    "buffer, walk in a wet night": 2.98,
+    "coldwater, walk by day": 2.98,
+    "coldwater, walk in a wet night": 2.98,
+    "crowd of 0": 2.98,
+    "crowd of 150": 2.98,
+    "crowd of 30": 2.98,
+    "crowd of 60": 2.98,
+    "crowd of 90": 2.98,
+    "millrace, walk by day": 2.98,
+    "millrace, walk in a wet night": 2.98,
+    "stacks, walk by day": 2.98,
+    "stacks, walk in a wet night": 2.98
+  },
+  "parts": {
+    "brennock, every place": {
+      "draw_calls": 358.0
+    },
+    "buffer, every place": {
+      "draw_calls": 305.0
+    },
+    "coldwater, every place": {
+      "draw_calls": 402.0
+    },
+    "millrace, every place": {
+      "draw_calls": 406.0
+    },
+    "stacks, every place": {
+      "draw_calls": 438.0
+    },
+    "brennock, walk by day": {
+      "middle_ms": 4.79,
+      "slowest_1_ms": 10.68,
+      "long_frames": 0.0,
+      "memory_mb": 299.9,
+      "nodes": 3252.0
+    },
+    "brennock, walk in a wet night": {
+      "middle_ms": 4.62,
+      "slowest_1_ms": 11.56,
+      "long_frames": 0.0,
+      "memory_mb": 300.7,
+      "nodes": 3305.0
+    },
+    "buffer, walk by day": {
+      "middle_ms": 3.01,
+      "slowest_1_ms": 8.88,
+      "long_frames": 1.0,
+      "memory_mb": 256.1,
+      "nodes": 1409.0
+    },
+    "buffer, walk in a wet night": {
+      "middle_ms": 3.89,
+      "slowest_1_ms": 9.6,
+      "long_frames": 0.0,
+      "memory_mb": 256.5,
+      "nodes": 1552.0
+    },
+    "coldwater, walk by day": {
+      "middle_ms": 3.79,
+      "slowest_1_ms": 8.58,
+      "long_frames": 0.0,
+      "memory_mb": 301.7,
+      "nodes": 1493.0
+    },
+    "coldwater, walk in a wet night": {
+      "middle_ms": 3.76,
+      "slowest_1_ms": 8.53,
+      "long_frames": 0.0,
+      "memory_mb": 302.3,
+      "nodes": 1572.0
+    },
+    "crowd of 0": {
+      "middle_ms": 2.74,
+      "slowest_1_ms": 7.4,
+      "long_frames": 0.0,
+      "memory_mb": 335.7,
+      "nodes": 1288.0
+    },
+    "crowd of 150": {
+      "middle_ms": 16.98,
+      "slowest_1_ms": 28.15,
+      "long_frames": 119.0,
+      "memory_mb": 351.6,
+      "nodes": 5557.0
+    },
+    "crowd of 30": {
+      "middle_ms": 4.76,
+      "slowest_1_ms": 10.93,
+      "long_frames": 0.0,
+      "memory_mb": 338.7,
+      "nodes": 2130.0
+    },
+    "crowd of 60": {
+      "middle_ms": 6.8,
+      "slowest_1_ms": 12.51,
+      "long_frames": 0.0,
+      "memory_mb": 341.6,
+      "nodes": 2994.0
+    },
+    "crowd of 90": {
+      "middle_ms": 9.91,
+      "slowest_1_ms": 18.78,
+      "long_frames": 2.0,
+      "memory_mb": 344.7,
+      "nodes": 3884.0
+    },
+    "millrace, walk by day": {
+      "middle_ms": 3.87,
+      "slowest_1_ms": 9.61,
+      "long_frames": 0.0,
+      "memory_mb": 305.3,
+      "nodes": 2393.0
+    },
+    "millrace, walk in a wet night": {
+      "middle_ms": 3.65,
+      "slowest_1_ms": 8.66,
+      "long_frames": 0.0,
+      "memory_mb": 305.8,
+      "nodes": 2423.0
+    },
+    "stacks, walk by day": {
+      "middle_ms": 3.38,
+      "slowest_1_ms": 7.89,
+      "long_frames": 0.0,
+      "memory_mb": 322.3,
+      "nodes": 1555.0
+    },
+    "stacks, walk in a wet night": {
+      "middle_ms": 3.74,
+      "slowest_1_ms": 8.25,
+      "long_frames": 0.0,
+      "memory_mb": 322.4,
+      "nodes": 1583.0
+    }
+  }
+}
