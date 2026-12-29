@@ -159,6 +159,12 @@ func fill_bag(id: StringName) -> void:
 	refresh()
 
 
+## Takes this many of one requirement out of the bag for good, such as what sank with a boat.
+func lose(id: StringName, need: StringName, count: int) -> void:
+	_set_packed(id, need, maxi((_packed.get(id, {}).get(need, 0) as int) - count, 0))
+	refresh()
+
+
 func has_packed(id: StringName) -> bool:
 	return not (_packed.get(id, {}) as Dictionary).is_empty()
 

@@ -6,6 +6,7 @@ extends Node
 const GROUP: StringName = &"river_run"
 const SECTION: StringName = &"river_run"
 const SOURCE: StringName = &"river"
+const ROUTE: StringName = &"route.river"
 const DOCK_REGION: StringName = &"region.stacks"
 const BLACKOUT: StringName = &"river.blackout"
 ## Remembered for the endings: what the night of the escape was like.
@@ -33,6 +34,7 @@ var course: RiverCourse = null
 var boat: Boat = null
 var is_storm: bool = false
 var is_blackout: bool = false
+var alarm: RiverAlarm = null
 
 ## Where the player goes when the trip is over.
 var _shore: Vector2 = Vector2.ZERO
@@ -42,6 +44,10 @@ var _holds_weather: bool = false
 var _resuming: StringName = &""
 var _time: float = 0.0
 var _until_look: float = 0.0
+var _is_strewn: bool = false
+## Craft that put out because of the noise, and the seconds until the next may.
+var _launched: int = 0
+var _until_launch: float = 0.0
 var _fade: ColorRect = null
 var _dark: float = 0.0
 var _tuning: TuningTable = Content.tuning(&"river")
@@ -78,8 +84,8 @@ func start(new_course: StringName, shore: Vector2 = Vector2.INF) -> void:
 	course_name = new_course
 	_is_ending = false
 	_time = 0.0
-	is_blackout = _has_flag(BLACKOUT) and not _is_harmless()
-	is_storm = RiverStorms.is_storm(GameClock.day()) and not _is_harmless()
+	is_blackout = _has_flag(BLACKOUT) and not is_harmless()
+	is_storm = RiverStorms.is_storm(GameClock.day()) and not is_harmless()
 	course = RiverCourse.new()
 	add_child(course)
 	var at: Array[float] = _tuning.numbers("place_m")
@@ -90,7 +96,11 @@ func start(new_course: StringName, shore: Vector2 = Vector2.INF) -> void:
 			MilitarySystem.current(get_tree()).cut(map.location_id)
 	_launch_boat(player)
 	WorldStreamer.current(get_tree()).load_now(boat.global_position)
-	course.launch(is_blackout)
+	alarm = RiverAlarm.new(_tuning.table("alarm"))
+	_is_strewn = is_harmless()
+	_launched = 0
+	_until_launch = 0.0
+	course.launch(is_blackout, StringName(str(GameClock.day())))
 	_set_surroundings(true)
 	_fade.color.a = 1.0
 	_dark = 0.0
@@ -116,6 +126,8 @@ func finish(result: StringName) -> void:
 		WorldStreamer.current(get_tree()).load_now(_shore)
 	if result == RiverEvents.WRECKED:
 		_wash_ashore(player)
+	if ended == &"night" and result != RiverEvents.FINISHED:
+		_lose_fuel()
 	if ended == &"night" and result == RiverEvents.FINISHED:
 		_set_flag(RAN_STORM, is_storm)
 		_set_flag(RAN_DARK, is_blackout)
@@ -154,7 +166,12 @@ func _physics_process(delta: float) -> void:
 		finish(RiverEvents.LEFT)
 		return
 	_time += delta
+	if not _is_strewn:
+		_is_strewn = true
+		var count: int = _tuning.integer("flotsam.storm" if is_storm else "flotsam.calm")
+		course.strew(count, _tuning.table("flotsam"))
 	_move_water()
+	_listen(delta)
 	_keep_puddles_off()
 	_until_look -= delta
 	if _until_look <= 0.0:
@@ -167,7 +184,7 @@ func _physics_process(delta: float) -> void:
 ## The river runs to the right. A storm also throws the boat about.
 func _move_water() -> void:
 	var flow: Vector2 = Vector2(Units.m(_tuning.number("current_mps")), 0.0)
-	if _is_harmless():
+	if is_harmless():
 		flow = Vector2.ZERO
 	if is_storm:
 		var turn: float = TAU * _time / _tuning.number("storm.wave_seconds")
@@ -177,6 +194,28 @@ func _move_water() -> void:
 	for unit: RiverPatrol in course.craft:
 		# They hold their round against the river, but not against the waves.
 		unit.current = flow - Vector2(Units.m(_tuning.number("current_mps")), 0.0)
+	for thing: Flotsam in course.flotsam:
+		thing.current = flow
+
+
+## The shore hears an engine at full ahead long before it sees the boat.
+func _listen(delta: float) -> void:
+	if is_harmless():
+		return
+	var was_raised: bool = alarm.is_raised
+	alarm.step(boat.motor.gear, boat.noise_scale, delta)
+	_until_launch -= delta
+	if alarm.is_raised and _until_launch <= 0.0 and _launched < _tuning.integer("alarm.craft"):
+		_until_launch = _tuning.number("alarm.craft_seconds")
+		_launched += 1
+		course.launch_ahead(boat.global_position, _tuning.number("alarm.craft_ahead_m"))
+	if alarm.is_raised != was_raised:
+		var line: StringName = &"river.line.heard" if alarm.is_raised else &"river.line.lost_us"
+		_say(line)
+
+
+func _say(line: StringName) -> void:
+	Events.ui.subtitle_requested.emit(&"main.kowal.name", line, _tuning.number("line_seconds"))
 
 
 func _look_after() -> void:
@@ -185,32 +224,35 @@ func _look_after() -> void:
 		unit.provoke()
 		var machine: HumanMachine = unit as HumanMachine
 		hunted = hunted or (machine != null and machine.alert == HumanMachine.Alert.CERTAIN)
-	if not _is_harmless():
+	if alarm.is_raised:
+		hunted = true
+		course.call_craft(boat.global_position, boat.velocity, _tuning.number("alarm.call_m"))
+	if not is_harmless():
 		var layers: Dictionary[StringName, float] = {&"tension": 1.0}
 		if hunted:
 			layers[&"chase"] = 1.0
 		_hold_music(layers)
 	var line: StringName = course.line_at(boat.global_position)
 	if line != &"":
-		var seconds: float = _tuning.number("line_seconds")
-		Events.ui.subtitle_requested.emit(&"main.kowal.name", line, seconds)
+		_say(line)
 
 
 func _launch_boat(player: PlayerController) -> void:
 	boat = (load(Boat.SCENE) as PackedScene).instantiate() as Boat
 	WorldRoot.current(get_tree()).spawn(boat, course.start(), Layers.Level.STREET)
-	if _is_harmless():
+	if is_harmless():
 		boat.health.modifiers.append(func(info: DamageInfo) -> void: info.amount = 0.0)
 	elif _somebody_can(&"repair"):
 		boat.health.max_health *= _tuning.number("hull_with_repair")
 		boat.health.health = boat.health.max_health
 	if is_storm:
 		boat.noise_scale = _tuning.number("storm.noise_scale")
+	boat.bumped.connect(_on_bumped)
 	boat.wrecked.connect(finish.bind(RiverEvents.WRECKED))
 	player.place(boat.global_position, Layers.Level.STREET)
 	boat.board(player)
 	boat.look.seat(&"npc.main.kowal", Vector2(-1.9, 0.0))
-	if not _is_harmless():
+	if not is_harmless():
 		_seat_companions()
 	# Whoever stands in a boat is drawn over it.
 	player.get_parent().move_child(player, -1)
@@ -297,7 +339,21 @@ func _wash_ashore(player: PlayerController) -> void:
 	var health: HealthComponent = HealthComponent.of(player)
 	health.health = minf(health.health, health.max_health * _tuning.number("ashore.health_share"))
 	GameClock.advance(_tuning.number("ashore.hours") * 60.0)
-	Events.ui.toast_requested.emit(&"river.toast.wrecked", {})
+	Events.ui.toast_requested.emit(
+		&"river.toast.wrecked", {"count": _tuning.integer("ashore.fuel_lost")}
+	)
+
+
+func _on_bumped(_speed_mps: float) -> void:
+	if not is_harmless():
+		alarm.bump(boat.noise_scale)
+
+
+## The cans go down with the boat. Some of them float.
+func _lose_fuel() -> void:
+	var escape: EscapeSystem = EscapeSystem.current(get_tree())
+	if escape != null:
+		escape.lose(ROUTE, &"fuel", _tuning.integer("ashore.fuel_lost"))
 
 
 func _somebody_can(skill: StringName) -> bool:
@@ -309,7 +365,7 @@ func _somebody_can(skill: StringName) -> bool:
 	)
 
 
-func _is_harmless() -> bool:
+func is_harmless() -> bool:
 	return _tuning.table("courses.%s" % course_name)["harmless"] as bool
 
 

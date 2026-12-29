@@ -112,6 +112,9 @@ func _hit(before: Vector2) -> void:
 	var normal: Vector2 = get_last_slide_collision().get_normal()
 	var speed_mps: float = Units.to_metres(maxf(-before.dot(normal), 0.0))
 	motor.stop_against(normal)
+	var flotsam: Flotsam = get_last_slide_collision().get_collider() as Flotsam
+	if flotsam != null:
+		flotsam.shove(before, global_position)
 	if _until_bump > 0.0 or speed_mps < tuning.number("bump.from_mps"):
 		return
 	_until_bump = tuning.number("bump.rest_seconds")
