@@ -26,7 +26,7 @@ r prop asset=sprite.world.bed physics=low
 s spawn enemy=enemy.husk state=idle
 t light colour=#ffd9a0 radius_m=6
 u spawn enemy=enemy.husk state=dormant
-v marker id=coldwater.beekeeper.hives
+v marker id=coldwater.beekeeper.hives use=coldwater.use.hives hold=3
 w prop asset=sprite.world.sofa physics=low
 x prop asset=sprite.world.table_kitchen physics=low
 y container kind=shelf loot=loot.coldwater.beekeeper
