@@ -82,6 +82,10 @@ func night_home_radius_m() -> float:
 	return Units.to_metres(area.world_rect().size.length() / 2.0)
 
 
+func night_home_rect() -> Rect2:
+	return area.world_rect()
+
+
 ## What the infected should break next. One goal at a time once they are inside.
 func night_entrances() -> Array[Node2D]:
 	var outer: Array[Node2D] = []
@@ -96,27 +100,6 @@ func night_entrances() -> Array[Node2D]:
 	if way_in == null or target == null or not target.is_wanted():
 		return outer
 	return [_next_on_the_way(way_in.global_position, target)]
-
-
-## The infected walk as if doors were open. The director only lets them beat on the goal that it
-## gave them, so without this, they would crowd at the next shut door on their way for good.
-func beat_on_doors(attackers: Array[Infected]) -> void:
-	var reach: float = Units.m(Content.tuning(&"director").number("orders.breach_reach_m"))
-	var shut: Array[Node2D] = []
-	for door: MapDoor in doors():
-		var bar: Node2D = _bar_of(door)
-		if NightSiege.strength_of(bar) > 0.0:
-			shut.append(bar)
-	for infected: Infected in attackers:
-		if not infected.state in [Infected.State.IDLE, Infected.State.INVESTIGATE]:
-			continue
-		if LevelBody.level_of(infected) != area.level:
-			continue
-		for bar: Node2D in shut:
-			if infected.global_position.distance_to(bar.global_position) <= reach:
-				infected.perception.alert_to(bar)
-				infected.set_state(Infected.State.CHASE)
-				break
 
 
 ## The first closed door between a way in and the transmitter, or the transmitter.

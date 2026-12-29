@@ -32,6 +32,10 @@
     "look_s": 4,
     "spread_m": 0.8
   },
+  "chase": {
+    "patience_s": 35,
+    "barrier_search_m": 14
+  },
   "move": {
     "arrive_m": 0.4,
     "home_arrive_m": 0.8,

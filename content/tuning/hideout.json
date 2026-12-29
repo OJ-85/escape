@@ -34,7 +34,8 @@
   },
   "lamp": {
     "radius_m": 5,
-    "brightness": 0.9
+    "brightness": 0.9,
+    "mend_scrap": 2
   },
   "uv": {
     "tick_seconds": 0.5,
@@ -50,6 +51,7 @@
     "rearm_seconds": 1.0
   },
   "sleep": {
+    "at_night": 1,
     "hold_seconds": 1.0,
     "morning_hour": 7,
     "evening_hour": 21,

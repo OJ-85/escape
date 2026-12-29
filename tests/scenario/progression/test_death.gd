@@ -153,3 +153,71 @@ func test_one_life_deletes_the_run() -> void:
 	)
 	assert_eq(_saves.saves_of(SLOT).size(), 0, "leaving does not save it again")
 	assert_false(_flow.can_continue())
+
+
+## With storage that refuses every write, the player used to stand in the wrong region, off any
+## map, where nothing is loaded.
+func test_waking_in_another_region_works_with_a_full_disk() -> void:
+	await RegionService.current().travel(BRIDGE)
+	InventoryComponent.of(_play().player).give(ItemStack.create(&"item.scrap", 7))
+	# A folder in the place of the new file makes every write fail.
+	var block: String = _saves.folder.path_join(SaveFiles.autosave_of(SLOT) + ".save.new")
+	DirAccess.make_dir_recursive_absolute(block)
+	assert_false(_flow.autosave.save_now(), "nothing can be written")
+	(await _die()).pressed.emit()
+	assert_true(await _bot.wait_until(func() -> bool: return _is_playing_in(TOWN), 20.0))
+	DirAccess.remove_absolute(block)
+	assert_eq(RegionService.current().region_id, TOWN)
+	assert_true(_is_on_a_map(), "the ground under the bed is there")
+	assert_false(HealthComponent.of(_play().player).is_dead())
+	assert_eq(GameClock.phase(), GameClock.DAWN)
+	assert_eq(InventoryComponent.of(_play().player).count_of(&"item.scrap"), 0)
+	assert_eq(_notes(FIELD), 1, "the backpack waits in the other region")
+	assert_true(_flow.autosave.save_now(), "and the run goes on as usual")
+
+
+func _is_on_a_map() -> bool:
+	var at: Vector2 = _play().player.global_position
+	return get_tree().get_nodes_in_group(MapLocation.GROUP).any(
+		func(node: Node) -> bool: return (node as MapLocation).bounds().has_point(at)
+	)
+
+
+func test_the_last_save_can_be_loaded_after_a_death() -> void:
+	InventoryComponent.of(_play().player).give(ItemStack.create(&"item.scrap", 7))
+	_flow.autosave.save_now()
+	var day: int = GameClock.day()
+	var button: Button = (await _die()).find_next_valid_focus() as Button
+	assert_eq(button.text, "progression.death.load")
+	button.pressed.emit()
+	assert_true(
+		await _bot.wait_until(func() -> bool: return GameFlow.state == GameFlow.State.PLAYING, 20.0)
+	)
+	assert_eq(GameClock.day(), day)
+	assert_false(HealthComponent.of(_play().player).is_dead())
+	assert_eq(InventoryComponent.of(_play().player).count_of(&"item.scrap"), 7)
+
+
+func test_harsh_keeps_a_death_that_the_player_quits_on() -> void:
+	RunMode.current().next_id = &"harsh"
+	await _flow.new_game(SLOT, RUN_SEED)
+	InventoryComponent.of(_play().player).give(ItemStack.create(&"item.scrap", 7))
+	_saves.save_game(SLOT)
+	_flow.autosave.save_now()
+	var day: int = GameClock.day()
+	var button: Button = (await _die()).find_next_valid_focus() as Button
+	assert_eq(button.text, "progression.death.menu", "the last save is not offered")
+	button.pressed.emit()
+	assert_true(
+		await _bot.wait_until(func() -> bool: return GameFlow.state == GameFlow.State.MENU, 8.0)
+	)
+	await _bot.frames(10)
+	for id: StringName in [SLOT, SaveFiles.autosave_of(SLOT)]:
+		await _flow.load_save(id)
+		await _bot.frames(5)
+		assert_eq(GameClock.day(), day + 1, "%s goes on at the next dawn" % id)
+		assert_eq(GameClock.phase(), GameClock.DAWN)
+		assert_false(HealthComponent.of(_play().player).is_dead())
+		assert_eq(InventoryComponent.of(_play().player).count_of(&"item.scrap"), 0)
+		assert_eq(_packs(), 1)
+		await _flow.open_menu()

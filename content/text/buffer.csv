@@ -101,15 +101,15 @@ buffer.job_samples.offer_2,"If I can show that the suppressant works on it, some
 buffer.job_samples.topic,Can I help with your work?
 buffer.job_samples.yes,Three pieces of bloom.
 buffer.job_samples.done_1,Good. Do not touch your face.
-buffer.job_letters.letters,Fetch the letters from the first line
-buffer.job_letters.title,Undelivered
-buffer.job_letters.summary,Fetch the bag of letters that was left in the first line.
-buffer.job_letters.back,Bring the letters to Amsel
-buffer.job_letters.offer_1,Records and field post. Which means I know exactly what was never delivered.
-buffer.job_letters.offer_2,"There is a bag of letters in the trench, the old first line. People wrote those on their last evening."
+buffer.job_letters.letters,Fetch the box of photographs from the first line
+buffer.job_letters.title,Left behind
+buffer.job_letters.summary,Fetch the box of photographs that was left in the first line.
+buffer.job_letters.back,Bring the photographs to Amsel
+buffer.job_letters.offer_1,Records and field post. Which means I know exactly what never got sent home.
+buffer.job_letters.offer_2,"There's an ammunition box in the trench, the old first line. On the last evening they put their photographs in it, so the rain wouldn't get them."
 buffer.job_letters.topic,You are a clerk?
-buffer.job_letters.yes,I will fetch the letters.
-buffer.job_letters.done_1,"All of them dry. I will get them over the wall, stamped and sealed. That much I can still do."
+buffer.job_letters.yes,I'll fetch the box.
+buffer.job_letters.done_1,"All of them dry. I'll get them over the wall, stamped and sealed. That much I can still do."
 buffer.job_list.list,Take the list from the holding pens
 buffer.job_list.title,The list
 buffer.job_list.summary,Take the list of names from the holding pens. Amsel would file it. Sorrel would use it.
@@ -167,5 +167,5 @@ buffer.amsel.answer_1,Two kinds of people. Those with a clean blood test and a n
 buffer.use.tags,Collect the tags
 buffer.use.manifest,Take the manifest
 buffer.use.records,Take the records
-buffer.use.letters,Take the letters
+buffer.use.letters,Take the box
 buffer.use.list,Take the list

@@ -8,6 +8,9 @@ extends RefCounted
 
 enum AttackPhase { WINDUP, ACTIVE, RECOVER }
 
+## What is left of its certainty while something bars the way.
+const DOGGED: float = 0.5
+
 var body: Infected = null
 var tuning: TuningTable = Content.tuning(&"infected")
 ## Seconds in the current state.
@@ -17,6 +20,14 @@ var _timer: float = 0.0
 var _looking: bool = false
 ## A closed door it is beating on, or null.
 var _obstacle: Node2D = null
+## What bars the way to its prey and can be broken, or null. Unlike `_obstacle` it outlasts a blow.
+var _barrier: Node2D = null
+## Out of the barrier, towards the side it stands on.
+var _barrier_normal: Vector2 = Vector2.ZERO
+## Where the prey was thought to be when the barrier was found.
+var _barrier_goal: Vector2 = Vector2.ZERO
+## Whether it has started to walk since the chase began or went on.
+var _has_set_out: bool = false
 var _phase: AttackPhase = AttackPhase.WINDUP
 ## How much longer hits can still hold up the blow under way.
 var _delay_left: float = 0.0
@@ -62,6 +73,8 @@ func enter(state: Infected.State) -> void:
 		Infected.State.IDLE:
 			body.mover.stop()
 			_timer = _random(tuning.number("idle.pause_min_s"), tuning.number("idle.pause_max_s"))
+		Infected.State.CHASE:
+			_has_set_out = false
 		Infected.State.ATTACK:
 			body.mover.stop()
 			_phase = AttackPhase.WINDUP
@@ -87,6 +100,7 @@ func think(delta: float) -> void:
 
 func act(delta: float) -> void:
 	state_seconds += delta
+	body.perception.quiet_seconds += delta
 	match body.state:
 		Infected.State.ATTACK:
 			_act_attack(delta)
@@ -103,9 +117,10 @@ func hear(noise: NoiseEvent, loudness: float) -> void:
 				investigate(noise.position)
 		Infected.State.IDLE, Infected.State.INVESTIGATE:
 			investigate(noise.position)
-		Infected.State.CHASE:
+		Infected.State.CHASE, Infected.State.ATTACK, Infected.State.STAGGER:
 			if not body.perception.sees_target:
 				body.perception.last_known = noise.position
+				body.perception.quiet_seconds = 0.0
 
 
 func investigate(point: Vector2) -> void:
@@ -194,12 +209,14 @@ func _think_chase(delta: float) -> void:
 		body.set_state(Infected.State.IDLE)
 		return
 	if not sense.sees_target:
-		_obstacle = _door_ahead()
-		if _obstacle != null:
-			body.set_state(Infected.State.ATTACK)
+		if _find_barrier():
+			sense.awareness = maxf(sense.awareness, DOGGED)
+			_attack_barrier()
 			return
 		var searched: bool = (
-			not body.mover.moving and sense.unseen_seconds > tuning.number("sense.track_seconds")
+			_has_set_out
+			and not body.mover.moving
+			and sense.unseen_seconds > tuning.number("sense.track_seconds")
 		)
 		if searched or sense.unseen_seconds > body.def.memory_seconds:
 			sense.awareness = 0.0
@@ -215,6 +232,7 @@ func _think_chase(delta: float) -> void:
 		body.mover.stop()
 		body.mover.face(sense.last_known)
 	else:
+		_has_set_out = true
 		body.mover.go_to(sense.last_known, chase_speed(), close if sense.sees_target else -1.0)
 
 
@@ -258,19 +276,104 @@ func _notice(delta: float) -> bool:
 	return false
 
 
+## Whether something breakable keeps it from its prey, and it still cares. A closed door buys
+## time, but only silence makes them forget who went through it.
+func _find_barrier() -> bool:
+	var sense: InfectedPerception = body.perception
+	if sense.quiet_seconds > tuning.number("chase.patience_s"):
+		_barrier = null
+		return false
+	if _barrier != null and not _bars_the_way(_barrier):
+		# Broken or opened. It searches behind it as if it had just lost sight.
+		_barrier = null
+		sense.unseen_seconds = tuning.number("sense.track_seconds")
+	if _barrier != null and _barrier_goal.distance_to(sense.last_known) > Units.PER_METRE:
+		_barrier = null
+	var ahead: Node2D = _door_ahead()
+	if ahead != null:
+		_barrier = ahead
+	elif _barrier == null and not body.mover.moving:
+		_barrier = barrier_on_way(sense.last_known)
+	if _barrier != null:
+		_barrier_goal = sense.last_known
+	return _barrier != null
+
+
+## Gets to work on the barrier, or comes closer first.
+func _attack_barrier() -> void:
+	var offset: Vector2 = _barrier.global_position - body.global_position
+	var reach: float = Units.m(body.def.attack_range_m) * 0.8
+	var hit: Dictionary = _solid_between(
+		body.global_position, body.global_position + offset.limit_length(reach)
+	)
+	if _door_ahead() == null and (hit.is_empty() or not _is_breakable(hit["collider"] as Node)):
+		body.mover.go_to(_barrier.global_position, chase_speed())
+	elif absf(angle_difference(body.global_rotation, offset.angle())) < PI / 4.0:
+		_obstacle = _barrier
+		body.set_state(Infected.State.ATTACK)
+	else:
+		body.mover.stop()
+		body.mover.face(_barrier.global_position)
+
+
+## The first thing on the walk to a place that is solid and can be broken: a closed door,
+## boards. Null when the way is free. Searches a path, so do not call it for everyone at once.
+func barrier_on_way(to: Vector2) -> Node2D:
+	var path: PackedVector2Array = NavigationServer2D.map_get_path(
+		body.get_world_2d().navigation_map,
+		body.global_position,
+		to,
+		true,
+		Layers.nav_bit(Layers.NavKind.WALK, LevelBody.level_of(body))
+	)
+	var left: float = Units.m(tuning.number("chase.barrier_search_m"))
+	for index: int in path.size() - 1:
+		var hit: Dictionary = _solid_between(path[index], path[index + 1])
+		if not hit.is_empty() and _is_breakable(hit["collider"] as Node):
+			_barrier_normal = hit["normal"]
+			return hit["collider"] as Node2D
+		left -= path[index].distance_to(path[index + 1])
+		if left <= 0.0:
+			break
+	return null
+
+
+func _solid_between(from: Vector2, to: Vector2) -> Dictionary:
+	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
+		from, to, Layers.bit(Layers.Category.SOLID, LevelBody.level_of(body))
+	)
+	return body.get_world_2d().direct_space_state.intersect_ray(query)
+
+
+func _is_breakable(thing: Node) -> bool:
+	return HealthComponent.of(thing) != null
+
+
+## Whether it still stands there, closed.
+func _bars_the_way(barrier: Node2D) -> bool:
+	if not is_instance_valid(barrier) or not barrier.is_inside_tree():
+		return false
+	var query: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
+	query.position = barrier.global_position
+	query.collision_mask = Layers.bit(Layers.Category.SOLID, LevelBody.level_of(body))
+	for hit: Dictionary in body.get_world_2d().direct_space_state.intersect_point(query):
+		if hit["collider"] == barrier:
+			return true
+	return false
+
+
 ## What it runs into on the way to its prey, if that can be broken.
 func _door_ahead() -> Node2D:
 	if not body.mover.moving:
 		return null
 	var from: Vector2 = body.global_position
-	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
-		from,
-		from + Vector2.from_angle(body.global_rotation) * Units.m(body.def.attack_range_m) * 0.7,
-		Layers.bit(Layers.Category.SOLID, LevelBody.level_of(body))
+	var ahead: Vector2 = Vector2.from_angle(body.global_rotation)
+	var hit: Dictionary = _solid_between(
+		from, from + ahead * Units.m(body.def.attack_range_m) * 0.7
 	)
-	var hit: Dictionary = body.get_world_2d().direct_space_state.intersect_ray(query)
-	if hit.is_empty() or HealthComponent.of(hit["collider"] as Node) == null:
+	if hit.is_empty() or not _is_breakable(hit["collider"] as Node):
 		return null
+	_barrier_normal = hit["normal"]
 	return hit["collider"] as Node2D
 
 

@@ -231,11 +231,27 @@ func test_a_saved_room_comes_back_as_it_was_left() -> void:
 			assert_true((node as MapDoor).is_open)
 
 
-func test_the_bed_skips_the_night_and_saves() -> void:
-	await _bot.use(_things("HideoutBed")[0] as Node2D)
-	var is_day: Callable = func() -> bool: return GameClock.phase() == GameClock.DAY
-	assert_true(await _bot.wait_until(is_day, 10.0))
+## The night wakes the sleeper for every attack. Between them the bed skips time as ever.
+func test_the_bed_leads_through_the_night_and_saves() -> void:
+	var bed: HideoutBed = _things("HideoutBed")[0] as HideoutBed
+	var director: NightDirector = NightDirector.current(get_tree())
+	var waves: Array[int] = []
+	NightDirector.events().wave_released.connect(
+		func(index: int, _units: int) -> void: waves.append(index)
+	)
+	var is_awake: Callable = func() -> bool: return not bed.is_sleeping
+	var is_quiet: Callable = func() -> bool:
+		for infected: Infected in director.living():
+			HealthComponent.of(infected).apply_damage(DamageInfo.create(1000.0, DamageInfo.BLUNT))
+		return bed.problem() == &""
+	for _attempt: int in 12:
+		assert_true(await _bot.wait_until(is_quiet, 60.0), "it gets quiet: %s" % bed.problem())
+		await _bot.use(bed)
+		assert_true(await _bot.wait_until(is_awake, 10.0))
+		if GameClock.phase() == GameClock.DAY:
+			break
 	await _bot.frames(5)
+	assert_gt(waves.size(), 0, "somebody came")
 	assert_eq(GameClock.phase(), GameClock.DAY)
 	assert_eq(_saves.info(SLOT).kind, SaveInfo.MANUAL)
 

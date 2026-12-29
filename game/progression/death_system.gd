@@ -23,6 +23,10 @@ var _pack_region: StringName = &""
 var _footing: Vector2 = NOWHERE
 var _footing_level: Layers.Level = Layers.Level.STREET
 var _until_footing: float = 0.0
+## The run was saved in the moment of death, and the player has not woken since.
+var _owes_waking: bool = false
+## Such a save has just been opened.
+var _was_loaded_dead: bool = false
 
 
 static func current(tree: SceneTree) -> DeathSystem:
@@ -41,6 +45,9 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _was_loaded_dead and GameFlow.state == GameFlow.State.PLAYING:
+		_was_loaded_dead = false
+		wake()
 	_until_footing -= delta
 	if _until_footing <= 0.0 and _player() != null and not is_player_dead():
 		_until_footing = _number("footing_seconds")
@@ -51,12 +58,19 @@ func is_player_dead() -> bool:
 	return _player() != null and HealthComponent.of(_player()).is_dead()
 
 
+## Whether the player fell at home at night, and the attackers have the house until morning.
+func is_home_lost() -> bool:
+	return _player() != null and DeathPrice.lost_home(_player()) != null
+
+
 ## Brings the dead player back. Time moves on to the next dawn, with everything it brings.
 func wake() -> void:
 	if not is_player_dead():
 		return
 	if GameFlow.state == GameFlow.State.PAUSED:
 		GameFlow.change_to(GameFlow.State.PLAYING)
+	_owes_waking = false
+	DeathPrice.pay(_player())
 	_leave_backpack()
 	GameClock.advance_to_hour(Content.tuning(&"clock").number("phase_start.dawn"))
 	var player: PlayerController = _player()
@@ -93,6 +107,7 @@ func save_state() -> Dictionary:
 		"pack": String(_pack_id),
 		"pack_at": _pair(_pack_at),
 		"pack_region": String(_pack_region),
+		"owes_waking": _owes_waking,
 	}
 
 
@@ -103,6 +118,9 @@ func load_state(state: Dictionary) -> void:
 	_pack_id = StringName(state["pack"] as String)
 	_pack_at = _point(state["pack_at"] as Array)
 	_pack_region = StringName(state["pack_region"] as String)
+	# Older saves do not have it.
+	_owes_waking = state.get("owes_waking", false) as bool
+	_was_loaded_dead = _owes_waking
 
 
 # --- Where to wake
@@ -111,14 +129,14 @@ func load_state(state: Dictionary) -> void:
 ## Only the first time in a run. Later the last bed counts.
 func _on_spawned(_who: Node2D) -> void:
 	if wake_at == NOWHERE:
-		_note_bed()
+		note_bed()
 
 
 func _on_slept(_hideout_id: StringName, _hours: float) -> void:
-	_note_bed()
+	note_bed()
 
 
-func _note_bed() -> void:
+func note_bed() -> void:
 	wake_at = _player().global_position
 	wake_level = LevelBody.level_of(_player())
 	wake_region = RegionService.current().region_id
@@ -129,8 +147,13 @@ func _open_region_of_bed() -> void:
 	var flow: FlowService = Services.other(&"flow") as FlowService
 	RegionService.current().region_id = wake_region
 	RegionService.current().arriving_by = &""
+	if not flow.autosave.is_running():
+		return
 	if flow.autosave.save_now():
 		await flow.load_save(SaveFiles.autosave_of(flow.current_slot))
+	else:
+		# The disk is full, say. The player must not be left where the bed is not.
+		await flow.reopen()
 
 
 # --- The end
@@ -141,6 +164,19 @@ func _on_died(_info: DamageInfo) -> void:
 	var flow: FlowService = Services.other(&"flow") as FlowService
 	if RunMode.current().is_one_life() and flow.autosave.is_running():
 		(Services.save as SaveFiles).delete_run(flow.current_slot)
+	elif RunMode.current().keeps_death() and flow.autosave.is_running():
+		_owes_waking = true
+		_save_death.call_deferred(flow.current_slot)
+
+
+## Over the autosave and the save of the last sleep, so that neither undoes the death. Weekly
+## saves stay. Not through the autosave, which rests while the player is dead.
+func _save_death(slot: StringName) -> void:
+	for id: StringName in [slot, SaveFiles.autosave_of(slot)]:
+		if id == slot and not Services.save.has_slot(id):
+			continue
+		if not Services.save.save_game(id):
+			Events.ui.toast_requested.emit(&"flow.save.failed", {})
 
 
 ## Those the night sent are gone by morning, and the others have lost the trail.

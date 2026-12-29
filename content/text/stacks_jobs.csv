@@ -22,20 +22,20 @@ stacks.job_harbour.a_2,"It only carries two circuits, so take one off first. And
 stacks.job_harbour_done.a_1,Hear that? The big winch has a voice again.
 stacks.job_harbour_done.a_2,I kept this for a day like this one.
 stacks.job_manifest.title,What the train carries
-stacks.job_manifest.summary,Ines Ruiz wants to know what stands in the classification yard before anybody else does.
+stacks.job_manifest.summary,"There's a second train in the classification yard, behind the Authority's. Carmen Ruiz wants to know what it carries before anybody else does."
 stacks.job_manifest.topic,You said there is work.
 stacks.job_manifest.paper,Take the manifest from the yard office
-stacks.job_manifest.tell,Bring Ines Ruiz the manifest
+stacks.job_manifest.tell,Bring Carmen Ruiz the manifest
 stacks.job_manifest.a_c1,I will get the manifest.
 stacks.job_manifest.a_c2,Not now.
-stacks.job_manifest.a_1,"There is a train in the classification yard, and nobody left alive who knows what is on it."
+stacks.job_manifest.a_1,"There's a second train in the classification yard, behind the Authority's. Nobody left alive knows what's on it."
 stacks.job_manifest.a_2,"The yard office will have a manifest. Bring me paper, not guesses."
-stacks.job_manifest_done.a_1,"Four tanks of fuel, two of solvent, and nine cars of folding chairs. Of course."
+stacks.job_manifest_done.a_1,"Solvent, two cars of it. And nine cars of folding chairs. Of course."
 stacks.job_manifest_done.a_2,Good work. You read fast and you came back. I can use that.
 stacks.job_fuel.title,Four cans
-stacks.job_fuel.summary,A boat without fuel is a raft. Ines Ruiz needs four cans for the night run.
+stacks.job_fuel.summary,A boat without fuel is a raft. Carmen Ruiz needs four cans for the night run.
 stacks.job_fuel.topic,What do the boats need?
-stacks.job_fuel.bring,Bring Ines Ruiz fuel
+stacks.job_fuel.bring,Bring Carmen Ruiz fuel
 stacks.job_fuel.a_c1,Four cans. All right.
 stacks.job_fuel.a_c2,Not now.
 stacks.job_fuel.a_1,"Fuel, always fuel. I am four cans short for the night run."
@@ -57,7 +57,7 @@ stacks.job_silos.title,Under the silos
 stacks.job_silos.summary,"The boats take grain, but nobody dares go near the silos any more."
 stacks.job_silos.topic,Anything bigger?
 stacks.job_silos.den,Clear the den under the grain silos
-stacks.job_silos.tell,Tell Ines Ruiz that the silos are safe
+stacks.job_silos.tell,Tell Carmen Ruiz that the silos are safe
 stacks.job_silos.a_c1,I will go down there.
 stacks.job_silos.a_c2,Not now.
 stacks.job_silos.a_1,"There is bread for three hundred people in those silos, and a nest right under it."
@@ -65,10 +65,10 @@ stacks.job_silos.a_2,The dust down there burns like petrol. Shut the feed before
 stacks.job_silos_done.a_1,"Three hundred people. I will say it was you, if you want. Or not, if you do not."
 stacks.job_silos_done.a_2,"We eat because of you, so you eat too."
 stacks.job_foreman.title,The last shift
-stacks.job_foreman.summary,The Foreman still walks the cracking floor under the refinery. Ines Ruiz knew him.
+stacks.job_foreman.summary,The Foreman still walks the cracking floor under the refinery. Carmen Ruiz knew him.
 stacks.job_foreman.topic,What about the refinery?
 stacks.job_foreman.den,Put the Foreman of the Halden refinery to rest
-stacks.job_foreman.tell,Tell Ines Ruiz that the shift is over
+stacks.job_foreman.tell,Tell Carmen Ruiz that the shift is over
 stacks.job_foreman.a_c1,I will end his shift.
 stacks.job_foreman.a_c2,Not now.
 stacks.job_foreman.a_1,"His name was Dell Harrow. He welded that plate himself, to get his crew out. He got eleven of them out."
