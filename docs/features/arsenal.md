@@ -29,9 +29,9 @@ A unit test holds the balance: each tier does more damage per second than the on
 
 - **`worn_effects`**: the same names and rules as the `effects` of perks.
 - **`worn_tuning`**: factors on tuning values, as in the `tuning` of perks.
-- **`lamp`**, for the light slot: factors on the player's torch, `uv`, `color`, and `seconds` of battery. Without a lamp the player has the plain torch.
+- **`lamp`**, for the light slot: factors on the player's torch, `uv`, `color`, `seconds` of charge, and the `battery` item that fills it again. Without a lamp the player has no light. The `torch` action puts on one from the backpack.
 
-`ArsenalEffects`, on the player, adds them up and hands them to `SkillBody` and `RunRules`. The battery fills up while the lamp is off (`lamp.refill_per_second`).
+`ArsenalEffects`, on the player, adds them up and hands them to `SkillBody` and `RunRules`. A lamp keeps its charge in the state of its stack. One with a `battery` uses up a carried one when it runs dry. One without fills up while it is off (`lamp.refill_per_second`).
 
 ## Supplies
 

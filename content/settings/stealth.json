@@ -3,7 +3,8 @@
     "id": "setting.interface.awareness",
     "name_key": "stealth.setting.awareness",
     "category": "interface",
-    "type": "toggle",
-    "default": true
+    "type": "choice",
+    "default": "auto",
+    "options": ["auto", "always", "never"]
   }
 ]

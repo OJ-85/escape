@@ -114,7 +114,8 @@ def expand(faction: str, templates: list[dict]) -> tuple[list, list, list]:
             name = f"{short(template)}_{target['key']}"
             quest = f"quest.jobs.{name}"
             for part in ("title", "summary", "offer", "work"):
-                words = template["words"][part].replace("{name}", target["name"])
+                words = target["offer"] if part == "offer" else template["words"][part]
+                words = words.replace("{name}", target["name"])
                 texts.append((f"jobs.{name}.{part}", capitalized(words)))
             stages = [{"id": "work", "objectives": [
                 objective(template | {"giver": giver}, target, f"jobs.{name}.work")

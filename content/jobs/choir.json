@@ -6,12 +6,12 @@
     "faction": "faction.choir",
     "words": {
       "topic": "Is there something I can do for the Choir?",
-      "hello": "You ask as if it were a shop. But yes. There is always something that wants doing.",
-      "accept": "I will.",
+      "hello": "That's kind of you. We keep a little list for guests who can't sit still.",
+      "accept": "I'll do it.",
       "other": "Is there anything else?",
       "leave": "Not now.",
       "report": "Tell Sister Wick",
-      "thanks": "It was heard. Take this. It is not payment, so do not count it."
+      "thanks": "We heard it get done. Take this home with you. It isn't wages, we don't do wages."
     }
   },
   {
@@ -20,13 +20,13 @@
     "words": {
       "title": "Quiet {name}",
       "summary": "The ones at {name} have lost the song.",
-      "offer": "There are some at {name} who have lost the song. They only shout now. It is no kindness to leave them so.",
       "work": "Quiet the lost ones at {name}"
     },
     "targets": [
       {
         "key": "company_row",
         "name": "Company Row",
+        "offer": "Some of the ones at Company Row have lost the song. We can hear it from the garden. They only shout now. Would you quiet them for us?",
         "location": "location.coldwater.company_row",
         "enemy": "enemy.husk",
         "count": 6
@@ -34,6 +34,7 @@
       {
         "key": "assay_office",
         "name": "the assay office",
+        "offer": "It's the assay office, we're afraid. Four of them, and they never stop running. We don't think they can. Would you help them stop?",
         "location": "location.coldwater.assay_office",
         "enemy": "enemy.sprinter",
         "count": 4
@@ -48,13 +49,24 @@
     "kind": "hunt",
     "words": {
       "title": "Put {name} to rest",
-      "summary": "Some are in pain, even now.",
-      "offer": "{name}. They are in pain. You can hear it, if you do not run. Put them to rest, wherever they have gone.",
+      "summary": "Some of them are in pain, even now.",
       "work": "Put {name} to rest"
     },
     "targets": [
-      {"key": "shrieker", "name": "two shriekers", "enemy": "enemy.shrieker", "count": 2},
-      {"key": "spitter", "name": "two spitters", "enemy": "enemy.spitter", "count": 2}
+      {
+        "key": "shrieker",
+        "name": "two shriekers",
+        "offer": "There are two shriekers about. We call them the sopranos, but it isn't funny, really. Would you put them to rest, wherever they've gone?",
+        "enemy": "enemy.shrieker",
+        "count": 2
+      },
+      {
+        "key": "spitter",
+        "name": "two spitters",
+        "offer": "Two spitters. It burns them too, you know, on the way out. We'd like it to be over for them.",
+        "enemy": "enemy.spitter",
+        "count": 2
+      }
     ],
     "rewards": [{"do": "give_item", "item": "item.suppressant"}, {"do": "give_item", "item": "item.bolts", "count": 6}],
     "reputation": 6,
@@ -63,16 +75,29 @@
   {
     "id": "job.choir.bring",
     "kind": "bring",
-    "words": {
-      "title": "Bring {name}",
-      "summary": "The hall has a use for it.",
-      "offer": "The sick in the hall need {name}. They would not ask you. So I do.",
-      "work": "Bring Sister Wick {name}"
-    },
+    "words": {"title": "Bring {name}", "summary": "The hall has a use for it.", "work": "Bring Sister Wick {name}"},
     "targets": [
-      {"key": "bandage", "name": "four bandages", "item": "item.bandage", "count": 4},
-      {"key": "water_bottle", "name": "three bottles of water", "item": "item.water_bottle", "count": 3},
-      {"key": "cloth", "name": "five pieces of cloth", "item": "item.cloth", "count": 5}
+      {
+        "key": "bandage",
+        "name": "four bandages",
+        "offer": "We've run low on clean bandages. Four would get everybody through their next change.",
+        "item": "item.bandage",
+        "count": 4
+      },
+      {
+        "key": "water_bottle",
+        "name": "three bottles of water",
+        "offer": "Our well's gone cloudy again. If you could find us three bottles of water, that's for the ones who can't get up.",
+        "item": "item.water_bottle",
+        "count": 3
+      },
+      {
+        "key": "cloth",
+        "name": "five pieces of cloth",
+        "offer": "We're after cloth. Five pieces, any color. We won't see it, after all.",
+        "item": "item.cloth",
+        "count": 5
+      }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.pine_tea", "count": 2},
@@ -86,19 +111,30 @@
     "kind": "scout",
     "words": {
       "title": "Walk to {name}",
-      "summary": "A walk that the Choir makes, and nobody has made it lately.",
-      "offer": "We used to walk to {name} every seventh day. Now we are few. Go for us. You need not say anything there.",
+      "summary": "The Choir used to make this walk every week. Nobody has made it lately.",
       "work": "Walk to {name}"
     },
     "targets": [
-      {"key": "beekeeper", "name": "the beekeeper's house", "location": "location.coldwater.beekeeper"},
-      {"key": "fire_tower", "name": "the fire tower", "location": "location.coldwater.fire_tower"},
-      {"key": "spillway", "name": "the spillway", "location": "location.coldwater.spillway"}
+      {
+        "key": "beekeeper",
+        "name": "the beekeeper's house",
+        "offer": "We used to walk to the beekeeper's house, every seventh day. It's a lovely walk. Would you do it for us? You needn't say anything there.",
+        "location": "location.coldwater.beekeeper"
+      },
+      {
+        "key": "fire_tower",
+        "name": "the fire tower",
+        "offer": "Somebody ought to walk up to the fire tower. We like to know it's still being visited. Just stand there a minute, and then come home.",
+        "location": "location.coldwater.fire_tower"
+      },
+      {
+        "key": "spillway",
+        "name": "the spillway",
+        "offer": "It's the turn of the spillway. We'd stand there and listen to the water come down. Go and listen for us, would you?",
+        "location": "location.coldwater.spillway"
+      }
     ],
-    "rewards": [
-      {"do": "give_item", "item": "item.pine_tea"},
-      {"do": "give_item", "item": "item.bloom"}
-    ],
+    "rewards": [{"do": "give_item", "item": "item.pine_tea"}, {"do": "give_item", "item": "item.bloom"}],
     "reputation": 3,
     "rest_hours": 36
   },
@@ -108,7 +144,6 @@
     "words": {
       "title": "Dark for {name}",
       "summary": "A lamp is still burning at {name}.",
-      "offer": "Somebody has left a lamp burning at {name}. It hurts the ones who sleep there, and then they walk. Put it out. The dark is kinder to everyone.",
       "work": "Put out the lamp at {name}",
       "use": "Put out the lamp"
     },
@@ -116,11 +151,24 @@
       {
         "key": "creamery",
         "name": "the creamery",
+        "offer": "Somebody's left a lamp on at the creamery. It bothers the ones who sleep there, and then they get up and walk. Would you put it out?",
         "location": "location.coldwater.creamery",
         "cell": [10, 16]
       },
-      {"key": "mine", "name": "the mine", "location": "location.coldwater.mine", "cell": [8, 21]},
-      {"key": "sawmill", "name": "the sawmill", "location": "location.coldwater.sawmill", "cell": [26, 21]}
+      {
+        "key": "mine",
+        "name": "the mine",
+        "offer": "There's a lamp burning by the mine. We can feel it on our faces from here. Do put it out. We'd all sleep better.",
+        "location": "location.coldwater.mine",
+        "cell": [8, 21]
+      },
+      {
+        "key": "sawmill",
+        "name": "the sawmill",
+        "offer": "The sawmill has a light on again, and nobody's home. We never do find out who lights them. Would you see to it?",
+        "location": "location.coldwater.sawmill",
+        "cell": [26, 21]
+      }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.flares", "count": 2},

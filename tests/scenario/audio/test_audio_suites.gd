@@ -56,6 +56,22 @@ func test_a_boss_brings_its_music_and_takes_it_along() -> void:
 	assert_eq(_music().wanted(&"chase"), 1.0, "the husk is still there")
 
 
+func test_a_hunter_that_nobody_has_seen_brings_no_music() -> void:
+	await open_sandbox("audio/yard")
+	var husk: Hunter = _hunter(&"enemy.husk")
+	var behind: Vector2 = Vector2.LEFT.rotated(sandbox.player.global_rotation)
+	husk.global_position = sandbox.player.global_position + behind * Units.m(9.0)
+	Events.senses.player_noticed.emit(husk)
+	await seconds(0.6)
+	assert_eq(_music().wanted(&"chase"), 0.0, "it would give the hunter away")
+	husk.global_position = sandbox.player.global_position + behind * Units.m(3.0)
+	await seconds(0.4)
+	assert_eq(_music().wanted(&"chase"), 1.0, "close enough to feel")
+	husk.global_position = sandbox.player.global_position + behind * Units.m(9.0)
+	await seconds(0.4)
+	assert_eq(_music().wanted(&"chase"), 1.0, "the player still knows")
+
+
 func test_a_set_piece_holds_the_music() -> void:
 	await open_sandbox("audio/yard")
 	var world: AudioWorld = AudioWorld.current(get_tree())

@@ -48,3 +48,12 @@ def polygon(x, y, points):
             crosses = (y < ay) != (y < by)
             inside ^= crosses & (x < ax + (y - ay) * (bx - ax) / (by - ay))
     return np.where(inside, -nearest, nearest)
+
+
+def joined(distances, soft):
+    """Several shapes under one skin: where they meet, the corner is filled over `soft` pixels."""
+    result = distances[0]
+    for other in distances[1:]:
+        share = np.clip(0.5 + 0.5 * (other - result) / soft, 0.0, 1.0)
+        result = other + (result - other) * share - soft * share * (1.0 - share)
+    return result

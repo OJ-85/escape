@@ -179,7 +179,7 @@ arsenal.lock_gun.desc,"A locksmith's tool. Pins are easier to catch, and a lockp
 arsenal.multitool.name,Multitool
 arsenal.multitool.desc,"For the small repairs on the way. Your weapons wear 20% less, and you search 15% faster."
 arsenal.headlamp.name,Headlamp
-arsenal.headlamp.desc,"A wider light that does not shine back in your face, so you are harder to see behind it."
+arsenal.headlamp.desc,"A wider light that does not shine back in your face, so you are harder to see behind it. A battery lasts five minutes."
 arsenal.uv_torch.name,Ultraviolet torch
 arsenal.uv_torch.desc,A narrow violet beam that burns the Pale and drives them off. The battery lasts 12 seconds and fills up while it is off.
 arsenal.adrenaline_shot.name,Adrenaline shot
@@ -210,5 +210,8 @@ arsenal.blueprint_armour.name,Riot squad workbook
 arsenal.blueprint_armour.desc,"How to mend protective gear, and so how to make it."
 arsenal.toast.over,{item} has worn off
 arsenal.toast.lamp_empty,The battery is empty
+arsenal.toast.no_battery,"The battery is empty, and you carry no other"
+arsenal.toast.new_battery,You put in a new battery. {count} left.
+arsenal.toast.no_lamp,You have no light
 arsenal.hud.buff,{item} {seconds} s
 arsenal.hud.lamp,{item} {percent}%

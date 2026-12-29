@@ -11,6 +11,8 @@ const GEAR_NAMES: Array[StringName] = [&"drift", &"slow", &"full"]
 var gear: Gear = Gear.DRIFT
 ## Radians, 0 to the right.
 var heading: float = 0.0
+## A factor on the speed of full ahead, for a craft that is allowed to give everything.
+var full_scale: float = 1.0
 ## Movement through the water, without the current, in world units per second.
 var way: Vector2 = Vector2.ZERO
 
@@ -55,7 +57,7 @@ func top_speed(for_gear: Gear) -> float:
 		Gear.SLOW:
 			return Units.m(_number("slow_mps"))
 		Gear.FULL:
-			return Units.m(_number("full_mps"))
+			return Units.m(_number("full_mps")) * full_scale
 	return 0.0
 
 

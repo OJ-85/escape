@@ -52,7 +52,7 @@ The objective `open_board` waits until the player opens an escape board.
 ## Style
 
 - No line is longer than two lines on the screen, and no answer longer than one. `tests/unit/act1` measures them with the real font.
-- Short, plain, tired. No jokes, no speeches. People say what they need.
+- Short, plain, tired, and no speeches. How each person talks, and the rules for all text, are in [story_bible.md](story_bible.md).
 
 ## Known gaps
 
