@@ -11,9 +11,13 @@
         "id": "hub", "topics": true, "lines": [{"text_key": "act1.wren.hub_1"}],
         "choices": [
           {"text_key": "act1.wren.hub_c1", "to": "where", "once": true},
-          {"text_key": "act1.wren.hub_c2", "to": "rules"},
-          {"text_key": "act1.wren.hub_c3", "to": "now"},
-          {"text_key": "act1.wren.hub_c4", "to": "end"}
+          {
+            "text_key": "act1.wren.hub_c2", "to": "timer", "once": true,
+            "when": [{"if": "quest", "quest": "quest.act1.gym", "state": "completed"}]
+          },
+          {"text_key": "act1.wren.hub_c3", "to": "rules"},
+          {"text_key": "act1.wren.hub_c4", "to": "now"},
+          {"text_key": "act1.wren.hub_c5", "to": "end"}
         ]
       },
       {
@@ -21,6 +25,7 @@
         "lines": [{"text_key": "act1.wren.where_1"}, {"text_key": "act1.wren.where_2"}],
         "next": [{"to": "hub"}]
       },
+      {"id": "timer", "lines": [{"text_key": "act1.wren.timer_1"}], "next": [{"to": "hub"}]},
       {"id": "rules", "lines": [{"text_key": "act1.wren.rules_1"}], "next": [{"to": "hub"}]},
       {
         "id": "now",
@@ -37,7 +42,15 @@
             "text_key": "act1.wren.now_3",
             "when": [{"if": "quest", "quest": "quest.act1.tower", "state": "active"}]
           },
-          {"text_key": "act1.wren.now_4"}
+          {
+            "text_key": "act1.wren.now_4",
+            "when": [{"if": "quest", "quest": "quest.act1.gym", "state": "active"}]
+          },
+          {
+            "text_key": "act1.wren.now_5",
+            "when": [{"if": "quest", "quest": "quest.act1.bridge", "state": "active"}]
+          },
+          {"text_key": "act1.wren.now_6"}
         ],
         "next": [{"to": "hub"}]
       }

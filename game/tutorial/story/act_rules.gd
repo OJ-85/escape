@@ -1,6 +1,6 @@
 extends StoryRule
-## Where the player is and what their hideouts are like, as conditions.
-## See docs/features/act1.md.
+## Where the player is and what their hideouts are like, as conditions, and the way out of a
+## region as an effect. See docs/features/act1.md.
 
 
 func is_met(rule: StringName, args: Dictionary) -> bool:
@@ -24,3 +24,15 @@ func is_met(rule: StringName, args: Dictionary) -> bool:
 				func(place: HideoutBarricade) -> bool: return place.is_built
 			)
 	return false
+
+
+## Opens a crossing. While the region behind it is not in the game yet, the run ends with the
+## given ending instead, because travelling there would leave a save that cannot be opened.
+func apply(_rule: StringName, args: Dictionary) -> void:
+	var regions: RegionService = RegionService.current()
+	var crossing: StringName = id_in(args, "crossing")
+	var here: Dictionary = RegionDef.find(regions.region_id).crossing(crossing)
+	if RegionDef.exists(StringName(here["to"] as String)):
+		regions.open_crossing(crossing)
+	else:
+		Events.progress.ending_reached.emit(id_in(args, "ending"))

@@ -578,7 +578,7 @@ walk_points = PackedVector2Array(3, 3, 3, 46, 3, 114, 3, 174, 3, 370, 3, 402, 3,
 walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 10, 11, 1), PackedInt32Array(12, 14, 15, 13), PackedInt32Array(1, 11, 13, 15, 16, 8, 5, 4, 3, 2), PackedInt32Array(8, 16, 17, 9), PackedInt32Array(6, 9, 17, 18, 7)])
 prop_cells = Array[Vector2i]([Vector2i(9, 0)])
 prop_assets = PackedStringArray("sprite.world.air_conditioner")
-markers = Array[Dictionary]([{"type": &"vault", "cell": Vector2i(41, 16), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}, {"type": &"vault", "cell": Vector2i(41, 16), "props": {"axis": "y"}, "way": PackedVector2Array(15, -14, 17, -14, 17, 46, 15, 46)}])
+markers = Array[Dictionary]([{"type": &"spawn", "cell": Vector2i(45, 21), "props": {"npc": "npc.act1.marsh"}}, {"type": &"vault", "cell": Vector2i(41, 16), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}, {"type": &"vault", "cell": Vector2i(41, 16), "props": {"axis": "y"}, "way": PackedVector2Array(15, -14, 17, -14, 17, 46, 15, 46)}])
 
 [sub_resource type="Resource" id="roof_3_1"]
 script = ExtResource("2")

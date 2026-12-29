@@ -101,6 +101,7 @@ v prop asset=sprite.world.van physics=low angle=90
 Ν prop asset=sprite.world.roof_vent physics=low
 Ξ tile asset=tile.world.roof_tar physics=low
 Ο prop asset=sprite.world.skylight physics=low
+! spawn npc=npc.act1.marsh
 
 @level street
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
@@ -196,7 +197,7 @@ ggggggggggggggggggggggggggggggcEccggggggggggggggggggggggggggggggggcEcggggggggggg
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_..................S........................._,,,_.......ΞΟΞΞΟΞΞΟΞ.........._,,,,
-,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_.......................................!...._,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_..........................................0._,,,_.........................._,,,,

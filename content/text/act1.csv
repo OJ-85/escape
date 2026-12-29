@@ -19,6 +19,16 @@ act1.spliced.a_1,There you are. Clear as a wire. I can hear the wind up there.
 act1.spliced.a_2,"Look east, past the river. The tall one is the Brennock mast. Remember it."
 act1.spliced.a_3,Now go home and call me from your own set. I want to show you how people get out.
 act1.pinned.a_1,One pin is not a plan. But yesterday you had none.
+act1.pinned.a_2,The bridge to Brennock is gated. Ask Ines Calloway who had the key.
+act1.key.a_1,Your set went dead for a while. Do not do that to me again.
+act1.key.a_2,"You have the key. The gate has a second lock, on a timer. It cycles once a week, at dawn."
+act1.key.a_3,The next time is the morning of your sixth day. Be ready for it.
+act1.key.a_4,It cycled already. Go when you are ready.
+act1.last_night.a_1,"One more night in that house, if the lock keeps its day. Sleep, if they let you."
+act1.sixth.a_1,"It is dawn, and the lock has cycled. Take the key to the bridge."
+act1.bridge.a_1,That is the bolt. I can see it open on my board.
+act1.bridge.a_2,"Hear it, I mean. I can hear it."
+act1.bridge.b_1,"Go across. Stay low, and call me from the other side."
 act1.wren_first.a_1,The set in the bunk room is warm. Somebody is breathing on the other end.
 act1.wren_first.a_2,Say again? There is a person on this band? Keep the volume low.
 act1.wren_first.a_3,My name is Wren. I have called on this band for two weeks. You are the first to answer.
@@ -63,16 +73,20 @@ act1.wren_board.no_1,Good. That is what I would say.
 act1.wren.early_1,"Find that torch, then get to Engine House 3. We can talk when you have a door to shut."
 act1.wren.hub_1,Wren here. Go ahead.
 act1.wren.hub_c1,"Where are you, Wren?"
-act1.wren.hub_c2,Tell me the rules again.
-act1.wren.hub_c3,What should I do now?
-act1.wren.hub_c4,Out.
+act1.wren.hub_c2,How do you know about the timer on the gate?
+act1.wren.hub_c3,Tell me the rules again.
+act1.wren.hub_c4,What should I do now?
+act1.wren.hub_c5,Out.
 act1.wren.where_1,Somewhere with four walls and a door that locks from the outside.
 act1.wren.where_2,Ask me something else.
+act1.wren.timer_1,I listen to a lot of people who do not know that I am listening.
 act1.wren.rules_1,"Light hurts them. Sound brings them. Nine in the evening, behind a door."
 act1.wren.now_1,"Make that engine house yours, and be inside it when the light goes."
 act1.wren.now_2,The bell. Go to Saint Brendan's and see who rings it.
 act1.wren.now_3,Get me a better line. There is a relay box at the top of the water tower.
-act1.wren.now_4,Keep your lamps fuelled and your doors boarded. I will call.
+act1.wren.now_4,The bridge key. It went into that school with sixty people.
+act1.wren.now_5,"The bridge. Rest, eat, and be there once the lock has cycled."
+act1.wren.now_6,Keep your lamps fuelled and your doors boarded. I will call.
 act1.calloway.first_1,A woman leans on a camp bed with one boot off. The ankle above it is black.
 act1.calloway.first_2,Ines Calloway. I carry letters for the terminal in Brennock. Carried.
 act1.calloway.first_3,"I came over the bridge nine days ago. Then the gate shut behind me, and then I fell off a roof."
@@ -85,6 +99,30 @@ act1.calloway.brennock_1,"Two hundred people in a bus terminal, with lights and 
 act1.calloway.brennock_2,"There is also a man there who sells other people's names. Good papers, they say."
 act1.calloway.gate_1,"Nobody I saw. It rolled shut by itself, like something had been told to."
 act1.calloway.ankle_1,Noor says I keep the foot if I keep still. So you will have to do the walking.
+act1.calloway_key.a_1,The bridge key? Teague had it. He was the evacuation marshal.
+act1.calloway_key.a_2,On day nine he took sixty people into the school gym and locked the doors to keep them safe.
+act1.calloway_key.a_3,They were already sick. Nobody came out.
+act1.calloway_key.a_4,Lyle Marsh was the custodian. He sits on the school roof and will not come down. Talk to him.
+act1.calloway_key.a_c1,I will find him.
+act1.marsh.first_1,A man in a grey work shirt sits by the vent with a ring of keys in his lap.
+act1.marsh.first_2,Keep your voice down. She hears better than you do.
+act1.marsh.first_3,Lyle Marsh. Twenty-two years I have opened these doors every morning.
+act1.marsh.hub_1,"You want the marshal's key. It is down there with him, in the gym."
+act1.marsh.hub_2,It is quiet. I had forgotten what this building sounds like.
+act1.marsh.hub_c1,Who is she?
+act1.marsh.hub_c2,How do I get past her?
+act1.marsh.hub_c3,Why do you stay up here?
+act1.marsh.hub_c4,You can come down now.
+act1.marsh.hub_c5,"Stay safe, Lyle."
+act1.marsh.she_1,"I do not know who she was. One of the sixty. The others lie down around her, like children."
+act1.marsh.how_1,"She hardly sees. She goes by sound, and she runs straight at it. So step aside."
+act1.marsh.how_2,In the dark nothing you do will hurt her. The gym lamps make her soft. A torch does not.
+act1.marsh.how_3,"There are three breakers. Each one lights its part of the floor for a short while, and each one is loud."
+act1.marsh.how_4,"The growths in the gym are her nests. Cut them down first, and she has nobody to call."
+act1.marsh.how_5,"The air is foul down there. Bring a respirator. And do not leave halfway, or she mends."
+act1.marsh.stay_1,I helped him carry the mats in. I held the door for them.
+act1.marsh.stay_2,Somebody should be here who knows their names.
+act1.marsh.down_1,Soon. I will lock up first. I always do.
 act1.haddad.first_1,She looks at your eyes and your gums before she looks at your face.
 act1.haddad.first_2,"No fever. Good. Noor Haddad, I was a nurse at the urgent care on Ward Street."
 act1.haddad.hub_1,"Are you hurt, or are you asking?"
@@ -156,6 +194,16 @@ act1.tower.talk,Call Wren from the radio in the engine house
 act1.tower.board,Look at the board in the engine house
 act1.tower.title,Line of sight
 act1.tower.summary,The relay on the water tower would carry Wren's voice much further. It is work you know.
+act1.gym.calloway,Ask Ines Calloway who had the key
+act1.gym.marsh,Find Lyle Marsh on the school roof
+act1.gym.mother,Break the den in the school gym
+act1.gym.title,Sixty people
+act1.gym.summary,"The key to the bridge went into the school with the evacuation marshal, and did not come out."
+act1.bridge.day,Wait for the morning of day 6
+act1.bridge.bolt,Unlock the gate on the Mill Race bridge
+act1.bridge.wren,Listen to Wren
+act1.bridge.title,Mill Race
+act1.bridge.summary,"The key, the timer and the river. After that, Brennock."
 act1.job_food.tins,Bring Ada Pruitt canned food
 act1.job_food.title,Nineteen people
 act1.job_food.summary,Ada Pruitt counts the tins in the church hall every night.
@@ -184,7 +232,13 @@ act1.signal.parts,Electronics for the transmitter
 act1.signal.parts_hint,"Radio shops, offices, the station."
 act1.signal.fuel,Fuel for its generator
 act1.signal.fuel_hint,Garages and the gas station.
+ending.act1.title,The far bank
 ending.signal.title,Signal
+ending.act1.gate,"The gate rolls back on its own weight. The bridge is long, and the river under it is the first thing in weeks that sounds clean."
+ending.act1.behind,Behind you somebody rings a handbell at Saint Brendan's. It is six o'clock.
+ending.act1.lyle,Lyle Marsh has locked the school. He walks home by the middle of the road.
+ending.act1.ahead,"Ahead is Brennock. Tall, dark, and nowhere near empty."
+ending.act1.end,This is the end of Act 1.
 ending.signal.heard,Every set in the country says it at once. There are people alive in Calder. Then it says their names.
 ending.signal.open,"By noon there is a gap in the Line, and buses in it."
 act1.wren.name,Wren
@@ -196,7 +250,12 @@ act1.dunn.name,Walter Dunn
 act1.dunn.bark_1,Other ear.
 act1.haddad.name,Noor Haddad
 act1.haddad.bark_1,Wash your hands.
+act1.marsh.name,Lyle Marsh
+act1.marsh.bark_1,Quiet. She is listening.
+act1.item.bridge_key.name,Bridge key
+act1.item.bridge_key.desc,"It hung around the marshal's neck. Mill Race, east gate."
 act1.item.courier_bag.name,Courier's bag
 act1.item.courier_bag.desc,"Forty letters, some of them wet. None of them opened."
 act1.use.relay,Splice the relay
+act1.use.gate,Unlock the gate
 act1.use.bag,Take the bag

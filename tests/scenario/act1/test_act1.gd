@@ -1,15 +1,19 @@
 extends GutTest
-## A bot plays Act 1 from a new game to the escape board and all four jobs, through the real
-## flow, maps, people and radio. After the first thing that goes wrong it does no more. It is
-## carried from place to place, because tests/scenario/millrace walks the streets, and the
-## infected are removed where they would only make the result a matter of luck.
+## A bot plays Act 1 from a new game to its ending, through the real flow, maps, people and
+## radio. After the first thing that goes wrong it does no more. It is carried from place to
+## place, because tests/scenario/millrace walks the streets, and the infected are removed where
+## they would only make the result a matter of luck.
 
 const FOLDER: String = "user://test_act1"
 const SLOT: StringName = &"slot_1"
 const RUN_SEED: int = 3
 const PRUITT: StringName = &"npc.millrace.pruitt"
 const BYE: Array[String] = [
-	"act1.calloway.hub_c4", "act1.dunn.hub_c3", "act1.haddad.hub_c3", "millrace.pruitt.bye"
+	"act1.calloway.hub_c4",
+	"act1.dunn.hub_c3",
+	"act1.haddad.hub_c3",
+	"act1.marsh.hub_c5",
+	"millrace.pruitt.bye"
 ]
 
 var _flow: FlowService = null
@@ -240,10 +244,15 @@ func _wait_for_day(day: int) -> void:
 # --- The act
 
 
-func test_a_bot_plays_the_first_days_of_act_one() -> void:
+func test_a_bot_plays_act_one_from_start_to_finish() -> void:
+	watch_signals(Events.progress)
 	await _first_day()
 	await _church_and_tower()
 	await _jobs()
+	await _gym_and_bridge()
+	await _bot.frames(10)
+	assert_signal_emitted_with_parameters(Events.progress, "ending_reached", [&"act1"])
+	assert_eq(GameFlow.state, GameFlow.State.ENDING)
 
 
 func _first_day() -> void:
@@ -312,6 +321,10 @@ func _jobs() -> void:
 	await _go("church")
 	await _talk(&"npc.act1.dunn")
 	await _expect_done("job_shop")
+	# Calloway talks of the key first, because that is what the story waits for.
+	await _expect("gym", "trail")
+	await _talk(&"npc.act1.calloway", ["act1.calloway_key.a_c1"])
+	await _expect("gym", "roof")
 	await _talk(&"npc.act1.calloway", ["act1.job_letters.topic", "act1.job_letters.a_c1"])
 	await _go("station")
 	assert_true(await _use(_place(&"millrace.station.bag")), "found the bag")
@@ -319,3 +332,28 @@ func _jobs() -> void:
 	await _talk(&"npc.act1.calloway")
 	await _expect_done("job_letters")
 	assert_gt(Factions.current(get_tree()).reputation(&"faction.holdouts"), 30)
+
+
+func _gym_and_bridge() -> void:
+	await _go("school")
+	await _put(_place_on_roof(), Layers.Level.ROOF)
+	await _talk(&"npc.act1.marsh", ["act1.marsh.hub_c1", "act1.marsh.hub_c2"])
+	await _expect("gym", "den")
+	# The fight itself belongs to the tests of the dens.
+	await _clear_den(&"den.millrace.school")
+	await _expect_done("gym")
+	assert_eq(InventoryComponent.of(_bot.player).count_of(&"item.bridge_key"), 1)
+	await _expect("bridge", "wait")
+	await _wait_for_day(6)
+	await _expect("bridge", "gate")
+	for marker: MapMarker in _location("river_bridge").markers(StorySpot.MARKER):
+		if marker.text("id") == "millrace.bridge.gate":
+			await _put(marker.global_position() + Vector2(0, Units.m(2)))
+	assert_true(await _use(_place(&"millrace.bridge.gate")), "the gate opens")
+	var is_over: Callable = func() -> bool: return GameFlow.state == GameFlow.State.ENDING
+	# The messages of five days wait in a row, because the bot slept through none of them.
+	assert_true(await _bot.wait_until(is_over, 150.0), "Wren says goodbye and the act ends")
+
+
+func _place_on_roof() -> Vector2:
+	return _location("school").cell_to_world(Vector2i(45, 22))
