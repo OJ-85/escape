@@ -78,7 +78,7 @@ func _coldwater() -> void:
 	_expect_unseen("Solvay")
 	await _use(&"coldwater.solvay.notes")
 	await _talk(&"npc.main.solvay", ["main.solvay_tape.a_c1"])
-	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 7)
+	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 6, "the most there is")
 	await _call_wren()
 	_expect("road", "gate")
 	await _use(&"coldwater.crossing.gate")
@@ -99,7 +99,7 @@ func _buffer() -> void:
 	_expect("wren", "beacon")
 	await _use(&"buffer.relay.beacon")
 	_expect_unseen("the beacon")
-	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 10)
+	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 6)
 	_expect("way_out", "plan")
 	await _call_wren(["main.wren.hub_c1"])
 

@@ -10,6 +10,9 @@ const STOPPED: StringName = &"stopped"
 var is_known: bool = false
 var is_stopped: bool = false
 
+## The run is from before the strike moved to an earlier day, and was already far along. It keeps
+## the old day, or the state would burn as soon as the save is opened.
+var _keeps_old_day: bool = false
 ## Days won, by the story action that won them.
 var _delays: Dictionary[StringName, int] = {}
 
@@ -30,7 +33,7 @@ func delay_days() -> int:
 	var sum: int = 0
 	for days: int in _delays.values():
 		sum += days
-	return mini(sum, _tuning().integer("cauterize.delay_max_days"))
+	return mini(sum, _integer("delay_max_days"))
 
 
 ## Each story action counts once. Returns the days that were really won.
@@ -43,7 +46,7 @@ func delay(action: StringName, days: int) -> int:
 
 
 func day() -> int:
-	return _tuning().integer("cauterize.day") + delay_days()
+	return _integer("day") + delay_days()
 
 
 func days_left() -> int:
@@ -65,16 +68,26 @@ func save_state() -> Dictionary:
 	var delays: Dictionary = {}
 	for action: StringName in _delays:
 		delays[String(action)] = _delays[action]
-	return {"known": is_known, "stopped": is_stopped, "delays": delays}
+	return {"known": is_known, "stopped": is_stopped, "delays": delays, "old_day": _keeps_old_day}
 
 
 func load_state(state: Dictionary) -> void:
 	is_known = state["known"] as bool
 	is_stopped = state["stopped"] as bool
+	if state.has("old_day"):
+		_keeps_old_day = state["old_day"] as bool
+	else:
+		var from: int = _tuning().integer("cauterize.before_change.from_day")
+		_keeps_old_day = GameClock.day() >= from
 	_delays.clear()
 	var delays: Dictionary = state["delays"]
 	for action: String in delays:
 		_delays[StringName(action)] = int(delays[action] as float)
+
+
+func _integer(key: String) -> int:
+	var old: String = "before_change." if _keeps_old_day else ""
+	return _tuning().integer("cauterize." + old + key)
 
 
 static func _tuning() -> TuningTable:
