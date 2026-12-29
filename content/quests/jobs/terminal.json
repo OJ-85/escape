@@ -7,8 +7,8 @@
     "repeat_after_hours": 48,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
-      {"do": "give_item", "item": "item.shells", "count": 6},
-      {"do": "give_item", "item": "item.bandage", "count": 2}
+      {"do": "give_item", "item": "item.shells", "count": 8},
+      {"do": "give_item", "item": "item.first_aid_kit"}
     ],
     "stages": [
       {
@@ -38,8 +38,8 @@
     "repeat_after_hours": 48,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
-      {"do": "give_item", "item": "item.shells", "count": 6},
-      {"do": "give_item", "item": "item.bandage", "count": 2}
+      {"do": "give_item", "item": "item.shells", "count": 8},
+      {"do": "give_item", "item": "item.first_aid_kit"}
     ],
     "stages": [
       {
@@ -69,8 +69,8 @@
     "repeat_after_hours": 48,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
-      {"do": "give_item", "item": "item.shells", "count": 6},
-      {"do": "give_item", "item": "item.bandage", "count": 2}
+      {"do": "give_item", "item": "item.shells", "count": 8},
+      {"do": "give_item", "item": "item.first_aid_kit"}
     ],
     "stages": [
       {
@@ -101,6 +101,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 6},
       {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
+      {"do": "give_item", "item": "item.painkillers", "count": 2},
       {"do": "give_item", "item": "item.energy_drink"}
     ],
     "stages": [
@@ -131,6 +132,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 6},
       {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
+      {"do": "give_item", "item": "item.painkillers", "count": 2},
       {"do": "give_item", "item": "item.energy_drink"}
     ],
     "stages": [
@@ -161,6 +163,7 @@
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 6},
       {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
+      {"do": "give_item", "item": "item.painkillers", "count": 2},
       {"do": "give_item", "item": "item.energy_drink"}
     ],
     "stages": [
@@ -190,7 +193,7 @@
     "repeat_after_hours": 60,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
-      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.bandage", "count": 6},
       {"do": "give_item", "item": "item.lockpick", "count": 2}
     ],
     "stages": [
@@ -217,8 +220,7 @@
     "repeat_after_hours": 60,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
-      {"do": "give_item", "item": "item.suppressant"},
-      {"do": "give_item", "item": "item.lockpick", "count": 2}
+      {"do": "give_item", "item": "item.suppressant"}
     ],
     "stages": [
       {
@@ -229,7 +231,7 @@
             "text_key": "jobs.terminal_bring_canned_food.work",
             "type": "deliver",
             "item": "item.canned_food",
-            "count": 4,
+            "count": 6,
             "npc": "npc.main.osei"
           }
         ]
@@ -244,8 +246,7 @@
     "repeat_after_hours": 60,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
-      {"do": "give_item", "item": "item.suppressant"},
-      {"do": "give_item", "item": "item.lockpick", "count": 2}
+      {"do": "give_item", "item": "item.suppressant"}
     ],
     "stages": [
       {
@@ -256,7 +257,7 @@
             "text_key": "jobs.terminal_bring_battery.work",
             "type": "deliver",
             "item": "item.battery",
-            "count": 2,
+            "count": 3,
             "npc": "npc.main.osei"
           }
         ]
@@ -271,8 +272,9 @@
     "repeat_after_hours": 36,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 3},
-      {"do": "give_item", "item": "item.grapple_line"},
-      {"do": "give_item", "item": "item.water_bottle"}
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.water_bottle"},
+      {"do": "job_first_reward", "flag": "jobs.terminal_scout.first_reward", "item": "item.grapple_line"}
     ],
     "stages": [
       {
@@ -300,8 +302,9 @@
     "repeat_after_hours": 36,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 3},
-      {"do": "give_item", "item": "item.grapple_line"},
-      {"do": "give_item", "item": "item.water_bottle"}
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.water_bottle"},
+      {"do": "job_first_reward", "flag": "jobs.terminal_scout.first_reward", "item": "item.grapple_line"}
     ],
     "stages": [
       {
@@ -329,8 +332,8 @@
     "repeat_after_hours": 48,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
-      {"do": "give_item", "item": "item.hot_meal", "count": 2},
-      {"do": "give_item", "item": "item.tape"}
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.painkillers"}
     ],
     "stages": [
       {
@@ -362,8 +365,8 @@
     "repeat_after_hours": 48,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
-      {"do": "give_item", "item": "item.hot_meal", "count": 2},
-      {"do": "give_item", "item": "item.tape"}
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.painkillers"}
     ],
     "stages": [
       {
@@ -395,8 +398,8 @@
     "repeat_after_hours": 48,
     "on_complete": [
       {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
-      {"do": "give_item", "item": "item.hot_meal", "count": 2},
-      {"do": "give_item", "item": "item.tape"}
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.painkillers"}
     ],
     "stages": [
       {

@@ -8,7 +8,10 @@
     },
     "wits": {
       "search": 4,
-      "craft": 8,
+      "craft_per_value": 0.3,
+      "craft_least": 1,
+      "craft_most": 15,
+      "craft_first": 20,
       "blueprint": 30
     }
   },

@@ -28,7 +28,7 @@ Sandboxes, opened with `make run ARGS="--sandbox=<name>"`: `progression/progress
 | --- | --- |
 | Agility | traversal moves, announced by the traversal feature |
 | Force | damage dealt to infected and fighting humans, and their maximum health when they die by the player's hand |
-| Wits | the first search of a container, everything crafted, blueprints read. Stealth has to announce its own. |
+| Wits | the first search of a container, blueprints read, and everything crafted: by the value of what was made, more the first time, and without the bonus of the night. Stealth has to announce its own. |
 
 Each tree has 10 levels. `Events.progress.skill_level_reached` reports each one.
 

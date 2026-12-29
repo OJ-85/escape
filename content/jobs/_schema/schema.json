@@ -85,12 +85,27 @@
           "count": {
             "type": "integer",
             "minimum": 1
+          },
+          "rewards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "do"
+              ],
+              "properties": {
+                "do": {
+                  "type": "string"
+                }
+              }
+            }
           }
         }
       }
     },
     "rewards": {
       "type": "array",
+      "description": "A target can have its own, which it pays instead.",
       "items": {
         "type": "object",
         "required": [
@@ -102,6 +117,11 @@
           }
         }
       }
+    },
+    "first_reward": {
+      "type": "string",
+      "x-ref": "items",
+      "description": "Given on top, once in a run, the first time any job of this template is done."
     },
     "reputation": {
       "type": "number"

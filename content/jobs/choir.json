@@ -76,7 +76,7 @@
     ],
     "rewards": [
       {"do": "give_item", "item": "item.pine_tea", "count": 2},
-      {"do": "give_item", "item": "item.chemicals", "count": 2}
+      {"do": "give_item", "item": "item.chemicals", "count": 3}
     ],
     "reputation": 4,
     "rest_hours": 60
@@ -95,7 +95,10 @@
       {"key": "fire_tower", "name": "the fire tower", "location": "location.coldwater.fire_tower"},
       {"key": "spillway", "name": "the spillway", "location": "location.coldwater.spillway"}
     ],
-    "rewards": [{"do": "give_item", "item": "item.hot_meal"}, {"do": "give_item", "item": "item.bloom", "count": 2}],
+    "rewards": [
+      {"do": "give_item", "item": "item.pine_tea"},
+      {"do": "give_item", "item": "item.bloom"}
+    ],
     "reputation": 3,
     "rest_hours": 36
   },
@@ -119,7 +122,10 @@
       {"key": "mine", "name": "the mine", "location": "location.coldwater.mine", "cell": [8, 21]},
       {"key": "sawmill", "name": "the sawmill", "location": "location.coldwater.sawmill", "cell": [26, 21]}
     ],
-    "rewards": [{"do": "give_item", "item": "item.flares", "count": 2}, {"do": "give_item", "item": "item.bandage"}],
+    "rewards": [
+      {"do": "give_item", "item": "item.flares", "count": 2},
+      {"do": "give_item", "item": "item.bandage", "count": 2}
+    ],
     "reputation": 4,
     "rest_hours": 48,
     "prop": "sprite.world.nightstand"

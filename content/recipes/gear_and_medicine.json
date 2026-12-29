@@ -1,9 +1,9 @@
 [
-  {"id": "recipe.battery", "item": "item.battery", "needs": [{"item": "item.electronics", "count": 1}, {"item": "item.chemicals", "count": 1}], "station": "workbench", "tier": 2, "minutes": 15},
+  {"id": "recipe.battery", "item": "item.battery", "needs": [{"item": "item.electronics", "count": 1}, {"item": "item.scrap", "count": 1}], "station": "workbench", "tier": 2, "minutes": 15},
   {"id": "recipe.torch", "item": "item.torch", "needs": [{"item": "item.scrap", "count": 2}, {"item": "item.battery", "count": 1}], "station": "workbench", "tier": 1, "minutes": 15},
   {"id": "recipe.padded_jacket", "item": "item.padded_jacket", "needs": [{"item": "item.cloth", "count": 10}, {"item": "item.tape", "count": 4}], "station": "workbench", "tier": 1, "minutes": 45},
   {"id": "recipe.respirator", "item": "item.respirator", "needs": [{"item": "item.cloth", "count": 4}, {"item": "item.chemicals", "count": 3}, {"item": "item.scrap", "count": 4}, {"item": "item.tape", "count": 2}], "station": "workbench", "tier": 3, "minutes": 60},
   {"id": "recipe.first_aid_kit", "item": "item.first_aid_kit", "needs": [{"item": "item.bandage", "count": 2}, {"item": "item.painkillers", "count": 1}, {"item": "item.tape", "count": 1}], "station": "workbench", "tier": 2, "minutes": 20},
-  {"id": "recipe.suppressant", "item": "item.suppressant", "needs": [{"item": "item.bloom", "count": 2}, {"item": "item.chemicals", "count": 4}, {"item": "item.bottle", "count": 1}], "station": "workbench", "tier": 4, "minutes": 120, "blueprint": "item.blueprint_suppressant"},
-  {"id": "recipe.grapple_line", "item": "item.grapple_line", "needs": [{"item": "item.cloth", "count": 6}, {"item": "item.scrap", "count": 12}, {"item": "item.blades", "count": 2}, {"item": "item.tape", "count": 4}], "station": "workbench", "tier": 4, "minutes": 120}
+  {"id": "recipe.suppressant", "item": "item.suppressant", "needs": [{"item": "item.bloom", "count": 2}, {"item": "item.chemicals", "count": 2}, {"item": "item.bottle", "count": 1}], "station": "workbench", "tier": 4, "minutes": 120, "blueprint": "item.blueprint_suppressant"},
+  {"id": "recipe.grapple_line", "item": "item.grapple_line", "needs": [{"item": "item.cloth", "count": 6}, {"item": "item.scrap", "count": 16}, {"item": "item.blades", "count": 2}, {"item": "item.tape", "count": 4}], "station": "workbench", "tier": 4, "minutes": 120}
 ]
