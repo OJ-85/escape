@@ -9,6 +9,7 @@ Run it after every change to a template: python3 tools/jobs/expand.py
 import csv
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -88,7 +89,7 @@ def expand(faction: str, templates: list[dict]) -> tuple[list, list, list]:
             quest = f"quest.jobs.{name}"
             for part in ("title", "summary", "offer", "work"):
                 words = template["words"][part].replace("{name}", target["name"])
-                texts.append((f"jobs.{name}.{part}", words[0].upper() + words[1:]))
+                texts.append((f"jobs.{name}.{part}", capitalized(words)))
             stages = [{"id": "work", "objectives": [
                 objective(template | {"giver": giver}, target, f"jobs.{name}.work")
             ]}]
@@ -157,6 +158,11 @@ def expand(faction: str, templates: list[dict]) -> tuple[list, list, list]:
             }],
         })
     return quests, talks, texts
+
+
+def capitalized(words: str) -> str:
+    """The names of targets are in lower case, and some sentences begin with one."""
+    return re.sub(r"(^|[.!?] )([a-z])", lambda match: match[1] + match[2].upper(), words)
 
 
 def target_node(name: str) -> str:

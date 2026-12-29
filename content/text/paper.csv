@@ -133,7 +133,6 @@ paper.price_pay.topic,I have the tape and the electronics.
 paper.crew.a_1,"One sheet, one person. That is what I said, and it is still true."
 paper.crew.a_2,"But a contractor may bring a crew. It is a longer sheet. Three more rolls of tape, and they go ahead of you with the early shift."
 paper.crew.yes,(Give Sayre three rolls of tape.)
-paper.not_now,Not now.
 paper.crew.done_1,Good. Tell them to look bored. It is the only thing I cannot draw.
 paper.crew.topic,I will not be alone.
 paper.name_ask.look,"Amsel looks at the stamp for a long time, and then at the door."
@@ -149,12 +148,10 @@ paper.blood_ask.a_own,"Yours is still clean. I can draw it now, and then it stay
 paper.blood_ask.a_other,"Not yours, no. Amsel's would do. Amsel is frightened of getting ill, so it costs one suppressant."
 paper.blood_ask.own,Draw mine.
 paper.blood_ask.pay,(Give Okafor a suppressant.)
-paper.not_now,Not now.
 paper.blood_ask.done_1,"Keep it warm and keep it hidden. If your eyes turn, throw it away, because then it will not help you."
 paper.blood_ask.topic,I need blood that passes the test.
 paper.spare.a_1,"You lost one? I have another, with a hole in it. Two pieces of cloth, and the hole is your business."
 paper.spare.yes,(Give Doyle two pieces of cloth.)
-paper.not_now,Not now.
 paper.spare.topic,Do you have a contractor's uniform?
 paper.use.uniform,Take a uniform
 paper.use.stamp,Stamp the sheet

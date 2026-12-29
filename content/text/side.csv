@@ -32,18 +32,18 @@ side.room_12.church_use,Put the register with the others
 side.cold_box.title,The insulin round
 side.cold_box.summary,A driver kept three people alive with a cold box and a list. The driver is dead. The box is still cold.
 side.cold_box.round,"Three doors on the list, and the ice will last for as long as it lasts."
-side.cold_box.round_depot,Deliver to L. Marsh at the line depot
+side.cold_box.round_depot,Deliver to L. Quist at the station
 side.cold_box.round_church,Deliver to the vestry of the church
 side.cold_box.round_tower,Deliver to the keeper of the water tower
 side.cold_box.back,"The driver's note says that the empty box goes back to the clinic, for the next one who does the round."
 side.cold_box.back_clinic,Return the cold box to the clinic
 side.cold_box_driver.a_1,"A man in a pharmacy jacket sits against the wall with his arms around a cold box. He has been dead for a day, or two. The ice inside is not."
-side.cold_box_driver.a_2,"A list is taped to the lid. 'Depot, L. Vestry, side door. Tower, knock twice. They cannot come to you, so do not be late.'"
+side.cold_box_driver.a_2,"A list is taped to the lid. 'Station, L. Vestry, side door. Tower, knock twice. They cannot come to you, so do not be late.'"
 side.cold_box_driver.a_c1,Take the box.
 side.cold_box_driver.a_c2,Not now.
 side.cold_box_driver.b_1,"His hands let go of it easily, as if he had been waiting for somebody."
 side.cold_box.driver_use,Search the driver
-side.cold_box_depot.a_1,"A camp bed, a wall of bus timetables, and a voice from behind the partition."
+side.cold_box_depot.a_1,"A camp bed, a wall of old train timetables, and a voice from behind the partition."
 side.cold_box_depot.a_2,"You are not him. No, do not tell me. Put it on the shelf and tell me what day it is."
 side.cold_box_depot.a_c1,Tell them the day.
 side.cold_box_depot.b_1,"Then he was never late. Not once. Take the shells from the drawer, I cannot hold a gun steady any more."
@@ -69,19 +69,19 @@ side.locker_31.title,Locker 31
 side.locker_31.summary,"A key on a dead man's neck, with a number and nothing else."
 side.locker_31.locker,It is the kind of key that opens a locker. The bus depot has a wall of them.
 side.locker_31.locker_open,Find locker 31 at the line depot
-side.locker_31.letter,The locker held a packed bag and a letter to somebody at the radio shop.
-side.locker_31.letter_told,Take the letter to the radio shop
+side.locker_31.letter,The locker held a packed bag and a letter to somebody at the dress shop in Millrace Plaza.
+side.locker_31.letter_told,Take the letter to the dress shop in Millrace Plaza
 side.locker_31_key.a_1,"He made it as far as the ticket hall. Around his neck, on a bootlace, hangs a small flat key. 31."
 side.locker_31_key.a_c1,Take the key.
 side.locker_31_key.a_c2,Leave it with him.
 side.locker_31.key_use,Look at the key
-side.locker_31_locker.a_1,"A packed bag. Two tickets to the coast. Two toothbrushes. An envelope: 'Ines, radio shop, by hand.'"
+side.locker_31_locker.a_1,"A packed bag. Two tickets to the coast. Two toothbrushes. An envelope: 'Rosalie, dress shop, by hand.'"
 side.locker_31_locker.a_c1,Take the envelope. Leave the bag.
 side.locker_31_locker.a_c2,"Take the envelope, and what is useful in the bag."
 side.locker_31.locker_use,Open locker 31
-side.locker_31_ines.a_1,"If that is Teo, he is five weeks late, and I have been very calm about it."
+side.locker_31_ines.a_1,"If that's Dev, he's five weeks late, and I've been very calm about it."
 side.locker_31_ines.a_c1,Push the envelope under the door.
-side.locker_31_ines.a_c2,Teo is dead.
+side.locker_31_ines.a_c2,Dev is dead.
 side.locker_31_ines.b_1,"Paper. And then nothing, for a long time."
 side.locker_31_ines.b_2,He packed. I told everybody that he would not. I told him that he would not.
 side.locker_31_ines.b_c1,There were two toothbrushes.
@@ -92,7 +92,7 @@ side.locker_31_ines.c_c2,I did not look.
 side.locker_31_ines.d_1,Two. ... There is a tool roll on the shelf by you. He always wanted me to give it to somebody who fixes things.
 side.locker_31_ines.e_1,"Take the tool roll from the shelf. And close the front door, please. It lets in the cold."
 side.locker_31.ines_use,Knock at the back room
-side.ines.name,Ines
+side.ines.name,Rosalie
 side.ines.bark_1,...
 side.garrick.name,Garrick Bell
 side.garrick.bark_1,That wall is mine up to the third brick.
@@ -102,23 +102,23 @@ side.lorne.bark_1,Ask him where the tins are.
 side.lorne.bark_2,My brother is a liar with a very good memory.
 side.two_brothers.title,Forty tins
 side.two_brothers.summary,"Two brothers guard two buildings against each other. Forty tins of food are gone, and each knows who took them."
-side.two_brothers.other,Garrick at the strip mall says that Lorne took the tins. Lorne lives at the firehouse.
-side.two_brothers.other_lorne,Hear what Lorne has to say at the firehouse
+side.two_brothers.other,Garrick at the plaza says that Lorne took the tins. Lorne lives in the toll house at the bridge.
+side.two_brothers.other_lorne,Hear what Lorne has to say at the toll house on the Mill Race bridge
 side.two_brothers.look,"Neither has them. The tins stood in the old school kitchen, and nobody has gone back to look."
 side.two_brothers.look_found,Look for the tins at the school
 side.two_brothers.tell,"Rats, a broken shelf and a child's blanket. Somebody small lived on those tins for a while."
 side.two_brothers.tell_told,Tell one of the brothers
-side.two_brothers_start.a_1,"You did not come from the firehouse, did you? Good. My brother lives there. Lorne. He has forty tins of peaches that belong to me."
+side.two_brothers_start.a_1,"You didn't come from the toll house, did you? Good. My brother lives there. Lorne. He's got forty cans of peaches that belong to me."
 side.two_brothers_start.a_c1,I could ask him.
 side.two_brothers_start.a_c2,That is between you two.
 side.two_brothers_start.b_1,Ask him. Watch his left eye when he answers.
 side.two_brothers_start.c_1,Everything is between us two. That is what is wrong with it.
-side.two_brothers_lorne.a_1,He sent you. For the peaches. I have not spoken with him since April because of those peaches. I do not have them. He has them.
+side.two_brothers_lorne.a_1,He sent you. For the peaches. I haven't spoken to him since the first week because of those peaches. I don't have them. He has them.
 side.two_brothers_lorne.a_c1,Where did you last see them?
 side.two_brothers_lorne.b_1,"In the kitchen of the school, on the top shelf, where we both could see them. Then there was a noise and we both ran, and only one of us has been back. He says that it was me."
 side.two_brothers_lorne.b_c1,I will go and look.
 side.two_brothers_tins.a_1,"The shelf has come down. Behind it, in the space under the stairs, lie a child's blanket, a spoon, and forty empty tins, washed, in rows of ten."
-side.two_brothers_tins.a_2,"On the wall is a height mark with a date. And another one, above it. Whoever it was, was growing."
+side.two_brothers_tins.a_2,"On the wall is a height mark with a date, and a second one just above it, four days later. For that one somebody stood on tiptoe."
 side.two_brothers_tins.a_c1,Take the spoon as proof.
 side.two_brothers.tins_use,Search the shelf
 side.two_brothers_tell_garrick.a_1,Well? Where are they?
@@ -126,7 +126,7 @@ side.two_brothers_tell_garrick.a_c1,A child ate them. All forty. And washed the 
 side.two_brothers_tell_garrick.a_c2,Lorne had them all along.
 side.two_brothers_tell_garrick.b_1,...
 side.two_brothers_tell_garrick.b_2,Washed them. Our mother used to... Where is the child now?
-side.two_brothers_tell_garrick.b_c1,"Gone. Grown out of the place, by the marks on the wall."
+side.two_brothers_tell_garrick.b_c1,Gone. The last mark on the wall is two weeks old.
 side.two_brothers_tell_garrick.c_1,I knew it. I knew it! Take these. I will need the rest of them for myself.
 side.two_brothers_tell_garrick.c_2,It is what they both wanted to hear. It is very quiet afterwards.
 side.two_brothers_tell_garrick.d_1,"Then I had better go over and tell Lorne. Before I think about it. Here, take something. It is more than forty tins' worth, and I do not want to count."
@@ -135,7 +135,7 @@ side.two_brothers_tell_lorne_end.a_c1,A child ate them. All forty. And washed th
 side.two_brothers_tell_lorne_end.a_c2,Garrick had them all along.
 side.two_brothers_tell_lorne_end.b_1,...
 side.two_brothers_tell_lorne_end.b_2,Washed them. Our mother used to... Where is the child now?
-side.two_brothers_tell_lorne_end.b_c1,"Gone. Grown out of the place, by the marks on the wall."
+side.two_brothers_tell_lorne_end.b_c1,Gone. The last mark on the wall is two weeks old.
 side.two_brothers_tell_lorne_end.c_1,I knew it. I knew it! Take these. I will need the rest of them for myself.
 side.two_brothers_tell_lorne_end.c_2,It is what they both wanted to hear. It is very quiet afterwards.
 side.two_brothers_tell_lorne_end.d_1,"Then I had better go over and tell Garrick. Before I think about it. Here, take something. It is more than forty tins' worth, and I do not want to count."
@@ -260,9 +260,9 @@ side.the_queen.title,The queen
 side.the_queen.summary,"One hive in the valley is still alive, and its honey is a strange colour."
 side.the_queen.smoke,The keeper's book says that the bees feed on the bloom and do not turn. Nobody else in the valley can say that.
 side.the_queen.smoke_sample,Take honey from the living hive
-side.the_queen.give,"Sister Wick would call it a sign. The rangers had a doctor once, who would have called it a sample."
+side.the_queen.give,"Sister Wick would call it a sign. The rangers' doctor, who has a room at Company Row now, would call it a sample."
 side.the_queen.give_choir,Take the honey to Sister Wick
-side.the_queen.give_ranger,Leave the honey for the doctor at the ranger station
+side.the_queen.give_ranger,Leave the honey for the doctor at Company Row
 side.the_queen_book.a_1,"'Hive 1, dead. Hive 2, dead. Hive 3, on the bloom since May, and strong. The honey is grey. I have eaten it for a week and I feel nothing. I mean that I feel nothing bad.'"
 side.the_queen_book.a_2,"The entries stop in August, in the middle of a sentence about clover."
 side.the_queen_book.a_c1,Look for hive 3.
@@ -280,7 +280,7 @@ side.the_queen_wick.a_2,It lives in the bloom and stays what it is. Do you know 
 side.the_queen_wick.a_c1,Take it. All of it.
 side.the_queen_wick.a_c2,I have not decided.
 side.the_queen_wick.b_1,"I will keep it on the altar, and I will not let them eat it. Not all at once."
-side.the_queen_doctor.a_1,"A doctor's bench, with labelled jars in rows. The last label has nothing on it yet. Someone still sweeps in here."
+side.the_queen_doctor.a_1,"A doctor's bench in a miner's kitchen, with labeled jars in rows. The last label has nothing on it yet. Somebody still sweeps in here."
 side.the_queen_doctor.a_c1,"Leave the honey, and write down where it came from."
 side.the_queen_doctor.a_c2,Leave the honey and the queen.
 side.the_queen_doctor.a_c3,Not yet.

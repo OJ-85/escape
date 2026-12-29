@@ -33,7 +33,7 @@
           {
             "id": "home",
             "type": "meet",
-            "text_key": "companions.rusk.home",
+            "text_key": "companions.rusk.bring_home",
             "when": [{"if": "companion", "npc": "npc.companions.rusk", "state": "safe"}]
           }
         ]

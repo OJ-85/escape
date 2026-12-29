@@ -21,8 +21,8 @@
   },
   {
     "id": "side_spot.the_queen_doctor",
-    "location": "location.coldwater.ranger_station",
-    "cell": [9, 7],
+    "location": "location.coldwater.company_row",
+    "cell": [31, 11],
     "prop": "sprite.world.medical_cart",
     "use_key": "side.the_queen.doctor_use",
     "dialogue": "dialogue.side.the_queen_doctor",

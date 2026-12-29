@@ -57,7 +57,7 @@ companions.teo.title,Man on the roof
 companions.teo.summary,"Teo Lasko fixed school buses. He has been on the roof of Millrace Plaza for three days, and his hand is getting worse."
 companions.teo.find,Get to Millrace Plaza
 companions.teo.free,Find Teo on the roof and see to his hand
-companions.teo.home,Bring Teo to one of your hideouts
+companions.teo.bring_home,Bring Teo to one of your hideouts
 companions.teo.saved,"Teo drives a school bus again, in another state. He counts the children on, and he counts them off."
 companions.teo.left,"Teo stayed behind to hold a door. When the noise stopped, the door was still shut."
 companions.teo.dead,Nobody ever learned what became of the driver of the 14. Eleven families still ask.
@@ -85,7 +85,7 @@ companions.thole.title,Positive
 companions.thole.summary,Corporal Thole guarded the holding pens until her own test came back. Her unit left her on the wrong side of the wire.
 companions.thole.find,Get to the holding pens
 companions.thole.free,Talk to the corporal in the office of the pens
-companions.thole.home,Bring Anneke to one of your hideouts
+companions.thole.bring_home,Bring Anneke to one of your hideouts
 companions.thole.saved,"Anneke read forty names into the record. She held up the paper, so that they could see it for themselves."
 companions.thole.left,Corporal Thole walked back to the wire with her hands up. It bought you eleven minutes.
 companions.thole.dead,The form on the desk is complete. Under remarks it says: She came with me.
@@ -113,7 +113,7 @@ companions.dahl.title,The best view in Calder
 companions.dahl.summary,"Sunniva Dahl ran a crane in The Stacks. She has kept watch from the roof above the port since the first week, and nobody has relieved her."
 companions.dahl.find,Get to the container port
 companions.dahl.free,Find Sunniva on the roof and give her fuel
-companions.dahl.home,Bring Sunniva to one of your hideouts
+companions.dahl.bring_home,Bring Sunniva to one of your hideouts
 companions.dahl.saved,Sunniva told a hearing about a cold box and a ship. She brought her notebooks. They needed a trolley.
 companions.dahl.left,"From the far side you could still see the light that Sunniva kept on, so that you would find the way."
 companions.dahl.dead,Her notebook ends in the middle of a count.
@@ -141,7 +141,7 @@ companions.rusk.title,The last trapline
 companions.rusk.summary,Amos Rusk has hunted this valley for sixty years. Something in it has begun to call him by name.
 companions.rusk.find,Get to the old chapel
 companions.rusk.free,Bring the old hunter some water
-companions.rusk.home,Bring Amos to one of your hideouts
+companions.rusk.bring_home,Bring Amos to one of your hideouts
 companions.rusk.saved,"Amos rents a room with a porch. In the evening he sits on it, and it is quiet, and he goes in by himself."
 companions.rusk.left,"Amos turned round at the treeline. He said that somebody was calling, and that this time it was her."
 companions.rusk.dead,"They found wax plugs, a pair, laid neatly on a stone."
@@ -169,7 +169,7 @@ companions.imani.title,Night shift
 companions.imani.summary,"Imani Frost never left her last patient. He is dead now, and she has nothing left to leave with."
 companions.imani.find,Get to Saint Anselm Hospital
 companions.imani.free,Bring the night nurse a first aid kit
-companions.imani.home,Bring Imani to one of your hideouts
+companions.imani.bring_home,Bring Imani to one of your hideouts
 companions.imani.saved,"Imani works nights again. When a patient asks if she will stay, she sits down before she answers."
 companions.imani.left,Imani heard somebody calling from the wrong side. She went back with the kit under her arm.
 companions.imani.dead,There were nine beds on the third floor. Now there are ten names.
@@ -197,7 +197,7 @@ companions.kit.title,The runner
 companions.kit.summary,Kit Arroyo is seventeen and carries messages over the roofs of Brennock. Yesterday one of the ways across fell down.
 companions.kit.find,Get to the Courier print works
 companions.kit.free,Bring Kit something to eat on the roof
-companions.kit.home,Bring Kit to one of your hideouts
+companions.kit.bring_home,Bring Kit to one of your hideouts
 companions.kit.saved,Kit is not allowed on the roof of the new school. The caretaker has stopped putting the ladder away.
 companions.kit.left,"Kit went ahead to look, as always. This time nobody saw them come back over the edge."
 companions.kit.dead,"At the terminal, somebody still writes notes. They lie in a stack with nobody to carry them."

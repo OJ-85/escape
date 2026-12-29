@@ -290,9 +290,9 @@
     ]
   },
   {
-    "id": "quest.jobs.choir_lamp_old_chapel",
-    "title_key": "jobs.choir_lamp_old_chapel.title",
-    "summary_key": "jobs.choir_lamp_old_chapel.summary",
+    "id": "quest.jobs.choir_lamp_creamery",
+    "title_key": "jobs.choir_lamp_creamery.title",
+    "summary_key": "jobs.choir_lamp_creamery.summary",
     "faction": "faction.choir",
     "repeat_after_hours": 48,
     "on_complete": [
@@ -306,11 +306,11 @@
         "objectives": [
           {
             "id": "work",
-            "text_key": "jobs.choir_lamp_old_chapel.work",
+            "text_key": "jobs.choir_lamp_creamery.work",
             "type": "handle",
-            "location": "location.coldwater.old_chapel",
+            "location": "location.coldwater.creamery",
             "column": 10,
-            "row": 15,
+            "row": 16,
             "use_key": "jobs.choir_lamp.use",
             "prop": "sprite.world.nightstand"
           }
