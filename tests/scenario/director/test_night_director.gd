@@ -40,6 +40,9 @@ func _open() -> NightDirector:
 
 func _on_sent(infected: Infected) -> void:
 	var at: Vector2 = infected.global_position
+	# What events bring is not part of the waves that are counted here.
+	if infected.def.has_tag(NightDirector.OWN_ORDERS):
+		return
 	_sent.append({"at": at, "from_player": at.distance_to(sandbox.player.global_position)})
 
 
@@ -131,6 +134,30 @@ func _lit_lamps() -> int:
 	for node: Node in get_tree().get_nodes_in_group(Groups.LIGHT_SOURCE):
 		count += int(node.get_parent() is MapLight and (node as PointLight2D).enabled)
 	return count
+
+
+func test_a_drift_comes_out_of_the_dark() -> void:
+	var director: NightDirector = await _open()
+	GameClock.set_time(1, 23.5)
+	InfectedSystem.current(get_tree()).target_rules.append(
+		func(_infected: Infected, _target: Node2D) -> bool: return false
+	)
+	director.begin_night()
+	director.plan.waves.clear()
+	var def: NightEventDef = (
+		Content.registry(&"night_events").get_def(&"night_event.drift_passes") as NightEventDef
+	)
+	assert_not_null(director.start_event(def))
+	await seconds(6.0)
+	assert_eq(director.active_events.size(), 0, "everybody is there")
+	assert_eq(director.living().size(), 21)
+	var horde: DriftHorde = DriftHorde.of(director.living()[0])
+	assert_eq(horde.members.size(), 21, "in one horde")
+	assert_eq(director.attackers().size(), 0, "which takes no orders")
+	assert_true(
+		await bot.wait_until(func() -> bool: return _nearest(director) < Units.m(12.0), 60.0),
+		"it passes close by"
+	)
 
 
 func test_a_night_survives_saving() -> void:

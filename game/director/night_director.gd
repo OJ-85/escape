@@ -7,6 +7,7 @@ extends Node
 const GROUP: StringName = &"night_director"
 const SECTION: StringName = &"night_director"
 const STREAM: StringName = &"night_director"
+const OWN_ORDERS: StringName = &"own_orders"
 const SLOW_TICK_SECONDS: float = 1.0
 
 ## The night in progress, or null.
@@ -81,6 +82,14 @@ func living() -> Array[Infected]:
 		if infected != null and _owned.has(infected.save_id()):
 			result.append(infected)
 	return result
+
+
+## Those that search for the player or attack the hideout on its orders. Hordes and hunters
+## follow a will of their own.
+func attackers() -> Array[Infected]:
+	return living().filter(
+		func(infected: Infected) -> bool: return not infected.def.has_tag(OWN_ORDERS)
+	)
 
 
 ## The conditions of a night that begins now.
@@ -218,7 +227,7 @@ func _physics_process(delta: float) -> void:
 	_until_orders -= delta
 	if _until_orders <= 0.0:
 		_until_orders = _tuning.number("orders.every_seconds")
-		siege.command(living(), player(), random())
+		siege.command(attackers(), player(), random())
 
 
 func _slow_tick() -> void:
@@ -226,7 +235,7 @@ func _slow_tick() -> void:
 		# A run may begin in the middle of a night.
 		if plan == null:
 			begin_night()
-		var is_attacked: bool = is_waiting_to_spawn() or not living().is_empty()
+		var is_attacked: bool = is_waiting_to_spawn() or not attackers().is_empty()
 		_set_siege(NightSiege.home_around(player()) if is_attacked else null)
 	else:
 		_clear_up()
@@ -301,7 +310,7 @@ func _spawn_next(delta: float) -> void:
 	if _queue.is_empty() or _until_spawn > 0.0:
 		return
 	_until_spawn = _tuning.number("spawn.gap_seconds")
-	if living().size() >= _tuning.integer("spawn.live_limit"):
+	if attackers().size() >= _tuning.integer("spawn.live_limit"):
 		return
 	var at: Vector2 = _queue[0]["at"]
 	if not entry_finder().is_hidden(at):
