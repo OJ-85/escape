@@ -1,0 +1,31 @@
+// Where a run in the test region starts.
+@location location.worldgen.cabin
+@name worldgen.place.cabin
+@size 20 14
+@tags home
+
+@legend
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+w tile asset=tile.world.floor_wood
+C container kind=crate loot=loot.sandbox.tools
+L light colour=#ffd9a0 radius_m=6
+T prop asset=sprite.world.table_kitchen physics=low
+t prop asset=sprite.world.tree_dead physics=low
+A start
+
+@level street
+gggggggggggggggggggg
+gggggggggggggggggggg
+ggg#############gggg
+ggg#wwwwwwwwwww#gggg
+ggg#wwAwwwwwCww#gggg
+ggg=wwwwwwLwwww=gggg
+ggg#wwwwwwwwwww#gggg
+ggg#wTTwwwwwwww#gggg
+ggg#wwwwwwwwwww#gggg
+ggg######+######gggg
+gggggggggvgggggggggg
+gggggggggvgggggggtgg
+gggggggggvgggggggggg
+gggggggggEgggggggggg

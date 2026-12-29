@@ -1,0 +1,33 @@
+// The one landmark of the second test region.
+@location location.worldgen.barn
+@name worldgen.place.barn
+@size 30 20
+@tags landmark
+
+@legend
+g tile asset=tile.world.grass
+S spawn enemy=enemy.husk state=dormant
+C container kind=crate loot=loot.sandbox.tools
+L light colour=#ffd9a0 radius_m=6
+
+@level street
+gggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggg
+ggggg####################ggggg
+ggggg#..................#ggggg
+ggggg#..................#ggggg
+ggggg#..C...........C...#ggggg
+ggggg#..................#ggggg
+ggggg#..................#ggggg
+ggggg#......L..S........#ggggg
+ggggg#..................#ggggg
+ggggg#..................#ggggg
+ggggg#..................#ggggg
+ggggg#..................#ggggg
+ggggg#######+############ggggg
+gggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggg
+ggggggggggggEggggggggggggggggg

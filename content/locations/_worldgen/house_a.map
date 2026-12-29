@@ -1,0 +1,35 @@
+// A plain house.
+@location location.worldgen.house_a
+@name worldgen.place.house_a
+@size 24 18
+@tags home
+
+@legend
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+w tile asset=tile.world.floor_wood
+S spawn enemy=enemy.husk state=dormant
+C container kind=crate loot=loot.sandbox.tools
+K container kind=shelf loot=loot.sandbox.shop
+L light colour=#ffd9a0 radius_m=6
+t prop asset=sprite.world.tree_dead physics=low
+
+@level street
+gggggggggggggggggggggggg
+gtgggggggggggggggggggggg
+gggggggggggggggggggggggg
+ggg##################ggg
+ggg#wwwwwwww#wwwwwww#ggg
+ggg#wCwwwwww#wwwwwKw#ggg
+ggg#wwwwwwww#wwwwwww#ggg
+ggg=wwwwwwww#wwwwwww=ggg
+ggg#wwwLwwww+wwwwwww#ggg
+ggg#wwwwwwww#wwwwwww#ggg
+ggg#wwwwwwww#wwwSwww#ggg
+ggg#wwwwwwww#wwwwwww#ggg
+ggg#wwwwwwww#wwwwwww#ggg
+ggg####+#############ggg
+gggggggvgggggggggggggggg
+gggggggvgggggggggggggggg
+gggggggvgggggggggggggggg
+gggggggEgggggggggggggggg

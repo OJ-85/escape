@@ -1,0 +1,38 @@
+// A den, where the Pale come from.
+@location location.worldgen.clinic
+@name worldgen.place.clinic
+@size 30 22
+@tags landmark den
+
+@legend
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+l tile asset=tile.world.floor_lino
+S spawn enemy=enemy.husk state=dormant
+K container kind=shelf loot=loot.sandbox.shop
+L light colour=#ffd9a0 radius_m=6
+D den
+
+@level street
+gggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggg
+gggg######################gggg
+gggg#lllllllll#llllllllll#gggg
+gggg#lKlllllll#llllllllDl#gggg
+gggg#lllllllll#llllllllll#gggg
+gggg#lllllllll#lllSllllll#gggg
+gggg#lllllllll#llllllllll#gggg
+gggg#llllLllll+llllllllll#gggg
+gggg#lllllllll#llllllllll#gggg
+gggg#lllllllll#llllllllll#gggg
+gggg#lllllllll#llSllllSll#gggg
+gggg#lllllllll#llllllllll#gggg
+gggg#lllllllll#llllllllll#gggg
+gggg#####+##########=#####gggg
+gggggggggvgggggggggggggggggggg
+gggggggggvgggggggggggggggggggg
+gggggggggvgggggggggggggggggggg
+gggggggggvgggggggggggggggggggg
+gggggggggvgggggggggggggggggggg
+gggggggggEgggggggggggggggggggg

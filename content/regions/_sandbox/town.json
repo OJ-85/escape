@@ -1,0 +1,105 @@
+{
+  "id": "region.sandbox.town",
+  "name_key": "worldgen.region.sandbox_town",
+  "origin_m": [0, 0],
+  "blocks": [4, 4],
+  "block_cells": 36,
+  "road_cells": 9,
+  "start": "location.worldgen.cabin",
+  "landmarks": [
+    {"location": "location.worldgen.depot", "zone": "centre"},
+    {
+      "location": "location.worldgen.cabin",
+      "zone": "west",
+      "apart": [{"from": "location.worldgen.bridge", "blocks": 2}]
+    },
+    {"location": "location.worldgen.clinic", "apart": [{"from": "location.worldgen.cabin", "blocks": 2}]},
+    {"location": "location.worldgen.water_tower", "zone": "edge"}
+  ],
+  "sites": {
+    "pool": [
+      "location.worldgen.house_a",
+      "location.worldgen.house_b",
+      "location.worldgen.shop",
+      "location.worldgen.garage",
+      "location.worldgen.kiosk"
+    ],
+    "min": 3,
+    "max": 5
+  },
+  "crossings": [
+    {
+      "id": "crossing.sandbox_bridge",
+      "to": "region.sandbox.field",
+      "side": "east",
+      "location": "location.worldgen.bridge"
+    }
+  ],
+  "ground": {
+    "road": "tile.world.asphalt",
+    "verge": "tile.world.concrete",
+    "path": "tile.world.gravel",
+    "border": "tile.world.wall_block"
+  },
+  "roads": {
+    "verge_cells": 1,
+    "closed_share": 0.35,
+    "line": {"asset": "sprite.world.road_line", "every_cells": 4},
+    "lamps": {
+      "asset": "sprite.world.lamp_post",
+      "every_cells": 24,
+      "lit_share": 0.2,
+      "colour": "#ffb366",
+      "radius_m": 7
+    },
+    "clutter": [
+      {
+        "asset": "sprite.world.car_sedan",
+        "per_hectare": 14,
+        "size": [5, 3],
+        "physics": "low",
+        "turn": "along"
+      },
+      {"asset": "sprite.world.car_burnt", "per_hectare": 8, "size": [5, 3], "physics": "low", "turn": "along"},
+      {"asset": "sprite.world.rubble", "per_hectare": 15, "turn": "any"},
+      {"asset": "sprite.world.papers", "per_hectare": 25, "turn": "any"},
+      {"asset": "sprite.world.oil_stain", "per_hectare": 15, "turn": "any"},
+      {"asset": "sprite.world.manhole", "per_hectare": 8}
+    ]
+  },
+  "yards": [
+    {
+      "weight": 3,
+      "tile": "tile.world.grass",
+      "clutter": [
+        {"asset": "sprite.world.tree_dead", "per_hectare": 60, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.bush", "per_hectare": 60, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.world.leaves", "per_hectare": 60, "turn": "any"}
+      ],
+      "fence": {"asset": "sprite.world.fence_wood", "length_cells": 4, "share": 0.7}
+    },
+    {
+      "weight": 1,
+      "tile": "tile.world.gravel",
+      "clutter": [
+        {
+          "asset": "sprite.world.dumpster",
+          "per_hectare": 15,
+          "size": [3, 1],
+          "physics": "low",
+          "turn": "square"
+        },
+        {"asset": "sprite.world.rubble", "per_hectare": 60, "turn": "any"},
+        {"asset": "sprite.world.tyre", "per_hectare": 20, "turn": "any"},
+        {
+          "asset": "sprite.world.car_burnt",
+          "per_hectare": 10,
+          "size": [5, 3],
+          "physics": "low",
+          "turn": "square"
+        }
+      ]
+    }
+  ],
+  "population": {"types": [{"enemy": "enemy.husk", "count": 40}, {"enemy": "enemy.sprinter", "count": 8}], "den_pull": 4}
+}

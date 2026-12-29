@@ -1,0 +1,35 @@
+// A shop with a car park in front.
+@location location.worldgen.shop
+@name worldgen.place.shop
+@size 28 20
+@tags shop
+
+@legend
+a tile asset=tile.world.asphalt
+l tile asset=tile.world.floor_lino
+S spawn enemy=enemy.husk state=dormant
+C container kind=crate loot=loot.sandbox.tools
+K container kind=shelf loot=loot.sandbox.shop
+L light colour=#ffd9a0 radius_m=6
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa######################aaa
+aaa#llllllllllllll#lllll#aaa
+aaa#llllllllllllll#llCll#aaa
+aaa#lKlKlKllllllll#lllll#aaa
+aaa#llllllllllllll#lllll#aaa
+aaa#lllllllllLllll#lllll#aaa
+aaa#llllllllllllll#lllll#aaa
+aaa#lKlKlKllllllll+lllll#aaa
+aaa#llllllllllllll#lllll#aaa
+aaa#llllllllllllll#llSll#aaa
+aaa#llllllllllllll#lllll#aaa
+aaa######=##+###=########aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaEaaaaaaaaaaaaaaa

@@ -1,0 +1,93 @@
+class_name RegionPlan
+extends RefCounted
+## The layout of a region in one run: where each location stands and which roads are missing.
+## It is saved with the run, so that a later change of the rules cannot move a house.
+
+const VERSION: int = 1
+
+var def: RegionDef = null
+var places: Array[RegionPlace] = []
+## Pieces of road that are overgrown. x and y are the block after the piece, and z is 0 for a
+## road that runs north to south and 1 for one that runs west to east.
+var closed: Array[Vector3i] = []
+
+
+func place(location_id: StringName) -> RegionPlace:
+	for each: RegionPlace in places:
+		if each.location_id == location_id:
+			return each
+	return null
+
+
+## The place that takes up a block, or null.
+func place_at_block(block: Vector2i) -> RegionPlace:
+	for each: RegionPlace in places:
+		if each.blocks.has_point(block):
+			return each
+	return null
+
+
+func is_free(group: Rect2i) -> bool:
+	return places.all(func(each: RegionPlace) -> bool: return not each.blocks.intersects(group))
+
+
+func cell_to_world(cell: Vector2i) -> Vector2:
+	return def.corner() + (Vector2(cell) + Vector2.ONE * 0.5) * Units.PER_METRE
+
+
+func world_to_cell(at: Vector2) -> Vector2i:
+	return Vector2i(((at - def.corner()) / Units.PER_METRE).floor())
+
+
+## Where a new run starts: the `start` marker of the start location, or else its first exit.
+func start_cell() -> Vector2i:
+	var home: RegionPlace = place(def.start)
+	var marked: Array[Vector2i] = home.info().marker_cells(&"start")
+	return home.cell + (marked if not marked.is_empty() else home.info().exits)[0]
+
+
+## The marker of a crossing, or (-1, -1) if this region does not have it.
+func crossing_cell(crossing_id: StringName) -> Vector2i:
+	var entry: Dictionary = def.crossing(crossing_id)
+	if not entry.is_empty():
+		var stand: RegionPlace = place(StringName(entry["location"] as String))
+		for data: Dictionary in stand.info().markers(&"crossing"):
+			if StringName((data["props"] as Dictionary).get("id", "") as String) == crossing_id:
+				return stand.cell + (data["cell"] as Vector2i)
+	return -Vector2i.ONE
+
+
+func to_dict() -> Dictionary:
+	var saved_places: Array[Array] = []
+	for each: RegionPlace in places:
+		var numbers: Array = [
+			each.cell.x, each.cell.y, each.blocks.position.x, each.blocks.position.y
+		]
+		saved_places.append([String(each.location_id), String(each.kind)] + numbers)
+	var saved_roads: Array[Array] = []
+	for piece: Vector3i in closed:
+		saved_roads.append([piece.x, piece.y, piece.z])
+	return {"version": VERSION, "places": saved_places, "closed": saved_roads}
+
+
+## Null when the saved plan no longer fits, because a location is gone or has another size.
+static func from_dict(region: RegionDef, data: Dictionary) -> RegionPlan:
+	var plan: RegionPlan = RegionPlan.new()
+	plan.def = region
+	for saved: Array in data["places"]:
+		var info: RegionPlaceInfo = RegionPlaceInfo.of(StringName(saved[0] as String))
+		if info == null:
+			return null
+		var each: RegionPlace = RegionPlace.new()
+		each.location_id = info.id
+		each.kind = StringName(saved[1] as String)
+		each.cell = Vector2i(int(saved[2] as float), int(saved[3] as float))
+		each.size = info.size
+		var block: Vector2i = Vector2i(int(saved[4] as float), int(saved[5] as float))
+		each.blocks = Rect2i(block, region.blocks_for(info.size))
+		plan.places.append(each)
+	for saved: Array in data["closed"]:
+		plan.closed.append(
+			Vector3i(int(saved[0] as float), int(saved[1] as float), int(saved[2] as float))
+		)
+	return plan if RegionCheck.layout_problems(plan).is_empty() else null

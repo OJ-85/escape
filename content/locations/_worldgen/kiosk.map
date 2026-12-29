@@ -1,0 +1,24 @@
+// The smallest site.
+@location location.worldgen.kiosk
+@name worldgen.place.kiosk
+@size 16 12
+@tags shop
+
+@legend
+v tile asset=tile.world.gravel
+l tile asset=tile.world.floor_lino
+K container kind=shelf loot=loot.sandbox.shop
+
+@level street
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvv########vvvv
+vvvv#llllKl#vvvv
+vvvv#llllll#vvvv
+vvvv#llllll#vvvv
+vvvv#llllll#vvvv
+vvvv###+####vvvv
+vvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvv
+vvvvvvvEvvvvvvvv

@@ -1,0 +1,38 @@
+// A house with two ways in.
+@location location.worldgen.house_b
+@name worldgen.place.house_b
+@size 26 20
+@tags home
+
+@legend
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+w tile asset=tile.world.floor_wood
+l tile asset=tile.world.floor_lino
+S spawn enemy=enemy.husk state=dormant
+C container kind=crate loot=loot.sandbox.tools
+K container kind=shelf loot=loot.sandbox.shop
+L light colour=#ffd9a0 radius_m=6
+t prop asset=sprite.world.tree_dead physics=low
+
+@level street
+gggggggggggggggggggggggggg
+gggggggggggggggggggggggggg
+gggg###################ggg
+gggg#wwwwwwwwww#llllll#ggg
+gggg#wKwwwwwwww#llllCl#ggg
+gggg#wwwwwwwwww#llllll#ggg
+gggg=wwwwwLwwww+llllll#ggg
+gggg#wwwwwwwwww#llllll#ggg
+gggg#wwwwwwwwww#llllll#ggg
+gggg#wwwwwwwwww#llllll=ggg
+gggg#####+######llllll#ggg
+gggggggggvggggg#llllll#ggg
+gggggggggvggggg#lllSll#ggg
+gggggggggvggggg#llllll#ggg
+gggggggggvggggg#llllll#ggg
+gggggggggvggggg###+####ggg
+gtgggggggvggggggggvggggggg
+gggggggggvggggggggvggggggg
+gggggggggvggggggggvggggggg
+gggggggggEggggggggEggggggg
