@@ -15,7 +15,7 @@ import xml.etree.ElementTree as ElementTree
 from collections import Counter
 from pathlib import Path
 
-MACHINES = 2
+MACHINES = 3
 # Side by side on one machine, one for each of its processors.
 RUNS = 4
 # Seconds for a folder that nobody has measured yet. Rather too much than too little.
