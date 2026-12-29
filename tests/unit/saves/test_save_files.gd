@@ -213,3 +213,29 @@ func test_things_made_during_play_return_to_a_new_world() -> void:
 	saves.respawn_missing(world)
 	saves.respawn_missing(world)
 	assert_eq(world.find_children("*", "ExampleBeacon", true, false).size(), 1)
+
+
+func test_a_save_over_frames_keeps_the_moment_it_started() -> void:
+	var record: Dictionary = {"note": "before"}
+	saves.store_state(&"thing", record)
+	var results: Array[Error] = []
+	var save: Callable = func() -> void: results.append(await saves.save_over_frames(&"slot_1"))
+	save.call()
+	record["note"] = "after"
+	assert_false(saves.has_slot(&"slot_1"), "nothing is written in the first frame")
+	await wait_process_frames(4)
+	assert_eq(results, [OK] as Array[Error])
+	assert_true(saves.load_game(&"slot_1"))
+	assert_eq(saves.get_state(&"thing")["note"], "before")
+
+
+func test_a_save_over_frames_never_replaces_a_later_one() -> void:
+	GameClock.set_time(1, 12.0)
+	var results: Array[Error] = []
+	var save: Callable = func() -> void: results.append(await saves.save_over_frames(&"slot_1"))
+	save.call()
+	_save_day(&"slot_1", 2)
+	saves.delete_slot(&"slot_2")
+	await wait_process_frames(4)
+	assert_eq(results, [ERR_SKIP] as Array[Error])
+	assert_eq(_load_day(&"slot_1"), 2)

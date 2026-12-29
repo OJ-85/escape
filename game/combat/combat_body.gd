@@ -21,6 +21,7 @@ var _limb_damage: Dictionary[StringName, float] = {}
 var _poise_lost: float = 0.0
 var _since_hit: float = 0.0
 var _stagger_left: float = 0.0
+var _pin_left: float = 0.0
 var _push: Vector2 = Vector2.ZERO
 var _health: HealthComponent = null
 
@@ -64,6 +65,7 @@ func _exit_tree() -> void:
 func _physics_process(delta: float) -> void:
 	_move_push(delta)
 	_since_hit += delta
+	_pin_left = maxf(_pin_left - delta, 0.0)
 	if _since_hit >= _number("poise_delay_seconds"):
 		_poise_lost = maxf(_poise_lost - _number("poise_recovery_per_second") * delta, 0.0)
 	if _stagger_left > 0.0:
@@ -84,6 +86,21 @@ func stagger(for_seconds: float) -> void:
 	var entity: Node = Components.entity_of(self)
 	if entity.has_method(&"stagger"):
 		entity.call(&"stagger", for_seconds)
+
+
+## Stagger points it takes to throw it off balance.
+func poise() -> float:
+	return _number("poise")
+
+
+## Takes away balance without harm. `down` is a factor on how long the stagger lasts.
+func unbalance(points: float, down: float = 1.0) -> void:
+	if _health.is_dead() or is_staggered():
+		return
+	_since_hit = 0.0
+	_poise_lost += points
+	if _poise_lost >= _number("poise"):
+		stagger(_number("stagger_seconds") * down)
 
 
 func is_broken(limb: StringName) -> bool:
@@ -107,6 +124,8 @@ func speed_multiplier() -> float:
 		return 0.0
 	if is_broken(CombatDamage.LEGS):
 		return CombatDamage.tuning().number("limbs.broken_legs_speed")
+	if _pin_left > 0.0:
+		return CombatDamage.tuning().number("pin.speed")
 	return 1.0
 
 
@@ -145,6 +164,7 @@ func load_state(state: Dictionary) -> void:
 func _take_hit(info: DamageInfo) -> void:
 	info.amount *= CombatDamage.resistance(StringName(_profile()["material"] as String), info.type)
 	if is_staggered():
+		info.amount *= _profile().get("staggered_damage", 1.0) as float
 		info.amount *= 1.0 + (info.meta.get(CombatDamage.META_STAGGER_BONUS, 0.0) as float)
 	if not CombatDamage.ignores_limbs(info.type):
 		_hit_limb(info)
@@ -154,7 +174,21 @@ func _take_hit(info: DamageInfo) -> void:
 		_since_hit = 0.0
 		_poise_lost += info.stagger
 		if _poise_lost >= _number("poise"):
-			stagger(_number("stagger_seconds"))
+			var down: float = info.meta.get(CombatDamage.META_DOWN, 1.0) as float
+			stagger(_number("stagger_seconds") * down)
+		else:
+			_hold_up(info)
+
+
+## A blow too light to throw it off balance still costs it time, less so if it stands firmly.
+func _hold_up(info: DamageInfo) -> void:
+	var firmness: float = CombatDamage.tuning().number("bodies.default.poise") / _number("poise")
+	var share: float = minf(firmness, 1.0)
+	_pin_left = maxf(_pin_left, (info.meta.get(CombatDamage.META_PIN, 0.0) as float) * share)
+	var delay: float = (info.meta.get(CombatDamage.META_DELAY, 0.0) as float) * share
+	var entity: Node = Components.entity_of(self)
+	if delay > 0.0 and entity.has_method(&"delay_attack"):
+		entity.call(&"delay_attack", delay)
 
 
 func _hit_limb(info: DamageInfo) -> void:

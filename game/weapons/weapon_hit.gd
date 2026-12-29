@@ -34,12 +34,14 @@ static func _hit_again(mod: WeaponModDef, target: Node, hit: DamageInfo) -> void
 
 
 ## The infected have no wounds of their own accord, so the first cut brings them.
-static func wound(target: Node, kind: StringName) -> void:
+static func wound(target: Node, kind: StringName, culprit: Node = null) -> void:
 	var health: HealthComponent = HealthComponent.of(target)
 	if health == null or health.is_dead():
 		return
 	var wounds: CombatWounds = CombatWounds.of(target)
 	if wounds == null:
 		wounds = CombatWounds.new()
+		wounds.bleed_scale = CombatDamage.tuning().number("wounds.bleeding.foe_scale")
 		target.add_child(wounds)
+	wounds.culprit = culprit
 	wounds.inflict(kind)

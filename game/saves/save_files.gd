@@ -22,6 +22,8 @@ var migrations: SaveMigrations = SaveMigrations.new(Extensions.entries(SaveMigra
 
 ## Loaded sections whose system has not started yet, by section ID.
 var _waiting: Dictionary[StringName, Dictionary] = {}
+## Changes with everything that makes a save that is still being written out of date.
+var _turn: int = 0
 
 
 func _ready() -> void:
@@ -155,7 +157,33 @@ func register_section(id: StringName, saver: Callable, loader: Callable) -> void
 		loader.call(state)
 
 
+func save_game(slot: StringName) -> bool:
+	_turn += 1
+	return super(slot)
+
+
+## Like `save_game`, but spread over three frames, because a grown run takes longer to write than
+## one frame lasts. ERR_SKIP when the run was saved, left or replaced in the meantime.
+func save_over_frames(slot: StringName) -> Error:
+	_turn += 1
+	var turn: int = _turn
+	# A copy, because the world goes on changing its records.
+	var data: Dictionary = capture().duplicate(true)
+	await get_tree().process_frame
+	if turn != _turn:
+		return ERR_SKIP
+	var text: String = JSON.stringify(data)
+	await get_tree().process_frame
+	if turn != _turn:
+		return ERR_SKIP
+	if not _write_slot(slot, text):
+		return ERR_CANT_CREATE
+	saved.emit(slot)
+	return OK
+
+
 func reset() -> void:
+	_turn += 1
 	super()
 	_waiting.clear()
 	playtime_seconds = 0.0
@@ -166,6 +194,7 @@ func load_game(slot: StringName) -> bool:
 		return false
 	var data: Dictionary = _read_data(slot)
 	migrations.apply(data)
+	_turn += 1
 	restore(data)
 	loaded.emit(slot)
 	if not SaveFile.is_intact(_path(slot)):
@@ -187,6 +216,7 @@ func has_slot(slot: StringName) -> bool:
 
 
 func delete_slot(slot: StringName) -> void:
+	_turn += 1
 	SaveFile.delete(_path(slot))
 	deleted.emit(slot)
 

@@ -14,7 +14,7 @@ buffer.place.post_osprey,Post Osprey
 buffer.place.field_hospital,Field hospital
 buffer.place.river_boom,The river boom
 buffer.place.culvert_camp,The culvert
-buffer.place.burnt_post,The burnt post
+buffer.place.burnt_post,The burned post
 buffer.place.razed_street,Razed street
 buffer.place.motor_pool,Motor pool
 buffer.place.fuel_dump,Fuel dump
@@ -32,138 +32,138 @@ buffer.job_tags.tags,Collect the tags from the burn pit
 buffer.job_tags.title,Tags
 buffer.job_tags.summary,Sergeant Sorrel wants the tags of the soldiers who were burned in the pit.
 buffer.job_tags.back,Bring the tags to Sorrel
-buffer.job_tags.offer_1,"Second platoon. They went into the burn pit in the first week, with the infected. Nobody took their tags."
-buffer.job_tags.offer_2,Somebody should write to their families. It will not be the Authority.
+buffer.job_tags.offer_1,"Second platoon. They went in the burn pit the first week, right in with the infected. Nobody even took their tags."
+buffer.job_tags.offer_2,"Somebody should write to their mothers. I've got a pen. I haven't got the names in front of me, and I'm damned if I'll guess."
 buffer.job_tags.topic,You look like someone who lost people.
-buffer.job_tags.yes,I will bring you the tags.
-buffer.job_tags.done_1,Nineteen. I counted twenty.
-buffer.job_tags.done_2,I am the twentieth. Thank you.
+buffer.job_tags.yes,I'll bring you the tags.
+buffer.job_tags.done_1,Nineteen. That's right. There were twenty of us.
+buffer.job_tags.done_2,"I know it was no kind of errand. Sit a while, if you want to. There's coffee, sort of."
 buffer.job_drones.drones,Destroy drones of the Authority
 buffer.job_drones.title,Eyes in the sky
 buffer.job_drones.summary,"Shoot down three of the Authority's drones, so that the deserters can move by day."
 buffer.job_drones.back,Tell Sorrel
-buffer.job_drones.offer_1,"Drones. They pass over every hour or so, and at night more often."
-buffer.job_drones.offer_2,Three fewer would give us a morning.
+buffer.job_drones.offer_1,"Drones. One an hour, about, and more at night. We've been in this damn pipe so long the kid's drawn a window on it."
+buffer.job_drones.offer_2,"Take down three of them, and we'd get a morning before they send new ones."
 buffer.job_drones.topic,What keeps you in this pipe?
 buffer.job_drones.yes,Three drones. Fine.
-buffer.job_drones.done_1,We heard the last one come down. Half the camp went outside to look at the sky.
+buffer.job_drones.done_1,We heard the last one come down. Half the camp's gone out to look at the sky. The kid's just lying there in the grass.
 buffer.job_lights.dark,Cut the power of Post Kestrel
 buffer.job_lights.title,Lights out
 buffer.job_lights.summary,"Cut the power of Post Kestrel, so that the deserters' scouts can pass."
 buffer.job_lights.back,Tell Sorrel it is dark
-buffer.job_lights.offer_1,"Three beams, one fuse box. It stands behind the hut, on the west side."
-buffer.job_lights.offer_2,My scouts go tonight if it is dark. The crews repair it at dawn.
+buffer.job_lights.offer_1,"Three beams, one fuse box. Behind the hut, west side. They built it in a hurry, bless them."
+buffer.job_lights.offer_2,"If it goes dark, my scouts go tonight. You've got till dawn. That's when the crew comes round to swear at it."
 buffer.job_lights.topic,Is there a way past Post Kestrel?
-buffer.job_lights.yes,I will see to the fuse box.
-buffer.job_lights.done_1,Dark as a cellar. They are already moving.
+buffer.job_lights.yes,I'll see to the fuse box.
+buffer.job_lights.done_1,"Well, hell. I can't see my own boots. They've already gone, you just missed them."
 buffer.job_mines.mines,Disarm six mines
 buffer.job_mines.title,Soft hands
 buffer.job_mines.summary,"Disarm six mines for Pike, who laid some of them."
 buffer.job_mines.back,Tell Pike
-buffer.job_mines.offer_1,I laid four hundred of those. I see every one of them when I close my eyes.
-buffer.job_mines.offer_2,"Take out six. Listen for the tick, kneel, and do not hurry."
+buffer.job_mines.offer_1,"I put four hundred of those in. Four hundred! See this hand? All five. That's not skill, that's, you know. That."
+buffer.job_mines.offer_2,"Get me six back. You go down on your knee, there's the thing, it ticks, you turn the other thing. Slow. Slower than that."
 buffer.job_mines.topic,You were a sapper?
 buffer.job_mines.yes,Six mines.
-buffer.job_mines.done_1,Six. That leaves me with three hundred and ninety-four.
+buffer.job_mines.done_1,Six! So that's only three hundred and ninety-four to go. Count your fingers for me? Out loud?
 buffer.job_gavel.gavel,Destroy Gavel over the impact range
 buffer.job_gavel.title,Gavel
 buffer.job_gavel.summary,Bring down the hunter drone over the impact range.
 buffer.job_gavel.back,Tell Pike
-buffer.job_gavel.offer_1,"We call it Gavel. It marks the ground, and then it falls on it. Bullets do not bother it."
-buffer.job_gavel.offer_2,But it falls on whatever is there. I left it a few mines.
-buffer.job_gavel.topic,What is that thing over the impact range?
-buffer.job_gavel.yes,Then I will make it fall on one.
-buffer.job_gavel.done_1,I felt it through the ground. Here. I was saving these for it.
+buffer.job_gavel.offer_1,"That's Gavel. It puts the light on you, like so, and then it comes down, like so. Bullets just go ping."
+buffer.job_gavel.offer_2,"Thing is, it'll come down on anything. So I left a few of mine lying about. You see where I'm going with my hands here?"
+buffer.job_gavel.topic,What's that thing over the impact range?
+buffer.job_gavel.yes,Then I'll make it land on one.
+buffer.job_gavel.done_1,"Felt that in my teeth! Here, these were for it. I had a whole plan. Yours was better, yours had you in it."
 buffer.job_manifest.manifest,Find the manifest of the convoy
 buffer.job_manifest.title,Lost in transit
 buffer.job_manifest.summary,Find the manifest of the convoy that never reached Checkpoint 9.
 buffer.job_manifest.back,Bring the manifest to Doyle
-buffer.job_manifest.offer_1,"That is what I want to know. It left with six trucks and an escort, and it was never reported missing."
-buffer.job_manifest.offer_2,The manifest should be in one of the cabs.
+buffer.job_manifest.offer_1,"Six units of truck, friend, one unit of escort, never arrived. And here's the beauty of it. Nobody ever reported them missing."
+buffer.job_manifest.offer_2,"There'll be a manifest in one of the cabs. You bring me that, I'll do you a very handsome price on something."
 buffer.job_manifest.topic,What was on the lost convoy?
-buffer.job_manifest.yes,I will look for the manifest.
-buffer.job_manifest.done_1,"Suppressant. Forty crates, bound for outside, and not for anybody in here."
-buffer.job_manifest.done_2,Take one for your trouble. I kept a few.
+buffer.job_manifest.yes,I'll look for the manifest.
+buffer.job_manifest.done_1,"Suppressant. Sixty units, shipping out. Out! We had kids on half a dose in here, and it was shipping out."
+buffer.job_manifest.done_2,"Take one, friend, no charge. I held on to a few. I hold on to a few of everything."
 buffer.job_records.records,Take the patient records from the ward
 buffer.job_records.title,Bedside manner
 buffer.job_records.summary,"Get the patient records out of the ward, where the patients still are."
 buffer.job_records.back,Bring the records to Okafor
-buffer.job_records.offer_1,I had patients. The order was to leave them.
-buffer.job_records.offer_2,Their records are still in the ward across the yard. So are they.
+buffer.job_records.offer_1,Look up. I had a ward. They told me to leave it. Look left.
+buffer.job_records.offer_2,"The charts are still in there, across the yard. So are the patients. You can put your shirt down."
 buffer.job_records.topic,Why did you stay behind?
-buffer.job_records.yes,I will get the records.
-buffer.job_records.done_1,"They improved. Look at the third day. They were getting better, and somebody stopped the treatment."
+buffer.job_records.yes,I'll get the records.
+buffer.job_records.done_1,"Hold still. Third day, look, the fever's down. Fourth day, down again. Then there's no more treatment. Who stopped it? Other arm."
 buffer.job_samples.bloom,Bring bloom to Okafor
 buffer.job_samples.title,Bloom
 buffer.job_samples.summary,Bring Okafor three pieces of bloom for a test that nobody ordered.
-buffer.job_samples.offer_1,"I need bloom. Fresh, from a growth. Three pieces."
-buffer.job_samples.offer_2,"If I can show that the suppressant works on it, somebody at the wall will have to read my report."
+buffer.job_samples.offer_1,"Bloom, three pieces. Fresh, straight off the growth. Open your mouth. Not dried."
+buffer.job_samples.offer_2,"If suppressant works on that, I've got a paper, and somebody at the wall will have to read it. You can close it now."
 buffer.job_samples.topic,Can I help with your work?
 buffer.job_samples.yes,Three pieces of bloom.
-buffer.job_samples.done_1,Good. Do not touch your face.
+buffer.job_samples.done_1,"Good, still damp. Don't touch your face. You just touched your face."
 buffer.job_letters.letters,Fetch the box of photographs from the first line
 buffer.job_letters.title,Left behind
 buffer.job_letters.summary,Fetch the box of photographs that was left in the first line.
 buffer.job_letters.back,Bring the photographs to Amsel
-buffer.job_letters.offer_1,Records and field post. Which means I know exactly what never got sent home.
-buffer.job_letters.offer_2,"There's an ammunition box in the trench, the old first line. On the last evening they put their photographs in it, so the rain wouldn't get them."
-buffer.job_letters.topic,You are a clerk?
+buffer.job_letters.offer_1,"Records, field post, and lost articles. I am all three desks. That is how I know what never went home."
+buffer.job_letters.offer_2,"Item: one ammunition box, in the old first line. Contents: their photographs. They put them in there on the last evening, on account of the rain."
+buffer.job_letters.topic,You're a clerk?
 buffer.job_letters.yes,I'll fetch the box.
-buffer.job_letters.done_1,"All of them dry. I'll get them over the wall, stamped and sealed. That much I can still do."
+buffer.job_letters.done_1,"All dry. I will need a stamp for each of them. Excuse me, sir. Excuse me, miss. This will not take long."
 buffer.job_list.list,Take the list from the holding pens
 buffer.job_list.title,The list
 buffer.job_list.summary,Take the list of names from the holding pens. Amsel would file it. Sorrel would use it.
 buffer.job_list.back,"Give the list to Amsel, to be filed"
 buffer.job_list.read,"Or give it to Sorrel, to be read out"
-buffer.job_list.offer_1,Everybody who refused the test. There is a list in the office there. It has to be filed.
-buffer.job_list.offer_2,"If the deserters get it they will read it out on the radio, and there will be shooting at the wall."
+buffer.job_list.offer_1,"Those who declined the test. There is a list, in the office at the pens. It has not been filed. I think about that at night."
+buffer.job_list.offer_2,"Should the deserters get it, they will read it out on the radio. There will be shooting at the wall. There is no form for that."
 buffer.job_list.topic,Who was held in the pens?
-buffer.job_list.yes,I will find the list.
-buffer.job_list.done_1,Two hundred and eleven names. I will put it where an inquiry can find it.
+buffer.job_list.yes,I'll find the list.
+buffer.job_list.done_1,"Two hundred and eleven names. Filed under P, for persons. An inquiry will look there. I would look there."
 buffer.not_now,Not now.
 buffer.sorrel.name,Sergeant Sorrel
-buffer.sorrel.bark_1,Keep your voice down.
-buffer.sorrel.bark_2,"Second platoon, what is left of it."
+buffer.sorrel.bark_1,"Keep it down, will you? The kid's asleep."
+buffer.sorrel.bark_2,Second platoon. What's left of the poor bastards.
 buffer.sorrel.look,A tall soldier without insignia looks up and leaves the rifle where it is.
-buffer.sorrel.hello_1,"No papers, no rank, no questions. Sit down if you like."
+buffer.sorrel.hello_1,"You want to sit, sit. I don't need your papers, and I haven't got a rank to ask for them with."
 buffer.sorrel.ask,Why did you desert?
 buffer.sorrel.bye,I have to go.
 buffer.sorrel.hub,What do you need?
-buffer.sorrel.answer_1,They told us to fire on the bridge. I took off the uniform and walked. Eleven came with me.
-buffer.job_list.read_1,"Two hundred and eleven. We go on the air tonight and read out every name, and then the wall can explain itself."
+buffer.sorrel.answer_1,"There was a bridge, and there were people on it, and they told us to fire. I put my jacket on the rail and went home. Eight came with me."
+buffer.job_list.read_1,"Two hundred and eleven. Christ. All right. We'll read them out tonight, every one. You have to say them slow, or it's just noise."
 buffer.pike.name,Pike
-buffer.pike.bark_1,Listen for the tick.
-buffer.pike.look,"Someone small sorts fuses into an egg box, with very steady hands."
-buffer.pike.hello_1,Mind the box. Mind the bag as well.
+buffer.pike.bark_1,"Careful of the, no, the other one. There you go."
+buffer.pike.look,"Someone small sorts fuses into an egg carton, with very steady hands."
+buffer.pike.hello_1,"Watch the box. And the bag. And I'd not lean on that, either, if you're fond of your elbow."
 buffer.pike.ask,How do I get through a minefield?
 buffer.pike.bye,I have to go.
-buffer.pike.hub,Still have all your toes?
-buffer.pike.answer_1,"Your ears are better than your eyes. The nearest one ticks. When it ticks faster, stop. When it clicks, run."
+buffer.pike.hub,Still got ten toes? Good. Good number.
+buffer.pike.answer_1,"With your ears. It goes tick, tick. If it goes ticktickticktick, stop. If it goes click, well, run, you've got a bit. Not a big bit."
 buffer.doyle.name,Doyle
-buffer.doyle.bark_1,Count it before you leave.
-buffer.doyle.look,"Behind a counter made of ammunition crates, somebody is counting tins."
-buffer.doyle.hello_1,"Quartermaster Doyle. Formerly of the Authority's stores, now of these."
-buffer.doyle.trade,Show me what you have.
+buffer.doyle.bark_1,"All sales final, friend. Count it before you go."
+buffer.doyle.look,"Behind a counter made of ammunition crates, somebody is polishing cans with a sleeve."
+buffer.doyle.hello_1,"Doyle, quartermaster! Used to be the Authority's. Under new management now. That's me, I'm the management."
+buffer.doyle.trade,Show me what you've got.
 buffer.doyle.ask,Where does your stock come from?
 buffer.doyle.bye,I have to go.
-buffer.doyle.hub,Everything here fell off a truck. I drove the truck.
-buffer.doyle.answer_1,From people who were ordered to burn it.
+buffer.doyle.hub,"Every unit here fell off a truck. I know, because I was driving."
+buffer.doyle.answer_1,"They gave the order to burn the lot. Four thousand units! I said yes sir, and lit a very small fire."
 buffer.okafor.name,Dr. Okafor
-buffer.okafor.bark_1,Wash your hands.
+buffer.okafor.bark_1,Wash your hands. Both.
 buffer.okafor.look,A medic in a stained coat washes one hand with the other.
-buffer.okafor.hello_1,You are not running a fever. Good. Come in.
+buffer.okafor.hello_1,"Come here, to the light. No fever. Good. I'm, follow my finger, Okafor."
 buffer.okafor.ask,Are you with the Authority?
 buffer.okafor.bye,I have to go.
-buffer.okafor.hub,Show me where it hurts.
-buffer.okafor.answer_1,On paper. The paper is somewhere outside the wall.
+buffer.okafor.hub,Where does it hurt? Not there. Where does it really hurt?
+buffer.okafor.answer_1,"On paper. Breathe in. I sent them my resignation, and it came back for a signature. Breathe out."
 buffer.amsel.name,Amsel
 buffer.amsel.bark_1,It is all written down somewhere.
 buffer.amsel.look,A clerk sits among boxes of files and stamps a form that nobody will read.
-buffer.amsel.hello_1,Name? No. Forget it. Habit.
+buffer.amsel.hello_1,Name? No. I beg your pardon. It is what one says.
 buffer.amsel.ask,Does anybody get out through Checkpoint 9?
 buffer.amsel.bye,I have to go.
 buffer.amsel.hub,Records. How can I help?
-buffer.amsel.answer_1,Two kinds of people. Those with a clean blood test and a name on my list. And those who are carried.
+buffer.amsel.answer_1,Two categories. One: a clean blood test and a name on my list. Two: carried.
 buffer.use.tags,Collect the tags
 buffer.use.manifest,Take the manifest
 buffer.use.records,Take the records

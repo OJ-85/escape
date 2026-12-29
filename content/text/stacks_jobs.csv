@@ -4,117 +4,117 @@ stacks.job_beacon.summary,"Old Tam wants a lamp on top of the containers, where 
 stacks.job_beacon.topic,Your lamps. Can I help?
 stacks.job_beacon.lamp,Set a lamp on the containers in the port
 stacks.job_beacon.tell,Tell Old Tam that his lamp burns
-stacks.job_beacon.a_c1,I will set your lamp.
+stacks.job_beacon.a_c1,I'll set your lamp.
 stacks.job_beacon.a_c2,Not now.
-stacks.job_beacon.a_1,The boats come in blind. One lamp on the containers in the port would do it.
-stacks.job_beacon.a_2,There are ladders at the ends of the rows. Stay up there and nothing with bad knees will follow you.
-stacks.job_beacon_done.a_1,I saw it. Little gold star over the port. I have not seen one of mine from outside in a year.
-stacks.job_beacon_done.a_2,"Take these. They burn, and they are not for reading by."
-stacks.job_harbour.title,The harbour circuit
+stacks.job_beacon.a_1,"The boats come in blind, you see. In the old days you'd get fined. One lamp on top of the containers in the port, that'd do it."
+stacks.job_beacon.a_2,"There's a ladder at the end of each row. Stay up top, and nothing with bad knees'll follow you. I don't go myself. Bad knees."
+stacks.job_beacon_done.a_1,"I saw it! I went out on the end of the dock like a boy. You never see your own lamps from the water, you know. Not in this job."
+stacks.job_beacon_done.a_2,"These are flares, not candles, I had a nephew mix them up. Here. He's fine, he sells insurance."
+stacks.job_harbour.title,The harbor circuit
 stacks.job_harbour.summary,"The dock lights hang on the Eastbank substation, and somebody has to route the power there."
 stacks.job_harbour.topic,Could the dock have real light?
-stacks.job_harbour.power,Feed the harbour circuit at the Eastbank substation
-stacks.job_harbour.tell,Tell Old Tam that the harbour has power
-stacks.job_harbour.a_c1,I will throw the switch.
+stacks.job_harbour.power,Feed the harbor circuit at the Eastbank substation
+stacks.job_harbour.tell,Tell Old Tam that the harbor has power
+stacks.job_harbour.a_c1,I'll throw the switch.
 stacks.job_harbour.a_c2,Not now.
-stacks.job_harbour.a_1,The Eastbank substation still hums. The harbour is one switch on its board.
-stacks.job_harbour.a_2,"It only carries two circuits, so take one off first. And do not wade in while the pump is live."
-stacks.job_harbour_done.a_1,Hear that? The big winch has a voice again.
-stacks.job_harbour_done.a_2,I kept this for a day like this one.
+stacks.job_harbour.a_1,"Now, the Eastbank substation's still humming, I hear it when the wind's right. The harbor's one switch on that board. Third row, I think."
+stacks.job_harbour.a_2,"She'll only carry two circuits, so take one off first. And stay out of the water while the pump's live. I told Pieter that."
+stacks.job_harbour_done.a_1,"That's the big winch! Oh, she always did complain, starting up. Listen to her."
+stacks.job_harbour_done.a_2,"I've been saving this, and I forget what for, so it must've been you."
 stacks.job_manifest.title,What the train carries
 stacks.job_manifest.summary,"There's a second train in the classification yard, behind the Authority's. Carmen Ruiz wants to know what it carries before anybody else does."
-stacks.job_manifest.topic,You said there is work.
+stacks.job_manifest.topic,You said there's work.
 stacks.job_manifest.paper,Take the manifest from the yard office
 stacks.job_manifest.tell,Bring Carmen Ruiz the manifest
-stacks.job_manifest.a_c1,I will get the manifest.
+stacks.job_manifest.a_c1,I'll get the manifest.
 stacks.job_manifest.a_c2,Not now.
-stacks.job_manifest.a_1,"There's a second train in the classification yard, behind the Authority's. Nobody left alive knows what's on it."
-stacks.job_manifest.a_2,"The yard office will have a manifest. Bring me paper, not guesses."
-stacks.job_manifest_done.a_1,"Solvent, two cars of it. And nine cars of folding chairs. Of course."
-stacks.job_manifest_done.a_2,Good work. You read fast and you came back. I can use that.
+stacks.job_manifest.a_1,"Two trains in the classification yard. One's the Authority's. The one behind it, nobody knows. I hate that. I hate not knowing."
+stacks.job_manifest.a_2,"There'll be a manifest in the yard office. Paper, okay? Last guy brought me a feeling."
+stacks.job_manifest_done.a_1,"Solvent, two cars. Then folding chairs, three, four, nine cars of folding chairs? Who needs, no. Never mind."
+stacks.job_manifest_done.a_2,"You read fast, and you came back. You know how rare that is? Hey! Somebody find this one a job!"
 stacks.job_fuel.title,Four cans
 stacks.job_fuel.summary,A boat without fuel is a raft. Carmen Ruiz needs four cans for the night run.
 stacks.job_fuel.topic,What do the boats need?
 stacks.job_fuel.bring,Bring Carmen Ruiz fuel
 stacks.job_fuel.a_c1,Four cans. All right.
 stacks.job_fuel.a_c2,Not now.
-stacks.job_fuel.a_1,"Fuel, always fuel. I am four cans short for the night run."
-stacks.job_fuel.a_2,"Try garages and the truck stop. If it sloshes, bring it."
-stacks.job_fuel_done.a_1,"That gets two boats there and one back. No, both back. I am tired."
-stacks.job_fuel_done.a_2,"Your share, from the last run."
+stacks.job_fuel.a_1,"Fuel. It's always fuel. Night run needs nine, I've got five, that's, yeah. Four cans short."
+stacks.job_fuel.a_2,"Try the garages. Try the truck stop. If it sloshes, bring it."
+stacks.job_fuel_done.a_1,That gets two boats out and one back. No. Two back. Two! I need to sleep.
+stacks.job_fuel_done.a_2,"Your cut, from the last run. Don't count it here, people get ideas."
 stacks.job_cold.title,Cold goods
 stacks.job_cold.summary,"Something moved into the freezers under Marrow Cold Storage, on top of goods that Odile Mercer has paid for."
 stacks.job_cold.topic,Any job that pays well?
 stacks.job_cold.den,Clear the den under Marrow Cold Storage
 stacks.job_cold.tell,Tell Odile Mercer that the freezers are quiet
-stacks.job_cold.a_c1,I will clear it out.
+stacks.job_cold.a_c1,I'll clear it out.
 stacks.job_cold.a_c2,Not now.
-stacks.job_cold.a_1,I own the contents of a cold store. On paper. In practice they are being slept on.
-stacks.job_cold.a_2,"Go down there and cut out the heart of it. Mind the water, it bites."
-stacks.job_cold_done.a_1,Quiet? Truly quiet? Then I will send people with carts before somebody else does.
-stacks.job_cold_done.a_2,I said it pays well. Count it if you like.
+stacks.job_cold.a_1,I hold title to the contents of a cold store. I have the stamp and everything. There are things sleeping on it.
+stacks.job_cold.a_2,There's a sort of heart at the bottom. Cut that out and the rest goes. And there's a live cable in the water. I'm declaring that now.
+stacks.job_cold_done.a_1,Cleared? All the way to the back wall? Then I need carts there before Ruiz hears about it.
+stacks.job_cold_done.a_2,"As agreed. Count it, please. People who don't count it come back later and cry."
 stacks.job_silos.title,Under the silos
-stacks.job_silos.summary,"The boats take grain, but nobody dares go near the silos any more."
+stacks.job_silos.summary,"The boats take grain, but nobody dares go near the silos anymore."
 stacks.job_silos.topic,Anything bigger?
 stacks.job_silos.den,Clear the den under the grain silos
 stacks.job_silos.tell,Tell Carmen Ruiz that the silos are safe
-stacks.job_silos.a_c1,I will go down there.
+stacks.job_silos.a_c1,I'll go down there.
 stacks.job_silos.a_c2,Not now.
-stacks.job_silos.a_1,"There is bread for three hundred people in those silos, and a nest right under it."
-stacks.job_silos.a_2,The dust down there burns like petrol. Shut the feed before you do anything loud.
-stacks.job_silos_done.a_1,"Three hundred people. I will say it was you, if you want. Or not, if you do not."
-stacks.job_silos_done.a_2,"We eat because of you, so you eat too."
+stacks.job_silos.a_1,"The silos. That's bread for three hundred people, all winter. And right underneath, guess. Go on. A nest."
+stacks.job_silos.a_2,"The dust down there goes up like gasoline. So shut the feed first, then be loud. That order! Feed, then loud."
+stacks.job_silos_done.a_1,"It's clear? The whole, okay. Okay! Boats three and four, you're on grain! Three hundred people. Wow. Okay."
+stacks.job_silos_done.a_2,"You're eating tonight. Then you're taking this. Then I've got to go, because three's going the wrong way."
 stacks.job_foreman.title,The last shift
 stacks.job_foreman.summary,The Foreman still walks the cracking floor under the refinery. Carmen Ruiz knew him.
 stacks.job_foreman.topic,What about the refinery?
 stacks.job_foreman.den,Put the Foreman of the Halden refinery to rest
 stacks.job_foreman.tell,Tell Carmen Ruiz that the shift is over
-stacks.job_foreman.a_c1,I will end his shift.
+stacks.job_foreman.a_c1,I'll end his shift.
 stacks.job_foreman.a_c2,Not now.
-stacks.job_foreman.a_1,"His name was Dell Harrow. He welded that plate himself, to get his crew out. He got eleven of them out."
-stacks.job_foreman.a_2,"He cannot stand an open valve, he never could. Use that, and use fire. Then let him rest."
-stacks.job_foreman_done.a_1,"Eleven people on my boats, because of him. I will tell them it is over."
-stacks.job_foreman_done.a_2,He would have wanted his tools used. Take care of them.
+stacks.job_foreman.a_1,"That's Dell. Dell Harrow. He welded that plate on himself, to walk his crew out. Got nine of them to my boats, and went back in for the rest."
+stacks.job_foreman.a_2,"He can't stand an open valve. Never could, he'd yell at you for it. So open one. Then fire. Then, just, let him go home."
+stacks.job_foreman_done.a_1,"Okay. I've got nine people who are going to want to, yeah. I'll tell them. I'll do it after the night run."
+stacks.job_foreman_done.a_2,"These were his. He'd lend you anything, but you had to bring it back clean."
 stacks.job_doses.title,Two doses
-stacks.job_doses.summary,Odile Mercer has a buyer for suppressant who cannot wait.
+stacks.job_doses.summary,Odile Mercer has a buyer for suppressant who can't wait.
 stacks.job_doses.topic,You want suppressant?
 stacks.job_doses.bring,Bring Odile Mercer suppressant
-stacks.job_doses.a_c1,Two doses. I will find them.
+stacks.job_doses.a_c1,Two doses. I'll find them.
 stacks.job_doses.a_c2,Not now.
-stacks.job_doses.a_1,"Two doses. For a child on the far bank, before you ask me what the margin is."
-stacks.job_doses.a_2,There is no margin. Do not tell anybody.
-stacks.job_doses_done.a_1,It goes out on the next boat. You never saw me look pleased.
-stacks.job_doses_done.a_2,And this is a gift. I do not know what came over me.
+stacks.job_doses.a_1,Two doses. It's for a child on the far bank. I'm telling you so you won't ask me about the margin.
+stacks.job_doses.a_2,There isn't one. That's confidential.
+stacks.job_doses_done.a_1,"Next boat out. Nothing to declare, no form, it was never on my counter."
+stacks.job_doses_done.a_2,"And this is, what do you call it, a gift. There's a form for those too, but I've run out."
 stacks.job_samples.title,The cold room
 stacks.job_samples.summary,The cold room of the Ostrander laboratory held samples that somebody across the river would pay a fortune for.
-stacks.job_samples.topic,What is on the campus?
+stacks.job_samples.topic,What's on the campus?
 stacks.job_samples.box,Take the samples from the cold room on the campus
 stacks.job_samples.tell,Bring Odile Mercer the samples
-stacks.job_samples.a_c1,I will look for the samples.
+stacks.job_samples.a_c1,I'll look for the samples.
 stacks.job_samples.a_c2,Not now.
-stacks.job_samples.a_1,A cold room full of glass. The people who made suppressant kept the first batches there.
-stacks.job_samples.a_2,"It is dark in that building, and it is quiet, and I have sent two people. Now you know everything I know."
-stacks.job_samples_done.a_1,"The labels are dated two years before the first case. You can read, so you saw that too."
-stacks.job_samples_done.a_2,I could sell this ten times. I think I will let a doctor see it first.
+stacks.job_samples.a_1,"A cold room, full of little glass tubes. The people who made suppressant kept their first batches there."
+stacks.job_samples.a_2,"It's dark in there. I sent two people, a month apart. You should know that before you say yes."
+stacks.job_samples_done.a_1,"Look at the date on the label. Two years before anybody got sick. Nineteen years of false papers, and I've never seen a worse one."
+stacks.job_samples_done.a_2,I had ten buyers lined up. They can wait. I want a doctor to see this first.
 stacks.job_debt.title,A man who owes
 stacks.job_debt.summary,Emil Voss owes Odile Mercer for fuel. He hides somewhere in the classification yard.
 stacks.job_debt.topic,Does anybody owe you?
 stacks.job_debt.voss,Find Emil Voss in the classification yard
 stacks.job_debt.tell,Go back to Odile Mercer
-stacks.job_debt.a_c1,I will talk to him.
-stacks.job_debt.a_c2,I do not collect debts.
-stacks.job_debt.a_1,Emil Voss. Three cans of fuel and one long story. He sits in a hut in the rail yard and thinks I do not know.
-stacks.job_debt.a_2,Get me the fuel or get me an answer.
-stacks.debt_voss.a_1,"She sent you. Fine. I have three cans under the bed, and they are the only thing that gets me out of here."
-stacks.debt_voss.a_2,"Take them, then. Or tell her you found an empty hut."
-stacks.debt_voss.a_c1,I am taking the fuel.
+stacks.job_debt.a_c1,I'll talk to him.
+stacks.job_debt.a_c2,I don't collect debts.
+stacks.job_debt.a_1,"Emil Voss, three cans of fuel, undeclared. He's in a hut in the rail yard. He thinks I don't know."
+stacks.job_debt.a_2,"Bring me the fuel, or bring me a reason. I'll look at either."
+stacks.debt_voss.a_1,"She did send you. Okay. Thanks for, okay. There's three cans under the bed. That's my way out of here, those three."
+stacks.debt_voss.a_2,"So take them. Or you could, I don't know, you could say the hut was empty? You could say that."
+stacks.debt_voss.a_c1,I'm taking the fuel.
 stacks.debt_voss.a_c2,I found an empty hut.
-stacks.debt_voss.pay_1,Yes. Well. Close the door when you go.
-stacks.debt_voss.spare_1,"I will not forget it. Here, this was my sister's. She was the better shot."
-stacks.job_debt_done.hub,Well? Did you find my Mr Voss?
-stacks.job_debt_done.c_fuel,Here is your fuel.
+stacks.debt_voss.pay_1,"Right. No, that's fair. Thanks. Would you shut the door? When you, thanks."
+stacks.debt_voss.spare_1,"You, really? Thank you. Thank you. Here, this was my sister's. She could shoot. I just hold it."
+stacks.job_debt_done.hub,Well? Did you find my Mr. Voss?
+stacks.job_debt_done.c_fuel,Here's your fuel.
 stacks.job_debt_done.c_empty,The hut was empty.
 stacks.job_debt_done.c_forgive,He has nothing. Let it go.
-stacks.job_debt_done.fuel_1,"Three cans. He had them all along, then. Remind me to be cheaper to people like you."
-stacks.job_debt_done.empty_1,"Empty. With a warm stove, no doubt. I will remember that you are a poor liar, and that you tried."
-stacks.job_debt_done.forgive_1,"I count things, it is all I am good at. But fine. I will count him as lost cargo."
+stacks.job_debt_done.fuel_1,"All three, still sealed. He could've just come in and said so. Why does nobody ever just come in and say so?"
+stacks.job_debt_done.empty_1,"Empty. I see. I looked people in the eye for a living, you know. Go on. The hut was empty."
+stacks.job_debt_done.forgive_1,"Forgiven. I don't think I have a stamp for that. Fine. Lost at sea, three cans."

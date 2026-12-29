@@ -59,7 +59,7 @@ func _on_move_landed(target: Node, info: DamageInfo) -> void:
 	)
 	var chance: float = _skills.effect(&"bleed_blows")
 	if is_cut and chance > 0.0 and Rng.stream(&"skills").randf() < chance:
-		WeaponHit.wound(target, CombatWounds.BLEEDING)
+		WeaponHit.wound(target, CombatWounds.BLEEDING, info.source)
 
 
 func _on_died(entity: Node, info: DamageInfo) -> void:

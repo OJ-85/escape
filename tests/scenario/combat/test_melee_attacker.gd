@@ -126,7 +126,7 @@ func test_attacks_cost_stamina_and_are_refused_without_it() -> void:
 	var stamina: MeterComponent = MeterComponent.of(fighter, MeterComponent.STAMINA)
 	watch_signals(melee)
 	melee.shove()
-	assert_eq(stamina.value, 88.0)
+	assert_eq(stamina.value, 91.0)
 	melee.cancel()
 	stamina.value = 3.0
 	assert_false(melee.attack_light())
@@ -161,10 +161,11 @@ func test_a_block_stops_the_front_only() -> void:
 	melee.set_blocking(true)
 	await wait_physics_frames(2)
 	assert_true(melee.is_blocking())
+	await wait_physics_frames(15)
 	var health: HealthComponent = HealthComponent.of(fighter)
 	assert_almost_eq(health.apply_damage(_hit_from(Vector2.LEFT, 20.0)), 3.0, 0.001)
 	assert_false(CombatBody.of(fighter).is_staggered())
-	assert_almost_eq(MeterComponent.of(fighter, MeterComponent.STAMINA).value, 76.0, 0.001)
+	assert_almost_eq(MeterComponent.of(fighter, MeterComponent.STAMINA).value, 82.0, 0.001)
 	assert_almost_eq(health.apply_damage(_hit_from(Vector2.LEFT, 5.0, DamageInfo.FIRE)), 5.0, 0.001)
 	CombatBody.of(fighter).restore()
 	await wait_physics_frames(2)
@@ -180,7 +181,8 @@ func test_a_guard_without_stamina_breaks() -> void:
 	melee.set_blocking(true)
 	await wait_physics_frames(2)
 	var lost: float = HealthComponent.of(fighter).apply_damage(_hit_from(Vector2.LEFT, 20.0))
-	assert_almost_eq(lost, 20.0, 0.001)
+	# The hit lands whole, and on somebody who has just been thrown off balance.
+	assert_almost_eq(lost, 30.0, 0.001)
 	assert_signal_emitted(melee, "guard_broken")
 	assert_eq(melee.state, MeleeAttacker.State.STAGGER)
 

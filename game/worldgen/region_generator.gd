@@ -7,11 +7,15 @@ extends RefCounted
 ## finds no room, the whole layout starts again with other numbers.
 
 const ATTEMPTS: int = 60
+## Nothing special happens this near the start, in metres.
+const CALM_M: float = 45.0
 const ZONE_ANY: String = "any"
 
 var _def: RegionDef = null
 var _random: RandomNumberGenerator = null
 var _plan: RegionPlan = null
+## Only in a region with a drawn ground plan.
+var _siting: RegionSiting = null
 ## Each is {a, b, least, most}: the distance in blocks that two places must keep.
 var _rules: Array[Dictionary] = []
 
@@ -69,6 +73,9 @@ func _add_rule(entry: Dictionary, rule: Dictionary, is_least: bool) -> void:
 
 
 func _try() -> RegionPlan:
+	if not _def.drawn.is_empty():
+		_plan.drawing = RegionDrawing.pick(_def, _random)
+		_siting = RegionSiting.new(_plan, _random, _allows)
 	for entry: Dictionary in _def.crossings:
 		if not _add(entry, RegionPlace.CROSSING, entry["side"] as String):
 			return null
@@ -79,7 +86,12 @@ func _try() -> RegionPlan:
 		return null
 	if not RegionRoofways.cut_off(_plan).is_empty():
 		return null
-	_close_roads()
+	if _plan.drawing == null:
+		_close_roads()
+	else:
+		_add_condition()
+		if not _add_scenes():
+			return null
 	return _plan
 
 
@@ -122,6 +134,10 @@ func _add(entry: Dictionary, kind: StringName, zone: String) -> bool:
 	var info: RegionPlaceInfo = _info(entry)
 	if info == null:
 		return false
+	if _siting != null:
+		return _stand(
+			info, kind, _siting.find(info, zone if kind != RegionPlace.CROSSING else ZONE_ANY)
+		)
 	var needed: Vector2i = _def.blocks_for(info.size)
 	var choices: Array[Rect2i] = []
 	for y: int in _def.blocks.y - needed.y + 1:
@@ -150,6 +166,69 @@ func _add(entry: Dictionary, kind: StringName, zone: String) -> bool:
 		_push_to_edge(place, zone)
 	_plan.places.append(place)
 	return true
+
+
+## Puts a place into a region with a drawn ground plan.
+func _stand(info: RegionPlaceInfo, kind: StringName, area: Rect2i) -> bool:
+	if not area.has_area():
+		return false
+	var place: RegionPlace = RegionPlace.new()
+	place.location_id = info.id
+	place.kind = kind
+	place.size = info.size
+	place.cell = area.position
+	place.blocks = _def.blocks_under(area)
+	_plan.places.append(place)
+	return true
+
+
+func _allows(id: StringName, blocks: Rect2i, zone: String) -> bool:
+	return _is_in_zone(blocks, zone) and _keeps_rules(id, blocks)
+
+
+## Something has happened to one part of the region, but never where a new run starts.
+func _add_condition() -> void:
+	var choices: Array = _def.drawn.get("conditions", [])
+	if choices.is_empty():
+		return
+	var weights: PackedFloat32Array = []
+	for rules: Dictionary in choices:
+		weights.append(rules.get("weight", 1.0) as float)
+	var chosen: Dictionary = choices[_random.rand_weighted(weights)]
+	var radius: float = chosen["radius_m"]
+	var home: Vector2 = _plan.start_cell()
+	var land: Rect2i = _def.inner().grow(-int(radius / 2.0))
+	for _round: int in ATTEMPTS:
+		var at: Vector2i = Vector2i(
+			_random.randi_range(land.position.x, land.end.x),
+			_random.randi_range(land.position.y, land.end.y)
+		)
+		if home.distance_to(at) > radius + CALM_M:
+			_plan.set_condition(StringName(chosen["id"] as String), at, radius)
+			return
+
+
+func _add_scenes() -> bool:
+	if not _def.drawn.has("scenes"):
+		return true
+	var inside: Callable = func(area: Rect2i) -> bool:
+		var off: Vector2 = Vector2(area.get_center() - (_plan.condition["cell"] as Vector2i))
+		return off.length() < (_plan.condition["radius"] as float) * 0.8
+	for id: String in _plan.condition_rules().get("scenes", []):
+		var own: RegionPlaceInfo = RegionPlaceInfo.of(StringName(id))
+		_stand(own, RegionPlace.SCENE, _siting.find_scene(own, inside))
+	var rules: Dictionary = _def.drawn["scenes"]
+	var least: int = int(rules["min"] as float)
+	var wanted: int = _random.randi_range(least, int(rules["max"] as float))
+	var pool: Array = (rules["pool"] as Array).duplicate()
+	var added: int = 0
+	while added < wanted and not pool.is_empty():
+		var info: RegionPlaceInfo = RegionPlaceInfo.of(
+			StringName(pool.pop_at(_random.randi_range(0, pool.size() - 1)) as String)
+		)
+		if _stand(info, RegionPlace.SCENE, _siting.find_scene(info)):
+			added += 1
+	return added >= least
 
 
 ## A bridge or a tunnel starts at the very edge, across the outer road.
