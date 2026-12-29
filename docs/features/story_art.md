@@ -11,7 +11,7 @@ They are 960 by 540 pixels, dark shapes against the light, and quiet in the lowe
 | `mast_night`, `buses` | the broadcast, the gap in the Line | the Signal route, Cauterize stopped |
 | `mine_mouth` | the end of the No. 6 gallery | the Under route |
 | `river_boat` | a boat between searchlights | meant for the River route |
-| `helicopter` | a medevac helicopter over the forest at dawn | meant for the Air route |
+| `helicopter` | a medevac helicopter over the forest at dawn | the Air route |
 | `stay` | a lit roof garden in a dark town | the Stay ending |
 | `planes_high`, `town_burning`, `ash_field` | Cauterize | the Ash ending |
 | `phone_box`, `companions` | alone, or not | the epilogue |

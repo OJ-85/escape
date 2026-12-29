@@ -1,0 +1,4 @@
+{"entries": [
+  {"id": "ways_out", "script": "res://game/escape/endings/ways_out_screen.gd", "order": 10, "params": {"title_key": "ways_out.title"}},
+  {"id": "credits", "script": "res://game/escape/endings/credits_screen.gd", "order": 20, "params": {"title_key": "credits.title"}}
+]}

@@ -13,8 +13,7 @@ func show_summary() -> void:
 		return
 	_has_told = true
 	slides = null
-	_backdrop.set_brightness(DIMMED)
-	_picture.modulate = Color(DIMMED, DIMMED, DIMMED)
+	_view.dim(DIMMED)
 	more = DemoMoreScreen.new()
 	more.closed.connect(show_summary)
 	root.add_child(more)

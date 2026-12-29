@@ -29,6 +29,11 @@ func resumable() -> Array[SaveInfo]:
 	return result
 
 
+static func has_credits(outcome: EscapeOutcome) -> bool:
+	var def: EndingDef = EndingDef.find(outcome.ending_id)
+	return def != null and def.is_way_out() and not def.resume
+
+
 ## Opens a save from here. The flow only goes from an ending to the menu, so it passes through.
 ## Static, because this screen is freed on the way.
 static func resume(id: StringName) -> void:
@@ -56,7 +61,8 @@ func _build() -> void:
 		button.text = Localization.text(&"escape.ending.resume", {"day": save.day})
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		column.add_child(button)
-	var leave: Button = UiKit.button("escape.ending.menu", _leave, UiKit.LIST_BUTTON)
+	var next: String = "escape.ending.%s" % ("next" if has_credits(_outcome) else "menu")
+	var leave: Button = UiKit.button(next, close, UiKit.LIST_BUTTON)
 	leave.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	column.add_child(leave)
 
@@ -86,7 +92,3 @@ func _facts() -> Array[String]:
 func _wrapped(label: Label) -> Label:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return label
-
-
-func _leave() -> void:
-	(Services.other(&"flow") as FlowService).open_menu()
