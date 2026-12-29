@@ -13,8 +13,9 @@ const NUMBERS: Dictionary = {
 		"traversal.vault.min_seconds": 0.7,
 		"traversal.mantle.seconds": 0.7,
 	},
-	"in_the_flow": {"traversal.flow.window_seconds": 1.6},
-	"low_profile": {"stealth.crouch.speed": 1.25},
+	"in_the_flow":
+	{"traversal.flow.window_seconds": 1.6, "traversal.flow.stamina_cut_per_tier": 2.0},
+	"low_profile": {"stealth.crouch.speed": 1.4},
 	"free_climber":
 	{
 		"traversal.climb.seconds": 0.6,
@@ -38,7 +39,7 @@ const NUMBERS: Dictionary = {
 	"keen_eye": {"loot.abundance": 1.15},
 	"quick_search": {"loot.search.pace": 0.6},
 	"haggler": {"trade.ask": 0.9, "trade.bid": 1.2},
-	"locksmith": {"loot.lock.slips_per_pick": 2.0},
+	"trapper": {"hideout.trap.damage": 1.5},
 	"lookout": {"senses.sight.range_m": 1.2},
 	"quick_kill": {"stealth.takedown.seconds": 0.5, "stealth.takedown.back_degrees": 1.25},
 	"mechanic": {"hideout.generator.idle_l_per_hour": 0.7, "hideout.generator.l_per_kwh": 0.7},
@@ -77,6 +78,8 @@ const BODILY: Array[String] = [
 	"hardened_blood",
 	"sixth_sense",
 ]
+## These change numbers and have a test of their own as well.
+const BOTH: Array[String] = ["low_profile", "clean_air", "workhorse", "quiet_house"]
 
 var _system: ProgressionSystem = null
 var _player: PlayerController = null
@@ -161,7 +164,7 @@ func test_no_perk_is_without_a_test() -> void:
 		if not perk.name_key.begins_with("arsenal."):
 			continue
 		var short: String = String(perk.id).get_slice(".", 1)
-		assert_eq(short in BODILY, not perk.effects.is_empty(), short)
+		assert_eq(short in BODILY or short in BOTH, not perk.effects.is_empty(), short)
 		assert_eq(NUMBERS.has(short), not perk.tuning.is_empty(), short)
 
 
@@ -197,6 +200,66 @@ func test_workhorse_finishes_sooner() -> void:
 	assert_almost_eq(station.minutes_left(), usual / 1.5, 0.001)
 	station.advance(usual / 1.5 + 0.001)
 	assert_true(station.jobs.is_empty())
+
+
+func test_workhorse_leaves_a_material_over() -> void:
+	var system: CraftingSystem = CraftingSystem.new()
+	add_child_autofree(system)
+	var inventory: InventoryComponent = InventoryComponent.of(_player)
+	var recipe: RecipeDef = RecipeDef.by_id(&"recipe.bandage")
+	inventory.give(ItemStack.create(&"item.cloth", 4))
+	assert_true(system.start(system.hands(), recipe, inventory))
+	system.advance(recipe.minutes)
+	assert_eq(inventory.count_of(&"item.cloth"), 2, "nothing comes back yet")
+	_take("workhorse")
+	assert_true(system.start(system.hands(), recipe, inventory))
+	system.advance(recipe.minutes)
+	assert_eq(inventory.count_of(&"item.cloth"), 1)
+	assert_eq(inventory.count_of(&"item.bandage"), 2)
+	assert_eq(RecipeDef.by_id(&"recipe.kevlar_vest").main_material(), &"item.scrap")
+	assert_eq(RecipeDef.by_id(&"recipe.suppressant").main_material(), &"item.chemicals")
+
+
+func test_quiet_house_holds_back_the_first_wave_while_heat_is_low() -> void:
+	var waves: Array[int] = []
+	for heat: float in [10.0, 10.0, 60.0]:
+		var plan: NightPlan = NightPlan.make(
+			NightConditions.create(9, &"brennock", heat), Rng.fixed(&"test", &"night")
+		)
+		NightDirector.events().night_planned.emit(plan)
+		var coming: Array[Dictionary] = plan.waves.filter(
+			func(wave: Dictionary) -> bool: return not wave["done"]
+		)
+		waves.append(plan.waves.size() - coming.size())
+		if waves.size() == 1:
+			_take("quiet_house")
+	assert_eq(waves, [0, 1, 0] as Array[int])
+
+
+func test_clean_air_needs_no_filter_in_a_den_but_does_in_gas() -> void:
+	var viral: ViralLoad = ViralLoad.of(_player)
+	var inventory: InventoryComponent = InventoryComponent.of(_player)
+	var air: ViralAir = ViralAir.new()
+	air.points_per_second = 0.2
+	add_child_autofree(air)
+	_take("clean_air")
+	viral.breath._physics_process(1.0)
+	assert_almost_eq(viral.amount(), 0.2, 0.001, "a respirator is still needed")
+	inventory.give(ItemStack.create(&"item.respirator"))
+	assert_true(inventory.equip(inventory.backpack, 0))
+	var mask: ItemStack = viral.breath.respirator()
+	mask.state[ViralBreath.FILTER] = 0.0
+	viral.breath._physics_process(5.0)
+	assert_almost_eq(viral.amount(), 0.2, 0.001, "even with a spent filter")
+	air.points_per_second = 0.9
+	viral.breath._physics_process(1.0)
+	assert_almost_eq(viral.amount(), 1.1, 0.001)
+
+
+func test_low_profile_hides_only_while_crouching() -> void:
+	_take("low_profile")
+	assert_almost_eq(SkillBody.of(_player).effect(&"crouch_visibility"), 0.8, 0.001)
+	assert_almost_eq(SkillBody.of(_player).effect(&"visibility"), 1.0, 0.001)
 
 
 func test_easy_on_the_tools_saves_the_weapon() -> void:

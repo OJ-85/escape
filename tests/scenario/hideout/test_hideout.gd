@@ -153,13 +153,13 @@ func test_each_trap_hurts_what_steps_on_it() -> void:
 		at.x += 110.0
 		var id: StringName = StringName("fitting.trap_" + name_of)
 		var trap: HideoutTrap = HideoutFitting.place(world, id, at, Layers.Level.STREET)
-		trap.home().power.connect_load(trap.load_id(), trap.def.load_w)
 		var husk: Infected = InfectedSystem.current(get_tree()).spawn(
 			&"enemy.husk", at, Layers.Level.STREET
 		)
 		await bot.seconds(0.5)
 		var left: float = HealthComponent.of(husk).health
-		assert_almost_eq(left, husk.def.health - trap.def.damage, 0.5, name_of)
+		var expected: float = maxf(husk.def.health - trap.def.damage, 0.0)
+		assert_almost_eq(left, expected, 0.5, name_of)
 		if trap.def.uses == 1:
 			assert_false(trap.is_ready(), "%s is spent" % name_of)
 			assert_true(trap.def.rearm_item == &"item.chemicals" or trap.rearm(bot.player))

@@ -62,9 +62,9 @@ arsenal.perk.sidestep.desc,A dodge costs 30% less stamina.
 arsenal.perk.hurdler,Hurdler
 arsenal.perk.hurdler.desc,You vault and pull yourself up a third faster.
 arsenal.perk.in_the_flow,In the flow
-arsenal.perk.in_the_flow.desc,A chain of moves waits 60% longer for the next one.
+arsenal.perk.in_the_flow.desc,"A chain of moves waits 60% longer for the next one, and each step of it saves twice the stamina."
 arsenal.perk.low_profile,Low profile
-arsenal.perk.low_profile.desc,You crouch 25% faster.
+arsenal.perk.low_profile.desc,"You move 40% faster while crouching, and are 20% harder to see."
 arsenal.perk.free_climber,Free climber
 arsenal.perk.free_climber.desc,Ladders and pipes take 40% less time. Pull-ups and jumps cost 40% less stamina.
 arsenal.perk.catch_your_breath,Catch your breath
@@ -123,8 +123,8 @@ arsenal.perk.quick_search,Quick search
 arsenal.perk.quick_search.desc,You search containers in 60% of the time.
 arsenal.perk.haggler,Haggler
 arsenal.perk.haggler.desc,Traders ask 10% less and give 20% more.
-arsenal.perk.locksmith,Locksmith
-arsenal.perk.locksmith.desc,A lockpick survives twice as many slips.
+arsenal.perk.trapper,Trapper
+arsenal.perk.trapper.desc,Traps you set do 50% more damage.
 arsenal.perk.night_eyes,Night eyes
 arsenal.perk.night_eyes.desc,"You see a little further in the dark, without any light."
 arsenal.perk.lookout,Lookout
@@ -140,15 +140,15 @@ arsenal.perk.carpenter.desc,"Barricades take half the wood, and one repair does 
 arsenal.perk.hardened_blood,Hardened blood
 arsenal.perk.hardened_blood.desc,Bites and den air raise your Viral Load 25% less.
 arsenal.perk.clean_air,Clean air
-arsenal.perk.clean_air.desc,A respirator filter lasts 60% longer.
+arsenal.perk.clean_air.desc,"In the air of most dens your respirator needs no filter. Elsewhere a filter lasts 60% longer."
 arsenal.perk.death_from_above,Death from above
 arsenal.perk.death_from_above.desc,"Landing on somebody does 60% more damage, from further away."
 arsenal.perk.workhorse,Workhorse
-arsenal.perk.workhorse.desc,Everything you make is done in two thirds of the time.
+arsenal.perk.workhorse.desc,"Everything you make is done in two thirds of the time, and leaves one of its main material over."
 arsenal.perk.sixth_sense,Sixth sense
 arsenal.perk.sixth_sense.desc,"You feel the infected within 6 metres, also through walls."
 arsenal.perk.quiet_house,Quiet house
-arsenal.perk.quiet_house.desc,Your hideouts gather half as much Heat from noise and kills.
+arsenal.perk.quiet_house.desc,"Your hideouts gather half as much Heat from noise and kills. With less than 30 Heat at nightfall, the first wave does not come."
 arsenal.mutation.shaded_eyes.name,Shaded eyes
 arsenal.mutation.shaded_eyes.desc,A second lid grows. Daylight no longer blinds you.
 arsenal.mutation.one_of_them.name,One of them

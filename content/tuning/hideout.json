@@ -42,6 +42,9 @@
     "damage_per_second": 14,
     "flee_m": 5
   },
+  "trap": {
+    "damage": 1
+  },
   "place": {
     "reach_m": 1.0,
     "clear_m": 0.3,
