@@ -2,6 +2,14 @@
   "id": "ending.signal", "title_key": "ending.signal.title", "escaped": true,
   "slides": [
     {"text_key": "ending.signal.heard", "mood": "dark", "image": "sprite.story.mast_night"},
-    {"text_key": "ending.signal.open", "mood": "dawn", "image": "sprite.story.buses"}
+    {"text_key": "ending.signal.wren", "mood": "dawn", "when": [{"if": "flag", "flag": "main.wren_speaks"}]},
+    {"text_key": "ending.signal.voice", "mood": "dark", "when": [{"if": "flag", "flag": "main.wren_speaks", "not": true}]},
+    {"text_key": "ending.signal.open", "mood": "dawn", "image": "sprite.story.buses"},
+    {"text_key": "ending.signal.reyes", "mood": "dawn", "image": "sprite.story.line_gate", "when": [{"if": "flag", "flag": "main.reyes_ally"}]},
+    {"text_key": "ending.signal.osei", "mood": "dawn", "when": [{"if": "flag", "flag": "signal.osei"}]},
+    {"text_key": "ending.signal.terminal", "mood": "dawn", "when": [{"if": "flag", "flag": "signal.osei", "not": true}]},
+    {"text_key": "ending.signal.names", "mood": "dawn", "when": [{"if": "flag", "flag": "signal.said_names"}]},
+    {"text_key": "ending.signal.knew", "mood": "dark", "when": [{"if": "flag", "flag": "signal.said_knew"}]},
+    {"text_key": "ending.signal.quiet", "mood": "dark", "when": [{"if": "flag", "flag": "signal.said_nothing"}]}
   ]
 }

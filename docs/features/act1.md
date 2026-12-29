@@ -56,6 +56,6 @@ The objective `open_board` waits until the player opens an escape board.
 
 ## Known gaps
 
-- `route.signal` cannot be finished, because the mast stands in Brennock, where the route is not built yet. Its finale and ending are stand-ins until that route is built.
+- `route.signal` is finished in Brennock, see [signal.md](signal.md).
 - Nothing is spoken aloud.
 - People have no portraits and wear the player's rig with a tint.

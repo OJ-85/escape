@@ -1,0 +1,66 @@
+class_name RiverPanel
+extends PanelContainer
+## In the top left corner while the player is on the water: the hull, the engine and how much
+## of the way is left.
+
+const MARGIN: float = 40.0
+const BAR_SIZE: Vector2 = Vector2(150.0, 10.0)
+
+var _bar: ProgressBar = null
+var _gear: Label = null
+var _way: Label = null
+var _fill: StyleBoxFlat = StyleBoxFlat.new()
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	theme_type_variation = &"HudPanel"
+	position = Vector2(MARGIN, MARGIN)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 14)
+	add_child(row)
+	row.add_child(UiKit.label("river.panel.hull", UiKit.CAPTION))
+	_bar = ProgressBar.new()
+	_bar.show_percentage = false
+	_bar.custom_minimum_size = BAR_SIZE
+	_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	_bar.add_theme_stylebox_override(&"fill", _fill)
+	var back: StyleBoxFlat = StyleBoxFlat.new()
+	back.bg_color = get_theme_color(&"line", &"Palette")
+	_bar.add_theme_stylebox_override(&"background", back)
+	row.add_child(_bar)
+	_gear = _word(row, 130.0)
+	_way = _word(row, 110.0)
+	_process(0.0)
+
+
+func _process(_delta: float) -> void:
+	var run: RiverRun = RiverRun.current(get_tree())
+	visible = run != null and run.is_open() and is_instance_valid(run.boat)
+	if not visible:
+		return
+	var hull: HealthComponent = run.boat.health
+	_bar.max_value = hull.max_health
+	_bar.value = hull.health
+	var is_low: bool = hull.health < hull.max_health * 0.35
+	_fill.bg_color = get_theme_color(&"danger" if is_low else &"accent", &"Palette")
+	var gear: StringName = BoatMotor.GEAR_NAMES[run.boat.motor.gear]
+	_gear.text = Localization.text(StringName("river.panel.%s" % gear))
+	_way.text = _way_left(run)
+
+
+## Metres to the end of the river, or how many buoys are left.
+func _way_left(run: RiverRun) -> String:
+	var last: MapMarker = run.course.gates.back()
+	if last.props.has("radius_m"):
+		return Localization.text(&"river.panel.buoys", {"count": run.course.gates_left()})
+	var left: float = last.global_position().x - run.boat.global_position.x
+	var metres: int = maxi(roundi(Units.to_metres(left) / 10.0) * 10, 0)
+	return Localization.text(&"river.panel.metres", {"count": metres})
+
+
+func _word(row: HBoxContainer, width: float) -> Label:
+	var word: Label = UiKit.plain_label("", UiKit.CAPTION)
+	word.custom_minimum_size.x = width
+	row.add_child(word)
+	return word
