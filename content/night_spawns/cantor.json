@@ -1,0 +1,14 @@
+[
+  {
+    "id": "night_spawn.cantor",
+    "enemy": "enemy.cantor",
+    "cost": 5,
+    "weight": 0.6,
+    "min_day": 14,
+    "regions": [
+      "coldwater"
+    ],
+    "elsewhere_from_day": 26,
+    "max_per_wave": 1
+  }
+]
