@@ -1,0 +1,78 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/main_story/sandbox/main_story_sandbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/quests/places/story_place.tscn" id="3"]
+
+[node name="MainStory" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="BrennockTerminalHall" parent="." instance=ExtResource("3")]
+position = Vector2(300, 0)
+place_id = &"brennock.terminal.hall"
+
+[node name="BrennockCrashRecorder" parent="." instance=ExtResource("3")]
+position = Vector2(556, 0)
+place_id = &"brennock.crash.recorder"
+prompt_key = &"main.use.recorder"
+hold_seconds = 3.0
+
+[node name="BrennockTunnelSwitch" parent="." instance=ExtResource("3")]
+position = Vector2(812, 0)
+place_id = &"brennock.tunnel.switch"
+prompt_key = &"main.use.switch"
+hold_seconds = 3.0
+
+[node name="StacksDockHall" parent="." instance=ExtResource("3")]
+position = Vector2(300, 400)
+place_id = &"stacks.dock.hall"
+
+[node name="StacksCampusArchive" parent="." instance=ExtResource("3")]
+position = Vector2(556, 400)
+place_id = &"stacks.campus.archive"
+prompt_key = &"main.use.archive"
+hold_seconds = 3.0
+
+[node name="StacksCampusLab" parent="." instance=ExtResource("3")]
+position = Vector2(812, 400)
+place_id = &"stacks.campus.lab"
+prompt_key = &"main.use.lab"
+hold_seconds = 3.0
+
+[node name="StacksYardFuel" parent="." instance=ExtResource("3")]
+position = Vector2(1068, 400)
+place_id = &"stacks.yard.fuel"
+prompt_key = &"main.use.fuel"
+hold_seconds = 4.0
+
+[node name="StacksCrossingGate" parent="." instance=ExtResource("3")]
+position = Vector2(1324, 400)
+place_id = &"stacks.crossing.gate"
+prompt_key = &"main.use.gate"
+hold_seconds = 3.0
+
+[node name="ColdwaterChoirAurel" parent="." instance=ExtResource("3")]
+position = Vector2(300, 800)
+place_id = &"coldwater.choir.aurel"
+
+[node name="ColdwaterSolvayNotes" parent="." instance=ExtResource("3")]
+position = Vector2(556, 800)
+place_id = &"coldwater.solvay.notes"
+prompt_key = &"main.use.notes"
+hold_seconds = 3.0
+
+[node name="ColdwaterCrossingGate" parent="." instance=ExtResource("3")]
+position = Vector2(812, 800)
+place_id = &"coldwater.crossing.gate"
+prompt_key = &"main.use.gate"
+hold_seconds = 3.0
+
+[node name="BufferParley" parent="." instance=ExtResource("3")]
+position = Vector2(300, 1200)
+place_id = &"buffer.parley"
+
+[node name="BufferRelayBeacon" parent="." instance=ExtResource("3")]
+position = Vector2(556, 1200)
+place_id = &"buffer.relay.beacon"
+prompt_key = &"main.use.beacon"
+hold_seconds = 4.0

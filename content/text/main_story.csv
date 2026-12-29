@@ -1,0 +1,38 @@
+keys,en
+main.osei.name,Marguerite Osei
+main.osei.bark_1,Doors stay shut after nine.
+main.sayre.name,Emmett Sayre
+main.sayre.bark_1,I never forget a face. I sell them.
+main.tran.name,Josie Tran
+main.tran.bark_1,Check your line twice.
+main.brandt.name,Tobias Brandt
+main.brandt.bark_1,Everybody pays.
+main.kowal.name,Magda Kowal
+main.kowal.bark_1,"Pass me that. No, the other one."
+main.lindqvist.name,Ruth Lindqvist
+main.lindqvist.bark_1,Mind the porch step.
+main.aurel.name,Mother Aurel
+main.aurel.bark_1,Softly. They are asleep.
+main.solvay.name,Imre Solvay
+main.solvay.bark_1,Please do not turn on the light.
+main.hale.name,Corporal Hale
+main.hale.bark_1,I did not see you.
+main.reyes.name,Captain Dana Reyes
+main.reyes.bark_1,Hands where I can see them.
+main.wren.name,Wren
+main.wren.bark_1,Keep your voice low.
+main.recorder.name,Flight recorder
+main.item.orders.name,Flight recorder
+main.item.orders.desc,An orange box from an Authority helicopter. Somebody talked while it was running.
+main.item.ledger.name,Head count
+main.item.ledger.desc,Forty days of numbers on Authority paper. The last one is not zero.
+main.item.tape.name,Solvay's testimony
+main.item.tape.desc,"One hour on tape, in a tired voice, with dates."
+main.use.recorder,Take the flight recorder
+main.use.switch,Restore the tunnel power
+main.use.fuel,Drain the fuel train
+main.use.archive,Read the head count
+main.use.lab,Search the laboratory
+main.use.gate,Open the gate
+main.use.notes,Take the notes
+main.use.beacon,Switch off the beacon
