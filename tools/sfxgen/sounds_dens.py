@@ -3,8 +3,8 @@
 from collections.abc import Callable
 
 import numpy as np
-from sounds_infected import CRAWLER, bubbles, burst, heavy_step, swell, throat, thud
-from synth import crackle, curve, decay, drive, filtered, mix, mix_loop, noise, struck, tone, unit
+from sounds_infected import CRAWLER, bubbles, burst, heavy_step, splash, swell, throat, thud
+from synth import crackle, curve, decay, drive, filtered, mix, mix_loop, noise, struck, sweep, tone, unit, wobble
 
 Rng = np.random.Generator
 Recipe = Callable[[Rng], np.ndarray]
@@ -67,11 +67,27 @@ def heart(rng: Rng) -> np.ndarray:
     return mix_loop(2 * beat, *parts)
 
 
+def suck(rng: Rng, seconds: float) -> np.ndarray:
+    """Something heavy and wet that comes off the floor."""
+    pull = noise(rng, seconds, 500, 5200) * np.clip(wobble(rng, seconds, 28) + 0.2, 0, 1)
+    lips = sweep(seconds, 260, 1500) * np.clip(wobble(rng, seconds, 45) + 0.1, 0, 1)
+    return unit(pull + 0.5 * lips) * curve(seconds, (0, 0), (seconds * 0.8, 1), (seconds, 0)) ** 1.6
+
+
 def mother(rng: Rng, seconds: float, pitch: list, loud: list, rough: float = 1.0) -> np.ndarray:
-    """One deep voice with a woman's voice inside it, a little out of step."""
+    """Wet movement first: flesh that slides, sucks and drips. In it a woman's voice, and only
+    under both the deep one."""
     high = [(at + 0.04, hertz * 3.1) for at, hertz in pitch]
-    return mix(seconds + 0.1, (0, 1.0, throat(rng, seconds, pitch, loud, MOTHER, rough, 0.6)),
-               (0.05, 0.45, throat(rng, seconds, high, loud, CRAWLER, rough * 0.6, 0.8)))
+    parts = [
+        (0, 0.22, throat(rng, seconds, pitch, loud, MOTHER, rough, 0.6)),
+        (0.05, 0.5, throat(rng, seconds, high, loud, CRAWLER, rough * 0.6, 0.8)),
+        (0, 0.45, bubbles(rng, seconds, max(4, round(15 * seconds)), 420, 1500) * curve(seconds, *loud)),
+    ]
+    length = min(0.55, seconds * 0.7)
+    for at in np.arange(0, seconds - length + 0.01, 0.6):
+        parts.append((at, rng.uniform(0.6, 0.9), suck(rng, length)))
+        parts.append((at + length * 0.8, 0.5, splash(rng, 0.35)))
+    return mix(seconds + 0.1, *parts)
 
 
 def brood_call(rng: Rng) -> np.ndarray:

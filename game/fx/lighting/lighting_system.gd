@@ -18,8 +18,11 @@ var fog: float = 0.0
 var rain: float = 0.0
 
 var _sky: Color = Color.WHITE
+var _sky_exposure: float = 1.0
 var _below: Color = Color.BLACK
 var _modulate: CanvasModulate = CanvasModulate.new()
+var _sun: SkySun = SkySun.new()
+var _shadows: SkyShadows = SkyShadows.new()
 var _tuning: TuningTable = Content.tuning(&"senses")
 
 
@@ -33,6 +36,8 @@ func _ready() -> void:
 	var host: Node = get_parent().get_parent()
 	presented = not host is Sandbox or host.is_in_group(PRESENTED_GROUP)
 	add_child(_modulate)
+	add_child(_sun)
+	add_child(_shadows)
 	# After everything that moves lights or the clock this frame.
 	process_priority = 50
 	process_physics_priority = 50
@@ -49,12 +54,17 @@ func _process(_delta: float) -> void:
 	var shown: Color = ambient(view_level)
 	_modulate.visible = presented
 	_modulate.color = shown
+	_sun.enabled = false
+	var is_outside: bool = presented and view_level != Layers.Level.BELOW
+	if is_outside:
+		_modulate.color = _sun.take_from(shown, weather_scale("sky"))
+	_shadows.show_for(_sun, view_level, is_outside)
 	for node: Node in get_tree().get_nodes_in_group(InteriorShade.GROUP):
 		var interior: InteriorShade = node as InteriorShade
 		if presented:
 			interior.shade(shown)
 		else:
-			interior.enabled = false
+			interior.clear()
 	_limit_shadows()
 
 
@@ -76,7 +86,12 @@ func ambient_exposure(point: Vector2, level: Layers.Level) -> float:
 		var interior: InteriorShade = node as InteriorShade
 		if interior.level == level and interior.covers(point):
 			share = minf(share, interior.daylight)
-	return AmbientLight.exposure(ambient(level)) * share
+	return _exposure_on(level) * share
+
+
+## 0 in the middle of the night and 1 by day, whatever the weather is.
+func daylight() -> float:
+	return AmbientLight.sky_exposure(GameClock.phase(), GameClock.phase_progress())
 
 
 ## How much the weather leaves of something, from the tuning values fog_* and rain_*.
@@ -110,6 +125,11 @@ func _read_sky() -> void:
 	_below = AmbientLight.below()
 	var colour: Color = AmbientLight.sky(GameClock.phase(), GameClock.phase_progress())
 	_sky = Color(colour * weather_scale("ambient"), 1.0)
+	_sky_exposure = daylight() * weather_scale("ambient")
+
+
+func _exposure_on(level: Layers.Level) -> float:
+	return AmbientLight.exposure(_below) if level == Layers.Level.BELOW else _sky_exposure
 
 
 func _distance_to_edge(light: WorldLight, point: Vector2) -> float:

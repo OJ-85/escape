@@ -22,7 +22,13 @@ def weighting(count: int) -> np.ndarray:
 
 
 def moments(signal: np.ndarray) -> np.ndarray:
-    """The loudness of every 0.4 seconds, ten times a second."""
+    """The loudness of every 0.4 seconds, ten times a second.
+
+    One channel counts as if both speakers played it, so two channels are averaged.
+    """
+    if signal.ndim == 2:
+        both = [10 ** (moments(side) / 10) for side in signal]
+        return 10 * np.log10(np.mean(both, axis=0))
     if len(signal) < MOMENT:
         signal = np.pad(signal, (0, MOMENT - len(signal)))
     heard = np.fft.irfft(np.fft.rfft(signal) * np.sqrt(weighting(len(signal))), len(signal))
@@ -48,9 +54,17 @@ def integrated(signal: np.ndarray) -> float:
     return float(average(values[values > average(values) - 10]))
 
 
+def channels(path: Path) -> int:
+    """Of an Ogg Vorbis file. Its first packet names them."""
+    head = path.read_bytes()[:200]
+    return head[head.index(b"\x01vorbis") + 11]
+
+
 def read(path: Path) -> np.ndarray:
+    """A row of samples, or two rows for a file with two channels."""
     if path.suffix == ".wav":
         with wave.open(str(path), "rb") as file:
             return np.frombuffer(file.readframes(file.getnframes()), "<i2") / 32768
-    command = ["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(RATE), "-"]
-    return np.frombuffer(subprocess.run(command, capture_output=True, check=True).stdout, "<f4").astype(float)
+    command = ["ffmpeg", "-loglevel", "error", "-i", str(path), "-f", "f32le", "-ar", str(RATE), "-"]
+    samples = np.frombuffer(subprocess.run(command, capture_output=True, check=True).stdout, "<f4").astype(float)
+    return samples.reshape(-1, 2).T if channels(path) == 2 else samples

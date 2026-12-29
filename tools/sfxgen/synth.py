@@ -15,14 +15,14 @@ def times(seconds: float) -> np.ndarray:
 
 def filtered(signal: np.ndarray, low: float = 0.0, high: float = 0.0, steep: int = 2) -> np.ndarray:
     """Keeps what lies between two frequencies. 0 means no limit on that side."""
-    hertz = np.fft.rfftfreq(len(signal), 1 / RATE)
+    hertz = np.fft.rfftfreq(signal.shape[-1], 1 / RATE)
     gain = np.ones_like(hertz)
     if low > 0:
         ratio = (hertz / low) ** (2 * steep)
         gain *= np.sqrt(ratio / (1 + ratio))
     if high > 0:
         gain *= 1 / np.sqrt(1 + (hertz / high) ** (2 * steep))
-    return np.fft.irfft(np.fft.rfft(signal) * gain, len(signal))
+    return np.fft.irfft(np.fft.rfft(signal) * gain, signal.shape[-1])
 
 
 def resonant(signal: np.ndarray, peaks: list[tuple[float, float, float]]) -> np.ndarray:

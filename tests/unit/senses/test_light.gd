@@ -39,7 +39,7 @@ func _exposure(at: Vector2, level: Layers.Level = Layers.Level.STREET) -> float:
 
 
 func _night() -> float:
-	return AmbientLight.exposure(_lighting.ambient(Layers.Level.STREET))
+	return AmbientLight.sky_exposure(GameClock.phase(), GameClock.phase_progress())
 
 
 func test_light_fades_to_nothing_at_its_radius() -> void:
@@ -62,9 +62,9 @@ func test_the_picture_of_a_light_matches_its_strength() -> void:
 
 
 func test_the_day_is_bright_and_the_night_is_not() -> void:
-	assert_almost_eq(AmbientLight.exposure(AmbientLight.sky(&"day", 0.4)), 1.0, 0.001)
-	assert_lt(AmbientLight.exposure(AmbientLight.sky(&"night", 0.5)), 0.15)
-	var dusk: float = AmbientLight.exposure(AmbientLight.sky(&"dusk", 0.5))
+	assert_almost_eq(AmbientLight.sky_exposure(&"day", 0.4), 1.0, 0.001)
+	assert_lt(AmbientLight.sky_exposure(&"night", 0.5), 0.15)
+	var dusk: float = AmbientLight.sky_exposure(&"dusk", 0.5)
 	assert_between(dusk, 0.3, 0.7)
 
 

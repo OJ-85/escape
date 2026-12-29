@@ -34,6 +34,10 @@ var _boss_suite: StringName = &""
 var _held_suite: StringName = &""
 var _region_bed: StringName = &""
 var _held_layers: Dictionary[StringName, float] = {}
+var _passes: AudioPasses = AudioPasses.new()
+var _last_suite: StringName = &""
+## Places the player has been to since the world opened.
+var _visited: Dictionary[StringName, bool] = {}
 
 
 ## The one of the open world, or null in menus.
@@ -55,6 +59,8 @@ func _ready() -> void:
 	Events.combat.entity_died.connect(_on_died)
 	Events.hideout.siege_started.connect(_on_siege.bind(true))
 	Events.hideout.siege_ended.connect(_on_siege.bind(false))
+	Events.world.location_entered.connect(_on_location_entered)
+	Events.world.phase_changed.connect(_on_phase_changed)
 	_audio().set_music_suite(suite())
 	add_child(AudioCalls.new())
 	add_child(AudioIdle.new())
@@ -74,6 +80,7 @@ func _exit_tree() -> void:
 
 func _physics_process(delta: float) -> void:
 	_uneasy_seconds = maxf(_uneasy_seconds - delta, 0.0)
+	_follow_passes(delta)
 	_until_check -= delta
 	if _until_check <= 0.0:
 		_until_check = _tuning.number("ambience.check_seconds")
@@ -210,11 +217,39 @@ func _layers() -> Dictionary[StringName, float]:
 		layers[&"chase"] = 1.0 if is_hunted() else 0.0
 		layers[&"siege"] = 1.0 if is_hunted() and _is_boss_furious() else 0.0
 		return layers
-	var place: StringName = &"den" if _is_in_den() else GameClock.phase()
+	var place: StringName = _place()
+	if not _passes.is_playing():
+		return {}
 	return {
 		&"explore": _tuning.number("music.explore.%s" % place),
 		&"tension": _tuning.number("music.tension.%s" % place)
 	}
+
+
+## What decides which music fits when nothing hunts the player.
+func _place() -> StringName:
+	return &"den" if _is_in_den() else GameClock.phase()
+
+
+## Danger ends a calm piece, and after it the player has earned some silence. So do the last
+## minutes before night: everything holds its breath.
+func _follow_passes(delta: float) -> void:
+	var place: StringName = _place()
+	if suite() != _last_suite:
+		# Another region or a den: an arrival.
+		_last_suite = suite()
+		_passes.ask()
+	if _besieged or _uneasy_seconds > 0.0 or _held_suite != &"" or _is_before_night(place):
+		_passes.fall_silent(place)
+	elif _passes.advance(delta, place):
+		_audio().music.next_piece()
+
+
+func _is_before_night(place: StringName) -> bool:
+	if place != GameClock.DUSK:
+		return false
+	var night: float = Content.tuning(&"clock").number("phase_start.night")
+	return (night - GameClock.hour()) * 60.0 <= _tuning.number("music.passes.hush_minutes")
 
 
 ## Finds a boss among the hunters, and lets go of one that has lost the player for good.
@@ -238,6 +273,17 @@ func _is_boss_furious() -> bool:
 		return false
 	var health: HealthComponent = HealthComponent.of(instance_from_id(_boss) as Node)
 	return health != null and health.health < health.max_health * _tuning.number("music.fury_below")
+
+
+func _on_location_entered(location: StringName) -> void:
+	if not _visited.has(location):
+		_visited[location] = true
+		_passes.ask()
+
+
+func _on_phase_changed(_from: StringName, to: StringName) -> void:
+	if to == GameClock.DAWN:
+		_passes.ask()
 
 
 func _on_noticed(by: Node) -> void:

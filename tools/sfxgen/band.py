@@ -6,6 +6,7 @@ import numpy as np
 from synth import (
     RATE, curve, decay, drive, filtered, noise, resonant, struck, sweep, times, tone, unit, wobble,
 )
+from wide import Stage
 
 Rng = np.random.Generator
 NAMES = {"C": -9, "D": -7, "E": -5, "F": -4, "G": -2, "A": 0, "B": 2}
@@ -29,21 +30,12 @@ def hertz(pitch: float) -> float:
     return 440.0 * 2 ** (pitch / 12)
 
 
-class Score:
-    """A loop that parts are written into. What hangs over the end comes back in at the start."""
+class Score(Stage):
+    """What a suite is written into. Repeated notes are rendered once."""
 
     def __init__(self, seconds: float) -> None:
-        self.seconds = seconds
-        self.sound = np.zeros(round(seconds * RATE))
+        super().__init__(seconds)
         self._kept: dict = {}
-
-    def add(self, at: float, gain: float, part: np.ndarray) -> None:
-        first = round((at % self.seconds) * RATE) % len(self.sound)
-        part = gain * part
-        while len(part) > 0:
-            here = part[: len(self.sound) - first]
-            self.sound[first : first + len(here)] += here
-            part, first = part[len(here) :], 0
 
     def once(self, instrument: Callable, *values: object) -> np.ndarray:
         """Renders a note the first time, then repeats it. For drums and fast figures."""
