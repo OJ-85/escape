@@ -8,6 +8,10 @@ signal move_started(move: StringName)
 signal move_landed(target: Node, info: DamageInfo)
 signal blocked(info: DamageInfo)
 signal guard_broken
+## The guard went up just in time. Whoever struck is off balance now.
+signal parried(attacker: Node)
+## A blow knocked a heavy attack out of the hands before it could land.
+signal interrupted
 ## An attack was refused for lack of stamina.
 signal exhausted
 
@@ -17,6 +21,7 @@ const KEY: StringName = &"melee_attacker"
 ## The physics server needs this long to find overlaps. See Hitbox.activate.
 const MINIMUM_ACTIVE_SECONDS: float = 0.05
 const COMBO_LENGTH: int = 3
+const HEAVY_MOVES: Array[StringName] = [MeleeMoveset.HEAVY, MeleeMoveset.CHARGED]
 const SPEED_KEYS: Dictionary[State, String] = {
 	State.CHARGE: "charge",
 	State.WINDUP: "windup",
@@ -43,6 +48,9 @@ var _combo: int = 0
 var _since_light: float = 0.0
 var _buffered: StringName = &""
 var _buffer_left: float = 0.0
+## How long the guard has been up, and how long it was down before that.
+var _guard_up: float = 0.0
+var _guard_down: float = 0.0
 var _hitbox: MeleeHitbox = MeleeHitbox.new()
 var _health: HealthComponent = null
 var _body: CombatBody = null
@@ -66,6 +74,7 @@ func _ready() -> void:
 	if _health != null:
 		# In front, so that armour and stagger only see what the guard let through.
 		_health.modifiers.push_front(_guard)
+		_health.damaged.connect(_on_damaged)
 		_health.died.connect(func(_info: DamageInfo) -> void: cancel())
 	_body = CombatBody.of(self)
 	if _body != null:
@@ -81,6 +90,10 @@ func _exit_tree() -> void:
 func _physics_process(delta: float) -> void:
 	_since_light += delta
 	_buffer_left -= delta
+	if state == State.BLOCK:
+		_guard_up += delta
+	else:
+		_guard_down += delta
 	match state:
 		State.IDLE, State.BLOCK:
 			_rest()
@@ -207,6 +220,8 @@ func _next_phase() -> void:
 		State.ACTIVE:
 			_hitbox.deactivate()
 			_time_left = moveset.number(_move, "recovery_seconds")
+			if _move in HEAVY_MOVES and _hitbox.hits() == 0:
+				_time_left *= _number("miss_recovery")
 			_set_state(State.RECOVERY)
 		State.RECOVERY:
 			_since_light = 0.0
@@ -223,6 +238,9 @@ func _strike() -> void:
 		info.amount *= _body.damage_multiplier()
 		_body.push(_facing(), moveset.number(_move, "lunge_m"))
 	_hitbox.team = team
+	var is_shove: bool = _move == MeleeMoveset.SHOVE
+	_hitbox.bodies = roundi(99.0 if is_shove else moveset.trait_number("bodies", 99.0))
+	_hitbox.carry = 1.0 if is_shove else moveset.trait_number("carry", 1.0)
 	_hitbox.set_swing(
 		Units.m(moveset.number(_move, "reach_m")), moveset.number(_move, "arc_degrees")
 	)
@@ -261,6 +279,25 @@ func _on_landed(hurtbox: Hurtbox, info: DamageInfo) -> void:
 	move_landed.emit(target, info)
 	_make_noise(&"noise.combat.block" if CombatImpact.was_blocked(info) else &"noise.combat.hit")
 	CombatImpact.show(self, target, info, moveset.number(_move, "hit_stop_seconds"))
+	if CombatImpact.was_blocked(info):
+		return
+	if _move == MeleeMoveset.SHOVE:
+		CombatTopple.push_over(target as Node2D, info)
+	elif info.amount > 0.0:
+		var chance: float = moveset.trait_number("bleed_chance", 0.0)
+		if chance > 0.0 and Rng.stream(&"combat").randf() < chance:
+			WeaponHit.wound(target, CombatWounds.BLEEDING, info.source)
+
+
+## A light attack is quick enough to go through with. A heavy one is not.
+func _on_damaged(info: DamageInfo) -> void:
+	var is_heavy: bool = state == State.WINDUP and _move in HEAVY_MOVES
+	if state != State.CHARGE and not is_heavy:
+		return
+	if CombatImpact.was_blocked(info) or info.amount < _number("interrupt_damage"):
+		return
+	cancel()
+	interrupted.emit()
 
 
 func _guard(info: DamageInfo) -> void:
@@ -270,6 +307,9 @@ func _guard(info: DamageInfo) -> void:
 	if not CombatDamage.is_in_front(_facing(), info.direction, _block_number("arc_degrees")):
 		return
 	var stamina: MeterComponent = MeterComponent.of(self, MeterComponent.STAMINA)
+	if _is_parry(info):
+		_parry(info, stamina)
+		return
 	var cost: float = info.amount * _block_number("stamina_per_damage")
 	if stamina != null and not stamina.try_spend(cost):
 		stamina.value = 0.0
@@ -282,6 +322,42 @@ func _guard(info: DamageInfo) -> void:
 	info.knockback *= _block_number("knockback_kept")
 	info.meta[CombatDamage.META_BLOCKED] = true
 	blocked.emit(info)
+
+
+## Only for a guard raised at the last moment, against somebody within arm's reach. Waving it up
+## and down does not count, and nobody parries a charge.
+func _is_parry(info: DamageInfo) -> bool:
+	if _guard_up > _block_number("parry.seconds") or _guard_down < _block_number("parry.rest"):
+		return false
+	if info.amount <= 0.0 or info.stagger >= _block_number("parry.stagger_limit"):
+		return false
+	var source: Node2D = info.source as Node2D if is_instance_valid(info.source) else null
+	return (
+		source != null
+		and (
+			source.global_position.distance_to(global_position)
+			<= Units.m(_block_number("parry.reach_m"))
+		)
+	)
+
+
+func _parry(info: DamageInfo, stamina: MeterComponent) -> void:
+	info.amount = 0.0
+	info.stagger = 0.0
+	info.knockback = 0.0
+	info.meta[CombatDamage.META_BLOCKED] = true
+	info.meta[CombatDamage.META_PARRIED] = true
+	if stamina != null:
+		stamina.value += _block_number("parry.stamina")
+	var attacker: CombatBody = CombatBody.of(info.source)
+	if attacker != null:
+		# After the blow has been dealt with, because it would end the attack in the middle of it.
+		var points: float = maxf(
+			_block_number("parry.stagger"), attacker.poise() * _block_number("parry.poise_share")
+		)
+		attacker.unbalance.call_deferred(points, _block_number("parry.down"))
+	blocked.emit(info)
+	parried.emit(info.source)
 
 
 func _on_staggered(_seconds: float) -> void:
@@ -318,5 +394,9 @@ func _block_number(key: String) -> float:
 func _set_state(next: State) -> void:
 	if state == next:
 		return
+	if next == State.BLOCK:
+		_guard_up = 0.0
+	elif state == State.BLOCK:
+		_guard_down = 0.0
 	state = next
 	state_changed.emit(state)

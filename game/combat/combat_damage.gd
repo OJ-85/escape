@@ -12,9 +12,16 @@ const LEGS: StringName = &"legs"
 ## Keys in DamageInfo.meta.
 const META_AIM_LIMB: StringName = &"aim_limb"
 const META_BLOCKED: StringName = &"blocked"
+const META_PARRIED: StringName = &"parried"
 ## Extra share of damage of this hit against somebody who is off balance.
 const META_STAGGER_BONUS: StringName = &"stagger_bonus"
 const META_MOVE: StringName = &"move"
+## Seconds by which this hit holds up a blow that is being wound up.
+const META_DELAY: StringName = &"delay"
+## Factor on the time that somebody it throws off balance stays so. Above 1 it knocks them down.
+const META_DOWN: StringName = &"down"
+## Seconds for which this hit keeps its target from coming closer.
+const META_PIN: StringName = &"pin"
 
 
 static func tuning() -> TuningTable:

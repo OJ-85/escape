@@ -8,7 +8,7 @@ The weapons, mods, perks, mutations, gear and supplies of version 1.0. It is mos
 
 ```json
 {"id": "weapon.boar_spear", "kind": "melee", "tier": 3, "durability": 140, "repair": {"item.wood": 3},
- "moves": {"like": "pipe", "type": "pierce", "damage": 1.35, "seconds": 1.1, "reach": 1.5, "arc": 0.35}}
+ "moves": {"like": "spear", "damage": 1.08, "seconds": 1.1, "reach": 1.1, "arc": 0.9}}
 ```
 
 `seconds` changes the wind-up and the recovery. The factors leave the shove alone. In code, `MeleeMoveset.shape` holds those of the weapon, and `MeleeMoveset.extra` those of mods and perks.
