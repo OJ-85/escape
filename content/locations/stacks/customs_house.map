@@ -43,6 +43,7 @@ J prop asset=sprite.world.trash_bag angle=130
 K prop asset=sprite.world.rubble
 L link to=street kind=pipe
 M container kind=crate loot=loot.stacks.roof_cache
+N door lock=simple
 
 @level street
 aaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -51,13 +52,13 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaccccc+cccccc=ccccc=cccccccccccaaaaa
-aaaaacdeeeeeeefgf#eeefhfeeeeeeeeeecaaaaa
-iaaajceeeeeeeeeee#eeeeeeeeeeeeeeeecaaaaa
-aaaaaceeeeeeeeeee#eeeeeeeeeeeeeeekclaaaa
-aaaaaceeeeemeeeee+eeeeeeeeneeeeeeecaaaaa
-aaaaacfeeeeeeeeee#eeeeeeeeeeeeeeeecaaaaa
+aaaaacdeeeeeeefgf#eeefhfeeee#eeseecaaaaa
+iaaajceeeeeeeeeee#eeeeeeeeee#eeeeecaaaaa
+aaaaaceeeeeeeeeee#eeeeeeeeeeNeeeekclaaaa
+aaaaaceeeeemeeeee+eeeeeeeene#eeeeecaaaaa
+aaaaacfeeeeeeeeee#eeeeeeeeee######caaaaa
 aaaaacoeeeeeeeeee#eeeeeeeepeeeeeeecaaaaa
-aaaaacfefqfeeeeer#eeeseftfeeeeeeeecaaaaa
+aaaaacfefqfeeeeer#eeeqeftfeeeeeeeecaaaaa
 uaaaa=#######+##############+#####caaaaa
 aaaaaceefvfeeeeeeeeeeefvfeeeeeeeeecaaaaa
 aaaaaceeeeeeeeeeeeeeeeeeeeeeeeeeee+aaaaE

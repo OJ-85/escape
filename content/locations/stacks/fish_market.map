@@ -44,6 +44,8 @@ K light colour=#ffb366 radius_m=8
 L container kind=crate loot=loot.stacks.roof_cache
 M prop asset=sprite.world.skylight physics=low
 N link to=street kind=pipe
+O door lock=simple
+P container kind=locker loot=loot.stacks.boat_locker
 
 @level street
 aaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaa
@@ -62,13 +64,13 @@ aaaaafhhhhhhhhhhhhhhhhhhhhhh#hhhmhfaaaaa
 aaaaafhhhhhhhhnhhhhhhhhhhhho#hhhhh=aaaaa
 aaapa+hhhhhhhhhhhhhhhhhhhhhh#hhqhhfaaara
 aaaaafhhhhhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
-aaaaafhhhklkhhhhklkhhhhklkhh+hhhhhfaaaaa
+aaaaafhhhklkhhhhklkhhhhklkhhOhhhhhfaaaaa
 aaaaafhhshhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
 aaaaafhhhhhhhshhhhhhhhhhhhhh#hhthufvaaaa
 aaaaafhhhhhhhhhhhhhhhhwhhhhh#hhhhhfaaaaa
 aaaaafhhhhhhhhhhhhhhhhhhhhhh#xhhhhfaaaaa
 aaaaafhhhhhhhhhhhhhhhhhhhhhh#hhhhhfaaaaa
-aaaaafyhhhhhhhhhhhhzhhhhhhhh#hohhAfaaaaa
+aaaaafyhhhhhhhhhhhhzhhhhhhhh#hohhPfaaaaa
 aaaaaffff=ffff+ffff=ffff+fffff=ffffaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

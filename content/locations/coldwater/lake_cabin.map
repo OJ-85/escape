@@ -50,6 +50,7 @@ Q spawn enemy=enemy.husk state=idle
 R prop asset=sprite.world.leaves angle=110
 S prop asset=sprite.world.rock physics=low angle=200
 T prop asset=sprite.world.leaves angle=200
+U door lock=simple
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -69,7 +70,7 @@ fffffffflmff#=##+#####=##fffffffffffff
 ffffffnflllf#obbbbb#bbbb#ffffffffpffff
 fqfffffflmff#brbbbs#bbtb#fffffufffffff
 ffffvllfffff#bbbwbb#bxbb#fffyfffffffff
-ffffmfffffff#bbbbbb+bbbb#ffffffffffffz
+ffffmfffffff#bbbbbbUbbbb#ffffffffffffz
 fffflfifffff=bbAbbb#bwbb=fffflllmfBfff
 ffffffffCmlf#bbbbbb#bbbb#fffmvlllfffff
 fffffffflllf#bxbbbb#bbbb#ffffCllllffff

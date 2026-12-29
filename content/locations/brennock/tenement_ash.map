@@ -69,6 +69,8 @@ Z tile asset=tile.world.floor_clinic
 ! prop asset=sprite.world.skylight physics=low
 $ container kind=crate loot=loot.brennock.roof_cache
 & container kind=crate loot=loot.common.night_cache
+? door lock=simple
+* container kind=locker loot=loot.common.hunting
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -97,7 +99,7 @@ aaa###########+#####aaa#dddddddudddddd#aaa
 aaa#AKdeddddddddddL#aaa#xddddddddddddd#Maa
 aaa#dNddddddddddddd#aaa#gddddddddddddd#aaa
 aaa=ddddddddddddddd=aaa=OddgzddddddddP=aaa
-aaa#ddddddddddddddd#aQa###########+####aaa
+aaa#ddddddddddddddd#aQa###########?####aaa
 aaa+ddddddddddddudd#aaa#BddKdddghgdddg#aaa
 aaa#ddddddddddddddd#aaa#dRdddddddddddS#aaa
 aaa=fdddudddddddddd=aaa=dddddTdddFdddd=aaa
@@ -108,7 +110,7 @@ aaa=YZZZZZZZZZZZZZZ=aaa=ddddddddd0dddd=aaa
 aaa#ZZZZZZZZZZZZZZZ#aaa#dddddddddddddd#aaa
 aaa#ZZZZZbZZZZZZZZZ#aaa#dddddddddddddd#aaa
 aaa#ZZZZZZZZZZRZZZZ#aaa#dddddddddddddT#aaa
-aaa#ZZ1ZZZ2ZZZZZZZ3#aaa#dddddddddgWddf#aaa
+aaa#ZZ1ZZZ2ZZZZZZZ3#aaa#dddddddddgWdd*#aaa
 aaa##=###=###=###=##aaa##=###=###=#####aaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaa4aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
