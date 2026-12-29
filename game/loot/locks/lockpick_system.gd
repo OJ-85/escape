@@ -1,6 +1,7 @@
 class_name LockpickSystem
 extends Node
-## Lets the player pick a simple lock while the world goes on around them. A world system.
+## Lets the player pick the lock of a door or a container while the world goes on around them.
+## A world system.
 ##
 ## Good timing costs nothing. A lockpick breaks after a few slips. Without the timing, which is
 ## a setting, the lock opens by itself after a while and costs one lockpick.
@@ -13,7 +14,8 @@ const TIMING: StringName = &"setting.accessibility.lock_timing"
 ## The lock being picked, or null.
 var attempt: LockAttempt = null
 
-var _door: MapDoor = null
+## A MapDoor or a LootContainer.
+var _thing: MapThing = null
 var _player: Node2D = null
 var _from: Vector2 = Vector2.ZERO
 ## The press that started it must not also try the first pin.
@@ -37,7 +39,7 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if not is_picking():
-		if _door != null and not Input.is_action_pressed(&"interact"):
+		if _thing != null and not Input.is_action_pressed(&"interact"):
 			_let_go()
 		return
 	if not _can_go_on():
@@ -66,47 +68,67 @@ func is_timed() -> bool:
 	return Settings.is_on(TIMING)
 
 
-## The door being worked on, or null.
-func door() -> MapDoor:
-	return _door if is_instance_valid(_door) else null
+## The door or container being worked on, or null.
+func thing() -> MapThing:
+	return _thing if is_instance_valid(_thing) else null
 
 
 ## Gives up. The pins fall back.
 func stop() -> void:
 	attempt = null
 	_player = null
-	if door() != null:
-		_door.interactable.enabled = false
+	if thing() != null:
+		_thing.interactable.enabled = false
 
 
-## The door can be used again. Waits for the button, or the last press would also open it.
+## It can be used again. Waits for the button, or the last press would also open it.
 func _let_go() -> void:
-	if door() != null:
-		_door.interactable.enabled = not _door.is_broken
-	_door = null
+	if thing() != null:
+		var door: MapDoor = _thing as MapDoor
+		_thing.interactable.enabled = door == null or not door.is_broken
+	_thing = null
 
 
 func _on_unlock_requested(locked: Node, actor: Node) -> void:
-	var thing: MapDoor = locked as MapDoor
+	var door: MapDoor = locked as MapDoor
 	var inventory: InventoryComponent = InventoryComponent.of(actor)
-	if thing == null or thing.marker == null or inventory == null or not thing.is_locked:
+	if door == null or door.marker == null or inventory == null:
 		return
-	if is_picking() or not actor.is_in_group(Groups.PLAYER):
-		return
-	var key: StringName = StringName(thing.marker.text("key"))
-	if thing.marker.text("lock") != SIMPLE or (key != &"" and inventory.count_of(key) > 0):
-		return
-	if inventory.count_of(LOCKPICK) == 0:
-		return
+	var key: StringName = StringName(door.marker.text("key"))
+	if door.marker.text("lock") == SIMPLE and (key == &"" or inventory.count_of(key) == 0):
+		try_on(door, actor)
+
+
+## Starts on the lock of a door or a container. Returns false when the actor cannot.
+func try_on(locked: MapThing, actor: Node) -> bool:
+	if is_picking() or not actor.is_in_group(Groups.PLAYER) or not _is_locked(locked):
+		return false
+	var inventory: InventoryComponent = InventoryComponent.of(actor)
+	if inventory == null or inventory.count_of(LOCKPICK) == 0:
+		return false
 	_let_go()
-	_door = thing
+	_thing = locked
 	_player = actor as Node2D
 	_from = _player.global_position
 	_is_released = false
 	_steady_left = _tuning.number("lock.steady_seconds_per_pin")
-	attempt = LockAttempt.new(thing.marker.save_id)
-	# Otherwise every press would also rattle at the door.
-	_door.interactable.enabled = false
+	attempt = LockAttempt.new(locked.marker.save_id)
+	# Otherwise every press would also rattle at the lock.
+	_thing.interactable.enabled = false
+	return true
+
+
+static func _is_locked(what: MapThing) -> bool:
+	if what is MapDoor:
+		return (what as MapDoor).is_locked
+	return what is LootContainer and (what as LootContainer).is_locked
+
+
+func _unlock() -> void:
+	if _thing is MapDoor:
+		(_thing as MapDoor).unlock()
+	else:
+		(_thing as LootContainer).unlock()
 
 
 func _follow_up(result: LockAttempt.Result) -> void:
@@ -117,9 +139,9 @@ func _follow_up(result: LockAttempt.Result) -> void:
 			_make_noise(&"noise.loot.lock_pin")
 			if not is_timed():
 				InventoryComponent.of(_player).spend(LOCKPICK, 1)
-			_door.unlock()
-			var level: Layers.Level = LevelBody.level_of(_door)
-			Services.audio.play_at(&"sfx.loot.lock_open", _door.global_position, level)
+			_unlock()
+			var level: Layers.Level = LevelBody.level_of(_thing)
+			Services.audio.play_at(&"sfx.loot.lock_open", _thing.global_position, level)
 			_toast(&"loot.lock.open")
 			stop()
 		LockAttempt.Result.SLIP:
@@ -139,12 +161,12 @@ func _break_one() -> void:
 	stop()
 
 
-## The door may be opened or broken by somebody else, and the player may walk away or drop
+## It may be opened or broken by somebody else, and the player may walk away or drop
 ## the lockpicks.
 func _can_go_on() -> bool:
-	if door() == null or not is_instance_valid(_player) or not _door.is_locked:
+	if thing() == null or not is_instance_valid(_player) or not _is_locked(_thing):
 		return false
-	if not _door.is_inside_tree() or HealthComponent.of(_player).is_dead():
+	if not _thing.is_inside_tree() or HealthComponent.of(_player).is_dead():
 		return false
 	if _player.global_position.distance_to(_from) > Units.m(_tuning.number("lock.leave_m")):
 		return false

@@ -13,18 +13,39 @@ var rolls: Array[Dictionary] = []
 
 
 ## What is there at any hour. The same seed and container always give the same loot, in
-## whatever order they are found.
-func roll(container_id: StringName, scarcity: float = 0.0) -> Array[ItemStack]:
-	return _draw(container_id, scarcity, false)
+## whatever order they are found. Behind a lock there is more of what is rare.
+func roll(
+	container_id: StringName, scarcity: float = 0.0, locked: bool = false
+) -> Array[ItemStack]:
+	var found: Array[ItemStack] = _draw(container_id, scarcity, false, locked)
+	# Whoever spends a lockpick finds something.
+	if found.is_empty() and locked:
+		found.append(ItemStack.create(_pick(_likeliest(scarcity), container_id)))
+	return found
 
 
 ## What is there only at night, on top of the rest.
 func roll_night(container_id: StringName, scarcity: float = 0.0) -> Array[ItemStack]:
-	return _draw(container_id, scarcity, true)
+	return _draw(container_id, scarcity, true, false)
 
 
 func has_night_rolls() -> bool:
 	return rolls.any(is_night_only)
+
+
+## Whether it may stand behind a lock: nothing in it is promised, belongs to a quest or comes
+## with the night.
+func can_be_locked() -> bool:
+	return not rolls.is_empty() and rolls.all(_is_for_locks)
+
+
+static func _is_for_locks(entry: Dictionary) -> bool:
+	if not entry.has("chance") or is_night_only(entry):
+		return false
+	return items_of(entry).all(
+		func(item: StringName) -> bool:
+			return (Content.items.get_def(item) as ItemDef).category != &"quest"
+	)
 
 
 static func is_night_only(entry: Dictionary) -> bool:
@@ -33,12 +54,15 @@ static func is_night_only(entry: Dictionary) -> bool:
 
 ## How likely an entry is where things are this scarce. An entry without a chance is a promise,
 ## such as a key, so scarcity does not touch it.
-static func chance_of(entry: Dictionary, scarcity: float) -> float:
+static func chance_of(entry: Dictionary, scarcity: float, locked: bool = false) -> float:
 	if not entry.has("chance"):
 		return 1.0
 	var tuning: TuningTable = Content.tuning(&"loot")
-	var loss: float = tuning.number("tier_loss.%s" % entry.get("tier", COMMON))
+	var tier: String = entry.get("tier", COMMON)
+	var loss: float = tuning.number("tier_loss.%s" % tier)
 	var share: float = tuning.number("abundance") * (1.0 - scarcity * loss)
+	if locked:
+		share *= tuning.number("lock.contents.%s" % tier)
 	return clampf((entry["chance"] as float) * share, 0.0, 1.0)
 
 
@@ -67,7 +91,17 @@ static func items_of(entry: Dictionary) -> Array[StringName]:
 	return result
 
 
-func _draw(container_id: StringName, scarcity: float, at_night: bool) -> Array[ItemStack]:
+func _likeliest(scarcity: float) -> Dictionary:
+	var best: Dictionary = rolls[0]
+	for entry: Dictionary in rolls:
+		if chance_of(entry, scarcity, true) > chance_of(best, scarcity, true):
+			best = entry
+	return best
+
+
+func _draw(
+	container_id: StringName, scarcity: float, at_night: bool, locked: bool
+) -> Array[ItemStack]:
 	var random: RandomNumberGenerator = Rng.fixed(&"loot", container_id)
 	var found: Array[ItemStack] = []
 	for entry: Dictionary in rolls:
@@ -76,7 +110,7 @@ func _draw(container_id: StringName, scarcity: float, at_night: bool) -> Array[I
 		var least: int = int(entry.get("min", 1.0) as float)
 		var most: int = maxi(int(entry.get("max", float(least)) as float), least)
 		var count: int = random.randi_range(least, most)
-		if is_night_only(entry) == at_night and luck < chance_of(entry, scarcity):
+		if is_night_only(entry) == at_night and luck < chance_of(entry, scarcity, locked):
 			var item: StringName = _pick(entry, container_id)
 			found.append(ItemStack.create(item, count, _state(entry, item, container_id)))
 	return found

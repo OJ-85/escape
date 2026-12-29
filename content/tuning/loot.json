@@ -53,6 +53,16 @@
     "zone_narrower_per_pin": 0.02,
     "slips_per_pick": 2,
     "steady_seconds_per_pin": 1.2,
-    "leave_m": 0.6
+    "leave_m": 0.6,
+    "containers": {
+      "crate": 0.25,
+      "locker": 0.35,
+      "safe": 1
+    },
+    "contents": {
+      "common": 1,
+      "uncommon": 1.8,
+      "rare": 2.5
+    }
   }
 }

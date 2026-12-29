@@ -88,3 +88,28 @@ func test_without_the_timing_it_opens_by_itself() -> void:
 	assert_true(await bot.wait_until(is_done, 6.0))
 	assert_false(_door.is_locked)
 	assert_eq(_inventory.count_of(LockpickSystem.LOCKPICK), 0)
+
+
+func test_a_locked_container_opens_with_a_lockpick_only() -> void:
+	var box: LootContainer = LootContainer.create(&"loot.common.office", "safe", &"test.safe")
+	sandbox.world.spawn(box, sandbox.player.global_position + Vector2(48, 0), Layers.Level.STREET)
+	box.is_locked = true
+	box.load_state(box.save_state())
+	watch_signals(Events.ui)
+	assert_true(await bot.use(box))
+	assert_false(_picking.is_picking())
+	assert_signal_emitted_with_parameters(
+		Events.ui, "toast_requested", [&"loot.lock.needs_pick", {}]
+	)
+	_inventory.give(ItemStack.create(LockpickSystem.LOCKPICK, 1))
+	await wait_physics_frames(3)
+	await press(&"interact")
+	assert_true(_picking.is_picking())
+	for _pin: int in _picking.attempt.pins:
+		await _press_when(true)
+	assert_false(box.is_locked)
+	assert_false(box.is_opened, "it still has to be searched")
+	await wait_physics_frames(3)
+	await hold(&"interact", 3.5)
+	assert_true(box.is_opened)
+	assert_eq(_inventory.count_of(LockpickSystem.LOCKPICK), 1)
