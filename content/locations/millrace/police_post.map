@@ -10,13 +10,12 @@ a tile asset=tile.world.asphalt
 l tile asset=tile.world.floor_lino
 S door lock=simple
 R room size=24x13 daylight=0.25
-t prop asset=sprite.world.bed physics=low
 C container kind=locker loot=loot.common.police
 K container kind=safe loot=loot.millrace.armoury
 F container kind=shelf loot=loot.common.office
 T tile asset=tile.world.floor_lino physics=low
 k prop asset=sprite.world.counter physics=low
-b prop asset=sprite.world.table_kitchen physics=low
+b prop asset=sprite.world.desk physics=low
 J container kind=locker loot=loot.common.trash
 L light colour=#cfe0ff radius_m=6 flicker=0.4
 i light colour=#ffd9a0 radius_m=6
@@ -35,6 +34,17 @@ n prop asset=sprite.world.papers angle=200
 m prop asset=sprite.world.rubble angle=200
 y prop asset=sprite.world.rubble angle=75
 ^ link to=roof kind=pipe
+A prop asset=sprite.world.mattress physics=low
+B prop asset=sprite.world.sandbags physics=low
+D prop asset=sprite.world.toilet physics=low
+G prop asset=sprite.world.office_chair angle=180
+H prop asset=sprite.world.office_chair angle=30
+N prop asset=sprite.world.filing_cabinets physics=low angle=180
+O prop asset=sprite.world.bench physics=low angle=180
+P prop asset=sprite.world.vending_machine physics=low
+Q prop asset=sprite.world.floodlight physics=low angle=160
+V prop asset=sprite.world.air_conditioner physics=low
+W prop asset=sprite.world.roof_vent physics=low
 
 @level street
 cccccccccccccccccccccccccccccccccccc
@@ -42,23 +52,23 @@ cccccccccccccccccccccccccccccccccccc
 ccccccccccccmcccccccccccccccccmccccc
 cycccccccccccccccccccccccccccccccccc
 cccc##########################cccccc
-cccc#Rll#lll#lll#lCll#lCllllK#cccccc
-cccc#ltl#ltl#ltl#llll#lllllll#cccccc
+cccc#RlD#llD#llD#lCll#lCllllK#cccccc
+cccc#lAl#lAl#lAl#llll#lllllll#cccccc
 cccc#lll#lll#lll#lllC#lllllll#cccccc
 cccc#lll#lll#lhl#llll#llzlFll#^ccccc
 cccc#lll#lzl#lll#llLl#lllllll#cccccc
 cccc#lll#lll#lll#llll#lllllll#cccccc
 cccc##+###+###+###S#####S#####cccccc
-cccc#lllllllllllllllllllllllF#cccccc
-cccc#lllllllllllllllzllllllll#cccccc
+cccc#lllPlllllllllllllllllllF#cccccc
+cccc#lllllllllllllllzlllGllll#cccccc
 cccc=lllLllkTkTkTklllllblllll+cccccE
 cccc#llzlllllllllllllllllllll#cccccc
-cccc#lllllllllllllllllilllbll#cccccc
-cccc#Jlllllllllllllllllllllll#cccccc
+cccc#llllllllTOTllllllilllbll#cccccc
+cccc#JlllllllllllllTNTTNTlHll#cccccc
 cccc####=#####+#####=#####=###cccccc
 cccccccccccccccccccccccccccccccccccc
-cccccccccccccccccccccccccccccccccccc
-ccccccccccccccccccqMqMqccccccccccccc
+cccccccccMBMcccccccccccMBMccQccccccc
+ccccccccccccccccccBMqMBccccccccccccc
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaasaaaaaaaaaaasaaaaaaaaaaaaaaaaaaaa
 aaaaaaIIIIIaaaaaaaaaaaaIIIIIaaaaaaaa
@@ -78,9 +88,9 @@ aaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
 ,,,,_........................_,,,,,,
 ,,,,_........................_,,,,,,
 ,,,,_....U....................^,,,,,
-,,,,_............%%%........._,,,,,,
-,,,,_............%%%........._,,,,,,
-,,,,_............%%%........._,,,,,,
+,,,,_............W..........._,,,,,,
+,,,,_.............V.........._,,,,,,
+,,,,_........................_,,,,,,
 ,,,,_........................_,,,,,,
 ,,,,_........................_,,,,,,
 ,,,,_........................_,,,,,,

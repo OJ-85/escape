@@ -7,10 +7,10 @@
 @legend
 a tile asset=tile.world.asphalt
 g tile asset=tile.world.grass
-l tile asset=tile.world.floor_lino
+l tile asset=tile.world.floor_school
 R room size=22x11 daylight=0.4
 C container kind=fridge loot=loot.common.kitchen
-T tile asset=tile.world.floor_lino physics=low
+T tile asset=tile.world.floor_school physics=low
 t prop asset=sprite.world.counter physics=low
 K container kind=shelf loot=loot.common.kitchen
 F container kind=crate loot=loot.common.shop
@@ -21,7 +21,6 @@ L light colour=#ffd9a0 radius_m=6
 i light colour=#cfe0ff radius_m=6 flicker=0.4
 z spawn enemy=enemy.husk state=dormant
 I tile asset=tile.world.asphalt physics=low
-o prop asset=sprite.world.car_sedan_cream physics=low angle=90
 p prop asset=sprite.world.car_burnt physics=low
 h spawn enemy=enemy.crawler state=dormant
 q prop asset=sprite.world.dumpster physics=low angle=90
@@ -31,6 +30,13 @@ s prop asset=sprite.world.papers
 n prop asset=sprite.world.papers angle=75
 m prop asset=sprite.world.puddle angle=75
 y prop asset=sprite.world.puddle angle=200
+A prop asset=sprite.world.pickup physics=low angle=90
+B prop asset=sprite.world.sink physics=low
+D prop asset=sprite.world.pallet_boxes physics=low
+G prop asset=sprite.world.vending_machine physics=low
+H prop asset=sprite.world.picnic_table physics=low
+M prop asset=sprite.world.bench physics=low
+N prop asset=sprite.world.phone_booth physics=low
 
 @level street
 gggggggggggggggggggggggggggggggggg
@@ -39,23 +45,23 @@ gggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggg
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaa#####################+##aaaaa
-aaaaa#RClCllllKlllKlllFlllll#aaaaa
+aaaaa#RClCllBlKlBlKlllFlllll#aaaaa
 amaaa#llllllllllllllllllllll#aaIaa
-aaaaa#lllllltTtTtTtlllllzlll#aaqaa
+aaaaa#lllllltTtTtTtlllllzDll#aaqaa
 aaaaa#llllllllllllllllllllll#aaIaa
 aaraa#####+#############+####aaaaa
-aaaaa#llllllllllllllllllllll#aaUaa
+aaaaa#lGllllllllllllllllllll#aaUaa
 aaaaa#lllllltTtTtTtllllllllJ#aaaaa
 aaaaa#lllzllllllllllllllllll#aaaaa
 aaaaa=blllblllLlllzbllibllll#aasaa
 aayaa#lklllkllllllllklllklll#aaaaa
 aaaaa#llllllllllllllllllllll#aaaaa
 aaaaa###=##=####+####=###=###anaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaraaaaaaaaaaaaa
-aaaaaaaIIIaaaaaaaaaaaaaaaaaaaaaaaE
-aaaaaaaIIIaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaIoIaaaaaaaaaaaaaaIIIIIaaaaa
+aaaaaaaaaaaIMIaaaaaaaaaaaaNaaaaaaa
+aaaaaaaaaaaaaaaaaaaarIIIaaaaaaaaaa
+aaaaaaaIIIaaaaaaaaaaaIHIaaaaaaaaaE
+aaaaaaaIIIaaaaaaaaaaaIIIaaaaaaaaaa
+aaaaaaaIAIaaaaaaaaaaaaaaIIIIIaaaaa
 aaaaaaaIIIahaaaaaaaaaaaaIIpIIaaaaa
 aaaaaaaIIIaaaaaaaaaaaaaaIIIIIaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -35,15 +35,14 @@ z spawn enemy=enemy.husk state=dormant
 N container kind=crate loot=loot.common.electronics
 Y container kind=crate loot=loot.common.night_cache
 I tile asset=tile.world.gravel physics=low
-b prop asset=sprite.world.car_burnt physics=low angle=90
 o prop asset=sprite.world.dumpster physics=low
 M container kind=trash loot=loot.common.trash
 Q tile asset=tile.world.grass physics=low
-p prop asset=sprite.world.fence_wood physics=low
+p prop asset=sprite.world.fence_picket physics=low
 q prop asset=sprite.world.lamp_post physics=low angle=90
 j light colour=#ffb366 radius_m=8
 r prop asset=sprite.world.mailbox physics=low
-s prop asset=sprite.world.tree_dead physics=low angle=110
+s prop asset=sprite.world.tree_leafy physics=low angle=110
 n prop asset=sprite.world.bush physics=veil angle=110
 m prop asset=sprite.world.bush physics=veil
 y prop asset=sprite.world.papers angle=75
@@ -52,28 +51,35 @@ D prop asset=sprite.world.papers
 A prop asset=sprite.world.leaves angle=75
 X prop asset=sprite.world.leaves
 ^ link to=roof kind=pipe
+P prop asset=sprite.world.van physics=low angle=90
+Z prop asset=sprite.world.rug angle=90
+a prop asset=sprite.world.armchair physics=low angle=90
+d prop asset=sprite.world.pallet_boxes physics=low
+h prop asset=sprite.world.bench physics=low
+u prop asset=sprite.world.rock_flat
+x prop asset=sprite.world.air_conditioner physics=low
 
 @level street
 gggggggggggggggggggggggggggggggggg
 gggggggggggggXgggggggggggggggggggg
-gggggAggggggggggggggggggQQpQQQpQgg
+gggggAggggggggugggggggggQQpQQQpQgg
 gggnggggggggggmggggggggggggggggggg
 ggggggggggggggggggggggggvvvvvvvvgg
 ggggg####=##############vvvvvvvvgg
 ggggg#Rwwwwww#HllWllJlG#vvvvvvvvgg
 ggngg#wwwwwCw#lllllllll#vvIIIvvvgg
 ggggg#wwBwwww#lllllllll#vvIIIvvvgg
-ggggg=wwwwwww#lllzlllll+vvIbIvvvgg
+ggggg=wwwZwww#lllzlllll+vvIPIvvvgg
 ggsgg#wwwzwwK#llillllll#vvIIIvvvgg
 ggggg#wwwwwww#llllllllU#vvIIIvvvgg
-gggXg#Fwwwtww#####+#####vvvvvvvvgg
+gggXg#Fwawtww#####+#####vvvvvvvvgg
 ggggg#wwwwwww#lllllllll#vvvvvvvvgg
 ggggg#wwLwwwe#lllllzllJ#^vvvvvvvgg
 ggsgg#wwwwwww+lkTklllll#vvvvIoIvgg
-ggggg#wwwwwww#llllllllV#vvvvvvvvgg
+ggggg#wwwwwww#llllllllV#vvvvvvdvgg
 ggAgg#SwwwwwO#0lllllLll#vvMvvvvvgg
 ggggg##########=##+##=##vvvvvvvvgg
-ggggggggggggggggggggggggvvvvvvvvgE
+gggggggggQhQggggggggggggvvvvvvvvgE
 cccccccccccccccccccccccccccccccccc
 ccccccccccccccccccccccccccccrccccc
 ccccccccccqccccccccccccccccccccccc
@@ -95,8 +101,8 @@ ccccccccccccccccccEccccccccccccccc
 ,,,,,_................._,,,,,,,,,,
 ,,,,,_................._,,,,,,,,,,
 ,,,,,_..N.............._,,,,,,,,,,
-,,,,,_........%%%......_,,,,,,,,,,
-,,,,,_........%%%......_,,,,,,,,,,
+,,,,,_................._,,,,,,,,,,
+,,,,,_.........x......._,,,,,,,,,,
 ,,,,,_................._,,,,,,,,,,
 ,,,,,_................._,,,,,,,,,,
 ,,,,,_................._,,,,,,,,,,

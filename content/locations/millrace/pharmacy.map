@@ -6,13 +6,13 @@
 
 @legend
 c tile asset=tile.world.concrete
-l tile asset=tile.world.floor_lino
+l tile asset=tile.world.floor_clinic
 S door lock=simple
 R room size=18x11 daylight=0.3
 C container kind=shelf loot=loot.common.pharmacy
 K container kind=locker loot=loot.millrace.clinic
 F container kind=locker loot=loot.common.office
-T tile asset=tile.world.floor_lino physics=low
+T tile asset=tile.world.floor_clinic physics=low
 t prop asset=sprite.world.shelf physics=low
 J container kind=shelf loot=loot.common.bathroom
 U container kind=shelf loot=loot.common.shop
@@ -30,6 +30,15 @@ p prop asset=sprite.world.papers angle=200
 q prop asset=sprite.world.papers
 r prop asset=sprite.world.puddle angle=75
 s prop asset=sprite.world.puddle angle=200
+A prop asset=sprite.world.gondola physics=low
+B prop asset=sprite.world.checkout physics=low
+D prop asset=sprite.world.shopping_cart angle=30
+G prop asset=sprite.world.shopping_cart angle=160
+H prop asset=sprite.world.desk physics=low
+M tile asset=tile.world.concrete physics=low
+N prop asset=sprite.world.bench physics=low
+O prop asset=sprite.world.vending_machine physics=low
+P prop asset=sprite.world.medical_cart physics=low
 
 @level street
 cccccccccccccccccccccccccccccc
@@ -38,21 +47,21 @@ ccccccpcccccpccccccccccccccccc
 ccccccccccccccccccpccccccccccc
 ccocccccccccccccccccccccccqccc
 ccccc#################+##ccccc
-ccccc#RCllClllClll#lllll#ccccc
-ccccc#llllllllllll#lhlll#ccccc
+ccccc#RCllClllClll#lHlll#ccccc
+ccccc#lllllllPllll#lhlll#ccccc
 ccccc#KlllllllllllSllllF#ccVcc
 ccccc#llllllllllll#lllll#ccccc
 ccccc#######S############ccccc
 ccccc#llllllllllllllllll#ccccc
 ccccc#lllzlllllllllllllU#ccccc
-ccccc#ltTtlltlllltTtllll#ccccc
+ccccc#lTATlltllllTATllll#ccccc
 ccccc#llllllllllllllllll=cccoc
-ccccc#lllllLllllllllzlll#ccccc
-ccccc#JllllllllllllllllJ#ccccc
+ccccc#lTBTlLllllllllzlll#ccccc
+ccccc#JlllllllDllllllllJ#ccccc
 ccccc####=##=##+####=####ccccc
-cccccccccccccccccccccccccccccc
+ccccccccccMNMcccccccOccccccccc
 cccckccccccccccccccccccccccccc
-cccccccccccccccccccccccccccccc
+ccccccccccccccccccccccGccccccc
 aaaaiaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaIIIIIaaaaa
 aaaaaaaaaaaaaaaaaaaaIIbIIaaaaa

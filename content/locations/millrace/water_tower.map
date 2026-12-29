@@ -9,10 +9,10 @@
 g tile asset=tile.world.grass
 v tile asset=tile.world.gravel
 T tile asset=tile.world.grass physics=low
-t prop asset=sprite.world.fence_wood physics=low
-k prop asset=sprite.world.fence_wood physics=low angle=90
+t prop asset=sprite.world.fence_chain physics=low
+k prop asset=sprite.world.fence_chain physics=low angle=90
 I tile asset=tile.world.concrete physics=solid
-b prop asset=sprite.millrace.tank physics=solid
+b prop asset=sprite.world.water_tank physics=solid
 ^ link to=roof kind=ladder
 C container kind=crate loot=loot.millrace.roof_cache
 0 marker id=millrace.tower.top use=act1.use.relay hold=3
@@ -29,7 +29,7 @@ F container kind=shelf loot=loot.common.hardware
 q prop asset=sprite.world.generator physics=low
 i light colour=#ffd9a0 radius_m=6
 r prop asset=sprite.world.car_sedan_cream physics=low
-s prop asset=sprite.world.tree_dead physics=low angle=110
+s prop asset=sprite.world.tree_pine physics=low angle=110
 n prop asset=sprite.world.tree_dead physics=low
 m prop asset=sprite.world.bush physics=veil
 y prop asset=sprite.world.bush physics=veil angle=110
@@ -38,12 +38,19 @@ e prop asset=sprite.world.leaves angle=200
 M prop asset=sprite.world.leaves angle=75
 N prop asset=sprite.world.rubble angle=75
 Y prop asset=sprite.world.rubble
+A prop asset=sprite.world.pallet_boxes physics=low
+B prop asset=sprite.world.pallet physics=low
+D prop asset=sprite.world.breaker_box physics=low
+G prop asset=sprite.world.rock_flat angle=40
+H prop asset=sprite.world.tree_pine physics=low angle=70
+J prop asset=sprite.world.rock physics=low angle=20
+O prop asset=sprite.world.tree_pine physics=low angle=200
 
 @level street
 gggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggegggggggggggg
-gggggggggggggggggggggggggggggggggg
-ggggggTTtTTTtTTTtTTTtTTTtTgggggggg
+ggggggggOggggggggggggggggggggggggg
+ggggggTTtTTTtTTTtTTTtTTTtTggggHggg
 gggggTggggggggggggggggggggTgggyggg
 gggggTggvvvvvvvvvvvvvvvvvgTggggggg
 gggngkggvvvvvvvvvvYvvvvvvgkggggggg
@@ -52,9 +59,9 @@ gggegTggvv##vvvvvvvvv##vvgTggggmgg
 gggggTggvvvvvvvvvvvovvvvvgTggggggg
 gggggkggvvvvvvvvvvvvpvvvvgkggggggg
 gggggTggvvvvLvvvvvvvvvvvvgTggggggg
-gggggTggvvvvvvvvvvvvvvvvvgTggggggg
+gggggTggvvAvvvvvvvvvvvvvvgTggggggg
 ggyggTggvvvvvvvvvvvvvvvvvgTggggggg
-gggggkggvvvvvvvvvvvvvvvvvgkggggggg
+gggggkggvvvvvvvvvvvvBvvvvgkggggggg
 ggsggTggvvNvvzvvvvvvvvvvvgTggggggg
 gggggTggvvvvvvvvvvvzvNvvvgTggggggg
 gggggTggvvvvvvvvvvvvvvvvvgTggggmgg
@@ -63,13 +70,13 @@ gggggTggvv##vvvvvvvvv##vvgTggggggg
 ggegggggvvvvvvvv^vvvvvvvvggggggggE
 ggggggggvvvvvvvvvvvvvvvvvggggggggg
 gggggggggggggggvvvggggggggggnggfgg
-ggggggTTtTTTtTgvvvgTTtTTTtTggggggg
+ggggggTTtTTTtTgvvvgTTtTTTtTgGggggg
 gggggggggggggggvvvggggggggggmggggg
-gggggggggggggggvvvggggggmggggggggg
+ggggJggggggggggvvvggggggmggggggggg
 ggg####=#####ggvvvgggggggggggggggg
 ggg#RcccccFc#ggvvvgggggggggggggggg
 ggg#cqcccccc#ggvvvggggTTTTTgggZggg
-ggg#ccczcccc+ggvvvgmggTTrTTggggggg
+ggg#ccczcDcc+ggvvvgmggTTrTTggggggg
 ggg#cccciccc#ggvvvggggTTTTTggnggMg
 ggg#Kccccccc#ggvvvgggggggggggggggg
 ggg##########ggvvvggfggggggfgggggg

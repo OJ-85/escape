@@ -23,56 +23,65 @@ i light colour=#ffb366 radius_m=8
 T tile asset=tile.world.dirt physics=low
 t prop asset=sprite.world.barricade physics=low
 I tile asset=tile.world.gravel physics=low
-k prop asset=sprite.world.fence_wood physics=low
+k prop asset=sprite.world.fence_chain physics=low
 b prop asset=sprite.world.car_burnt physics=low
 o prop asset=sprite.world.barrel physics=low
-p prop asset=sprite.world.fence_wood physics=low angle=90
+p prop asset=sprite.world.fence_chain physics=low angle=90
 q prop asset=sprite.world.rubble angle=75
 r prop asset=sprite.world.rubble angle=200
 s prop asset=sprite.world.rubble
 n prop asset=sprite.world.tyre angle=75
-m prop asset=sprite.world.tyre angle=200
 y prop asset=sprite.world.puddle angle=75
 f prop asset=sprite.world.puddle angle=200
 P link to=roof kind=ladder
+B prop asset=sprite.world.pallet physics=low
+D prop asset=sprite.world.pallet_boxes physics=low
+G prop asset=sprite.world.pallet physics=low angle=45
+H prop asset=sprite.world.floodlight physics=low angle=40
+M prop asset=sprite.world.floodlight physics=low angle=200
+N prop asset=sprite.world.sandbags physics=low
+O prop asset=sprite.world.pickup physics=low
+Q prop asset=sprite.world.rock physics=low
+S prop asset=sprite.world.air_conditioner physics=low
+U prop asset=sprite.world.roof_vent physics=low
 
 @level street
 dddddddddddddddddddddddddddddddddddddddd
 dddddddddddddddddddddddddddddddddddddddd
 dddTTkTTTkTTTkTTTkTTTkTTTkTTTkTTTkTddddd
-dddddddddddddddddddddddddddddddddddddddd
+ddddddddddBddddddddddddddddddddddddddddd
 dddddrdddddddddrdddddddddddddddddddddddd
 dddddddddddddddddddddddddddddddddddddTdd
 ddddd##=#####=###ddd####=####=###ddddTdd
 ddddd#Rccccccccc#ddd#Acccccccccc#ddddpdd
 ddddd#cFcccccccc#ddd#cccccccccJc#ddddTdd
-ddddd#ccccccLccc#ddd#cccczcccccc#ddddTdd
+ddddd#ccccccLccc#dBd#cccczcccccc#ddddTdd
 ddddP#cccccccccc+ddd+ccccccccccc=dddzTdd
-ddddd#ccczcccccc#ddd#ccccccczccc#ddddpdd
-ddddd#ccccccccJc#ddd#ccccccccccc#dyddTdd
+ddddd#ccczcccccc#ddd#cccDccczccc#ddddpdd
+ddddd#ccccccccJc#Ddd#ccccccccccc#dyddTdd
 ddddd#cccccccccc#ddd#ccccccccccc#ddddTdd
 ddddd#####+######ddd######+######ddddTdd
 ddddddddddddddddddrddddddddddddddddqdpdd
 dddddddddddddddddddddddddddddddddddddTdd
-EddddddddtTtddddddddddddtTtddddddddddTdd
-ddddddddddddddddddqddddddddddddddddddTdd
+EddddddddtTtdddddGddddddtTtddddddMdddTdd
+ddddddddddddddddddqdddddddddddDddddddTdd
 ddddd#####+######dddd############ddddpdd
 ddddd#Rccccccccc#dddd#Rccccccccc#ddodTdd
 ddddd#cccccccccF#dddd#cccccccccc#dddoTdd
-ddddd#cccccccccc#dsdd#cccccchccc#ddddTdd
+ddddd#ccDccccccc#dsdd#cccccchccc#ddddTdd
 dyddd=cccccccccc+dddd+cccccccccc=dqddpdd
-ddddd#cccccczccc#dddd#cccciccccc#ddddTdd
+ddddd#cccccczccc#dDdd#cccciccccc#ddddTdd
 ddddd#cccccccccc#dddd#cFcccccccc#Pdddddd
 ddddd#Jccccccccc#dddd#cccccccccc#ddddddd
 dddfd########=###dddd######+#####ddddddd
-dddddddddddddddddddddddddddddddddddddddd
-dddddddddddddddddddddddddddddddddddddddd
+ddddddddHddddddddddddddddddddddddddddddd
+dddddddddddddddddddTNTdddddddddddddddddd
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-vvvvvvIIIIIvvvvvvvvvvvvvvvvnvvvvvvvvvvvv
-vvvvvvIIbIIvvvvvIIkIIvvvvvvvvvvvvvvvZvvv
-vvvvvvIIIIIvvvvvvvvvvvvvvvvvvvmvvvvvvvvv
-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvIIIIIvvvvvvvvvvvvvvvIIIIIvvvvvvvvv
+vvvvvvIIbIIvvvvvIIkIIvvvvvIIOIIvvvvvZvvv
+vvvvvvIIIIIvvvvvvvvvvvvvvvIIIIIvvvvvvvvv
+vvvvvvvvvvvvvvQvvvvvvvvvvvvvvvvvsvvvvvvv
 vvvvvvvvvvvvvvvvvvvvvvvvvvvnvvvvvvvvvvvv
 vvvvvvvvvvvvvvvvvvvvEvvvvvvvvvvvvvvvvvvv
 
@@ -86,9 +95,9 @@ vvvvvvvvvvvvvvvvvvvvEvvvvvvvvvvvvvvvvvvv
 ,,,,,____________,,,_____________,,,,,,,
 ,,,,,_.........._,,,_..........._,,,,,,,
 ,,,,,_.........._,,,_.........^._,,,,,,,
-,,,,,_....%%%..._,,,_..........._,,,,,,,
-,,,,P..........._,,,_....%%....._,,,,,,,
-,,,,,_.........._,,,_....%%....._,,,,,,,
+,,,,,_.....S...._,,,_..........._,,,,,,,
+,,,,P..........._,,,_..........._,,,,,,,
+,,,,,_.........._,,,_.....S....._,,,,,,,
 ,,,,,_.........._,,,_..........._,,,,,,,
 ,,,,,_.........._,,,_........C.._,,,,,,,
 ,,,,,____________,,,_____________,,,,,,,
@@ -100,8 +109,8 @@ vvvvvvvvvvvvvvvvvvvvEvvvvvvvvvvvvvvvvvvv
 ,,,,,_.........._,,,,_.........._,,,,,,,
 ,,,,,_.........._,,,,_.........._,,,,,,,
 ,,,,,_.........._,,,,_..F......._,,,,,,,
-,,,,,_.........._,,,,_.....%%..._,,,,,,,
-,,,,,_..K......._,,,,_.....%%..._,,,,,,,
+,,,,,_.........._,,,,_.........._,,,,,,,
+,,,,,_..K......._,,,,_......U..._,,,,,,,
 ,,,,,_.........._,,,,_...........P,,,,,,
 ,,,,,_.........._,,,,_.........._,,,,,,,
 ,,,,,____________,,,,____________,,,,,,,

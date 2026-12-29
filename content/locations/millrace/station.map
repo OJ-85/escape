@@ -7,8 +7,8 @@
 
 @legend
 c tile asset=tile.world.concrete
-v tile asset=tile.world.gravel
-t prop asset=sprite.millrace.track
+v tile asset=tile.world.ballast
+t prop asset=sprite.world.rail_track
 g tile asset=tile.world.grass
 a tile asset=tile.world.asphalt
 l tile asset=tile.world.floor_lino
@@ -47,11 +47,11 @@ m prop asset=sprite.world.lamp_post physics=low angle=90
 j light colour=#ffb366 radius_m=8
 y prop asset=sprite.world.mailbox physics=low
 Q tile asset=tile.world.concrete physics=low
-f prop asset=sprite.world.fence_wood physics=low
+f prop asset=sprite.world.fence_chain physics=low
 X container kind=trash loot=loot.common.trash
 e prop asset=sprite.world.dumpster physics=low
 S tile asset=tile.millrace.hedge physics=veil
-H prop asset=sprite.world.tree_dead physics=low angle=110
+H prop asset=sprite.world.tree_pine physics=low angle=110
 G prop asset=sprite.world.tree_dead physics=low
 P prop asset=sprite.world.bush physics=veil
 ? prop asset=sprite.world.bush physics=veil angle=110
@@ -64,6 +64,37 @@ P prop asset=sprite.world.bush physics=veil
 ( prop asset=sprite.world.leaves_small angle=130
 ) prop asset=sprite.world.leaves_small
 2 marker id=millrace.station.bag use=act1.use.bag hold=1
+d prop asset=sprite.world.bench_metal physics=low
+u tile asset=tile.world.floor_carpet
+w tile asset=tile.world.floor_carpet physics=low
+0 tile asset=tile.world.floor_school
+1 tile asset=tile.world.floor_school physics=low
+3 prop asset=sprite.world.bench physics=low
+4 tile asset=tile.world.ballast physics=low
+5 prop asset=sprite.world.rail_track physics=low
+6 prop asset=sprite.world.train_car physics=low angle=3
+7 prop asset=sprite.world.bench physics=low angle=180
+8 prop asset=sprite.world.phone_booth physics=low
+9 prop asset=sprite.world.ticket_machine physics=low
+Α prop asset=sprite.world.vending_machine physics=low
+Β prop asset=sprite.world.turnstile physics=low
+Γ prop asset=sprite.world.desk physics=low
+Δ prop asset=sprite.world.filing_cabinets physics=low
+Ε prop asset=sprite.world.table physics=low
+Ζ prop asset=sprite.world.sink physics=low
+Η prop asset=sprite.world.checkout physics=low angle=90
+Θ prop asset=sprite.world.bus_shelter physics=low
+Ι prop asset=sprite.world.suitcase angle=20
+Κ prop asset=sprite.world.suitcase angle=200
+Λ prop asset=sprite.world.suitcase angle=70
+Μ prop asset=sprite.world.suitcase angle=130
+Ν prop asset=sprite.world.suitcase angle=30
+Ξ prop asset=sprite.world.suitcase angle=300
+Ο prop asset=sprite.world.body_bag angle=12
+Π prop asset=sprite.world.body_bag angle=350
+Ρ prop asset=sprite.world.van physics=low
+Σ prop asset=sprite.world.pallet_boxes physics=low
+Τ prop asset=sprite.world.pallet physics=low
 
 @level street
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
@@ -72,37 +103,37 @@ ggggSSSSSSgggggPgggGggggggggGgSSSSSgPgggg?gHg:ggPg:ggggggg?g*ggg::ggPgSSSSSSSggg
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvqvvv;vvvvvvvvvvvvvvvvvvv;vvvvvvvvvvvvvvvvvvvvvvvvvvv
-vvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtv
-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvqvvvqvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
+vvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvtvvvt444544454445444tvvvtvvvtvvvtvvvtv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvqvvvqvvvvvvvvvv444444464444444vvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv444444444444444vvvvvvvvvvvvvvvvvv
+cccccccccccccccccccccQ7QcccccccccccccccQ7QcccccccccccccccccccccccQ7Qcccccccccccccccc
 ccccccccccccpcccccccccccccccccccccccccccccccccccccc&ccccccccccccccccccccicpccccccccc
-cccccccccccccccccccc&cccZcccccccccccccccccccccccccccccccccccccccc&cccccccccccccccccc
-ccccccccccccccccccccccccccccccccccccc)cccccccccccccccccccccccccccccccccccccccccbcccc
+cccccccccccccccccccc&cccZccccccccΙccccccccccccccccccccccccccccccc&cccccccccccccccccc
+ccccccccccccccccccccccccccccccccccccc)cccccccccccccccccccΜcccccccccccccccccccccbcccc
 cccccccccccccccccccccccccccccccccccccccccccccccccccc###=##=##+##=##=##cccccccccccccc
 vvvvvvvv###=##=##+##=##=####v###=##=##=##=##=####vvv#Alllllllllllllll#vvvvvvvvvvvvvv
-vvvvvvvv#Rlkllkllllllkllkll#v#Rllllllllllllzllll#vvv#lllhlllllllllllF#vvvvvvvvvvvvvv
-vvtvvvtv#Cllllllllllllllllz#v+lllllllllllllllllK#vtv#llllllllllllllll#tvvvtvvvtvvvtv
-vvvvvvvv#llllllllllllllllll#v#llklllklllllllklll#vvv###=##=#+=##=##=##vvvvvvvvvvvvvv
+vvvvvvvv#Rldlldlllllldlldll#v#Rllllllllllllzllll#vvv#lllhlllllllllllF#vvvvvvvvvvvvvv
+vvtvvvtv#Cllllllllllllllllz#Ξ+lllllllllllllllllK#vtv#llllllllllllllll#tvvvtvvvtvvvtv
+vvvvvvvv#llllllllllllllllll#v#lldllldllllllldlll#vvv###=##=#+=##=##=##vvvvvvvvvvvvvv
 vvvvvvvv###=##=##=+#=##=####v###=##=##=+#=##=####vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
-cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc
-cccccccccccccccccccccccccccccc(ccccccbccccccccqcccccZccccccccccccccccccccccccccccccc
-ccccccccccccpcicccccccccccccccccccccccccccccMcccccccccccccccccccccccccccccpccccc(ccc
+cccccccccccccQ3QcccccccccccccQ3QcccccccccccccccccccQ3Qccccccccc8cccccQ3Qcccccccccccc
+cccccccccccccccccccccccccccΛcc(ccccccbccccccccqcccccZccccccccccccccccccccccccccccccc
+ccccccccccccpcicccccccccccccccccccccΟcΠcccccMccccΚccccccccccccccccccccccccpccccc(ccc
 EcccccccccccccccccccccccccccccccccccccccccbcccccccccccccccccccccccccXccccccccccccccc
 cccccccccccccccccccc#################=###++###=#################ccccccccccccbccccbcc
-cccccccccccccccccccc#BlllllllUlVl#Dllllllllllllllll#IllllllOlNl#cccccccccccccccccccc
-ccQQfQQQfQQQfQQQfQcc#llllllllllll#lllllllllllllllll#lllllllllll#ccQQfQQQfQcccccccccc
-cccccccccccccccccccc#lkTkTkllllll#llkTkllllllkTklll#lllllllllll#cccccccccccccccccccc
-cccccc(ccccccccccccc#lllllllll2ll#llllllbllllllllll#llllkTkTkll#cccccccccccccccccccc
-cccccccccccccccccccc#llllllllllll#llllllllLllllllll#lllllllllll=cccccccccccccccccccc
-cccccccccccccccccccc#lllzllllllll+lllllllllllllllll+lllllllllll#cccccccccccc)ccccccc
-cccccXccccccc)cccccc#Jlllllllllll#llkTkllllllkTklll#lllllllllll#cccccczccccccccccccc
-cccccccQeQcccccccccc#llllllllllll#lllllllllolllllll#llzllllllll#cccccccccccccccccccc
-cccccccccccccccccccc#llllllllllll#lllllllllllllllll#llllllllllW#cccccccccccccccccccc
+cccccccccccccccccccc#BllΓTΔTlUlVl#D90900000000Β00Α0#IllΖlllOlNl#cccccccccccccccccccc
+ccQQfQQQfQQQfQQQfQcc#llllllllllll#00000000Β00000000#lllllllllll#ccQQfQQQfQcccccccccc
+cccccccccccccccccccc#ukwkwkuuuuuu#00313000000313000#lllllllllll#cccccccccccccccccccc
+cccccc(ccccccccccccc#uuuuuuuuu2uu#000000b0000000000#llllkTkTkll#cccccccccccccccccccc
+cccccccccccccccccccc#uuuuuuuuuuuu#00000000L00000000#llllΕllTlll=cccccccccccccccccccc
+cccccccccccccccccccc#uuuzuuuuuuuu+000000Ν0000000000+lllllllΗlll#cccccccccccc)ccccccc
+cccccXccccΣccΤcccccc#Juuuuuuuuuuu#00313000000313000#lllllllTlll#cccccczccccccccccccc
+cccccccQeQcccccccccc#uuuuuuuuuuuu#000000000o0000000#llzllllllll#cccccQΘQcccccccccccc
+cccccccccccccccccccc#uuuuuuuuuuuu#00000000000000000#llllT3TlllW#cccccccccccccccccccc
 ccccccccccccccccccmc####=##+#########=###++###=###########=#####ccyccccccccccccccccc
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaYYYYYaaajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaYYYYYaa>aaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaYYrYYaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaaaaaaaYYnYYaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaYYYYYaxaaaaaaaaaaaaaYYsYYaaaZaaaaaaaaaaaaaaaYYYYYaaaa<aaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<aaaaaaaaaaaaaaaaaa
+aaaaaaaaaaYYrYYaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaaaaaaaYYnYYaaaaaaaYYYYYaaaaaaaaaaaaa
+aaaaaaaaaaYYYYYaxaaaaaaaaaaaaaYYsYYaaaZaaaaaaaaaaaaaaaYYYYYaaaa<aaYYΡYYaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<YYYYYaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
