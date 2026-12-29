@@ -2,6 +2,7 @@ extends ScenarioTest
 ## The infected have bodies: nobody strolls through them, and hits hold up their blows.
 
 const START: Vector2 = Vector2(-800, -400)
+const ROW: int = 7
 
 
 func _place(at: Vector2, count: int, state: Infected.State = Infected.State.CHASE) -> void:
@@ -9,8 +10,11 @@ func _place(at: Vector2, count: int, state: Infected.State = Infected.State.CHAS
 	(bot.player as PlayerController).place(START, Layers.Level.STREET)
 	await seconds(0.2)
 	for index: int in count:
+		var spot: Vector2 = Vector2(
+			floorf(float(index) / ROW) * 24.0, (index % ROW - ROW / 2.0) * 24.0
+		)
 		var infected: Infected = InfectedSystem.current(get_tree()).spawn(
-			&"enemy.husk", at + Vector2(0, (index - count / 2.0) * 24.0), Layers.Level.STREET
+			&"enemy.husk", at + (spot if count > 1 else Vector2.ZERO), Layers.Level.STREET
 		)
 		if state == Infected.State.CHASE:
 			infected.perception.alert_to(bot.player)
@@ -34,7 +38,7 @@ func _seconds_for_the_way(count: int) -> float:
 func test_a_row_of_infected_slows_the_player_but_never_for_good() -> void:
 	var free_way: float = await _seconds_for_the_way(0)
 	sandbox.free()
-	var crowded: float = await _seconds_for_the_way(7)
+	var crowded: float = await _seconds_for_the_way(ROW * 2)
 	assert_gt(crowded, free_way * 1.3)
 	assert_lt(crowded, 14.0, "there is a way out")
 
