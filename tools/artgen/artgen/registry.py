@@ -7,13 +7,14 @@ from collections.abc import Callable
 from dataclasses import dataclass
 
 from .canvas import Canvas
+from .shapes import turned
 
 PIXELS_PER_METRE = 128
 
 
 @dataclass(frozen=True)
 class Asset:
-    kind: str  # sprite or tile
+    kind: str  # sprite, tile or icon
     name: str  # feature.name
     width: int
     height: int
@@ -61,6 +62,25 @@ def tile(name: str, metres: int = 4, **options):
     def register(draw):
         size = metres * PIXELS_PER_METRE
         _add("tile", name, size, size, (0, 0), True, lambda canvas: draw(canvas, **options))
+        return draw
+
+    return register
+
+
+def icon(name: str, turn: float = 0.0, zoom: float = 1.0, shift=(0, 0), **options):
+    """Registers a picture for the inventory: 128 pixels square, with the light painted in.
+
+    `turn`, `zoom` and `shift` fit in a drawing that was made for something else.
+    """
+
+    def register(draw):
+        def paint(canvas):
+            x, y = turned(canvas.x - shift[0], canvas.y - shift[1], turn)
+            canvas.x, canvas.y = x / zoom, y / zoom
+            draw(canvas, **options)
+            canvas.bake()
+
+        _add("icon", name, 128, 128, (64, 64), False, paint)
         return draw
 
     return register

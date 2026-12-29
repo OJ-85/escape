@@ -42,18 +42,22 @@ func test_walls_hide_and_a_hidden_player_is_searched_then_forgotten() -> void:
 func test_humans_and_infected_fight_each_other_when_they_meet() -> void:
 	await open_sandbox("humans/yard")
 	hide_player()
-	var guns: Array[HumanUnit] = [
+	var guns: Array[Node] = [
 		add(&"enemy.scavenger_gunman", Vector2(4, -1)), add(&"enemy.scavenger", Vector2(4, 1))
 	]
-	var husks: Array[Infected] = []
+	var husks: Array[Node] = []
 	for y: int in 3:
 		husks.append(add_infected(&"enemy.sprinter", Vector2(-4, y - 1)))
-	# Noted as it happens, because bodies disappear while the others still fight.
-	var fallen: Dictionary[String, int] = {"guns": 0, "husks": 0}
-	for unit: Node in guns:
-		HealthComponent.of(unit).died.connect(func(_info: DamageInfo) -> void: fallen["guns"] += 1)
-	for husk: Node in husks:
-		HealthComponent.of(husk).died.connect(func(_info: DamageInfo) -> void: fallen["husks"] += 1)
+	# Noted as it happens, because bodies disappear while the others still fight. A scavenger who
+	# gives up runs off and is removed without dying, and has lost all the same.
+	var lost: Array[Dictionary] = [{}, {}]
+	for side: int in 2:
+		for unit: Node in [guns, husks][side]:
+			var id: int = unit.get_instance_id()
+			HealthComponent.of(unit).died.connect(
+				func(_info: DamageInfo) -> void: lost[side][id] = true
+			)
+			unit.tree_exiting.connect(func() -> void: lost[side][id] = true)
 	var hits: Dictionary[String, int] = {"by_guns": 0, "by_husks": 0}
 	var count: Callable = func(entity: Node, info: DamageInfo) -> void:
 		if entity is Infected and info.source is HumanUnit:
@@ -62,7 +66,7 @@ func test_humans_and_infected_fight_each_other_when_they_meet() -> void:
 			hits["by_husks"] += 1
 	Events.combat.entity_damaged.connect(count)
 	var over: Callable = func() -> bool:
-		return fallen["husks"] == husks.size() or fallen["guns"] == guns.size()
+		return lost[0].size() == guns.size() or lost[1].size() == husks.size()
 	assert_true(await until(over, 60.0), "somebody wins")
 	Events.combat.entity_damaged.disconnect(count)
 	assert_gt(hits["by_guns"], 0, "humans hurt infected")

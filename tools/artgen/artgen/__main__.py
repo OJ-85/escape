@@ -39,7 +39,8 @@ normal_texture = ExtResource("2")
 
 
 def base_path(asset: Asset) -> str:
-    return f"{FOLDER}/{asset.name.replace('.', '/')}"
+    folder = "icons/" if asset.kind == "icon" else ""
+    return f"{FOLDER}/{folder}{asset.name.replace('.', '/')}"
 
 
 def files_of(asset_id: str) -> dict[str, bytes]:
@@ -74,7 +75,7 @@ def manifest_of(asset: Asset, paths: list[str]) -> list[dict]:
     main = f"{base}.tres" if asset.lit else f"{base}.png"
     common = {"origin": "generated", "licence": "project"}
     size = {"size": [asset.width, asset.height], "pivot": list(asset.pivot)}
-    entries = [{"id": asset.id, "type": asset.kind, "path": main, **size, **common}]
+    entries = [{"id": asset.id, "type": "sprite" if asset.kind == "icon" else asset.kind, "path": main, **size, **common}]
     parts = {f"{base}.png": "colour", f"{base}_n.png": "normal", f"{base}_s.png": "shine"}
     for path, part in parts.items():
         if path in paths and path != main:

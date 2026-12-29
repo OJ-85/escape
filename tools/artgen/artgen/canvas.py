@@ -117,6 +117,21 @@ class Canvas:
             self.alpha = total
         return self
 
+    def bake(self):
+        """Paints in light from the top left, for pictures that no lamp in the game will light."""
+        r = noise.blur(self.relief * np.clip(self.alpha * 2.0, 0.0, 1.0), 1)
+        padded = np.pad(r, 1, mode="edge")
+        dx = (padded[1:-1, 2:] - padded[1:-1, :-2]) * 0.32
+        dy = (padded[2:, 1:-1] - padded[:-2, 1:-1]) * 0.32
+        length = np.sqrt(dx * dx + dy * dy + 1.0)
+        # The light comes from (-0.45, -0.60, 0.66).
+        facing = np.clip((0.45 * dx + 0.60 * dy + 0.66) / length, 0.0, 1.0)
+        self.shade(0.45 + 1.05 * facing)
+        gleam = facing * facing
+        gleam = gleam * gleam
+        gleam = gleam * gleam
+        self.colour = np.clip(self.colour + (0.75 * gleam * self.shine)[..., None], 0.0, 1.0)
+
     def normals(self, strength: float = 0.34):
         """Slopes of the relief at half size, as an OpenGL normal map (green points up)."""
         r = self.relief * np.clip(self.alpha * 2.0, 0.0, 1.0)
