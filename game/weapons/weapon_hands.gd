@@ -306,7 +306,7 @@ func _on_move_landed(target: Node, info: DamageInfo) -> void:
 
 
 func _wear(uses: float) -> void:
-	if weapon.wear(uses):
+	if weapon.wear(uses * _number("wear.per_use")):
 		Events.ui.toast_requested.emit(&"weapons.broke", {"item": _name_of(weapon.stack.item_id)})
 	changed.emit()
 

@@ -21,7 +21,27 @@
         "kill_stamina": {"type": "number", "minimum": 0, "description": "stamina back for each kill"},
         "healing": {"type": "number", "minimum": 0, "description": "extra share of what a healing item gives"},
         "backpack_rows": {"type": "number", "minimum": 0},
-        "long_jump": {"type": "number", "minimum": 0, "description": "1 for yes"}
+        "long_jump": {"type": "number", "minimum": 0, "description": "1 for yes"},
+        "speed": {"type": "number", "minimum": 0, "description": "factor"},
+        "noise": {"type": "number", "minimum": 0, "description": "factor on every noise of the player's body"},
+        "visibility": {"type": "number", "minimum": 0, "description": "factor"},
+        "viral_gain": {"type": "number", "minimum": 0, "description": "factor on what raises Viral Load"},
+        "wound_chance": {"type": "number", "minimum": 0, "description": "factor"},
+        "poise": {"type": "number", "minimum": 0, "description": "factor"},
+        "arc": {"type": "number", "minimum": 0, "description": "factor on the width of a swing"},
+        "finisher_damage": {"type": "number", "minimum": 0, "description": "factor"},
+        "heavy_damage": {"type": "number", "minimum": 0, "description": "factor, charged blows too"},
+        "gun_damage": {"type": "number", "minimum": 0, "description": "factor"},
+        "stamina_max": {"type": "number", "minimum": 0, "description": "more stamina"},
+        "hurt_speed": {"type": "number", "minimum": 0, "description": "extra share of speed for a moment after a hit"},
+        "last_stand": {"type": "number", "minimum": 0, "description": "extra share of melee damage at low health"},
+        "stagger_damage": {"type": "number", "minimum": 0, "description": "extra share of melee damage against somebody off balance"},
+        "bleed_blows": {"type": "number", "minimum": 0, "description": "chance that a blow causes bleeding"},
+        "kill_health": {"type": "number", "minimum": 0, "description": "health back for each kill"},
+        "kill_frenzy": {"type": "number", "minimum": 0, "description": "extra share of melee damage for a moment after a kill"},
+        "cheat_death": {"type": "number", "minimum": 0, "description": "1 for once a day"},
+        "sense_m": {"type": "number", "minimum": 0, "description": "metres at which infected are felt"},
+        "night_vision": {"type": "number", "minimum": 0, "description": "share of the sight by day that is left in darkness"}
       }
     },
     "tuning": {
