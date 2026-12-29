@@ -41,6 +41,11 @@ static func open_menu() -> void:
 	flow().call(&"open_menu")
 
 
+## A browser tab is closed by the player, not by the page.
+static func can_quit() -> bool:
+	return not OS.has_feature("web")
+
+
 static func quit_game() -> void:
 	if flow() != null:
 		flow().call(&"quit_game")

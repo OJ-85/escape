@@ -21,6 +21,8 @@ func _ready() -> void:
 
 ## Not part of `_ready`, so tests and sandboxes leave the window and the player's file alone.
 func begin() -> void:
+	if OS.has_feature("web"):
+		FlowBrowser.begin()
 	repair()
 	_apply(WINDOW_MODE)
 	_apply(VSYNC)
