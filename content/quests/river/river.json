@@ -1,0 +1,422 @@
+[
+  {
+    "id": "quest.river.seat",
+    "title_key": "river.seat.title",
+    "summary_key": "river.seat.summary",
+    "faction": "faction.ferrymen",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.river",
+        "state": "chosen"
+      }
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [
+          {
+            "id": "brandt",
+            "type": "talk",
+            "text_key": "river.seat.ask",
+            "npc": "npc.main.brandt"
+          }
+        ]
+      },
+      {
+        "id": "trust",
+        "objectives": [
+          {
+            "id": "trust",
+            "type": "meet",
+            "text_key": "river.seat.trust",
+            "when": [
+              {
+                "if": "standing",
+                "faction": "faction.ferrymen",
+                "at_least": "trusted"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "deal",
+        "objectives": [
+          {
+            "id": "deal",
+            "type": "meet",
+            "text_key": "river.seat.deal",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "river.seat"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.river.engine",
+    "title_key": "river.engine.title",
+    "summary_key": "river.engine.summary",
+    "faction": "faction.ferrymen",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.river",
+        "state": "chosen"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "set_flag",
+        "flag": "river.engine"
+      }
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [
+          {
+            "id": "magda",
+            "type": "talk",
+            "text_key": "river.engine.ask",
+            "npc": "npc.main.kowal"
+          }
+        ]
+      },
+      {
+        "id": "parts",
+        "objectives": [
+          {
+            "id": "scrap",
+            "type": "deliver",
+            "text_key": "river.engine.scrap",
+            "npc": "npc.main.kowal",
+            "item": "item.scrap",
+            "count": 6
+          },
+          {
+            "id": "electronics",
+            "type": "deliver",
+            "text_key": "river.engine.electronics",
+            "npc": "npc.main.kowal",
+            "item": "item.electronics",
+            "count": 2
+          },
+          {
+            "id": "tape",
+            "type": "deliver",
+            "text_key": "river.engine.tape",
+            "npc": "npc.main.kowal",
+            "item": "item.tape",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "fit",
+        "objectives": [
+          {
+            "id": "fit",
+            "type": "interact",
+            "text_key": "river.engine.fit",
+            "place": "stacks.dock.boat"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.river.trial",
+    "title_key": "river.trial.title",
+    "summary_key": "river.trial.summary",
+    "faction": "faction.ferrymen",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "river.engine"
+      },
+      {
+        "if": "flag",
+        "flag": "river.seat"
+      }
+    ],
+    "stages": [
+      {
+        "id": "board",
+        "objectives": [
+          {
+            "id": "board",
+            "type": "interact",
+            "text_key": "river.trial.board",
+            "place": "stacks.dock.boat"
+          }
+        ],
+        "on_done": [
+          {
+            "do": "set_flag",
+            "flag": "river.trial_lost",
+            "value": false
+          },
+          {
+            "do": "muster_companions",
+            "place": "stacks.dock.pier",
+            "order": "wait"
+          },
+          {
+            "do": "river_start",
+            "course": "trial"
+          }
+        ]
+      },
+      {
+        "id": "round",
+        "need": "any",
+        "objectives": [
+          {
+            "id": "round",
+            "type": "meet",
+            "text_key": "river.trial.round",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "river.trialled"
+              }
+            ]
+          },
+          {
+            "id": "lost",
+            "type": "meet",
+            "text_key": "river.trial.lost",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "river.trial_lost"
+              }
+            ]
+          }
+        ],
+        "on_done": [
+          {
+            "do": "muster_companions",
+            "place": "stacks.dock.pier",
+            "order": "follow"
+          }
+        ],
+        "next": [
+          {
+            "to": "board",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "river.trialled",
+                "not": true
+              }
+            ]
+          },
+          {
+            "to": "tell"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "magda",
+            "type": "talk",
+            "text_key": "river.trial.tell",
+            "npc": "npc.main.kowal"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.river.dark",
+    "title_key": "river.dark.title",
+    "summary_key": "river.dark.summary",
+    "faction": "faction.ferrymen",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "river.seat"
+      }
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "objectives": [
+          {
+            "id": "tam",
+            "type": "talk",
+            "text_key": "river.dark.ask",
+            "npc": "npc.stacks.tam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.river.lights",
+    "title_key": "river.lights.title",
+    "summary_key": "river.lights.summary",
+    "faction": "faction.ferrymen",
+    "on_complete": [
+      {
+        "do": "set_flag",
+        "flag": "river.blackout"
+      },
+      {
+        "do": "toast",
+        "text_key": "river.lights.done"
+      }
+    ],
+    "stages": [
+      {
+        "id": "wire",
+        "objectives": [
+          {
+            "id": "wire",
+            "type": "interact",
+            "text_key": "river.lights.wire",
+            "place": "buffer.river.winch"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.river.finale",
+    "title_key": "river.finale.title",
+    "summary_key": "river.finale.summary",
+    "auto_start": true,
+    "repeat_after_hours": 0,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.river",
+        "state": "underway"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "set_flag",
+        "flag": "river.wrecked",
+        "value": false
+      },
+      {
+        "do": "set_flag",
+        "flag": "river.out",
+        "value": false
+      }
+    ],
+    "fail_when": [
+      {
+        "if": "any",
+        "of": [
+          {
+            "if": "flag",
+            "flag": "river.wrecked"
+          },
+          {
+            "if": "river_cover",
+            "not": true
+          }
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "id": "night",
+        "objectives": [
+          {
+            "id": "night",
+            "type": "meet",
+            "text_key": "river.finale.night",
+            "when": [
+              {
+                "if": "phase",
+                "phase": "night"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "board",
+        "need": "any",
+        "objectives": [
+          {
+            "id": "board",
+            "type": "interact",
+            "text_key": "river.finale.board",
+            "place": "stacks.dock.boat",
+            "on_done": [
+              {
+                "do": "muster_companions",
+                "place": "stacks.dock.pier",
+                "order": "wait"
+              },
+              {
+                "do": "river_start",
+                "course": "night"
+              }
+            ]
+          },
+          {
+            "id": "dawn",
+            "type": "meet",
+            "text_key": "river.finale.dawn",
+            "when": [
+              {
+                "if": "phase",
+                "phase": "night",
+                "not": true
+              }
+            ]
+          }
+        ],
+        "next": [
+          {
+            "to": "night",
+            "when": [
+              {
+                "if": "phase",
+                "phase": "night",
+                "not": true
+              }
+            ]
+          },
+          {
+            "to": "run"
+          }
+        ]
+      },
+      {
+        "id": "run",
+        "objectives": [
+          {
+            "id": "out",
+            "type": "meet",
+            "text_key": "river.finale.run",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "river.out"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

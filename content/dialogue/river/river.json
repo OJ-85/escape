@@ -1,0 +1,623 @@
+[
+  {
+    "id": "dialogue.river.brandt_terms",
+    "npc": "npc.main.brandt",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.river.seat",
+        "stage": "ask"
+      }
+    ],
+    "priority": 18,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.brandt_terms.a_1"
+          },
+          {
+            "text_key": "river.brandt_terms.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "river.brandt_terms.a_c1",
+            "to": "ready",
+            "when": [
+              {
+                "if": "standing",
+                "faction": "faction.ferrymen",
+                "at_least": "trusted"
+              }
+            ]
+          },
+          {
+            "text_key": "river.brandt_terms.a_c2",
+            "to": "go",
+            "when": [
+              {
+                "if": "standing",
+                "faction": "faction.ferrymen",
+                "at_least": "trusted",
+                "not": true
+              }
+            ]
+          },
+          {
+            "text_key": "river.brandt_terms.a_c3",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "ready",
+        "lines": [
+          {
+            "text_key": "river.brandt_terms.ready_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "go",
+        "lines": [
+          {
+            "text_key": "river.brandt_terms.go_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.brandt_deal",
+    "npc": "npc.main.brandt",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.river.seat",
+        "stage": "deal"
+      }
+    ],
+    "priority": 18,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.brandt_deal.a_1",
+            "narration": true
+          },
+          {
+            "text_key": "river.brandt_deal.a_2",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.owes_brandt"
+              }
+            ]
+          },
+          {
+            "text_key": "river.brandt_deal.a_3",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "main.owes_brandt",
+                "not": true
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "river.brandt_deal.a_c1",
+            "to": "why"
+          },
+          {
+            "text_key": "river.brandt_deal.a_c2",
+            "to": "shake"
+          }
+        ]
+      },
+      {
+        "id": "why",
+        "lines": [
+          {
+            "text_key": "river.brandt_deal.why_1"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "river.brandt_deal.why_c1",
+            "to": "shake"
+          }
+        ]
+      },
+      {
+        "id": "shake",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "river.seat"
+          },
+          {
+            "do": "set_flag",
+            "flag": "main.owes_brandt",
+            "value": false
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "river.brandt_deal.shake_1",
+            "narration": true
+          },
+          {
+            "text_key": "river.brandt_deal.shake_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.kowal_engine",
+    "npc": "npc.main.kowal",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.river.engine",
+        "stage": "ask"
+      }
+    ],
+    "priority": 18,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.kowal_engine.a_1"
+          },
+          {
+            "text_key": "river.kowal_engine.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "river.kowal_engine.a_c1",
+            "to": "much"
+          },
+          {
+            "text_key": "river.kowal_engine.a_c2",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "much",
+        "lines": [
+          {
+            "text_key": "river.kowal_engine.much_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.kowal_parts",
+    "npc": "npc.main.kowal",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.river.engine",
+        "stage": "parts"
+      }
+    ],
+    "priority": 18,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.kowal_parts.a_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.kowal_fit",
+    "npc": "npc.main.kowal",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.river.engine",
+        "stage": "fit"
+      }
+    ],
+    "priority": 18,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.kowal_fit.a_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.kowal_board",
+    "npc": "npc.main.kowal",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.river.trial",
+        "stage": "board"
+      }
+    ],
+    "priority": 18,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.kowal_board.a_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.kowal_trial",
+    "npc": "npc.main.kowal",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.river.trial",
+        "stage": "tell"
+      }
+    ],
+    "priority": 18,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.kowal_trial.a_1",
+            "narration": true
+          },
+          {
+            "text_key": "river.kowal_trial.a_2"
+          },
+          {
+            "text_key": "river.kowal_trial.a_3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "river.kowal_trial.a_c1",
+            "to": "timer"
+          },
+          {
+            "text_key": "river.kowal_trial.a_c2",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "timer",
+        "lines": [
+          {
+            "text_key": "river.kowal_trial.timer_1"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "river.kowal_trial.timer_c1",
+            "to": "give",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.river.lights"
+              }
+            ]
+          },
+          {
+            "text_key": "river.kowal_trial.timer_c2",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "give",
+        "lines": [
+          {
+            "text_key": "river.kowal_trial.give_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.kowal_timer",
+    "npc": "npc.main.kowal",
+    "mode": "topic",
+    "topic_key": "river.kowal_timer.topic",
+    "when": [
+      {
+        "if": "flag",
+        "flag": "river.trialled"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.river.lights",
+        "state": "available"
+      }
+    ],
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.kowal_timer.a_1"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "river.kowal_timer.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.river.lights"
+              }
+            ]
+          },
+          {
+            "text_key": "river.kowal_timer.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.tam_weather",
+    "npc": "npc.stacks.tam",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.river.dark",
+        "stage": "ask"
+      }
+    ],
+    "priority": 18,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "river.tam_weather.a_1"
+          },
+          {
+            "text_key": "river.tam_weather.a_2"
+          },
+          {
+            "text_key": "river.tam_weather.a_3"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.river.tam_glass",
+    "npc": "npc.stacks.tam",
+    "mode": "topic",
+    "topic_key": "river.tam_glass.topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.river.dark",
+        "state": "completed"
+      }
+    ],
+    "start": [
+      {
+        "to": "in_0",
+        "when": [
+          {
+            "if": "river_storm",
+            "in_days": 0
+          }
+        ]
+      },
+      {
+        "to": "in_1",
+        "when": [
+          {
+            "if": "river_storm",
+            "in_days": 1
+          }
+        ]
+      },
+      {
+        "to": "in_2",
+        "when": [
+          {
+            "if": "river_storm",
+            "in_days": 2
+          }
+        ]
+      },
+      {
+        "to": "in_3",
+        "when": [
+          {
+            "if": "river_storm",
+            "in_days": 3
+          }
+        ]
+      },
+      {
+        "to": "in_4"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "in_0",
+        "lines": [
+          {
+            "text_key": "river.tam_glass.in_0_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "in_1",
+        "lines": [
+          {
+            "text_key": "river.tam_glass.in_1_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "in_2",
+        "lines": [
+          {
+            "text_key": "river.tam_glass.in_2_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "in_3",
+        "lines": [
+          {
+            "text_key": "river.tam_glass.in_3_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "in_4",
+        "lines": [
+          {
+            "text_key": "river.tam_glass.in_4_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

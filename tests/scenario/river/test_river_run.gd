@@ -1,29 +1,6 @@
 extends ScenarioTest
 ## A bot takes the boat down the river with real input, in a storm and in a blackout.
 
-## South of the island, past the rocks, and through the gap in the boom.
-const SOUTH: Array[Vector3] = [
-	Vector3(30, 22, 0),
-	Vector3(44, 26, 0),
-	Vector3(64, 26, 0),
-	Vector3(80, 21, 0),
-	Vector3(97, 21, 0),
-	Vector3(124, 22, 0),
-	Vector3(146, 29, 0),
-	Vector3(168, 32.5, 0),
-	Vector3(190, 34, 0),
-	Vector3(206, 32.5, 0),
-	Vector3(212, 34.5, 0),
-	Vector3(222, 33.5, 0),
-	Vector3(238, 28, 0),
-	Vector3(262, 22, 0),
-	Vector3(290, 14, 0),
-	Vector3(318, 16, 0),
-	Vector3(334, 15.8, 0),
-	Vector3(346, 17, 1),
-	Vector3(380, 22, 1),
-]
-
 var ended: Array[StringName] = []
 
 
@@ -62,7 +39,7 @@ func _go_down_the_river(sandbox_name: String) -> void:
 			var where: Vector2i = Vector2i(at / Units.PER_METRE)
 			left.append("%d at %s" % [roundi(boat.health.health), where])
 	)
-	var is_over: bool = await RiverPilot.new(get_tree()).follow(SOUTH, 240.0)
+	var is_over: bool = await RiverPilot.new(get_tree()).follow(RiverPilot.SOUTH, 240.0)
 	gut.p("Hull left: %s" % ", ".join(left))
 	assert_true(is_over, "the trip ended")
 	assert_eq(ended, [RiverEvents.FINISHED] as Array[StringName])
@@ -88,11 +65,7 @@ func test_the_trial_goes_round_the_buoys_and_hurts_nobody() -> void:
 	var boat: Boat = _run().boat
 	boat.health.apply_damage(DamageInfo.create(500.0, DamageInfo.BLUNT))
 	assert_eq(boat.health.health, boat.health.max_health)
-	var buoys: Array[Vector3] = [
-		Vector3(24.5, 24.5, 1), Vector3(44.5, 14.5, 1), Vector3(64.5, 24.5, 1)
-	]
-	buoys.append(Vector3(44.5, 34.5, 1))
-	assert_true(await RiverPilot.new(get_tree()).follow(buoys, 60.0))
+	assert_true(await RiverPilot.new(get_tree()).follow(RiverPilot.BUOYS, 60.0))
 	assert_true(_flag(&"river.trialled"))
 	assert_eq(ended, [RiverEvents.FINISHED] as Array[StringName])
 	assert_true((player_of() as PlayerController).has_control())

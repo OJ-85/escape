@@ -14,8 +14,103 @@ river.toast.wrecked,The river washed you up at the docks
 river.line.steer,"Point her where you want to go and be patient. Sprint opens the engine up, crouch cuts it."
 river.line.drift,"Hear that? With the engine off, nothing. She keeps going for a while. Remember it."
 river.line.lights,"Light on the left bank, another on the right further down. Go when they look away."
-river.line.reeds,"In the reeds they cannot see us. On the engine they can hear us anyway."
+river.line.reeds,In the reeds they cannot see us. On the engine they can hear us anyway.
 river.line.bend,"North is wide and lit. South of the island is narrow and full of rocks. Your hands, your choice."
 river.line.boom,"That cable is the boom. One gap in it, up on the left. They know about the gap."
 river.line.gap,"Left. More left. Bow at the gap, and do not touch the floats."
 river.line.out,"Nothing behind that but water. Go on. Go on, go on."
+river.seat.ask,Ask Brandt what a seat costs
+river.seat.trust,Earn the trust of the Ferrymen
+river.seat.deal,Shake hands with Brandt
+river.seat.title,A seat on the river
+river.seat.summary,Tobias Brandt decides who leaves by the river.
+river.engine.ask,Ask Magda about the engine
+river.engine.scrap,Bring Magda scrap metal
+river.engine.electronics,Bring Magda electronics
+river.engine.tape,Bring Magda tape
+river.engine.fit,Bolt the engine into the boat at the dock
+river.engine.title,"It floats, it does not go"
+river.engine.summary,"Magda Kowal has a hull, and an engine in pieces."
+river.trial.board,Take the boat out from the dock
+river.trial.round,Go round the four buoys in the backwater
+river.trial.lost,Bring the boat back in one piece
+river.trial.tell,Hear what Magda thinks of your steering
+river.trial.title,Round the buoys
+river.trial.summary,Nobody steers past the Authority who has not steered past a buoy.
+river.dark.ask,Ask Old Tam about the weather on the river
+river.dark.title,A dark night or a loud one
+river.dark.summary,"The lights on the river see everything, except in bad weather."
+river.lights.wire,Wire the timer to the boom winch in the Buffer
+river.lights.done,From tonight the river goes dark with the sun
+river.lights.title,Lights out
+river.lights.summary,"Magda's timer goes on the winch of the river boom, in the Buffer. At dark it takes the power down with it."
+river.finale.night,Wait for the night
+river.finale.board,Board the boat at the Ferrymen's dock
+river.finale.dawn,Be gone before dawn
+river.finale.run,Get past the boom
+river.finale.title,The river
+river.finale.summary,"Out past the lights, the patrol boats and the boom."
+river.route.name,The river
+river.route.plan,"The Ferrymen run a boat down the Verlaine, past the lights and the boom. It needs an engine, fuel, a steady hand and a night when nobody can see."
+river.route.seat,A seat from Tobias Brandt
+river.route.seat_hint,He only sells to people the Ferrymen trust.
+river.route.engine,An engine in the boat
+river.route.engine_hint,Magda Kowal at the dock knows what is missing.
+river.route.fuel,"Fuel, 40 litres"
+river.route.fuel_hint,Refineries and fuel depots. The Ferrymen also trade it.
+river.route.trial,A trip round the buoys
+river.route.trial_hint,Take the boat out from the dock once she runs.
+river.route.dark,"A storm, or no lights"
+river.route.dark_hint,Old Tam reads the weather. Magda has an idea about the lights.
+river.brandt_terms.a_1,The river. So you want to be cargo.
+river.brandt_terms.a_2,"One boat, one night, and only for people my people would pull out of the water. That is the price."
+river.brandt_terms.a_c1,And if they would?
+river.brandt_terms.a_c2,They do not know me yet.
+river.brandt_terms.ready_1,"They would. I asked. Then you have a seat, and I have one more thing to say about it."
+river.brandt_terms.go_1,"Then work. Tam has lights that need lighting. Ruiz has lists. When they stop counting their fingers after you leave, come back."
+river.brandt_deal.a_1,He gets out of the chair. You have not seen him do that before.
+river.brandt_deal.a_2,"You owe me one. I choose now. Magda goes with the boat, and you steer it."
+river.brandt_deal.a_3,"Magda goes with the boat, and you steer it. The last one who steered for me is still down there."
+river.brandt_deal.a_c1,Why me?
+river.brandt_deal.a_c2,Then I steer.
+river.brandt_deal.why_1,"Because you came through my tunnel in the dark, and out at the right end."
+river.brandt_deal.why_c1,Then I steer.
+river.brandt_deal.shake_1,He spits in his hand and holds it out. You shake it.
+river.brandt_deal.shake_2,She gets seasick. Do not mention it. Get her out of here.
+river.kowal_engine.a_1,Toll says yes? Toll says yes to a boat without an engine. Good for Toll.
+river.kowal_engine.a_2,"The block is fine. The rest I sold, or ate. I need metal I can cut, something with a circuit that still thinks, and tape. A lot of tape."
+river.kowal_engine.a_c1,How much?
+river.kowal_engine.a_c2,I will find it.
+river.kowal_engine.much_1,"Six pieces of scrap. Two boards with their parts still on. Two rolls. Bring it as you find it, I am not going anywhere. That is the problem."
+river.kowal_parts.a_1,"Show me. What I can use I take, what I cannot I throw at you."
+river.kowal_fit.a_1,"That is all of it. She is in the boat, on two planks. You put the bolts in, my hands do not fit any more. The boat, at the dock."
+river.kowal_board.a_1,"She runs. Now we see if you do. Get in the boat, we go round the buoys in the backwater. Nobody shoots there."
+river.kowal_trial.a_1,"She is a little green, and holds on to a post."
+river.kowal_trial.a_2,"I have seen worse. He drowned, but I have seen worse."
+river.kowal_trial.a_3,"Forty litres and a bad night, and we go. Tam knows about the nights."
+river.kowal_trial.a_c1,And if there is no bad night?
+river.kowal_trial.a_c2,Then we wait for one.
+river.kowal_trial.timer_1,Then we make one. The boom and the lights hang on the same line. I have a timer from a school bell.
+river.kowal_trial.timer_c1,Give it to me.
+river.kowal_trial.timer_c2,Too risky.
+river.kowal_trial.give_1,"On the winch, up in the Buffer. Red on red. At dark it takes the whole line down, every evening until they find it. Then they send every boat they have, so do not thank me."
+river.kowal_timer.a_1,"The boom and the lights hang on the same line. I have a timer from a school bell. On the winch, up in the Buffer, red on red. No lights. But they will send every boat they have."
+river.kowal_timer.a_c1,Give it to me.
+river.kowal_timer.a_c2,Not now.
+river.kowal_timer.topic,Can we put the lights out?
+river.tam_weather.a_1,"The river? I lit it for forty years, so that nobody would run it at night. Now you ask me how."
+river.tam_weather.a_2,"In a storm the lights see rain and the boats hear waves. There is one every few days. The glass falls before it comes. Ask me, I look at it every morning."
+river.tam_weather.a_3,"It will throw you about, though. The river does not take sides."
+river.tam_glass.in_0_1,"Tonight. Listen to the ropes. If you are going, go."
+river.tam_glass.in_1_1,Tomorrow. My knee and the glass agree.
+river.tam_glass.in_2_1,Two days.
+river.tam_glass.in_3_1,Three days. Mend something.
+river.tam_glass.in_4_1,Four days. The glass is so high I could drink from it.
+river.tam_glass.topic,What does the glass say?
+river.ending.title,The river
+river.ending.storm,The storm lasted until morning. Nobody on either bank could say afterwards that they had seen a boat.
+river.ending.dark,For eleven minutes there was not one light on the Verlaine. The report blamed a school bell.
+river.ending.out,"Behind the boom the river is wide, and it smells of fields. Magda Kowal cut the engine there and let the boat go where it wanted."
+river.ending.magda,"She sold the boat for a train ticket. She has not been on water since, and says so to everybody."
+river.ending.brandt,Tobias Brandt wrote a line through a name in his small book. The next night he asked Tam what the glass said.
+river.brandt_terms.a_c3,I will think about it.

@@ -23,9 +23,22 @@ Whoever is wrecked washes up where they set off, hurt and an hour later. A trip 
 
 A companion with the skill `repair` makes the hull a quarter stronger.
 
+## The route
+
+`route.river` takes six steps. All its content is in `river.json` files: route, quests, conversations, ending and text.
+
+1. **Seat** (`quest.river.seat`): Brandt sells one to people the Ferrymen trust. He also calls in `main.owes_brandt`.
+2. **Engine** (`quest.river.engine`): parts for Magda, then the bolts at the dock.
+3. **Fuel:** four cans, packed at the board.
+4. **Trial** (`quest.river.trial`): four buoys in the backwater.
+5. **Darkness** (`quest.river.dark`, `quest.river.lights`): Tam tells when the next storm comes. Or Magda's timer goes on the boom winch in the Buffer, and it is dark every night from then on.
+6. **The run** (`quest.river.finale`): board after dark. It fails when the boat is lost or the night is over without cover, and can be tried again with everything still packed.
+
+Magda is aboard in every ending of this route. Companions come along to the pier and are saved.
+
 ## For stories
 
-- Conditions `river_cover` and `river_storm` (`in_days`, 0 for tonight), effect `river_start` (`course`: `night` or `trial`).
+- Conditions `river_cover`, `river_storm` (`in_days`, 0 for tonight) and `river_night` (`was`: `storm` or `dark`, for the endings), effect `river_start` (`course`: `night` or `trial`).
 
 ## Maps
 

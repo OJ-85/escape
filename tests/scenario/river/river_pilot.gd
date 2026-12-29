@@ -3,6 +3,34 @@ extends RefCounted
 ## Steers the boat with the same inputs as a person: along a list of places, with the engine
 ## that each stretch calls for.
 
+## South of the island, past the rocks, and through the gap in the boom.
+const SOUTH: Array[Vector3] = [
+	Vector3(30, 22, 0),
+	Vector3(44, 26, 0),
+	Vector3(64, 26, 0),
+	Vector3(80, 21, 0),
+	Vector3(97, 21, 0),
+	Vector3(124, 22, 0),
+	Vector3(146, 29, 0),
+	Vector3(168, 32.5, 0),
+	Vector3(190, 34, 0),
+	Vector3(206, 32.5, 0),
+	Vector3(212, 34.5, 0),
+	Vector3(222, 33.5, 0),
+	Vector3(238, 28, 0),
+	Vector3(262, 22, 0),
+	Vector3(290, 14, 0),
+	Vector3(318, 16, 0),
+	Vector3(334, 15.8, 0),
+	Vector3(346, 17, 1),
+	Vector3(380, 22, 1),
+]
+
+## Round the backwater.
+const BUOYS: Array[Vector3] = [
+	Vector3(24.5, 24.5, 1), Vector3(44.5, 14.5, 1), Vector3(64.5, 24.5, 1), Vector3(44.5, 34.5, 1)
+]
+
 var _tree: SceneTree = null
 var _run: RiverRun = null
 
