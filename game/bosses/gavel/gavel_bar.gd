@@ -4,7 +4,6 @@ extends VBoxContainer
 ## Gavel is open. Whoever keeps shooting at it in the air gets a hint.
 
 const WIDTH: float = 420.0
-const TOP: float = 40.0
 const VAIN_BLOWS: int = 6
 
 var _boss: Gavel = null
@@ -16,10 +15,7 @@ var _vain_blows: int = 0
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	set_anchors_preset(Control.PRESET_CENTER_TOP)
-	offset_left = -WIDTH / 2.0
-	offset_right = WIDTH / 2.0
-	offset_top = TOP
+	custom_minimum_size.x = WIDTH
 	_add_label("gavel.name")
 	_bar = ProgressBar.new()
 	_bar.max_value = 1.0

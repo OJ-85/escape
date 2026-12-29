@@ -1,9 +1,3 @@
-{
-  "entries": [
-    {
-      "id": "tutorial_hint",
-      "script": "res://game/tutorial/tutorial_hint.gd",
-      "order": 45
-    }
-  ]
-}
+{"entries": [
+  {"id": "tutorial_hint", "script": "res://game/tutorial/tutorial_hint.gd", "order": 29, "params": {"area": "bottom"}}
+]}

@@ -3,8 +3,6 @@ extends VBoxContainer
 ## Those who are out with the player, on the left edge: a name, what they are doing, and how
 ## they are. Whoever is at home is not shown, unless they need help.
 
-const MARGIN: float = 40.0
-const TOP: float = 190.0
 const BAR_SIZE: Vector2 = Vector2(150.0, 6.0)
 
 var _rows: Dictionary[StringName, Row] = {}
@@ -19,7 +17,6 @@ class Row:
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	position = Vector2(MARGIN, TOP)
 	add_theme_constant_override(&"separation", 6)
 
 

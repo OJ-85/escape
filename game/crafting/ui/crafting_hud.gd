@@ -2,7 +2,6 @@ class_name CraftingHud
 extends PanelContainer
 ## What the player's hands are making, above the hotbar. Shown only while there is work.
 
-const BOTTOM: int = 128
 const BAR: Vector2 = Vector2(240.0, 8.0)
 
 var _text: Label = UiKit.plain_label("", UiKit.CAPTION)
@@ -13,8 +12,6 @@ func _ready() -> void:
 	theme_type_variation = &"HudPanel"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
-	grow_horizontal = Control.GROW_DIRECTION_BOTH
-	grow_vertical = Control.GROW_DIRECTION_BEGIN
 	var rows: VBoxContainer = UiKit.column(6)
 	add_child(rows)
 	_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -25,9 +22,6 @@ func _ready() -> void:
 	_bar.add_theme_stylebox_override(&"fill", _style(&"accent"))
 	_bar.add_theme_stylebox_override(&"background", _style(&"line"))
 	rows.add_child(_bar)
-	set_anchors_and_offsets_preset(
-		Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE, BOTTOM
-	)
 
 
 func _process(_delta: float) -> void:

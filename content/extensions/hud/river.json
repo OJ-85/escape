@@ -1,9 +1,3 @@
-{
-  "entries": [
-    {
-      "id": "river_panel",
-      "script": "res://game/escape/river/river_panel.gd",
-      "order": 27
-    }
-  ]
-}
+{"entries": [
+  {"id": "river_panel", "script": "res://game/escape/river/river_panel.gd", "order": 27, "params": {"area": "left"}}
+]}

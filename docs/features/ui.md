@@ -23,7 +23,9 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 - **A screen:** extend `UiScreen`, fill `content` in `_build()`, set `screen_id`, and open it with `push`. Everything focusable works with a gamepad, a keyboard and a mouse. Check it with a scenario that sends real gamepad events, like `tests/scenario/ui/test_ui_menus.gd`.
 - **A pause tab:** use the `pause_tabs` slot. Give the page something that can take the focus.
 - **An entry of the main menu:** use the `main_menu` slot with a `UiScreen` and `params.title_key`. With `is_available()` it can stay hidden until there is something to show.
-- **A display widget:** use the `hud` slot. Free space: the status tag is bottom left, the hotbar bottom centre with subtitles above it, and notifications top right.
+- **A display widget:** use the `hud` slot, and name an `area` in the entry's `params`: `left` (clock, tasks, home), `centre` (a boss, a finale), `right` (notifications) or `bottom` (lines and hints). An area stacks its widgets by `order`, moves out of the way of the others and stays inside `UiSafeArea`, so a widget with an area must not set its own position. A widget without one places itself. If that is in a lower corner, add it to the group `UiHudShell.CORNER`, and the text at the bottom goes above it.
+- The display is hidden while the game is paused. `"in_menus": true` keeps a widget in view.
+- **Pictures:** the picture runner turns the clock off. A case about the display asks for it with `"clock": true`.
 - **A button prompt:** `UiPrompt.create(&"interact", &"my.text")`, or `UiGlyph.create(&"interact")` for the symbol alone. Both follow the device and the player's bindings.
 - **Notifications and subtitles:** emit `Events.ui.toast_requested` or `subtitle_requested`. The same notification again counts up.
 - **Colours:** `get_theme_color(&"accent", &"Palette")`. The palette has `text`, `muted`, `accent`, `danger`, `infection`, `steel`, `panel`, `line` and `backdrop`. Bone white (`infection`) is for the infection and red (`danger`) for damage, so do not use them for anything else.

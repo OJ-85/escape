@@ -1,6 +1,7 @@
 [
   {"id": "setting.interface.scale", "name_key": "ui.settings.scale", "category": "interface", "type": "range", "default": 1.0, "minimum": 0.8, "maximum": 1.4, "step": 0.1},
   {"id": "setting.interface.status_tag", "name_key": "ui.settings.status_tag", "category": "interface", "type": "choice", "default": "auto", "options": ["auto", "always", "never"]},
+  {"id": "setting.interface.clock", "name_key": "ui.settings.clock", "category": "interface", "type": "toggle", "default": true},
   {"id": "setting.interface.prompts", "name_key": "ui.settings.prompts", "category": "interface", "type": "toggle", "default": true},
   {"id": "setting.interface.glyphs", "name_key": "ui.settings.glyphs", "category": "interface", "type": "choice", "default": "auto", "options": ["auto", "xbox", "playstation", "nintendo"]},
   {"id": "setting.accessibility.subtitles", "name_key": "ui.settings.subtitles", "category": "accessibility", "type": "toggle", "default": true},

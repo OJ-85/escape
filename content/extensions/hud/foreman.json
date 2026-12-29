@@ -1,9 +1,3 @@
-{
-  "entries": [
-    {
-      "id": "foreman_bar",
-      "script": "res://game/bosses/foreman/foreman_bar.gd",
-      "order": 28
-    }
-  ]
-}
+{"entries": [
+  {"id": "foreman_bar", "script": "res://game/bosses/foreman/foreman_bar.gd", "order": 28, "params": {"area": "centre"}}
+]}
