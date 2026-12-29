@@ -124,7 +124,9 @@ func _pay(inventory: InventoryComponent, count: int) -> bool:
 
 ## Without wood they can only come down, or worn boards would lock the player in.
 func _wants_repair() -> bool:
-	return _has_wood and _health.health < _health.max_health * _tuning.number("barricade.repair_below")
+	return (
+		_has_wood and _health.health < _health.max_health * _tuning.number("barricade.repair_below")
+	)
 
 
 ## Hammering is heard.
