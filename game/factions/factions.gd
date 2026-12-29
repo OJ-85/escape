@@ -132,16 +132,21 @@ func _on_entity_damaged(entity: Node, info: DamageInfo) -> void:
 
 func _on_entity_died(entity: Node, info: DamageInfo) -> void:
 	var id: StringName = _harmed_faction(entity, info)
+	# Whoever bleeds to death dies without an attacker.
+	if info.source == null and _harmed.has(entity.get_instance_id()):
+		id = _faction_of(entity)
 	if id != &"":
 		change(id, _tuning.integer("harm.kill"))
 
 
 ## The faction of a person whom the player hurt, or empty.
 func _harmed_faction(entity: Node, info: DamageInfo) -> StringName:
-	if not entity.is_in_group(Groups.HUMAN) or not is_instance_valid(info.source):
+	if not is_instance_valid(info.source):
 		return &""
-	if not info.source.is_in_group(Groups.PLAYER):
-		return &""
+	return _faction_of(entity) if info.source.is_in_group(Groups.PLAYER) else &""
+
+
+func _faction_of(entity: Node) -> StringName:
 	for node: Node in entity.find_children("*", "Hurtbox", true, false):
 		return of_team((node as Hurtbox).team)
 	return &""

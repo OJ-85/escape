@@ -13,7 +13,7 @@ What the Holdouts, the Ferrymen, the Containment Authority and the Choir think o
 `Events.progress.reputation_changed` announces every change.
 
 - **Rivals:** a gain with one faction costs a share of it with its rivals. A loss pleases nobody.
-- **Harm:** anything in the group `human` whose hurtbox has a faction's team counts. An attack counts once an hour for each person, a killing always. Only the player's own hits count.
+- **Harm:** anyone whose hurtbox has a faction's team counts. An attack counts once an hour for each person, a killing always. Only the player's own hits count.
 - **Jobs and doors** open through the conditions `reputation` and `standing`, see [quests.md](quests.md).
 
 ## Tuning

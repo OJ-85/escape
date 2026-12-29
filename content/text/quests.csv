@@ -3,3 +3,56 @@ quests.toast.started,New: {quest}
 quests.toast.completed,Done: {quest}
 quests.toast.failed,Failed: {quest}
 quests.samples.pump.use,Start the pump
+quests.samples.talk.title,A word with Abel
+quests.samples.talk.summary,Mae wants to know whether Abel has slept.
+quests.samples.talk.abel,Talk to Abel
+quests.samples.collect.title,Tape
+quests.samples.collect.summary,There are rolls of tape lying around the yard. Mae hates waste.
+quests.samples.collect.tape,Pick up tape
+quests.samples.deliver.title,Tape for the bench
+quests.samples.deliver.summary,Abel's bench is held together by the tape he no longer has.
+quests.samples.deliver.abel,Bring Abel the tape
+quests.samples.reach.title,The loading dock
+quests.samples.reach.summary,Somebody should look at the dock behind the wall.
+quests.samples.reach.dock,Go to the loading dock
+quests.samples.interact.title,Water
+quests.samples.interact.summary,The pump in the yard has to be started by hand.
+quests.samples.interact.pump,Start the pump
+quests.samples.kill.title,The shed
+quests.samples.kill.summary,One of them got into the shed and nobody has gone in since.
+quests.samples.kill.husk,Kill the husk in the shed
+quests.samples.survive.title,One more night
+quests.samples.survive.summary,Mae asks you to stay until it is light.
+quests.samples.survive.dawn,Live to see the dawn
+quests.samples.craft.title,Something for the cuts
+quests.samples.craft.summary,Abel says you should be able to make a bandage by now.
+quests.samples.craft.bandage,Make a bandage
+quests.samples.use.title,A dose
+quests.samples.use.summary,You were scratched in the shed. Mae puts a syringe on the table and looks away.
+quests.samples.use.dose,Take the suppressant
+quests.samples.claim.title,A room of your own
+quests.samples.claim.summary,The gatehouse is empty. Nobody would mind.
+quests.samples.claim.room,Claim the gatehouse
+quests.samples.meet.title,Trust
+quests.samples.meet.summary,Mae does not trust people who are only passing through.
+quests.samples.meet.trust,Be trusted by the Holdouts
+quests.samples.meet.abel,Ask Abel to put in a word
+quests.optional,{objective} (optional)
+quests.setting.tracker,Quest reminder
+quests.setting.tracker.auto,When it changes
+quests.setting.tracker.always,Always
+quests.setting.tracker.never,Never
+quests.state.completed,Done.
+quests.state.failed,It came to nothing.
+quests.journal.title,Journal
+quests.journal.running,To do
+quests.journal.over,Over
+quests.journal.notes,Notes
+quests.journal.factions,Who thinks what of me
+quests.journal.radio,Heard on the radio
+quests.journal.day,Day {day}
+quests.journal.hours_left,{hours} hours left
+quests.journal.track,Select to follow this
+quests.journal.tracked,Following this
+quests.sandbox.bench,Make a bandage
+quests.sandbox.gatehouse,Claim the gatehouse
