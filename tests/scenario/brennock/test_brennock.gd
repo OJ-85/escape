@@ -3,8 +3,9 @@ extends ScenarioTest
 ## building, claims its homes and meets the people of the bus terminal.
 
 const PLACE: String = "location.brennock.%s"
-## Runs to cross on foot and by roof. More seeds are checked without walking, in the unit tests.
-const SEEDS: Array[int] = [1, 2, 3]
+## Set by tools/brennock/nightly.sh: the seeds to cross, as "2 3". One crossing takes too long to
+## walk several in every check. The unit tests look at 200 seeds without walking.
+const SEEDS: String = "BRENNOCK_SEEDS"
 const LEG_CELLS: int = 15
 const START: String = "bridgehead"
 const CROSSING: String = "freight_tunnel"
@@ -18,6 +19,13 @@ func _open(run_seed: int = 1) -> void:
 	await wait_physics_frames(3)
 	# These tests are about the map. Fights have tests of their own.
 	HealthComponent.of(sandbox.player).invulnerable = true
+
+
+func _seeds(usual: Array[int]) -> Array[int]:
+	var wanted: Array[int] = []
+	for word: String in OS.get_environment(SEEDS).split(" ", false):
+		wanted.append(word.to_int())
+	return usual if wanted.is_empty() else wanted
 
 
 func _plan() -> RegionPlan:
@@ -59,7 +67,7 @@ func _climb(marker: MapMarker) -> bool:
 
 
 func test_the_player_walks_from_the_bridge_to_the_tunnel() -> void:
-	for run_seed: int in SEEDS:
+	for run_seed: int in _seeds([1]):
 		await _open(run_seed)
 		var goal: Vector2i = _plan().crossing_cell(&"crossing.brennock_stacks")
 		var way: Array[Vector2i] = _way_to(goal)
@@ -98,7 +106,7 @@ func _way_to(goal: Vector2i) -> Array[Vector2i]:
 
 
 func test_the_bot_crosses_the_city_by_roof_only() -> void:
-	for run_seed: int in SEEDS:
+	for run_seed: int in _seeds([1]):
 		await _open(run_seed)
 		var up: MapMarker = _way_up(START)
 		await _put_player(up.global_position())
@@ -117,7 +125,7 @@ func test_the_bot_crosses_the_city_by_roof_only() -> void:
 
 ## Plans the ways in more layouts than the bot has time to run through.
 func test_every_roof_is_joined_to_the_first_one() -> void:
-	for run_seed: int in range(10, 18):
+	for run_seed: int in _seeds([10, 11, 12]):
 		await _open(run_seed)
 		var locations: Array[MapLocation] = []
 		locations.assign(get_tree().get_nodes_in_group(MapLocation.GROUP))

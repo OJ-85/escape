@@ -1,0 +1,84 @@
+// The laundry under the Hotel Calder. Rows of machines, a wine cellar, and the boiler room where the heart hangs.
+@location location.brennock.den_hotel
+@name dens.brennock.hotel
+@size 41 24
+@tags den
+
+@legend
+X tile asset=tile.world.wall_block physics=solid
+s link to=below kind=stairs
+u link to=street kind=stairs
+g den_growth
+h den_heart
+t prop asset=sprite.world.den_threads
+w prop asset=sprite.world.den_threads_thin
+C prop asset=sprite.world.den_cocoon physics=low angle=20
+H spawn enemy=enemy.husk state=dormant
+f tile asset=tile.world.floor_lino
+b breaker circuit=service
+d breaker circuit=laundry
+l den_lamp circuit=service radius_m=6
+m den_lamp circuit=laundry radius_m=6
+M prop asset=sprite.world.washing_machine physics=low
+K prop asset=sprite.world.shelf physics=low
+T prop asset=sprite.world.table physics=low
+o prop asset=sprite.world.locker_row physics=low
+p prop asset=sprite.world.puddle
+B prop asset=sprite.world.generator physics=low
+L spawn enemy=enemy.lurker state=dormant
+S spawn enemy=enemy.sprinter state=dormant
+c container kind=crate loot=loot.common.kitchen
+k container kind=locker loot=loot.common.bedroom
+r container kind=crate loot=loot.brennock.den
+
+@level below
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Xu.....XXffoffoffofffXX................gX
+X......XXffffffffffffXX..K...K...K...K..X
+X..l.b.XXffffffffHfkfXX.................X
+X......XXffHfffffffffXX.c..H.......H..c.X
+X......XXffffffffffffXX.................X
+XXX+XXXXXXXXXX+XXXXXXXXXXXXXXXX+XXXXXXXXX
+X...............H....................H..X
+X.........l...........l...H........l....X
+X.......................................X
+XXX+XXXXXXXXXXXXXXXX+XXXXXXXXXXXXXXXXXXXX
+X......XXfffHfffffffffffHffXX..........rX
+X....c.XXffffffffffffffffffXX..B...B....X
+X.K....XXffMMfMMfMMffMMfMMfXX.........S.X
+X......XXffffmfffffHpffffffXX...........X
+X....L.XXffffffffffffffffffXX.S..w......X
+X.K....XXdfMMfMMfMMffMMfMMfXX.....h.....X
+X......XXffffffffffffffffffXX......t..C.X
+X......+.ffffffpffffffmffffXX...m.......X
+X......XXffffTfffTfffffffff+............X
+X..w...XXffffffffffffffffffXX.......H...X
+Xg.....XXffffffffffffffffffXX..........gX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,sE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

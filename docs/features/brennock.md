@@ -25,9 +25,18 @@ The way from port to port on a roof may need a jump of at most 4 cells, with a l
 
 - **Story markers:** `brennock.terminal.hall`, `brennock.terminal.radio`, `brennock.loft.radio`, `brennock.print.radio`, `brennock.crash.recorder` (on the roof), `brennock.tunnel.switch` and `brennock.mast.top` (on the roof).
 - **People:** Osei, Sayre and Tran of the main story, and four of the region's own in `content/npcs/brennock.json`, all in the bus terminal.
-- **Den shells:** the hotel, the subway and the hospital have one `den` marker each.
 - **Crossings:** `crossing.millrace_brennock` in the west and `crossing.brennock_stacks` in the east.
 - **People who attack:** scavengers hold `boxing_gym`.
+
+## Dens
+
+| Den | Below | What makes it different |
+| --- | --- | --- |
+| `den.brennock.hotel` | the laundry | narrow rows of machines, and sprinters asleep by the heart |
+| `den.brennock.subway` | the platforms | a train across the straight way, a bloater beside the detour |
+| `den.brennock.hospital` | the morgue | a brute asleep in the middle, and the foulest air |
+
+Each can be cleared without a sound. `test_brennock_dens.gd` does it. Sandboxes: `brennock/hotel`, `brennock/subway`, `brennock/hospital`. More in [dens.md](dens.md).
 
 ## Loot
 
@@ -35,10 +44,10 @@ Ordinary containers use the `loot.common` tables. `content/loot/brennock/` holds
 
 ## Add a place
 
-As in [millrace.md](millrace.md), with one more rule: give it at least two roof ports, each two cells wide, on different sides. `make scenario FEATURE=brennock` crosses the city on foot and by roof with three seeds, and plans the roofs of eight more.
+As in [millrace.md](millrace.md), with one more rule: give it at least two roof ports, each two cells wide, on different sides. `make scenario FEATURE=brennock` crosses the city on foot and by roof, and plans the roofs of three more seeds. `tools/brennock/nightly.sh` does the same with ten seeds.
 
 ## Known gaps
 
 - `weak_roof`, `car_alarm`, `roost`, `roost_nest` and `roost_light` are on the maps, but nothing answers to them yet.
-- The dens cannot be entered yet, and the people of the region have nothing to say.
+- The people of the region have nothing to say yet.
 - All numbers are first guesses that nobody has played.

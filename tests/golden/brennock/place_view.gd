@@ -1,16 +1,16 @@
 extends Node
-## Looks down on one place of Brennock. `params` may give the "place", the "level", the "hour",
+## Looks down on one place of Brennock. `params` give the "place" or "den", the "level", the "hour",
 ## the "zoom" and "at": the cell in the middle of the picture. Left out, the place fills it.
 
 const SANDBOX: PackedScene = preload("res://game/core/sandbox/sandbox.tscn")
-const FOLDER: String = "res://content/locations/brennock/%s.tscn"
+const PLACES: String = "res://content/locations/brennock/%s.tscn"
+const DENS: String = "res://content/dens/brennock/%s.tscn"
 
 
 func golden_setup(params: Dictionary) -> void:
 	var sandbox: Sandbox = SANDBOX.instantiate()
-	var map: MapLocation = (
-		(load(FOLDER % params["place"]) as PackedScene).instantiate() as MapLocation
-	)
+	var path: String = DENS % params["den"] if params.has("den") else PLACES % params["place"]
+	var map: MapLocation = (load(path) as PackedScene).instantiate() as MapLocation
 	sandbox.add_child(map)
 	sandbox.start_hour = params.get("hour", 12.0)
 	sandbox.spawn_player = false
