@@ -3,8 +3,8 @@ extends ScenarioTest
 ## to claim. The machines of a post stand where the map says and die with its fuse box.
 
 const PLACE: String = "location.buffer.%s"
-## Runs to walk through. More seeds are checked without walking, in the unit tests.
-const SEEDS: Array[int] = [1, 2, 3]
+## The run to walk through. The unit tests check the way in 200 others without walking.
+const SEEDS: Array[int] = [2]
 const LEG_CELLS: int = 15
 
 

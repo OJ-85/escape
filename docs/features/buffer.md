@@ -44,7 +44,7 @@ The files are `content/quests/buffer/jobs.json`, `content/dialogue/buffer/` and 
 
 ## Checks
 
-`make unit FEATURE=buffer` deals 200 seeds. `make scenario FEATURE=buffer` walks from the start to the checkpoint in three of them, claims both hideouts, cuts a post's power and waits in Wren's room. A bot also takes and finishes all ten jobs.
+`make unit FEATURE=buffer` deals 200 seeds. `make scenario FEATURE=buffer` walks from the start to the checkpoint in one of them, claims both hideouts, cuts a post's power and waits in Wren's room. A bot also takes and finishes all ten jobs.
 
 The sandbox `buffer/region` opens the region without the menus.
 
