@@ -11,6 +11,7 @@ const LIKE_INFECTION: Array[StringName] = [&"sense_m", &"night_vision", &"viral_
 ## Return more effects as a dictionary, by the names of perks. Call `refresh` after a change.
 var extra_sources: Array[Callable] = []
 
+## Null in worlds where nobody learns, such as the sandboxes of other features.
 var _system: ProgressionSystem = null
 var _noise: float = 1.0
 var _hurt_left: float = 0.0
@@ -34,7 +35,7 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	_system = ProgressionSystem.current(get_tree())
-	if _system == null or _player == null:
+	if _player == null:
 		set_physics_process(false)
 		return
 	_player.modifiers.stamina_cost.append(effect.bind(&"stamina_cost"))
@@ -46,7 +47,8 @@ func _ready() -> void:
 	add_child(SkillBlows.new(self))
 	Events.combat.entity_died.connect(_on_died)
 	Events.items.used.connect(_on_used)
-	_system.perks_changed.connect(refresh)
+	if _system != null:
+		_system.perks_changed.connect(refresh)
 	refresh()
 
 
@@ -64,6 +66,8 @@ func effect(id: StringName) -> float:
 	for extra: Callable in extra_sources:
 		sources.append(extra.call() as Dictionary)
 	var added: float = PerkDef.combined(sources, id)
+	if _system == null:
+		return added
 	var learned: float = _system.effect(id)
 	return learned * added if id in PerkDef.FACTORS else learned + added
 
@@ -129,7 +133,8 @@ func _take_hit(info: DamageInfo) -> void:
 ## The infection itself cannot be cheated.
 func _can_cheat_death(info: DamageInfo) -> bool:
 	return (
-		info.type != ViralBody.LOST_TYPE
+		_system != null
+		and info.type != ViralBody.LOST_TYPE
 		and effect(&"cheat_death") > 0.0
 		and _system.cheated_on_day != GameClock.day()
 	)

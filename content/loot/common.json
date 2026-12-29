@@ -3,19 +3,24 @@
     {"item": "item.canned_food", "chance": 0.6, "min": 1, "max": 2},
     {"item": "item.water_bottle", "chance": 0.5, "min": 1, "max": 2},
     {"item": "item.bottle", "chance": 0.4, "min": 1, "max": 2},
-    {"item": "item.kitchen_knife", "tier": "uncommon", "chance": 0.2, "condition": [0.3, 0.9]},
+    {"item": "item.kitchen_knife", "tier": "uncommon", "chance": 0.24, "condition": [0.3, 0.9], "or": ["item.frying_pan"]},
     {"item": "item.energy_drink", "chance": 0.15},
     {"item": "item.chemicals", "chance": 0.2},
-    {"item": "item.tainted_rations", "chance": 0.12, "min": 1, "max": 2}
+    {"item": "item.tainted_rations", "chance": 0.12, "min": 1, "max": 2},
+    {"item": "item.meat_cleaver", "tier": "rare", "chance": 0.04, "condition": [0.3, 0.8]},
+    {"item": "item.moonshine", "tier": "uncommon", "chance": 0.06}
   ]},
   {"id": "loot.common.bedroom", "rolls": [
     {"item": "item.cloth", "chance": 0.6, "min": 1, "max": 3},
     {"item": "item.bandage", "chance": 0.3},
     {"item": "item.battery", "tier": "uncommon", "chance": 0.2},
     {"item": "item.painkillers", "tier": "uncommon", "chance": 0.15},
-    {"item": "item.baseball_bat", "tier": "uncommon", "chance": 0.08, "condition": [0.3, 0.8]},
+    {"item": "item.baseball_bat", "tier": "uncommon", "chance": 0.12, "condition": [0.3, 0.8], "or": ["item.hockey_stick", "item.table_leg"]},
     {"item": "item.padded_jacket", "tier": "rare", "chance": 0.05},
-    {"item": "item.pistol", "tier": "rare", "chance": 0.02, "condition": [0.3, 0.8], "loaded": [0, 4]}
+    {"item": "item.pistol", "tier": "rare", "chance": 0.02, "condition": [0.3, 0.8], "loaded": [0, 4]},
+    {"item": "item.sabre", "tier": "rare", "chance": 0.01, "condition": [0.4, 0.9]},
+    {"item": "item.caffeine_pills", "tier": "uncommon", "chance": 0.08},
+    {"item": "item.binoculars", "tier": "rare", "chance": 0.03}
   ]},
   {"id": "loot.common.bathroom", "rolls": [
     {"item": "item.bandage", "chance": 0.4, "min": 1, "max": 2},
@@ -23,7 +28,8 @@
     {"item": "item.cloth", "chance": 0.4, "min": 1, "max": 2},
     {"item": "item.chemicals", "chance": 0.3},
     {"item": "item.blades", "chance": 0.3, "min": 1, "max": 2},
-    {"item": "item.suppressant", "tier": "rare", "chance": 0.03}
+    {"item": "item.suppressant", "tier": "rare", "chance": 0.03},
+    {"item": "item.caffeine_pills", "or": ["item.clotting_powder"], "chance": 0.1}
   ]},
   {"id": "loot.common.trash", "rolls": [
     {"item": "item.bottle", "chance": 0.5, "min": 1, "max": 2},
@@ -32,18 +38,21 @@
     {"item": "item.wood", "chance": 0.25, "min": 1, "max": 2},
     {"item": "item.tape", "chance": 0.1},
     {"item": "item.canned_food", "chance": 0.1},
-    {"item": "item.tainted_rations", "chance": 0.15}
+    {"item": "item.tainted_rations", "chance": 0.15},
+    {"item": "item.table_leg", "or": ["item.frying_pan"], "tier": "uncommon", "chance": 0.05, "condition": [0.2, 0.6]}
   ]},
   {"id": "loot.common.garage", "rolls": [
     {"item": "item.scrap", "chance": 0.7, "min": 2, "max": 5},
     {"item": "item.wood", "chance": 0.4, "min": 1, "max": 3},
     {"item": "item.tape", "chance": 0.35, "min": 1, "max": 2},
     {"item": "item.fuel", "tier": "uncommon", "chance": 0.25},
-    {"item": "item.claw_hammer", "tier": "uncommon", "chance": 0.2, "condition": [0.3, 0.9]},
-    {"item": "item.pipe_wrench", "tier": "uncommon", "chance": 0.2, "condition": [0.3, 0.9]},
+    {"item": "item.claw_hammer", "tier": "uncommon", "chance": 0.24, "condition": [0.3, 0.9], "or": ["item.screwdriver", "item.hatchet"]},
+    {"item": "item.pipe_wrench", "tier": "uncommon", "chance": 0.2, "condition": [0.3, 0.9], "or": ["item.crowbar"]},
     {"item": "item.lockpick", "tier": "uncommon", "chance": 0.15, "min": 1, "max": 2},
-    {"item": "item.torch", "tier": "uncommon", "chance": 0.1},
-    {"item": "item.pipe_bomb", "tier": "rare", "chance": 0.02}
+    {"item": "item.torch", "tier": "uncommon", "chance": 0.14, "or": ["item.headlamp"]},
+    {"item": "item.pipe_bomb", "tier": "rare", "chance": 0.02},
+    {"item": "item.weighted_head", "or": ["item.grip_tape", "item.barbed_wire"], "tier": "uncommon", "chance": 0.09},
+    {"item": "item.nail_bat", "or": ["item.pitchfork"], "tier": "uncommon", "chance": 0.06, "condition": [0.3, 0.8]}
   ]},
   {"id": "loot.common.car", "rolls": [
     {"item": "item.scrap", "chance": 0.4, "min": 1, "max": 3},
@@ -51,7 +60,9 @@
     {"item": "item.battery", "tier": "uncommon", "chance": 0.25},
     {"item": "item.bandage", "chance": 0.25},
     {"item": "item.flares", "tier": "uncommon", "chance": 0.08, "min": 1, "max": 2},
-    {"item": "item.flare_gun", "tier": "rare", "chance": 0.03, "condition": [0.5, 1.0], "loaded": [0, 1]}
+    {"item": "item.flare_gun", "tier": "rare", "chance": 0.03, "condition": [0.5, 1.0], "loaded": [0, 1]},
+    {"item": "item.crowbar", "or": ["item.screwdriver", "item.hatchet"], "tier": "uncommon", "chance": 0.08, "condition": [0.3, 0.8]},
+    {"item": "item.multitool", "or": ["item.headlamp"], "tier": "rare", "chance": 0.04}
   ]},
   {"id": "loot.common.shop", "rolls": [
     {"item": "item.canned_food", "chance": 0.6, "min": 1, "max": 3},
@@ -59,31 +70,35 @@
     {"item": "item.energy_drink", "chance": 0.4, "min": 1, "max": 2},
     {"item": "item.battery", "tier": "uncommon", "chance": 0.25, "min": 1, "max": 2},
     {"item": "item.firecrackers", "tier": "uncommon", "chance": 0.12, "min": 1, "max": 2},
-    {"item": "item.bandage", "chance": 0.3}
+    {"item": "item.bandage", "chance": 0.3},
+    {"item": "item.jerky", "or": ["item.moonshine"], "chance": 0.25},
+    {"item": "item.caffeine_pills", "chance": 0.15}
   ]},
   {"id": "loot.common.hardware", "rolls": [
     {"item": "item.scrap", "chance": 0.6, "min": 2, "max": 6},
     {"item": "item.wood", "chance": 0.5, "min": 2, "max": 5},
     {"item": "item.tape", "chance": 0.5, "min": 1, "max": 3},
     {"item": "item.blades", "chance": 0.3, "min": 1, "max": 3},
-    {"item": "item.claw_hammer", "tier": "uncommon", "chance": 0.2, "condition": [0.7, 1.0]},
+    {"item": "item.claw_hammer", "tier": "uncommon", "chance": 0.28, "condition": [0.7, 1.0], "or": ["item.screwdriver", "item.hatchet", "item.crowbar"]},
     {"item": "item.lockpick", "tier": "uncommon", "chance": 0.2, "min": 1, "max": 3},
-    {"item": "item.fire_axe", "tier": "rare", "chance": 0.06, "condition": [0.5, 1.0]},
-    {"item": "item.serrated_edge", "tier": "rare", "chance": 0.06},
+    {"item": "item.fire_axe", "tier": "rare", "chance": 0.1, "condition": [0.5, 1.0], "or": ["item.sledgehammer", "item.machete"]},
+    {"item": "item.serrated_edge", "tier": "rare", "chance": 0.12, "or": ["item.weighted_head", "item.reinforced_core", "item.barbed_wire"]},
     {"item": "item.burn_wrap", "tier": "rare", "chance": 0.04},
     {"item": "item.trap_spikes", "tier": "uncommon", "chance": 0.08},
-    {"item": "item.respirator_filter", "tier": "uncommon", "chance": 0.12}
+    {"item": "item.respirator_filter", "tier": "uncommon", "chance": 0.12},
+    {"item": "item.blueprint_heavy_tools", "or": ["item.blueprint_bladesmith"], "tier": "rare", "chance": 0.06}
   ]},
   {"id": "loot.common.electronics", "rolls": [
     {"item": "item.electronics", "chance": 0.6, "min": 1, "max": 3},
     {"item": "item.battery", "chance": 0.5, "min": 1, "max": 2},
     {"item": "item.tape", "chance": 0.3, "min": 1, "max": 2},
-    {"item": "item.torch", "tier": "uncommon", "chance": 0.15},
+    {"item": "item.torch", "tier": "uncommon", "chance": 0.2, "or": ["item.headlamp"]},
     {"item": "item.shock_coil", "tier": "rare", "chance": 0.06},
-    {"item": "item.uv_strip", "tier": "rare", "chance": 0.04},
+    {"item": "item.uv_strip", "tier": "rare", "chance": 0.07, "or": ["item.laser_sight"]},
     {"item": "item.trap_shock", "tier": "rare", "chance": 0.05},
     {"item": "item.uv_lamp", "tier": "rare", "chance": 0.05},
-    {"item": "item.blueprint_electrics", "tier": "rare", "chance": 0.08}
+    {"item": "item.blueprint_electrics", "tier": "rare", "chance": 0.08},
+    {"item": "item.uv_torch", "or": ["item.night_goggles"], "tier": "rare", "chance": 0.03}
   ]},
   {"id": "loot.common.office", "rolls": [
     {"item": "item.tape", "chance": 0.3, "min": 1, "max": 2},
@@ -91,7 +106,8 @@
     {"item": "item.battery", "chance": 0.2},
     {"item": "item.energy_drink", "chance": 0.2},
     {"item": "item.painkillers", "chance": 0.15},
-    {"item": "item.lockpick", "tier": "uncommon", "chance": 0.1}
+    {"item": "item.lockpick", "tier": "uncommon", "chance": 0.1},
+    {"item": "item.multitool", "tier": "rare", "chance": 0.04}
   ]},
   {"id": "loot.common.pharmacy", "rolls": [
     {"item": "item.bandage", "chance": 0.6, "min": 1, "max": 3},
@@ -101,19 +117,25 @@
     {"item": "item.chemicals", "chance": 0.4, "min": 1, "max": 3},
     {"item": "item.suppressant", "tier": "rare", "chance": 0.12},
     {"item": "item.blueprint_suppressant", "tier": "rare", "chance": 0.05},
-    {"item": "item.respirator_filter", "tier": "uncommon", "chance": 0.12}
+    {"item": "item.respirator_filter", "tier": "uncommon", "chance": 0.12},
+    {"item": "item.clotting_powder", "or": ["item.caffeine_pills"], "tier": "uncommon", "chance": 0.3},
+    {"item": "item.prophylactic", "or": ["item.adrenaline_shot", "item.bloom_extract"], "tier": "rare", "chance": 0.14},
+    {"item": "item.trauma_kit", "tier": "rare", "chance": 0.05},
+    {"item": "item.blueprint_field_medicine", "tier": "rare", "chance": 0.05}
   ]},
   {"id": "loot.common.police", "rolls": [
     {"item": "item.pistol_rounds", "tier": "uncommon", "chance": 0.6, "min": 3, "max": 10},
     {"item": "item.pistol", "tier": "rare", "chance": 0.2, "condition": [0.6, 1.0], "loaded": [0, 8]},
     {"item": "item.shells", "tier": "uncommon", "chance": 0.3, "min": 1, "max": 4},
     {"item": "item.shotgun", "tier": "rare", "chance": 0.08, "condition": [0.6, 1.0], "loaded": [0, 4]},
-    {"item": "item.padded_jacket", "tier": "uncommon", "chance": 0.15},
-    {"item": "item.respirator", "tier": "rare", "chance": 0.1},
+    {"item": "item.padded_jacket", "tier": "uncommon", "chance": 0.24, "or": ["item.kevlar_vest", "item.riot_helmet", "item.handler_jacket"]},
+    {"item": "item.respirator", "tier": "rare", "chance": 0.15, "or": ["item.night_goggles"]},
     {"item": "item.uv_flare", "tier": "rare", "chance": 0.12},
     {"item": "item.first_aid_kit", "tier": "uncommon", "chance": 0.15},
-    {"item": "item.blueprint_reloading", "tier": "rare", "chance": 0.08},
-    {"item": "item.respirator_filter", "tier": "uncommon", "chance": 0.15, "min": 1, "max": 2}
+    {"item": "item.blueprint_reloading", "tier": "rare", "chance": 0.18, "or": ["item.blueprint_gunsmith", "item.blueprint_armour"]},
+    {"item": "item.respirator_filter", "tier": "uncommon", "chance": 0.15, "min": 1, "max": 2},
+    {"item": "item.suppressor", "or": ["item.laser_sight", "item.extended_magazine"], "tier": "rare", "chance": 0.1},
+    {"item": "item.combat_knife", "or": ["item.halligan_bar"], "tier": "rare", "chance": 0.07, "condition": [0.5, 1.0]}
   ]},
   {"id": "loot.common.hunting", "rolls": [
     {"item": "item.rifle_rounds", "tier": "uncommon", "chance": 0.35, "min": 1, "max": 4},
@@ -122,9 +144,11 @@
     {"item": "item.rifle", "tier": "rare", "chance": 0.05, "condition": [0.4, 0.9], "loaded": [0, 3]},
     {"item": "item.shotgun", "tier": "rare", "chance": 0.07, "condition": [0.4, 0.9], "loaded": [0, 2]},
     {"item": "item.crossbow", "tier": "rare", "chance": 0.1, "condition": [0.4, 0.9]},
-    {"item": "item.canned_food", "chance": 0.3},
+    {"item": "item.canned_food", "chance": 0.4, "or": ["item.jerky"]},
     {"item": "item.trap_jaws", "tier": "uncommon", "chance": 0.12},
-    {"item": "item.blueprint_crossbow", "tier": "rare", "chance": 0.08}
+    {"item": "item.blueprint_crossbow", "tier": "rare", "chance": 0.12, "or": ["item.blueprint_bladesmith"]},
+    {"item": "item.hunting_knife", "or": ["item.boar_spear"], "tier": "uncommon", "chance": 0.14, "condition": [0.4, 0.9]},
+    {"item": "item.ghillie_cloak", "or": ["item.binoculars"], "tier": "rare", "chance": 0.09}
   ]},
   {"id": "loot.common.workshop", "rolls": [
     {"item": "item.chemicals", "chance": 0.5, "min": 1, "max": 3},
@@ -134,7 +158,10 @@
     {"item": "item.pipe_bomb", "tier": "rare", "chance": 0.08},
     {"item": "item.respirator", "tier": "rare", "chance": 0.08},
     {"item": "item.trap_fire", "tier": "rare", "chance": 0.06},
-    {"item": "item.blueprint_explosives", "tier": "rare", "chance": 0.06}
+    {"item": "item.blueprint_explosives", "tier": "rare", "chance": 0.06},
+    {"item": "item.sledgehammer", "or": ["item.machete", "item.saw_axe", "item.rebar_maul", "item.sign_glaive"], "tier": "rare", "chance": 0.06, "condition": [0.3, 0.8]},
+    {"item": "item.caustic_edge", "or": ["item.reinforced_core"], "tier": "rare", "chance": 0.05},
+    {"item": "item.lock_gun", "tier": "rare", "chance": 0.04}
   ]},
   {"id": "loot.common.night_growth", "rolls": [
     {"item": "item.bloom", "tier": "night", "chance": 0.7, "min": 1, "max": 2},
@@ -146,6 +173,7 @@
     {"item": "item.bloom", "tier": "night", "chance": 0.25},
     {"item": "item.suppressant", "tier": "night", "chance": 0.2},
     {"item": "item.uv_flare", "tier": "night", "chance": 0.25},
-    {"item": "item.pistol_rounds", "tier": "night", "chance": 0.3, "min": 2, "max": 6}
+    {"item": "item.pistol_rounds", "tier": "night", "chance": 0.3, "min": 2, "max": 6},
+    {"item": "item.bloom_extract", "or": ["item.prophylactic"], "tier": "night", "chance": 0.15}
   ]}
 ]

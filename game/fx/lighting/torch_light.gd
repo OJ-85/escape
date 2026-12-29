@@ -4,6 +4,9 @@ extends WorldLight
 
 signal switched(is_on: bool)
 
+## The warm light of an ordinary torch.
+const COLOUR: Color = Color(1.0, 0.95, 0.84)
+
 ## Whatever owns the torch as an item can take it away.
 var available: bool = true:
 	set(value):
@@ -30,7 +33,7 @@ func _ready() -> void:
 	carrier_exposure = tuning.number("torch.carrier_exposure")
 	carrier = Components.entity_of(self)
 	position.x = Units.m(tuning.number("torch.offset_m"))
-	color = Color(1.0, 0.95, 0.84)
+	color = COLOUR
 	enabled = false
 	super()
 	_add_glow(tuning)
@@ -47,6 +50,11 @@ func switch(on: bool) -> void:
 	enabled = on
 	_glow.enabled = on
 	switched.emit(on)
+
+
+func set_colour(colour: Color) -> void:
+	color = colour
+	_glow.color = colour
 
 
 ## Light that spills back on the carrier. Only for the picture: `carrier_exposure` is its

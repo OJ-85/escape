@@ -162,3 +162,53 @@ arsenal.mutation.pale_carapace.desc,Plates harden under your skin and give you b
 arsenal.mutation.rending_hands.name,Rending hands
 arsenal.mutation.rending_hands.desc,Your grip could crush stone. Your blows deal another 30% more damage.
 arsenal.toast.not_today,Not today.
+arsenal.riot_helmet.name,Riot helmet
+arsenal.riot_helmet.desc,"The visor is scratched, so you see less far. 10% less damage, and it takes more to throw you off balance."
+arsenal.night_goggles.name,Night goggles
+arsenal.night_goggles.desc,"Army issue. The dark turns green and readable, and the edges of the world are cut off."
+arsenal.kevlar_vest.name,Kevlar vest
+arsenal.kevlar_vest.desc,25% less damage. Everything you do in it costs 12% more stamina.
+arsenal.ghillie_cloak.name,Ghillie cloak
+arsenal.ghillie_cloak.desc,Strips of sacking and pine. You are noticed 25% less easily and heard 10% less far.
+arsenal.handler_jacket.name,Dog handler's jacket
+arsenal.handler_jacket.desc,"Made for teeth. 10% less damage, and what bites you infects you 40% less."
+arsenal.binoculars.name,Binoculars
+arsenal.binoculars.desc,You see 20% further by day while they hang around your neck.
+arsenal.lock_gun.name,Lock gun
+arsenal.lock_gun.desc,"A locksmith's tool. Pins are easier to catch, and a lockpick survives twice as many slips."
+arsenal.multitool.name,Multitool
+arsenal.multitool.desc,"For the small repairs on the way. Your weapons wear 20% less, and you search 15% faster."
+arsenal.headlamp.name,Headlamp
+arsenal.headlamp.desc,"A wider light that does not shine back in your face, so you are harder to see behind it."
+arsenal.uv_torch.name,Ultraviolet torch
+arsenal.uv_torch.desc,A narrow violet beam that burns the Pale and drives them off. The battery lasts 12 seconds and fills up while it is off.
+arsenal.adrenaline_shot.name,Adrenaline shot
+arsenal.adrenaline_shot.desc,"Full stamina at once. For 20 seconds you are faster, tougher and hardly tire."
+arsenal.clotting_powder.name,Clotting powder
+arsenal.clotting_powder.desc,"Stops bleeding. For three minutes, new blows hardly open wounds."
+arsenal.bloom_extract.name,Bloom extract
+arsenal.bloom_extract.desc,For a minute you feel every infected near you and see in the dark. The bloom takes its share: 6 points of Viral Load.
+arsenal.prophylactic.name,Prophylactic
+arsenal.prophylactic.desc,"For three minutes, bites and den air raise your Viral Load 60% less."
+arsenal.caffeine_pills.name,Caffeine pills
+arsenal.caffeine_pills.desc,Stamina returns 40% faster for two minutes.
+arsenal.jerky.name,Jerky
+arsenal.jerky.desc,"Salt, smoke and patience. It keeps for years."
+arsenal.moonshine.name,Moonshine
+arsenal.moonshine.desc,"For a minute everything hurts 15% less, and your aim takes longer to settle."
+arsenal.trauma_kit.name,Trauma kit
+arsenal.trauma_kit.desc,"Everything an ambulance would do for you. Heals you fully, stops bleeding and sets broken bones."
+arsenal.blueprint_bladesmith.name,Bladesmith's notebook
+arsenal.blueprint_bladesmith.desc,"Edges, tempers and handles, drawn by somebody who made knives for a living."
+arsenal.blueprint_heavy_tools.name,Foreman's sketchbook
+arsenal.blueprint_heavy_tools.desc,Things a wrecking crew built when the hire shop was closed.
+arsenal.blueprint_gunsmith.name,Gunsmith's catalogue
+arsenal.blueprint_gunsmith.desc,"Parts for guns, with measurements in the margins."
+arsenal.blueprint_field_medicine.name,Field medic's manual
+arsenal.blueprint_field_medicine.desc,"Issued to the Guard. The pages on infection are new, and stapled in."
+arsenal.blueprint_armour.name,Riot squad workbook
+arsenal.blueprint_armour.desc,"How to mend protective gear, and so how to make it."
+arsenal.toast.over,{item} has worn off
+arsenal.toast.lamp_empty,The battery is empty
+arsenal.hud.buff,{item} {seconds} s
+arsenal.hud.lamp,{item} {percent}%
