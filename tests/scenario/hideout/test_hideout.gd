@@ -225,12 +225,59 @@ func test_a_siege_wakes_the_sleeper() -> void:
 		if to == GameClock.NIGHT:
 			Events.hideout.siege_started.emit(_home.area.id)
 	Events.world.phase_changed.connect(alarm)
+	watch_signals(Events.hideout)
 	assert_true(await bot.use(bed))
 	assert_true(await bot.wait_until(func() -> bool: return not bed.is_sleeping, 10.0))
 	Events.world.phase_changed.disconnect(alarm)
 	assert_almost_eq(GameClock.hour(), 23.0, 0.01)
-	assert_eq(_system().last_slept, &"", "that was no rest")
+	assert_signal_not_emitted(Events.hideout, "slept", "that was no rest")
+	assert_eq(_system().last_slept, _home.area.id, "but a death leads back to this bed")
 	Events.hideout.siege_ended.emit(_home.area.id)
+
+
+func _is_awake(bed: HideoutBed) -> bool:
+	return await bot.wait_until(func() -> bool: return not bed.is_sleeping, 20.0)
+
+
+## Sleep used to jump over the waves, which then counted as missed and never came.
+func test_no_wave_is_slept_through() -> void:
+	Debug.execute("hideout claim")
+	var director: NightDirector = (
+		(load("res://game/director/night_director.tscn") as PackedScene).instantiate()
+	)
+	sandbox.add_child(director)
+	GameClock.set_time(3, 23.0)
+	var plan: NightPlan = NightPlan.new()
+	plan.conditions = NightConditions.create(3, &"", 0.0, 0.0)
+	for minute: float in [100.0, 250.5]:
+		plan.waves.append({"minute": minute, "units": {"night_spawn.husk": 2}, "done": false})
+	director.begin_night(plan)
+	var bed: HideoutBed = _find("HideoutBed") as HideoutBed
+	assert_true(await bot.go_to_node(bed, 30.0))
+	for wave: Dictionary in plan.waves:
+		assert_eq(bed.problem(), &"")
+		assert_true(await bot.use(bed))
+		assert_true(await _is_awake(bed))
+		assert_almost_eq(director.minute(), wave["minute"] as float, 2.0, "awake as it comes")
+		assert_eq(bed.problem(), &"hideout.bed.siege", "no sleep until it is beaten")
+		wave["done"] = true
+		director._queue.clear()
+		for infected: Infected in director.living():
+			infected.free()
+	assert_true(await bot.use(bed))
+	assert_true(await _is_awake(bed))
+	assert_eq(GameClock.phase(), GameClock.DAY, "the rest of the night is quiet")
+
+
+func test_a_mode_can_forbid_sleep_at_night() -> void:
+	Debug.execute("hideout claim")
+	var bed: HideoutBed = _find("HideoutBed") as HideoutBed
+	Content.tuning(&"hideout").override("sleep.at_night", 0.0)
+	assert_eq(bed.problem(), &"", "by day there is no danger")
+	GameClock.set_time(3, 23.5)
+	assert_eq(bed.problem(), &"hideout.bed.not_at_night")
+	Content.tuning(&"hideout").clear_overrides()
+	assert_eq(bed.problem(), &"")
 
 
 func test_noise_and_kills_near_home_raise_heat_by_day_only() -> void:

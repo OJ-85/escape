@@ -26,7 +26,8 @@ hideout.stash.title,Stash
 hideout.bed.until_morning,Sleep until morning and save
 hideout.bed.until_evening,Sleep until dusk and save
 hideout.bed.rested,You slept. The run is saved.
-hideout.bed.woken,Something woke you.
+hideout.bed.woken,Something is out there. You are awake.
+hideout.bed.not_at_night,Not tonight. Whoever sleeps now does not wake up.
 hideout.bed.not_claimed,Claim this place before you sleep here.
 hideout.bed.siege,Nobody sleeps through this.
 hideout.bed.hunted,Not while something is after you.

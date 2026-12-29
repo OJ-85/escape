@@ -50,6 +50,7 @@
     "rearm_seconds": 1.0
   },
   "sleep": {
+    "at_night": 1,
     "hold_seconds": 1.0,
     "morning_hour": 7,
     "evening_hour": 21,

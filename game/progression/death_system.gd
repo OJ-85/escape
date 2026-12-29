@@ -111,14 +111,14 @@ func load_state(state: Dictionary) -> void:
 ## Only the first time in a run. Later the last bed counts.
 func _on_spawned(_who: Node2D) -> void:
 	if wake_at == NOWHERE:
-		_note_bed()
+		note_bed()
 
 
 func _on_slept(_hideout_id: StringName, _hours: float) -> void:
-	_note_bed()
+	note_bed()
 
 
-func _note_bed() -> void:
+func note_bed() -> void:
 	wake_at = _player().global_position
 	wake_level = LevelBody.level_of(_player())
 	wake_region = RegionService.current().region_id
