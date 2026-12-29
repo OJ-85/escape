@@ -1,0 +1,141 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "plan_key",
+    "finale",
+    "ending",
+    "requirements"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "plan_key": {
+      "type": "string",
+      "x-text": true,
+      "description": "What the player intends to do, on the sheet of the route."
+    },
+    "order": {
+      "type": "integer",
+      "description": "Place on the board, lowest first."
+    },
+    "known_when": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "if"
+        ],
+        "properties": {
+          "if": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Pinned to the board for good once these are met. From the start if left out."
+    },
+    "closed_when": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "if"
+        ],
+        "properties": {
+          "if": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Not possible while these are met."
+    },
+    "finale": {
+      "type": "string",
+      "x-ref": "quests",
+      "description": "The quest of the last step. Finishing it is the escape."
+    },
+    "ending": {
+      "type": "string",
+      "x-ref": "endings"
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "text_key"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "gear",
+              "ally",
+              "knowledge",
+              "condition"
+            ]
+          },
+          "text_key": {
+            "type": "string",
+            "x-text": true
+          },
+          "hint_key": {
+            "type": "string",
+            "x-text": true,
+            "description": "Where to look, shown until it is done."
+          },
+          "faction": {
+            "type": "string",
+            "x-ref": "factions",
+            "description": "Who can help with it."
+          },
+          "item": {
+            "type": "string",
+            "x-ref": "items",
+            "description": "Packed at the board. Either this or `when`."
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "when": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "if"
+              ],
+              "properties": {
+                "if": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Done while these are met. Either this or `item`."
+          }
+        }
+      }
+    }
+  }
+}

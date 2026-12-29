@@ -1,0 +1,12 @@
+{
+  "id": "ending.ash",
+  "title_key": "ending.ash.title",
+  "resume": true,
+  "slides": [
+    {"text_key": "ending.ash.planes", "mood": "dark"},
+    {"text_key": "ending.ash.fire", "mood": "fire"},
+    {"text_key": "ending.ash.bought", "mood": "fire", "cauterize": ["delayed"]},
+    {"text_key": "ending.ash.after", "mood": "ash"},
+    {"text_key": "ending.ash.report", "mood": "ash"}
+  ]
+}
