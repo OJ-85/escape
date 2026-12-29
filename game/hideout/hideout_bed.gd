@@ -4,6 +4,7 @@ extends Node2D
 ## the clock stops at the minute of each wave and event of the night, and a wave wakes the
 ## sleeper while it is still on its way to the house.
 
+const GROUP: StringName = &"hideout_bed"
 ## Keeps the clock moving when rounding leaves it a hair before a planned minute.
 const LEAST_STEP: float = 0.01
 
@@ -29,6 +30,7 @@ func map_setup(marker: MapMarker) -> void:
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	add_child(Assets.sprite(&"sprite.world.bed"))
 	_interactable.hold_seconds = _tuning.number("sleep.hold_seconds")
 	_interactable.interacted.connect(_on_interacted)

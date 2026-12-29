@@ -54,7 +54,7 @@
       {
         "id": "night",
         "objectives": [
-          {"id": "dawn", "type": "survive", "text_key": "act1.engine_house.dawn", "at": "home"},
+          {"id": "dawn", "type": "survive", "text_key": "act1.engine_house.dawn", "at": "home", "fell_flag": "act1.fell"},
           {
             "id": "power", "type": "meet", "text_key": "act1.engine_house.power", "at": "location.millrace.firehouse", "optional": true,
             "when": [{"if": "hideout_powered", "hideout": "hideout.millrace.firehouse"}]

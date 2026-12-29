@@ -133,5 +133,7 @@
         "lines": [{"text_key": "act1.bridge.b_1"}], "next": [{"to": "end"}]
       }
     ]
-  }
+  },
+  {"id": "dialogue.act1.bitten", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}], "nodes": [{"id": "a", "lines": [{"text_key": "act1.bitten.a_1"}, {"text_key": "act1.bitten.a_2"}, {"text_key": "act1.bitten.a_3"}, {"text_key": "act1.bitten.a_4"}], "next": [{"to": "end"}]}]},
+  {"id": "dialogue.act1.fell", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}], "nodes": [{"id": "a", "lines": [{"text_key": "act1.fell.a_1"}, {"text_key": "act1.fell.a_2"}, {"text_key": "act1.fell.a_3"}], "next": [{"to": "end"}]}]}
 ]

@@ -64,6 +64,27 @@ func send(dialogue_id: StringName) -> void:
 	_queue.append(dialogue_id)
 
 
+## Ends what this voice is saying or was about to say, because the player has answered. What
+## was not heard is in the journal, and its effects happen.
+func hush(npc_id: StringName) -> void:
+	var left: Array[StringName] = []
+	for id: StringName in _queue:
+		var def: DialogueDef = DialogueDef.find(id)
+		if def.npc != npc_id:
+			left.append(id)
+			continue
+		if _runner == null or id != _queue[0]:
+			_say_unheard(DialogueRunner.new(), def)
+		else:
+			_runner.advance()
+			_say_unheard(_runner)
+			_runner = null
+			get_tree().call_group(UiSubtitles.GROUP, &"clear")
+		StoryEvents.bus().conversation_ended.emit(id)
+	_queue = left
+	_seconds_left = _tuning.number("radio.pause_seconds")
+
+
 func is_busy() -> bool:
 	return not _queue.is_empty()
 
@@ -102,6 +123,14 @@ func _continue() -> void:
 	Services.audio.play_ui(SPEECH)
 	Events.ui.subtitle_requested.emit(name_key, text_key, _seconds_left)
 	_remember(speaker, text_key)
+
+
+func _say_unheard(runner: DialogueRunner, from_start: DialogueDef = null) -> void:
+	if from_start != null:
+		runner.begin(from_start)
+	while not runner.is_over:
+		_remember(runner.speaker(), StringName(runner.line["text_key"] as String))
+		runner.advance()
 
 
 func _remember(speaker: StringName, text_key: StringName) -> void:

@@ -182,10 +182,21 @@ func _on_chunk_loaded(chunk: MapChunk) -> void:
 	if state.is_claimed:
 		state.locate(area)
 	for node: Node in chunk.get_children():
+		if node is MapLight:
+			var lamp: HideoutCeilingLamp = HideoutCeilingLamp.create(
+				node as MapLight, area, state.power
+			)
+			if lamp != null:
+				node.add_child(lamp)
 		if node is MapDoor or node is MapWindow:
 			var thing: MapThing = node as MapThing
 			if area.is_entrance(thing.marker):
 				chunk.add_child(HideoutBarricade.create(thing, area))
+	# Counted on the map, because a building can lie in several chunks.
+	var lamps: int = area.location.markers(&"light").reduce(
+		func(sum: int, marker: MapMarker) -> int: return sum + int(area.is_inside(marker)), 0
+	)
+	state.power.connect_load(&"ceiling", lamps * _tuning.number("ceiling_lamp_w"))
 
 
 func _on_noise(noise: NoiseEvent) -> void:

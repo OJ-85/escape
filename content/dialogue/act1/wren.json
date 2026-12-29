@@ -15,6 +15,10 @@
             "text_key": "act1.wren.hub_c2", "to": "timer", "once": true,
             "when": [{"if": "quest", "quest": "quest.act1.gym", "state": "completed"}]
           },
+          {
+            "text_key": "act1.wren.hub_c6", "to": "pallor",
+            "when": [{"if": "quest", "quest": "quest.act1.air_bitten", "state": "completed"}]
+          },
           {"text_key": "act1.wren.hub_c3", "to": "rules"},
           {"text_key": "act1.wren.hub_c4", "to": "now"},
           {"text_key": "act1.wren.hub_c5", "to": "end"}
@@ -26,6 +30,15 @@
         "next": [{"to": "hub"}]
       },
       {"id": "timer", "lines": [{"text_key": "act1.wren.timer_1"}], "next": [{"to": "hub"}]},
+      {
+        "id": "pallor",
+        "lines": [
+          {"text_key": "act1.wren.pallor_1"},
+          {"text_key": "act1.wren.pallor_2"},
+          {"text_key": "act1.wren.pallor_3"}
+        ],
+        "next": [{"to": "hub"}]
+      },
       {"id": "rules", "lines": [{"text_key": "act1.wren.rules_1"}], "next": [{"to": "hub"}]},
       {
         "id": "now",
@@ -104,7 +117,14 @@
       {"id": "why", "lines": [{"text_key": "act1.wren_first.why_1"}], "next": [{"to": "where"}]},
       {
         "id": "where",
-        "lines": [{"text_key": "act1.wren_first.where_1"}, {"text_key": "act1.wren_first.where_2"}],
+        "lines": [
+          {"text_key": "act1.wren_first.where_1"},
+          {"text_key": "act1.wren_first.where_north", "when": [{"if": "way_to", "location": "location.millrace.firehouse", "side": "north"}]},
+          {"text_key": "act1.wren_first.where_east", "when": [{"if": "way_to", "location": "location.millrace.firehouse", "side": "east"}]},
+          {"text_key": "act1.wren_first.where_south", "when": [{"if": "way_to", "location": "location.millrace.firehouse", "side": "south"}]},
+          {"text_key": "act1.wren_first.where_west", "when": [{"if": "way_to", "location": "location.millrace.firehouse", "side": "west"}]},
+          {"text_key": "act1.wren_first.where_2"}
+        ],
         "choices": [{"text_key": "act1.wren_first.where_c1", "to": "end"}]
       }
     ]
