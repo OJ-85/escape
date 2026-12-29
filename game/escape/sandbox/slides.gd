@@ -34,7 +34,7 @@ func _show() -> void:
 		_shown.free()
 	var outcome: EscapeOutcome = EscapeOutcome.new()
 	outcome.ending_id = ending
-	outcome.day = 41
+	outcome.day = 31
 	outcome.is_carrier = carrier
 	outcome.cauterize = cauterize
 	outcome.survivors = survivors

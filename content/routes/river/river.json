@@ -48,6 +48,7 @@
     {
       "id": "trial",
       "kind": "knowledge",
+      "hours": 14,
       "text_key": "river.route.trial",
       "hint_key": "river.route.trial_hint",
       "when": [
@@ -61,6 +62,7 @@
     {
       "id": "dark",
       "kind": "condition",
+      "hours": 24,
       "text_key": "river.route.dark",
       "hint_key": "river.route.dark_hint",
       "when": [

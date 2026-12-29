@@ -51,24 +51,24 @@ func _wait_until(done: Callable) -> bool:
 func test_the_deadline_ends_a_run_and_a_weekly_save_brings_it_back() -> void:
 	await _flow.new_game(SLOT, 5)
 	EscapeSystem.current(get_tree()).delay_cauterize(&"test", 1)
-	GameClock.set_time(35, 23.0)
+	GameClock.set_time(28, 23.0)
 	GameClock.advance(8.0 * 60.0)
 	await get_tree().process_frame
-	assert_true(_saves.has_slot(SaveFiles.keepsake_of(SLOT, 36)))
-	GameClock.set_time(41, 20.0)
+	assert_true(_saves.has_slot(SaveFiles.keepsake_of(SLOT, 29)))
+	GameClock.set_time(31, 20.0)
 	GameClock.advance(60.0)
 	assert_true(await _wait_until(func() -> bool: return get_tree().current_scene is EndingScreen))
 	var ending: EndingScreen = get_tree().current_scene as EndingScreen
 	assert_eq(ending.outcome.ending_id, EscapeSystem.ASH)
-	assert_eq(ending.outcome.day, 41)
+	assert_eq(ending.outcome.day, 31)
 	assert_null(WorldRoot.current(get_tree()))
 	ending.slides.close()
 	assert_eq(ending.summary.resumable().size(), 1)
 	EndingSummaryScreen.resume(ending.summary.resumable()[0].id)
 	assert_true(await _wait_until(func() -> bool: return GameFlow.state == GameFlow.State.PLAYING))
-	assert_eq(GameClock.day(), 36)
+	assert_eq(GameClock.day(), 29)
 	var escape: EscapeSystem = EscapeSystem.current(get_tree())
-	assert_eq(escape.clock.day(), 41, "the day that was won is still won")
+	assert_eq(escape.clock.day(), 31, "the day that was won is still won")
 
 
 func test_the_deadline_also_ends_the_one_life() -> void:

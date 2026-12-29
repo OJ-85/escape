@@ -56,7 +56,11 @@ The states are `hidden`, `known`, `chosen`, `ready`, `underway` and `done`, and 
 
 ## The deadline
 
-Cauterize falls at dusk of day 40, and up to 10 days later with delays. The player is warned only after learning the date, but in the last three days everyone knows. On the last day the radio counts down. Then the run ends with `ash`, which offers the weekly saves.
+Cauterize falls at dusk of day 30, and up to 6 days later with delays. A save from before this date was set, on day 21 or later, keeps day 40 and 10 days. The player is warned only after learning the date, but in the last three days everyone knows. On the last day the radio counts down. Then the run ends with `ash`, which offers the weekly saves.
+
+**A finale is not cut off.** While a route is under way the strike is held for up to 36 hours (`hold_hours`): the player hears that it has begun and sees it far away (`CauterizeGlow`), and it ends the run only if the route fails or the time is up.
+
+**Too late:** the sheet of a route warns when what is missing probably takes longer than is left. Each open requirement counts as 5 hours, unless it has its own `hours`.
 
 The open clock of [progression.md](progression.md) sets `cauterize.enabled` to 0, and then it never falls. In One Life, an ending with `resume` deletes the saves of the run, like a death.
 
