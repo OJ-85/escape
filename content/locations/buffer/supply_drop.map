@@ -1,0 +1,62 @@
+// A crate that missed its landing zone. The parachute is still on it, and something heard it land.
+@location location.buffer.supply_drop
+@name buffer.place.supply_drop
+@size 34 32
+@tags site
+
+@legend
+a tile asset=tile.buffer.scorched
+b mine chance=0.5
+c prop asset=sprite.buffer.stump physics=low angle=110
+d prop asset=sprite.buffer.stump physics=low
+e prop asset=sprite.world.leaves_small angle=200
+f tile asset=tile.world.dirt
+g prop asset=sprite.world.papers
+h spawn enemy=enemy.brute state=dormant chance=0.4
+i prop asset=sprite.world.leaves_small angle=110
+j spawn enemy=enemy.husk state=idle
+k container kind=crate loot=loot.buffer.supplies
+l container kind=crate loot=loot.buffer.airdrop
+m prop asset=sprite.world.pallet_boxes physics=low
+n prop asset=sprite.world.rubble angle=75
+o tile asset=tile.world.dirt physics=low
+p prop asset=sprite.world.mattress physics=low
+q prop asset=sprite.buffer.crater
+r spawn enemy=enemy.sprinter state=idle
+s prop asset=sprite.world.oil_stain
+t prop asset=sprite.world.oil_stain angle=75
+u prop asset=sprite.world.oil_stain angle=200
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaabaaaaaaaaaaabaaaaaaaaaaaaaaaaaa
+aaaaaaaaaabaaaaaaaaaaabaacaabaaaaa
+aaaaaaaaaaaaaaaaaaadaaaaaaaaaaaaaa
+aaaaaeaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaacaafaafaaagaaaaaaaaaaa
+aadaaaaaaaaafaaffffffaaaaaaaaaaaaa
+aaaaaaaaaafffffffffffffahaaaaaaaaa
+aaaaadaaaafffffifffffffffaaaaaaaaa
+aaaaaaaaafffjffffffffffffaaaaaaaaa
+aaaaaaaafffffffffffkffffffaaaaaaaa
+aaaaaaaaafffffflfmfffffffffaaaaaaa
+aaaaaaaaafnffffffffffffffffaaaaaaa
+EaaaaaaaffffffffffffopfffffaaaaaaE
+aaaaaaaaafffffffffffffffffaaaaaaaa
+aaaaaaaaaffffffffqfffffffaaaaaaaaa
+aaaaaaaaaafffffffffffffjffaaaaaaaa
+aaaaaaaaaaafffrfffffdfsffaaaaaaaaa
+aaaaaaaaaaaafaffffffffaaaaaaaaaaaa
+aaaaaaaadaaaaaffffafaaaaaaaaaaaaaa
+aaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaanaaaaaaaaaaaaaaaaaaaaa
+aaaaqaaaaaaaaaaaaaaadaaaaaaaaaaaaa
+aaaaaaqaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaadaaaaaaataaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaauaaaa
+aaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaa

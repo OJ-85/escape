@@ -1,0 +1,63 @@
+// Two beams over open ground, with stubs of wall to wait behind. The way across is a matter of timing.
+@location location.buffer.searchlight_row
+@name buffer.place.searchlight_row
+@size 40 34
+@tags site military
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.skid
+c prop asset=sprite.world.papers angle=200
+d prop asset=sprite.world.leaves_small angle=110
+e prop asset=sprite.buffer.stump physics=low angle=110
+f tile asset=tile.world.gravel
+g fuse_box
+h container kind=crate loot=loot.buffer.ammunition
+i prop asset=sprite.buffer.stump physics=low
+j post enemy=enemy.line_searchlight facing=90
+k prop asset=sprite.world.leaves_small angle=75
+l spawn enemy=enemy.fca_trooper state=idle
+m prop asset=sprite.world.oil_stain angle=110
+n tile asset=tile.buffer.scorched physics=low
+o prop asset=sprite.buffer.razor_wire physics=low
+p prop asset=sprite.world.rubble angle=75
+q prop asset=sprite.buffer.crater
+r prop asset=sprite.world.puddle angle=200
+s container kind=crate loot=loot.buffer.supplies
+t prop asset=sprite.world.oil_stain angle=75
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaacaaadaaaaaaaaaeaaaaaaaaaaaaafa
+ffffffffffffffffffffffffffffffffffffffgf
+ffffffffffffffffffffhfffffffffffifffffff
+ffffffffffjfffffffffffffffffjfffffffffff
+fffffffkffffffffffflffffffffffffffffmfff
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aannonnnonaaaannonnnonaaaaaaaannonnnonaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaa###aaaaaaaaaaaiaaa###aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaiaa###aaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa###aaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaaaaaaaaaaapaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaqa###aaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaa###aaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaiaaaa###aaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaraaaaaaaaaaaaaaaaaaaaaasaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaiaaaaaaaaaaaaqaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaataaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

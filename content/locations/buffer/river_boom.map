@@ -1,0 +1,77 @@
+// The river boom. Cables and floats close the water where it leaves the state. One launch is still tied up at the jetty.
+@location location.buffer.river_boom
+@name buffer.place.river_boom
+@size 40 36
+@tags landmark river military
+
+@legend
+a tile asset=tile.millrace.water physics=gap
+b tile asset=tile.world.floor_wood
+c marker id=buffer.river.jetty
+d container kind=crate loot=loot.buffer.supplies
+e tile asset=tile.world.concrete physics=low
+f tile asset=tile.world.concrete
+g post enemy=enemy.line_searchlight facing=45
+h post enemy=enemy.line_searchlight facing=135
+i marker id=buffer.river_boom.quay_1 patrol=quay step=1
+j prop asset=sprite.buffer.crater
+k spawn enemy=enemy.fca_trooper state=idle
+l prop asset=sprite.world.barrel physics=low
+m prop asset=sprite.world.oil_stain angle=200
+n marker id=buffer.river_boom.quay_2 patrol=quay step=2
+o prop asset=sprite.buffer.stump physics=low angle=110
+p prop asset=sprite.world.pallet_boxes physics=low
+q tile asset=tile.buffer.scorched
+r prop asset=sprite.world.oil_stain
+s prop asset=sprite.world.papers angle=200
+t prop asset=sprite.world.oil_stain angle=110
+u room size=7x6 daylight=0.35
+v marker id=buffer.river.winch
+w light colour=#ffd9a0 radius_m=6
+x container kind=locker loot=loot.common.garage
+y container kind=shelf loot=loot.common.hardware
+z prop asset=sprite.world.puddle angle=200
+A marker id=buffer.river_boom.quay_4 patrol=quay step=4
+B fuse_box
+C marker id=buffer.river_boom.quay_3 patrol=quay step=3
+D prop asset=sprite.world.rubble
+F prop asset=sprite.buffer.stump physics=low
+G prop asset=sprite.world.rubble angle=200
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaabbbbbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaabbcbbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaabbbbbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaabbbbdaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaabbbbbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaabbbbbaaaaaaaaaaaaaaaaaa
+eeeeeeeeeeeeeeeeebbbbbeeeeeeeeeeeeeeeeee
+ffffffffffffffffffffffffffffffffffffffff
+ffffffffgffffffffffffffffffffffffhffffff
+ffffffffffffffffffffffffffffffffffffffff
+EffffifjffffkflmffffffffffkfffffffffnffE
+ffffffffffffffffffffoffffffffpffffffffff
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+qqqrqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqsqmqq
+qqqqqqqqqqqq####qqqq#qqqqq####+####qqqqq
+qqqqqqqqqqqqqtqqqqqq#qqqqq#uffffff#qqqqq
+qqqq###qqqqqqqqqqqqq#qqqqq#fffffvf#qqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqq#fffffff=qqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqq+fffwfff#qqqqq
+qqqqqqqqqqqqqqqoqqqqqqqqqq#fffffff#qqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqq#xfffffy#qqqqq
+qqqqqqqqqqqqqqqqqqqoqqqqqq###=#####qqqqq
+EqqqqqqqqqqqqqqzAqqqqqqqBqqqqqqqqqqqqqqq
+qqqqqqoqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqqqqqtqqqqqqqqqqqqqqCqqq
+qqqqqqqqqqqqqqqqqqqqqqDqqqqqqqqqqqqqqqqq
+qqtqqqqqqqqqFqqqqqqqqqqGqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqFqqqqqqqqq
+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+qqqqqqqqqqqqqqqqqqEqqqqqqqqqqqqqqqqqqqqq

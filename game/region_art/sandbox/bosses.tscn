@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/region_art/sandbox/region_art_sheet.gd" id="1"]
+[ext_resource type="PackedScene" path="res://game/infected/types/nightjar/nightjar_rig.tscn" id="r0"]
+[ext_resource type="PackedScene" path="res://game/art/rig/roost_alpha_rig.tscn" id="r1"]
+
+[node name="Sheet" type="Node2D"]
+script = ExtResource("1")
+assets = Array[StringName]([&"sprite.infected.foreman_torso", &"sprite.infected.foreman_torso_open", &"sprite.infected.foreman_head", &"sprite.infected.foreman_arm_upper", &"sprite.infected.foreman_arm_lower", &"sprite.infected.foreman_leg", &"sprite.infected.foreman_maul"])
+rigs = Array[PackedScene]([ExtResource("r0"), ExtResource("r1")])
+row_m = 28.0
+
+[node name="Camera" type="Camera2D" parent="."]
+position = Vector2(430, 180)
+zoom = Vector2(1.1, 1.1)

@@ -1,0 +1,66 @@
+// Two turrets behind sandbags, and the husks that walked into them.
+@location location.buffer.turret_line
+@name buffer.place.turret_line
+@size 40 34
+@tags site military
+
+@legend
+a tile asset=tile.buffer.scorched
+b tile asset=tile.world.gravel
+c prop asset=sprite.buffer.stump physics=low
+d container kind=crate loot=loot.buffer.ammunition
+e fuse_box
+f container kind=locker loot=loot.buffer.soldier
+g prop asset=sprite.buffer.ammo_crate physics=low
+h prop asset=sprite.world.puddle
+i spawn enemy=enemy.fca_trooper state=idle
+j post enemy=enemy.fca_turret facing=90
+k prop asset=sprite.buffer.crater
+l prop asset=sprite.world.puddle angle=110
+m prop asset=sprite.world.puddle angle=200
+n tile asset=tile.world.gravel physics=low
+o prop asset=sprite.world.sandbags physics=low
+p prop asset=sprite.world.leaves_small angle=110
+q tile asset=tile.buffer.scorched physics=low
+r prop asset=sprite.world.body_bag physics=low
+s prop asset=sprite.world.oil_stain angle=200
+t prop asset=sprite.buffer.stump physics=low angle=110
+u spawn enemy=enemy.husk state=idle
+v prop asset=sprite.world.rubble angle=200
+w prop asset=sprite.world.rubble angle=75
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaa
+aaaabbbbbbbbbbbbbbbbbbbbbbbbbcbbbbbbaaaa
+aaaabbbbbbbbbbbbbdbbebbbbbfbbbbbbbbbaaaa
+aaaabbbbbbbbbbgbbhbbbbbbbbbbbbbbbbbbaaaa
+aaaabbbbbbbbbbbbbbbbbbibbbbbbbbbbbbbaaaa
+aaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaa
+aaaabbbbbbbbjbbbbbbbbbbkbbbbjbbbbbbbaaaa
+aaaabbblbbbbbbbbbbbbbbbbbbbbbbbbmbbbaaaa
+aaaabbbbabbnobbbbbbnobbbbbbnobbbbbbbaaaa
+aaaaaaaapaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaahaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaqraaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaasaaaaaqraaaaaaaaaapaaaa
+aaaaaa####aaaaaaaaaaaaaaaaaaaa####aaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaa####aaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaqraaaaaaaaaaaaaaakaaaaaaaa
+aaaaaapaaaaaaaaaaaaaaaaaaaaqraaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaa####aaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaqraaaa####aaaaaaaacaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaataaaaaauaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaauaaaaaaaE
+aaaaaaaaaaaaaaaaaaaaaavaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaacaaaaaaaaaaa
+aaaaaaaaaaaaaaaaawaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

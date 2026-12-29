@@ -1,0 +1,75 @@
+// Holding pens for people who tested positive and people who refused the test. The locks held.
+@location location.buffer.quarantine_pens
+@name buffer.place.quarantine_pens
+@size 38 34
+@tags site military
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.rubble angle=110
+c prop asset=sprite.world.puddle angle=200
+d prop asset=sprite.world.papers angle=75
+e prop asset=sprite.world.oil_stain angle=75
+f tile asset=tile.world.concrete
+g prop asset=sprite.world.puddle angle=110
+h room size=6x7 daylight=0.6
+i container kind=crate loot=loot.buffer.medical
+j tile asset=tile.world.concrete physics=low
+k prop asset=sprite.world.mattress physics=low
+l spawn enemy=enemy.husk state=dormant
+m spawn enemy=enemy.sprinter state=dormant
+n prop asset=sprite.world.rubble
+o prop asset=sprite.world.papers
+p prop asset=sprite.world.leaves_small
+q room size=9x6 daylight=0.35
+r tile asset=tile.world.floor_lino
+s prop asset=sprite.world.floodlight physics=low
+t container kind=shelf loot=loot.common.office
+u light colour=#dfe8ff radius_m=8
+v light colour=#ffd9a0 radius_m=6
+w tile asset=tile.world.floor_lino physics=low
+x prop asset=sprite.world.desk physics=low
+y prop asset=sprite.world.leaves_small angle=200
+z marker id=buffer.pens.list use=buffer.use.list hold=2
+A prop asset=sprite.buffer.stump physics=low angle=110
+B container kind=locker loot=loot.buffer.officer
+C prop asset=sprite.world.barrier physics=low
+D prop asset=sprite.world.oil_stain angle=110
+F prop asset=sprite.world.oil_stain angle=200
+G prop asset=sprite.buffer.stump physics=low
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaabaaaaaacaaaaaaaaaaaaaaaada
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaaa
+aaaffffffffffffffffffffffffffffffffaaa
+aaaffffffffffffffffffffffffffffffffaaa
+aaaffffffffffffffffffffffffffffffffaaa
+aagff###=####f###=####f###=####ffffaaa
+aaaff#hfffff#f#hfffff#f#hfffff#ffffaaa
+aaaff#ffffff#f#ffffff#f#ffffff#ffifaaa
+aaaff#jkfflf#f#jkfflf#f#jkfflf#ffffaaa
+aaaff#ffffff#f#ffffff#f#ffffff#ffffaaa
+aaaff#ffffff#f#ffffff#f#ffffff#ffffaaa
+aaaff#fflfff#f#ffmfff#f#fflfff#ffffaaa
+aaaff#ffffff#f#ffffff#f#ffffff#ffffaaa
+aaaff####+###f####+###f####+###ffffaaa
+aaaffffffffffffffffffffffffffffffffaaa
+aaaffffffffffffffffffffffffffffffffaaa
+EaaffffffffffffffffffffffffffffffffaaE
+aaaffffffffffffffffffffffffnfffffffaaa
+aaaffff#####+#####fffffffffoffffffpaaa
+aaaffff#qrrrrrrrr#ffffffffsffffffffaaa
+aaaffff#rrrrrrrrt#ffffffffuffffffffaaa
+aaaffff=rrrrvrrrr#fffffffffffffffffaaa
+abaffff#rwxrrrrrr#ffffyffffffffffffaaa
+aaaffff#rrrrrrzrr#ffAffffffffffffffaaa
+aaaffff#rrrrrrrrB#fffffjCDffjCFffffaaa
+aaaffff##=########fffffffffffffffffaaa
+aaaffffffffffffffffffffffffffffffffaaa
+aaafffffffffffffffffffffffffffffffaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaGaaa
+aaaaaaAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

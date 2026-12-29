@@ -1,0 +1,74 @@
+// A post the infected burned through in the first winter. Both sides leave it alone, so people meet here.
+@location location.buffer.burnt_post
+@name buffer.place.burnt_post
+@size 36 34
+@tags landmark military ruin
+
+@legend
+a tile asset=tile.buffer.scorched
+b prop asset=sprite.world.leaves_small angle=110
+c prop asset=sprite.buffer.stump physics=low angle=110
+d tile asset=tile.world.gravel
+e tile asset=tile.world.concrete
+f tile asset=tile.world.concrete physics=low
+g prop asset=sprite.world.filing_cabinets physics=low
+h container kind=crate loot=loot.buffer.supplies
+i light colour=#ff9a50 radius_m=5 flicker=0.5
+j prop asset=sprite.world.papers angle=75
+k prop asset=sprite.world.puddle angle=200
+l container kind=locker loot=loot.common.office
+m spawn npc=npc.main.reyes
+n prop asset=sprite.world.papers angle=110
+o prop asset=sprite.buffer.stump physics=low
+p marker id=buffer.parley
+q prop asset=sprite.world.table physics=low
+r prop asset=sprite.world.body_bag physics=low
+s prop asset=sprite.buffer.crater
+t prop asset=sprite.world.papers
+u prop asset=sprite.world.oil_stain
+v tile asset=tile.world.gravel physics=low
+w prop asset=sprite.world.car_burnt physics=low
+x prop asset=sprite.world.sandbags physics=low
+y prop asset=sprite.world.leaves_small angle=75
+z prop asset=sprite.world.puddle angle=75
+A prop asset=sprite.world.rubble angle=110
+B prop asset=sprite.world.skid angle=110
+C prop asset=sprite.world.leaves_small angle=200
+D prop asset=sprite.world.rubble angle=200
+F prop asset=sprite.world.rubble angle=75
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaa
+aaaacaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaddddddddddddddddddddddddddaaaaa
+aaaaaddddddddddddddddddddddddddaaaaa
+aaaaadddd#e#e#ee#e######e##ddddaaaaa
+aaaaaddddeeeeeee#eeeeeeeee#ddddaaaaa
+aaaaaddddeeefgee#eeeeeeeeheddddaaaaa
+aaaaadcdd#eeeeee#eeeieeeee#ddddajaaa
+aaaaadddk#eeleee#eeemeeeneeddddaaaaa
+aaaaaddddeeeeeee#eeeeeeeee#ddddaaaaa
+aaaoadddd#eeeeeeeeeepeeqeeeddddaaaaa
+aaaaaddddeeeeeeeeeeeeeeeeeeddddaaaaa
+aaaaadddd#efreeseeeeeeeeeeeddddaaaaa
+aaaasdddd#eeeeeeeeeeeeeeee#ddddaaaaa
+Eaaaatddd#eeeeeeeeeeeeeeee#ddddaaaaE
+aaaaadddd##e###ee##eeeee##eddddaaaaa
+aaaaaddddddddddddddddddddddddddaaaaa
+aaaaaddddddddddddddddddddddddddaaaaa
+aaaaadddddddddddddddudddvvvvvddaaaaa
+aaaaadddvvvvvddddddddcddvvwvvddaaaaa
+aaaaadddvvwvvddddvxddddddddddddaaaaa
+aaaaadddddddaddddddddddddddddddaaaaa
+ajaaoaaaaaaayaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaazaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaAaaaaaaaaa
+aaaaBaaaaaaaaaoaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaCaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaDaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaa

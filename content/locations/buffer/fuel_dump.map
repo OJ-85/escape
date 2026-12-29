@@ -1,0 +1,63 @@
+// Fuel in rubber bladders, wire around it and mines under the wire.
+@location location.buffer.fuel_dump
+@name buffer.place.fuel_dump
+@size 36 34
+@tags site military minefield
+
+@legend
+a tile asset=tile.buffer.scorched
+b mine chance=0.85
+c prop asset=sprite.world.oil_stain angle=110
+d prop asset=sprite.world.leaves_small angle=200
+e prop asset=sprite.world.puddle
+f prop asset=sprite.world.skid
+g tile asset=tile.buffer.scorched physics=low
+h prop asset=sprite.buffer.razor_wire physics=low
+i tile asset=tile.world.gravel
+j prop asset=sprite.buffer.razor_wire physics=low angle=90
+k tile asset=tile.world.gravel physics=low
+l container kind=crate loot=loot.buffer.fuel
+m prop asset=sprite.buffer.fuel_bladder physics=low
+n prop asset=sprite.world.floodlight physics=low
+o light colour=#dfe8ff radius_m=8
+p prop asset=sprite.world.barrel physics=low
+q spawn enemy=enemy.fca_trooper state=idle
+r prop asset=sprite.buffer.stump physics=low
+s prop asset=sprite.buffer.mine_sign physics=low
+t prop asset=sprite.buffer.stump physics=low angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aabaaaabaaaabaaaabaaaabaaaaaaaaaabaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaacaaaaaaaaaaaa
+aaaaaaadaaaaaeaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaafaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaagghggghggghggghggghgaaaaaaaa
+aabaaaagiiiiiiiiiiiiiiiiiiiiagaaaaaa
+aaaaaaagiiiiiiiiiiiiiiiiiiiiagaabaaa
+aaaaaaajaikkkkiiiilikkkkiiiiajaaaaaa
+aaaaaaagiikkmkiiiiiikkmkiiiiagaaaaaa
+aaaaaaagiikkkkiiiiiikkkkiiiiagaaaaaa
+aaaaabagiiiiiiiiiiiiiiiiiiiiagaaaaaa
+aaaaaaajaiiiiiiiiiniiiiiiiiiajaaaaba
+aaaaaaagiiiiiiiiiioiiiiiiiiiagaaaaaa
+aaaaaaagiiiiiiiiiiiiiiiiiiiiagaaaaaa
+aaaaaaagiikkkkiiiiiiiipipiiiagaaaaaa
+aaaaaaajaikkmkiiiiiiiiiiiiiiajabaaaa
+aabaaaagiikkkkiiiiiiiiiiiiiiagaaaaaa
+aaaaaaagiiiiiiiiiiiqiiiiliiiagaaaaaa
+aaaaaaagiiiiiiiiiiiiiiiiiiiiagaaaaaa
+acaaaaajaiiriiiiiiiiiiiiiiiiajaaaaaa
+aaaaaaagiiiiiiiiiiiiiiiiiiieagaaaaba
+aaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaacaagghggghgaaaagghggghgaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaabaaaaaaaaaaaaabaaaaaaaaabaaa
+aaabaaaaaaaaaasaaaaaasaaaaaabadaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaataaaaaaaaaaaaaaaaaraaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaE
