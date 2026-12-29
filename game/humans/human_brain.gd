@@ -8,6 +8,8 @@ var tuning: TuningTable = Content.tuning(&"humans")
 ## Seconds in the current state.
 var state_seconds: float = 0.0
 var gunplay: HumanGunplay = null
+var morale: HumanMorale = null
+var chant: HumanChant = null
 
 var _timer: float = 0.0
 var _looking: bool = false
@@ -20,6 +22,8 @@ var _until_call: float = -1.0
 func _init(human: Human) -> void:
 	body = human
 	gunplay = HumanGunplay.new(human)
+	morale = HumanMorale.new(human)
+	chant = HumanChant.new(human)
 	_timer = _random("idle.pause_min_s", "idle.pause_max_s")
 	Events.combat.attack_started.connect(_on_attack_started)
 
@@ -52,6 +56,10 @@ func think(delta: float) -> void:
 			_think_investigate(delta)
 		Human.State.FIGHT:
 			_think_fight(delta)
+		Human.State.SURRENDER:
+			morale.think_surrender(delta)
+		Human.State.FLEE:
+			morale.think_flee(delta)
 
 
 func act(delta: float) -> void:
@@ -78,6 +86,8 @@ func hear(noise: NoiseEvent, _loudness: float) -> void:
 
 
 func hurt(info: DamageInfo) -> void:
+	if body.has_given_up or morale.check(info.source as Node2D):
+		return
 	if body.senses.is_certain() and body.senses.valid_target() != null:
 		if body.state != Human.State.STAGGER:
 			body.set_state(Human.State.FIGHT)
@@ -88,6 +98,9 @@ func hurt(info: DamageInfo) -> void:
 
 
 func stagger(seconds: float) -> void:
+	chant.interrupt()
+	if body.has_given_up:
+		return
 	body.set_state(Human.State.STAGGER)
 	_timer = seconds
 
@@ -168,7 +181,7 @@ func _think_fight(delta: float) -> void:
 		investigate(senses.last_known)
 	elif body.gun != null:
 		gunplay.move(delta)
-	else:
+	elif not chant.think(delta):
 		_move_brawler()
 
 
@@ -197,7 +210,7 @@ func _act_fight(delta: float) -> void:
 	var sees: bool = body.senses.sees_target and jump < Units.m(1.5)
 	if sees:
 		body.senses.last_known = target.global_position
-	if sees and _strike(target):
+	if sees and not chant.is_going() and _strike(target):
 		return
 	if body.gun != null:
 		var on_target: bool = sees and body.mover.is_facing(target.global_position, 8.0)

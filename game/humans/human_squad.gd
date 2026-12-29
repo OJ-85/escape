@@ -93,7 +93,16 @@ func _drop_the_fallen() -> void:
 		members.remove_at(index)
 		if member != null:
 			member.squad = null
+			if member.health.is_dead():
+				_mourn()
 			member.brain.gunplay.flank_side = 0.0
+
+
+## The last one left may lose heart.
+func _mourn() -> void:
+	if members.size() == 1 and is_instance_valid(members[0]):
+		members[0].brain.morale.is_alone = true
+		members[0].brain.morale.check(target if is_instance_valid(target) else null)
 
 
 ## The nearest gunner always holds. The others go around, on alternating sides, as soon as the

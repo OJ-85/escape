@@ -20,6 +20,15 @@ var weight: float = 1.0
 var call_seconds: float = 1.0
 var call_m: float = 14.0
 
+## Share of its health at which it gives up. 0 never does.
+var break_share: float = 0.0
+## Chance that it surrenders to the player instead of running.
+var surrender_chance: float = 0.0
+## What it leaves: {"item", "chance", "min", "max", "held"}. What it holds falls when it gives up.
+var drops: Array = []
+## Calls the infected this often. 0 never does.
+var chant_rest_s: float = 0.0
+
 # --- Hand to hand
 
 ## A moveset in content/tuning/humans.json. Everybody has one, for when a foe is close.

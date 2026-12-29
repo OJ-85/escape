@@ -1,0 +1,51 @@
+[
+  {
+    "id": "enemy.choir_acolyte",
+    "tags": [
+      "human"
+    ],
+    "name_key": "humans.choir_acolyte",
+    "scene": "res://game/humans/human.tscn",
+    "team": "choir",
+    "health": 75,
+    "colour": "#a99bb8",
+    "wander_speed_mps": 0.9,
+    "investigate_speed_mps": 1.8,
+    "chase_speed_mps": 3.9,
+    "acceleration_mps2": 18,
+    "turn_speed_dps": 420,
+    "sight_range_m": 13,
+    "sight_angle_deg": 130,
+    "dark_sight_share": 0.55,
+    "notice_seconds": 0.8,
+    "memory_seconds": 10,
+    "hearing_threshold": 0.02,
+    "poise": 55,
+    "stagger_seconds": 0.7,
+    "sound_step": "sfx.humans.step",
+    "step_m": 0.8,
+    "params": {
+      "voice": "choir",
+      "gear": "acolyte",
+      "holds": "sprite.weapons.kitchen_knife",
+      "moveset": "hook",
+      "damage_type": "slash",
+      "strike_range_m": 1.3,
+      "strike_rest_s": 0.5,
+      "call_seconds": 0.6,
+      "chant_rest_s": 14,
+      "drops": [
+        {
+          "item": "item.bloom",
+          "chance": 0.6,
+          "max": 2
+        },
+        {
+          "item": "item.kitchen_knife",
+          "chance": 0.3,
+          "held": true
+        }
+      ]
+    }
+  }
+]

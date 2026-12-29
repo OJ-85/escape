@@ -21,6 +21,26 @@ func _draw() -> void:
 
 		&"trooper":
 			_helmet()
+		&"acolyte":
+			_hood()
+
+
+## A pointed hood that hangs down the back, with a pale stripe of bloom.
+func _hood() -> void:
+	var cloth: Color = Color(0.36, 0.3, 0.42)
+	var outline: PackedVector2Array = [
+		Vector2(5, -4),
+		Vector2(6.5, 0),
+		Vector2(5, 4),
+		Vector2(-3, 7),
+		Vector2(-14, 0),
+		Vector2(-3, -7)
+	]
+	draw_colored_polygon(outline, cloth.darkened(0.6))
+	draw_set_transform(Vector2(0.4, 0.0), 0.0, Vector2.ONE * 0.84)
+	draw_colored_polygon(outline, cloth)
+	draw_set_transform(Vector2.ZERO)
+	draw_line(Vector2(-10, 0), Vector2(5, 0), Color(0.8, 0.82, 0.66), 1.6)
 
 
 ## A round helmet with a visor, and ear protection on both sides.
