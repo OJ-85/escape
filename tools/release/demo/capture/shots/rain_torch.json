@@ -1,0 +1,31 @@
+{
+  "about": "A street at night in the rain, only a torch.",
+  "seed": 1,
+  "day": 3,
+  "hour": 22.6,
+  "place": "church",
+  "player": [12, 30],
+  "weather": [0.1, 1.0],
+  "commands": [
+    "quest finish act1.band",
+    "quest finish act1.engine_house",
+    "equip item.torch",
+    "equip item.fire_axe",
+    "torch"
+  ],
+  "enemies": [
+    {"type": "husk", "at": [24, 30], "hunts": true},
+    {"type": "husk", "at": [23, 32], "hunts": true},
+    {"type": "husk", "at": [27, 29], "hunts": true},
+    {"type": "shrieker", "at": [25, 31], "hunts": true}
+  ],
+  "steps": [
+    {"do": "walk_to", "at": [17, 31], "within": 5},
+    {"do": "aim_at", "at": [28, 30.5]},
+    {"do": "wait", "seconds": 0.5},
+    {"do": "command", "line": "lightning"},
+    {"do": "wait", "seconds": 4}
+  ],
+  "seconds": 7,
+  "still": 2.0
+}

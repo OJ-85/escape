@@ -1,0 +1,22 @@
+{
+  "about": "The same, upright.",
+  "player": [14, 32],
+  "commands": ["equip item.torch", "equip item.fire_axe", "torch"],
+  "enemies": [
+    {"type": "husk", "at": [13, 27.5], "hunts": true},
+    {"type": "husk", "at": [14.8, 26.6], "hunts": true},
+    {"type": "sprinter", "at": [15.6, 28.2], "hunts": true},
+    {"type": "husk", "at": [13.8, 25.4], "hunts": true},
+    {"type": "brute", "at": [14.4, 24.4], "hunts": true}
+  ],
+  "steps": [{"do": "aim_at", "at": [14, 26]}, {"do": "wait", "seconds": 3}],
+  "camera": [{"t": 0, "at": [14, 27], "zoom": 2.9}],
+  "seconds": 2,
+  "still": 0.5,
+  "seed": 1,
+  "day": 3,
+  "hour": 22.4,
+  "place": "church",
+  "weather": [0.15, 0.8],
+  "display": false
+}

@@ -1,0 +1,23 @@
+{
+  "about": "The gym below the school: the Den Mother in the light.",
+  "seed": 1,
+  "day": 5,
+  "hour": 12,
+  "place": "school",
+  "player": [20, 30],
+  "commands": [
+    "quest finish act1.band",
+    "quest finish act1.engine_house",
+    "equip item.fire_axe",
+    "den enter millrace.school"
+  ],
+  "steps": [
+    {"do": "walk_to", "at": [41, 30], "within": 8},
+    {"do": "command", "line": "den light"},
+    {"do": "aim_at", "at": [48, 30]},
+    {"do": "wait", "seconds": 1.5},
+    {"do": "fight", "target": "@infected", "within": 8}
+  ],
+  "seconds": 12,
+  "still": 8.2
+}

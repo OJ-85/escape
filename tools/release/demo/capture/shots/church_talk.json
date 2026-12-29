@@ -1,0 +1,16 @@
+{
+  "about": "Ines Calloway in the church hall.",
+  "seed": 1,
+  "day": 3,
+  "hour": 10,
+  "place": "church",
+  "player": [26, 14],
+  "commands": ["quest finish act1.band"],
+  "enemies": [],
+  "steps": [
+    {"do": "command", "line": "talk dialogue.act1.calloway"},
+    {"do": "wait", "seconds": 4}
+  ],
+  "seconds": 5,
+  "still": 3.5
+}
