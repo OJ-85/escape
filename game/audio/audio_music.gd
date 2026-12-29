@@ -4,7 +4,11 @@ extends Node
 
 const LAYERS: Array[StringName] = [&"explore", &"tension", &"chase", &"siege"]
 
+## Other pieces for the calm layer, on the same chords and of the same length. They take turns.
+const SECOND: String = "_2"
+
 var suite: StringName = &""
+var duck: AudioDuck = AudioDuck.new()
 
 var _tuning: TuningTable = Content.tuning(&"audio")
 var _wanted: Dictionary[StringName, float] = {}
@@ -17,6 +21,9 @@ class Deck:
 	var suite: StringName = &""
 	var gain: float = 0.0
 	var players: Dictionary[StringName, AudioStreamPlayer] = {}
+	## The pieces of the calm layer, and which of them is on.
+	var pieces: Array[AudioStream] = []
+	var piece: int = -1
 
 
 func _init() -> void:
@@ -30,10 +37,11 @@ func _process(delta: float) -> void:
 		var rises: bool = _wanted[layer] > _levels[layer]
 		var time: float = _tuning.number("music.rise_seconds" if rises else "music.fall_seconds")
 		_levels[layer] = move_toward(_levels[layer], _wanted[layer], delta / time)
+	var ducked_db: float = duck.advance(delta)
 	var suite_step: float = delta / _tuning.number("music.suite_fade_seconds")
 	for deck: Deck in _decks:
 		deck.gain = move_toward(deck.gain, 1.0 if deck.suite == suite else 0.0, suite_step)
-		_apply_volume(deck)
+		_apply_volume(deck, ducked_db)
 		if _is_over(deck):
 			for player: AudioStreamPlayer in deck.players.values():
 				player.queue_free()
@@ -58,13 +66,30 @@ func set_suite(id: StringName) -> void:
 		player.bus = &"Music"
 		add_child(player)
 		deck.players[layer] = player
+		if layer == LAYERS[0]:
+			deck.pieces = [stream]
+			var second: AudioStream = _stream_of(StringName("%s.%s%s" % [id, layer, SECOND]))
+			if second != null:
+				deck.pieces.append(second)
 	_decks.append(deck)
 	_apply_volume(deck)
-	# Without the lock, the audio thread could start some layers later than others.
-	AudioServer.lock()
-	for player: AudioStreamPlayer in deck.players.values():
-		player.play()
-	AudioServer.unlock()
+	_play_in_step(deck)
+
+
+## Starts the suite from the top with its next calm piece. Only in silence, or it would jump.
+func next_piece() -> void:
+	for layer: StringName in LAYERS:
+		if _levels[layer] > 0.0:
+			return
+	for deck: Deck in _decks:
+		if deck.suite != suite or deck.players.is_empty():
+			continue
+		if deck.pieces.size() > 1:
+			deck.piece = (deck.piece + 1) % deck.pieces.size()
+			var calm: AudioStreamPlayer = deck.players[LAYERS[0]]
+			calm.stop()
+			calm.stream = deck.pieces[deck.piece]
+		_play_in_step(deck)
 
 
 ## Starts the wanted suite if it could not play before, because its files were not here yet.
@@ -109,7 +134,15 @@ func _is_over(deck: Deck) -> bool:
 	return deck.gain <= 0.0 and deck.suite != suite
 
 
-func _apply_volume(deck: Deck) -> void:
+func _play_in_step(deck: Deck) -> void:
+	# Without the lock, the audio thread could start some layers later than others.
+	AudioServer.lock()
+	for player: AudioStreamPlayer in deck.players.values():
+		player.play()
+	AudioServer.unlock()
+
+
+func _apply_volume(deck: Deck, ducked_db: float = 0.0) -> void:
 	for layer: StringName in deck.players:
 		var amount: float = maxf(_levels[layer] * deck.gain, 0.00001)
-		AudioMixLock.set_volume(deck.players[layer], linear_to_db(amount))
+		AudioMixLock.set_volume(deck.players[layer], linear_to_db(amount) - ducked_db)

@@ -115,6 +115,7 @@ func play_ui(id: StringName) -> void:
 	player.volume_db = def.volume_db  # unlocked: the old sound is gone
 	player.pitch_scale = _pitch(def)
 	player.play()
+	music.duck.hear(def, stream.get_length())
 
 
 func set_volume(voice: int, volume: float) -> void:
@@ -205,6 +206,7 @@ func _start(id: StringName, at: Vector2, level: Layers.Level) -> AudioVoice:
 	voice.player.finished.connect(_release.bind(voice), CONNECT_ONE_SHOT)
 	_voices[voice.id] = voice
 	voice.player.play()
+	music.duck.hear(def, stream.get_length(), _distance(at) / Units.m(def.reach_m))
 	return voice
 
 

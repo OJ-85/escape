@@ -1,0 +1,334 @@
+{
+  "id": "ending.epilogue_people",
+  "role": "epilogue",
+  "order": 15,
+  "slides": [
+    {
+      "text_key": "ending.after.terminal_told_lands",
+      "mood": "fire",
+      "image": "sprite.story.buses",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.told_terminal"
+        }
+      ],
+      "cauterize": [
+        "lands"
+      ]
+    },
+    {
+      "text_key": "ending.after.terminal_quiet_lands",
+      "mood": "fire",
+      "image": "sprite.story.town_burning",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.kept_quiet"
+        }
+      ],
+      "cauterize": [
+        "lands"
+      ]
+    },
+    {
+      "text_key": "ending.after.terminal_told_delayed",
+      "mood": "dawn",
+      "image": "sprite.story.wire",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.told_terminal"
+        }
+      ],
+      "cauterize": [
+        "delayed"
+      ]
+    },
+    {
+      "text_key": "ending.after.terminal_quiet_delayed",
+      "mood": "ash",
+      "image": "sprite.story.wire",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.kept_quiet"
+        }
+      ],
+      "cauterize": [
+        "delayed"
+      ]
+    },
+    {
+      "text_key": "ending.after.terminal_open",
+      "mood": "dark",
+      "image": "sprite.story.buses",
+      "when": [
+        {
+          "if": "any",
+          "of": [
+            {
+              "if": "flag",
+              "flag": "main.told_terminal"
+            },
+            {
+              "if": "flag",
+              "flag": "main.kept_quiet"
+            }
+          ]
+        }
+      ],
+      "cauterize": [
+        "open"
+      ]
+    },
+    {
+      "text_key": "ending.after.wren_letter",
+      "mood": "dawn",
+      "image": "sprite.story.radio_set",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "side.dead_letters.relay"
+        },
+        {
+          "if": "flag",
+          "flag": "main.knows_wren"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.wren_ally",
+      "mood": "dawn",
+      "image": "sprite.story.field_road",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.wren_ally"
+        },
+        {
+          "if": "flag",
+          "flag": "side.dead_letters.relay",
+          "not": true
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.wren_unforgiven",
+      "mood": "dark",
+      "image": "sprite.story.radio_set",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.wren_unforgiven"
+        },
+        {
+          "if": "flag",
+          "flag": "side.dead_letters.relay",
+          "not": true
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.wren_unmet",
+      "mood": "dark",
+      "image": "sprite.story.radio_set",
+      "when": [
+        {
+          "if": "quest",
+          "quest": "quest.act1.band",
+          "state": "completed"
+        },
+        {
+          "if": "flag",
+          "flag": "main.knows_wren",
+          "not": true
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.reyes_ally",
+      "mood": "dawn",
+      "image": "sprite.story.line_gate",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.reyes_ally"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.reyes_away",
+      "mood": "dark",
+      "image": "sprite.story.line_gate",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.reyes_looks_away"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.solvay_taken",
+      "mood": "dark",
+      "image": "sprite.story.ward",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.solvay_taken"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.solvay_hidden",
+      "mood": "dark",
+      "image": "sprite.story.choir_hall",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.solvay_hidden"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.choir_silent",
+      "mood": "dawn",
+      "image": "sprite.story.mine_mouth",
+      "when": [
+        {
+          "if": "den_cleared",
+          "den": "den.coldwater.mine"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.choir_sings",
+      "mood": "dark",
+      "image": "sprite.story.mine_mouth",
+      "when": [
+        {
+          "if": "quest",
+          "quest": "quest.main.choir",
+          "state": "completed"
+        },
+        {
+          "if": "den_cleared",
+          "den": "den.coldwater.mine",
+          "not": true
+        },
+        {
+          "if": "quest",
+          "quest": "quest.under.finale",
+          "state": "completed",
+          "not": true
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.brandt_owes",
+      "mood": "dark",
+      "image": "sprite.story.river_boat",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "main.owes_brandt"
+        },
+        {
+          "if": "quest",
+          "quest": "quest.river.finale",
+          "state": "completed",
+          "not": true
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.brandt_paid",
+      "mood": "dark",
+      "image": "sprite.story.river_boat",
+      "when": [
+        {
+          "if": "quest",
+          "quest": "quest.main.toll",
+          "state": "completed"
+        },
+        {
+          "if": "flag",
+          "flag": "main.owes_brandt",
+          "not": true
+        },
+        {
+          "if": "quest",
+          "quest": "quest.river.finale",
+          "state": "completed",
+          "not": true
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.list_read",
+      "mood": "dawn",
+      "image": "sprite.story.wire",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "buffer.list_read"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.list_filed",
+      "mood": "dark",
+      "image": "sprite.story.stones",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "buffer.list_filed"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.sayre_confessed",
+      "mood": "dawn",
+      "image": "sprite.story.bus_shelter",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "strand.sayre_confessed"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.sayre_turned",
+      "mood": "dark",
+      "image": "sprite.story.bus_shelter",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "strand.sayre_turned"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.sayre_exposed",
+      "mood": "dark",
+      "image": "sprite.story.bus_shelter",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "strand.sayre_exposed"
+        }
+      ]
+    },
+    {
+      "text_key": "ending.after.strand",
+      "mood": "dark",
+      "image": "sprite.story.curtains",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "strand.refused"
+        }
+      ]
+    }
+  ]
+}

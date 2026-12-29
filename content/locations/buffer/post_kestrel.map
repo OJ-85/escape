@@ -27,7 +27,7 @@ r prop asset=sprite.world.office_chair physics=low
 s prop asset=sprite.world.generator physics=low
 t container kind=locker loot=loot.buffer.soldier
 u container kind=shelf loot=loot.common.office
-v spawn enemy=enemy.fca_trooper state=idle
+v spawn enemy=enemy.fca_trooper state=idle unless=buffer.list_aired
 w marker id=buffer.post_kestrel.post_3 patrol=post step=3
 x prop asset=sprite.buffer.crater
 y prop asset=sprite.buffer.ammo_crate physics=low

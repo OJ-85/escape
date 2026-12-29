@@ -1,6 +1,7 @@
 class_name HumanSpawn
 extends InfectedSpawn
 ## A `spawn` marker of a map. Humans go to HumanSystem and everybody else to InfectedSpawn.
+## With `unless=<flag>` the post is empty once the story flag is set.
 
 
 func _ready() -> void:
@@ -61,6 +62,9 @@ func _is_human() -> bool:
 
 func _is_free() -> bool:
 	if Services.save.is_destroyed(_marker.save_id) or _find_unit() != null:
+		return false
+	var quests: QuestLog = QuestLog.current(get_tree())
+	if quests != null and quests.has_flag(StringName(_marker.text("unless"))):
 		return false
 	return _random(&"spawn") < (_marker.props.get("chance", 1.0) as float)
 

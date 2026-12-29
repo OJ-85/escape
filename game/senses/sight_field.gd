@@ -70,6 +70,21 @@ func covers(point: Vector2, target_level: Layers.Level, margin: float = 0.0) -> 
 	return absf(angle_difference(facing, place.angle())) <= half_angle + margin / distance
 
 
+## Whether the rays that were cast last get to a point, give or take the depth of a wall.
+func reaches(point: Vector2) -> bool:
+	if cone_rays.is_empty() or not covers(point, level):
+		return false
+	var place: Vector2 = point - origin
+	var turned: float = angle_difference(facing, place.angle())
+	var rays: PackedFloat32Array = cone_rays
+	var share: float = (turned / half_angle + 1.0) / 2.0
+	if absf(turned) > half_angle or place.length() <= near_radius:
+		rays = near_rays
+		share = fposmod(turned / TAU, 1.0)
+	var index: int = clampi(roundi(share * (rays.size() - 1)), 0, rays.size() - 1)
+	return place.length() <= rays[index] + Units.PER_METRE * 0.5
+
+
 ## Casts the rays that the overlay draws.
 func cast(near: Node2D) -> void:
 	var half: float = half_angle

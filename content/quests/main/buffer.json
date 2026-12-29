@@ -21,7 +21,8 @@
     "on_complete": [
       {"do": "radio", "dialogue": "dialogue.main.beacon_off"},
       {"do": "experience", "tree": "wits", "amount": 100},
-      {"do": "start_quest", "quest": "quest.main.way_out"}
+      {"do": "start_quest", "quest": "quest.main.way_out"},
+      {"do": "start_quest", "quest": "quest.main.telephone"}
     ],
     "stages": [
       {

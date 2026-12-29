@@ -75,4 +75,31 @@ func test_music_follows_the_danger() -> void:
 	Events.hideout.siege_ended.emit(&"hideout.test")
 	await seconds(Content.tuning(&"audio").number("music.uneasy_seconds") + 0.4)
 	assert_eq(music.wanted(&"siege"), 0.0)
-	assert_gt(music.wanted(&"explore"), 0.0)
+	assert_eq(music.wanted(&"explore"), 0.0, "silence after a hunt")
+
+
+func test_calm_music_ends_and_silence_follows() -> void:
+	await open_sandbox("audio/yard")
+	var music: AudioMusic = _audio().music
+	await seconds(0.4)
+	assert_gt(music.wanted(&"explore"), 0.0, "arriving brings music")
+	Content.tuning(&"audio").override("music.passes.seconds", 1.0)
+	GameClock.advance_to_hour(22.5)
+	await seconds(0.4)
+	assert_eq(music.wanted(&"explore"), 0.0, "nothing plays just before night")
+	assert_eq(music.wanted(&"tension"), 0.0)
+	Content.tuning(&"audio").clear_overrides()
+
+
+func test_music_gives_way_to_a_scream() -> void:
+	await open_sandbox("audio/yard")
+	var music: AudioMusic = _audio().music
+	await seconds(3.0)
+	var calm: AudioStreamPlayer = music.get_child(0) as AudioStreamPlayer
+	var before: float = calm.volume_db
+	Services.audio.play_on(&"sfx.infected.shrieker_scream", sandbox.player)
+	await seconds(0.3)
+	var lost: float = before - calm.volume_db
+	assert_between(lost, 4.0, 6.0)
+	await seconds(5.0)
+	assert_almost_eq(calm.volume_db, before, 0.1)

@@ -44,6 +44,12 @@ func _physics_process(_delta: float) -> void:
 		switch(not enabled)
 
 
+## Creatures also cast shadows in this beam, see CreatureShadows.
+func _apply_level(level: Layers.Level) -> void:
+	super(level)
+	shadow_item_cull_mask |= CreatureShadows.LIGHT_BIT
+
+
 func switch(on: bool) -> void:
 	if on == enabled or (on and not available):
 		return
