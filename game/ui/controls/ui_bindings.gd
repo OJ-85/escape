@@ -40,6 +40,12 @@ const SECTIONS: Dictionary[StringName, Array] = {
 }
 ## These always work, so a player can never lock themselves out of the menus.
 const RESERVED: Array[StringName] = [&"pause", &"debug_console"]
+## Browsers keep some keys for themselves. Crouching forward with Ctrl and W closes the tab.
+const WEB_KEYS: Dictionary[StringName, Key] = {
+	&"crouch": KEY_C,
+	&"dodge": KEY_Z,
+	&"craft": KEY_B,
+}
 const TRIGGERS: Array[JoyAxis] = [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]
 const AXIS_THRESHOLD: float = 0.5
 
@@ -62,6 +68,8 @@ static func event_for(action: StringName, device: Device) -> InputEvent:
 
 
 static func default_for(action: StringName, device: Device) -> InputEvent:
+	if device == Device.KEYBOARD and WEB_KEYS.has(action) and OS.has_feature("web"):
+		return _key(WEB_KEYS[action])
 	var setting: Dictionary = ProjectSettings.get_setting("input/" + action, {})
 	return _first(setting.get("events", []) as Array, device)
 

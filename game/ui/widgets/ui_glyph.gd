@@ -4,6 +4,8 @@ extends Control
 ## is sharp at every size and needs no images.
 
 const THEME_TYPE: StringName = &"Glyph"
+## Where the engine cannot tell what the player's keyboard layout prints on a key.
+const NO_LAYOUT: Array[String] = ["headless", "web"]
 const PADDING: float = 11.0
 const LINE: float = 2.0
 const FILL_ALPHA: float = 0.12
@@ -68,7 +70,7 @@ static func key_name(event: InputEventKey) -> String:
 	var code: Key = event.keycode
 	if code == KEY_NONE:
 		code = event.physical_keycode
-		if DisplayServer.get_name() != "headless":
+		if not DisplayServer.get_name() in NO_LAYOUT:
 			code = DisplayServer.keyboard_get_keycode_from_physical(code)
 	return KEY_NAMES.get(code, OS.get_keycode_string(code)) as String
 
