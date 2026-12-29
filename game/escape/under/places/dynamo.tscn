@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://game/quests/places/story_place.tscn" id="1"]
+
+[node name="UnderDynamo" instance=ExtResource("1")]
+place_id = &"under.dynamo"
+prompt_key = &"under.use.dynamo"
+hold_seconds = 4.0

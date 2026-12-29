@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://game/quests/places/story_place.tscn" id="1"]
+
+[node name="UnderSheet" instance=ExtResource("1")]
+place_id = &"under.sheet"
+prompt_key = &"under.use.sheet"
+hold_seconds = 3.0

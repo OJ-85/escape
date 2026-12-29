@@ -1,0 +1,294 @@
+[
+  {
+    "id": "dialogue.under.ruth_ask",
+    "npc": "npc.main.lindqvist",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.under.survey",
+        "stage": "ask"
+      }
+    ],
+    "priority": 15,
+    "topic_key": "under.ruth_ask.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "under.ruth_ask.1"
+          },
+          {
+            "text_key": "under.ruth_ask.2"
+          },
+          {
+            "text_key": "under.ruth_ask.3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "under.ruth_ask.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "under.asked"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.under.ruth_back",
+    "npc": "npc.main.lindqvist",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.under.survey",
+        "stage": "back"
+      }
+    ],
+    "priority": 15,
+    "topic_key": "under.ruth_back.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "under.ruth_back.1",
+            "narration": true
+          },
+          {
+            "text_key": "under.ruth_back.2"
+          },
+          {
+            "text_key": "under.ruth_back.3"
+          },
+          {
+            "text_key": "under.ruth_back.4"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "under.ruth_back.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "under.map"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.under.pike_ask",
+    "npc": "npc.buffer.pike",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.under.charges",
+        "stage": "pike"
+      }
+    ],
+    "priority": 15,
+    "topic_key": "under.pike_ask.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "under.pike_ask.1"
+          },
+          {
+            "text_key": "under.pike_ask.2"
+          },
+          {
+            "text_key": "under.pike_ask.3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "under.pike_ask.yes",
+            "to": "end",
+            "effects": [
+              {
+                "do": "set_flag",
+                "flag": "under.pike"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.under.pike_parts",
+    "npc": "npc.buffer.pike",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.under.charges",
+        "stage": "parts"
+      }
+    ],
+    "priority": 15,
+    "topic_key": "under.pike_parts.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "under.pike_parts.1"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "under.pike_parts.give",
+            "to": "b",
+            "when": [
+              {
+                "if": "item",
+                "item": "item.electronics",
+                "count": 2
+              },
+              {
+                "if": "item",
+                "item": "item.battery",
+                "count": 1
+              }
+            ],
+            "effects": [
+              {
+                "do": "take_item",
+                "item": "item.electronics",
+                "count": 2
+              },
+              {
+                "do": "take_item",
+                "item": "item.battery",
+                "count": 1
+              },
+              {
+                "do": "give_item",
+                "item": "item.blasting_cap",
+                "count": 3
+              },
+              {
+                "do": "set_flag",
+                "flag": "under.caps"
+              }
+            ]
+          },
+          {
+            "text_key": "under.pike_parts.later",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "b",
+        "lines": [
+          {
+            "text_key": "under.pike_parts.2",
+            "narration": true
+          },
+          {
+            "text_key": "under.pike_parts.3"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "under.pike_parts.thanks",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.under.pike_more",
+    "npc": "npc.buffer.pike",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.under.charges",
+        "stage": "pack"
+      }
+    ],
+    "priority": 15,
+    "topic_key": "under.pike_more.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "under.pike_more.1"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "under.pike_more.give",
+            "to": "end",
+            "when": [
+              {
+                "if": "item",
+                "item": "item.electronics",
+                "count": 1
+              }
+            ],
+            "effects": [
+              {
+                "do": "take_item",
+                "item": "item.electronics",
+                "count": 1
+              },
+              {
+                "do": "give_item",
+                "item": "item.blasting_cap"
+              }
+            ]
+          },
+          {
+            "text_key": "under.pike_more.later",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

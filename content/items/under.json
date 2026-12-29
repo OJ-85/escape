@@ -1,0 +1,20 @@
+[
+  {
+    "id": "item.blasting_cap",
+    "name_key": "under.item.cap.name",
+    "desc_key": "under.item.cap.desc",
+    "icon": "icon.items.electronics",
+    "category": "material",
+    "stack_max": 6,
+    "value": 15
+  },
+  {
+    "id": "item.blasting_charge",
+    "name_key": "under.item.charge.name",
+    "desc_key": "under.item.charge.desc",
+    "icon": "icon.weapons.pipe_bomb",
+    "category": "material",
+    "stack_max": 3,
+    "value": 45
+  }
+]
