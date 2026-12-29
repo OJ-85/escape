@@ -135,6 +135,10 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "casts_shadow": {
+          "type": "boolean",
+          "description": "For flashes that light a whole street. Walls stop them, and creatures show in them."
+        },
         "colour": {
           "type": "string",
           "pattern": "^#[0-9a-f]{6}$"

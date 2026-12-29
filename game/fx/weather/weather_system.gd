@@ -104,11 +104,17 @@ func draw_now(lighting: LightingSystem) -> void:
 		&"ash": ash,
 		&"wetness": wetness,
 		&"storm": storm(),
+		&"glow": 1.0 + lighting.fog * _glow("fog") + lighting.rain * _glow("rain"),
 		&"ash_cover": maxf(ash * _tuning.number("ash_settles"), _lying_ash()),
 	}
 	_ground.show_over(view, level, values)
 	if _air.visible:
 		_air.show_over(view, level, values)
+
+
+## Beams show in the air, the more the more there is in it.
+static func _glow(kind: String) -> float:
+	return Content.tuning(&"senses").number("lights.glow_in_%s" % kind)
 
 
 func _wanted() -> Variant:
