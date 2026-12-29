@@ -1,0 +1,204 @@
+[
+  {
+    "id": "dialogue.companions.thole",
+    "npc": "npc.companions.thole",
+    "start": [
+      {
+        "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "with_us"}],
+        "to": "hub"
+      },
+      {"when": [{"if": "flag", "flag": "companions.thole.met"}], "to": "need"},
+      {"to": "first"}
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {"do": "start_quest", "quest": "quest.companions.thole"},
+          {"do": "set_flag", "flag": "companions.thole.met"}
+        ],
+        "lines": [
+          {"text_key": "companions.thole.first_1", "narration": true},
+          {"text_key": "companions.thole.first_2"},
+          {"text_key": "companions.thole.first_3"}
+        ],
+        "next": [{"to": "need"}]
+      },
+      {
+        "id": "need",
+        "lines": [{"text_key": "companions.thole.need"}],
+        "choices": [
+          {
+            "text_key": "companions.thole.give",
+            "to": "freed",
+            "when": [{"if": "item", "item": "item.suppressant"}]
+          },
+          {"text_key": "companions.say.later", "to": "end"}
+        ]
+      },
+      {
+        "id": "freed",
+        "effects": [
+          {"do": "take_item", "item": "item.suppressant"},
+          {"do": "companion_join", "npc": "npc.companions.thole"}
+        ],
+        "lines": [{"text_key": "companions.thole.freed_1"}, {"text_key": "companions.thole.freed_2"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "companions.thole.hub",
+            "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "home", "not": true}]
+          },
+          {
+            "text_key": "companions.thole.home_hub",
+            "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "home"}]
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "companions.say.follow",
+            "to": "follow",
+            "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "follow", "not": true}]
+          },
+          {
+            "text_key": "companions.say.wait",
+            "to": "wait",
+            "when": [
+              {"if": "companion", "npc": "npc.companions.thole", "state": "wait", "not": true},
+              {"if": "companion", "npc": "npc.companions.thole", "state": "home", "not": true}
+            ]
+          },
+          {
+            "text_key": "companions.say.hide",
+            "to": "hide",
+            "when": [
+              {"if": "companion", "npc": "npc.companions.thole", "state": "hide", "not": true},
+              {"if": "companion", "npc": "npc.companions.thole", "state": "home", "not": true}
+            ]
+          },
+          {
+            "text_key": "companions.say.home",
+            "to": "home",
+            "when": [
+              {"if": "companion", "npc": "npc.companions.thole", "state": "home", "not": true},
+              {"if": "has_home"}
+            ]
+          },
+          {
+            "text_key": "companions.say.patch",
+            "to": "patch",
+            "when": [
+              {"if": "companion", "npc": "npc.companions.thole", "state": "hurt"},
+              {"if": "item", "item": "item.bandage"}
+            ]
+          },
+          {
+            "text_key": "companions.say.work",
+            "to": "work",
+            "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "home"}]
+          },
+          {
+            "text_key": "companions.say.story",
+            "to": "story",
+            "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "safe"}],
+            "once": true
+          },
+          {
+            "text_key": "companions.say.leave",
+            "to": "leave",
+            "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "safe"}]
+          },
+          {"text_key": "companions.say.bye", "to": "end"}
+        ]
+      },
+      {
+        "id": "follow",
+        "effects": [{"do": "companion_order", "npc": "npc.companions.thole", "order": "follow"}],
+        "lines": [{"text_key": "companions.thole.follow"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "wait",
+        "effects": [{"do": "companion_order", "npc": "npc.companions.thole", "order": "wait"}],
+        "lines": [{"text_key": "companions.thole.wait"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "hide",
+        "effects": [{"do": "companion_order", "npc": "npc.companions.thole", "order": "hide"}],
+        "lines": [{"text_key": "companions.thole.hide"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "home",
+        "effects": [{"do": "companion_order", "npc": "npc.companions.thole", "order": "home"}],
+        "lines": [{"text_key": "companions.thole.home"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "patch",
+        "effects": [
+          {"do": "take_item", "item": "item.bandage"},
+          {"do": "companion_heal", "npc": "npc.companions.thole", "amount": 50}
+        ],
+        "lines": [{"text_key": "companions.reply.patched", "narration": true}],
+        "next": [{"to": "hub"}]
+      },
+      {
+        "id": "story",
+        "lines": [{"text_key": "companions.thole.story_1"}, {"text_key": "companions.thole.story_2"}],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "leave", "lines": [{"text_key": "companions.thole.leave"}], "next": [{"to": "hub"}]},
+      {
+        "id": "work",
+        "lines": [{"text_key": "companions.thole.work"}],
+        "choices": [
+          {
+            "text_key": "companions.say.repair",
+            "to": "end",
+            "effects": [{"do": "companion_role", "npc": "npc.companions.thole", "role": "repair"}]
+          },
+          {
+            "text_key": "companions.say.watch",
+            "to": "end",
+            "effects": [{"do": "companion_role", "npc": "npc.companions.thole", "role": "watch"}]
+          },
+          {
+            "text_key": "companions.say.nurse",
+            "to": "end",
+            "effects": [{"do": "companion_role", "npc": "npc.companions.thole", "role": "nurse"}]
+          },
+          {
+            "text_key": "companions.say.forage",
+            "to": "end",
+            "effects": [{"do": "companion_role", "npc": "npc.companions.thole", "role": "forage"}]
+          },
+          {
+            "text_key": "companions.say.rest",
+            "to": "end",
+            "effects": [{"do": "companion_role", "npc": "npc.companions.thole", "role": "rest"}]
+          },
+          {"text_key": "companions.say.never_mind", "to": "hub"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.companions.thole_call",
+    "npc": "npc.companions.thole",
+    "mode": "radio",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "companions.thole.radio_1"}, {"text_key": "companions.thole.radio_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  }
+]

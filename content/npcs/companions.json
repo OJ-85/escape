@@ -1,0 +1,30 @@
+[
+  {
+    "id": "npc.companions.teo",
+    "name_key": "companions.teo.name",
+    "look": "survivor",
+    "colour": "#8fa3b0",
+    "health": 80
+  },
+  {
+    "id": "npc.companions.thole",
+    "name_key": "companions.thole.name",
+    "look": "trooper",
+    "colour": "#8b94a3",
+    "health": 80
+  },
+  {
+    "id": "npc.companions.dahl",
+    "name_key": "companions.dahl.name",
+    "look": "ferryman",
+    "colour": "#b07a5a",
+    "health": 80
+  },
+  {
+    "id": "npc.companions.rusk",
+    "name_key": "companions.rusk.name",
+    "look": "scavenger",
+    "colour": "#8d8560",
+    "health": 80
+  }
+]

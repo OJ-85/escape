@@ -1,0 +1,75 @@
+[
+  {
+    "id": "quest.companions.teo",
+    "title_key": "companions.teo.title",
+    "summary_key": "companions.teo.summary",
+    "fail_when": [{"if": "companion", "npc": "npc.companions.teo", "state": "dead"}],
+    "stages": [
+      {
+        "id": "find",
+        "objectives": [
+          {
+            "id": "find",
+            "type": "reach",
+            "location": "location.millrace.strip_mall",
+            "text_key": "companions.teo.find"
+          }
+        ]
+      },
+      {
+        "id": "free",
+        "objectives": [
+          {
+            "id": "free",
+            "type": "meet",
+            "text_key": "companions.teo.free",
+            "when": [{"if": "companion", "npc": "npc.companions.teo", "state": "with_us"}]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "objectives": [
+          {
+            "id": "home",
+            "type": "meet",
+            "text_key": "companions.teo.home",
+            "when": [{"if": "companion", "npc": "npc.companions.teo", "state": "safe"}]
+          }
+        ]
+      }
+    ],
+    "on_complete": [{"do": "reputation", "faction": "faction.holdouts", "amount": 5}]
+  },
+  {
+    "id": "quest.companions.air_teo",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "companions.air.title",
+    "summary_key": "companions.air.summary",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "phase", "phase": "day"},
+      {"if": "quest", "quest": "quest.act1.hall", "state": "completed"},
+      {"if": "companion", "npc": "npc.companions.teo", "state": "stranded"},
+      {"if": "flag", "flag": "companions.teo.met", "not": true}
+    ],
+    "on_start": [
+      {"do": "radio", "dialogue": "dialogue.companions.teo_call"},
+      {"do": "start_quest", "quest": "quest.companions.teo"}
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "companions.air.title",
+            "when": [{"if": "region", "region": "region.millrace"}]
+          }
+        ]
+      }
+    ]
+  }
+]
