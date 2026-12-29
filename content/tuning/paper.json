@@ -28,7 +28,8 @@
   "blood": {
     "clean_below": 20,
     "eyes_from": 75,
-    "watched_from": 0.6
+    "watched_from": 0.6,
+    "warned_from": 0.25
   },
   "shift": {
     "check_seconds": 0.5,

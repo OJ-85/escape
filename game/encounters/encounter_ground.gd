@@ -18,6 +18,7 @@ func _init(on: RegionFill) -> void:
 func find(
 	def: EncounterDef, around: Vector2, heading: Vector2, random: RandomNumberGenerator
 ) -> Dictionary:
+	var off_the_road: Dictionary = {}
 	var ahead: float = heading.angle() if not heading.is_zero_approx() else random.randf() * TAU
 	for index: int in _tuning.integer("place.tries"):
 		# Straight ahead at first, then further and further to the sides.
@@ -31,9 +32,30 @@ func find(
 		)
 		var first: int = random.randi() % 4
 		for turn: int in 4:
-			if fits(def, cell, (first + turn) % 4):
-				return {"at": fill.plan.cell_to_world(cell), "turn": (first + turn) % 4}
-	return {}
+			if not fits(def, cell, (first + turn) % 4):
+				continue
+			var found: Dictionary = {
+				"at": fill.plan.cell_to_world(cell), "turn": (first + turn) % 4
+			}
+			if is_by_a_road(cell):
+				return found
+			if off_the_road.is_empty():
+				off_the_road = found
+			break
+	# Out in the woods there may be no road near, and people come by there too.
+	return off_the_road
+
+
+## In a region without a drawn ground plan a street is never far, so there it is always true.
+func is_by_a_road(cell: Vector2i) -> bool:
+	if fill.plan.drawing == null:
+		return true
+	var reach: int = _tuning.integer("place.by_road_m")
+	for y: int in [-reach, 0, reach]:
+		for x: int in [-reach, 0, reach]:
+			if fill.plan.drawing.has_road_at(cell + Vector2i(x, y)):
+				return true
+	return false
 
 
 func fits(def: EncounterDef, cell: Vector2i, turn: int) -> bool:

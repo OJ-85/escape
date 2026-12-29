@@ -1,0 +1,1 @@
+{"entries": [{"id": "heist", "script": "res://game/escape/heist/heist_rules.gd", "params": {"fields": {"heist": "ref:heists", "state": "one_of:running|won|lost"}}}]}

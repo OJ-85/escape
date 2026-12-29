@@ -1,0 +1,193 @@
+[
+  {
+    "id": "dialogue.heists.boom",
+    "npc": "npc.stacks.ruiz",
+    "mode": "topic",
+    "topic_key": "heists.boom.topic",
+    "priority": 14,
+    "when": [{"if": "flag", "flag": "river.seat"}, {"if": "flag", "flag": "river.boom_paid", "not": true}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.boom.a_1"},
+          {"text_key": "heists.boom.a_2"},
+          {"text_key": "heists.boom.price_1", "when": [{"if": "day", "max": 11}]},
+          {"text_key": "heists.boom.price_2", "when": [{"if": "day", "min": 12, "max": 19}]},
+          {"text_key": "heists.boom.price_3", "when": [{"if": "day", "min": 20}]}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.boom.yes_1",
+            "to": "done",
+            "effects": [
+              {"do": "take_item", "item": "item.suppressant", "count": 1},
+              {"do": "set_flag", "flag": "river.boom_paid"}
+            ],
+            "when": [
+              {"if": "day", "max": 11},
+              {"if": "item", "item": "item.suppressant", "count": 1}
+            ]
+          },
+          {
+            "text_key": "heists.boom.yes_2",
+            "to": "done",
+            "effects": [
+              {"do": "take_item", "item": "item.suppressant", "count": 2},
+              {"do": "set_flag", "flag": "river.boom_paid"}
+            ],
+            "when": [
+              {"if": "day", "min": 12, "max": 19},
+              {"if": "item", "item": "item.suppressant", "count": 2}
+            ]
+          },
+          {
+            "text_key": "heists.boom.yes_3",
+            "to": "done",
+            "effects": [
+              {"do": "take_item", "item": "item.suppressant", "count": 3},
+              {"do": "set_flag", "flag": "river.boom_paid"}
+            ],
+            "when": [
+              {"if": "day", "min": 20},
+              {"if": "item", "item": "item.suppressant", "count": 3}
+            ]
+          },
+          {"text_key": "heists.boom.no", "to": "end"}
+        ]
+      },
+      {"id": "done", "lines": [{"text_key": "heists.boom.done"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.heists.box",
+    "npc": "npc.air.pilot",
+    "mode": "topic",
+    "topic_key": "heists.box.topic",
+    "priority": 14,
+    "when": [
+      {"if": "quest", "quest": "quest.air.avionics", "state": "completed"},
+      {"if": "flag", "flag": "air.transponder", "not": true},
+      {"if": "route", "route": "route.air", "state": "underway", "not": true}
+    ],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.box.a_1"},
+          {"text_key": "heists.box.a_2"},
+          {"text_key": "heists.box.a_3"}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.box.yes",
+            "to": "done",
+            "effects": [{"do": "set_flag", "flag": "air.transponder"}]
+          },
+          {"text_key": "heists.box.no", "to": "end"}
+        ]
+      },
+      {"id": "done", "lines": [{"text_key": "heists.box.done"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.heists.siren",
+    "npc": "npc.main.tran",
+    "mode": "topic",
+    "topic_key": "heists.siren.topic",
+    "priority": 14,
+    "when": [
+      {"if": "flag", "flag": "signal.repaired"},
+      {"if": "flag", "flag": "signal.decoy", "not": true},
+      {"if": "route", "route": "route.signal", "state": "underway", "not": true}
+    ],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.siren.a_1"},
+          {"text_key": "heists.siren.a_2"},
+          {"text_key": "heists.siren.a_3"}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.siren.yes",
+            "to": "done",
+            "effects": [{"do": "set_flag", "flag": "signal.decoy"}]
+          },
+          {"text_key": "heists.siren.no", "to": "end"}
+        ]
+      },
+      {"id": "done", "lines": [{"text_key": "heists.siren.done"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.heists.fan",
+    "npc": "npc.main.lindqvist",
+    "mode": "topic",
+    "topic_key": "heists.fan.topic",
+    "priority": 14,
+    "when": [
+      {"if": "flag", "flag": "under.map"},
+      {"if": "flag", "flag": "under.fan", "not": true},
+      {"if": "route", "route": "route.under", "state": "underway", "not": true}
+    ],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.fan.a_1"},
+          {"text_key": "heists.fan.a_2"},
+          {"text_key": "heists.fan.a_3"}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.fan.yes",
+            "to": "done",
+            "effects": [{"do": "set_flag", "flag": "under.fan"}]
+          },
+          {"text_key": "heists.fan.no", "to": "end"}
+        ]
+      },
+      {"id": "done", "lines": [{"text_key": "heists.fan.done"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.heists.move",
+    "npc": "npc.buffer.amsel",
+    "mode": "topic",
+    "topic_key": "heists.move.topic",
+    "priority": 14,
+    "when": [
+      {"if": "flag", "flag": "paper.named"},
+      {"if": "flag", "flag": "paper.drost_moved", "not": true},
+      {"if": "flag", "flag": "main.reyes_looks_away", "not": true},
+      {"if": "flag", "flag": "strand.sayre_turned", "not": true},
+      {"if": "route", "route": "route.paper", "state": "underway", "not": true}
+    ],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "heists.move.a_1"},
+          {"text_key": "heists.move.a_2"},
+          {"text_key": "heists.move.a_3"}
+        ],
+        "choices": [
+          {
+            "text_key": "heists.move.yes",
+            "to": "done",
+            "effects": [{"do": "set_flag", "flag": "paper.drost_moved"}]
+          },
+          {"text_key": "heists.move.no", "to": "end"}
+        ]
+      },
+      {"id": "done", "lines": [{"text_key": "heists.move.done"}], "next": [{"to": "end"}]}
+    ]
+  }
+]

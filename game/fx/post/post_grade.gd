@@ -30,7 +30,7 @@ static func tuned(grade: StringName) -> PostGrade:
 	for field: StringName in FIELDS:
 		var value: Variant = data.get(String(field), result.get(field))
 		if value is Array:
-			value = Vector3(value[0] as float, value[1] as float, value[2] as float)
+			value = _factors(value as Array)
 		result.set(field, value)
 	return result
 
@@ -50,8 +50,27 @@ static func by_clock() -> PostGrade:
 	return tuned(phase).blend(tuned(next[phase]), share)
 
 
+## The same look with the tone of a region over it, from `post.regions`. The tones change colour
+## and hardly any brightness, because how light a place is tells the player what can be seen.
+func toned(region: StringName) -> PostGrade:
+	var word: String = String(region).trim_prefix("region.")
+	var tones: Dictionary = Content.tuning(&"art").table("post.regions")
+	if not tones.has(word):
+		return self
+	var tone: Dictionary = tones[word]
+	var result: PostGrade = blend(self, 0.0)
+	result.saturation *= tone["saturation"] as float
+	result.shadows *= _factors(tone["shadows"] as Array)
+	result.highlights *= _factors(tone["highlights"] as Array)
+	return result
+
+
 func blend(other: PostGrade, share: float) -> PostGrade:
 	var result: PostGrade = PostGrade.new()
 	for field: StringName in FIELDS:
 		result.set(field, lerp(get(field), other.get(field), share))
 	return result
+
+
+static func _factors(numbers: Array) -> Vector3:
+	return Vector3(numbers[0] as float, numbers[1] as float, numbers[2] as float)

@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from night_camp.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(0, 0, 1, 1, 11, 0, 1, 1, 1, 4, 1, 1, 5, 4, 1, 1, 0, 8, 1, 1)
+veil = PackedInt32Array(11, 3, 1, 1, 10, 8, 1, 1)
+walk_points = PackedVector2Array(0, 44, 0, 116, 0, 172, 0, 244, 20, 116, 20, 172, 44, 0, 44, 44, 44, 244, 44, 288, 76, 116, 76, 172, 148, 116, 148, 172, 204, 116, 204, 172, 276, 116, 276, 172, 332, 116, 332, 172, 340, 0, 340, 44, 384, 44, 384, 116, 384, 172, 384, 244, 384, 288)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(6, 20, 21, 7), PackedInt32Array(0, 7, 21, 22, 23, 18, 16, 14, 12, 10, 4, 1), PackedInt32Array(1, 4, 5, 2), PackedInt32Array(10, 12, 13, 11), PackedInt32Array(14, 16, 17, 15), PackedInt32Array(18, 23, 24, 19), PackedInt32Array(2, 5, 11, 13, 15, 17, 19, 24, 25, 8, 3), PackedInt32Array(8, 25, 26, 9)])
+prop_cells = Array[Vector2i]([Vector2i(0, 0), Vector2i(11, 0), Vector2i(4, 1), Vector2i(9, 1), Vector2i(1, 2), Vector2i(8, 2), Vector2i(11, 3), Vector2i(1, 4), Vector2i(5, 4), Vector2i(2, 6), Vector2i(8, 6), Vector2i(1, 7), Vector2i(6, 7), Vector2i(0, 8), Vector2i(10, 8)])
+prop_assets = PackedStringArray("sprite.world.tree_pine", "sprite.world.tree_pine", "sprite.world.mattress", "sprite.world.leaves_small", "sprite.world.suitcase", "sprite.world.mattress", "sprite.world.bush", "sprite.world.log", "sprite.world.barrel", "sprite.world.mattress", "sprite.world.mattress", "sprite.world.leaves_small", "sprite.world.body_bag", "sprite.world.tree_pine", "sprite.world.bush")
+prop_angles = PackedFloat32Array(0, 0, 20, 20, 15, 250, 40, 10, 0, 250, 20, 20, 80, 0, 40)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(6, 0), "props": {}}, {"type": &"light", "cell": Vector2i(5, 3), "props": {"colour": "#ffb366", "flicker": 0.6, "radius_m": 5.0}}, {"type": &"container", "cell": Vector2i(9, 4), "props": {"kind": "crate", "loot": "loot.millrace.night_camp"}}, {"type": &"exit", "cell": Vector2i(7, 8), "props": {}}, {"type": &"vault", "cell": Vector2i(1, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(5, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(5, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="NightCamp" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.millrace.night_camp"
+name_key = &"millrace.place.night_camp"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 9)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

@@ -18,11 +18,11 @@ def _rust(c, amount: float, more: float = 0.58, cell: float = 36):
     c.tint(smooth((c.noise(cell, 5) - more) * 6), p.RUST, amount)
 
 
-@tile("stacks.cobbles", metres=6)
+@tile("stacks.asphalt")
 def cobbles(c):
     """Granite setts, worn round by a century of carts, with a tide of grit between them."""
     _base(c, p.STEEL_DARK, 0.3)
-    x, y, tag = _hollow(c, 32, 24, 13)
+    x, y, tag = _hollow(c, 32, 512 / 21, 13)
     sett = c.rough(box(x, y, 0, 0, 28, 20, 7), 2.0, 9)
     body = np.clip(-sett / 8, 0, 1)
     c.colour[:] = np.array(p.DIRT) * 0.55
@@ -31,35 +31,34 @@ def cobbles(c):
     c.colour = c.colour + (tone - c.colour) * stone[..., None]
     c.tint(stone * (tag > 0.86), p.BRICK, 0.35)
     c.relief += body * 7 + (tag - 0.5) * 4
-    wet = smooth((c.noise(220, 4) - 0.55) * 6)
+    wet = smooth((c.noise(110, 4) - 0.55) * 4)
     c.shade(1.0 - wet * 0.30)
     c.shine[:] = 0.10 + wet * 0.55 * stone
-    c.shade(0.90 + c.noise(260, 4) * 0.2)
+    c.shade(0.90 + c.noise(130, 4) * 0.2)
     c.tint(smooth((c.noise(60, 4) - 0.66) * 8) * (1 - stone), p.GRASS, 0.7)
     c.grime(0.35, 120)
     c.finish()
 
 
-@tile("stacks.oily_concrete", metres=6)
+@tile("stacks.concrete")
 def oily_concrete(c):
-    """Slabs of three metres. Oil has soaked in and never dries."""
-    _base(c, p.CONCRETE, 0.30, 200)
+    """Slabs of two metres. Oil has soaked in and never dries."""
+    _base(c, p.CONCRETE, 0.26, 130)
     c.shade(0.70 + c.noise(9, 3) * 0.12)
-    x, y, tag = _hollow(c, 384, 384)
-    joint = np.clip(box(x, y, 0, 0, 384, 384, 2) + 3.4, 0, 3) / 3
+    x, y, tag = _hollow(c, 256, 256)
+    joint = np.clip(box(x, y, 0, 0, 256, 256, 2) + 3.4, 0, 3) / 3
     c.shade(0.93 + tag * 0.12)
     c.relief -= joint * 4
     c.tint(joint, p.INK, 0.75)
-    _cracks(c, 7, 34, 1.7, 2.0)
     near, second, stone = c.cells(9)
     c.tint((stone > 0.93) * np.clip(1.6 - near / 2, 0, 1), p.GRAVEL, 0.5)
-    field = c.noise(210, 5)
-    soaked = smooth((field - 0.53) * 9)
-    c.tint(soaked, p.TAR, 0.34)
-    fresh = smooth((field - 0.66) * 16)
-    c.tint(fresh, p.INK, 0.42)
+    field = c.noise(100, 5)
+    soaked = smooth((field - 0.46) * 3.5)
+    c.tint(soaked, p.TAR, 0.30)
+    fresh = smooth((field - 0.68) * 7)
+    c.tint(fresh, p.INK, 0.28)
     c.tint(smooth((c.noise(120, 4) - 0.66) * 8), p.RUST, 0.18)
-    c.shine[:] = 0.05 + soaked * 0.22 + fresh * 0.6
+    c.shine[:] = 0.05 + soaked * 0.22 + fresh * 0.4
     c.grime(0.16, 130)
     c.finish()
 

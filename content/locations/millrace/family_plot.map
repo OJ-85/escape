@@ -1,0 +1,27 @@
+// The family plot. Five stones cut by hand. The last has no date.
+@location location.millrace.family_plot
+@name millrace.place.family_plot
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+k prop asset=sprite.world.leaves_small angle=20
+G prop asset=sprite.millrace.gravestone physics=low
+F prop asset=sprite.world.fence_picket physics=low
+1 container kind=crate loot=loot.common.bedroom
+B prop asset=sprite.world.bench physics=low
+
+@level street
+ggggggEggggg
+gIIFIgggIIFI
+gggggggggggg
+ggGggGggGggg
+gggggggggggg
+ggGggGgggggT
+ggggggggIBIg
+gkgg1ggggggg
+gIIFIgggIIFI
+ggggggEggggg

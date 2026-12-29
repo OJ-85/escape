@@ -6,6 +6,8 @@ const PLACE: String = "location.millrace.%s"
 ## Runs to walk through. More seeds are checked without walking, in the unit tests.
 const SEEDS: Array[int] = [1, 2, 3]
 const LEG_CELLS: int = 15
+## In which every place has to come up once.
+const MOST_RUNS: int = 12
 
 
 func _open(run_seed: int = 1) -> void:
@@ -84,29 +86,50 @@ func _way_to(goal: Vector2i) -> Array[Vector2i]:
 	return way
 
 
+## One run shows only some of the places, so this deals runs until it has climbed in all of them.
 func test_every_way_up_and_down_works() -> void:
-	await _open()
-	var used: int = 0
-	for place: RegionPlace in _plan().places:
-		var map: MapLocation = _location(String(place.location_id).get_slice(".", 2))
-		for marker: MapMarker in map.markers(&"link"):
-			if marker.level != Layers.Level.STREET:
-				continue
-			await _put_player(marker.global_position())
-			await _kill_infected()
-			var link: TraversalLink = TraversalLink.nearest(
-				get_tree(), marker.global_position(), Layers.Level.STREET, 8.0
+	var left: Dictionary[StringName, bool] = _places_to_climb()
+	assert_gt(left.size(), 8)
+	for run_seed: int in range(1, MOST_RUNS + 1):
+		await _open(run_seed)
+		for place: RegionPlace in _plan().places:
+			if left.erase(place.location_id):
+				await _climb_in(_location(String(place.location_id).get_slice(".", 2)))
+		sandbox.free()
+		if left.is_empty():
+			break
+	assert_eq(left.keys(), [], "climbed everywhere")
+
+
+func _places_to_climb() -> Dictionary[StringName, bool]:
+	var def: RegionDef = RegionDef.find(&"region.millrace")
+	var ids: Array = def.sites["pool"] + def.drawn["scenes"]["pool"]
+	for entry: Dictionary in def.landmarks + def.crossings:
+		ids.append(entry["location"])
+	var result: Dictionary[StringName, bool] = {}
+	for id: String in ids:
+		if not RegionPlaceInfo.of(StringName(id)).markers(&"link").is_empty():
+			result[StringName(id)] = true
+	return result
+
+
+func _climb_in(map: MapLocation) -> void:
+	for marker: MapMarker in map.markers(&"link"):
+		if marker.level != Layers.Level.STREET:
+			continue
+		await _put_player(marker.global_position())
+		await _kill_infected()
+		var link: TraversalLink = TraversalLink.nearest(
+			get_tree(), marker.global_position(), Layers.Level.STREET, 8.0
+		)
+		link.use(sandbox.player)
+		var arrived: Callable = func() -> bool:
+			return (
+				_level() != Layers.Level.STREET
+				and not TraversalComponent.of(sandbox.player).is_moving()
 			)
-			link.use(sandbox.player)
-			var arrived: Callable = func() -> bool:
-				return (
-					_level() != Layers.Level.STREET
-					and not TraversalComponent.of(sandbox.player).is_moving()
-				)
-			assert_true(await bot.wait_until(arrived, 5.0), marker.save_id)
-			assert_true(_can_walk_on(), "%s leads somewhere" % marker.save_id)
-			used += 1
-	assert_gt(used, 8)
+		assert_true(await bot.wait_until(arrived, 5.0), marker.save_id)
+		assert_true(_can_walk_on(), "%s leads somewhere" % marker.save_id)
 
 
 ## Whether the player has room to go on after a climb.

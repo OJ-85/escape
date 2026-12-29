@@ -36,6 +36,17 @@
       "image": "sprite.story.river_dawn"
     },
     {
+      "text_key": "ending.river.paid",
+      "mood": "dark",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "river.boom_paid"
+        }
+      ],
+      "image": "sprite.story.river_boat"
+    },
+    {
       "text_key": "ending.river.carrier",
       "mood": "dark",
       "image": "sprite.story.river_dawn",

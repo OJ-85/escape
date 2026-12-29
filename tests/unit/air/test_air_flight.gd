@@ -179,3 +179,22 @@ func test_flying_straight_on_is_not_enough() -> void:
 		won += int(_fly(number, 1.0, false).hull > 0.0)
 	gut.p("straight on: %d of 20 through" % won)
 	assert_lt(won, 6)
+
+
+func test_a_transponder_fools_drones_and_helps_the_guns() -> void:
+	var plain: AirFlight = _empty()
+	var marked: AirFlight = _empty()
+	marked.has_transponder = true
+	for flight: AirFlight in [plain, marked]:
+		_drone_at(flight, flight.at + Vector2(10.0, 5.0))
+		_advance(flight, 0.5)
+	assert_gt(plain.exposure, 0.0)
+	assert_eq(marked.exposure, 0.0, "one of the family")
+	var shells: Array[int] = [0, 0]
+	for index: int in 2:
+		var flight: AirFlight = [plain, marked][index]
+		flight.drones.clear()
+		flight.at.x = flight.course.line - 300.0
+		flight.shell_burst.connect(func(_at: Vector2) -> void: shells[index] += 1)
+		_advance(flight, 6.0)
+	assert_gt(shells[1], shells[0], "the guns know the box")

@@ -1,0 +1,29 @@
+// The still. Copper pipe, clean jars and a fire that was put out with care.
+@location location.millrace.still
+@name millrace.place.still
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+f prop asset=sprite.world.log physics=low angle=10
+B prop asset=sprite.world.barrel physics=low
+D prop asset=sprite.world.barrel_blue physics=low
+1 container kind=crate loot=loot.millrace.still
+W container kind=shelf loot=loot.common.workshop
+
+@level street
+thggggggEggt
+ggggggggggkg
+gg######gggg
+gg#Wwww#gfgg
+gg#wwwwwgggg
+gg#wwww#gBgg
+gg##=###gggg
+gggggggggDgg
+gh1gfggggggh
+tgggggEggggt

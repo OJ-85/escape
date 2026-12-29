@@ -48,12 +48,83 @@
             "place": "brennock.hospital.xray",
             "on_done": [
               {
+                "do": "heist_begin",
+                "heist": "heist.signal.valve"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "away",
+        "need": "any",
+        "objectives": [
+          {
+            "id": "away",
+            "type": "meet",
+            "text_key": "heists.signal.away",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.signal.valve",
+                "state": "won"
+              }
+            ],
+            "on_done": [
+              {
                 "do": "give_item",
                 "item": "item.signal_valve",
                 "count": 1
               }
             ]
           },
+          {
+            "id": "kept",
+            "type": "meet",
+            "text_key": "heists.signal.kept",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "item",
+                "item": "item.signal_valve",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "dropped",
+            "type": "meet",
+            "text_key": "heists.lost",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.signal.valve",
+                "state": "lost"
+              }
+            ]
+          }
+        ],
+        "next": [
+          {
+            "to": "valve",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.signal.valve",
+                "state": "lost"
+              }
+            ]
+          },
+          {
+            "to": "parts"
+          }
+        ]
+      },
+      {
+        "id": "parts",
+        "objectives": [
           {
             "id": "parts",
             "type": "collect",

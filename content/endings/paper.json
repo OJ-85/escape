@@ -4,6 +4,7 @@
   "escaped": true,
   "slides": [
     {"text_key": "ending.paper.gate", "mood": "dawn", "image": "sprite.story.line_gate"},
+    {"text_key": "ending.paper.drost", "mood": "dark", "when": [{"if": "flag", "flag": "paper.drost_moved"}], "image": "sprite.story.line_gate"},
     {"text_key": "ending.paper.nell_out", "mood": "dawn", "image": "sprite.story.bus_shelter", "when": [{"if": "flag", "flag": "paper.gave_sample"}]},
     {"text_key": "ending.paper.nell_held", "mood": "dark", "image": "sprite.story.bus_shelter", "when": [{"if": "flag", "flag": "paper.nell_held"}]},
     {"text_key": "ending.paper.crew", "mood": "dawn", "image": "sprite.story.field_road", "when": [{"if": "flag", "flag": "paper.crew"}, {"if": "companions", "min": 1}]},

@@ -6,6 +6,9 @@ extends RefCounted
 const NO_GROUND: int = 255
 const FOLDER: String = "res://content/locations"
 
+## Markers that leave the ground they are on free to look at.
+const WITHOUT_BODY: Array[StringName] = [&"room", &"spawn", &"light", &"vault", &"window", &"door"]
+
 static var _known: Dictionary[StringName, RegionPlaceInfo] = {}
 
 var id: StringName = &""
@@ -21,6 +24,10 @@ var ground: PackedByteArray = []
 var ground_names: PackedStringArray = []
 ## Walls of the street level, in cells. The map draws them.
 var walls: Array[Rect2] = []
+## The markers of the street level alone, by type.
+var on_street: Dictionary[StringName, Array] = {}
+## Cells of the street level where something stands, or that somebody uses.
+var things: Dictionary[Vector2i, bool] = {}
 
 var _markers: Dictionary[StringName, Array] = {}
 
@@ -134,9 +141,18 @@ func _read_street(part: MapPart) -> void:
 					_set_open(corner + Vector2i(x, y), 0)
 	for rect: Rect2 in MapPart.rects(part.solid, 1.0):
 		walls.append(Rect2(rect.position + Vector2(corner), rect.size))
+	for at: Vector2i in part.prop_cells:
+		things[corner + at] = true
 	for data: Dictionary in part.markers:
-		if data["type"] in [&"window", &"container"]:
-			_set_open(data["cell"] as Vector2i, 0)
+		var type: StringName = data["type"]
+		var cell: Vector2i = data["cell"]
+		if type in [&"window", &"container"]:
+			_set_open(cell, 0)
+		if not type in WITHOUT_BODY:
+			things[cell] = true
+		if not on_street.has(type):
+			on_street[type] = []
+		on_street[type].append(data)
 
 
 func _set_open(cell: Vector2i, value: int) -> void:

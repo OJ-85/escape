@@ -38,12 +38,65 @@
             "place": "under.sheet",
             "on_done": [
               {
-                "do": "set_flag",
-                "flag": "under.sheet"
+                "do": "heist_begin",
+                "heist": "heist.under.sheet"
               }
             ],
             "text_key": "under.survey.sheet",
             "at": "location.coldwater.company_row"
+          }
+        ]
+      },
+      {
+        "id": "away",
+        "need": "any",
+        "objectives": [
+          {
+            "id": "away",
+            "type": "meet",
+            "text_key": "heists.under.away",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.under.sheet",
+                "state": "won"
+              }
+            ],
+            "on_done": [
+              {
+                "do": "set_flag",
+                "flag": "under.sheet"
+              }
+            ]
+          },
+          {
+            "id": "dropped",
+            "type": "meet",
+            "text_key": "heists.lost",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.under.sheet",
+                "state": "lost"
+              }
+            ]
+          }
+        ],
+        "next": [
+          {
+            "to": "sheet",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.under.sheet",
+                "state": "lost"
+              }
+            ]
+          },
+          {
+            "to": "back"
           }
         ]
       },

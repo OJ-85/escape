@@ -156,6 +156,22 @@ func load_reel() -> void:
 	_say(StringName("dialogue.signal.reel_%s" % name_of_reel))
 	Services.audio.play_ui(&"sfx.signal.reel")
 	_play_music()
+	if broadcast.reel == _tuning.integer("decoy.troops_at_reel"):
+		_land_troops()
+
+
+## The Authority follows the siren back to whoever set it off.
+func _land_troops() -> void:
+	if not QuestLog.current(get_tree()).has_flag(SignalNight.DECOY):
+		return
+	for _one: int in _tuning.integer("decoy.troopers"):
+		var from: Vector2 = _entry()
+		if from != NightEntry.NOWHERE:
+			var system: HumanSystem = HumanSystem.current(get_tree())
+			var unit: HumanUnit = system.spawn(&"enemy.fca_trooper", from, Layers.Level.STREET)
+			unit.provoke()
+			unit.warn(_player(), _player().global_position)
+	Events.ui.toast_requested.emit(&"heists.signal.troops", {})
 
 
 ## The night is over and the Line is still shut. The quest fails, and the route goes back to

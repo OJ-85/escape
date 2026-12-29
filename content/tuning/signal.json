@@ -29,6 +29,11 @@
     "rebuild_seconds": 4,
     "hum_seconds": 4
   },
+  "decoy": {
+    "budget_factor": 0.65,
+    "troops_at_reel": 1,
+    "troopers": 4
+  },
   "siege": {
     "least_day": 25,
     "budget_factor": 0.75,

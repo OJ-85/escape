@@ -1,0 +1,39 @@
+{
+  "quiet": {"tags": ["start", "hideout", "trader", "settlement", "holdouts", "roost", "scavengers", "post", "market", "choir", "camp", "boss"]},
+  "near_den_m": 45,
+  "near_den_times": 2.5,
+  "condition_times": 2.0,
+  "apart_m": 9,
+  "regions": {
+    "millrace": {"open_per_hectare": 5, "door_share": 0.20, "wall_per_room": 0.25, "nest_share": 0.06},
+    "brennock": {"open_per_hectare": 9, "door_share": 0.26, "wall_per_room": 0.36, "nest_share": 0.035},
+    "stacks": {"open_per_hectare": 7, "door_share": 0.24, "wall_per_room": 0.5, "nest_share": 0.07},
+    "coldwater": {"open_per_hectare": 3, "door_share": 0.26, "wall_per_room": 0.5, "nest_share": 0.09},
+    "buffer": {"open_per_hectare": 8, "door_share": 0.28, "wall_per_room": 0.6, "nest_share": 0.12}
+  },
+  "scenes": {
+    "open": [
+      {"id": "ran", "weight": 3, "things": [["belongings", -1.4, 0.3, 0], ["body_prone", 0.9, 0, 0]]},
+      {"id": "crawled", "weight": 2, "things": [["pool_dry", -2.6, 0, 0], ["hands_crawl", -0.8, 0, 0], ["body_prone_wine", 1.9, 0, 0]]},
+      {"id": "dragged_off", "weight": 3, "things": [["pool_dry", -2.0, 0, 0], ["drag", 0.4, 0, 0]]},
+      {"id": "left_behind", "weight": 3, "things": [["belongings", 0, 0, 0]]},
+      {"id": "picked_clean", "weight": 2, "things": [["body_bones", 0, 0, 0], ["claws", -1.3, 0.9, 40]]},
+      {"id": "together", "weight": 1, "things": [["body_prone", -0.6, -0.6, 0], ["body_curled", 0.5, 0.8, 200], ["pool_dry_small", 1.8, -0.4, 0]]}
+    ],
+    "door": [
+      {"id": "nobody_opened", "weight": 3, "things": [["hands_door", 1.0, 0, 180], ["pool_dry_small", 1.8, 0.5, 0]]},
+      {"id": "burst_out", "weight": 3, "things": [["barricade", 1.9, 0, 0]]},
+      {"id": "pulled_in", "weight": 2, "things": [["drag", 2.2, 0, 0], ["claws", 0.9, 0, 0]]},
+      {"id": "almost_home", "weight": 1, "things": [["body_prone", 2.2, 0.2, 180]]}
+    ],
+    "wall": [
+      {"id": "waited", "weight": 4, "things": [["body_sitting", 0.75, 0, 0]]},
+      {"id": "hid", "weight": 2, "things": [["body_curled", 0.8, 0, 90]]},
+      {"id": "bitten", "weight": 2, "things": [["pool_dry", 0.9, 0, 0], ["claws", 0.8, 1.0, 90]]},
+      {"id": "old", "weight": 1, "things": [["body_bones", 0.9, 0, 90]]}
+    ],
+    "nest": [
+      {"id": "nest", "weight": 1, "things": [["nest", 1.0, 0, 0], ["claws", 0.3, 0, 90]]}
+    ]
+  }
+}

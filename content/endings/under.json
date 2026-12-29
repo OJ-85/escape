@@ -4,6 +4,7 @@
   "escaped": true,
   "slides": [
     {"text_key": "ending.under.dust", "mood": "dark", "image": "sprite.story.mine_mouth"},
+    {"text_key": "ending.under.fan", "mood": "dark", "when": [{"if": "flag", "flag": "under.fan"}], "image": "sprite.story.mine_mouth"},
     {"text_key": "ending.under.carrier", "mood": "dark", "image": "sprite.story.mine_mouth", "carrier": true},
     {"text_key": "ending.under.field", "mood": "dawn", "image": "sprite.story.field_road"},
     {"text_key": "ending.under.ruth", "mood": "dawn", "image": "sprite.story.porch"},

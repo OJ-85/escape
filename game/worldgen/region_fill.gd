@@ -18,6 +18,8 @@ const FIRST_YARD: int = 4
 const FENCE_INSET: int = 2
 const PATH_WIDTH: int = 2
 const TRIES: int = 6
+## Where a scene has this ground, it shows what lies around it instead.
+const SCENE_GROUND: String = "tile.world.grass"
 const PHYSICS: Dictionary[String, Cell] = {"solid": Cell.SOLID, "low": Cell.LOW, "veil": Cell.VEIL}
 
 var plan: RegionPlan = null
@@ -33,6 +35,8 @@ var paint_names: PackedStringArray = []
 var under_roads: PackedByteArray = []
 ## Each is {cell, asset, angle}.
 var props: Array[Dictionary] = []
+## Scenes of what happened here, as {id, kind, cell}. Their things are in `props`.
+var traces: Array[Dictionary] = []
 ## In the format of MapPart.markers.
 var markers: Array[Dictionary] = []
 ## Stretches of road between two crossroads.
@@ -63,6 +67,7 @@ func _init(from: RegionPlan, run_seed: int) -> void:
 		RegionDrawnGround.new(self, _random).lay()
 	_mix_paint()
 	roofways = RegionRoofways.new(plan, run_seed)
+	traces = RegionTraces.new(self, run_seed).lay()
 
 
 ## Joins the ground of the places to that around them, for RegionGroundLook.
@@ -82,7 +87,12 @@ func _mix_paint() -> void:
 			for x: int in info.size.x:
 				var ground: int = info.ground[y * info.size.x + x]
 				var index: int = (place.cell.y + y) * size.x + place.cell.x + x
-				paint[index] = NO_TILE if ground == RegionPlaceInfo.NO_GROUND else numbers[ground]
+				if ground == RegionPlaceInfo.NO_GROUND:
+					paint[index] = NO_TILE
+				elif (
+					place.kind != RegionPlace.SCENE or paint_names[numbers[ground]] != SCENE_GROUND
+				):
+					paint[index] = numbers[ground]
 
 
 func _lay_grid() -> void:

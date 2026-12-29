@@ -1,6 +1,6 @@
 # Millrace
 
-The first region: a small mill town between a creek and the river: a main street, loops of houses with cul-de-sacs, a railway in the south and woods all around. New game opens it. A run starts in the line depot, and the way on to Brennock is the river bridge in the east. Every seed deals the town anew.
+The first region: a small mill town between a creek and the river: a main street, loops of houses with cul-de-sacs, a railway in the south and woods all around. New game opens it. A run starts in the line depot, which lies in another part of the town each time, and the way on to Brennock is the river bridge in the east. It has three ground plans, `creek`, `millpond` and `ridge`, and every seed deals the town anew on one of them.
 
 ![One dealing of the town](millrace/region.jpg)
 
@@ -10,9 +10,18 @@ The first region: a small mill town between a creek and the river: a main street
 | --- | --- |
 | Landmarks, always there | `line_depot` (start), `firehouse` (hideout), `school` (den), `strip_mall`, `water_tower`, `station` (den), `church`, `river_bridge` (crossing) |
 | Always there | `radio_shop` (hideout), `clinic` (den) |
-| 11 to 13 of these 15 | `house_alder`, `house_birch`, `house_cedar`, `house_dogwood`, `duplex`, `gas_station`, `diner`, `laundromat`, `auto_shop`, `pharmacy`, `police_post`, `park`, `allotments`, `storage`, `construction` |
+| 7 or 8 of these 15 | `house_alder`, `house_birch`, `house_cedar`, `house_dogwood`, `duplex`, `gas_station`, `diner`, `laundromat`, `auto_shop`, `pharmacy`, `police_post`, `park`, `allotments`, `storage`, `construction` |
 
 The files are `content/locations/millrace/<place>.map`. A picture of each is in `docs/features/millrace/`. The rules for where they may stand are in `content/regions/millrace.json`, described in [worldgen.md](worldgen.md).
+
+## Scenes and what has happened
+
+- **Scenes:** 12 to 14 small ones from a pool of 31 fill the land between the houses, such as a birthday picnic nobody cleared, a hunting blind or a school run that ended in a ditch. More than a third hold something that exists nowhere else (`content/items/millrace_finds.json`, found through `content/loot/millrace/scenes.json`).
+- **Conditions:** in every run one quarter is flooded, burnt or swept by the Authority, with its own ground, wreckage and two scenes that stand only there.
+- **Shared between two runs:** about 60 % of the places, scenes included. `test_millrace_runs.gd` allows 65 %.
+- **Packs** stand on the way to the bridge. See [worldgen.md](worldgen.md).
+
+No quest, job or person may count on a place that is not always there.
 
 ## What other work can build on
 

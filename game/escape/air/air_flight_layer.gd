@@ -7,6 +7,7 @@ signal landed
 
 const LAYER: int = 45
 const FADE_SECONDS: float = 1.6
+const TRANSPONDER: StringName = &"air.transponder"
 const ROTOR_EVERY: float = 2.4
 
 ## Whether somebody aboard knows engines.
@@ -78,6 +79,8 @@ func _start() -> void:
 	var course: AirFlightCourse = AirFlightCourse.make(Rng.fixed(&"air_flight", &"course"))
 	var harm: float = RunMode.current().damage_taken()
 	flight = AirFlight.new(course, Rng.stream(&"air_flight"), harm, is_helped)
+	var quests: QuestLog = QuestLog.current(get_tree())
+	flight.has_transponder = quests != null and quests.has_flag(TRANSPONDER)
 	_view = AirFlightView.new()
 	_view.flight = flight
 	add_child(_view)
@@ -90,7 +93,7 @@ func _start() -> void:
 	_connect_flight()
 	_view.refresh(0.0)
 	_hud.refresh(flight, 0.0)
-	_hud.say(&"air.flight.say_start")
+	_hud.say(&"heists.air.say_box" if flight.has_transponder else &"air.flight.say_start")
 	_fade(1.0, 0.0)
 
 

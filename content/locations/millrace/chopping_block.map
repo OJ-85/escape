@@ -1,0 +1,27 @@
+// The woodcutter's stand. Half a winter of wood, split and stacked. The axe is gone.
+@location location.millrace.chopping_block
+@name millrace.place.chopping_block
+@size 11 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+l prop asset=sprite.world.leaves angle=75
+f prop asset=sprite.world.log physics=low angle=10
+n prop asset=sprite.world.rock_flat
+1 container kind=crate loot=loot.millrace.wood
+2 container kind=crate loot=loot.common.hardware
+S prop asset=sprite.world.log physics=low angle=95
+
+@level street
+tggggEggggt
+gggfggggggg
+gggggggfggg
+gg1ggnggggg
+gggggggggSg
+gfggggg2ggg
+gggfggggggg
+gggggglgggh
+tggggggEggt

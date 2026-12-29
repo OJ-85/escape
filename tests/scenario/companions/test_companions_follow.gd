@@ -77,40 +77,45 @@ func test_a_companion_follows_across_millrace() -> void:
 	gut.p("furthest behind: %.1f m" % _witness.furthest_m)
 
 
+## One run shows only some of the places, so the second run adds those the first did not have.
 func test_a_companion_follows_up_and_down_every_kind_of_ladder() -> void:
-	await _open("millrace", 1)
-	var used: int = 0
-	for location: Node in get_tree().get_nodes_in_group(MapLocation.GROUP):
-		for marker: MapMarker in (location as MapLocation).markers(&"link"):
-			if marker.level != Layers.Level.STREET:
-				continue
-			await _put(marker.global_position(), Layers.Level.STREET)
-			for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
-				node.queue_free()
-			if _witness == null:
-				await _bring()
-			assert_true(await bot.wait_until(func() -> bool: return _witness.is_beside(4.0), 15.0))
-			await bot.frames(3)
-			var jumps: int = _witness.jumps
-			for level: Layers.Level in [Layers.Level.STREET, Layers.Level.ROOF]:
-				var link: TraversalLink = TraversalLink.nearest(
-					get_tree(), sandbox.player.global_position, level, Units.m(3.0)
-				)
-				if link == null:
-					continue
-				await bot.go_to(link.global_position, 10.0, 5.0)
-				link.use(sandbox.player)
-				var moves: TraversalComponent = TraversalComponent.of(sandbox.player)
-				assert_true(
-					await bot.wait_until(func() -> bool: return not moves.is_moving(), 15.0)
-				)
-				assert_true(
-					await bot.wait_until(func() -> bool: return _witness.is_beside(4.0), 15.0),
-					"%s from %s" % [marker.save_id, Layers.Level.find_key(level)]
-				)
-			assert_eq(_witness.jumps, jumps, marker.save_id)
-			used += 1
-	assert_gt(used, 8)
+	var used: Dictionary[StringName, bool] = {}
+	for run_seed: int in [1, 2]:
+		await _open("millrace", run_seed)
+		_witness = null
+		for location: Node in get_tree().get_nodes_in_group(MapLocation.GROUP):
+			for marker: MapMarker in (location as MapLocation).markers(&"link"):
+				if marker.level == Layers.Level.STREET and not used.has(marker.save_id):
+					used[marker.save_id] = true
+					await _climb_together(marker)
+		sandbox.free()
+	assert_gt(used.size(), 8)
+
+
+func _climb_together(marker: MapMarker) -> void:
+	await _put(marker.global_position(), Layers.Level.STREET)
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		node.queue_free()
+	if _witness == null:
+		await _bring()
+	assert_true(await bot.wait_until(func() -> bool: return _witness.is_beside(4.0), 15.0))
+	await bot.frames(3)
+	var jumps: int = _witness.jumps
+	for level: Layers.Level in [Layers.Level.STREET, Layers.Level.ROOF]:
+		var link: TraversalLink = TraversalLink.nearest(
+			get_tree(), sandbox.player.global_position, level, Units.m(3.0)
+		)
+		if link == null:
+			continue
+		await bot.go_to(link.global_position, 10.0, 5.0)
+		link.use(sandbox.player)
+		var moves: TraversalComponent = TraversalComponent.of(sandbox.player)
+		assert_true(await bot.wait_until(func() -> bool: return not moves.is_moving(), 15.0))
+		assert_true(
+			await bot.wait_until(func() -> bool: return _witness.is_beside(4.0), 15.0),
+			"%s from %s" % [marker.save_id, Layers.Level.find_key(level)]
+		)
+	assert_eq(_witness.jumps, jumps, marker.save_id)
 
 
 ## The shortest walk from the start, by plain search over the cells.

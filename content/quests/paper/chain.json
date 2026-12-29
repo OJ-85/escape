@@ -44,7 +44,6 @@
     "title_key": "paper.uniform.title",
     "summary_key": "paper.uniform.summary",
     "on_complete": [
-      {"do": "give_item", "item": "item.contractor_uniform"},
       {"do": "experience", "tree": "wits", "amount": 60}
     ],
     "stages": [
@@ -56,10 +55,12 @@
             "type": "interact",
             "text_key": "paper.uniform.find",
             "at": "location.buffer.motor_pool",
-            "place": "buffer.motor_pool.uniform"
+            "place": "buffer.motor_pool.uniform",
+            "on_done": [{"do": "give_item", "item": "item.contractor_uniform"}, {"do": "heist_begin", "heist": "heist.paper.uniform"}]
           }
         ]
-      }
+      },
+      {"id": "away", "need": "any", "objectives": [{"id": "away", "type": "meet", "text_key": "heists.paper.away", "at": "anywhere", "when": [{"if": "heist", "heist": "heist.paper.uniform", "state": "won"}]}, {"id": "dropped", "type": "meet", "text_key": "heists.lost", "at": "anywhere", "when": [{"if": "heist", "heist": "heist.paper.uniform", "state": "lost"}]}]}
     ]
   },
   {

@@ -1,0 +1,95 @@
+keys,en
+heists.lost,They took it back
+heists.river.take,Take the gearbox out of the impounded launch at the container port
+heists.river.use,Unbolt the gearbox
+heists.river.away,Get the gearbox away from the container port
+heists.river.husks,The last bolt lets go with a bang. Something between the containers wakes up.
+heists.river.drone,A drone lifts off the river and turns its lamp toward the quay.
+heists.river.troopers,Boots on the quay. They want their launch back.
+heists.signal.away,Get the valve out of the hospital in one piece
+heists.signal.kept,You already have a valve
+heists.signal.wake,"The X-ray machine whines, clicks and dies. Every ward heard it."
+heists.signal.runners,Running feet on the stairs.
+heists.under.away,Get away from Company Row with the sheet
+heists.under.choir,Lamps between the houses. The Choir has seen you dig among its dead.
+heists.under.led,"They have stopped shouting and begun to hum, and something is following the sound."
+heists.air.away,Get away from the drone shed with the instruments
+heists.air.drones,A light on the rack turns red. Two drones lift off without anybody touching them.
+heists.air.troopers,"""Shed, report."" Nobody reports, so they send a patrol."
+heists.paper.away,"Leave the motor pool. Wear the uniform and walk, or run for it."
+heists.paper.inspection,"A truck stops outside. Inspection. They have a list, and no contractor on it stands around without overalls."
+heists.boom.topic,Does anybody get past the boom without a fight?
+heists.boom.a_1,"Boom crew, two on, two off, one of them's always asleep. They're from here. Did you know that?"
+heists.boom.a_2,"They take medicine. Lamps go dark at the boom, boats stay tied up. Upriver's another crew, I can't, no. Not those."
+heists.boom.price_1,One suppressant. That's this week. It goes up. Everything goes up.
+heists.boom.price_2,"Two suppressants. It was one. People are getting sicker, so, two."
+heists.boom.price_3,"Three. I know. I know! They can hear the planes warming up same as you."
+heists.boom.yes_1,(Give Ruiz one suppressant.)
+heists.boom.yes_2,(Give Ruiz two suppressants.)
+heists.boom.yes_3,(Give Ruiz three suppressants.)
+heists.boom.no,I'll take my chances.
+heists.boom.done,"Okay. One boat, no lamps, nobody saw a thing. Go on any night you like."
+heists.box.topic,There's a box on these instruments that keeps blinking.
+heists.box.a_1,"Transponder. It tells every drone on the river that it's one of the family."
+heists.box.a_2,"Leave it in, and most of them wave us through. Friendly, no. Blind, sort of."
+heists.box.a_3,"The guns on the Line read the same box. They'd know exactly where to look. Your call, I just drive."
+heists.box.yes,Leave it blinking.
+heists.box.no,Let me think about it.
+heists.box.done,"Transponder, on. Conscience, off. Next item."
+heists.siren.topic,Can we draw some of them away from the mast?
+heists.siren.a_1,"Misdirection. There's a storm siren on the bus depot. I can put it on a cue, right when you go live."
+heists.siren.a_2,Half your audience walks out and goes to the other show.
+heists.siren.a_3,"But the Authority hears sirens too. They'll come for the stage manager. Second reel, I'd say, with rifles."
+heists.siren.yes,Cue the siren.
+heists.siren.no,No. Keep it quiet.
+heists.siren.done,"Siren's on the board. Show me that knot. No, again."
+heists.fan.topic,Is there any way to clear the air down there?
+heists.fan.a_1,"The company put in a fan when the men began to faint. She still has it, up behind the dynamo."
+heists.fan.a_2,"Run it and you can leave your mask off. But it drinks from the same dynamo, so the lamps won't last."
+heists.fan.a_3,"Breathe or see. They never did give us both. Plum?"
+heists.fan.yes,I'd rather breathe.
+heists.fan.no,I'll keep the lamps.
+heists.fan.done,"Red lever, behind the belt. Mind your sleeve. She took a man's sleeve once, and he was in it."
+heists.move.topic,Can Lieutenant Drost be somewhere else that day?
+heists.move.a_1,"There is a form for that. There is a form for everything except asking why."
+heists.move.a_2,The lieutenant would be sent to count the trucks at the motor pool. That takes all day. I have counted them.
+heists.move.a_3,"However. A transfer raises a query, and a query goes to the blood tent. Corporal Ilves would be told to watch hands."
+heists.move.yes,Send the form.
+heists.move.no,"No, leave it."
+heists.move.done,"Filed under vehicles. I am sorry, vehicles. Keep your own blood clean, if it can be arranged."
+heists.air.say_box,"Box is on. The drones think we're family. The guns will know better, so keep moving."
+heists.signal.troops,The siren has been traced. Troopers are coming for the mast.
+ending.river.paid,"At the boom a man in a dark hut turns his chair to the wall and counts pills into a bottle. He tells himself it was a log that went by."
+ending.air.box,"The box blinks all the way over. On a screen somewhere you are a drone coming home, and somebody writes down that you landed."
+ending.signal.siren,"The siren on the depot howled until its battery died. In the morning they find it standing in a crowd, every face turned up to it."
+ending.under.fan,"The old fan went on turning after you. For a while there was good air in Number 6, and nobody left down there to need it."
+ending.paper.drost,"Lieutenant Drost counts trucks until dark, comes out one short, and counts them again. By then nobody remembers who sent the form."
+heists.lead.satchel_use,Open the satchel
+heists.lead.satchel_1,"An oilskin satchel on the bank, tied to a stake so that somebody would find it. Nobody came."
+heists.lead.satchel_2,"""Room for two more. We float you out past the boom at night, no lamps. Ask for Toll at the dock in The Stacks."""
+heists.lead.satchel_3,"""Bring something to show you're serious. There's a box of ours by the freight tunnel in Brennock."""
+heists.lead.satchel_take,A boat. Out of here.
+heists.lead.drop_use,Open the marked box
+heists.lead.drop_1,"The box has a wave chalked on the lid. Inside is a full can of fuel, wrapped in a boat's flag."
+heists.lead.drop_2,"Under the can is a list of names, most of them crossed out. At the bottom there is room for one more."
+heists.lead.drop_take,(Write yourself on the list and take the can.)
+heists.lead.survey_use,Look into the surveyor's case
+heists.lead.survey_1,"A surveyor's case. The County sent a crew up here to measure how far the wall would reach."
+heists.lead.survey_2,"""Coldwater, Number 6. Old east gallery runs under our line and out the far side. Told the office. Office said the mine is closed."""
+heists.lead.survey_3,"""R. Lindqvist drew it, ask her. The mine rescue cabinet went to Saint Anselm in Brennock when the mine shut."""
+heists.lead.survey_take,A way under the wall.
+heists.lead.cabinet_use,Open the rescue cabinet
+heists.lead.cabinet_1,"MINE RESCUE, NO. 6, in white paint. The glass is whole. It has hung here for twenty years and nobody needed it."
+heists.lead.cabinet_2,"One mask is still soft enough to wear. Somebody checked it every spring and signed the tag. R. Lindqvist."
+heists.lead.cabinet_take,(Take the mask and its filter.)
+heists.lead.log_use,Read the crew's log
+heists.lead.log_1,"The log of the helicopter on the roof. The crew carried it down all these stairs, and then nobody carried it on."
+heists.lead.log_2,"""Second aircraft on the ground at Tanner Field, Coldwater. Medevac, looks whole. One rotor blade short. Same model as ours."""
+heists.lead.log_3,"The last entry is in another hand. ""Blades on ours are fine. Everything else isn't."""
+heists.lead.log_take,"One needs a blade, one has them."
+heists.mark.title,A wave in chalk
+heists.mark.summary,Somebody takes people out of Calder by boat. They left a box by the freight tunnel in Brennock for whoever is serious.
+heists.mark.drop,Find the marked box beside the freight tunnel in Brennock
+heists.rescue.title,Mine rescue
+heists.rescue.summary,"An old gallery of Number 6 runs under the Line. The rescue gear of the mine hangs in Saint Anselm, in Brennock."
+heists.rescue.cabinet,Find the mine rescue cabinet in Saint Anselm Hospital

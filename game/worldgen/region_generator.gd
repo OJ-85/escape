@@ -7,6 +7,7 @@ extends RefCounted
 ## finds no room, the whole layout starts again with other numbers.
 
 const ATTEMPTS: int = 60
+const DRAWING_TRIES: float = 20.0
 ## Nothing special happens this near the start, in metres.
 const CALM_M: float = 45.0
 const ZONE_ANY: String = "any"
@@ -24,7 +25,12 @@ var _rules: Array[Dictionary] = []
 static func generate(def: RegionDef, run_seed: int) -> RegionPlan:
 	for attempt: int in ATTEMPTS:
 		var random: RandomNumberGenerator = random_for(run_seed, "%s/%d" % [def.id, attempt])
-		var plan: RegionPlan = RegionGenerator.new(def, random)._try()
+		var generator: RegionGenerator = RegionGenerator.new(def, random)
+		if not def.drawn.is_empty():
+			# The same drawing for several tries, or those with less room would be rare.
+			var pick: String = "%s/drawing/%d" % [def.id, floori(attempt / DRAWING_TRIES)]
+			generator.use_drawing(RegionDrawing.pick(def, random_for(run_seed, pick)))
+		var plan: RegionPlan = generator._try()
 		if plan != null:
 			return plan
 	push_error("%s: no layout found for seed %d, its rules are too tight" % [def.id, run_seed])
@@ -72,10 +78,12 @@ func _add_rule(entry: Dictionary, rule: Dictionary, is_least: bool) -> void:
 	)
 
 
+func use_drawing(drawing: RegionDrawing) -> void:
+	_plan.drawing = drawing
+	_siting = RegionSiting.new(_plan, _random, _allows)
+
+
 func _try() -> RegionPlan:
-	if not _def.drawn.is_empty():
-		_plan.drawing = RegionDrawing.pick(_def, _random)
-		_siting = RegionSiting.new(_plan, _random, _allows)
 	for entry: Dictionary in _def.crossings:
 		if not _add(entry, RegionPlace.CROSSING, entry["side"] as String):
 			return null
@@ -118,12 +126,24 @@ func _largest_first(entries: Array[Dictionary]) -> Array[Dictionary]:
 		return needed.x * needed.y
 	sorted.sort_custom(
 		func(a: Dictionary, b: Dictionary) -> bool:
+			var rank_a: int = _rank(StringName(a["location"] as String))
+			var rank_b: int = _rank(StringName(b["location"] as String))
+			if rank_a != rank_b:
+				return rank_a < rank_b
 			var size_a: int = blocks_of.call(a)
 			var size_b: int = blocks_of.call(b)
 			# The name breaks ties, because this sort does not keep the order of equals.
 			return size_a > size_b if size_a != size_b else str(a["location"]) < str(b["location"])
 	)
 	return sorted
+
+
+## On a drawn ground plan those with a spot of their own come first, and then the start, because
+## it has to be far from the way out.
+func _rank(id: StringName) -> int:
+	if _plan.drawing == null or _plan.drawing.spots.has(id):
+		return 0
+	return 1 if id == _def.start else 2
 
 
 func _info(entry: Dictionary) -> RegionPlaceInfo:

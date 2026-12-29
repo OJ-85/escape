@@ -1,0 +1,26 @@
+// The survey point. A tripod, a row of pegs and a very good view of the river.
+@location location.millrace.survey_point
+@name millrace.place.survey_point
+@size 13 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+n prop asset=sprite.world.rock_flat
+1 container kind=locker loot=loot.millrace.survey
+N prop asset=sprite.world.traffic_cone
+P prop asset=sprite.world.pickup physics=low
+D prop asset=sprite.world.table physics=low
+
+@level street
+gggggggEggggg
+gNggNggggNggg
+gggggggggggng
+ggIIIIIgggggg
+ggIIPIIggDrgg
+ggIIIIIgggggg
+gggggggg1gggg
+gngggggggggNg
+ggggggEgggggg

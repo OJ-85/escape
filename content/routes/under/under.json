@@ -5,8 +5,17 @@
   "order": 20,
   "known_when": [
     {
-      "if": "flag",
-      "flag": "main.under_lead"
+      "if": "any",
+      "of": [
+        {
+          "if": "flag",
+          "flag": "main.under_lead"
+        },
+        {
+          "if": "flag",
+          "flag": "under.heard"
+        }
+      ]
     }
   ],
   "finale": "quest.under.finale",

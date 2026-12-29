@@ -24,6 +24,8 @@ var home: Vector2 = Vector2.ZERO
 var speed_modifiers: Array[Callable] = []
 ## On a ladder or half way through a window. It neither decides nor strikes until it is over.
 var has_hands_full: bool = false
+## Runs to where a sprinting player will be, not to where the player is. Set by whoever spawned it.
+var cuts_off_runners: bool = false
 
 var system: InfectedSystem = null
 var perception: InfectedPerception = null

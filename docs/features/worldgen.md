@@ -58,6 +58,12 @@ Look at the whole of a region with `make golden FEATURE=<region>` or in its sand
 
 `RegionGroundLook` draws all open ground of a region with one material, also inside the places. Grounds meet along ragged edges, kerbs follow the road, and no patch of a texture repeats. A ground needs only one texture of 4 by 4 metres. Its ID has to be in `ground.rough` (it grew, so it may be turned) or `ground.built` (slabs, never turned) in `content/tuning/worldgen.json`. Ground that is in neither, such as floors, is drawn tile by tile.
 
+**Each region has ground of its own.** Region files and maps name the shared kinds, such as `tile.world.grass`. Where `tile.<region>.grass` exists, that is drawn instead, so adding a texture is all it takes. The textures are drawn in `tools/artgen/artgen/generators/ground_own.py`. The mild color tone of a region is under `post.regions` in `content/tuning/art.json`.
+
+## What is left of what happened
+
+`RegionTraces` lays the dead, dried blood, broken barricades and nests on a finished region: in the open, at doors, along walls and under windows. The scenes and how many a region gets are in `content/tuning/traces.json`. There are more around dens, and in the part of a region that a condition has struck. Traces lie flat, block nothing, and follow from the seed, so they are not saved. Places with a tag of `quiet.tags` get none, because people live there.
+
 ### Changing a region that players have saves in
 
 Raise `layout` in the region file. A run with another number gets the new ground plan when it is opened, and `RegionMove` takes everything along: what was inside a place moves with it, the player and dropped things from a street go to the nearest place that still exists, notes on the paper map move with their place, and explored squares and roaming infected are forgotten. Keep `origin_m`, the IDs of locations and the cells of doors, crates and spawns, because the save finds them that way.
@@ -93,6 +99,21 @@ Register the play scene with a higher order than the current one, and new runs s
 - **Near the player** `RegionCrowd` puts them on open ground, outside the picture, and turns them back into numbers once they are far behind. By day only a share is outdoors, asleep.
 - The night director adds its own infected and does not need to know about these.
 
+### Packs
+
+`population.packs` puts groups on the roads that are awake by day too. They make crossing a region a decision: whoever sprints is heard from afar and cut off, whoever walks or goes around is not.
+
+| Field | Meaning |
+| --- | --- |
+| `count`, `apart_m`, `members` | how many, how far apart, and the fewest and most of each enemy |
+| `on_the_way` | how many of them stand on the shortest ways from the start to the crossings. **This matters most:** one more costs a runner about 15 health by day. Millrace has none there by day and leaves them to `more_at_night`. |
+| `hear_runner_m` | how far away they hear somebody sprint, by `day` and at `night` |
+| `more_at_night`, `at_night`, `night_speed` | packs on the shortest ways, members of every pack, and speed that only the dark adds |
+
+They are dealt anew every morning, never within 60 m of the start. A pack member that sees or hears a runner goes to where the runner will be and strikes on the run (`Infected.cuts_off_runners`). Against somebody who walks it fights like any other.
+
+**How to tune:** `RegionRunTest.cost_of_running` in `tests/scenario/_harness/` sprints from the start to the farthest crossing without gear or fighting. Aim for 20 to 40 health by day, with nobody dead, and for most runs to be fatal at night, over 20 seeds or more. Millrace has 29 by day, and 87 at night with 15 of 20 dead. `tests/scenario/run_millrace/` keeps watch with three seeds.
+
 ## How it works
 
 | Class | Role |
@@ -110,7 +131,7 @@ Register the play scene with a higher order than the current one, and new runs s
 | `RegionBuilder` | Puts the ground and the locations into the world |
 | `RegionCheck` | Lists what is wrong with a layout |
 | `RegionService`, `RegionPlay`, `RegionCrossing` | Regions in a run, see above |
-| `RegionPopulation`, `RegionCrowd` | The infected that roam |
+| `RegionPopulation`, `RegionPacks`, `RegionCrowd` | The infected that roam, the packs on the roads, and both as characters |
 | `RegionPlaceInfo` | Size, exits and walls of a location, read from its compiled map |
 
 - **Streaming** is that of the [world feature](world.md). A region is only data until `WorldStreamer` builds the chunks near the player, which includes the ground.
