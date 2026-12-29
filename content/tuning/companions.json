@@ -1,0 +1,75 @@
+{
+  "check_seconds": 0.5,
+  "follow": {
+    "plan_seconds": 0.25,
+    "near_m": 1.8,
+    "spread_m": 0.7,
+    "slack_m": 0.9,
+    "apart_m": 1.2,
+    "step_reach_m": 0.7,
+    "detour_factor": 1.6,
+    "detour_m": 3,
+    "walk_mps": 2.6,
+    "jog_mps": 4.8,
+    "run_mps": 7.2,
+    "sneak_mps": 2.0,
+    "jog_from_m": 3.5,
+    "run_from_m": 7
+  },
+  "catch_up": {
+    "far_m": 24,
+    "unseen_m": 15,
+    "stuck_seconds": 4,
+    "give_up_seconds": 10,
+    "beside_m": 1.5,
+    "search_m": 5
+  },
+  "wait": {
+    "back_m": 1.0,
+    "home_after_hours": 12
+  },
+  "hide": {
+    "search_m": 9,
+    "ray_m": 2.5,
+    "per_metre": 0.25,
+    "felt_m": 1.2
+  },
+  "notice_m": 3,
+  "defend": {
+    "reach_m": 1.4,
+    "damage": 12,
+    "stagger": 20,
+    "knockback": 0.5,
+    "rest_seconds": 1.8
+  },
+  "down": {
+    "seconds": 60,
+    "help_seconds": 2.0,
+    "health_share": 0.35
+  },
+  "home": {
+    "travel_mps": 1.4,
+    "move_hours": 4,
+    "apart_m": 1.4,
+    "from_doors_m": 2.0,
+    "from_things_m": 1.1,
+    "heal_per_hour": 2,
+    "nurse_factor": 3,
+    "watch_m": 14,
+    "watch_rest_seconds": 25,
+    "watch_heat_per_hour": 1.0,
+    "mend_seconds": 5,
+    "mend_health": 100,
+    "mend_without_wood": 0.4,
+    "skilled_factor": 2,
+    "goods": {
+      "nurse": [{"item": "item.bandage", "count": 1}],
+      "forage": [
+        {"item": "item.wood", "count": 3},
+        {"item": "item.canned_food", "count": 1},
+        {"item": "item.scrap", "count": 3},
+        {"item": "item.cloth", "count": 2}
+      ]
+    }
+  }
+}

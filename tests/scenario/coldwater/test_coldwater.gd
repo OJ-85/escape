@@ -141,6 +141,24 @@ func test_both_hideouts_can_be_claimed_once_they_are_clear() -> void:
 		assert_true(home.state.is_claimed, place)
 
 
+func test_the_dens_open_below_their_buildings() -> void:
+	await _open()
+	for den_name: String in ["mine", "sawmill", "creamery"]:
+		var way_in: MapMarker = _location(den_name).markers(&"den")[0]
+		await _put_player(way_in.global_position() + Vector2(0, Units.m(1)))
+		var entrance: Node2D = null
+		for node: Node in sandbox.find_children("*", "DenEntrance", true, false):
+			if (node as DenEntrance).den_id == StringName("den.coldwater.%s" % den_name):
+				entrance = node as Node2D
+		assert_true(await bot.use(entrance, 10.0), "a way into the %s" % den_name)
+		await seconds(0.3)
+		var system: DenSystem = DenSystem.current(get_tree())
+		assert_true(system.is_open(), den_name)
+		assert_eq(LevelBody.level_of(sandbox.player), Layers.Level.BELOW, den_name)
+		Debug.execute("den leave")
+		await seconds(0.3)
+
+
 func test_the_trader_can_be_spoken_to() -> void:
 	await _open()
 	var door: Vector2 = _location("choir_hall").markers(&"exit")[0].global_position()

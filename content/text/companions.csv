@@ -1,0 +1,147 @@
+keys,en
+companions.help_up,Help up
+companions.toast.safe,{name} is safe at your place
+companions.toast.down,{name} is down. Help them up before it is too late.
+companions.toast.died,{name} is dead
+companions.toast.carried,{name} got you home
+companions.toast.goods,"In the stash this morning, from {names}"
+companions.watch.north,They're coming. North side!
+companions.watch.south,South side! I see one moving.
+companions.watch.east,Something to the east. It's coming closer.
+companions.watch.west,West! Watch the west side!
+companions.panel.follow,With you
+companions.panel.wait,Waiting
+companions.panel.hide,Hiding
+companions.panel.home,On the way home
+companions.panel.down,Down: {seconds}
+companions.air.title,A voice on the radio
+companions.air.summary,Somebody is calling for help.
+companions.say.later,I'll come back.
+companions.say.follow,Stay close to me.
+companions.say.wait,Wait here.
+companions.say.hide,Hide until I come back.
+companions.say.home,Go home. I'll meet you there.
+companions.say.patch,Let me see to that wound. (Bandage)
+companions.say.work,There's work to do in the house.
+companions.say.story,Tell me about before.
+companions.say.leave,Will you come when I leave Calder?
+companions.say.bye,That's all.
+companions.say.repair,Keep the boards up.
+companions.say.watch,Keep watch.
+companions.say.nurse,Look after the wounded.
+companions.say.forage,Find us supplies.
+companions.say.rest,Get some rest.
+companions.say.never_mind,Never mind.
+companions.reply.patched,You clean the wound and wind the bandage tight.
+companions.teo.name,Teo Lasko
+companions.teo.first_1,"A man in a school district jacket sits against the vent. His left hand is wrapped in a shop rag, and the rag is black."
+companions.teo.first_2,You climbed. I'd started talking to the vent.
+companions.teo.first_3,"Something sleeps in the grocery. It screams in its sleep. So I stay up here, and my hand gets fatter."
+companions.teo.need,It needs a clean bandage. Mine was clean on Monday.
+companions.teo.give,Hold still. This will hurt.
+companions.teo.freed_1,That's better. That's a lot better.
+companions.teo.freed_2,"I'm Teo. I kept forty buses running on no money. Lead on, I'll climb what you climb."
+companions.teo.hub,What do you need?
+companions.teo.home_hub,Your back door drags. I'll get to it.
+companions.teo.follow,Right behind you.
+companions.teo.wait,I'll be here. Don't make it three days.
+companions.teo.hide,I know how to be a bag of rags.
+companions.teo.home,"I'll have the kettle on, if there's a kettle."
+companions.teo.story_1,The last run was the elementary school. Eleven kids on the 14. I drove them right up to the Line.
+companions.teo.story_2,They took the kids through and turned me round. The gate was open for as long as it takes to count to eleven. I think about that.
+companions.teo.leave,"If it has an engine, or a door that won't open, you'll want me there."
+companions.teo.work,"Boards, hinges, anything with a screw in it. That's me."
+companions.teo.radio_1,"Is this thing on? My name is Teo. I'm on the roof of the plaza, the long one with the grocery."
+companions.teo.radio_2,"I cut my hand on the skylight. It doesn't look good. If you can climb, please climb."
+companions.teo.title,Man on the roof
+companions.teo.summary,"Teo Lasko fixed school buses. He has been on the roof of Millrace Plaza for three days, and his hand is getting worse."
+companions.teo.find,Get to Millrace Plaza
+companions.teo.free,Find Teo on the roof and see to his hand
+companions.teo.home,Bring Teo to one of your hideouts
+companions.teo.saved,"Teo drives a school bus again, in another state. He counts the children on, and he counts them off."
+companions.teo.left,"Teo stayed behind to hold a door. When the noise stopped, the door was still shut."
+companions.teo.dead,Nobody ever learned what became of the driver of the 14. Eleven families still ask.
+companions.thole.name,Anneke Thole
+companions.thole.first_1,"A soldier without a rifle sits at the desk. She has filled in a form about herself, and signed it as the witness."
+companions.thole.first_2,"You're not relief. Stay on that side of the desk, I'm positive."
+companions.thole.first_3,Three points over the limit. I locked in forty people for less. They were very polite about it.
+companions.thole.need,"One dose of suppressant would put me under the limit. I wouldn't ask, but you did come."
+companions.thole.give,Take it. You're under the limit now.
+companions.thole.freed_1,Under the limit. So that's what it feels like.
+companions.thole.freed_2,"Thole. Anneke. I know when their patrols change, and what they do to people. Let me be of use."
+companions.thole.hub,"Report. Sorry. I mean, hello."
+companions.thole.home_hub,Perimeter's clear. I walked it twice.
+companions.thole.follow,Moving.
+companions.thole.wait,Holding here.
+companions.thole.hide,Lights out. Understood.
+companions.thole.home,I'll make my own way. I know the gaps.
+companions.thole.story_1,"You hold up the paper so that they can read it themselves. That was the training. It's kinder, they said."
+companions.thole.story_2,A boy asked me what positive meant. He thought it was good. I said yes. I said it was good.
+companions.thole.leave,They taught me that wall. I'll tell you when it isn't looking.
+companions.thole.work,Sentry duty. I'll tell you which side they come from.
+companions.thole.radio_1,Holding pens to any station. Corporal Thole. Relief is nine days overdue.
+companions.thole.radio_2,I know that nobody is coming. It's procedure to ask.
+companions.thole.title,Positive
+companions.thole.summary,Corporal Thole guarded the holding pens until her own test came back. Her unit left her on the wrong side of the wire.
+companions.thole.find,Get to the holding pens
+companions.thole.free,Talk to the corporal in the office of the pens
+companions.thole.home,Bring Anneke to one of your hideouts
+companions.thole.saved,"Anneke read forty names into the record. She held up the paper, so that they could see it for themselves."
+companions.thole.left,Corporal Thole walked back to the wire with her hands up. It bought you eleven minutes.
+companions.thole.dead,The form on the desk is complete. Under remarks it says: She came with me.
+companions.dahl.name,Sunniva Dahl
+companions.dahl.first_1,A broad woman in an orange coat lowers her binoculars. She has seen you coming for an hour.
+companions.dahl.first_2,You took the long way round the tanks. Good. The short way burns.
+companions.dahl.first_3,I count them at night. Two hundred and six yesterday. I write it down for whoever asks.
+companions.dahl.need,"The floodlight stays on when I go, or they come up after us. It takes one can of fuel."
+companions.dahl.give,One can. Fill it up.
+companions.dahl.freed_1,There. Let them look at that instead of us.
+companions.dahl.freed_2,Sunniva. Twenty years in that crane. I'd forgotten that people come this close.
+companions.dahl.hub,I'm listening. And looking.
+companions.dahl.home_hub,Quiet to the north. Less quiet to the east.
+companions.dahl.follow,After you. I'll watch behind.
+companions.dahl.wait,Good spot. I can see the road.
+companions.dahl.hide,Then I'll be a coat on a hook.
+companions.dahl.home,I'll take the upstairs window.
+companions.dahl.story_1,"The day it began I had a box on the hook, eleven tonnes. They told me to put it on the ship and not to ask."
+companions.dahl.story_2,"It was cold on the outside, that box. I've had time to think about what they shipped in, and for whom."
+companions.dahl.leave,I'll be your eyes. You'll know what's coming before it knows you.
+companions.dahl.work,Put me at a window. Nobody will walk up to this house unseen.
+companions.dahl.radio_1,"Crane Four to anybody. I can see you, whoever you are. You walk like you're tired."
+companions.dahl.radio_2,I've got the best view in Calder and an empty generator. Come up and we'll talk.
+companions.dahl.title,The best view in Calder
+companions.dahl.summary,"Sunniva Dahl ran a crane in The Stacks. She has kept watch from the roof above the port since the first week, and nobody has relieved her."
+companions.dahl.find,Get to the container port
+companions.dahl.free,Find Sunniva on the roof and give her fuel
+companions.dahl.home,Bring Sunniva to one of your hideouts
+companions.dahl.saved,Sunniva told a hearing about a cold box and a ship. She brought her notebooks. They needed a trolley.
+companions.dahl.left,"From the far side you could still see the light that Sunniva kept on, so that you would find the way."
+companions.dahl.dead,Her notebook ends in the middle of a count.
+companions.rusk.name,Amos Rusk
+companions.rusk.first_1,An old man sits between the pews with wax in his ears. He takes out one plug to look at you.
+companions.rusk.first_2,Say something she wouldn't say.
+companions.rusk.first_3,"That'll do. It has her voice, but it only has the one sentence."
+companions.rusk.need,I haven't been to the well in two days. It waits at the well. You carry any water?
+companions.rusk.give,Drink. Slowly.
+companions.rusk.freed_1,Tastes of plastic. Best I ever had.
+companions.rusk.freed_2,"I'm too old to outrun it, but not to outwalk it. Let's go before dark."
+companions.rusk.hub,Speak up. The wax is in.
+companions.rusk.home_hub,Thin woods round here. I've set for worse.
+companions.rusk.follow,Go on. I've a long stride left.
+companions.rusk.wait,I've sat out longer than this.
+companions.rusk.hide,Deer never saw me. Nor will they.
+companions.rusk.home,I'll come round by the creek. I'll be there.
+companions.rusk.story_1,"We had forty-one years. She used to call me in for supper from the porch, that's the sentence it has."
+companions.rusk.story_2,"First night, I set a plate. I'm not ashamed of that. The second night I put in the wax."
+companions.rusk.leave,I know how to walk where a thing expects you not to. Put me at the back.
+companions.rusk.work,"Snares, roots, dead men's cellars. You won't go hungry."
+companions.rusk.radio_1,Rusk here. I don't hold with radios. My wife is calling from the trees.
+companions.rusk.radio_2,She died in the spring. So I'd be glad if somebody came who isn't her.
+companions.rusk.title,The last trapline
+companions.rusk.summary,Amos Rusk has hunted this valley for sixty years. Something in it has begun to call him by name.
+companions.rusk.find,Get to the old chapel
+companions.rusk.free,Bring the old hunter some water
+companions.rusk.home,Bring Amos to one of your hideouts
+companions.rusk.saved,"Amos rents a room with a porch. In the evening he sits on it, and it is quiet, and he goes in by himself."
+companions.rusk.left,"Amos turned round at the treeline. He said that somebody was calling, and that this time it was her."
+companions.rusk.dead,"They found wax plugs, a pair, laid neatly on a stone."

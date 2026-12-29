@@ -1,0 +1,9 @@
+{
+  "scene": "res://game/companions/sandbox/companions.tscn",
+  "size": [1280, 720],
+  "frames": 150,
+  "params": {
+    "hour": 12,
+    "commands": ["hideout fuel 12", "hideout on", "hideout board", "senses off"]
+  }
+}

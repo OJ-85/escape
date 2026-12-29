@@ -162,7 +162,7 @@ low = PackedInt32Array(8, 9, 8, 1, 8, 10, 1, 6)
 gap = PackedInt32Array(0, 0, 16, 9, 0, 9, 8, 7)
 walk_points = PackedVector2Array(302, 334, 302, 338, 302, 398, 302, 515, 306, 338, 306, 398, 366, 338, 366, 398, 498, 334, 498, 338, 498, 398, 498, 515)
 walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 8, 9, 6, 4, 1), PackedInt32Array(1, 4, 5, 2), PackedInt32Array(6, 9, 10, 7), PackedInt32Array(2, 5, 7, 10, 11, 3)])
-markers = Array[Dictionary]([{"type": &"container", "cell": Vector2i(10, 11), "props": {"kind": "locker", "loot": "loot.coldwater.lookout"}}, {"type": &"marker", "cell": Vector2i(14, 12), "props": {"id": "coldwater.fire_tower.top"}}, {"type": &"vault", "cell": Vector2i(10, 11), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}, {"type": &"vault", "cell": Vector2i(10, 11), "props": {"axis": "y"}, "way": PackedVector2Array(15, -14, 17, -14, 17, 46, 15, 46)}])
+markers = Array[Dictionary]([{"type": &"container", "cell": Vector2i(10, 11), "props": {"kind": "locker", "loot": "loot.coldwater.lookout"}}, {"type": &"marker", "cell": Vector2i(14, 12), "props": {"hold": "2", "id": "coldwater.fire_tower.top", "use": "coldwater.use.radio"}}, {"type": &"vault", "cell": Vector2i(10, 11), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}, {"type": &"vault", "cell": Vector2i(10, 11), "props": {"axis": "y"}, "way": PackedVector2Array(15, -14, 17, -14, 17, 46, 15, 46)}])
 
 [sub_resource type="Resource" id="roof_1_0"]
 script = ExtResource("2")

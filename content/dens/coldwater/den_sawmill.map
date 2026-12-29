@@ -1,0 +1,71 @@
+// The cellar under the saw hall: sawdust, stacked trunks and things that hang between the beams.
+@location location.coldwater.den_sawmill
+@name dens.coldwater.sawmill
+@size 36 20
+@tags den
+
+@legend
+X tile asset=tile.world.wall_block physics=solid
+s link to=below kind=stairs
+u link to=street kind=stairs
+g den_growth
+f tile asset=tile.world.dirt
+b breaker circuit=hall
+e breaker circuit=store
+l den_lamp circuit=hall radius_m=6
+m den_lamp circuit=store radius_m=6
+h den_heart
+L spawn enemy=enemy.lurker state=dormant
+O spawn enemy=enemy.caller state=dormant
+c container kind=crate loot=loot.coldwater.den
+q prop asset=sprite.world.pallet_boxes physics=low
+K prop asset=sprite.world.shelf physics=low
+v prop asset=sprite.world.rubble
+t prop asset=sprite.world.den_threads
+w prop asset=sprite.world.den_threads_thin
+C prop asset=sprite.world.den_cocoon physics=low angle=20
+H spawn enemy=enemy.husk state=dormant
+
+@level below
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+X.....XfbffffffffffXfffffffffffffgfX
+X.....XfffffffqffffXfffHfffffffffffX
+X.u...+ffffffffffffXfffffflffffffffX
+X.....Xffffflffffff+fffffffffffffffX
+X.....XffffffffffwfXfffvffffLfffffcX
+X.....XffffffffffffXfffffffffffffffX
+XXX+XXXfffqfffffHffXXXXXXXXXX+XXXXXX
+X.....XffffffffffffXXXXXfffffffffffX
+X.....XXXXXX+XXXXXXXXXXXfffffffffgfX
+X.....XffffffffffffffcfXffCffffffffX
+X.....XfLffffffffffffffXfffffffffffX
+XK....XffffffffffqfffffXfffffffffffX
+X.....Xffffffffffffffff+ffffmffffffX
+X.....+fffffmfffffffmffXfffffffffffX
+X.....XffffffffffffffffXfffffftffffX
+X..v..XffffwfffHfffffffXffffffffhffX
+X.....XffffffffffffffOfXffHffffffffX
+Xg....XfeffffffffffffffXfffffffffffX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,sE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

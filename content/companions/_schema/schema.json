@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "npc", "skill", "found"],
+  "properties": {
+    "id": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "npc": {"type": "string", "x-ref": "npcs", "description": "Who it is. Not essential, and without a schedule."},
+    "skill": {
+      "type": "string",
+      "enum": ["repair", "watch", "nurse", "forage"],
+      "description": "The work they are good at, which they also take up at home by themselves."
+    },
+    "found": {
+      "type": "object",
+      "description": "Where they are before they join: a place, or a cell of a location.",
+      "additionalProperties": false,
+      "properties": {
+        "place": {"type": "string", "description": "The ID of a marker on a map, or of a StoryPlace."},
+        "location": {"type": "string"},
+        "level": {"type": "string", "enum": ["below", "street", "roof"]},
+        "cell": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}}
+      }
+    }
+  }
+}

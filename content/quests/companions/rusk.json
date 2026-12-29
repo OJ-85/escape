@@ -1,0 +1,75 @@
+[
+  {
+    "id": "quest.companions.rusk",
+    "title_key": "companions.rusk.title",
+    "summary_key": "companions.rusk.summary",
+    "fail_when": [{"if": "companion", "npc": "npc.companions.rusk", "state": "dead"}],
+    "stages": [
+      {
+        "id": "find",
+        "objectives": [
+          {
+            "id": "find",
+            "type": "reach",
+            "location": "location.coldwater.old_chapel",
+            "text_key": "companions.rusk.find"
+          }
+        ]
+      },
+      {
+        "id": "free",
+        "objectives": [
+          {
+            "id": "free",
+            "type": "meet",
+            "text_key": "companions.rusk.free",
+            "when": [{"if": "companion", "npc": "npc.companions.rusk", "state": "with_us"}]
+          }
+        ]
+      },
+      {
+        "id": "home",
+        "objectives": [
+          {
+            "id": "home",
+            "type": "meet",
+            "text_key": "companions.rusk.home",
+            "when": [{"if": "companion", "npc": "npc.companions.rusk", "state": "safe"}]
+          }
+        ]
+      }
+    ],
+    "on_complete": [{"do": "reputation", "faction": "faction.holdouts", "amount": 5}]
+  },
+  {
+    "id": "quest.companions.air_rusk",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "companions.air.title",
+    "summary_key": "companions.air.summary",
+    "requires": [
+      {"if": "region", "region": "region.coldwater"},
+      {"if": "phase", "phase": "day"},
+      {"if": "quest", "quest": "quest.main.valley", "state": "completed"},
+      {"if": "companion", "npc": "npc.companions.rusk", "state": "stranded"},
+      {"if": "flag", "flag": "companions.rusk.met", "not": true}
+    ],
+    "on_start": [
+      {"do": "radio", "dialogue": "dialogue.companions.rusk_call"},
+      {"do": "start_quest", "quest": "quest.companions.rusk"}
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "companions.air.title",
+            "when": [{"if": "region", "region": "region.coldwater"}]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{"entries": [
+  {"id": "companion_join", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {"npc": "ref:npcs"}}},
+  {"id": "companion_order", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {"npc": "ref:npcs", "order": "one_of:follow|wait|hide|home"}}},
+  {"id": "companion_role", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {"npc": "ref:npcs", "role": "one_of:repair|watch|nurse|forage|rest"}}},
+  {"id": "companion_heal", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {"npc": "ref:npcs", "amount": "number"}}},
+  {"id": "muster_companions", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {"place": "place", "order": "one_of:follow|wait|hide?"}}}
+]}

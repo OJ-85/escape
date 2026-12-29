@@ -1,0 +1,9 @@
+{
+  "id": "den.coldwater.mine",
+  "name_key": "dens.coldwater.mine",
+  "shell": "location.coldwater.mine",
+  "map": "den_mine",
+  "enter_key": "dens.coldwater.mine.enter",
+  "air_points_per_second": 0.18,
+  "boss": "enemy.deep_choir"
+}

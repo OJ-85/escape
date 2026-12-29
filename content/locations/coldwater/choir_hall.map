@@ -33,32 +33,35 @@ y light colour=#ffd9a0 radius_m=6
 z prop asset=sprite.world.bed physics=low
 A marker id=coldwater.choir.aurel
 B spawn npc=npc.main.aurel
-C spawn npc=npc.coldwater.wick
-D prop asset=sprite.world.rug_blue angle=90
-F prop asset=sprite.world.mattress physics=low angle=90
-G prop asset=sprite.millrace.pew physics=low
-H marker id=coldwater.choir.hall
-I tile asset=tile.world.mud
-J spawn npc=npc.main.solvay
-K room size=6x5 daylight=0.35
-L tile asset=tile.world.floor_lino
-M prop asset=sprite.world.shelf physics=low
-N marker id=coldwater.choir.solvay
-O prop asset=sprite.world.table_kitchen physics=low
-P tile asset=tile.world.dirt
-Q container kind=fridge loot=loot.common.kitchen
-R prop asset=sprite.world.barrel_blue physics=low
-S prop asset=sprite.coldwater.effigy physics=low
-T marker id=coldwater.choir.fire
-U prop asset=sprite.world.leaves angle=200
-V light colour=#ffb366 radius_m=8
-W prop asset=sprite.world.log physics=low
-X marker id=coldwater.choir.yard
-Y prop asset=sprite.coldwater.campfire
-Z prop asset=sprite.world.bench physics=low angle=90
-0 tile asset=tile.world.forest physics=low
-1 prop asset=sprite.coldwater.log_pile physics=low
-2 prop asset=sprite.world.bench physics=low
+C spawn npc=npc.coldwater.edda
+D spawn npc=npc.coldwater.wick
+F prop asset=sprite.world.rug_blue angle=90
+G prop asset=sprite.world.mattress physics=low angle=90
+H prop asset=sprite.millrace.pew physics=low
+I marker id=coldwater.choir.hall
+J tile asset=tile.world.mud
+K spawn npc=npc.main.solvay
+L room size=6x5 daylight=0.35
+M tile asset=tile.world.floor_lino
+N prop asset=sprite.world.shelf physics=low
+O marker id=coldwater.choir.solvay
+P spawn npc=npc.coldwater.loam
+Q prop asset=sprite.world.table_kitchen physics=low
+R tile asset=tile.world.dirt
+S container kind=fridge loot=loot.common.kitchen
+T prop asset=sprite.world.barrel_blue physics=low
+U prop asset=sprite.coldwater.effigy physics=low
+V marker id=coldwater.choir.fire
+W prop asset=sprite.world.leaves angle=200
+X light colour=#ffb366 radius_m=8
+Y prop asset=sprite.world.log physics=low
+Z marker id=coldwater.choir.yard
+0 prop asset=sprite.coldwater.campfire
+1 prop asset=sprite.world.bench physics=low angle=90
+2 tile asset=tile.world.forest physics=low
+3 spawn npc=npc.coldwater.tobin
+4 prop asset=sprite.coldwater.log_pile physics=low
+5 prop asset=sprite.world.bench physics=low
 
 @level street
 aaaaaaaaaaaaabaaaaaaccdccaaaaeddceaaaaaaaa
@@ -72,34 +75,34 @@ aaaaaaaaaaa#pqrrrrrrrrrrrrrrrr#aa#######aa
 aaa#######a#rrrrrrrstsrrrrrrur#aa#vwrrr#aa
 aaa#vrrrx#a#rrrryrrrrrrrrryrrr#aa#rrrzr#aa
 aaa#rzrrr#a#rrrrrrrrABrrrrrrrr+aa+rryrr#aa
-aaa=rrryr#a=rrrrrrrrrrrrCrrrrr#aa#rrrrr#aa
-aaa#rrrrr#a#rrrrrrrrrDrrrrrrrr#aa#rrrrF#aa
-aaa#rrrrr#a#rrsGsrrrrrrrrsGsrr#aa###=###aa
+aaa=rrryr#a=rrrCrrrrrrrrDrrrrr#aa#rrrrr#aa
+aaa#rrrrr#a#rrrrrrrrrFrrrrrrrr#aa#rrrrG#aa
+aaa#rrrrr#a#rrsHsrrrrrrrrsHsrr#aa###=###aa
 aaa###+###a#rrrrrrrrrrrrrrrrrr#aaaaaaaaaaa
-aaaaaaaaaaa#rrrrrrrrrHrrrrrrrr#aaaaaaaaaaa
-aaaaaaaaaaa=rrsGsrrrrrrrrsGsrr=aaaaaaaaaaa
+aaaaaaaaaaa#rrrrrrrrrIrrrrrrrr#aaaaaaaaaaa
+aaaaaaaaaaa=rrsHsrrrrrrrrsHsrr=aaaaaaaaaaa
 aaaaaaaaaaa#rrrrrrrrryrrrrrrrr#aaaaaaaaaaa
-aaaIIIIIIIa#rrrrrrrrrrrrrrrrrr#a########aa
-aaaIIIIIIIa#rrsGsrrrrrrrrsGsJr#a#KLLLML#aa
-aaaIIIIIIIa#rrrrrrrrrrrrrrrrNr#a#LLLLLL#aa
-aaaaaaaaaaa#rrrrrrrrrrrrrrrrrr#a=LOLLLL#aa
-aaaIIIIIIIa###=#####++#####=###a#LLLyLL#aa
-aaaIIIIIIIaaaaaaaaPPPPaaaaaaaaaa#LLLLLQ#aa
-aaaIIIIIIIaaaaaaaaPPPPaaaaaaaaaa###+####aa
-aaaaaaaaaaaaaaaaaaPPPPaaaaaaaaaaaaaaaaaaaa
-aaaaaaRaaaaaaaaaaaPPPPaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaPPPPaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaSaPPPPaaaSaaaaaaaaaaaSaaaa
-aaaaaaaaaaaaaaaaaaPPPPaaaaaaaaaaaaaaaaaaaa
-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPTPPPPPPPPPPPP
-EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE
-PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
-aaaaaaUaaaaaaaaaaaPPPPaaaVaaaaaaaaaaaaaaaa
-aWaagaaaaaaaaXaaaaPPPPaaaYaaZaaaaaacanaUaa
-aaaaaa00000aaaaaaaPPPPaaaaaaaaaaaaacaaaaaa
-aaaaaa00100ccaaaaaPPPPaaaaaaaaaanaaaacaaaa
-aaaaaa00000aaaaaaaPPPPaaa2aaaaaaaaamaaaaaa
-aanaaaaaaaaagaaaSaPPPPaaaaaaaaaaaaaaaaaana
-aaaaaaaaakaaaaaaaaPPPPaaaaaaaaanaaaaiccaaa
-aaaaaaaaaaaaaabaaaPPPPaaaaaaaaaaaaadeidcaa
-aaaaaaaaaaaaaaaaaaPPEPaaaaaaaaaaaaaaeecaaa
+aaaJJJJJJJa#rrrrrrrrrrrrrrrrrr#a########aa
+aaaJJJJJJJa#rrsHsrrrrrrrrsHsKr#a#LMMMNM#aa
+aaaJJJJJJJa#rrrrrrrrrrrrrrrrOr#a#MMMMMM#aa
+aaaaaaPaaaa#rrrrrrrrrrrrrrrrrr#a=MQMMMM#aa
+aaaJJJJJJJa###=#####++#####=###a#MMMyMM#aa
+aaaJJJJJJJaaaaaaaaRRRRaaaaaaaaaa#MMMMMS#aa
+aaaJJJJJJJaaaaaaaaRRRRaaaaaaaaaa###+####aa
+aaaaaaaaaaaaaaaaaaRRRRaaaaaaaaaaaaaaaaaaaa
+aaaaaaTaaaaaaaaaaaRRRRaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaRRRRaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaUaRRRRaaaUaaaaaaaaaaaUaaaa
+aaaaaaaaaaaaaaaaaaRRRRaaaaaaaaaaaaaaaaaaaa
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRVRRRRRRRRRRRR
+ERRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRE
+RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR
+aaaaaaWaaaaaaaaaaaRRRRaaaXaaaaaaaaaaaaaaaa
+aYaagaaaaaaaaZaaaaRRRRaaa0aa1aaaaaacanaWaa
+aaaaaa22222aaaaaaaRRRRaa3aaaaaaaaaacaaaaaa
+aaaaaa22422ccaaaaaRRRRaaaaaaaaaanaaaacaaaa
+aaaaaa22222aaaaaaaRRRRaaa5aaaaaaaaamaaaaaa
+aanaaaaaaaaagaaaUaRRRRaaaaaaaaaaaaaaaaaana
+aaaaaaaaakaaaaaaaaRRRRaaaaaaaaanaaaaiccaaa
+aaaaaaaaaaaaaabaaaRRRRaaaaaaaaaaaaadeidcaa
+aaaaaaaaaaaaaaaaaaRRERaaaaaaaaaaaaaaeecaaa
