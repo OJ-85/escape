@@ -35,6 +35,8 @@ In `services` and `scenes`, several entries can share an ID and the highest `ord
 | `services` | `audio` | `AudioService`, silent | A8 |
 | `services` | `platform` | `PlatformService`, no store | E5 |
 | `scenes` | `player` | placeholder actor | A1 |
+| `scenes` | `hud` | none, the sandbox attaches the `hud` slot itself | A7, a `CanvasLayer` that attaches the slot |
+| `scenes` | `main_menu` | none | A7, opened by the game flow |
 | `scenes` | `main` | the sandbox room, the first scene after start | A9 |
 
 A replacement service extends the default class and overrides its methods. Reach services with `Services.save`, `Services.audio` and `Services.platform`. A feature can add a service under a new ID and reach it with `Services.other(&"id")`.

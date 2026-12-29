@@ -37,6 +37,15 @@ func _ready() -> void:
 		world.spawn(player, player_position, player_level)
 		Events.player.spawned.emit(player)
 	if show_hud:
+		_open_hud()
+
+
+## The display shell attaches the `hud` slot itself. Without one, the sandbox does it.
+func _open_hud() -> void:
+	var shell: ExtensionEntry = Extensions.pick(&"scenes", &"hud")
+	if shell != null:
+		add_child(shell.create() as Node)
+	else:
 		Extensions.attach(&"hud", _hud)
 
 
