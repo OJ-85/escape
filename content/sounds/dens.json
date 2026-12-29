@@ -1,23 +1,6 @@
 [
-  {
-    "id": "sfx.dens.wake",
-    "reach_m": 40,
-    "ripple_m": 30
-  },
-  {
-    "id": "sfx.dens.heart",
-    "volume_db": -4,
-    "reach_m": 16,
-    "ripple_m": 12
-  },
-  {
-    "id": "sfx.dens.throw",
-    "on_noise": "noise.dens.breaker",
-    "reach_m": 30
-  },
-  {
-    "id": "sfx.dens.trip",
-    "reach_m": 30,
-    "ripple_m": 12
-  }
+  {"id": "sfx.dens.wake", "reach_m": 40, "ripple_m": 30, "volume_db": -3.2},
+  {"id": "sfx.dens.heart", "volume_db": -4, "reach_m": 16, "ripple_m": 12},
+  {"id": "sfx.dens.throw", "on_noise": "noise.dens.breaker", "reach_m": 30},
+  {"id": "sfx.dens.trip", "reach_m": 30, "ripple_m": 12}
 ]

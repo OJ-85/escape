@@ -1,40 +1,9 @@
 [
-  {
-    "id": "sfx.infected.foreman_call",
-    "volume_db": -3,
-    "pitch_spread": 0.08,
-    "reach_m": 32,
-    "ripple_m": 22
-  },
-  {
-    "id": "sfx.infected.foreman_notice",
-    "reach_m": 36,
-    "ripple_m": 22
-  },
-  {
-    "id": "sfx.infected.foreman_special",
-    "reach_m": 40,
-    "ripple_m": 22
-  },
-  {
-    "id": "sfx.infected.foreman_daze",
-    "volume_db": 1,
-    "reach_m": 40,
-    "ripple_m": 24
-  },
-  {
-    "id": "sfx.infected.foreman_death",
-    "volume_db": 2,
-    "reach_m": 45
-  },
-  {
-    "id": "sfx.foreman.slam",
-    "on_noise": "noise.foreman.slam",
-    "reach_m": 40
-  },
-  {
-    "id": "sfx.foreman.crack",
-    "volume_db": 1,
-    "reach_m": 40
-  }
+  {"id": "sfx.infected.foreman_call", "volume_db": -3, "pitch_spread": 0.08, "reach_m": 32, "ripple_m": 22},
+  {"id": "sfx.infected.foreman_notice", "reach_m": 36, "ripple_m": 22, "volume_db": -2.7},
+  {"id": "sfx.infected.foreman_special", "reach_m": 40, "ripple_m": 22, "volume_db": -1.7},
+  {"id": "sfx.infected.foreman_daze", "volume_db": -3.0, "reach_m": 40, "ripple_m": 24},
+  {"id": "sfx.infected.foreman_death", "volume_db": -1.9, "reach_m": 45},
+  {"id": "sfx.foreman.slam", "on_noise": "noise.foreman.slam", "reach_m": 40},
+  {"id": "sfx.foreman.crack", "volume_db": 1, "reach_m": 40}
 ]

@@ -143,7 +143,7 @@ def coins(rng: Rng) -> np.ndarray:
     return mix(0.6, (0, 0.5, cloth(rng, 0.4)), *parts)
 
 
-MORE_ACTIONS: dict[str, Recipe] = {
+ONE_SHOTS: dict[str, Recipe] = {
     **{f"step.{name}_{i}": recipe for name, recipe in SURFACES.items() for i in range(1, 5)},
     # Moving
     "traversal.vault_1": lambda r: mix(0.55, (0, 1, grab(r)), (0.1, 0.5, whoosh(r, 0.3, 200, 2000)), (0.34, 0.7, step(r, 1.4))),

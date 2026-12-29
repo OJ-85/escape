@@ -2,18 +2,31 @@
 
 ## Generated sounds
 
-`tools/sfxgen/run.sh` writes every file in `assets/generated/audio/` and the manifest `assets/manifest/audio.json`. It needs Python 3.12 and ffmpeg with libvorbis. Add a word, as in `run.sh combat`, to render only the IDs that contain it.
+`tools/sfxgen/run.sh` writes every file in `assets/generated/audio/`. It needs Python 3.12 and ffmpeg with libvorbis. Add a word, as in `run.sh combat`, to render only the IDs that contain it.
+
+**To add sounds, add a module.** The generator picks up every `sounds*.py` and `music*.py` in `tools/sfxgen/` by itself. A module may have:
+
+- `ONE_SHOTS` and `LOOPS`: recipes by asset ID without `sfx.`
+- `SUITES`: recipes by suite and layer
+
+Each module gets a manifest `assets/manifest/audio_<module>.json` and a loudness table `tools/sfxgen/loudness/audio_<module>.json` of its own, so branches with new sounds do not conflict.
 
 | File | Holds |
 | --- | --- |
 | `synth.py` | oscillators, filters, envelopes, reverb |
-| `sounds.py`, `sounds_infected.py`, `sounds_dens.py` | the first recipes, and shared ones such as `hit`, `step` and `voice`. The key is the asset ID without `sfx.` |
+| `sounds.py`, `sounds_infected.py` | the first recipes, and shared ones such as `hit`, `step`, `voice` and `throat` |
 | `sounds_people.py` | more takes of the infected, the Nightjar, the Drift, human voices, machines |
 | `sounds_actions.py` | steps by ground, climbing, reloading, looting, crafting, building, traps |
 | `sounds_places.py` | far away sounds, the night, the story, the radio, the player's body |
-| `music.py` | the music suites. A suite has the layers `explore`, `tension`, `chase` and `siege`, all of the same length. Millrace's is 96 seconds long: twelve chords in three parts, a full one, a thin one and the fullest. All layers follow the same chords, so any of them can fade in at any moment. |
+| `music.py` | the suite of Millrace and shared instruments. It is 96 seconds long: twelve chords in three parts, a full one, a thin one and the fullest. All layers follow the same chords, so any of them can fade in at any moment. |
 
 Each sound is seeded by its own ID, so changing one recipe leaves the other files as they are.
+
+**Loudness.** `tools/sfxgen/mix.json` says how loud each kind of sound may be in the game, in LUFS. What counts is the file's own loudness plus its `volume_db`. `tools/validate/check_loudness.py` checks it in continuous integration.
+
+- "change volume_db": run `python3 tools/validate/check_loudness.py --fix`, or change it by hand.
+- "never measured" or "has changed": run `tools/sfxgen/run.sh --measure`. This also covers files that replace generated ones.
+- A sound that is loud on purpose gets a line of its own in `mix.json`, above the general one.
 
 **Formats.** Sound effects are 16 bit mono WAV at 44100 Hz. Music and every other loop are Ogg Vorbis with `loop=true` in their `.import` file, because the engine clicks at the seam of a looped WAV file. A replacement by a sound designer keeps the ID and the loop.
 
