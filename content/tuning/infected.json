@@ -56,6 +56,7 @@
   },
   "poise_recovery_per_s": 12,
   "strike_hit_stop_s": 0.06,
+  "crawl": {"reach": 0.85, "fall_seconds": 0.9},
   "strike_delay_limit_s": 0.4,
   "corpse_s": 20
 }

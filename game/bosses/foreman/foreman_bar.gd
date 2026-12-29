@@ -5,12 +5,16 @@ extends VBoxContainer
 
 const WIDTH: float = 420.0
 const PLATE_BLOWS: int = 3
+## How long it says that the last third is played by other rules.
+const NEWS_SECONDS: float = 7.0
 
 var _boss: Infected = null
 var _bar: ProgressBar = null
 var _hint: Label = null
 var _fill: StyleBoxFlat = StyleBoxFlat.new()
 var _plate_blows: int = 0
+## How long the last third has lasted.
+var _last_seconds: float = 0.0
 
 
 func _ready() -> void:
@@ -35,17 +39,24 @@ func _ready() -> void:
 	_process(0.0)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_boss = _find()
 	visible = _boss != null
 	if not visible:
 		_plate_blows = 0
+		_last_seconds = 0.0
+		_hint.text = "foreman.hint.plate"
 		return
 	var health: HealthComponent = HealthComponent.of(_boss)
 	_bar.value = health.health / health.max_health
-	var is_soft: bool = (_boss.behaviour as ForemanBehaviour).is_cracked()
+	var mind: ForemanBehaviour = _boss.behaviour as ForemanBehaviour
+	var is_soft: bool = mind.is_cracked()
 	_fill.bg_color = get_theme_color(&"accent" if is_soft else &"danger", &"Palette")
-	_hint.visible = not is_soft and _plate_blows >= PLATE_BLOWS
+	if mind.is_bare():
+		_last_seconds += delta
+		_hint.text = "foreman.hint.bare"
+	var is_news: bool = _last_seconds > 0.0 and _last_seconds < NEWS_SECONDS
+	_hint.visible = is_news or (not is_soft and _plate_blows >= PLATE_BLOWS)
 
 
 func _find() -> Infected:

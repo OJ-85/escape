@@ -13,6 +13,9 @@ var viral_load: float = 0.0
 var trail: float = 1.0
 var opacity: float = 0.0
 
+## Fades from 1 to 0 after an attack was refused for lack of stamina.
+var refusal: float = 0.0
+
 var _trail_wait: float = 0.0
 var _awake: float = 0.0
 var _tuning: TuningTable = Content.tuning(&"ui")
@@ -42,7 +45,14 @@ func update(new_health: float, new_stamina: float, new_viral_load: float) -> voi
 		_awake = _tuning.number("status_tag.linger_seconds")
 
 
+## An attack was swallowed. The bar says why.
+func refuse() -> void:
+	refusal = 1.0
+	_awake = _tuning.number("status_tag.linger_seconds")
+
+
 func advance(delta: float, mode: StringName) -> void:
+	refusal = maxf(refusal - delta / _tuning.number("status_tag.refusal_seconds"), 0.0)
 	_awake = maxf(_awake - delta, 0.0)
 	_trail_wait = maxf(_trail_wait - delta, 0.0)
 	if trail < health:

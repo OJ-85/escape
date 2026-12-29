@@ -4,6 +4,10 @@ extends Node2D
 ## reads how the entity moves by itself. See docs/style/rigs.md.
 
 const TORSO: StringName = &"torso"
+## A blow that is given up takes this long to go down again.
+const LOWER_SECONDS: float = 0.12
+## Going over to a gait that replaces all others.
+const DROP_SECONDS: float = 0.25
 const LIT: Shader = preload("res://game/fx/lighting/creature.gdshader")
 
 ## The tuning values, looked up once per frame for all rigs together.
@@ -33,13 +37,24 @@ var _pose: PackedVector3Array = []
 var _clock: float = 0.0
 var _phase: float = 0.0
 var _shown_speed: float = 0.0
+## A gait that takes the place of all others, and how far it has done so.
+var _only_gait: StringName = &""
+var _only_share: float = 0.0
 var _heading: float = 0.0
 var _stance: StringName = &""
 ## Stances that are fading in or out, with their weights.
 var _stances: Dictionary[StringName, float] = {}
 var _action: StringName = &""
-var _action_time: float = 0.0
-var _action_seconds: float = 1.0
+## How much of the action is over, from 0 to 1.
+var _action_share: float = 0.0
+## Share that it reaches first, its strike as a rule.
+var _goal: float = 0.0
+## Seconds until then, and the seconds it takes from there to its end. When those are 0 it stays
+## there until `finish_swing`.
+var _until_strike: float = 0.0
+var _after_strike: float = 1.0
+## The share of the clip that takes those seconds.
+var _after_share: float = 1.0
 var _flinch: Vector2 = Vector2.ZERO
 var _flinch_speed: Vector2 = Vector2.ZERO
 var _last_position: Vector2 = Vector2.INF
@@ -65,6 +80,9 @@ func _process(delta: float) -> void:
 	_read_motion(delta)
 	if _notifier.is_on_screen() and is_visible_in_tree():
 		advance(delta)
+	else:
+		# Or a blow that comes into view would lag behind the one that hurts.
+		_run_action(delta)
 
 
 ## Plays an action once, or a hold until `release`. `seconds` stretches it to fit.
@@ -73,8 +91,61 @@ func play(animation: StringName, seconds: float = 0.0) -> void:
 	if clip == null or clip.loops():
 		return
 	_action = animation
-	_action_time = 0.0
-	_action_seconds = seconds if seconds > 0.0 else clip.seconds
+	_action_share = 0.0
+	_until_strike = 0.0
+	_after_strike = seconds if seconds > 0.0 else clip.seconds
+	_after_share = 1.0
+
+
+## Plays a blow so that it lands on the picture when it lands in the game: `windup` seconds from
+## now. `after` is what the rest takes. With 0 it stays there until `finish_swing`.
+func swing(animation: StringName, windup: float, after: float) -> void:
+	var clip: ArtRigAnimation = _clip(animation)
+	if clip == null or clip.loops():
+		return
+	# One that is already drawn back goes on from there.
+	if _action != animation or _goal != clip.drawn:
+		_action_share = 0.0
+	_action = animation
+	_goal = clip.strike
+	_until_strike = windup
+	_after_strike = after
+	_after_share = 1.0 - clip.strike
+
+
+## Pulls back for a blow in so many seconds and stays like that. `swing` strikes from there, and
+## `lower_swing` gives it up.
+func draw_back(animation: StringName, seconds: float) -> void:
+	swing(animation, seconds, 0.0)
+	_goal = def.clips[animation].drawn if has_animation(animation) else 0.0
+
+
+func lower_swing() -> void:
+	_goal = 0.0
+	_until_strike = LOWER_SECONDS
+	_after_strike = LOWER_SECONDS
+	_after_share = 1000.0
+
+
+## Something holds up the blow under way.
+func delay_swing(seconds: float) -> void:
+	if _until_strike > 0.0:
+		_until_strike += seconds
+
+
+func finish_swing(seconds: float) -> void:
+	_after_strike = seconds
+
+
+## Moves in this gait alone from now on, whatever the speed, such as crawling. Empty for none.
+func set_only_gait(animation: StringName) -> void:
+	if animation != _only_gait and (animation == &"" or has_animation(animation)):
+		_only_gait = animation
+		_only_share = 0.0
+
+
+func has_animation(animation: StringName) -> bool:
+	return def != null and def.clips.has(animation)
 
 
 ## Ends an action or a hold at once.
@@ -245,13 +316,18 @@ func _add_gait(delta: float) -> void:
 			def.clips[gait["high"]].stride,
 			gait["share"] as float
 		)
-		if def.clips[gait["low"]].stride == 0.0:
+		if _only_gait != &"":
+			stride = def.clips[_only_gait].stride
+		elif def.clips[gait["low"]].stride == 0.0:
 			stride = def.clips[gait["high"]].stride
 		_phase = fposmod(_phase + _shown_speed * delta / stride * (-1.0 if backwards else 1.0), 1.0)
 	var shown: Dictionary = def.gait_at(speed)
 	var share: float = shown["share"]
-	_add_clip(shown["low"] as StringName, 1.0 - share)
-	_add_clip(shown["high"] as StringName, share)
+	if _only_gait != &"":
+		_only_share = move_toward(_only_share, 1.0, delta / DROP_SECONDS)
+		_add_clip(_only_gait, _only_share)
+	_add_clip(shown["low"] as StringName, (1.0 - share) * (1.0 - _only_share))
+	_add_clip(shown["high"] as StringName, share * (1.0 - _only_share))
 
 
 func _add_clip(animation: StringName, weight: float) -> void:
@@ -275,10 +351,25 @@ func _add_stances(delta: float) -> void:
 func _add_action(delta: float) -> void:
 	if _action == &"":
 		return
-	_action_time += delta
+	_run_action(delta)
+	if _action != &"":
+		def.clips[_action].add_to(_pose, _action_share, 1.0)
+
+
+func _run_action(delta: float) -> void:
+	if _action == &"":
+		return
 	var clip: ArtRigAnimation = def.clips[_action]
-	clip.add_to(_pose, _action_time / _action_seconds, 1.0)
-	if _action_time >= _action_seconds and clip.mode == ArtRigAnimation.Mode.ACTION:
+	var left: float = delta
+	if _until_strike > 0.0:
+		var step: float = minf(left, _until_strike)
+		_action_share += (_goal - _action_share) * step / _until_strike
+		_until_strike -= step
+		left -= step
+	if _after_strike <= 0.0:
+		return
+	_action_share += left / _after_strike * _after_share
+	if _action_share >= 1.0 and clip.mode == ArtRigAnimation.Mode.ACTION:
 		_action = &""
 
 

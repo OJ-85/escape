@@ -137,6 +137,49 @@ func test_other_clothes_come_off_again() -> void:
 	assert_true(pack.visible)
 
 
+## How far the first hand is ahead, frame by frame, during a blow.
+func _peak_second(rig: ArtRig, seconds: float) -> float:
+	var best: float = -INF
+	var at: float = 0.0
+	for frame: int in roundi(seconds / FRAME):
+		rig.advance(FRAME)
+		var ahead: float = rig.socket(&"hand_r").position.x
+		if ahead > best:
+			best = ahead
+			at = (frame + 1) * FRAME
+	return at
+
+
+func test_a_blow_lands_at_the_end_of_its_windup() -> void:
+	for windup: float in [0.25, 0.45, 0.9]:
+		var rig: ArtRig = _rig("husk")
+		rig.swing(&"attack", windup, 0.8)
+		assert_almost_eq(_peak_second(rig, windup + 0.8), windup, 0.05)
+
+
+func test_a_blow_that_is_held_up_lands_later() -> void:
+	var rig: ArtRig = _rig("husk")
+	rig.swing(&"attack", 0.45, 0.8)
+	_run(rig, 0.3)
+	rig.delay_swing(0.3)
+	assert_almost_eq(_peak_second(rig, 1.2) + 0.3, 0.75, 0.05)
+
+
+func test_an_open_ended_blow_waits_for_its_end() -> void:
+	var scene: PackedScene = load("res://game/infected/types/shrieker/shrieker_rig.tscn")
+	var rig: ArtRig = scene.instantiate() as ArtRig
+	add_child_autofree(rig)
+	rig.set_process(false)
+	_run(rig, 0.5)
+	var rest: Vector2 = rig.socket(&"head").position
+	rig.swing(&"special", 0.4, 0.0)
+	_run(rig, 2.0)
+	assert_gt(rig.socket(&"head").position.distance_to(rest), 3.0, "it still screams")
+	rig.finish_swing(0.4)
+	_run(rig, 1.0)
+	assert_lt(rig.socket(&"head").position.distance_to(rest), 1.5)
+
+
 func test_every_look_of_a_rig_is_drawn() -> void:
 	for content: ContentDef in Content.registry(&"rigs").all():
 		var def: ArtRigDef = content as ArtRigDef

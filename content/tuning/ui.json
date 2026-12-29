@@ -5,6 +5,7 @@
     "fade_per_second": 4.0,
     "loss_delay_seconds": 0.6,
     "loss_per_second": 0.5,
+    "refusal_seconds": 0.7,
     "critical_health": 0.35,
     "critical_stamina": 0.25,
     "critical_viral_load": 0.75

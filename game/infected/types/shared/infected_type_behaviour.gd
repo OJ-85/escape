@@ -35,6 +35,33 @@ func is_special() -> bool:
 	return _special
 
 
+func seconds_after_blow() -> float:
+	return 0.0 if _special else super()
+
+
+func attack_animation() -> StringName:
+	var has_own: bool = body.rig() != null and body.rig().has_animation(&"special")
+	return &"special" if _special and has_own else super()
+
+
+## How far the wind-up of the special is, from 0 to 1. Is 0 at all other times.
+func special_share() -> float:
+	if not _special or _phase != AttackPhase.WINDUP or body.state != Infected.State.ATTACK:
+		return 0.0
+	return clampf(1.0 - _timer / body.def.param("special_windup_s"), 0.0, 1.0)
+
+
+## Whether the special itself is under way, such as the run of a charge.
+func is_special_running() -> bool:
+	return _special and _phase == AttackPhase.ACTIVE and body.state == Infected.State.ATTACK
+
+
+## Whether it no longer turns with its prey, for the last moment of a wind-up. The optional param
+## `special_aim_fixed_s` says how long that is.
+func is_aim_fixed() -> bool:
+	return _timer <= (body.def.params.get("special_aim_fixed_s", 0.0) as float)
+
+
 ## Plays a sound of this type, such as `sfx.infected.brute_roar`.
 func cry(what: String) -> void:
 	var type: String = String(body.def.id).get_slice(".", 1)
@@ -87,7 +114,7 @@ func _act_attack(delta: float) -> void:
 			var target: Node2D = body.perception.valid_target()
 			if is_instance_valid(_obstacle):
 				target = _obstacle
-			if target != null:
+			if target != null and not is_aim_fixed():
 				body.mover.face(target.global_position)
 			if _timer <= 0.0:
 				_phase = AttackPhase.ACTIVE
@@ -96,6 +123,8 @@ func _act_attack(delta: float) -> void:
 			if not _special_runs(delta) and body.state == Infected.State.ATTACK:
 				_phase = AttackPhase.RECOVER
 				_timer = body.def.param("special_recover_s")
+				if body.rig() != null:
+					body.rig().finish_swing(_timer)
 				body.end_strike()
 				_special_ends()
 		AttackPhase.RECOVER:

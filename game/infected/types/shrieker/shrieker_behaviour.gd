@@ -5,6 +5,11 @@ extends InfectedSkirmisher
 const SHAKE: float = 0.35
 
 
+func setup(infected: Infected) -> void:
+	super(infected)
+	ScreamMark.put_on(body)
+
+
 func wants_special(target: Node2D) -> bool:
 	return body.perception.sees_target and _distance_m(target) <= body.def.param("scream_reach_m")
 

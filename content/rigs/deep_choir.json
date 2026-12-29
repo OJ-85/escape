@@ -1328,6 +1328,7 @@
       "name": "attack",
       "mode": "action",
       "seconds": 1.15,
+      "strike": 0.44,
       "tracks": [
         {
           "target": "hand_l",
