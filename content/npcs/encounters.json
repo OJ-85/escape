@@ -1,0 +1,184 @@
+[
+  {
+    "id": "npc.encounters.nobody",
+    "name_key": "encounters.nobody.name",
+    "look": "survivor",
+    "colour": "#a08c78"
+  },
+  {
+    "id": "npc.encounters.traveller",
+    "name_key": "encounters.traveller.name",
+    "look": "survivor",
+    "colour": "#8fa08c",
+    "barks": ["encounters.traveller.bark_1", "encounters.traveller.bark_2"]
+  },
+  {
+    "id": "npc.encounters.pedlar",
+    "name_key": "encounters.pedlar.name",
+    "look": "survivor",
+    "colour": "#b89a5a",
+    "barks": ["encounters.pedlar.bark_1", "encounters.pedlar.bark_2"]
+  },
+  {
+    "id": "npc.encounters.bitten",
+    "name_key": "encounters.bitten.name",
+    "look": "survivor",
+    "colour": "#9a8f86",
+    "barks": ["encounters.bitten.bark_1"],
+    "health": 40
+  },
+  {
+    "id": "npc.encounters.filter_a",
+    "name_key": "encounters.filter_a.name",
+    "look": "survivor",
+    "colour": "#7f95a8",
+    "barks": ["encounters.filter_a.bark_1"]
+  },
+  {
+    "id": "npc.encounters.filter_b",
+    "name_key": "encounters.filter_b.name",
+    "look": "survivor",
+    "colour": "#a87f95",
+    "barks": ["encounters.filter_b.bark_1"]
+  },
+  {
+    "id": "npc.encounters.toll",
+    "name_key": "encounters.toll.name",
+    "look": "survivor",
+    "colour": "#6f6a5c",
+    "barks": ["encounters.toll.bark_1"]
+  },
+  {
+    "id": "npc.encounters.toll_mate",
+    "name_key": "encounters.toll_mate.name",
+    "look": "survivor",
+    "colour": "#5c5a55",
+    "barks": ["encounters.toll_mate.bark_1"]
+  },
+  {
+    "id": "npc.encounters.teacher",
+    "name_key": "encounters.teacher.name",
+    "look": "survivor",
+    "colour": "#a89c7f",
+    "barks": ["encounters.teacher.bark_1", "encounters.teacher.bark_2"]
+  },
+  {
+    "id": "npc.encounters.lineman",
+    "name_key": "encounters.lineman.name",
+    "look": "survivor",
+    "colour": "#c08a3e",
+    "barks": ["encounters.lineman.bark_1"]
+  },
+  {
+    "id": "npc.encounters.walker",
+    "name_key": "encounters.walker.name",
+    "look": "survivor",
+    "colour": "#8c7fa8",
+    "faction": "faction.holdouts",
+    "barks": ["encounters.walker.bark_1"]
+  },
+  {
+    "id": "npc.encounters.walker_b",
+    "name_key": "encounters.walker_b.name",
+    "look": "survivor",
+    "colour": "#7f8ca8",
+    "faction": "faction.holdouts",
+    "barks": ["encounters.walker_b.bark_1"]
+  },
+  {
+    "id": "npc.encounters.jumper",
+    "name_key": "encounters.jumper.name",
+    "look": "survivor",
+    "colour": "#a86f5c",
+    "barks": ["encounters.jumper.bark_1"]
+  },
+  {
+    "id": "npc.encounters.concierge",
+    "name_key": "encounters.concierge.name",
+    "look": "survivor",
+    "colour": "#5c6f8c",
+    "barks": ["encounters.concierge.bark_1"]
+  },
+  {
+    "id": "npc.encounters.hauler",
+    "name_key": "encounters.hauler.name",
+    "look": "ferryman",
+    "colour": "#a8895c",
+    "faction": "faction.ferrymen",
+    "barks": ["encounters.hauler.bark_1"]
+  },
+  {
+    "id": "npc.encounters.siphoner",
+    "name_key": "encounters.siphoner.name",
+    "look": "survivor",
+    "colour": "#8c8c6f",
+    "barks": ["encounters.siphoner.bark_1"],
+    "health": 60
+  },
+  {
+    "id": "npc.encounters.stowaway",
+    "name_key": "encounters.stowaway.name",
+    "look": "survivor",
+    "colour": "#7f8c7a",
+    "barks": ["encounters.stowaway.bark_1"]
+  },
+  {
+    "id": "npc.encounters.pilgrim",
+    "name_key": "encounters.pilgrim.name",
+    "look": "acolyte",
+    "colour": "#c9c2a8",
+    "faction": "faction.choir",
+    "barks": ["encounters.pilgrim.bark_1"]
+  },
+  {
+    "id": "npc.encounters.pilgrim_b",
+    "name_key": "encounters.pilgrim_b.name",
+    "look": "acolyte",
+    "colour": "#b8b4a0",
+    "faction": "faction.choir",
+    "barks": ["encounters.pilgrim_b.bark_1"]
+  },
+  {
+    "id": "npc.encounters.widow",
+    "name_key": "encounters.widow.name",
+    "look": "survivor",
+    "colour": "#a8a07a",
+    "barks": ["encounters.widow.bark_1"]
+  },
+  {
+    "id": "npc.encounters.hunter",
+    "name_key": "encounters.hunter.name",
+    "look": "survivor",
+    "colour": "#6f7a5c",
+    "barks": ["encounters.hunter.bark_1"],
+    "health": 70
+  },
+  {
+    "id": "npc.encounters.deserter",
+    "name_key": "encounters.deserter.name",
+    "look": "trooper",
+    "colour": "#8c94a0",
+    "barks": ["encounters.deserter.bark_1"]
+  },
+  {
+    "id": "npc.encounters.patrol",
+    "name_key": "encounters.patrol.name",
+    "look": "trooper",
+    "colour": "#6f7a86",
+    "barks": ["encounters.patrol.bark_1"]
+  },
+  {
+    "id": "npc.encounters.patrol_b",
+    "name_key": "encounters.patrol_b.name",
+    "look": "trooper",
+    "colour": "#7a8691",
+    "barks": ["encounters.patrol_b.bark_1"]
+  },
+  {
+    "id": "npc.encounters.sweeper",
+    "name_key": "encounters.sweeper.name",
+    "look": "survivor",
+    "colour": "#a8927f",
+    "barks": ["encounters.sweeper.bark_1"]
+  }
+]

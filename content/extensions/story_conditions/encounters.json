@@ -1,0 +1,30 @@
+{
+  "entries": [
+    {
+      "id": "encounter",
+      "script": "res://game/encounters/encounter_rules.gd",
+      "params": {
+        "fields": {
+          "encounter": "ref:encounters"
+        }
+      }
+    },
+    {
+      "id": "encounter_clear",
+      "script": "res://game/encounters/encounter_rules.gd",
+      "params": {
+        "fields": {}
+      }
+    },
+    {
+      "id": "encounter_roll",
+      "script": "res://game/encounters/encounter_rules.gd",
+      "params": {
+        "fields": {
+          "min": "number?",
+          "max": "number?"
+        }
+      }
+    }
+  ]
+}
