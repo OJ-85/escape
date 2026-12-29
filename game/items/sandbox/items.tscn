@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/items/item_container.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://game/items/item_pickup.tscn" id="3"]
+
+[node name="Items" instance=ExtResource("1")]
+
+[node name="Crate" parent="." instance=ExtResource("2")]
+position = Vector2(128, 0)
+
+[node name="Storage" parent="Crate"]
+title_key = &"items.crate"
+contents = Dictionary[StringName, int]({
+&"item.pipe_wrench": 1,
+&"item.scrap": 12,
+&"item.bandage": 3,
+&"item.respirator": 1
+})
+
+[node name="Saveable" parent="Crate"]
+save_id = &"items.sandbox.crate"
+
+[node name="Bandages" parent="." instance=ExtResource("3")]
+position = Vector2(-96, 0)
+item_id = &"item.bandage"
+count = 2
+
+[node name="Saveable" parent="Bandages"]
+save_id = &"items.sandbox.bandages"
+
+[node name="Bat" parent="." instance=ExtResource("3")]
+position = Vector2(-96, 96)
+item_id = &"item.baseball_bat"
+
+[node name="Saveable" parent="Bat"]
+save_id = &"items.sandbox.bat"
+
+[node name="Torch" parent="." instance=ExtResource("3")]
+position = Vector2(0, 128)
+item_id = &"item.torch"
+
+[node name="Saveable" parent="Torch"]
+save_id = &"items.sandbox.torch"
