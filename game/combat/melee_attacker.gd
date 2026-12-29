@@ -230,7 +230,17 @@ func _strike() -> void:
 	_time_left = maxf(moveset.number(_move, "active_seconds"), MINIMUM_ACTIVE_SECONDS)
 	_set_state(State.ACTIVE)
 	_make_noise(&"noise.combat.swing")
-	Services.audio.play_at(&"sfx.combat.swing", global_position, LevelBody.level_of(self))
+	Services.audio.play_at(_swing_sound(info), global_position, LevelBody.level_of(self))
+
+
+## A sledgehammer cuts the air slower than a knife.
+func _swing_sound(info: DamageInfo) -> StringName:
+	if CombatImpact.is_heavy(info):
+		return &"sfx.combat.swing_heavy"
+	var quick: float = Content.tuning(&"audio").number("cues.quick_seconds")
+	if moveset.number(_move, "windup_seconds") <= quick:
+		return &"sfx.combat.swing_quick"
+	return &"sfx.combat.swing"
 
 
 ## Nothing is under way: carry out a remembered order, or raise or drop the guard.

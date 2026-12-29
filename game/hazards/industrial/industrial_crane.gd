@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 func release() -> bool:
 	if not cycle.release():
 		return false
-	Services.audio.play_at(&"sfx.world.metal_groan", load_position(), level())
+	Services.audio.play_at(&"sfx.industrial.crane", load_position(), level())
 	return true
 
 
@@ -104,7 +104,7 @@ func _land() -> void:
 	_block_shape.set_deferred(&"disabled", false)
 	_noise.global_position = load_position()
 	_noise.emit_noise(&"noise.industrial.load")
-	Services.audio.play_at(&"sfx.den_mother.crash", load_position(), level())
+	Services.audio.play_at(&"sfx.industrial.crane_drop", load_position(), level())
 	Events.fx.effect_requested.emit(&"fx.industrial.landing", load_position(), level(), {})
 	Events.fx.shake_requested.emit(0.7, 0.35)
 	IndustrialEvents.bus().load_landed.emit(load_position(), level())

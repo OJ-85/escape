@@ -34,6 +34,6 @@ func _is_live() -> bool:
 
 func _on_interacted(_actor: Node) -> void:
 	MilitarySystem.current(get_tree()).cut(location_id)
-	Services.audio.play_at(&"sfx.dens.trip", global_position, LevelBody.level_of(self))
+	Services.audio.play_at(&"sfx.industrial.power_off", global_position, LevelBody.level_of(self))
 	NoiseEmitter.of(self).emit_noise(&"noise.military.fuse_box")
 	Events.ui.toast_requested.emit(&"military.fuse_box.cut", {})

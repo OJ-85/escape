@@ -22,6 +22,7 @@
     "attack_damage": 17,
     "attack_windup_s": 0.45,
     "attack_recover_s": 0.7,
+    "sound_call": "sfx.infected.husk_call",
     "sound_notice": "sfx.infected.husk_notice",
     "sound_attack": "sfx.infected.husk_attack",
     "sound_hurt": "sfx.infected.husk_hurt",

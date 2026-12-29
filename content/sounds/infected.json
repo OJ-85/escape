@@ -1,14 +1,14 @@
 [
-  {"id": "sfx.infected.husk_step", "variants": ["sfx.infected.husk_step_1", "sfx.infected.husk_step_2", "sfx.infected.husk_step_3"], "volume_db": -13, "pitch_spread": 0.12, "reach_m": 14, "ripple_m": 9},
-  {"id": "sfx.infected.sprinter_step", "variants": ["sfx.infected.sprinter_step_1", "sfx.infected.sprinter_step_2", "sfx.infected.sprinter_step_3"], "volume_db": -10, "pitch_spread": 0.1, "reach_m": 20, "ripple_m": 13},
+  {"id": "sfx.infected.husk_step", "variants": ["sfx.infected.husk_step_1", "sfx.infected.husk_step_2", "sfx.infected.husk_step_3", "sfx.infected.husk_step_4"], "volume_db": -13, "pitch_spread": 0.12, "reach_m": 14, "ripple_m": 9},
+  {"id": "sfx.infected.sprinter_step", "variants": ["sfx.infected.sprinter_step_1", "sfx.infected.sprinter_step_2", "sfx.infected.sprinter_step_3", "sfx.infected.sprinter_step_4"], "volume_db": -10, "pitch_spread": 0.1, "reach_m": 20, "ripple_m": 13},
   {"id": "sfx.infected.nightjar_step", "variants": ["sfx.infected.nightjar_step_1", "sfx.infected.nightjar_step_2", "sfx.infected.nightjar_step_3"], "volume_db": -15.8, "reach_m": 12, "ripple_m": 8},
   {"id": "sfx.infected.nightjar_call", "variants": ["sfx.infected.nightjar_call", "sfx.infected.nightjar_call_2"], "volume_db": -6, "bus": "ambience", "on_event": "director.event_started", "when": {"0": "night_event.roof_hunters"}},
-  {"id": "sfx.infected.nightjar_notice", "volume_db": -3.0, "reach_m": 45, "ripple_m": 40},
+  {"id": "sfx.infected.nightjar_notice", "variants": ["sfx.infected.nightjar_notice", "sfx.infected.nightjar_notice_2"], "volume_db": -3.0, "reach_m": 45, "ripple_m": 40},
   {"id": "sfx.infected.nightjar_attack", "variants": ["sfx.infected.nightjar_attack", "sfx.infected.nightjar_attack_2"], "volume_db": -5.1, "reach_m": 25, "ripple_m": 20},
   {"id": "sfx.infected.nightjar_hurt", "variants": ["sfx.infected.nightjar_hurt", "sfx.infected.nightjar_hurt_2"], "volume_db": -6, "reach_m": 25, "ripple_m": 20},
-  {"id": "sfx.infected.nightjar_death", "volume_db": -7.6, "reach_m": 35, "ripple_m": 30},
+  {"id": "sfx.infected.nightjar_death", "variants": ["sfx.infected.nightjar_death", "sfx.infected.nightjar_death_2"], "volume_db": -7.6, "reach_m": 35, "ripple_m": 30},
   {"id": "sfx.infected.drift_notice", "variants": ["sfx.infected.drift_notice", "sfx.infected.drift_notice_2"], "volume_db": -3, "reach_m": 35, "ripple_m": 30},
-  {"id": "sfx.infected.drift_attack", "volume_db": -5, "reach_m": 25, "ripple_m": 20},
-  {"id": "sfx.infected.drift_hurt", "volume_db": -8, "reach_m": 22, "ripple_m": 17},
+  {"id": "sfx.infected.drift_attack", "variants": ["sfx.infected.drift_attack", "sfx.infected.drift_attack_2"], "volume_db": -5, "reach_m": 25, "ripple_m": 20},
+  {"id": "sfx.infected.drift_hurt", "variants": ["sfx.infected.drift_hurt", "sfx.infected.drift_hurt_2"], "volume_db": -8, "reach_m": 22, "ripple_m": 17},
   {"id": "sfx.infected.drift_death", "volume_db": -5, "reach_m": 28, "ripple_m": 23}
 ]

@@ -131,7 +131,7 @@ func _act_attack(delta: float) -> void:
 		_look_for_the_culprit()
 	else:
 		var level: Layers.Level = LevelBody.level_of(body)
-		Services.audio.play_at(&"sfx.world.metal_groan", valve.global_position, level)
+		Services.audio.play_at(&"sfx.industrial.valve", valve.global_position, level)
 
 
 ## Somebody opened that valve. He goes after whoever is on his floor.

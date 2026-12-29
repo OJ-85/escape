@@ -9,6 +9,8 @@ signal landed(target: Node, info: DamageInfo)
 const KEY: StringName = &"weapon_shooter"
 ## Against endless loops over things that do not stop a shot.
 const MOST_THINGS: int = 32
+## Mods that make a shot this much less far to hear also change how it sounds.
+const MUFFLED_BELOW: float = 0.6
 
 @export var team: StringName = &""
 
@@ -162,7 +164,8 @@ func _announce(def: WeaponDef, direction: Vector2, weapon: WeaponStack) -> void:
 	var entity: Node = Components.entity_of(self)
 	var level: Layers.Level = LevelBody.level_of(self)
 	var muzzle: Vector2 = global_position + direction.normalized() * _muzzle()
-	Services.audio.play_at(def.sound, muzzle, level)
+	var is_muffled: bool = weapon != null and weapon.scale_of(&"noise_scale") < MUFFLED_BELOW
+	Services.audio.play_at(&"sfx.weapon.muffled" if is_muffled else def.sound, muzzle, level)
 	if def.effect != &"":
 		Events.fx.effect_requested.emit(def.effect, muzzle, level, {"direction": direction})
 	if def.shake > 0.0 and entity.is_in_group(Groups.PLAYER):

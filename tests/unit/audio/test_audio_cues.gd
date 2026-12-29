@@ -81,7 +81,10 @@ func test_every_surface_has_its_steps() -> void:
 			var id: StringName = StringName("sfx.step.%s%s" % [surface, ending])
 			assert_true(Content.registry(&"sounds").has(id), id)
 		for tile: String in tuning.table("surfaces")[surface] as Array:
-			assert_true(Assets.has(StringName("tile.world." + tile)), tile)
+			var is_known: bool = false
+			for theme: String in ["world", "millrace", "brennock", "stacks", "coldwater", "buffer"]:
+				is_known = is_known or Assets.has(StringName("tile.%s.%s" % [theme, tile]))
+			assert_true(is_known, tile)
 
 
 func test_ground_without_a_map_has_no_surface() -> void:
@@ -105,3 +108,58 @@ func _values_of(bus: Object, event: String) -> int:
 		if info["name"] == event:
 			return (info["args"] as Array).size()
 	return 0
+
+
+func test_every_region_adds_calls_of_its_own() -> void:
+	var calls: AudioCalls = AudioCalls.new()
+	autofree(calls)
+	var by_region: Dictionary = Content.tuning(&"audio").table("calls.by_region")
+	for region: String in by_region:
+		var own: Dictionary = by_region[region]
+		var heard: bool = false
+		for _try: int in 200:
+			heard = heard or own.has(String(calls.pick(&"day", StringName(region))))
+		assert_true(heard, region)
+		for sound: String in own:
+			assert_true(Content.registry(&"sounds").has(StringName(sound)), sound)
+
+
+func test_items_have_the_sounds_they_name() -> void:
+	var used: Dictionary = Content.tuning(&"audio").table("cues.used")
+	for item: String in used:
+		assert_true(Content.items.has(StringName(item)), item)
+		assert_true(Assets.has(StringName(used[item] as String)), used[item] as String)
+
+
+## Every enemy can be told by ear: each has all its sounds, and none borrows another's call.
+func test_every_enemy_has_its_own_voice() -> void:
+	var owners: Dictionary[StringName, StringName] = {}
+	for def: EnemyDef in Content.enemies.all():
+		if def.has_tag(&"machine"):
+			continue
+		for sound: StringName in [def.sound_notice, def.sound_hurt, def.sound_step]:
+			assert_true(Content.registry(&"sounds").has(sound), "%s: %s" % [def.id, sound])
+		var family: StringName = StringName(String(def.id).trim_suffix("_gunman"))
+		var first: StringName = owners.get_or_add(def.sound_notice, family)
+		assert_eq(first, family, "%s borrows its voice" % def.id)
+
+
+func test_a_door_opens_and_closes_with_different_sounds() -> void:
+	var person: Node2D = _person()
+	Events.world.door_changed.emit(person, true)
+	Events.world.door_changed.emit(person, false)
+	assert_eq(_heard, [&"sfx.world.door", &"sfx.world.door_close"] as Array[StringName])
+
+
+func test_blows_sound_by_weight_and_by_what_they_meet() -> void:
+	var person: Node2D = _person()
+	var blow: DamageInfo = DamageInfo.create(20.0, DamageInfo.BLUNT)
+	CombatImpact.show(person, person, blow, 0.0)
+	blow.stagger = 90.0
+	CombatImpact.show(person, person, blow, 0.0)
+	blow.type = DamageInfo.PIERCE
+	CombatImpact.show(person, person, blow, 0.0)
+	var expected: Array[StringName] = [
+		&"sfx.combat.hit_blunt", &"sfx.combat.hit_heavy", &"sfx.combat.hit_pierce"
+	]
+	assert_eq(_heard, expected)

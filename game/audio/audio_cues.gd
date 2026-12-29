@@ -25,6 +25,7 @@ func _ready() -> void:
 	Events.items.container_opened.connect(
 		func(_entity: Node, container: Node) -> void: _play(&"sfx.items.container", container)
 	)
+	Events.world.door_changed.connect(_on_door)
 	Events.combat.entity_damaged.connect(_on_damaged)
 	Events.player.died.connect(
 		func(_info: DamageInfo) -> void:
@@ -100,6 +101,12 @@ func _on_used(entity: Node, stack: ItemStack) -> void:
 func _on_equipped(entity: Node, _slot: StringName, stack: ItemStack) -> void:
 	if stack != null:
 		_play(&"sfx.items.equip", entity)
+
+
+## A door that is broken down has a sound of its own, from its noise.
+func _on_door(door: Node, is_open: bool) -> void:
+	if door.get(&"is_broken") != true:
+		_play(&"sfx.world.door" if is_open else &"sfx.world.door_close", door)
 
 
 ## Infected cry out by themselves. The player only when it hurts, not from every tick of a burn.
