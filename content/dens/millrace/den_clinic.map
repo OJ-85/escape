@@ -1,0 +1,63 @@
+// The den under the urgent care: a cellar of treatment rooms. The heart lies in the east.
+@location location.millrace.den_clinic
+@name dens.millrace.clinic
+@size 30 20
+@tags den
+
+@legend
+X tile asset=tile.world.wall_block physics=solid
+s link to=below kind=stairs
+u link to=street kind=stairs
+b breaker circuit=cellar
+l den_lamp circuit=cellar radius_m=6
+g den_growth
+h den_heart
+H spawn enemy=enemy.husk state=dormant
+L spawn enemy=enemy.lurker state=dormant
+c container kind=crate loot=loot.common.pharmacy
+B prop asset=sprite.world.bed physics=low
+K prop asset=sprite.world.shelf physics=low
+
+@level below
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+Xu..b.X...l....X.............X
+X.....X........X..c......H...X
+X.....X..H..H..+......l......X
+X.....+....K...X.....H.....c.X
+X..l..X....K...X.............X
+XXX.XXX...H....XXXX+XXXXXXXXXX
+XXX.XXX........X..H.....H....X
+XXX.XXXXXX+XXXXX..........H..X
+X......X...........l.........X
+X..l...X..XXX..X.......H.....X
+XB........XXX..X....H......h.X
+X.H....X..XXX..X.............X
+XB...g.X..XXX..X.............X
+XXXXXXXX.......X............gX
+Xc.....X..XX...XXXXXXX+XXXXXXX
+X......+..XX.........X......cX
+X...l..X......l..L...X..l..g.X
+XK.....X.............X.......X
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,sE,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

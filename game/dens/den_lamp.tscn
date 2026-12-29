@@ -1,0 +1,14 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/dens/den_lamp.gd" id="me"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="lvl"]
+[ext_resource type="Script" path="res://game/fx/lighting/world_light.gd" id="lit"]
+
+[node name="DenLamp" type="Node2D" groups=["entity"]]
+script = ExtResource("me")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("lvl")
+
+[node name="Light" type="PointLight2D" parent="."]
+script = ExtResource("lit")

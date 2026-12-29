@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/dens/den_growth.gd" id="me"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="lvl"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="sav"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="int"]
+[ext_resource type="Script" path="res://game/core/components/noise_emitter.gd" id="noi"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 22.0
+
+[node name="Heart" type="Node2D" groups=["entity"]]
+script = ExtResource("me")
+is_heart = true
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("lvl")
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("sav")
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("int")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("reach")
+
+[node name="NoiseEmitter" type="Node2D" parent="."]
+script = ExtResource("noi")
+team = &"player"
