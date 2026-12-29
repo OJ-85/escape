@@ -1,0 +1,68 @@
+[
+  {
+    "id": "fx.infected.burst",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_drop",
+        "colour": "#6e1512",
+        "count": 26,
+        "seconds": 0.5,
+        "speed_mps": [
+          2,
+          8
+        ],
+        "size_m": 0.12,
+        "spread_degrees": 180,
+        "damping_mps2": 7,
+        "grow": 0.4,
+        "opacity": 1
+      },
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#8f8c4a",
+        "count": 16,
+        "seconds": 1.1,
+        "speed_mps": [
+          0.8,
+          3.5
+        ],
+        "size_m": 0.9,
+        "spread_degrees": 180,
+        "damping_mps2": 7,
+        "grow": 1.8,
+        "opacity": 0.5
+      }
+    ],
+    "decal": {
+      "sprites": [
+        "sprite.fx.blood_splat_1",
+        "sprite.fx.blood_splat_2",
+        "sprite.fx.blood_splat_3"
+      ],
+      "scale": [
+        1.2,
+        1.6
+      ]
+    }
+  },
+  {
+    "id": "fx.infected.acid",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_drop",
+        "colour": "#a8b834",
+        "count": 16,
+        "seconds": 0.4,
+        "speed_mps": [
+          1.5,
+          5
+        ],
+        "size_m": 0.1,
+        "spread_degrees": 180,
+        "damping_mps2": 7,
+        "grow": 0.4,
+        "opacity": 1
+      }
+    ]
+  }
+]

@@ -20,14 +20,7 @@ func _text(stacks: Array[ItemStack]) -> String:
 
 
 func _container() -> LootContainer:
-	var scene: PackedScene = load("res://game/loot/loot_container.tscn")
-	var container: LootContainer = scene.instantiate() as LootContainer
-	var marker: MapMarker = MapMarker.new()
-	marker.save_id = &"test.crate"
-	marker.props = {"kind": "crate", "loot": "loot.test"}
-	container.map_setup(marker)
-	(container.get_node("Saveable") as Saveable).save_id = marker.save_id
-	return container
+	return LootContainer.create(&"loot.test", "crate", &"test.crate")
 
 
 func test_every_table_names_real_items() -> void:

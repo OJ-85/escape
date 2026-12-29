@@ -36,7 +36,7 @@ const SECTIONS: Dictionary[StringName, Array] = {
 		&"hotbar_3",
 		&"hotbar_4",
 	],
-	&"screens": [&"inventory", &"map", &"journal"],
+	&"screens": [&"inventory", &"map", &"journal", &"craft"],
 }
 ## These always work, so a player can never lock themselves out of the menus.
 const RESERVED: Array[StringName] = [&"pause", &"debug_console"]

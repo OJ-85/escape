@@ -1,0 +1,19 @@
+{
+  "hazard": {
+    "touch_seconds": 0.5,
+    "grow_seconds": 1.2,
+    "start_share": 0.45
+  },
+  "gas": {
+    "radius_m": 3.0,
+    "seconds": 12,
+    "viral_load_per_second": 3
+  },
+  "acid": {
+    "radius_m": 1.1,
+    "seconds": 6,
+    "damage_per_second": 9,
+    "structure_factor": 2.5,
+    "wear_per_second": 1.5
+  }
+}
