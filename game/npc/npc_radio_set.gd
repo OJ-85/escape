@@ -16,7 +16,7 @@ const LIT_SECONDS: float = 0.35
 ## Such as power. An unpowered radio stays silent.
 @export var is_on: bool = true
 
-var _lamp: Node2D = Node2D.new()
+var _lamp: Node2D = null
 var _is_calling: bool = false
 ## Seconds since the lamp was lit last, and until the next look at who is calling.
 var _age: float = 0.0
@@ -33,6 +33,7 @@ func _ready() -> void:
 	# A lamp is seen in the dark too, so it ignores the light around it.
 	var glow: CanvasItemMaterial = CanvasItemMaterial.new()
 	glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	_lamp = Node2D.new()
 	_lamp.material = glow
 	_lamp.position = LAMP_AT
 	# Above the grey that covers what the player does not look at, or nobody would turn around.
