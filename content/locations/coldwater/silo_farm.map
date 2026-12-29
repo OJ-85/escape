@@ -40,6 +40,8 @@ G spawn enemy=enemy.crawler state=dormant
 H container kind=crate loot=loot.common.garage
 I tile asset=tile.coldwater.corn physics=veil
 J container kind=crate loot=loot.common.hunting
+K door lock=simple
+L container kind=shelf loot=loot.coldwater.hunter
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -65,10 +67,10 @@ aaaaaaaaaaaaaaqqqqqaaataaaaaaaaaaaaaaaaaaa
 aaaaaaaaaataaaqqqqqaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaqqqqqaaaaaaaaaaaaaaaaaaaaaaa
 aaaa#########aqqqqqaaaaaaaaaaaaaaaauaaaaaa
-aaaa#vwwwwwx#aqqqqqaaaaaabbbbbaaaaaaaaaaaa
+aaaa#vwwwwwL#aqqqqqaaaaaabbbbbaaaaaaaaaaaa
 aaaa#wwwwwww#aqqqqqaaayaabbzbbaAaaaaaaaaaa
 aaaa#wwBwwww#aqqqqqaaaaaabbbbbaaaaaaaaaaaa
-aaaa#wwwwCww+aqqqqqaaDaaaaaaaaaaaaFatFaaaa
+aaaa#wwwwCwwKaqqqqqaaDaaaaaaaaaaaaFatFaaaa
 aaaa#wwGwwww#aqqqqqaaaaaaaaaaaaaaaaaaaaaaa
 aaaa#Hwwwwww#aqqqqqaaaaaaaaaaaaaaaaaaaaaaa
 aaaa#########aqqqqqqqqqqqqqqqqqqqqqqqqqqqq

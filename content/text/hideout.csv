@@ -46,7 +46,7 @@ hideout.item.trap_spikes.desc,"Boards full of nails. Slows whatever walks over i
 hideout.item.trap_jaws.name,Jaw trap
 hideout.item.trap_jaws.desc,"Made for bears. Holds one leg, once."
 hideout.item.trap_shock.name,Shock plate
-hideout.item.trap_shock.desc,Bare metal and mains voltage. Works for as long as the generator does.
+hideout.item.trap_shock.desc,"Bare metal and mains voltage. Works for as long as the generator does, and draws power only when something steps on it."
 hideout.item.trap_fire.name,Fire trap
 hideout.item.trap_fire.desc,A tripwire and a jar of something flammable. Burns everything around it.
 hideout.sandbox.location,Lineman's depot

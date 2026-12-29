@@ -40,6 +40,7 @@ const EFFECTS: Array[StringName] = [
 	&"provoke",
 	&"kill_health",
 	&"viral_gain",
+	&"light_air",
 ]
 ## The meter ignores tiny changes, so it can stop just short of a threshold.
 const NEARLY: float = 0.001

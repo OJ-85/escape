@@ -84,3 +84,16 @@ func test_its_state_survives_a_save() -> void:
 	again.load_state(saved)
 	assert_true(again.feeds(&"a"))
 	assert_eq_deep(again.save_state(), _power.save_state())
+
+
+func test_a_pulse_burns_a_little_fuel_and_holds_no_load() -> void:
+	var power: HideoutPower = HideoutPower.new()
+	assert_false(power.can_pulse(120.0), "it is off")
+	power.add_fuel(5.0)
+	power.switch(true)
+	assert_true(power.can_pulse(120.0))
+	power.pulse(120.0, 2.5)
+	assert_almost_eq(power.fuel_l, 5.0 - 0.005, 0.0001)
+	assert_eq(power.load_w(), 0.0)
+	assert_true(power.connect_load(&"lamps", power.capacity_w()))
+	assert_false(power.can_pulse(120.0), "nothing to spare")

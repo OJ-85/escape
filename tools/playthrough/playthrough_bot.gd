@@ -452,7 +452,7 @@ func loot(most: int, reach_m: float = 14.0) -> void:
 		for node: Node in things("LootContainer"):
 			var box: LootContainer = node as LootContainer
 			var distance: float = box.global_position.distance_to(here_now())
-			if box.is_opened or box in skipped or distance >= best_distance:
+			if box.is_opened or box.is_locked or box in skipped or distance >= best_distance:
 				continue
 			if LevelBody.level_of(box) != LevelBody.level_of(player()):
 				continue

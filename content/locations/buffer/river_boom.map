@@ -37,6 +37,9 @@ C marker id=buffer.river_boom.quay_3 patrol=quay step=3
 D prop asset=sprite.world.rubble
 F prop asset=sprite.buffer.stump physics=low
 G prop asset=sprite.world.rubble angle=200
+K door lock=simple
+L room size=3x3 daylight=0.3
+M container kind=crate loot=loot.buffer.sapper
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -68,10 +71,10 @@ qqqqqqqqqqqqqqqoqqqqqqqqqq#fffffff#qqqqq
 qqqqqqqqqqqqqqqqqqqqqqqqqq#xfffffy#qqqqq
 qqqqqqqqqqqqqqqqqqqoqqqqqq###=#####qqqqq
 EqqqqqqqqqqqqqqzAqqqqqqqBqqqqqqqqqqqqqqq
-qqqqqqoqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
-qqqqqqqqqqqqqqqqqqqqqtqqqqqqqqqqqqqqCqqq
-qqqqqqqqqqqqqqqqqqqqqqDqqqqqqqqqqqqqqqqq
-qqtqqqqqqqqqFqqqqqqqqqqGqqqqqqqqqqqqqqqq
-qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqFqqqqqqqqq
+qqqqqqo##K##qqqqqqqqqqqqqqqqqqqqqqqqqqqq
+qqqqqqq#Lff#qqqqqqqqqtqqqqqqqqqqqqqqCqqq
+qqqqqqq#fff#qqqqqqqqqqDqqqqqqqqqqqqqqqqq
+qqtqqqq#Mfd#FqqqqqqqqqqGqqqqqqqqqqqqqqqq
+qqqqqqq#####qqqqqqqqqqqqqqqqqqFqqqqqqqqq
 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq
 qqqqqqqqqqqqqqqqqqEqqqqqqqqqqqqqqqqqqqqq

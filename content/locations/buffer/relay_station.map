@@ -52,6 +52,11 @@ R prop asset=sprite.world.skid
 S prop asset=sprite.world.papers angle=200
 T marker id=buffer.relay_station.road_3 patrol=road step=3
 U marker id=buffer.relay_station.road_4 patrol=road step=4
+V door lock=simple
+W tile asset=tile.world.concrete
+X room size=3x3 daylight=0.3
+Y container kind=crate loot=loot.buffer.medical
+Z container kind=locker loot=loot.buffer.officer
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -78,11 +83,11 @@ aaaaaadddddddddddBddddddddddddddfaaaaE
 aaaaaadedddCCCddddddDFddCCCCCCCdbaaaaa
 aaabaaddGddCHCddddddddddCCCICCCdbaaaaa
 aaabaadddddCCCdddddFddddCCCCCCCGbaaaaa
-aaafaadddddddddddJddddddddddddddfaaaaa
-aaabaaddddddddddddddddKdddddddddbaaaaa
-aaabaadddeddddddddddddLdddddddddbaaaaa
-aaabaaddddddddddddddddddddddddddbaaaaa
-aaafaaJdddddddddMdddNddCOddddPddfaaaaa
+aaafaadddd#####ddJddddddddddddddfaaaaa
+aaabaadddd#XWY#dddddddKdddddddddbaaaaa
+aaabaaddde#WWW#dddddddLdddddddddbaaaaa
+aaabaadddd#ZWW#dddddddddddddddddbaaaaa
+aaafaaJddd##V##dMdddNddCOddddPddfaaaaa
 aaabaadddddddCOdddddzdddddddddddbaaaaa
 aaaaaadddddddddddQdddddddddRdaddSaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaTaaaaaaaa
