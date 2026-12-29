@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/combat/sandbox/training.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/combat/training_dummy.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="4"]
+
+[node name="Training" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Dummy" parent="." instance=ExtResource("3")]
+position = Vector2(80, 0)
+rotation = 3.14159
+
+[node name="Heavy" parent="." instance=ExtResource("3")]
+position = Vector2(80, 110)
+rotation = 3.14159
+profile = &"heavy"
+
+[node name="Upstairs" parent="." instance=ExtResource("3")]
+position = Vector2(-80, 0)
+
+[node name="LevelBody" parent="Upstairs"]
+level = 2
+
+[node name="Fighter" parent="." instance=ExtResource("3")]
+position = Vector2(0, -120)
+rotation = 1.5708
+attack_every_seconds = 1.5
+
+[node name="Wall" parent="." instance=ExtResource("4")]
+position = Vector2(-60, 120)
+size = Vector2(12, 80)
+
+[node name="Hidden" parent="." instance=ExtResource("3")]
+position = Vector2(-84, 120)

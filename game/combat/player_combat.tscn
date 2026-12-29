@@ -1,0 +1,29 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://game/combat/combat_body.gd" id="1"]
+[ext_resource type="Script" path="res://game/combat/combat_wounds.gd" id="2"]
+[ext_resource type="Script" path="res://game/combat/melee_attacker.gd" id="3"]
+[ext_resource type="Script" path="res://game/combat/melee_player_input.gd" id="4"]
+[ext_resource type="Script" path="res://game/combat/player_combat.gd" id="5"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="6"]
+
+[node name="Combat" type="Node2D"]
+script = ExtResource("5")
+
+[node name="CombatBody" type="Node" parent="."]
+script = ExtResource("1")
+profile = &"player"
+
+[node name="CombatWounds" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="MeleeAttacker" type="Node2D" parent="."]
+script = ExtResource("3")
+team = &"player"
+
+[node name="MeleePlayerInput" type="Node" parent="."]
+script = ExtResource("4")
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("6")
+save_id = &"player.combat"
