@@ -7,16 +7,19 @@ var body: Human = null
 var tuning: TuningTable = Content.tuning(&"humans")
 ## Seconds in the current state.
 var state_seconds: float = 0.0
+var gunplay: HumanGunplay = null
 
 var _timer: float = 0.0
 var _looking: bool = false
 var _rest: float = 0.0
 var _guard: float = 0.0
-var _until_sidestep: float = 0.0
+## Until it calls the others. Below 0 when it has.
+var _until_call: float = -1.0
 
 
 func _init(human: Human) -> void:
 	body = human
+	gunplay = HumanGunplay.new(human)
 	_timer = _random("idle.pause_min_s", "idle.pause_max_s")
 	Events.combat.attack_started.connect(_on_attack_started)
 
@@ -36,7 +39,9 @@ func enter(state: Human.State) -> void:
 		Human.State.FIGHT:
 			body.play(body.def.sound_notice)
 			body.mover.stop()
-			_until_sidestep = 0.0
+			if body.squad == null:
+				gunplay.reset()
+				_until_call = body.traits.call_seconds
 
 
 func think(delta: float) -> void:
@@ -162,37 +167,9 @@ func _think_fight(delta: float) -> void:
 	elif not senses.sees_target and senses.awareness <= 0.0:
 		investigate(senses.last_known)
 	elif body.gun != null:
-		_move_gunner(delta)
+		gunplay.move(delta)
 	else:
 		_move_brawler()
-
-
-## Keeps its distance, and does not stand still while it is seen.
-func _move_gunner(delta: float) -> void:
-	var senses: HumanSenses = body.senses
-	var offset: Vector2 = body.global_position - senses.last_known
-	var distance_m: float = Units.to_metres(offset.length())
-	body.mover.face(senses.last_known)
-	if not senses.sees_target or distance_m > body.traits.far_m:
-		body.mover.go_to(senses.last_known, body.def.chase_speed_mps)
-	elif distance_m < body.traits.near_m:
-		var back: Vector2 = offset.normalized() * Units.m(tuning.number("fight.back_off_m"))
-		body.mover.go_to(body.global_position + back, body.def.investigate_speed_mps)
-	else:
-		_sidestep(delta, offset)
-
-
-func _sidestep(delta: float, offset: Vector2) -> void:
-	_until_sidestep -= delta
-	if _until_sidestep > 0.0:
-		if body.mover.goal.distance_to(body.senses.last_known) < Units.PER_METRE:
-			body.mover.stop()
-		return
-	_until_sidestep = _random("fight.sidestep_min_s", "fight.sidestep_max_s")
-	var side: float = 1.0 if _draw(0.0, 1.0) < 0.5 else -1.0
-	var way: Vector2 = offset.normalized().orthogonal() * side
-	var step: float = Units.m(tuning.number("fight.sidestep_m"))
-	body.mover.go_to(body.global_position + way * step, body.def.investigate_speed_mps)
 
 
 func _move_brawler() -> void:
@@ -208,6 +185,10 @@ func _act_fight(delta: float) -> void:
 	_rest -= delta
 	_guard -= delta
 	body.attacker.set_blocking(_guard > 0.0)
+	if _until_call >= 0.0:
+		_until_call -= delta
+		if _until_call < 0.0 and body.squad == null:
+			body.system.raise_alarm(body)
 	var target: Node2D = body.senses.valid_target()
 	if target == null:
 		return
@@ -220,7 +201,12 @@ func _act_fight(delta: float) -> void:
 		return
 	if body.gun != null:
 		var on_target: bool = sees and body.mover.is_facing(target.global_position, 8.0)
+		if not on_target and gunplay.is_suppressing():
+			on_target = body.mover.is_facing(body.senses.last_known, 8.0)
+		var was_loaded: bool = not body.gun.is_reloading()
 		body.gun.advance(delta, on_target, body.senses.last_known)
+		if was_loaded and body.gun.is_reloading():
+			body.say(&"reload")
 
 
 ## Hits somebody within reach. A gun is a club at that distance.

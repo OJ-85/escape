@@ -19,6 +19,20 @@ func _draw() -> void:
 			_cap(Color(0.2, 0.26, 0.2))
 			draw_line(Vector2(-5, -7), Vector2(-5, 7), Color(0.55, 0.2, 0.15), 3.0)
 
+		&"trooper":
+			_helmet()
+
+
+## A round helmet with a visor, and ear protection on both sides.
+func _helmet() -> void:
+	var shell: Color = Color(0.3, 0.35, 0.42)
+	for side: float in [-1.0, 1.0]:
+		draw_circle(Vector2(0.0, side * 6.0), 2.2, shell.darkened(0.6))
+	draw_circle(Vector2.ZERO, 6.8, shell.darkened(0.6))
+	draw_circle(Vector2.ZERO, 6.0, shell)
+	draw_arc(Vector2.ZERO, 5.0, -1.0, 1.0, 16, Color(0.75, 0.85, 0.9), 2.2)
+	draw_line(Vector2(-5.0, 0.0), Vector2(1.0, 0.0), shell.lightened(0.25), 1.4)
+
 
 ## A knitted cap with a turned-up brim.
 func _cap(colour: Color) -> void:
