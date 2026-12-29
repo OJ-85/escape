@@ -66,11 +66,17 @@ func _empty_folder() -> void:
 func _open(region: StringName, quest: StringName) -> void:
 	RegionPlay.play_instead(region)
 	await _flow.new_game(SLOT, RUN_SEED)
+	_settle_in()
+	_quests.start(quest, true)
+	await _bot.seconds(0.6)
+
+
+## Travelling opens a new world, so the bot has to find its feet each time.
+func _settle_in() -> void:
+	Bot.let_go()
 	_bot = Bot.new(get_tree())
 	HealthComponent.of(_bot.player).invulnerable = true
 	_quests = QuestLog.current(get_tree())
-	_quests.start(quest, true)
-	await _bot.seconds(0.6)
 
 
 ## The first marker of the open region that has this value under this key.
@@ -149,8 +155,6 @@ func _call_wren(wanted: Array[String] = []) -> void:
 ## Gives the wanted answers where they are offered, and otherwise the last one.
 func _say(wanted: Array[String]) -> void:
 	var stage: DialogueStage = DialogueStage.current(get_tree())
-	if stage == null and GameFlow.state == GameFlow.State.ENDING:
-		return
 	var left: Array[String] = wanted.duplicate()
 	for _step: int in 800:
 		if not stage.is_open():
@@ -187,8 +191,51 @@ func _expect_unseen(where: String) -> void:
 # --- The regions
 
 
-func test_the_buffer() -> void:
-	await _open(&"region.buffer", &"quest.main.line")
+func test_from_the_stacks_to_the_way_out() -> void:
+	await _open(&"region.stacks", &"quest.main.toll")
+	await _stacks()
+	await _cross(&"crossing.stacks_coldwater", &"region.coldwater")
+	await _coldwater()
+	await _cross(&"crossing.coldwater_buffer", &"region.buffer")
+	await _buffer()
+
+
+## Goes through a gate that the story has opened, as the player would.
+func _cross(crossing: StringName, region: StringName) -> void:
+	if is_failing():
+		return
+	assert_true(RegionService.current().is_open(crossing), "%s is open" % crossing)
+	assert_true(await RegionService.current().travel(crossing), "travelled by %s" % crossing)
+	assert_eq(RegionService.current().region_id, region)
+	_settle_in()
+	await _bot.seconds(0.6)
+
+
+func _coldwater() -> void:
+	if is_failing():
+		return
+	assert_eq(_quests.state_of(&"quest.main.air_coldwater_in"), QuestLog.COMPLETED, "Wren calls")
+	# The worst case: helping the Holdouts has made the Choir an enemy.
+	Factions.current(get_tree()).change(&"faction.choir", -80)
+	await _talk(&"npc.main.lindqvist")
+	_expect("choir", "hall")
+	assert_false(Factions.current(get_tree()).is_hostile(&"faction.choir"), "the ribbon helps")
+	await _talk(&"npc.main.aurel", ["main.aurel_first.solvay_c2"])
+	_expect_unseen("Aurel")
+	_expect("doctor", "talk")
+	await _talk(&"npc.main.solvay")
+	_expect_unseen("Solvay")
+	await _use(&"coldwater.solvay.notes")
+	await _talk(&"npc.main.solvay", ["main.solvay_tape.a_c1"])
+	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 7)
+	await _call_wren()
+	_expect("road", "gate")
+	await _use(&"coldwater.crossing.gate")
+
+
+func _buffer() -> void:
+	if is_failing():
+		return
 	assert_eq(_quests.state_of(&"quest.main.air_buffer_in"), QuestLog.COMPLETED, "Wren calls")
 	await _talk(&"npc.main.hale")
 	_expect_unseen("Hale")
@@ -201,13 +248,12 @@ func test_the_buffer() -> void:
 	_expect("wren", "beacon")
 	await _use(&"buffer.relay.beacon")
 	_expect_unseen("the beacon")
-	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 3)
+	assert_eq(EscapeSystem.current(get_tree()).clock.delay_days(), 10)
 	_expect("way_out", "plan")
 	await _call_wren(["main.wren.hub_c1"])
 
 
-func test_the_stacks() -> void:
-	await _open(&"region.stacks", &"quest.main.toll")
+func _stacks() -> void:
 	assert_eq(_quests.state_of(&"quest.main.air_stacks_in"), QuestLog.COMPLETED, "Wren calls")
 	await _put(_marker(&"marker", "id", &"stacks.dock.hall"))
 	_expect("toll", "brandt")
@@ -232,15 +278,3 @@ func test_the_stacks() -> void:
 	_expect("north", "wheel")
 	await _talk(&"npc.main.brandt")
 	await _use(&"stacks.crossing.gate")
-	await _expect_way_on(&"crossing.stacks_coldwater", &"region.coldwater")
-
-
-## The gate opens the way, or ends the run while the region behind it is not in the game.
-func _expect_way_on(crossing: StringName, region: StringName) -> void:
-	if is_failing():
-		return
-	if RegionDef.exists(region):
-		assert_true(RegionService.current().is_open(crossing), "%s is open" % crossing)
-		return
-	var is_over: Callable = func() -> bool: return GameFlow.state == GameFlow.State.ENDING
-	assert_true(await _bot.wait_until(is_over, 60.0), "the run ends at the gate")
