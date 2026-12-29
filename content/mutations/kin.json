@@ -1,0 +1,5 @@
+[
+  {"id": "mutation.shaded_eyes", "name_key": "arsenal.mutation.shaded_eyes.name", "desc_key": "arsenal.mutation.shaded_eyes.desc", "state": "kin", "effects": {"glare": -0.35}},
+  {"id": "mutation.one_of_them", "name_key": "arsenal.mutation.one_of_them.name", "desc_key": "arsenal.mutation.one_of_them.desc", "state": "kin", "effects": {"provoke": 0.33}},
+  {"id": "mutation.red_hunger", "name_key": "arsenal.mutation.red_hunger.name", "desc_key": "arsenal.mutation.red_hunger.desc", "state": "kin", "effects": {"kill_health": 5}}
+]

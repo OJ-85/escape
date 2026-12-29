@@ -63,6 +63,8 @@ func test_armour_reduces_damage() -> void:
 
 
 func test_legs_break_and_slow_the_body() -> void:
+	# A fracture by chance would slow it as well.
+	CombatDamage.tuning().override("wounds.chance_per_damage", {})
 	var fighter: CombatFixture.Mover = _fighter()
 	var body: CombatBody = CombatBody.of(fighter)
 	watch_signals(body)

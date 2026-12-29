@@ -30,6 +30,12 @@
       "minimum": 1,
       "description": "Hits or shots until it is broken"
     },
+    "tier": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "How good it is, 1 if left out"
+    },
     "repair": {
       "type": "object",
       "description": "Items that repair it from broken to new",
@@ -42,6 +48,70 @@
       "type": "number",
       "minimum": 0,
       "description": "Share of its melee damage"
+    },
+    "moves": {
+      "type": "object",
+      "description": "How it is swung: like a moveset in content/tuning/combat.json, with factors on it",
+      "required": [
+        "like"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "like": {
+          "type": "string",
+          "description": "A moveset"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "blunt",
+            "slash",
+            "pierce"
+          ]
+        },
+        "damage": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "factor"
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "factor on wind-up and recovery"
+        },
+        "reach": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "factor"
+        },
+        "arc": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "factor"
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "factor"
+        },
+        "knockback": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "factor"
+        },
+        "stamina": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3,
+          "description": "factor"
+        }
+      }
     },
     "ammo": {
       "type": "string",

@@ -1,0 +1,43 @@
+{
+  "lamp": {
+    "refill_per_second": 0.04
+  },
+  "buffs": {
+    "adrenaline_shot": {
+      "effects": {
+        "speed": 1.15,
+        "damage_taken": 0.85,
+        "stamina_cost": 0.4
+      }
+    },
+    "clotting_powder": {
+      "effects": {
+        "wound_chance": 0.2
+      }
+    },
+    "bloom_extract": {
+      "effects": {
+        "sense_m": 14,
+        "night_vision": 0.4
+      }
+    },
+    "prophylactic": {
+      "effects": {
+        "viral_gain": 0.4
+      }
+    },
+    "caffeine_pills": {
+      "effects": {
+        "stamina_regen": 1.4
+      }
+    },
+    "moonshine": {
+      "effects": {
+        "damage_taken": 0.85
+      },
+      "tuning": {
+        "weapons.aim.settle_seconds": 1.6
+      }
+    }
+  }
+}

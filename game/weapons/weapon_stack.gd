@@ -97,8 +97,13 @@ func loaded() -> int:
 	return int(stack.state.get(LOADED, 0) as float)
 
 
+## Rounds that fit in it, with its mods.
+func magazine() -> int:
+	return floori(def.magazine * scale_of(&"magazine_scale"))
+
+
 func set_loaded(rounds: int) -> void:
-	stack.state[LOADED] = clampi(rounds, 0, def.magazine)
+	stack.state[LOADED] = clampi(rounds, 0, magazine())
 
 
 # --- Mods
@@ -117,7 +122,10 @@ func mods() -> Array[WeaponModDef]:
 
 ## Whether a mod can go into a slot. The same mod does not work twice.
 func accepts(mod: WeaponModDef) -> bool:
-	return mod != null and def.kind in mod.fits and not mod in mods()
+	if mod == null or not def.kind in mod.fits or mod in mods():
+		return false
+	# A gun that holds a single round gains nothing from a larger magazine.
+	return mod.magazine_scale <= 1.0 or floori(def.magazine * mod.magazine_scale) > def.magazine
 
 
 ## Moves a mod from the inventory to a slot. One that was there goes back.
@@ -137,7 +145,14 @@ func remove(slot: int, inventory: InventoryComponent) -> bool:
 	if mod == null or inventory.give(ItemStack.create(WeaponModDef.item_of(mod.id))) > 0:
 		return false
 	_set_mod(slot, &"")
+	_unload(loaded() - magazine(), inventory)
 	return true
+
+
+## Rounds that no longer fit go back. Those without room in the backpack stay where they are.
+func _unload(rounds: int, inventory: InventoryComponent) -> void:
+	if rounds > 0:
+		stack.state[LOADED] = magazine() + inventory.give(ItemStack.create(def.ammo, rounds))
 
 
 ## The product of one factor over all mods, such as &"noise_scale".

@@ -1,0 +1,13 @@
+{"entries": [
+  {"id": "adrenaline_shot", "script": "res://game/arsenal/arsenal_buff_effect.gd", "params": {"buff": "adrenaline_shot"}},
+  {"id": "clotting_powder", "script": "res://game/arsenal/arsenal_buff_effect.gd", "params": {"buff": "clotting_powder"}},
+  {"id": "bloom_extract", "script": "res://game/arsenal/arsenal_buff_effect.gd", "params": {"buff": "bloom_extract"}},
+  {"id": "prophylactic", "script": "res://game/arsenal/arsenal_buff_effect.gd", "params": {"buff": "prophylactic"}},
+  {"id": "caffeine_pills", "script": "res://game/arsenal/arsenal_buff_effect.gd", "params": {"buff": "caffeine_pills"}},
+  {"id": "moonshine", "script": "res://game/arsenal/arsenal_buff_effect.gd", "params": {"buff": "moonshine"}},
+  {"id": "learn_bladesmith", "script": "res://game/crafting/crafting_learn_effect.gd", "params": {"blueprint": "item.blueprint_bladesmith"}},
+  {"id": "learn_heavy_tools", "script": "res://game/crafting/crafting_learn_effect.gd", "params": {"blueprint": "item.blueprint_heavy_tools"}},
+  {"id": "learn_gunsmith", "script": "res://game/crafting/crafting_learn_effect.gd", "params": {"blueprint": "item.blueprint_gunsmith"}},
+  {"id": "learn_field_medicine", "script": "res://game/crafting/crafting_learn_effect.gd", "params": {"blueprint": "item.blueprint_field_medicine"}},
+  {"id": "learn_armour", "script": "res://game/crafting/crafting_learn_effect.gd", "params": {"blueprint": "item.blueprint_armour"}}
+]}

@@ -1,0 +1,21 @@
+[
+  {"id": "item.screwdriver", "name_key": "arsenal.screwdriver.name", "desc_key": "arsenal.screwdriver.desc", "icon": "icon.arsenal.screwdriver", "category": "weapon", "stack_max": 1, "value": 6, "tags": ["melee", "blade"]},
+  {"id": "item.frying_pan", "name_key": "arsenal.frying_pan.name", "desc_key": "arsenal.frying_pan.desc", "icon": "icon.arsenal.frying_pan", "category": "weapon", "stack_max": 1, "value": 8, "tags": ["melee", "blunt"]},
+  {"id": "item.table_leg", "name_key": "arsenal.table_leg.name", "desc_key": "arsenal.table_leg.desc", "icon": "icon.arsenal.table_leg", "category": "weapon", "stack_max": 1, "value": 5, "tags": ["melee", "blunt"]},
+  {"id": "item.hockey_stick", "name_key": "arsenal.hockey_stick.name", "desc_key": "arsenal.hockey_stick.desc", "icon": "icon.arsenal.hockey_stick", "category": "weapon", "stack_max": 1, "value": 7, "tags": ["melee", "blunt"]},
+  {"id": "item.crowbar", "name_key": "arsenal.crowbar.name", "desc_key": "arsenal.crowbar.desc", "icon": "icon.arsenal.crowbar", "category": "weapon", "stack_max": 1, "value": 16, "tags": ["melee", "blunt"]},
+  {"id": "item.hatchet", "name_key": "arsenal.hatchet.name", "desc_key": "arsenal.hatchet.desc", "icon": "icon.arsenal.hatchet", "category": "weapon", "stack_max": 1, "value": 15, "tags": ["melee", "blade"]},
+  {"id": "item.nail_bat", "name_key": "arsenal.nail_bat.name", "desc_key": "arsenal.nail_bat.desc", "icon": "icon.arsenal.nail_bat", "category": "weapon", "stack_max": 1, "value": 18, "tags": ["melee", "blunt"]},
+  {"id": "item.hunting_knife", "name_key": "arsenal.hunting_knife.name", "desc_key": "arsenal.hunting_knife.desc", "icon": "icon.arsenal.hunting_knife", "category": "weapon", "stack_max": 1, "value": 17, "tags": ["melee", "blade"]},
+  {"id": "item.machete", "name_key": "arsenal.machete.name", "desc_key": "arsenal.machete.desc", "icon": "icon.arsenal.machete", "category": "weapon", "stack_max": 1, "value": 28, "tags": ["melee", "blade"]},
+  {"id": "item.sledgehammer", "name_key": "arsenal.sledgehammer.name", "desc_key": "arsenal.sledgehammer.desc", "icon": "icon.arsenal.sledgehammer", "category": "weapon", "stack_max": 1, "value": 30, "tags": ["melee", "blunt"]},
+  {"id": "item.pitchfork", "name_key": "arsenal.pitchfork.name", "desc_key": "arsenal.pitchfork.desc", "icon": "icon.arsenal.pitchfork", "category": "weapon", "stack_max": 1, "value": 24, "tags": ["melee", "blade"]},
+  {"id": "item.meat_cleaver", "name_key": "arsenal.meat_cleaver.name", "desc_key": "arsenal.meat_cleaver.desc", "icon": "icon.arsenal.meat_cleaver", "category": "weapon", "stack_max": 1, "value": 24, "tags": ["melee", "blade"]},
+  {"id": "item.boar_spear", "name_key": "arsenal.boar_spear.name", "desc_key": "arsenal.boar_spear.desc", "icon": "icon.arsenal.boar_spear", "category": "weapon", "stack_max": 1, "value": 30, "tags": ["melee", "blade"]},
+  {"id": "item.halligan_bar", "name_key": "arsenal.halligan_bar.name", "desc_key": "arsenal.halligan_bar.desc", "icon": "icon.arsenal.halligan_bar", "category": "weapon", "stack_max": 1, "value": 50, "tags": ["melee", "blunt"]},
+  {"id": "item.combat_knife", "name_key": "arsenal.combat_knife.name", "desc_key": "arsenal.combat_knife.desc", "icon": "icon.arsenal.combat_knife", "category": "weapon", "stack_max": 1, "value": 48, "tags": ["melee", "blade"]},
+  {"id": "item.saw_axe", "name_key": "arsenal.saw_axe.name", "desc_key": "arsenal.saw_axe.desc", "icon": "icon.arsenal.saw_axe", "category": "weapon", "stack_max": 1, "value": 46, "tags": ["melee", "blade"]},
+  {"id": "item.rebar_maul", "name_key": "arsenal.rebar_maul.name", "desc_key": "arsenal.rebar_maul.desc", "icon": "icon.arsenal.rebar_maul", "category": "weapon", "stack_max": 1, "value": 46, "tags": ["melee", "blunt"]},
+  {"id": "item.sabre", "name_key": "arsenal.sabre.name", "desc_key": "arsenal.sabre.desc", "icon": "icon.arsenal.sabre", "category": "weapon", "stack_max": 1, "value": 60, "tags": ["melee", "blade"]},
+  {"id": "item.sign_glaive", "name_key": "arsenal.sign_glaive.name", "desc_key": "arsenal.sign_glaive.desc", "icon": "icon.arsenal.sign_glaive", "category": "weapon", "stack_max": 1, "value": 48, "tags": ["melee", "blade"]}
+]

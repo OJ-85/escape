@@ -39,6 +39,7 @@ func _ready() -> void:
 	if melee != null:
 		melee.move_started.connect(_on_move_started)
 	Events.combat.entity_damaged.connect(_on_entity_damaged)
+	Events.combat.entity_died.connect(_on_entity_died)
 	Events.hideout.slept.connect(_on_slept)
 	Events.player.respawned.connect(_on_respawned)
 
@@ -121,7 +122,8 @@ func _on_entity_damaged(entity: Node, info: DamageInfo) -> void:
 	if not is_instance_valid(info.source) or info.source != _player or not entity is Infected:
 		return
 	var reach: float = Units.m(ViralLoad.tuning().number("unnoticed.provoked_m"))
-	var until: float = _seconds + ViralLoad.tuning().number("unnoticed.provoked_seconds")
+	var anger: float = ViralLoad.tuning().number("unnoticed.provoked_seconds")
+	var until: float = _seconds + anger * _load.effect(&"provoke")
 	var place: Vector2 = (entity as Node2D).global_position
 	for id: int in _provoked.keys():
 		if _provoked[id] <= _seconds:
@@ -129,6 +131,11 @@ func _on_entity_damaged(entity: Node, info: DamageInfo) -> void:
 	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		if node is Infected and (node as Node2D).global_position.distance_to(place) <= reach:
 			_provoked[node.get_instance_id()] = until
+
+
+func _on_entity_died(entity: Node, info: DamageInfo) -> void:
+	if entity is Infected and SkillSources.is_by_player(info):
+		_health.heal(_load.effect(&"kill_health"))
 
 
 # --- Strength

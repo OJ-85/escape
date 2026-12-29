@@ -67,9 +67,11 @@ func test_a_thousand_containers_match_the_odds_of_every_table() -> void:
 			continue
 		var shares: Dictionary[StringName, float] = _found(table, 0.3, RUNS)
 		for entry: Dictionary in table.rolls:
-			var wanted: float = LootTable.chance_of(entry, 0.3)
-			var share: float = shares.get(StringName(entry["item"] as String), 0.0)
-			assert_almost_eq(share, wanted, TOLERANCE, "%s %s" % [table.id, entry["item"]])
+			var items: Array[StringName] = LootTable.items_of(entry)
+			var wanted: float = LootTable.chance_of(entry, 0.3) / items.size()
+			for item: StringName in items:
+				var share: float = shares.get(item, 0.0)
+				assert_almost_eq(share, wanted, TOLERANCE, "%s %s" % [table.id, item])
 
 
 func test_weapons_and_their_parts_can_be_found() -> void:
@@ -82,15 +84,18 @@ func test_the_shipped_tables_make_sense() -> void:
 	for def: ContentDef in Content.loot.all():
 		var table: LootTable = def as LootTable
 		var slots: int = 0
-		var seen: Array[String] = []
+		var seen: Array[StringName] = []
 		for entry: Dictionary in table.rolls:
-			var id: String = entry["item"]
-			var item: ItemDef = Content.items.get_def(StringName(id)) as ItemDef
-			assert_false(id in seen, "%s has %s once" % [table.id, id])
-			seen.append(id)
-			slots += ceili((entry.get("max", entry.get("min", 1.0)) as float) / item.stack_max)
-			if entry.has("condition") or entry.has("loaded"):
-				assert_eq(item.category, &"weapon", "%s in %s can be worn" % [id, table.id])
+			var needed: int = 0
+			for id: StringName in LootTable.items_of(entry):
+				var item: ItemDef = Content.items.get_def(id) as ItemDef
+				assert_false(id in seen, "%s has %s once" % [table.id, id])
+				seen.append(id)
+				var most: float = entry.get("max", entry.get("min", 1.0)) as float
+				needed = maxi(needed, ceili(most / item.stack_max))
+				if entry.has("condition") or entry.has("loaded"):
+					assert_eq(item.category, &"weapon", "%s in %s can be worn" % [id, table.id])
+			slots += needed
 		var tuning: TuningTable = Content.tuning(&"items")
 		var room: int = tuning.integer("container.columns") * tuning.integer("container.rows")
 		assert_lte(slots, room, "%s fits in a container" % table.id)
