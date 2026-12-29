@@ -22,6 +22,7 @@ Place `CombatBody` before `MeleeAttacker` in the scene, because the attacker loo
 - **Block:** stops most of a melee hit from the front, at a price in stamina. Without enough stamina the guard breaks and the hit lands whole.
 - **Reach:** a swing hits everyone in its arc on its own height level, never through a wall or closed door. The door itself can be hit. Any attack gets this by using `WalledHitbox` instead of the core `Hitbox`; infected strikes do.
 - **Stagger:** hits add stagger points. At the body's `poise` it staggers: attacks stop and movement is 0.
+- **Mercy:** for `mercy.seconds` after a blow of an infected, the player shrugs off others that are no heavier, so a crowd cannot kill within a second. Acid, gas and bleeding go on.
 - **Limbs:** a limb hurtbox decides the limb. On a body with one plain hurtbox, `aim_limb` does. The player goes for the legs by attacking while crouched. Broken legs slow, broken arms halve damage.
 - **Wounds:** the chance is the damage taken times the value for its type. A blocked hit causes none. Bleeding ends with time, a fracture only with treatment.
 

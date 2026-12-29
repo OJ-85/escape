@@ -133,6 +133,7 @@
     "item.flare_gun": "hammer"
   },
   "player": {"moveset": "unarmed"},
+  "mercy": {"seconds": 0.7, "minimum": 8},
   "hit_stop": {"time_scale": 0.05, "limit_seconds": 0.16, "fatal_scale": 1.8},
   "shake": {"per_damage": 0.012, "limit": 0.7, "seconds": 0.15},
   "dummy": {"health": 60, "reset_seconds": 2.0}
