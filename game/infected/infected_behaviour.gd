@@ -15,6 +15,8 @@ var state_seconds: float = 0.0
 
 var _timer: float = 0.0
 var _looking: bool = false
+## A closed door it is beating on, or null.
+var _obstacle: Node2D = null
 var _phase: AttackPhase = AttackPhase.WINDUP
 
 
@@ -169,6 +171,10 @@ func _think_chase(delta: float) -> void:
 		body.set_state(Infected.State.IDLE)
 		return
 	if not sense.sees_target:
+		_obstacle = _door_ahead()
+		if _obstacle != null:
+			body.set_state(Infected.State.ATTACK)
+			return
 		var searched: bool = (
 			not body.mover.moving and sense.unseen_seconds > tuning.number("sense.track_seconds")
 		)
@@ -188,6 +194,8 @@ func _think_chase(delta: float) -> void:
 func _act_attack(delta: float) -> void:
 	_timer -= delta
 	var target: Node2D = body.perception.valid_target()
+	if is_instance_valid(_obstacle):
+		target = _obstacle
 	if _phase == AttackPhase.WINDUP and target != null:
 		body.mover.face(target.global_position)
 	if _timer > 0.0:
@@ -203,6 +211,7 @@ func _act_attack(delta: float) -> void:
 			_timer = body.def.attack_recover_s
 			body.end_strike()
 		AttackPhase.RECOVER:
+			_obstacle = null
 			resume_hunt()
 
 
@@ -220,6 +229,22 @@ func _notice(delta: float) -> bool:
 		body.mover.go_to(sense.last_known, body.def.investigate_speed_mps)
 		return true
 	return false
+
+
+## What it runs into on the way to its prey, if that can be broken.
+func _door_ahead() -> Node2D:
+	if not body.mover.moving:
+		return null
+	var from: Vector2 = body.global_position
+	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
+		from,
+		from + Vector2.from_angle(body.global_rotation) * Units.m(body.def.attack_range_m) * 0.7,
+		Layers.bit(Layers.Category.SOLID, LevelBody.level_of(body))
+	)
+	var hit: Dictionary = body.get_world_2d().direct_space_state.intersect_ray(query)
+	if hit.is_empty() or HealthComponent.of(hit["collider"] as Node) == null:
+		return null
+	return hit["collider"] as Node2D
 
 
 func _is_bedtime() -> bool:

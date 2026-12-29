@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://game/player/player_controller.gd" id="1"]
 [ext_resource type="Script" path="res://game/core/components/level_body.gd" id="2"]
@@ -11,6 +11,7 @@
 [ext_resource type="Script" path="res://game/player/player_aim.gd" id="9"]
 [ext_resource type="Script" path="res://game/player/player_camera.gd" id="10"]
 [ext_resource type="Script" path="res://game/core/components/saveable.gd" id="11"]
+[ext_resource type="PackedScene" path="res://game/art/rig/player_rig.tscn" id="12"]
 
 [sub_resource type="CircleShape2D" id="body"]
 radius = 11.0
@@ -40,9 +41,7 @@ value = 0.0
 [node name="Shape" type="CollisionShape2D" parent="."]
 shape = SubResource("body")
 
-[node name="Visual" type="Polygon2D" parent="."]
-color = Color(0.8, 0.78, 0.7, 1)
-polygon = PackedVector2Array(14, 0, 4, 11, -8, 9, -11, 0, -8, -9, 4, -11)
+[node name="Visual" parent="." instance=ExtResource("12")]
 
 [node name="Hurtbox" type="Area2D" parent="."]
 script = ExtResource("5")

@@ -66,7 +66,9 @@ func _add_tiles(rows: PackedStringArray, z: int) -> void:
 		for x: int in rows[y].length():
 			var code: int = rows[y].unicode_at(x)
 			if code != MapPart.NO_TILE:
-				layer.set_cell(Vector2i(x, y), sources[code - MapPart.FIRST_TILE], Vector2i.ZERO)
+				var source: int = sources[code - MapPart.FIRST_TILE]
+				var cell: Vector2i = part.chunk * MapPart.CELLS + Vector2i(x, y)
+				layer.set_cell(Vector2i(x, y), source, tiles.piece(source, cell))
 	add_child(layer)
 
 
@@ -130,6 +132,8 @@ func _add_props() -> void:
 	for index: int in part.prop_cells.size():
 		var sprite: Sprite2D = Assets.sprite(StringName(part.prop_assets[index]))
 		sprite.position = Units.PER_METRE * (Vector2(part.prop_cells[index]) + Vector2.ONE * 0.5)
+		if index < part.prop_angles.size():
+			sprite.rotation_degrees = part.prop_angles[index]
 		sprite.z_index = PROP_Z
 		sprite.light_mask = Layers.light_bit(part.level)
 		add_child(sprite)

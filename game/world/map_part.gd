@@ -25,6 +25,8 @@ const NO_TILE: int = 46
 @export var walk_polygons: Array[PackedInt32Array] = []
 @export var prop_cells: Array[Vector2i] = []
 @export var prop_assets: PackedStringArray = []
+## In degrees. Empty when no prop is turned.
+@export var prop_angles: PackedFloat32Array = []
 ## See MapMarker. Their cells count from the corner of the location.
 @export var markers: Array[Dictionary] = []
 

@@ -3,6 +3,9 @@ extends PointLight2D
 ## A light in the world: lamp, fire, headlight, UV tube. It lights the picture and counts for
 ## exposure on its own height level. Rotation 0 shines right.
 
+## Above the ground, in world units. Pictures with a normal map would stay black at 0.
+const HEIGHT: float = 110.0
+
 @export var radius_m: float = 6.0
 ## 1 is as bright as daylight at the centre.
 @export var brightness: float = 1.0
@@ -36,6 +39,7 @@ static func strength_of(light: PointLight2D, point: Vector2) -> float:
 
 func _ready() -> void:
 	add_to_group(Groups.LIGHT_SOURCE)
+	height = HEIGHT
 	shadow_enabled = casts_shadow
 	shadow_filter = Light2D.SHADOW_FILTER_PCF5
 	shadow_filter_smooth = 2.0

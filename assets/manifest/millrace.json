@@ -1,0 +1,47 @@
+[
+  {
+    "id": "tile.millrace.wall",
+    "type": "tile",
+    "path": "assets/generated/sprites/world/wall_brick.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "tile.millrace.floor",
+    "type": "tile",
+    "path": "assets/generated/sprites/world/concrete.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "tile.millrace.roof",
+    "type": "tile",
+    "path": "assets/generated/sprites/world/roof_tar.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "origin": "generated",
+    "licence": "project"
+  }
+]

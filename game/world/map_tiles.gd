@@ -26,15 +26,27 @@ func _init(region: String) -> void:
 	tile_set.tile_size = Vector2i(PIXELS, PIXELS)
 
 
-## The tile set's source for a tile name. Each source holds a single tile.
+## The tile set's source for a tile name. A picture larger than a cell is cut into pieces.
 func source(tile: String) -> int:
 	if not _sources.has(tile):
 		var atlas: TileSetAtlasSource = TileSetAtlasSource.new()
 		atlas.texture = Assets.texture(asset_id(tile))
 		atlas.texture_region_size = Vector2i(PIXELS, PIXELS)
-		atlas.create_tile(Vector2i.ZERO)
+		# Padding copies normal maps cell by cell at the picture's scale. Ours are half that size,
+		# so most cells would lose theirs and stay dark. Neighbouring pieces join without it.
+		atlas.use_texture_padding = false
+		var size: Vector2i = atlas.get_atlas_grid_size()
+		for index: int in size.x * size.y:
+			atlas.create_tile(Vector2i(index % size.x, floori(float(index) / size.x)))
 		_sources[tile] = tile_set.add_source(atlas)
 	return _sources[tile]
+
+
+## Which piece of a source belongs in a cell of the location, so that large pictures repeat
+## without a seam, across chunks as well.
+func piece(source_id: int, cell: Vector2i) -> Vector2i:
+	var atlas: TileSetAtlasSource = tile_set.get_source(source_id) as TileSetAtlasSource
+	return cell % atlas.get_atlas_grid_size()
 
 
 func asset_id(tile: String) -> StringName:

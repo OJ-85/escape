@@ -1,1 +1,4 @@
-{"entries": [{"id": "combat", "scene": "res://game/combat/player_combat.tscn", "order": 10}]}
+{"entries": [
+  {"id": "combat", "scene": "res://game/combat/player_combat.tscn", "order": 10},
+  {"id": "combat_hands", "script": "res://game/combat/combat_hands.gd", "order": 20}
+]}

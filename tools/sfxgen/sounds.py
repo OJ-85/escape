@@ -29,6 +29,18 @@ def step(rng: Rng, weight: float) -> np.ndarray:
     return mix(0.22, (0, 1, heel), (0.004, 0.35, grit), (0.02, 0.3, scuff))
 
 
+def shuffle(rng: Rng) -> np.ndarray:
+    """A foot that is dragged more than lifted."""
+    drag = noise(rng, 0.42, 300, 2600) * curve(0.42, (0, 0), (0.12, 0.7), (0.24, 1), (0.42, 0))
+    return mix(0.5, (0, 0.55, drag), (0.24, 0.8, step(rng, 1.3)))
+
+
+def bare_step(rng: Rng) -> np.ndarray:
+    """Quick and light: skin on concrete."""
+    slap = noise(rng, 0.12, 700, 5200) * decay(0.12, 0.014)
+    return mix(0.2, (0, 0.9, slap), (0, 0.8, thump(0.16, 170, 80, 0.018)))
+
+
 def whoosh(rng: Rng, seconds: float, low: float, high: float) -> np.ndarray:
     middle = seconds * 0.45
     swell = curve(seconds, (0, 0), (middle, 1), (seconds, 0)) ** 2
@@ -313,6 +325,8 @@ ONE_SHOTS: dict[str, Recipe] = {
         r, 0.4, [(0, 125), (0.4, 70)], [(0, 0), (0.02, 1), (0.4, 0)], HUSK, 0.7, 0.3),
     "infected.husk_death": lambda r: voice(
         r, 1.7, [(0, 110), (1.7, 38)], [(0, 0), (0.03, 1), (0.8, 0.5), (1.7, 0)], HUSK, 0.9, 0.7),
+    **{f"infected.husk_step_{i}": shuffle for i in range(1, 4)},
+    **{f"infected.sprinter_step_{i}": bare_step for i in range(1, 4)},
     "infected.sprinter_notice": lambda r: voice(
         r, 0.95, [(0, 240), (0.2, 520), (0.95, 380)], [(0, 0), (0.05, 1), (0.6, 0.9), (0.95, 0)],
         SPRINTER, 0.7, 0.3),

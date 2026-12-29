@@ -169,6 +169,9 @@ func _travel(goal: Callable, arrived: Callable, time_limit: float) -> bool:
 	var last: Vector2 = NOWHERE
 	var success: bool = false
 	for frame: int in _to_frames(time_limit):
+		# Reaching an exit ends the scene, and the player with it.
+		if not is_instance_valid(player):
+			break
 		var point: Vector2 = goal.call()
 		if not point.is_finite():
 			break

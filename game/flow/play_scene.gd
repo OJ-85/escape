@@ -26,6 +26,7 @@ func prepare(report: Callable) -> void:
 	player = Extensions.pick(&"scenes", &"player").create() as Node2D
 	world.spawn(player, player_position, player_level)
 	(Services.save as SaveFiles).respawn_missing(world)
+	Extensions.attach(&"play_systems", self)
 	_add_hud()
 	Events.player.spawned.emit(player)
 	report.call(1.0)

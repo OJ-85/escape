@@ -247,17 +247,8 @@ func _rest() -> void:
 func _on_landed(hurtbox: Hurtbox, info: DamageInfo) -> void:
 	var target: Node = Components.entity_of(hurtbox)
 	move_landed.emit(target, info)
-	var was_blocked: bool = info.meta.has(CombatDamage.META_BLOCKED)
-	_make_noise(&"noise.combat.block" if was_blocked else &"noise.combat.hit")
-	var sound: String = "block" if was_blocked else "hit_%s" % info.type
-	Services.audio.play_at(StringName("sfx.combat." + sound), info.position, info.level)
-	var effect: StringName = &"fx.combat.block" if was_blocked else &"fx.combat.hit"
-	Events.fx.effect_requested.emit(
-		effect, info.position, info.level, {"direction": info.direction, "type": info.type}
-	)
-	if _is_player(target) or _is_player(self):
-		Events.fx.hit_stop_requested.emit(moveset.number(_move, "hit_stop_seconds"))
-		_shake(info.amount)
+	_make_noise(&"noise.combat.block" if CombatImpact.was_blocked(info) else &"noise.combat.hit")
+	CombatImpact.show(self, target, info, moveset.number(_move, "hit_stop_seconds"))
 
 
 func _guard(info: DamageInfo) -> void:
@@ -296,19 +287,6 @@ func _on_stagger_ended() -> void:
 
 func _facing() -> Vector2:
 	return Vector2.from_angle(global_rotation)
-
-
-func _is_player(node: Node) -> bool:
-	return Components.entity_of(node).is_in_group(Groups.PLAYER)
-
-
-func _shake(damage: float) -> void:
-	var tuning: TuningTable = CombatDamage.tuning()
-	var strength: float = minf(
-		damage * tuning.number("shake.per_damage"), tuning.number("shake.limit")
-	)
-	if strength > 0.0:
-		Events.fx.shake_requested.emit(strength, tuning.number("shake.seconds"))
 
 
 func _make_noise(id: StringName) -> void:

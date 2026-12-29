@@ -143,6 +143,9 @@ func test_a_respawn_prevents_the_death_screen() -> void:
 
 func test_saves_happen_at_dusk_after_sleep_and_every_week() -> void:
 	await _flow.new_game(SLOT, 5)
+	# The first map starts after dusk, so begin the day here.
+	GameClock.set_time(1, 12.0)
+	await wait_process_frames(2)
 	_saves.delete_run(SLOT)
 	GameClock.advance_to_hour(20.5)
 	await wait_process_frames(2)

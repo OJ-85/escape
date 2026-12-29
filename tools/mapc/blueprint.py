@@ -28,14 +28,18 @@ BASE = {
 KEYS = {
     "container": ({"kind", "loot"}, set()),
     "spawn": (set(), {"enemy", "npc", "state", "chance"}),
-    "light": (set(), {"colour", "radius_m", "uv", "powered"}),
+    "light": (set(), {"colour", "radius_m", "uv", "powered", "flicker"}),
     "link": ({"to", "kind"}, set()),
     "door": (set(), {"lock", "key"}),
     "tile": ({"asset"}, {"physics"}),
-    "prop": ({"asset"}, {"physics"}),
+    "prop": ({"asset"}, {"physics", "angle"}),
+    "room": ({"size"}, {"daylight", "sound"}),
 }
 LINK_KINDS = ("ladder", "stairs", "hatch", "zipline")
-NUMBERS = ("radius_m", "chance")
+NUMBERS = ("radius_m", "chance", "flicker", "daylight", "angle")
+SHARES = ("chance", "flicker", "daylight")
+SOUNDS = ("interior", "sewer", "mine")
+ROOM_SIZE = re.compile(r"^[1-9]\d*x[1-9]\d*$")
 SWITCHES = ("uv", "powered")
 
 
@@ -248,7 +252,13 @@ def _check_props(blueprint: Blueprint, type_name: str, props: dict, number: int)
         expect(props["physics"] in PHYSICS, f"physics is one of {', '.join(PHYSICS)}")
     for key in NUMBERS:
         if type_name in KEYS and key in props:
-            expect(bool(NUMBER.match(props[key])), f"{key} must be a number")
+            is_number = bool(NUMBER.match(props[key]))
+            expect(is_number, f"{key} must be a number")
+            if is_number and key in SHARES:
+                expect(float(props[key]) <= 1, f"{key} is at most 1")
+    if type_name == "room":
+        expect(bool(ROOM_SIZE.match(props.get("size", "1x1"))), "size looks like 6x4")
+        expect(props.get("sound", "interior") in SOUNDS, f"sound is one of {', '.join(SOUNDS)}")
     if type_name == "light":
         for key in SWITCHES:
             expect(props.get(key, "true") in ("true", "false"), f"{key} is true or false")

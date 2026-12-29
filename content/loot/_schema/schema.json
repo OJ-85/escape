@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": ["id", "rolls"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "rolls": {
+      "type": "array",
+      "description": "Each is decided on its own, so a container can hold all of them or none.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["item"],
+        "additionalProperties": false,
+        "properties": {
+          "item": {"type": "string", "description": "An ID in content/items"},
+          "chance": {"type": "number", "description": "From 0 to 1. Always, when left out.", "minimum": 0, "maximum": 1},
+          "min": {"type": "integer", "minimum": 1},
+          "max": {"type": "integer", "minimum": 1}
+        }
+      }
+    }
+  }
+}

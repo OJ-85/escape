@@ -42,7 +42,9 @@ inventory.spend(&"item.scrap", 5)         # all or nothing
 | `use_effects` | what using it does, as `{"effect": "heal", "amount": 20}` |
 | `tags` | `healing` items are considered by the quick heal action |
 
-An item is used up only when at least one effect would do something. Effects are `ItemEffect` scripts in the `item_effects` extension slot. `heal`, `stamina` and `viral_load` exist. The items already name `stop_bleeding` (bandage, first aid kit) and `mend_fracture` (splint), which do nothing until the wounds feature registers them. Then remove them from `PENDING_EFFECTS` in `test_item_content.gd`.
+An item is used up only when at least one effect would do something. Effects are `ItemEffect` scripts in the `item_effects` extension slot. `heal`, `stamina` and `viral_load` are here; `stop_bleeding` and `mend_fracture` come from combat.
+
+A key is an item of the category `quest` in `content/items/keys.json`. `ItemKeys` opens a door for whoever carries the item named in the door's `key`. The key is kept. A lockpick opens `lock=simple` and is spent.
 
 ## Controls
 

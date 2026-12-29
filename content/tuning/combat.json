@@ -94,7 +94,38 @@
       "heavy": {"damage": 34, "stagger": 50, "knockback_m": 0.9, "reach_m": 1.6, "arc_degrees": 90, "windup_seconds": 0.35, "active_seconds": 0.12, "recovery_seconds": 0.42, "stamina": 18, "lunge_m": 0.35, "hit_stop_seconds": 0.09},
       "charged": {"damage": 52, "stagger": 90, "knockback_m": 1.4, "reach_m": 1.7, "arc_degrees": 90, "windup_seconds": 0.12, "active_seconds": 0.12, "recovery_seconds": 0.55, "stamina": 28, "lunge_m": 0.6, "hit_stop_seconds": 0.13},
       "shove": {"damage": 0, "stagger": 60, "knockback_m": 1.5, "reach_m": 1.0, "arc_degrees": 100, "windup_seconds": 0.08, "active_seconds": 0.08, "recovery_seconds": 0.3, "stamina": 12, "lunge_m": 0.1, "hit_stop_seconds": 0.03}
+    },
+    "knife": {
+      "type": "slash",
+      "light": {"damage": 16, "stagger": 12, "knockback_m": 0.12, "reach_m": 1.2, "arc_degrees": 100, "windup_seconds": 0.11, "active_seconds": 0.1, "recovery_seconds": 0.17, "stamina": 6, "lunge_m": 0.2, "hit_stop_seconds": 0.05},
+      "light_finisher": {"damage": 16, "stagger": 21, "knockback_m": 0.3, "reach_m": 1.2, "arc_degrees": 120, "windup_seconds": 0.14, "active_seconds": 0.1, "recovery_seconds": 0.27, "stamina": 7, "lunge_m": 0.3, "hit_stop_seconds": 0.07},
+      "heavy": {"damage": 27, "stagger": 30, "knockback_m": 0.45, "reach_m": 1.28, "arc_degrees": 90, "windup_seconds": 0.26, "active_seconds": 0.12, "recovery_seconds": 0.32, "stamina": 12, "lunge_m": 0.35, "hit_stop_seconds": 0.09},
+      "charged": {"damage": 42, "stagger": 54, "knockback_m": 0.7, "reach_m": 1.36, "arc_degrees": 90, "windup_seconds": 0.09, "active_seconds": 0.12, "recovery_seconds": 0.41, "stamina": 18, "lunge_m": 0.6, "hit_stop_seconds": 0.13},
+      "shove": {"damage": 0, "stagger": 60, "knockback_m": 1.5, "reach_m": 1.0, "arc_degrees": 100, "windup_seconds": 0.08, "active_seconds": 0.08, "recovery_seconds": 0.3, "stamina": 12, "lunge_m": 0.1, "hit_stop_seconds": 0.03}
+    },
+    "hammer": {
+      "type": "blunt",
+      "light": {"damage": 18, "stagger": 22, "knockback_m": 0.23, "reach_m": 1.27, "arc_degrees": 100, "windup_seconds": 0.13, "active_seconds": 0.1, "recovery_seconds": 0.2, "stamina": 8, "lunge_m": 0.2, "hit_stop_seconds": 0.05},
+      "light_finisher": {"damage": 18, "stagger": 38, "knockback_m": 0.54, "reach_m": 1.27, "arc_degrees": 120, "windup_seconds": 0.16, "active_seconds": 0.1, "recovery_seconds": 0.32, "stamina": 9, "lunge_m": 0.3, "hit_stop_seconds": 0.07},
+      "heavy": {"damage": 31, "stagger": 55, "knockback_m": 0.81, "reach_m": 1.36, "arc_degrees": 90, "windup_seconds": 0.32, "active_seconds": 0.12, "recovery_seconds": 0.38, "stamina": 15, "lunge_m": 0.35, "hit_stop_seconds": 0.09},
+      "charged": {"damage": 47, "stagger": 99, "knockback_m": 1.26, "reach_m": 1.44, "arc_degrees": 90, "windup_seconds": 0.11, "active_seconds": 0.12, "recovery_seconds": 0.5, "stamina": 24, "lunge_m": 0.6, "hit_stop_seconds": 0.13},
+      "shove": {"damage": 0, "stagger": 60, "knockback_m": 1.5, "reach_m": 1.0, "arc_degrees": 100, "windup_seconds": 0.08, "active_seconds": 0.08, "recovery_seconds": 0.3, "stamina": 12, "lunge_m": 0.1, "hit_stop_seconds": 0.03}
+    },
+    "axe": {
+      "type": "slash",
+      "light": {"damage": 32, "stagger": 26, "knockback_m": 0.3, "reach_m": 1.5, "arc_degrees": 100, "windup_seconds": 0.2, "active_seconds": 0.1, "recovery_seconds": 0.31, "stamina": 14, "lunge_m": 0.2, "hit_stop_seconds": 0.05},
+      "light_finisher": {"damage": 32, "stagger": 46, "knockback_m": 0.72, "reach_m": 1.5, "arc_degrees": 120, "windup_seconds": 0.25, "active_seconds": 0.1, "recovery_seconds": 0.5, "stamina": 16, "lunge_m": 0.3, "hit_stop_seconds": 0.07},
+      "heavy": {"damage": 54, "stagger": 65, "knockback_m": 1.08, "reach_m": 1.6, "arc_degrees": 90, "windup_seconds": 0.49, "active_seconds": 0.12, "recovery_seconds": 0.59, "stamina": 27, "lunge_m": 0.35, "hit_stop_seconds": 0.09},
+      "charged": {"damage": 83, "stagger": 117, "knockback_m": 1.68, "reach_m": 1.7, "arc_degrees": 90, "windup_seconds": 0.17, "active_seconds": 0.12, "recovery_seconds": 0.77, "stamina": 42, "lunge_m": 0.6, "hit_stop_seconds": 0.13},
+      "shove": {"damage": 0, "stagger": 60, "knockback_m": 1.5, "reach_m": 1.0, "arc_degrees": 100, "windup_seconds": 0.08, "active_seconds": 0.08, "recovery_seconds": 0.3, "stamina": 12, "lunge_m": 0.1, "hit_stop_seconds": 0.03}
     }
+  },
+  "held": {
+    "item.kitchen_knife": "knife",
+    "item.claw_hammer": "hammer",
+    "item.pipe_wrench": "pipe",
+    "item.baseball_bat": "pipe",
+    "item.fire_axe": "axe"
   },
   "player": {"moveset": "unarmed"},
   "hit_stop": {"time_scale": 0.05, "limit_seconds": 0.15},

@@ -13,7 +13,7 @@ What the player can see, how bright the world is, and how lit everything in it i
 | Whether the player sees something | `player_sees(entity)` |
 | Night vision, or shorter sight | `field.night_vision` (0 to 1) and `sight_scale` on the `SensesSystem` |
 | A lamp, fire or UV tube | a `WorldLight` node. Set `radius_m`, `brightness`, `uv`, `cone_degrees`, `flicker`. |
-| A dark room or den | an `InteriorShade` node with `size` and `daylight`. Do not overlap two. |
+| A dark room or den | an `InteriorShade` node with `size` and `daylight`. Do not overlap two. On a map, use a `room` marker. |
 | Rain and fog | `LightingSystem.current(tree).set_weather(fog, rain)`, and the signal `weather_changed` |
 | The torch | `TorchLight.of(player)`: `switch(on)`, `available`, and the signal `switched` |
 

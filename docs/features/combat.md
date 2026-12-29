@@ -31,6 +31,9 @@ Place `CombatBody` before `MeleeAttacker` in the scene, because the attacker loo
 - **Reactions:** if the root has `reacts_to_hits`, `CombatBody` turns it off and handles stagger and knockback itself. If the root has a method `stagger(seconds)`, it is called.
 - **Knockback and lunges** move the root with `move_and_collide`. `DamageInfo.knockback` is in metres for a body of weight 1, and `DamageInfo.stagger` is in points.
 - **Weapons** bring their own moves: `MeleeAttacker.of(player).moveset = MeleeMoveset.new(TuningTable.new(id, values), type)`. The keys are those under `movesets` in the tuning file. `damage_scale` is for wear and perks.
+- **What the player holds** decides the moves: `held` in the tuning file names a moveset for each item, and anything else means bare fists. `CombatHands` does this, and puts the first weapon found into an empty hand. While a usable item is held, light attack uses it and does not swing.
+- **Impact:** `CombatImpact.show` plays the sound, effect, shake and hit-stop of a hit. Call it for attacks that do not come from a `MeleeAttacker`.
+- **Overrides:** `CombatBody.overrides` replaces single numbers of the body's profile.
 - **Guns and menus** turn off `MeleePlayerInput.enabled` while they use the same buttons.
 - **Saving:** the player's injuries are saved. Others call `save_state` and `load_state` on `CombatBody` and `CombatWounds`.
 - **Player:** a dodge cancels the attack under way, and attacks are ignored while `has_control()` on the root is false.

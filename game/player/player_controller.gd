@@ -24,7 +24,6 @@ var _since_step: float = 0.0
 @onready var _viral_load: MeterComponent = $ViralLoad
 @onready var _hurtbox: Hurtbox = $Hurtbox
 @onready var _noise: NoiseEmitter = $NoiseEmitter
-@onready var _visual: CanvasItem = $Visual
 
 
 func _ready() -> void:
@@ -33,7 +32,6 @@ func _ready() -> void:
 	stamina = PlayerStamina.new(_stamina_meter, modifiers)
 	motor = PlayerMotor.new(stamina, modifiers)
 	_health.died.connect(_on_died)
-	LevelBody.follow(self, _apply_level)
 	Extensions.attach(&"player", self)
 
 
@@ -168,7 +166,3 @@ func _turn(move: Vector2, delta: float) -> void:
 
 func _on_died(info: DamageInfo) -> void:
 	Events.player.died.emit(info)
-
-
-func _apply_level(level: Layers.Level) -> void:
-	_visual.light_mask = Layers.light_bit(level)

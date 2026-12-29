@@ -1,0 +1,4 @@
+[
+  {"id": "sfx.infected.husk_step", "variants": ["sfx.infected.husk_step_1", "sfx.infected.husk_step_2", "sfx.infected.husk_step_3"], "volume_db": -13, "pitch_spread": 0.12, "reach_m": 14, "ripple_m": 9},
+  {"id": "sfx.infected.sprinter_step", "variants": ["sfx.infected.sprinter_step_1", "sfx.infected.sprinter_step_2", "sfx.infected.sprinter_step_3"], "volume_db": -10, "pitch_spread": 0.1, "reach_m": 20, "ripple_m": 13}
+]

@@ -2,12 +2,29 @@ class_name MeleePlayerInput
 extends Node
 ## Turns the player's input actions into orders for the MeleeAttacker.
 
+const KEY: StringName = &"melee_player_input"
+
 ## Turned off while a gun or throwable uses the same buttons, or a menu is open.
 @export var enabled: bool = true:
 	set = _set_enabled
 
+## The light attack button does something else now, such as using the item in the hand.
+var light_attack_taken: bool = false
+
 @onready var _melee: MeleeAttacker = MeleeAttacker.of(self)
 @onready var _player: Node = Components.entity_of(self)
+
+
+static func of(node: Node) -> MeleePlayerInput:
+	return Components.find(node, KEY) as MeleePlayerInput
+
+
+func _enter_tree() -> void:
+	Components.register(self, KEY)
+
+
+func _exit_tree() -> void:
+	Components.unregister(self, KEY)
 
 
 func _ready() -> void:
@@ -25,7 +42,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	_melee.aim_limb = CombatDamage.LEGS if Input.is_action_pressed(&"crouch") else &""
 	_melee.set_blocking(Input.is_action_pressed(&"block"))
-	if Input.is_action_just_pressed(&"attack_light"):
+	if Input.is_action_just_pressed(&"attack_light") and not light_attack_taken:
 		_melee.attack_light()
 	if Input.is_action_just_pressed(&"shove"):
 		_melee.shove()
