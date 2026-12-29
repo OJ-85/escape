@@ -18,6 +18,8 @@ func _ready() -> void:
 	var inventory: InventoryComponent = InventoryComponent.of(player)
 	inventory.backpack.clear()
 	for command: String in [
+		# A gallery shown before this one may have left the gamepad's prompts on.
+		"glyphs keyboard",
 		"wear 35",
 		"mod uv_strip",
 		"give baseball_bat",
