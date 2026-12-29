@@ -15,10 +15,10 @@ dest_files=["res://.godot/imported/asphalt_n.png-9e52812c52069594bbcfe9945a1f3fd
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
 compress/high_quality_mode=0
-compress/lossy_quality=0.7
+compress/lossy_quality=0.96
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

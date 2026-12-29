@@ -31,6 +31,7 @@ To replace generated art with painted art, keep the size and pivot, and point th
 ## Using it
 
 - **Ground:** a `tile.world.*` texture covers 16 cells of 1 metre. As a tile set atlas, choose the cell by `position mod 4` and the pattern continues.
+- **Download size:** a picture whose imported file is over 100 KB is stored lossy: `compress/mode=1` in its `.import`, quality 0.86, and 0.96 for the `_n` relief, which turns blocky below that. It takes a fifth of the space and looks the same in play. Leave `_s` pictures and icons as they are.
 - **Lights:** `sprite.fx.light_round` and `sprite.fx.light_cone` are shapes for `PointLight2D`. Give lights a `height` of about 110. Lower ones leave flat ground dark, because it is lit at a grazing angle.
 - **Overhead things** such as `lamp_post` and `tree_dead` go at a relative `z_index` of 45, above characters.
 - **Walls** are the cut top of a wall. Make the shadow shape a little thinner than the wall, so that light catches its edge.

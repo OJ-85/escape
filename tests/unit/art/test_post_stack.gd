@@ -65,6 +65,24 @@ func test_grain_setting_turns_grain_off() -> void:
 	assert_eq((cover.material as ShaderMaterial).get_shader_parameter(&"grain") as float, 0.0)
 
 
+func test_each_region_has_a_tone_that_leaves_the_brightness_alone() -> void:
+	stack.forced_grade = &"day"
+	var plain: PostGrade = stack.grade()
+	var seen: Array[Vector3] = []
+	for content: ContentDef in Content.registry(&"regions").all():
+		stack.region = content.id
+		var toned: PostGrade = stack.grade()
+		assert_eq(toned.exposure, plain.exposure)
+		for pair: Array in [[toned.shadows, plain.shadows], [toned.highlights, plain.highlights]]:
+			var weights: Vector3 = Vector3(0.21, 0.72, 0.07)
+			var change: float = (
+				(pair[0] as Vector3).dot(weights) / (pair[1] as Vector3).dot(weights)
+			)
+			assert_between(change, 0.97, 1.03, String(content.id))
+		assert_does_not_have(seen, toned.highlights, "%s looks like another" % content.id)
+		seen.append(toned.highlights)
+
+
 func test_the_brightness_setting_reaches_the_picture() -> void:
 	Settings.set_value(PostStack.BRIGHTNESS, 1.4)
 	stack.refresh()

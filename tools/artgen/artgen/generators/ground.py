@@ -49,6 +49,25 @@ def _cracks(c, count: int, length: int, width: float, depth: float):
     c.tint(line, p.INK, 0.75)
 
 
+def soil(c, colour, stones, more, wet=0.0):
+    """Trodden earth. Its stones have many sizes and lie in drifts, so that they form no pattern."""
+    _base(c, colour, 0.50)
+    lumps = c.noise(30, 5)
+    c.relief += lumps * 7.0 + c.noise(7, 3) * 2.0
+    c.shade(0.86 + lumps * 0.28)
+    drift = smooth((c.noise(70, 4) - 0.44) * 5.0)
+    for cell in (5.0, 8.0, 13.0):
+        near, second, tag = c.cells(cell)
+        stone = np.clip((second - near) / (cell * 0.3) - 0.5, 0.0, 1.0) * (tag > more) * drift
+        c.tint(stone, stones, 0.6)
+        c.relief += stone * cell * 0.22
+    if wet:
+        low = smooth((0.44 - lumps) * 8.0) * wet
+        c.shade(1.0 - low * 0.35)
+        c.shine[:] = 0.04 + low * 0.6
+    c.grime(0.35, 80)
+
+
 @tile("world.asphalt")
 def asphalt(c):
     _base(c, p.ASPHALT, 0.34)
@@ -83,13 +102,8 @@ def concrete(c):
 
 @tile("world.dirt")
 def dirt(c):
-    _base(c, p.DIRT, 0.55)
-    c.relief += c.noise(44, 5) * 7.0
-    near, _, tag = c.cells(20.0)
-    pebble = np.clip((1.0 - near / 5.0) * 2.0, 0.0, 1.0) * (tag > 0.62)
-    c.tint(pebble, p.GRAVEL, 0.65)
-    c.relief += pebble * 3.0
-    c.grime(0.4, 70)
+    """Trodden earth. Its stones have many sizes and lie in drifts, so that they form no pattern."""
+    soil(c, p.DIRT, p.GRAVEL, 0.72)
     c.finish()
 
 

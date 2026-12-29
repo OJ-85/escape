@@ -12,6 +12,13 @@
     "grain_fps": 24,
     "hurt_seconds": 0.5,
     "hurt_per_damage": 0.03,
+    "regions": {
+      "millrace": {"saturation": 1.04, "shadows": [1.02, 1.0, 0.96], "highlights": [1.02, 1.0, 0.96]},
+      "brennock": {"saturation": 0.88, "shadows": [0.96, 0.99, 1.05], "highlights": [0.98, 1.0, 1.03]},
+      "stacks": {"saturation": 0.96, "shadows": [1.02, 1.0, 0.95], "highlights": [1.04, 1.0, 0.92]},
+      "coldwater": {"saturation": 1.02, "shadows": [0.96, 1.02, 0.99], "highlights": [1.0, 1.02, 0.95]},
+      "buffer": {"saturation": 0.72, "shadows": [1.02, 0.99, 0.98], "highlights": [1.02, 0.99, 0.96]}
+    },
     "grades": {
       "day": {
         "exposure": 1.32,
