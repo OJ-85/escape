@@ -1,0 +1,135 @@
+[
+  {
+    "id": "dialogue.stacks.mercer",
+    "npc": "npc.stacks.mercer",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "stacks.mercer.met"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "stacks.mercer.met"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "stacks.mercer.look",
+            "narration": true
+          },
+          {
+            "text_key": "stacks.mercer.hello_1"
+          },
+          {
+            "text_key": "stacks.mercer.hello_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "stacks.mercer.infected",
+            "when": [
+              {
+                "if": "can_trade",
+                "trader": "trader.stacks.mercer",
+                "not": true
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.mercer.hub",
+            "when": [
+              {
+                "if": "can_trade",
+                "trader": "trader.stacks.mercer"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.mercer.show",
+            "to": "end",
+            "when": [
+              {
+                "if": "can_trade",
+                "trader": "trader.stacks.mercer"
+              }
+            ],
+            "effects": [
+              {
+                "do": "trade",
+                "trader": "trader.stacks.mercer"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.mercer.ask_price",
+            "to": "price"
+          },
+          {
+            "text_key": "stacks.mercer.ask_ways",
+            "to": "ways"
+          },
+          {
+            "text_key": "stacks.mercer.bye",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "price",
+        "lines": [
+          {
+            "text_key": "stacks.mercer.price_1"
+          },
+          {
+            "text_key": "stacks.mercer.price_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "ways",
+        "lines": [
+          {
+            "text_key": "stacks.mercer.ways_1"
+          },
+          {
+            "text_key": "stacks.mercer.ways_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,167 @@
+// The Ferrymen dock: a net loft turned into a hall, a black market in containers, and boats that still run.
+// Nobody here attacks a visitor. The river lies to the south.
+@location location.stacks.ferry_dock
+@name stacks.place.ferry_dock
+@size 93 42
+@tags landmark market settlement port
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.tyre angle=40
+c tile asset=tile.world.concrete physics=low
+d prop asset=sprite.world.sandbags physics=low
+e prop asset=sprite.world.lamp_post physics=low
+f tile asset=tile.world.concrete physics=solid
+g prop asset=sprite.world.rubble angle=130
+h light colour=#ffb366 radius_m=8
+i prop asset=sprite.stacks.container_blue physics=solid
+j prop asset=sprite.stacks.container_grey physics=solid
+k prop asset=sprite.stacks.container_red physics=solid
+l room size=32x15 daylight=0.5
+m prop asset=sprite.world.pallet_boxes physics=low
+n tile asset=tile.world.floor_wood physics=low
+o prop asset=sprite.world.shelf physics=low
+p tile asset=tile.world.floor_wood
+q prop asset=sprite.world.wardrobe physics=low
+r prop asset=sprite.world.barrel physics=low angle=90
+s prop asset=sprite.world.bed physics=low
+t prop asset=sprite.world.desk physics=low angle=90
+u container kind=crate loot=loot.common.shop
+v container kind=shelf loot=loot.common.hardware
+w light colour=#ffb366 radius_m=7
+x spawn npc=npc.stacks.mercer
+y prop asset=sprite.world.chair
+z spawn npc=npc.main.brandt
+A prop asset=sprite.world.mattress physics=low angle=270
+B prop asset=sprite.world.counter physics=low
+C prop asset=sprite.world.table_kitchen physics=low
+D prop asset=sprite.world.puddle angle=130
+F spawn npc=npc.stacks.ruiz
+G prop asset=sprite.world.chair angle=180
+H prop asset=sprite.stacks.container_green physics=solid angle=90
+I prop asset=sprite.stacks.container_red physics=solid angle=90
+J prop asset=sprite.world.oil_stain angle=40
+K prop asset=sprite.stacks.container_grey physics=solid angle=90
+L prop asset=sprite.world.television physics=low angle=270
+M marker id=stacks.dock.hall
+N prop asset=sprite.world.trash_bag angle=40
+O prop asset=sprite.world.barrel physics=low
+P prop asset=sprite.world.barrel_blue physics=low
+Q prop asset=sprite.world.sofa physics=low angle=270
+R spawn npc=npc.stacks.tam
+S prop asset=sprite.world.bookcase physics=low angle=90
+T link to=roof kind=ladder
+U prop asset=sprite.world.skid angle=200
+V prop asset=sprite.world.mattress physics=low angle=180
+W container kind=fridge loot=loot.common.kitchen
+X prop asset=sprite.world.shelf physics=low angle=180
+Y prop asset=sprite.world.filing_cabinets physics=low angle=180
+Z container kind=locker loot=loot.common.office
+0 prop asset=sprite.stacks.forklift physics=low angle=200
+1 prop asset=sprite.world.papers angle=130
+2 spawn npc=npc.main.kowal
+3 prop asset=sprite.world.tyre angle=130
+4 prop asset=sprite.world.rubble
+5 prop asset=sprite.world.papers
+6 prop asset=sprite.stacks.cable_drum physics=low
+7 prop asset=sprite.world.puddle angle=310
+8 prop asset=sprite.world.bench physics=low
+9 stove
+^ prop asset=sprite.world.oil_stain angle=310
+? prop asset=sprite.stacks.bollard physics=low
+& tile asset=tile.stacks.water physics=gap
+* prop asset=sprite.stacks.boat physics=gap angle=180
+: prop asset=sprite.stacks.boat physics=gap
+; marker id=stacks.dock.pier
+< marker id=stacks.dock.boat
+> container kind=crate loot=loot.stacks.roof_cache
+( prop asset=sprite.world.skylight physics=low
+) link to=street kind=ladder
+
+@level street
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaa
+aaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+acdcaacdcaacdcaacdcaacdcaacdcaacdcaaaaaaaaaaaaaaaaaaaaacdcaacdcaacdcaacdcaacdcaacdcaacdcaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafffffffaafffffffaafffffffaaaaaaaaaaaaaaaaa
+aaaaaagaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaahaaaafffifffaafffjfffaafffkfffaaaaaaaaaaaaaaaaa
+aaaaaaaa#####=######=###############+#####aaaaaaaaafffffffaafffffffaafffffffaaaaaaaaaaaaaaaaa
+aaaaaaaa#lmnonpppnqnpppppppppr#nsnppppppn#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaa#ppppppppppppppppppppp#pppppppppt#aaaaaaaaaaaaaaaauaaaaaaaaaaavaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaa#ppppppppppppppppppppp#pppppppppn#aaaaaaaafffaaaaaaawaaxaaaawaaaaaaafffaaaaaaaaaaaaaa
+aaaaaaaa#npwpppppppypppppppppp#ppppzppppp#aaaaaaaafffaaaaaaaaaaaaaaaaaaaaaaafffaaaaaafffaaaaa
+aaaaaaaa=AppnBnpppnCnpppwppppp+pppppppppp#aaaaaaaafffaaacCcaaacBcaaacCcaaaaafffaaaaaafffaaaaa
+aDaaaaaa#npppFpppppGpppppppppp#ppppwppppp#aaaaaaaafHfaaaaaaaaaaaaaaaaaaaaaaafIfaaaaaafffaaaaa
+aaaaaaaa#ppppppppppppppppppppp#pppppppppp#aJaaaaaafffaaaaaaaaaaaaaaaaaaaaaaafffaaaaaafKfaaaaa
+aaaaaaaa#pppppppppppppppyppppp#pppppppppp+aaaaaaaafffaaaaaaaaaaaaaaaaaaaaaaafffaaaJaafffaaaaa
+aaaaaaaa#ppppppppppppppnCnpppp#Lppppppppp#aaaaaaaafffaaaaaaaaaaaaaaaaaaaaaaafffaaaaaafffaaaaa
+aaaaaaaa#pppppppMpppppppGppppp#pppppppppp#aaaaaaaaaaaaaaaaaaaaaaaawaaaaaaaaaaaaaaaaaafffaaaaa
+aaaaaaaa=nppppppppppppwppppppp#pppppppppN#aaaaaaaaaaaaaaOaaaaaaaaaaaaaaaPaaaaaaaaaaaaaaaaaaaa
+aaaaaaaa#Qpppppppppypppppppppp+pppppppppn#aaaaaaaaaaaaaaaaaamaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaa#nppppppppnCnppppRpppp#pppppppppS#Taaaaaaaaaaaaaaaaaaaaaaaaaaaaaaamaaaaaaaaaaaaaaaaaa
+aaaaaaaa#ppppppppppGpppppppppp#pppppppppn#aaaaaaaaaaaaaaaaaaaaaaaUaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaa#ppnVnppppppWppppppnXn#ppppnYnpZp#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaa####=###+#####=###=#####+#####=###aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacccccaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacc0ccaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaaaaa1aaaaaaaaaaaaaaaaaaaaaaaaaaaaacccccaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa23aaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaeaaaaaaaaaaaaaaaaaaaaa4aaaaaaaaaaa5aaaaaaahaaaaaaaaaaaaa6aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Eaaaaaaaaaaaaaaaaaaaaa7aaac8ca9aOaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaaaE
+aaaahaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa^aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaahaaaa
+aaa?aaaaaaa?aappppp?aaaaaaa?aaaaaaa?aaaapppppaaaaaa?aaaaaaa?aaaaaapppppaaaa?aaaaaaa?aaaaaaa?a
+&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&&
+&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&&
+&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&&
+&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&*&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&&
+&&&&&&&&&&&&&&ppppp&&&&&&&&&:&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&:&&&&&&&&&&&&
+&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&pp;pp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&&
+&&&&&&&&&&&&&&pp<pp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&&
+&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&ppppp&&&&&&&&&&&&&&&&&&&&&&
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,__________________________________,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_.............................>.._,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_...(...........(................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_.................................),,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_................................_,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,__________________________________,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,137 @@
+// The freight tunnel under the river, the way in from Brennock. A new arrival comes out of the dark here.
+// The crossing stays shut until the story opens it.
+@location location.stacks.rail_tunnel
+@name stacks.place.rail_tunnel
+@size 40 42
+@tags landmark crossing start rail
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.gravel
+c prop asset=sprite.world.papers angle=130
+d spawn enemy=enemy.husk state=dormant
+e prop asset=sprite.world.papers angle=310
+f tile asset=tile.world.gravel physics=low
+g prop asset=sprite.world.fence_chain physics=low
+h prop asset=sprite.world.puddle
+i prop asset=sprite.world.oil_stain angle=200
+j prop asset=sprite.world.skid angle=40
+k prop asset=sprite.world.pallet_boxes physics=low
+l prop asset=sprite.stacks.cable_drum physics=low
+m container kind=crate loot=loot.common.garage
+n prop asset=sprite.world.rubble angle=130
+o prop asset=sprite.world.lamp_post physics=low
+p room size=23x10 daylight=0.06 sound=sewer
+q tile asset=tile.world.tunnel
+r light colour=#ff5a46 radius_m=5
+s light colour=#ffb366 radius_m=8
+t tile asset=tile.world.ballast
+u tile asset=tile.world.ballast physics=low
+v prop asset=sprite.world.rail_track
+w prop asset=sprite.stacks.boxcar physics=low angle=2
+x crossing id=crossing.brennock_stacks
+y start
+z prop asset=sprite.world.puddle angle=40
+A prop asset=sprite.world.tyre angle=310
+B prop asset=sprite.world.oil_stain angle=310
+C light colour=#cfe0ff radius_m=5 flicker=0.5
+D prop asset=sprite.world.trash_bag
+F room size=9x6 daylight=0.35
+G tile asset=tile.world.floor_lino
+H tile asset=tile.world.floor_lino physics=low
+I prop asset=sprite.world.desk physics=low angle=270
+J light colour=#cfe0ff radius_m=6 flicker=0.4
+K prop asset=sprite.world.chair physics=low angle=90
+L link to=roof kind=pipe
+M container kind=locker loot=loot.stacks.tunnel_locker
+N container kind=shelf loot=loot.common.office
+O container kind=crate loot=loot.stacks.roof_cache
+P link to=street kind=pipe
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbEbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbcbbdbebbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabffgfffgfffgfbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbhijbbbbbdbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbkbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbfffbfffbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbflfbflfbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbfffbfffbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbmbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbkbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbnbbkbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabobbbbbbbbbbbbbb
+apqqqqqqqqqqqqqqqqqqqqqqqbbbbbbbbbbbbbbb
+aqqqqqqqqqqqqqqqqqqqrqqqqsbbbbbbbbbbbbbb
+atttttuuuuuuuuuuuuuttttttttttttttttttttt
+attvttuuuuuuwuuuuuuttttvtttvtttvtttvtttv
+atttttuuuuuuuuuuuuutttttttnttttttttttttt
+aqqxqqqqqqqqqqqqqqqqqqqqqbbybbbbbbbbbbbE
+attttttttttttttttztttttttttttttttttttttt
+attvtttvtttvtttvtttvtttvtttvtttvtAtvtttv
+attttttttdttttttBttttttttttttttttttttttt
+aqqqqqqqCqqqqqqqqqqqqqqqqbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbDb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbb#####+#####bb
+aaaaaaaaaaaaaaaaaaaaaaaabbb#FGGGGGGGG#bb
+aaaaaaaaaaaaaaaaaaaaaaaabbb#HGGGGGGGG#bb
+aaaaaaaaaaaaaaaaaaaaaaaabbb=IGdGGGGGG#bb
+aaaaaaaaaaaaaaaaaaaaaaaabbb#HGGGJGGGK=bb
+aaaaaaaaaaaaaaaaaaaaaaaabbL#GGGGGGGGG#bb
+aaaaaaaaaaaaaaaaaaaaaaaabbb#GGGMGGGGN#bb
+aaaaaaaaaaaaaaaaaaaaaaaabbb###########bb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaaaaaaaaaaabbbbbbEbbbbbbbbb
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,___________,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,_........._,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,_........._,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,_.....O..._,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,_........._,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,P.........._,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,_........._,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,___________,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

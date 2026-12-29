@@ -1,0 +1,83 @@
+[
+  {
+    "id": "dialogue.stacks.voss",
+    "npc": "npc.stacks.voss",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "stacks.voss.met"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "stacks.voss.met"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "stacks.voss.look",
+            "narration": true
+          },
+          {
+            "text_key": "stacks.voss.hello_1"
+          },
+          {
+            "text_key": "stacks.voss.hello_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "stacks.voss.hub"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.voss.ask_hiding",
+            "to": "hiding"
+          },
+          {
+            "text_key": "stacks.voss.bye",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "hiding",
+        "lines": [
+          {
+            "text_key": "stacks.voss.hiding_1"
+          },
+          {
+            "text_key": "stacks.voss.hiding_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  }
+]

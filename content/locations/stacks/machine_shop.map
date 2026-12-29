@@ -1,0 +1,121 @@
+// Eastbank Tool and Die. Good steel lies about, and so does the night shift.
+@location location.stacks.machine_shop
+@name stacks.place.machine_shop
+@size 38 36
+@tags industrial workshop
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.puddle angle=130
+c room size=26x17 daylight=0.35
+d container kind=shelf loot=loot.common.hardware
+e tile asset=tile.world.concrete physics=low
+f prop asset=sprite.world.shelf physics=low
+g prop asset=sprite.world.barrel physics=low
+h spawn enemy=enemy.husk state=dormant
+i prop asset=sprite.world.rubble angle=130
+j prop asset=sprite.world.shelf physics=low angle=90
+k link to=roof kind=pipe
+l prop asset=sprite.world.workbench physics=low
+m light colour=#ffb366 radius_m=6
+n prop asset=sprite.world.locker_row physics=low angle=270
+o spawn enemy=enemy.sprinter state=dormant
+p prop asset=sprite.world.oil_stain angle=130
+q prop asset=sprite.world.desk physics=low angle=90
+r prop asset=sprite.world.papers angle=40
+s prop asset=sprite.world.barrel physics=low angle=270
+t light colour=#cfe0ff radius_m=6 flicker=0.4
+u prop asset=sprite.world.sink physics=low angle=90
+v prop asset=sprite.world.papers angle=310
+w prop asset=sprite.world.tyre angle=130
+x prop asset=sprite.world.rubble
+y container kind=crate loot=loot.common.workshop
+z prop asset=sprite.world.skid
+A container kind=locker loot=loot.common.garage
+B container kind=locker loot=loot.common.bedroom
+C prop asset=sprite.world.oil_stain angle=310
+D prop asset=sprite.world.trash_bag
+F prop asset=sprite.world.lamp_post physics=low
+G tile asset=tile.world.concrete physics=solid
+H light colour=#ffb366 radius_m=8
+I prop asset=sprite.world.pickup physics=low angle=2
+J prop asset=sprite.stacks.container_green physics=solid
+K prop asset=sprite.world.puddle angle=200
+L container kind=crate loot=loot.stacks.roof_cache
+M link to=street kind=pipe
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaa
+aaaaa#####=######=#######+#######aaaaa
+aaaaa#cdaaaaaaaefeaaaga#aaaaaaaa#aaaaa
+aaaaa#aaaaaaaaaaaaaaaaa#aaaaaaaa#aaaaa
+aaaaa#aaaaaaaaaaahaaaae#aaaaaaia#aaaaa
+aaaaa#aaaaaaaaaaaaaaaaj#aaaaaaaa#kaaaa
+aaaaa#aaaaaaaaaaaaeleae#eaaamaaa#aaaaa
+aaaaa=aaaaaaaaaaaaaaaaa#naaaoaae#aaaaa
+aaaaa#aaaaaaaaaaaaapaaa#eaaaaaaq#aaraa
+aaaaa#aaaaaaaeleaaaaaaa#aaaaaaae#aaaaa
+aaaaa#saaaaaaataaaaaaaa#aaaaaaau#aaaaa
+aaaaa#aaaaaaaaaaaaaaaaa#aaaaaaaa#aaaaa
+aaaaa#aaaaaaahaaaeleaaa#aaavaaaa#aaaaa
+aaaaa=aaaaaaaaaaaaaaaaa#awaaaaaa+aaaaE
+aaaaa#axaaaaaaaaaaaaaaa+aaaaaaaa#aaaaa
+aaaaa#yaeleaaaaaaaaaaaa#aaaaaaaa#aaaaa
+aaaaz#aaaaaaaaaaaaaaaaa#aaaaaaaa#aaaaa
+aaaaa#aaaaaaaaaaaaaaaaa#aaaaaaaa#aaaaa
+aaaaa#aaaaaaaaaaaaaaaaa#aAaaaaaB#aaaaa
+aaaaa#######++#######=#####=#####aaaaa
+aaaaaaaaaaaaaCaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaDaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaFaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaeeeeeaaaaaaaGGGGGGGaaaaaaHaaa
+aaaaaaaaaeeIeeaaaaaaaGGGJGGGaaaaaaaaaa
+aaaaaaaaaeeeeeaaaaaaaGGGGGGGaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaKaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,____________________________,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_....L......................M,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,_.........................._,,,,,
+,,,,,____________________________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

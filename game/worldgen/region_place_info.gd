@@ -84,7 +84,7 @@ func _read_street(part: MapPart) -> void:
 		for x: int in part.ground[y].length():
 			if part.ground[y].unicode_at(x) != MapPart.NO_TILE:
 				_set_open(corner + Vector2i(x, y), 1)
-	for numbers: PackedInt32Array in [part.solid, part.low]:
+	for numbers: PackedInt32Array in [part.solid, part.low, part.gap]:
 		for rect: Rect2 in MapPart.rects(numbers, 1.0):
 			for y: int in range(int(rect.position.y), int(rect.end.y)):
 				for x: int in range(int(rect.position.x), int(rect.end.x)):

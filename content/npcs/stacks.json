@@ -1,0 +1,49 @@
+[
+  {
+    "id": "npc.stacks.mercer",
+    "name_key": "stacks.mercer.name",
+    "look": "ferryman",
+    "faction": "faction.ferrymen",
+    "colour": "#a8895c",
+    "essential": true,
+    "barks": [
+      "stacks.mercer.bark_1",
+      "stacks.mercer.bark_2"
+    ]
+  },
+  {
+    "id": "npc.stacks.ruiz",
+    "name_key": "stacks.ruiz.name",
+    "look": "ferryman",
+    "faction": "faction.ferrymen",
+    "colour": "#7f9a8c",
+    "essential": true,
+    "barks": [
+      "stacks.ruiz.bark_1",
+      "stacks.ruiz.bark_2"
+    ]
+  },
+  {
+    "id": "npc.stacks.tam",
+    "name_key": "stacks.tam.name",
+    "look": "ferryman",
+    "faction": "faction.ferrymen",
+    "colour": "#a3a39a",
+    "essential": true,
+    "barks": [
+      "stacks.tam.bark_1",
+      "stacks.tam.bark_2"
+    ]
+  },
+  {
+    "id": "npc.stacks.voss",
+    "name_key": "stacks.voss.name",
+    "look": "survivor",
+    "colour": "#8d7f78",
+    "essential": true,
+    "barks": [
+      "stacks.voss.bark_1",
+      "stacks.voss.bark_2"
+    ]
+  }
+]

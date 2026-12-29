@@ -1,0 +1,120 @@
+[
+  {
+    "id": "dialogue.stacks.ruiz",
+    "npc": "npc.stacks.ruiz",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "stacks.ruiz.met"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "stacks.ruiz.met"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "stacks.ruiz.look",
+            "narration": true
+          },
+          {
+            "text_key": "stacks.ruiz.hello_1"
+          },
+          {
+            "text_key": "stacks.ruiz.hello_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "stacks.ruiz.hub"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.ruiz.ask_district",
+            "to": "district"
+          },
+          {
+            "text_key": "stacks.ruiz.ask_dens",
+            "to": "dens"
+          },
+          {
+            "text_key": "stacks.ruiz.ask_beds",
+            "to": "beds"
+          },
+          {
+            "text_key": "stacks.ruiz.bye",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "district",
+        "lines": [
+          {
+            "text_key": "stacks.ruiz.district_1"
+          },
+          {
+            "text_key": "stacks.ruiz.district_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "dens",
+        "lines": [
+          {
+            "text_key": "stacks.ruiz.dens_1"
+          },
+          {
+            "text_key": "stacks.ruiz.dens_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "beds",
+        "lines": [
+          {
+            "text_key": "stacks.ruiz.beds_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  }
+]

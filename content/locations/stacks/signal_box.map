@@ -1,0 +1,124 @@
+// A signal box over dead tracks, the second hideout: small, high windows, only one door on each side.
+@location location.stacks.signal_box
+@name stacks.place.signal_box
+@size 36 34
+@tags landmark hideout rail
+
+@legend
+a tile asset=tile.world.gravel
+b prop asset=sprite.world.oil_stain angle=200
+c prop asset=sprite.world.oil_stain angle=40
+d prop asset=sprite.world.puddle angle=40
+e tile asset=tile.world.gravel physics=low
+f prop asset=sprite.world.fence_chain physics=low
+g prop asset=sprite.world.skid angle=130
+h tile asset=tile.world.wall_brick physics=solid
+i room size=18x11 daylight=0.45
+j marker id=stacks.signal_box.radio radio=npc.act1.wren
+k tile asset=tile.world.floor_wood
+l hideout size=18x11 offset=4x0
+m workbench tier=2
+n escape_board
+o prop asset=sprite.world.papers angle=310
+p prop asset=sprite.world.papers angle=130
+q rest
+r prop asset=sprite.world.tyre
+s spawn enemy=enemy.husk state=dormant
+t tile asset=tile.world.floor_wood physics=low
+u light colour=#ffb366 radius_m=7
+v prop asset=sprite.world.trash_bag angle=40
+w stove
+x prop asset=sprite.world.desk physics=low angle=270
+y container kind=shelf loot=loot.common.electronics
+z prop asset=sprite.world.puddle
+A prop asset=sprite.world.rubble angle=40
+B prop asset=sprite.world.chair physics=low angle=270
+C link to=roof kind=ladder
+D stash
+F prop asset=sprite.world.filing_cabinets physics=low angle=180
+G container kind=locker loot=loot.common.office
+H generator
+I prop asset=sprite.world.rubble angle=130
+J prop asset=sprite.world.lamp_post physics=low
+K spawn enemy=enemy.sprinter state=dormant
+L light colour=#ffb366 radius_m=8
+M marker id=stacks.signal_box.track
+N tile asset=tile.world.ballast
+O tile asset=tile.world.ballast physics=low
+P prop asset=sprite.world.rail_track
+Q prop asset=sprite.stacks.container_open physics=low
+R container kind=crate loot=loot.common.car
+S container kind=crate loot=loot.stacks.roof_cache
+T link to=street kind=ladder
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaEaaabaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaada
+aaeefeeefeeefeaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaagahhhhh=hhhhhhhh+hhhhhaaaaaaaa
+aaaaaaaahijkklkkkmknkkkkkkkhaaaaaaaa
+oaaaaaaahkkkkkkkkkkkkkkkpqkhaaaaaaaa
+aaaaaaaahkkkrkkkkkkskkkkkkkhaaaaaaaa
+aaaaaaaahkkkkkkkkkkkkkkkkkkhaaaaaaaa
+aaaaaaaahkkkkkkkkkkkkkkkkkkhaaaaaaaa
+aaaaaaaa=tkkkukkkkkkkukkvkw=aaaaaaaa
+aaaaaaaahxkkkskkkkkkkkkkkkkhaaaaaaaa
+aaaaaaaahtkkkkkkkkkkkkkkkkyhaaaaaaza
+aaaaaaaAhBkkkkkkkkkkkkkkkkkhCaaaaaaa
+aaaaaaaahkkkkkkkkkkkkkkkkkkhaaaaaaaa
+aaaaaaaahDktFtkkkkkkkGkkkkHhaaaaaaaa
+aaaaaaaahhh=hhhhh+hhhhh=hhhhaaaaaaaa
+aaaaaIaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaJaaaaaaKaaaaaaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaLMaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+NNNNNNNNNNNNNNNNNNNNNNNNOOOOOOONNNNN
+NNPNNNPNNNPNNNPNNNPNNNNNOOOQOOONNNPN
+NNNNNNNNNNNNNNNNNNNNNNNNOOOOOOONNNNN
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaRaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,____________________,,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,_..S..............._,,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,_...................T,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,_.................._,,,,,,,,
+,,,,,,,,____________________,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
