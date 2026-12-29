@@ -61,6 +61,10 @@ window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+import/use_multiple_threads=false
+
 [physics]
 
 2d/default_gravity=0.0
