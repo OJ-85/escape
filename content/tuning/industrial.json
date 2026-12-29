@@ -1,0 +1,58 @@
+{
+  "gas": {
+    "fill_seconds": 14,
+    "clear_seconds": 8,
+    "burns_from": 0.45,
+    "chokes_from": 0.5,
+    "breath_seconds": 0.5,
+    "stamina_per_second": 16,
+    "cough_seconds": 3.5,
+    "valve_seconds": 0.8,
+    "igniters": {
+      "noise.gunshot": 0.5,
+      "noise.weapons.pistol": 0.5,
+      "noise.weapons.shotgun": 0.8,
+      "noise.weapons.rifle": 0.5,
+      "noise.weapons.flare_gun": 1,
+      "noise.weapons.firecrackers": 0.5,
+      "noise.weapons.petrol_bomb": 2.2,
+      "noise.weapons.explosion": 4,
+      "noise.weapons.uv_flare": 0.5,
+      "noise.industrial.blast": 4
+    }
+  },
+  "blast": {
+    "radius_m": 4.6,
+    "damage": 80,
+    "edge_share": 0.35,
+    "infected_factor": 2.6,
+    "stagger": 170,
+    "knockback_m": 2.5
+  },
+  "power": {
+    "capacity": 2,
+    "switch_seconds": 0.5,
+    "lamp_brightness": 0.95,
+    "spark_seconds": 1.4
+  },
+  "shock": {
+    "every_seconds": 0.5,
+    "damage": 9,
+    "infected_factor": 2,
+    "stagger": 45
+  },
+  "crane": {
+    "travel_mps": 2.2,
+    "warning_seconds": 1.1,
+    "down_seconds": 2.5,
+    "hoist_seconds": 3
+  },
+  "load": {
+    "radius_m": 2.1,
+    "damage": 85,
+    "edge_share": 0.6,
+    "infected_factor": 5,
+    "stagger": 250,
+    "knockback_m": 1.5
+  }
+}

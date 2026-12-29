@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://content/locations/_sandbox/machine_yard.tscn" id="2"]
+
+[node name="MachineYardSandbox" instance=ExtResource("1")]
+player_position = Vector2(0, 96)
+
+[node name="MachineYard" parent="." instance=ExtResource("2")]
+position = Vector2(-640, -384)
