@@ -1,0 +1,36 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/weapons/sandbox/range.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/combat/training_dummy.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="4"]
+
+[node name="Range" instance=ExtResource("1")]
+script = ExtResource("2")
+player_position = Vector2(-240, 0)
+
+[node name="Near" parent="." instance=ExtResource("3")]
+position = Vector2(-100, 0)
+rotation = 3.14159
+
+[node name="Behind" parent="." instance=ExtResource("3")]
+position = Vector2(-50, 0)
+rotation = 3.14159
+
+[node name="Far" parent="." instance=ExtResource("3")]
+position = Vector2(320, -100)
+rotation = 3.14159
+
+[node name="Upstairs" parent="." instance=ExtResource("3")]
+position = Vector2(-100, -90)
+
+[node name="LevelBody" parent="Upstairs"]
+level = 2
+
+[node name="Wall" parent="." instance=ExtResource("4")]
+position = Vector2(-100, 120)
+size = Vector2(16, 96)
+
+[node name="Hidden" parent="." instance=ExtResource("3")]
+position = Vector2(-60, 120)
+rotation = 3.14159

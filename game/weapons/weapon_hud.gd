@@ -1,0 +1,82 @@
+class_name WeaponHud
+extends Control
+## Rounds and condition of the weapon in the hand, bottom right. A melee weapon shows only once
+## it is worn enough to matter.
+
+const BOX: Vector2 = Vector2(230.0, 96.0)
+const MARGIN: float = 40.0
+const BAR_HEIGHT: float = 6.0
+
+var _hands: WeaponHands = null
+var _rounds: Label = UiKit.plain_label("", UiKit.HEADING)
+var _note: Label = UiKit.label("", UiKit.CAPTION)
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	custom_minimum_size = BOX
+	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE)
+	position -= Vector2(MARGIN, MARGIN)
+	var lines: VBoxContainer = UiKit.column(0)
+	lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	lines.offset_bottom = -BAR_HEIGHT * 2.0
+	lines.alignment = BoxContainer.ALIGNMENT_END
+	for label: Label in [_note, _rounds]:
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		label.add_theme_constant_override(&"outline_size", 6)
+		label.add_theme_color_override(&"font_outline_color", _colour(&"backdrop"))
+		lines.add_child(label)
+	add_child(lines)
+	visible = false
+	Events.player.spawned.connect(_follow)
+	_follow(get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D)
+
+
+func _draw() -> void:
+	if _hands == null or _hands.weapon == null:
+		return
+	var condition: float = _hands.weapon.condition()
+	var bar: Rect2 = Rect2(0.0, BOX.y - BAR_HEIGHT, BOX.x, BAR_HEIGHT)
+	draw_rect(bar, _colour(&"line"))
+	bar.position.x += bar.size.x * (1.0 - condition)
+	bar.size.x *= condition
+	draw_rect(bar, _colour(&"accent" if _is_worn() else &"steel"))
+
+
+func _follow(player: Node2D) -> void:
+	var hands: WeaponHands = WeaponHands.of(player) if player != null else null
+	if hands == _hands:
+		return
+	_hands = hands
+	if _hands != null:
+		_hands.changed.connect(_refresh)
+		# Picking up ammunition changes the reserve.
+		InventoryComponent.of(player).changed.connect(_refresh)
+		_refresh()
+
+
+func _refresh() -> void:
+	var weapon: WeaponStack = _hands.weapon
+	visible = weapon != null and (weapon.def.is_gun() or _is_worn())
+	if not visible:
+		return
+	_rounds.visible = weapon.def.is_gun()
+	_rounds.text = "%d / %d" % [weapon.loaded(), _hands.reserve()]
+	_note.text = ""
+	if weapon.is_broken():
+		_note.text = "weapons.hud.broken"
+	elif _hands.is_jammed:
+		_note.text = "weapons.hud.jammed"
+	elif _hands.is_reloading():
+		_note.text = "weapons.hud.reloading"
+	elif _is_worn():
+		_note.text = "weapons.hud.worn"
+	queue_redraw()
+
+
+func _is_worn() -> bool:
+	return _hands.weapon.condition() < WeaponStack.tuning().number("wear.warn_below")
+
+
+func _colour(id: StringName) -> Color:
+	return get_theme_color(id, &"Palette")

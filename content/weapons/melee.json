@@ -1,0 +1,46 @@
+[
+  {
+    "id": "weapon.kitchen_knife",
+    "kind": "melee",
+    "durability": 50,
+    "repair": {
+      "item.blades": 1,
+      "item.tape": 1
+    }
+  },
+  {
+    "id": "weapon.claw_hammer",
+    "kind": "melee",
+    "durability": 90,
+    "repair": {
+      "item.scrap": 2,
+      "item.wood": 1
+    }
+  },
+  {
+    "id": "weapon.pipe_wrench",
+    "kind": "melee",
+    "durability": 110,
+    "repair": {
+      "item.scrap": 3
+    }
+  },
+  {
+    "id": "weapon.baseball_bat",
+    "kind": "melee",
+    "durability": 70,
+    "repair": {
+      "item.wood": 3,
+      "item.tape": 1
+    }
+  },
+  {
+    "id": "weapon.fire_axe",
+    "kind": "melee",
+    "durability": 80,
+    "repair": {
+      "item.scrap": 2,
+      "item.wood": 2
+    }
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "item.pistol",
+    "name_key": "weapons.pistol.name",
+    "desc_key": "weapons.pistol.desc",
+    "icon": "icon.weapons.pistol",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 60,
+    "tags": [
+      "gun"
+    ]
+  },
+  {
+    "id": "item.shotgun",
+    "name_key": "weapons.shotgun.name",
+    "desc_key": "weapons.shotgun.desc",
+    "icon": "icon.weapons.shotgun",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 90,
+    "tags": [
+      "gun"
+    ]
+  },
+  {
+    "id": "item.rifle",
+    "name_key": "weapons.rifle.name",
+    "desc_key": "weapons.rifle.desc",
+    "icon": "icon.weapons.rifle",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 110,
+    "tags": [
+      "gun"
+    ]
+  },
+  {
+    "id": "item.crossbow",
+    "name_key": "weapons.crossbow.name",
+    "desc_key": "weapons.crossbow.desc",
+    "icon": "icon.weapons.crossbow",
+    "category": "weapon",
+    "stack_max": 1,
+    "value": 70,
+    "tags": [
+      "gun",
+      "quiet"
+    ]
+  }
+]
