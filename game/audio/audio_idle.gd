@@ -5,6 +5,9 @@ extends Node
 ##
 ## Speaks for enemies with a `sound_call`. Types with a behaviour that calls out have none.
 
+## Calls draw ripples and simulations count them, so a seed has to give the same ones.
+const STREAM: StringName = &"audio_idle"
+
 var _tuning: TuningTable = Content.tuning(&"audio")
 var _until_next: float = 0.0
 ## The one that spoke last lets the others go first.
@@ -29,8 +32,7 @@ func speak() -> Node2D:
 		those = those.filter(func(one: Node2D) -> bool: return one.get_instance_id() != _last)
 	if those.is_empty():
 		return null
-	# Not from a random stream of the game, because it changes nothing in it.
-	var who: Node2D = those.pick_random()
+	var who: Node2D = those[Rng.stream(STREAM).randi_range(0, those.size() - 1)]
 	_last = who.get_instance_id()
 	Services.audio.play_on(_def_of(who).sound_call, who)
 	return who
@@ -62,4 +64,7 @@ func _def_of(one: Node2D) -> EnemyDef:
 
 
 func _pause() -> float:
-	return randf_range(_tuning.number("idle.from_seconds"), _tuning.number("idle.to_seconds"))
+	var random: RandomNumberGenerator = Rng.stream(STREAM)
+	return random.randf_range(
+		_tuning.number("idle.from_seconds"), _tuning.number("idle.to_seconds")
+	)
