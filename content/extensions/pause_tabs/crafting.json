@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "id": "crafting",
+      "script": "res://game/crafting/ui/crafting_page.gd",
+      "order": 20,
+      "params": {
+        "title_key": "crafting.hand.title"
+      }
+    }
+  ]
+}

@@ -19,3 +19,30 @@ crafting.problem.materials,You do not have the materials.
 crafting.problem.tier,This needs a tier {tier} workbench.
 crafting.problem.queue,The queue is full.
 crafting.problem.unknown,You do not know how to make this.
+crafting.bench.title,Workbench
+crafting.bench.use,Use the workbench
+crafting.stove.title,Stove
+crafting.stove.use,Cook something
+crafting.hand.title,Crafting
+crafting.tray.take,Take what is finished
+crafting.page,Make
+crafting.section.hand,By hand
+crafting.section.stove,On the stove
+crafting.section.tier,Tier {tier}
+crafting.none,There is nothing you know how to make here.
+crafting.needs,Materials
+crafting.cost,"{item} ×{need}, you have {have}"
+crafting.time,Takes {time}
+crafting.watts,Draws {watts} W
+crafting.minutes,{minutes} min
+crafting.hours,{hours} h {minutes} min
+crafting.queue,In work
+crafting.queue.empty,Nothing yet. Choose something to start on it.
+crafting.queue.job,"{item}, {time}"
+crafting.queue.cancel,Work goes on when you close this. Choose a job to cancel it and get the materials back.
+crafting.tier,Tier {tier} workbench
+crafting.tier.add,Upgrade to tier {tier}
+crafting.wait.power,The work waits for power.
+crafting.wait.overload,The generator cannot carry this as well.
+crafting.hud.stopped,Interrupted
+crafting.sandbox.location,Workshop

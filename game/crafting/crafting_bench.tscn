@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/crafting/crafting_bench.gd" id="me"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="lvl"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="int"]
+
+[node name="CraftingBench" type="StaticBody2D" groups=["entity"]]
+script = ExtResource("me")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("lvl")
+category = 1
+collides_with = Array[int]([])
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("int")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
