@@ -1,0 +1,36 @@
+{
+  "slot_hours": 5,
+  "dawn_reach_hours": 3,
+  "change_per_second": 0.02,
+  "soak_per_second": 0.03,
+  "dry_per_second": 0.005,
+  "ash_settles": 0.6,
+  "storm": {
+    "from_rain": 0.7,
+    "every_least": 9,
+    "every_most": 34,
+    "flash": 1.1,
+    "flash_indoors": 0.25,
+    "thunder_after_least": 0.4,
+    "thunder_after_most": 4.5,
+    "thunder_distance_m": 90
+  },
+  "skies": {
+    "millrace": {
+      "from_day": 1, "clear_share": 0.45, "fog_most": 0.35, "dawn_fog": 0.2,
+      "rain_share": 0.3, "rain_most": 0.7, "ash_share": 0, "ash_most": 0, "lying_ash": 0
+    },
+    "brennock": {
+      "from_day": 0, "clear_share": 0.3, "fog_most": 0.3, "dawn_fog": 0.15,
+      "rain_share": 0.45, "rain_most": 1.0, "ash_share": 0, "ash_most": 0, "lying_ash": 0
+    },
+    "stacks": {
+      "from_day": 0, "clear_share": 0.25, "fog_most": 0.55, "dawn_fog": 0.3,
+      "rain_share": 0.3, "rain_most": 0.9, "ash_share": 0.15, "ash_most": 0.4, "lying_ash": 0.1
+    },
+    "buffer": {
+      "from_day": 0, "clear_share": 0.2, "fog_most": 0.3, "dawn_fog": 0.15,
+      "rain_share": 0.15, "rain_most": 0.8, "ash_share": 0.75, "ash_most": 1.0, "lying_ash": 0.55
+    }
+  }
+}
