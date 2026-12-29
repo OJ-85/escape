@@ -1,0 +1,159 @@
+// Ash Court, two tenements with four metres of air between them. Washing lines, no bridge: jump.
+@location location.brennock.tenement_ash
+@name brennock.place.tenement_ash
+@size 42 42
+@tags home
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.puddle angle=130
+c room size=15x8 daylight=0.3
+d tile asset=tile.world.floor_wood
+e prop asset=sprite.world.television physics=low
+f container kind=locker loot=loot.common.bedroom
+g tile asset=tile.world.floor_wood physics=low
+h prop asset=sprite.world.bed physics=low
+i prop asset=sprite.world.rug angle=130
+j room size=14x10 daylight=0.3
+k prop asset=sprite.world.sink physics=low
+l tile asset=tile.world.floor_lino
+m tile asset=tile.world.floor_lino physics=low
+n prop asset=sprite.world.counter physics=low
+o container kind=shelf loot=loot.common.kitchen
+p container kind=fridge loot=loot.common.kitchen
+q light colour=#cfe0ff radius_m=6 flicker=0.4
+r prop asset=sprite.world.chair angle=20
+s prop asset=sprite.world.table_kitchen physics=low
+t prop asset=sprite.world.wardrobe physics=low angle=90
+u spawn enemy=enemy.husk state=dormant
+v prop asset=sprite.world.papers angle=200
+w prop asset=sprite.world.chair
+x prop asset=sprite.world.rug angle=75
+y prop asset=sprite.world.nightstand physics=low angle=180
+z prop asset=sprite.world.sofa physics=low angle=180
+A room size=15x9 daylight=0.3
+B room size=14x11 daylight=0.3
+C prop asset=sprite.world.papers angle=20
+D prop asset=sprite.world.nightstand physics=low angle=270
+F prop asset=sprite.world.chair angle=130
+G prop asset=sprite.world.lamp_post physics=low
+H prop asset=sprite.world.sink physics=low angle=90
+I prop asset=sprite.world.counter physics=low angle=180
+J prop asset=sprite.world.lamp_post physics=low angle=180
+K prop asset=sprite.world.nightstand physics=low
+L prop asset=sprite.world.chair angle=75
+M prop asset=sprite.world.drain angle=20
+N prop asset=sprite.world.rug angle=20
+O prop asset=sprite.world.wardrobe physics=low angle=270
+P prop asset=sprite.world.television physics=low angle=180
+Q prop asset=sprite.world.drain angle=290
+R light colour=#ffd9a0 radius_m=6
+S prop asset=sprite.world.sofa physics=low angle=90
+T prop asset=sprite.world.chair angle=200
+U link to=roof kind=pipe
+V prop asset=sprite.world.bed physics=low angle=180
+W prop asset=sprite.world.wardrobe physics=low angle=180
+X prop asset=sprite.world.television physics=low angle=270
+Y room size=15x5 daylight=0.3
+Z tile asset=tile.world.floor_clinic
+0 spawn enemy=enemy.sprinter state=dormant
+1 link to=roof kind=stairs
+2 container kind=shelf loot=loot.common.bathroom
+3 prop asset=sprite.world.toilet physics=low angle=180
+4 prop asset=sprite.world.papers angle=130
+5 roof_port
+6 tile asset=tile.world.floor_grate
+7 prop asset=sprite.world.air_conditioner physics=low
+8 prop asset=sprite.world.roof_vent physics=low
+9 tile asset=tile.world.roof_tar physics=low
+! prop asset=sprite.world.skylight physics=low
+$ container kind=crate loot=loot.brennock.roof_cache
+& container kind=crate loot=loot.common.night_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaa
+aaa##=###=###=###=##aaa##=###=###=#####aaa
+aaa#cddedfdghgddddi#aaa#jkllllmnmlollp#aaa
+aaa=dddddddddddqddd=aaa=lllllllllrllll=aaa
+aaa#ddddddddddddddg#aaa#llsllllsllllll#aaa
+aaa#ddddddddddddddt#aaa#lllllllllqllll#aaa
+aaa+ddddddddddddddd#aaa+llllllllllllll#aaa
+aaa=ddddudddddduddd=aaa=lllllvllllllwl=aaa
+aaa#dddddddddxddddd#aaa#llllllllllllll#aaa
+aaa#dddddddddddygzd#aaa#llsllllsllllll#aaa
+aaa#####+###########aaa#llllllllllllll#aaa
+aaa=Allplllllllloll=aaa=llllllllllllll=aaa
+aaa#lllllllllllllll#aaa#######+########aaa
+aaa#llsllllsllllsll#aaa#Bddghgdddddddd#aaa
+aaa#lllllllllllllll#aaa#dddddddddddddd#aaa
+aaa=lllllllllllllll+aaa=ddddddCddddddf=aaa
+aaa#rlllCllllllllll#aaa#Ddddddddddwddd#aaa
+aaa#llFllllllllllll#aaa#dddddddddduddd#aaa
+aGa#llllllllllllllH#aaa#dddddddddddddd+aaa
+aaa=lmImlllllllllll=aaa=dddddddddddddd=aJa
+aaa###########+#####aaa#dddddddudddddd#aaa
+aaa#AKdeddddddddddL#aaa#xddddddddddddd#Maa
+aaa#dNddddddddddddd#aaa#gddddddddddddd#aaa
+aaa=ddddddddddddddd=aaa=OddgzddddddddP=aaa
+aaa#ddddddddddddddd#aQa###########+####aaa
+aaa+ddddddddddddudd#aaa#BddKdddghgdddg#aaa
+aaa#ddddddddddddddd#aaa#dRdddddddddddS#aaa
+aaa=fdddudddddddddd=aaa=dddddTdddFdddd=aaa
+aaa#ddddddddddddddd#aaa#dddddddddddddd#Uaa
+aaa#gzddddddgVggWdd#aaa#dddddddddddddd#aaa
+aaa#####+###########aaa#Xddddddddddddd#aaa
+aaa=YZZZZZZZZZZZZZZ=aaa=ddddddddd0dddd=aaa
+aaa#ZZZZZZZZZZZZZZZ#aaa#dddddddddddddd#aaa
+aaa#ZZZZZbZZZZZZZZZ#aaa#dddddddddddddd#aaa
+aaa#ZZZZZZZZZZRZZZZ#aaa#dddddddddddddT#aaa
+aaa#ZZ1ZZZ2ZZZZZZZ3#aaa#dddddddddgWddf#aaa
+aaa##=###=###=###=##aaa##=###=###=#####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaa4aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,55,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,66,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,66,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,_____66__________,,,________________,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_............7.._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_........8......_,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.......9!9...._,,,
+,,,_........$......_,,,_..............6665
+,,,_..............._,,,_..............6665
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_...........&.._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_....9!9......._,,,
+,,,_..............._,,,_.............._,,,
+5666..........7...._,,,_.............._,,,
+5666..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_............8.._,,,_.............._,,,
+,,,_..............._,,,_..........7..._,,,
+,,,_..............._,,,_..9!9..........U,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..............._,,,_.............._,,,
+,,,_..1............_,,,_.............._,,,
+,,,_________________,,,_____66_________,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,66,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,66,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,55,,,,,,,,,,,,

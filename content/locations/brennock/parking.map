@@ -1,0 +1,124 @@
+// Fourth Street Parking. The Roost nests on the open top deck, and the ramp below is full of cars.
+// The deck has light poles that still have power, and cover between them.
+@location location.brennock.parking
+@name brennock.place.parking
+@size 42 42
+@tags landmark roost
+
+@legend
+a tile asset=tile.world.concrete
+b room size=34x34 daylight=0.2
+c tile asset=tile.world.parking
+d tile asset=tile.world.parking physics=low
+e prop asset=sprite.world.pickup physics=low
+f light colour=#cfe0ff radius_m=6 flicker=0.5
+g prop asset=sprite.world.car_sedan physics=low
+h prop asset=sprite.world.car_burnt physics=low
+i prop asset=sprite.world.car_sedan_cream physics=low
+j spawn enemy=enemy.husk state=dormant
+k prop asset=sprite.world.leaves angle=75
+l spawn enemy=enemy.crawler state=dormant
+m prop asset=sprite.world.papers angle=200
+n prop asset=sprite.world.trash_bag angle=290
+o link to=roof kind=pipe
+p link to=roof kind=stairs
+q prop asset=sprite.world.papers angle=130
+r roof_port
+s tile asset=tile.world.floor_grate
+t roost_light circuit=a
+u roost_light circuit=b
+v prop asset=sprite.world.car_sedan physics=low angle=90
+w roost_nest
+x prop asset=sprite.world.den_threads_thin angle=40
+y roost
+z prop asset=sprite.world.van physics=low
+A roost_light circuit=c
+B roost_light circuit=d
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa#=##=##=##=##=##=##=##=##=#++##=####aaa
+aaa=bccccccccccccccccccccccccccccccccc=aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa#cccdddddccdddddccdddddccdddddccccc#aaa
+aaa=cccddeddccddeddccddeddccddeddccccc=aaa
+aaa#cccdddddccdddddccdddddccdddddccccc#aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa=cccccccccccccccccccccccccccccccccc=aaa
+aaa#ccccccccfccccccccccccccccccccccccc#aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa=cccccccccccccccccccccccccccccccccc=aaa
+aaa#cccdddddccdddddccdddddccdddddccccc#aaa
+aaa#cccddgddccddhddccddiddccddeddccccc#aaa
+aaa=cccdddddccdddddccdddddccdddddccccc=aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa=cccccccccccccccjcccccccccccccccccc=aaa
+aka+cccccccccccccccccccccccfcccccccccc+aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa=ccclcccccccccjcccccccccccccccccccc=aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa#cccdddddccdddddccdddddccdddddccccc#aaa
+ama=cccddgddccddhddccddeddccddhddccccc=aaa
+aaa#cccdddddccdddddccdddddccdddddccccc#aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa=cclcjccccccccccccccccccccccccccccc=ana
+aaa#ccccccccfccjcccccccccccccccccccccc#aaa
+aao#cccccccccccccccccccccccccccccccccc#aaa
+aaa=cccccccccccccccccccccccccccccccccc=aaa
+aaa#cccdddddccdddddccccccccccccccccccc#aaa
+aaa#cccddeddccddhddcccccccccccccccccpc#aaa
+aqa=cccdddddccdddddccccccccccccccccccc=aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa#cccccccccccccccccccccccccccccccccc#aaa
+aaa#=##=##++#=##=##=##=##=##=##=##=####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,rr,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,ss,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,ss,,,,,,,,,,,,,,,,,,,,,,
+,,,_______________ss___________________,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cctccccccccccccccccccccccccccccucc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccdddcccccccccc_,,,
+,,,_cccccdddddcccccccccccdddcccccccccc_,,,
+,,,_cccccddhddcccccccccccdvdcccccccccc_,,,
+,,,_cccccdddddcccccccccccdddcccccccccc_,,,
+,,,_cccccccccccccccccccccdddcccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cccccccccwcccccccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_ccccccccccccccccccccccccccccccccccsssr
+,,,_ccccccccccccccccccccccccccccccccccsssr
+rssscccccccccccccccccccccccccwcccccccc_,,,
+rsssccccccccccccccccccccccxccccccccccc_,,,
+,,,_ccccccccccxcccccyccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_ccccddddddcccccccccccccccccccccccc_,,,
+,,,_ccccdddzddccccccxccccccdddddcccccc_,,,
+,,,_ccccddddddcccccccccccccddeddcccccc_,,,
+,,,_cccccccccccccccccccccccdddddcccccc_,,,
+,,o.cccccccccccccccccccccccccccccccccc_,,,
+,,,_ccccccccccccccwccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_ccccccccccccccccccccccccccccccccpc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_ccAccccccccccccccccccccccccccBcccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,_cccccccccccccccccccccccccccccccccc_,,,
+,,,___________________ss_______________,,,
+,,,,,,,,,,,,,,,,,,,,,,ss,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,ss,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,rr,,,,,,,,,,,,,,,,,,

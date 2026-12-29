@@ -1,0 +1,148 @@
+// The covered market on Dock Street. Stalls under an iron roof, half of it rusted through.
+@location location.brennock.market_hall
+@name brennock.place.market_hall
+@size 42 42
+@tags shop food
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.rubble angle=75
+c room size=26x34 daylight=0.45
+d room size=7x16 daylight=0.3
+e tile asset=tile.world.floor_lino
+f tile asset=tile.world.floor_lino physics=low
+g prop asset=sprite.world.counter physics=low
+h spawn enemy=enemy.husk state=dormant
+i prop asset=sprite.world.table_kitchen physics=low
+j light colour=#cfe0ff radius_m=6 flicker=0.4
+k container kind=fridge loot=loot.common.kitchen
+l tile asset=tile.world.concrete physics=low
+m prop asset=sprite.world.gondola_empty physics=low
+n prop asset=sprite.world.gondola physics=low
+o prop asset=sprite.world.sink physics=low angle=90
+p container kind=crate loot=loot.common.shop
+q container kind=crate loot=loot.common.kitchen
+r prop asset=sprite.world.leaves angle=130
+s spawn enemy=enemy.sprinter state=dormant
+t prop asset=sprite.world.papers angle=75
+u prop asset=sprite.world.papers
+v prop asset=sprite.world.trash_bag angle=290
+w prop asset=sprite.world.papers angle=20
+x prop asset=sprite.world.papers angle=130
+y container kind=shelf loot=loot.common.kitchen
+z prop asset=sprite.world.lamp_post physics=low
+A link to=roof kind=pipe
+B light colour=#ffd9a0 radius_m=6
+C prop asset=sprite.world.puddle angle=290
+D room size=7x17 daylight=0.3
+F prop asset=sprite.world.pallet_boxes physics=low
+G prop asset=sprite.world.lamp_post physics=low angle=180
+H prop asset=sprite.world.trash_bag angle=20
+I prop asset=sprite.world.pallet physics=low angle=270
+J prop asset=sprite.world.oil_stain angle=200
+K prop asset=sprite.world.rubble
+L prop asset=sprite.world.puddle angle=20
+M container kind=crate loot=loot.common.hardware
+N container kind=shelf loot=loot.common.workshop
+O prop asset=sprite.world.drain angle=130
+P spawn enemy=enemy.bloater state=dormant
+Q link to=roof kind=stairs
+R prop asset=sprite.world.pallet_boxes physics=low angle=270
+S prop asset=sprite.world.rubble angle=200
+T roof_port
+U tile asset=tile.world.floor_grate
+V prop asset=sprite.world.roof_vent physics=low
+W weak_roof size=6x4
+X prop asset=sprite.world.air_conditioner physics=low
+Y weak_roof size=6x5
+Z tile asset=tile.world.roof_tar physics=low
+0 prop asset=sprite.world.skylight physics=low
+1 container kind=crate loot=loot.brennock.roof_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aba##=#####=##+##=#####=#####=#####=###aaa
+aaa#caaaaaaaaaaaaaaaaaaaaaaaaa#deeefgf#aaa
+aaa=aaaaaaaaaaaaaaaaaaaaaaaaaa#eeeeeee=aaa
+aaa#aaaaaaaaaaaahaaaaaaaaahaaa#eeieeje#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#eeeeeek#aaa
+aaa#aalmlaaalnlaaalnlaaalglaaa#eeeeeee#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#eeeeeee#aaa
+aaa#aaaaaaaaaaaaaaahaaaaaaaaaa#eeeeeee+aaa
+aaa=aaaaaaaaaaaaaaaaaaaaaaaaaa#eeieeeo=aaa
+aaa#aaaaapaahaajaaaaaaaaaaaqaa+eeeeeee#aaa
+aaa#araaaaaaaaaaaaaaaaaaaaaaaa#eeeeeee#aaa
+aaa+aaaaaaaaaaaaaaaaaahaaaaaaa#eeeeeee#aaa
+aaa#aalmlaaalglaaalglaaslnlaaa#eeeeeet#uaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#eeieeee#aaa
+aaa=aaaaaaaaaaaaavaaasaaaaawaa#eeeeeee=aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#eeexeee#aaa
+aaa#aaaaaaaaaaaqaaaaaaaaaaaaaa#yeeeeee#aaa
+azA#aaaaaaaaaaaaaaaaaBaaaaaaaa####+####aaa
+aaa#aaaaaaaaaaaaaaaaaaaaCaaaaa#DFaaaaa#aGa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#aaataaa#aaa
+aaa=aalglaaalmlaaalglaaalnlaaa#aaFaaaa=aaa
+aaa#aaaaaaaaaaaaaaaaaaaahaaaaa#aaaaaaa#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaHaaaaa#Iaaaaaa#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#aaaaaaa#aaa
+aJa#aahaaqaaaaaaaaaaapaaaaaaaa#aaFKaaa#aaa
+aaa+aaaaaaaaaaaaaaaaaaaaaaaaaa#aaaaaaa#aaa
+aaa=aaaaaaaaaaaaaaaaaaaLaaaaaa#aaaaaaa=aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa+aaaaaaa#aaa
+aaa#aalmlaaalglaaalmlaaalglaaa#MaFaaaa#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#Naaaaaa#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#aaaaaaa#aaa
+aaa#aaaaaaOaaaaaaaaaaaaaaaaaaa#aaPaaaa#aaa
+aaa=aaaaaaaaaaaaaaaaaaaaaaaaaa#aaFaaaa=aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaQa#aaaaaaa#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaaaaaa#Raaaaaa#aaa
+aaa##=#####=++###=#####=#####=#####=###aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaSaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,UU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,UU,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,_______UU___________________________,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.......V.........................._,,,
+,,,_................W................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+TUUU.................................._,,,
+TUUU.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_....V............................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,A..................................._,,,
+,,,_.................................._,,,
+,,,_..X..X............................_,,,
+,,,_.................................._,,,
+,,,_....Y............................._,,,
+,,,_.................................._,,,
+,,,_.........................V........_,,,
+,,,_.................................._,,,
+,,,_.............V...............X...._,,,
+,,,_.................................._,,,
+,,,_..Z0Z.............................UUUT
+,,,_..................................UUUT
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_............1....................._,,,
+,,,_........................Q........._,,,
+,,,_.................................._,,,
+,,,___________UU_______________________,,,
+,,,,,,,,,,,,,,UU,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,UU,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,TT,,,,,,,,,,,,,,,,,,,,,,,,,,

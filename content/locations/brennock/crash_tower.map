@@ -1,0 +1,159 @@
+// Meridian Tower. An Authority helicopter came down on its roof, and its recorder is still there.
+// The burnt side of the roof does not hold.
+@location location.brennock.crash_tower
+@name brennock.place.crash_tower
+@size 42 42
+@tags landmark crash
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.oil_stain angle=130
+c room size=16x10 daylight=0.3
+d tile asset=tile.world.floor_carpet
+e tile asset=tile.world.floor_carpet physics=low
+f prop asset=sprite.world.filing_cabinets physics=low
+g container kind=crate loot=loot.common.electronics
+h container kind=locker loot=loot.common.office
+i room size=17x10 daylight=0.3
+j prop asset=sprite.world.papers angle=290
+k prop asset=sprite.world.vending_machine physics=low
+l spawn enemy=enemy.husk state=dormant
+m light colour=#cfe0ff radius_m=6 flicker=0.4
+n prop asset=sprite.world.oil_stain angle=20
+o prop asset=sprite.world.desk physics=low
+p prop asset=sprite.world.papers angle=200
+q prop asset=sprite.world.papers angle=130
+r prop asset=sprite.world.office_chair angle=75
+s link to=roof kind=pipe
+t prop asset=sprite.world.filing_cabinets physics=low angle=270
+u prop asset=sprite.world.papers
+v prop asset=sprite.world.vending_machine physics=low angle=180
+w container kind=shelf loot=loot.common.office
+x prop asset=sprite.world.filing_cabinets physics=low angle=180
+y room size=10x11 daylight=0.3
+z room size=11x11 daylight=0.3
+A prop asset=sprite.world.armchair physics=low
+B spawn enemy=enemy.sprinter state=dormant
+C prop asset=sprite.world.table physics=low
+D container kind=shelf loot=loot.common.kitchen
+F prop asset=sprite.world.lamp_post physics=low
+G spawn enemy=enemy.crawler state=dormant
+H prop asset=sprite.world.lamp_post physics=low angle=180
+I prop asset=sprite.world.papers angle=20
+J prop asset=sprite.world.bookcase physics=low angle=270
+K prop asset=sprite.world.sofa physics=low angle=90
+L prop asset=sprite.world.vending_machine physics=low angle=90
+M room size=20x11 daylight=0.3
+N room size=13x11 daylight=0.3
+O tile asset=tile.world.floor_lino
+P container kind=shelf loot=loot.common.shop
+Q tile asset=tile.world.floor_lino physics=low
+R prop asset=sprite.world.gondola physics=low
+S prop asset=sprite.world.leaves angle=20
+T prop asset=sprite.world.checkout physics=low angle=270
+U link to=roof kind=stairs
+V prop asset=sprite.world.papers angle=75
+W container kind=fridge loot=loot.common.shop
+X prop asset=sprite.world.shopping_cart angle=200
+Y roof_port
+Z tile asset=tile.world.floor_grate
+0 weak_roof size=5x5
+1 prop asset=sprite.world.rubble angle=40
+2 tile asset=tile.world.roof_tar physics=low
+3 prop asset=sprite.brennock.helicopter physics=low angle=20
+4 marker id=brennock.crash.recorder use=main.use.recorder hold=3
+5 light colour=#ff5a46 radius_m=6 flicker=0.5
+6 container kind=crate loot=loot.brennock.crash
+7 prop asset=sprite.world.body_bag angle=30
+8 prop asset=sprite.world.air_conditioner physics=low
+9 prop asset=sprite.world.roof_vent physics=low
+! weak_roof size=6x4
+$ prop asset=sprite.world.skylight physics=low
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaa
+aaa##=###=###=###=###=###=###=###=#####aaa
+aaa#cdddefedddddgdhd#iddjkddefeddddddd#aaa
+aaa=ddldddddddddmddd#ddddddddddddddddh=aaa
+naa#ddeoddeoddeodddd#ddeoddeoddeoddddd#aaa
+aaa#dddddddddddddddd#ddddddddddddddddd#aaa
+aaa#dddddddddddddddd+dddpddddddddddddd#aaa
+aaa=ddeoddeoddeodddd#ddeoddeoddeoddddd=aaa
+aaa#dddlddddddqddddd#ddddddddddddddddd#aaa
+aaa#eddddldddddddddd#dddddddddrddddddd#aaa
+aas#tddddddddddddddd#ddddddddddddddddd#aaa
+aaa=edduddddddvddddw#ddddgddwddddddexe=aaa
+aaa######+#####################+#######aaa
+aaa#ydddddwddd#zdddddAAddd#zddddddwhdd#aaa
+aaa#dddddddddd#ddmdddduddd#ddBdddddddd#aaa
+aaa=ddeodddddd#ddeCddddddd#ddeoqddeodd=aaa
+aaa#dddddddddd#ddddddddddd+ddddddddddd#aaa
+aaa#dddddddddd#ddddddpdddD#edddddddddd#aaa
+aFa#dddddddddd+dddddGddddd#tdddddddddd+aaa
+aaa=ddeodddddd#ddeCddddddd#edeodddeodd=aHa
+aaa#dddddddddd#ddddddddddd#edddddddddd#aaa
+aaa#eIdddddddd#dddddddddde#Jdddddddddd#aaa
+aaa#Jddddddddd#ddddddddddK#edddddddddd#aaa
+aaa=edddddexeh#ddddddddddL#ddddddddddd=aaa
+aaa#################+##################aaa
+aaa#MkddddddddddddgddddI#NOOOOOOOOOPPO#aaa
+aaa#dddddddddddddlddqddd#OOOOOOOOOOOOO#aaa
+aaa=ddeoddeoldeoddeodddd#QOQRQOOOQRQOO=aaS
+aaa#Iddddddddddddddddddd#TOOOOOOOOOOUO#aaa
+aaS#dddddddddddddddddddd#QOOOOOOOOOOOO#aaa
+aaa#ddeoddeoddeoddeodddd+OOQRQOuOQRQOO#aaS
+aaa=edddddVddddddddddddd#OOOOOOOOOOOOO=aaa
+aaa#tddddddddddddddddddd#OOOOOOOOmOOOW#aaa
+aaa#edeoddeoddeodleodddd#XOQRQOOOQRQOO#aaa
+aaa#dddddddddddddddddddd#OOOOOOOOOOOOO#aaa
+aaa#dddhdddexedddddddddw#OOOOOOOOOOOOO#aaa
+aaa##=###=+##=###=###=###=###=#+#=#####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ZZ,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ZZ,,,,,,,,,,
+,,,___________________________ZZ_______,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+YZZZ......................0..........._,,,
+YZZZ.................................._,,,
+,,,_.................................._,,,
+,,,_...............1.................._,,,
+,,s.......1..........................._,,,
+,,,_....................1............._,,,
+,,,_........222222222................._,,,
+,,,_........222222222................._,,,
+,,,_........222232222..4.............._,,,
+,,,_........222222222................._,,,
+,,,_........222222222...5............._,,,
+,,,_.................................._,,,
+,,,_.......6..........1..............._,,,
+,,,_...............7.................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_..................................ZZZY
+,,,_.....................8..9.........ZZZY
+,,,_....!............................._,,,
+,,,_.................................._,,,
+,,,_................................U._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................2$2.............._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,___________________________ZZ_______,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ZZ,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ZZ,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,

@@ -1,0 +1,140 @@
+// The Orpheum. Rows of seats in the dark, something heavy on the stage, and a fly tower to climb past.
+@location location.brennock.theatre
+@name brennock.place.theatre
+@size 42 42
+@tags culture
+
+@legend
+a tile asset=tile.world.concrete
+b room size=28x8 daylight=0.15
+c prop asset=sprite.world.pallet_boxes physics=low
+d prop asset=sprite.world.pallet physics=low
+e prop asset=sprite.world.drain angle=130
+f prop asset=sprite.world.papers angle=75
+g prop asset=sprite.world.papers
+h prop asset=sprite.world.papers angle=20
+i prop asset=sprite.world.papers angle=200
+j spawn enemy=enemy.brute state=dormant
+k link to=roof kind=pipe
+l prop asset=sprite.world.leaves angle=75
+m container kind=crate loot=loot.common.hardware
+n container kind=shelf loot=loot.common.workshop
+o prop asset=sprite.world.pallet_boxes physics=low angle=180
+p prop asset=sprite.world.papers angle=290
+q room size=28x17 daylight=0.05
+r tile asset=tile.world.floor_carpet
+s tile asset=tile.world.floor_carpet physics=low
+t prop asset=sprite.world.bench physics=low
+u spawn enemy=enemy.husk state=dormant
+v prop asset=sprite.world.lamp_post physics=low
+w light colour=#cfe0ff radius_m=6 flicker=0.4
+x prop asset=sprite.world.oil_stain
+y prop asset=sprite.world.trash_bag
+z prop asset=sprite.world.lamp_post physics=low angle=180
+A spawn enemy=enemy.lurker state=dormant
+B prop asset=sprite.world.leaves angle=290
+C room size=28x7 daylight=0.3
+D prop asset=sprite.world.vending_machine physics=low
+F container kind=shelf loot=loot.common.kitchen
+G prop asset=sprite.world.chair angle=75
+H light colour=#ffd9a0 radius_m=6
+I prop asset=sprite.world.sofa physics=low angle=270
+J prop asset=sprite.world.table physics=low
+K prop asset=sprite.world.papers angle=130
+L link to=roof kind=stairs
+M prop asset=sprite.world.armchair physics=low angle=180
+N roof_port
+O tile asset=tile.world.floor_grate
+P tile asset=tile.world.concrete physics=solid
+Q tile asset=tile.world.roof_tar physics=low
+R prop asset=sprite.world.skylight physics=low
+S prop asset=sprite.world.air_conditioner physics=low
+T container kind=crate loot=loot.brennock.roof_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaa##=#####=#####=#####=#####=###aaaaaa
+aaaaaa#bcaaaaaaaaaaaaaaaaaaaadaaaaa#eaaaaa
+aaaaaa=aaaaaaaaaaaaaaaaaaaaaaaaaaaa=aaaaaa
+aaaaaa#aacaaaacaaaacaaaacfaaacaaaaa#aaaaaa
+aaaaaa#aaaaaaaaaaaaaaaaaaaaaagaaaaa#aaaaaa
+aaaaaa+ahaaaaaaaaaaaaaaaaaaaaaaaiaa#aaaaaa
+aaaaaa#aaaaaaaaaaaaajaaaaaaaaaaaaaa#aaaaaa
+aaaaaa#aaaaaaaaaaaaaaaaaaaaaaaaaaaa#klaaaa
+aaaaaa=maaaaaaaanoaaaaaaaaaaaaaaaaa=aaaaaa
+aaaaaa######+#################+#####aaapaa
+aaaaaa#qrrrrrrrrrrrrrrrrrrrrrrrrrrr#aaaaaa
+aaaaaa#rrrrrrrrrrrrrrrrrrrrrrrrrrrr#aaaaaa
+aaaaaa#rrstsrstsrstsrrrstsrstsrstsr#aaaaaa
+aaaaaa#rrrrrrrrrrrrrrrrrrrrrrrrrrrr#aaaaaa
+aaaaaa=rrurrrrrrrrurrrrrrrrrrrrrrrr=aaaaaa
+aaaaaa#rrstsrstsrstsrrrstsrstsrstsr#aaaaaa
+aaaaaa#rrrrrrrrrrrrrrrrrrrrrrrrrrrr#aaaaaa
+avaaaa#rrrrrrrrrrrrrwrrrrrrrrrrrrrr+aaaxaa
+aayaaa#rrstsrstsrstsrurstsrstsrstsr#aaaaza
+aaaaaa#rrrurrrrrrrrrrrrrrrrrrrrrrrr#aaaaaa
+aaaaaa=rrrrrrrrrrrrrrrrrrrrrrrrrrrr=aaaaaa
+aaaaaa#rrstsrstsrstsArrstsrstsrstsr#aaaaaa
+aaaaaa#rrrrrrurrrrrrrrrrrrrrrrrrrrr#aaaaaa
+aaaaaa#rrrrrrrrrrrrrrrrrrrrrrrrrrrr#aaaaaa
+aaaaaa#rrstsrstsrstsrrrstsrstsrstsr#aaaaaa
+Baaaaa#rrrrrrrrrrrrrrrrrrrrrrrrrrrr#aaaaaa
+aaaaaa=rrrrrrrrrrrrrrrrrrrrrrrrrrrr=aaaaaa
+aaaaaa##############+###############aaaaaa
+aaaaaa#CrrrrrDrrrFrrrrrrrrrrrrrrrrr#aaaaaa
+aaaaaa#srrrrrrrrGrrrrrrrHrrrrrrrrrr#aaaaaa
+aaaaaa#IrsJrrrrsJrrrrsJrrrrsJrrrrrr#aaaaaa
+aaaaaa#rrrrrrrrrrrrrrrrrKrrrrrrrrrr#aaaaaa
+aaaaaa=rrrrrrrrrrrrrrrrrrrrrrrrrrrr=aaaaaa
+aaaaaa#rrrrrrrrrrrrrrrrrrrrrrrrrrLr#aaaaaa
+aaaaaa#rrMrrrrrrrrrrrrrrrrrrrrrrrrM#aaaaaa
+aaaaaa##=#####=#####+#####=#####=###aaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,NN,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,OO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,OO,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,__OO__________________________,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_.....PPPPPPPPPPPPPPPPPP....._,,,,,,
+,,,,,,_.....PPPPPPPPPPPPPPPPPP....._,,,,,,
+,,,,,,_.....PPPPPPPPPPPPPPPPPP....._,,,,,,
+,,,,,,_.....PPPPPPPPPPPPPPPPPP....._,,,,,,
+,,,,,,_.....PPPPPPPPPPPPPPPPPP......k,,,,,
+,,,,,,_.....PPPPPPPPPPPPPPPPPP....._,,,,,,
+,,,,,,_.....PPPPPPPPPPPPPPPPPP....._,,,,,,
+,,,,,,_.....PPPPPPPPPPPPPPPPPP....._,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_...............QRQ..........OOOOOON
+,,,,,,_............................OOOOOON
+NOOOOOO............................_,,,,,,
+NOOOOOO............................_,,,,,,
+,,,,,,_....S......................._,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_........................S..._,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_...T........................_,,,,,,
+,,,,,,_.......S...................._,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_....................S......._,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,_..........................L._,,,,,,
+,,,,,,_............................_,,,,,,
+,,,,,,______OO______________________,,,,,,
+,,,,,,,,,,,,OO,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,OO,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,NN,,,,,,,,,,,,,,,,,,,,,,,,,,,,

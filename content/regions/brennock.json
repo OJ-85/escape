@@ -1,0 +1,389 @@
+{
+  "id": "region.brennock",
+  "name_key": "brennock.region",
+  "origin_m": [
+    600,
+    0
+  ],
+  "blocks": [
+    6,
+    5
+  ],
+  "block_cells": 42,
+  "road_cells": 9,
+  "start": "location.brennock.bridgehead",
+  "landmarks": [
+    {
+      "location": "location.brennock.bus_terminal",
+      "zone": "centre",
+      "apart": [
+        {
+          "from": "location.brennock.bridgehead",
+          "blocks": 2
+        }
+      ]
+    },
+    {
+      "location": "location.brennock.hospital",
+      "apart": [
+        {
+          "from": "location.brennock.bus_terminal",
+          "blocks": 2
+        }
+      ]
+    },
+    {
+      "location": "location.brennock.tv_mast",
+      "zone": "east"
+    },
+    {
+      "location": "location.brennock.crash_tower",
+      "apart": [
+        {
+          "from": "location.brennock.bridgehead",
+          "blocks": 2
+        }
+      ]
+    },
+    {
+      "location": "location.brennock.parking",
+      "apart": [
+        {
+          "from": "location.brennock.bus_terminal",
+          "blocks": 2
+        },
+        {
+          "from": "location.brennock.bridgehead",
+          "blocks": 3
+        }
+      ]
+    },
+    {
+      "location": "location.brennock.hotel",
+      "apart": [
+        {
+          "from": "location.brennock.cannery_loft",
+          "blocks": 2
+        }
+      ]
+    },
+    {
+      "location": "location.brennock.subway",
+      "apart": [
+        {
+          "from": "location.brennock.bridgehead",
+          "blocks": 2
+        }
+      ]
+    },
+    {
+      "location": "location.brennock.cannery_loft",
+      "near": [
+        {
+          "from": "location.brennock.bridgehead",
+          "blocks": 3
+        }
+      ]
+    },
+    {
+      "location": "location.brennock.print_works",
+      "zone": "east"
+    }
+  ],
+  "sites": {
+    "pool": [
+      "location.brennock.tenement_ash",
+      "location.brennock.tenement_elm",
+      "location.brennock.brownstones",
+      "location.brennock.office_block",
+      "location.brennock.bank",
+      "location.brennock.department_store",
+      "location.brennock.theatre",
+      "location.brennock.library",
+      "location.brennock.precinct",
+      "location.brennock.market_hall",
+      "location.brennock.boxing_gym",
+      "location.brennock.arcade_row",
+      "location.brennock.city_hall",
+      "location.brennock.garnet_square"
+    ],
+    "min": 13,
+    "max": 14
+  },
+  "crossings": [
+    {
+      "id": "crossing.millrace_brennock",
+      "to": "region.millrace",
+      "side": "west",
+      "location": "location.brennock.bridgehead",
+      "closed_key": "millrace.crossing.closed"
+    },
+    {
+      "id": "crossing.brennock_stacks",
+      "to": "region.stacks",
+      "side": "east",
+      "location": "location.brennock.freight_tunnel",
+      "closed_key": "brennock.crossing.tunnel"
+    }
+  ],
+  "ground": {
+    "road": "tile.world.asphalt",
+    "verge": "tile.world.concrete",
+    "path": "tile.world.gravel",
+    "border": "tile.world.wall_block"
+  },
+  "roads": {
+    "verge_cells": 1,
+    "closed_share": 0.0,
+    "line": {
+      "asset": "sprite.world.road_line",
+      "every_cells": 4
+    },
+    "lamps": {
+      "asset": "sprite.world.lamp_post",
+      "every_cells": 21,
+      "lit_share": 0.25,
+      "colour": "#ffb366",
+      "radius_m": 7
+    },
+    "clutter": [
+      {
+        "asset": "sprite.world.car_sedan",
+        "per_hectare": 7,
+        "size": [
+          5,
+          3
+        ],
+        "physics": "low",
+        "turn": "along"
+      },
+      {
+        "asset": "sprite.world.car_sedan_cream",
+        "per_hectare": 5,
+        "size": [
+          5,
+          3
+        ],
+        "physics": "low",
+        "turn": "along"
+      },
+      {
+        "asset": "sprite.world.car_burnt",
+        "per_hectare": 9,
+        "size": [
+          5,
+          3
+        ],
+        "physics": "low",
+        "turn": "square"
+      },
+      {
+        "asset": "sprite.world.van",
+        "per_hectare": 4,
+        "size": [
+          6,
+          3
+        ],
+        "physics": "low",
+        "turn": "along"
+      },
+      {
+        "asset": "sprite.world.pickup",
+        "per_hectare": 5,
+        "size": [
+          5,
+          3
+        ],
+        "physics": "low",
+        "turn": "along"
+      },
+      {
+        "asset": "sprite.world.barrier",
+        "per_hectare": 5,
+        "size": [
+          3,
+          1
+        ],
+        "physics": "low",
+        "turn": "square"
+      },
+      {
+        "asset": "sprite.world.traffic_cone",
+        "per_hectare": 7,
+        "turn": "any"
+      },
+      {
+        "asset": "sprite.world.skid",
+        "per_hectare": 9,
+        "turn": "any"
+      },
+      {
+        "asset": "sprite.world.rubble",
+        "per_hectare": 8,
+        "turn": "any"
+      },
+      {
+        "asset": "sprite.world.puddle",
+        "per_hectare": 12,
+        "turn": "any"
+      },
+      {
+        "asset": "sprite.world.papers",
+        "per_hectare": 22,
+        "turn": "any"
+      },
+      {
+        "asset": "sprite.world.oil_stain",
+        "per_hectare": 14,
+        "turn": "any"
+      },
+      {
+        "asset": "sprite.world.manhole",
+        "per_hectare": 8
+      }
+    ]
+  },
+  "yards": [
+    {
+      "weight": 3,
+      "tile": "tile.world.parking",
+      "clutter": [
+        {
+          "asset": "sprite.world.car_sedan",
+          "per_hectare": 40,
+          "size": [
+            5,
+            3
+          ],
+          "physics": "low",
+          "turn": "square"
+        },
+        {
+          "asset": "sprite.world.car_burnt",
+          "per_hectare": 40,
+          "size": [
+            5,
+            3
+          ],
+          "physics": "low",
+          "turn": "square"
+        },
+        {
+          "asset": "sprite.world.van",
+          "per_hectare": 15,
+          "size": [
+            6,
+            3
+          ],
+          "physics": "low",
+          "turn": "square"
+        },
+        {
+          "asset": "sprite.world.oil_stain",
+          "per_hectare": 60,
+          "turn": "any"
+        },
+        {
+          "asset": "sprite.world.papers",
+          "per_hectare": 40,
+          "turn": "any"
+        },
+        {
+          "asset": "sprite.world.trash_bag",
+          "per_hectare": 30,
+          "turn": "any"
+        }
+      ],
+      "fence": {
+        "asset": "sprite.world.fence_chain",
+        "length_cells": 4,
+        "share": 0.7
+      }
+    },
+    {
+      "weight": 2,
+      "tile": "tile.world.gravel",
+      "clutter": [
+        {
+          "asset": "sprite.world.rubble",
+          "per_hectare": 110,
+          "turn": "any"
+        },
+        {
+          "asset": "sprite.world.dumpster",
+          "per_hectare": 25,
+          "size": [
+            3,
+            1
+          ],
+          "physics": "low",
+          "turn": "square"
+        },
+        {
+          "asset": "sprite.world.pallet_boxes",
+          "per_hectare": 25,
+          "physics": "low",
+          "turn": "square"
+        },
+        {
+          "asset": "sprite.world.barrel",
+          "per_hectare": 30,
+          "physics": "low"
+        },
+        {
+          "asset": "sprite.world.bush",
+          "per_hectare": 40,
+          "physics": "veil",
+          "turn": "any"
+        },
+        {
+          "asset": "sprite.world.car_burnt",
+          "per_hectare": 18,
+          "size": [
+            5,
+            3
+          ],
+          "physics": "low",
+          "turn": "square"
+        }
+      ],
+      "fence": {
+        "asset": "sprite.world.fence_chain",
+        "length_cells": 4,
+        "share": 0.6
+      }
+    }
+  ],
+  "population": {
+    "types": [
+      {
+        "enemy": "enemy.husk",
+        "count": 85
+      },
+      {
+        "enemy": "enemy.sprinter",
+        "count": 22
+      },
+      {
+        "enemy": "enemy.shrieker",
+        "count": 4
+      },
+      {
+        "enemy": "enemy.bloater",
+        "count": 4
+      },
+      {
+        "enemy": "enemy.spitter",
+        "count": 4
+      }
+    ],
+    "den_pull": 4
+  },
+  "roofways": {
+    "tile": "tile.world.floor_grate",
+    "spare_share": 0.45,
+    "cables_share": 0.3,
+    "broken_share": 0.3,
+    "broken_cells": 3
+  }
+}
