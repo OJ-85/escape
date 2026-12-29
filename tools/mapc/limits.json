@@ -1,0 +1,14 @@
+{
+  "max_side_cells": 128,
+  "min_exits": 1,
+  "max_per_location": {
+    "container": 60,
+    "spawn": 60,
+    "light": 40,
+    "door": 60,
+    "hideout": 1,
+    "den": 1
+  },
+  "max_lights_per_screen": 12,
+  "screen_cells": [30, 17]
+}

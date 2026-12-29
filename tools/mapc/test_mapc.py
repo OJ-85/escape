@@ -1,0 +1,157 @@
+"""Tests of the map compiler. Run by tools/mapc/check.sh."""
+
+import random
+import unittest
+from pathlib import Path
+
+import geometry
+from blueprint import parse
+from emit import emit
+from mapc import build
+from validate import Known, validate
+
+ROOT = Path(__file__).resolve().parents[2]
+HEAD = "@location location.test.house\n@name world.sandbox.corner_shop\n"
+HOUSE = ["#####", "#...#", "##+##", ".....", "E...."]
+
+
+class FakeKnown:
+    text_keys = {"world.sandbox.corner_shop"}
+
+    def ids(self, kind: str) -> set[str]:
+        return {"enemy.husk"} if kind == "enemies" else set()
+
+
+def read(street: list[str], legend: str = "", **levels: list[str]):
+    text = HEAD + f"@size {len(street[0])} {len(street)}\n@legend\n{legend}\n"
+    for name, rows in {"street": street, **levels}.items():
+        text += f"@level {name}\n" + "\n".join(rows) + "\n"
+    blueprint = parse(text, Path("test/house.map"))
+    if not blueprint.failed:
+        validate(blueprint, FakeKnown())
+    return blueprint
+
+
+def errors(*args, **levels) -> str:
+    return "\n".join(p.text for p in read(*args, **levels).problems if p.is_error)
+
+
+class ParserTest(unittest.TestCase):
+    def test_the_example_in_the_contract_compiles(self) -> None:
+        page = (ROOT / "docs/contracts/map_blueprints.md").read_text(encoding="utf-8")
+        text = page.split("```text\n")[1].split("```")[0]
+        blueprint = parse(text, Path("millrace/gas_station.map"))
+        self.assertEqual([p.text for p in blueprint.problems], [])
+        known = FakeKnown()
+        known.text_keys = {"millrace.gas_station.name"}
+        validate(blueprint, known)
+        self.assertEqual([p.text for p in blueprint.problems if p.is_error], [])
+
+    def test_a_good_map_has_no_errors(self) -> None:
+        self.assertEqual(errors(HOUSE), "")
+
+    def test_mistakes_in_the_grid_are_found(self) -> None:
+        self.assertIn("4 cells, not 5", errors(HOUSE[:3] + ["....", "E...."]))
+        self.assertIn("unknown character 'Q'", errors(HOUSE[:3] + ["..Q..", "E...."]))
+
+    def test_mistakes_in_the_legend_are_found(self) -> None:
+        for legend, expected in {
+            "# marker id=a": "cannot be changed",
+            "S spawn state=idle": "either enemy or npc",
+            "C container kind=shelf": "loot is missing",
+            "L light radius_m=big": "must be a number",
+            "L light brightness=2": "unknown key brightness",
+            "T tile asset=tile.a physics=hard": "physics is one of",
+            "S spawn enemy=enemy.nobody": "enemy.nobody is not in content/enemies",
+        }.items():
+            with self.subTest(legend):
+                self.assertIn(expected, errors(HOUSE, legend))
+
+    def test_unknown_types_do_not_break_the_compiler(self) -> None:
+        self.assertEqual(errors(HOUSE[:3] + ["..Z..", "E...."], "Z shrine mood=grim"), "")
+
+
+class ValidatorTest(unittest.TestCase):
+    def test_a_map_needs_an_exit(self) -> None:
+        self.assertIn("no exit", errors(HOUSE[:4] + ["....."]))
+
+    def test_a_marker_behind_walls_is_reported(self) -> None:
+        sealed = ["#####", "#.M.#", "#####", ".....", "E...."]
+        self.assertIn("marker cannot be reached", errors(sealed, "M marker id=a"))
+
+    def test_a_door_needs_a_wall_to_sit_in(self) -> None:
+        self.assertIn("a door needs walls", errors(HOUSE[:3] + ["..+..", "E...."]))
+
+    def test_links_must_lead_back(self) -> None:
+        legend = "A link to=roof kind=ladder\nB link to=street kind=ladder"
+        street = ["#####", "#.A.#", "##+##", ".....", "E...."]
+        roof = ["_____", "_.B._", "_____", ",,,,,", ",,,,,"]
+        self.assertEqual(errors(street, legend, roof=roof), "")
+        roof[1] = "_B.._"
+        self.assertIn("no link back", errors(street, legend, roof=roof))
+
+    def test_one_character_can_be_both_ends_of_a_link(self) -> None:
+        legend = "A link to=roof kind=ladder"
+        street = ["#####", "#.A.#", "##+##", ".....", "E...."]
+        roof = ["_____", "_.A._", "_____", ",,,,,", ",,,,,"]
+        self.assertEqual(errors(street, legend, roof=roof), "")
+        scene = emit(read(street, legend, roof=roof))
+        self.assertIn('"to": "roof"', scene)
+        self.assertIn('"to": "street"', scene)
+
+    def test_other_levels_must_be_closed(self) -> None:
+        roof = ["_____", "_...,", "_____", ",,,,,", ",,,,,"]
+        self.assertEqual(errors(HOUSE, roof=roof), "")
+        roof[1] = "_...."
+        self.assertIn("open at the edge", errors(HOUSE, roof=roof))
+        below = ["#####", "#..,#", "#####", ",,,,,", ",,,,,"]
+        self.assertIn("a wall is missing", errors(HOUSE, below=below))
+
+    def test_too_many_lights_on_one_screen(self) -> None:
+        street = ["L" * 13, "E" + "." * 12]
+        self.assertIn("13 lights on one screen", errors(street, "L light radius_m=5"))
+
+
+class GeometryTest(unittest.TestCase):
+    def test_rectangles_cover_every_cell_once(self) -> None:
+        source = random.Random(4)
+        cells = {(x, y) for x in range(20) for y in range(20) if source.random() < 0.6}
+        covered = [
+            (cx, cy)
+            for x, y, w, h in geometry.merge(cells)
+            for cx in range(x, x + w)
+            for cy in range(y, y + h)
+        ]
+        self.assertEqual(len(covered), len(set(covered)))
+        self.assertEqual(set(covered), cells)
+
+    def test_walkable_area_keeps_its_distance_from_walls(self) -> None:
+        rects = geometry.shrink(3, 3, 12, lambda x, y: (x, y) != (1, 1), lambda x, y: 0)[0]
+        for x, y, w, h in rects:
+            is_clear = x >= 64 + 12 or x + w <= 32 - 12 or y >= 64 + 12 or y + h <= 32 - 12
+            self.assertTrue(is_clear, (x, y, w, h))
+        self.assertEqual(sum(w * h for _, _, w, h in rects), 96 * 96 - 56 * 56)
+
+    def test_neighbours_share_whole_edges(self) -> None:
+        rects = [(0, 0, 100, 50), (0, 50, 40, 50), (40, 50, 60, 50)]
+        corners = geometry.outline(rects)
+        self.assertIn((40, 50), corners(rects[0]))
+
+
+class EmitTest(unittest.TestCase):
+    def test_output_is_stable_and_names_every_thing(self) -> None:
+        blueprint = read(HOUSE)
+        scene = emit(blueprint)
+        self.assertEqual(scene, emit(read(HOUSE)))
+        self.assertIn('{"type": &"door", "cell": Vector2i(2, 2), "props": {"axis": "x"}', scene)
+        self.assertIn('{"type": &"exit", "cell": Vector2i(0, 4)', scene)
+
+    def test_all_shipped_maps_are_valid(self) -> None:
+        known = Known(ROOT)
+        for path in sorted((ROOT / "content/locations").rglob("*.map")):
+            with self.subTest(path.name):
+                self.assertFalse(build(path, known)[0].failed)
+
+
+if __name__ == "__main__":
+    unittest.main()
