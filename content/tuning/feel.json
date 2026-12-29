@@ -1,0 +1,11 @@
+{
+  "shake": {"light": 0.5, "heavy": 0.9, "seconds_scale": 1.0},
+  "hurt": {"minimum": 3, "light": 0.4, "heavy": 0.9, "seconds": 0.22},
+  "died": {"light": 0.6, "heavy": 1.0, "seconds": 0.7},
+  "moves": {
+    "vault": {"light": 0.2, "heavy": 0.0, "seconds": 0.08},
+    "climb": {"light": 0.25, "heavy": 0.0, "seconds": 0.1},
+    "jump": {"light": 0.2, "heavy": 0.3, "seconds": 0.1},
+    "drop": {"light": 0.3, "heavy": 0.6, "seconds": 0.16}
+  }
+}

@@ -12,6 +12,8 @@ var host: MapThing = null
 var hideout_id: StringName = &""
 var is_built: bool = false
 
+## The building it belongs to.
+var _area: HideoutArea = null
 var _tuning: TuningTable = Content.tuning(&"hideout")
 
 @onready var _shape: CollisionShape2D = $Shape
@@ -27,6 +29,7 @@ static func create(thing: MapThing, area: HideoutArea) -> HideoutBarricade:
 	var place: HideoutBarricade = (load(SCENE) as PackedScene).instantiate() as HideoutBarricade
 	place.host = thing
 	place.hideout_id = area.id
+	place._area = area
 	place.position = thing.position
 	place.rotation = PI / 2.0 if area.is_upright(thing.marker) else 0.0
 	(place.get_node("LevelBody") as LevelBody).level = area.level
@@ -143,9 +146,14 @@ func _host_can_be_used(_actor: Node) -> bool:
 
 
 ## An open door has to be shut first. A broken one leaves a hole that boards can close.
-func _can_be_worked_on(_actor: Node) -> bool:
+## New boards go up from the inside only. From outside, whoever stands at a door wants in.
+func _can_be_worked_on(actor: Node) -> bool:
+	if is_built:
+		return true
+	if _area != null and not _area.world_rect().has_point((actor as Node2D).global_position):
+		return false
 	var door: MapDoor = host as MapDoor
-	return is_built or door == null or not door.is_open or door.is_broken
+	return door == null or not door.is_open or door.is_broken
 
 
 func _on_broken(_info: DamageInfo) -> void:

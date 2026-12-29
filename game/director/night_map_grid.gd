@@ -46,6 +46,11 @@ func is_open(cell: Vector2i, level: Layers.Level) -> bool:
 	return _open[level][cell.y * size.x + cell.x] == 1
 
 
+## All cells of a level, row by row: 1 where one can stand. Not to be changed.
+func cells_of(level: Layers.Level) -> PackedByteArray:
+	return _open[level]
+
+
 func _read(part: MapPart) -> void:
 	var corner: Vector2i = part.chunk * MapPart.CELLS
 	for y: int in part.ground.size():

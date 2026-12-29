@@ -9,7 +9,6 @@ const GROUP: StringName = &"items_inventory_screen"
 const SCREEN: StringName = &"inventory"
 const GAP: int = 8
 const SECTION_GAP: int = 28
-const TITLE_SIZE: int = 26
 const DETAIL_HEIGHT: float = 76.0
 const BACKDROP: Color = Color(0.0, 0.0, 0.0, 0.6)
 const MUTED: Color = Color(0.62, 0.6, 0.55)
@@ -32,7 +31,7 @@ var _lifted_count: int = 0
 var _interact_ready: bool = false
 
 var _sections: HBoxContainer = HBoxContainer.new()
-var _name: Label = Label.new()
+var _name: Label = UiKit.label("", UiKit.STRONG)
 var _description: Label = Label.new()
 var _primary: Button = null
 var _split: Button = null
@@ -286,6 +285,7 @@ func _build() -> void:
 	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(centre)
 	var panel: PanelContainer = PanelContainer.new()
+	panel.theme_type_variation = &"DialogPanel"
 	centre.add_child(panel)
 	var rows: VBoxContainer = VBoxContainer.new()
 	rows.add_theme_constant_override(&"separation", SECTION_GAP)
@@ -297,7 +297,6 @@ func _build() -> void:
 	var detail: VBoxContainer = VBoxContainer.new()
 	detail.custom_minimum_size.y = DETAIL_HEIGHT
 	rows.add_child(detail)
-	_name.add_theme_font_size_override(&"font_size", TITLE_SIZE)
 	detail.add_child(_name)
 	_description.add_theme_color_override(&"font_color", MUTED)
 	detail.add_child(_description)
@@ -342,9 +341,7 @@ func _add_section() -> VBoxContainer:
 
 
 func _add_grid(section: VBoxContainer, title_key: StringName, grid: ItemGrid) -> void:
-	var title: Label = Label.new()
-	title.text = title_key
-	section.add_child(title)
+	section.add_child(UiKit.label(title_key, UiKit.SECTION))
 	var cells: GridContainer = GridContainer.new()
 	cells.columns = 1 if grid == inventory.equipment else grid.columns
 	cells.add_theme_constant_override(&"h_separation", GAP)

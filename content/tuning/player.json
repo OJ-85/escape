@@ -39,6 +39,8 @@
     "follow_rate": 6,
     "zoom_rate": 5,
     "shake_m": 0.35,
-    "shake_speed": 22
+    "shake_speed": 22,
+    "kick_m": 0.45,
+    "kick_return_rate": 14
   }
 }

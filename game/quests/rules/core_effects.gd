@@ -45,6 +45,8 @@ func _apply_to_quests(rule: StringName, args: Dictionary) -> void:
 
 
 ## What does not fit in the backpack lands at the player's feet, so a reward is never lost.
+## A quest item must not lie around, since the place may close behind the player: it pushes
+## something else out instead.
 func _give(stack: ItemStack) -> void:
 	var carried: InventoryComponent = inventory()
 	if carried == null:
@@ -53,6 +55,8 @@ func _give(stack: ItemStack) -> void:
 	while stack.count > 0:
 		var part: ItemStack = ItemStack.create(stack.item_id, mini(stack.count, size))
 		stack.count -= part.count
+		if not ItemDef.of(part).can_drop() and carried.backpack.first_empty() < 0:
+			_push_out(carried)
 		var left: int = carried.pick_up(part)
 		if left > 0:
 			part.count = left
@@ -62,6 +66,12 @@ func _give(stack: ItemStack) -> void:
 				player().global_position,
 				LevelBody.level_of(player())
 			)
+
+
+func _push_out(carried: InventoryComponent) -> void:
+	for index: int in range(carried.backpack.size() - 1, -1, -1):
+		if carried.drop(carried.backpack, index):
+			return
 
 
 func _take(item: StringName, count: int) -> void:

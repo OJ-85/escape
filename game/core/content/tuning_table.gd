@@ -6,6 +6,8 @@ extends RefCounted
 var _feature: StringName = &""
 var _values: Dictionary = {}
 var _overrides: Dictionary[String, Variant] = {}
+## Values by their whole key. Hundreds are read in every frame, and splitting the key is slow.
+var _found: Dictionary[String, Variant] = {}
 
 
 func _init(feature: StringName = &"", values: Dictionary = {}) -> void:
@@ -56,9 +58,12 @@ func clear_overrides() -> void:
 func _find(key: String) -> Variant:
 	if _overrides.has(key):
 		return _overrides[key]
+	if _found.has(key):
+		return _found[key]
 	var current: Variant = _values
 	for part: String in key.split("."):
 		if not current is Dictionary or not (current as Dictionary).has(part):
 			return null
 		current = (current as Dictionary)[part]
+	_found[key] = current
 	return current

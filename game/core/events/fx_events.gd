@@ -7,3 +7,5 @@ signal effect_requested(id: StringName, at: Vector2, level: Layers.Level, params
 ## Strength from 0 to 1.
 signal shake_requested(strength: float, seconds: float)
 signal hit_stop_requested(seconds: float)
+## Pushes the view once in a direction. Strength from 0 to 1.
+signal kick_requested(direction: Vector2, strength: float)

@@ -50,7 +50,7 @@ Stamina recovery, dodging and `Events.player.died` belong to the player feature.
 | `bodies` | Material, weight, poise and limbs of each kind of body. A limb's `damage` is the share that reaches health. |
 | `limbs`, `wounds` | Effects of broken limbs and wounds |
 | `melee`, `block`, `movesets` | Timing, guard and the moves of each weapon |
-| `hit_stop`, `shake` | Weight of a hit on screen. Hit-stop can be turned off in the settings. |
+| `hit_stop`, `shake` | Weight of a hit on screen. A blow that kills multiplies both by `fatal_scale`. Hit-stop can be turned off in the settings. |
 | `player.moveset` | What the player starts with |
 
 The reference target has 60 health and falls to three light hits with the pipe.

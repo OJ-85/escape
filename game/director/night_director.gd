@@ -49,10 +49,12 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	Services.save.register_section(SECTION, save_state, load_state)
+	Events.player.spawned.connect(_on_player_spawned)
 
 
 func _exit_tree() -> void:
 	Events.world.phase_changed.disconnect(_on_phase_changed)
+	Events.player.spawned.disconnect(_on_player_spawned)
 	Events.hideout.heat_changed.disconnect(_on_heat_changed)
 	_finish_events()
 
@@ -134,7 +136,8 @@ func begin_night(with: NightPlan = null) -> void:
 	events().night_planned.emit(plan)
 
 
-## Works out the climbing routes now, because it takes a few frames and nothing hunts yet.
+## Works out the climbing routes while the loading screen is up. For a whole region it takes
+## far longer than a frame.
 func _prepare_climbers() -> void:
 	if player() == null:
 		return
@@ -267,7 +270,10 @@ func entry_finder() -> NightEntry:
 	return _entry
 
 
+## Nobody finds the player below the ground, so a wave would only fill the street above.
 func _find_entry() -> Vector2:
+	if LevelBody.level_of(player()) == Layers.Level.BELOW:
+		return NightEntry.NOWHERE
 	return entry_finder().find(player().global_position, random())
 
 
@@ -357,6 +363,10 @@ func _finish_event(event: NightEvent) -> void:
 func _finish_events() -> void:
 	for event: NightEvent in active_events.duplicate():
 		_finish_event(event)
+
+
+func _on_player_spawned(_player: Node2D) -> void:
+	_prepare_climbers()
 
 
 func _on_phase_changed(_from: StringName, to: StringName) -> void:

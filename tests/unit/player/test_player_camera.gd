@@ -72,3 +72,12 @@ func test_the_setting_turns_shaking_off() -> void:
 	_camera.shake(1.0, 1.0)
 	_run(0.2)
 	assert_eq(_camera.offset, Vector2.ZERO)
+
+
+func test_a_kick_pushes_the_view_and_swings_back() -> void:
+	Events.fx.kick_requested.emit(Vector2.LEFT, 1.0)
+	Events.fx.kick_requested.emit(Vector2.RIGHT, 0.2)
+	_run(1.0 / 60.0)
+	assert_lt(_camera.offset.x, -1.0, "the strongest counts")
+	_run(1.0)
+	assert_eq(_camera.offset, Vector2.ZERO)

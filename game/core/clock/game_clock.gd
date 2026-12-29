@@ -9,6 +9,13 @@ const DAY: StringName = &"day"
 const DUSK: StringName = &"dusk"
 const NIGHT: StringName = &"night"
 
+const PHASE_KEYS: Dictionary[StringName, String] = {
+	DAWN: "phase_start.dawn",
+	DAY: "phase_start.day",
+	DUSK: "phase_start.dusk",
+	NIGHT: "phase_start.night",
+}
+
 ## Extra speed, for sleeping and debugging.
 var time_scale: float = 1.0
 ## Cutscenes and tests can stop the clock.
@@ -108,7 +115,7 @@ func _dawn_hour() -> float:
 
 
 func _phase_start(phase_name: StringName) -> float:
-	return _tuning().number("phase_start.%s" % phase_name)
+	return _tuning().number(PHASE_KEYS[phase_name])
 
 
 func _phase_after(phase_name: StringName) -> StringName:

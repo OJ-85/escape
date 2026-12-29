@@ -128,6 +128,7 @@ func test_combat_body_takes_over_reactions_from_the_entity() -> void:
 
 
 func test_bleeding_drains_health_and_can_be_treated() -> void:
+	CombatDamage.tuning().override("wounds.bleeding.damage_per_second", 1.0)
 	var fighter: CombatFixture.Mover = _fighter()
 	var wounds: CombatWounds = CombatWounds.of(fighter)
 	var health: HealthComponent = HealthComponent.of(fighter)

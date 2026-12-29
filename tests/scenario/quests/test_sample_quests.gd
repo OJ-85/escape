@@ -167,3 +167,15 @@ func test_the_journal_opens_shows_and_closes() -> void:
 
 func _place_layer() -> QuestJournalLayer:
 	return sandbox.world.get_node("QuestJournal") as QuestJournalLayer
+
+
+func test_a_quest_item_finds_room_in_a_full_backpack() -> void:
+	var carried: InventoryComponent = InventoryComponent.of(bot.player)
+	while carried.backpack.first_empty() >= 0:
+		carried.backpack.add(ItemStack.create(&"item.crossbow", 1))
+	StoryRules.apply_all([{"do": "give_item", "item": "item.courier_bag", "count": 1}])
+	assert_eq(carried.count_of(&"item.courier_bag"), 1)
+	await wait_physics_frames(2)
+	assert_not_null(
+		sandbox.find_children("*", "ItemPickup", true, false)[0], "the rest is not lost"
+	)

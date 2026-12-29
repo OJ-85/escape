@@ -99,37 +99,48 @@ func settle(at: Vector2, level: Layers.Level) -> Vector2:
 	return at
 
 
+## Works on plain indices, because a whole region has hundreds of thousands of cells.
 func _find_areas() -> void:
 	var next: int = NO_AREA + 1
 	var largest: int = 0
 	for level: Layers.Level in [Layers.Level.BELOW, Layers.Level.STREET, Layers.Level.ROOF]:
+		var open: PackedByteArray = grid.cells_of(level)
 		var cells: PackedInt32Array = []
-		cells.resize(grid.size.x * grid.size.y)
+		cells.resize(open.size())
+		var start: int = open.find(1)
+		while start >= 0:
+			if cells[start] == NO_AREA:
+				var count: int = _flood(start, open, cells, next)
+				if level == Layers.Level.STREET and count > largest:
+					largest = count
+					outdoors = next
+				next += 1
+			start = open.find(1, start + 1)
 		_areas.append(cells)
-		for index: int in cells.size():
-			@warning_ignore("integer_division")
-			var start: Vector2i = Vector2i(index % grid.size.x, index / grid.size.x)
-			if _area(start, level) != NO_AREA or not grid.is_open(start, level):
-				continue
-			var count: int = _flood(start, level, next)
-			if level == Layers.Level.STREET and count > largest:
-				largest = count
-				outdoors = next
-			next += 1
 
 
-func _flood(start: Vector2i, level: Layers.Level, area: int) -> int:
-	var queue: Array[Vector2i] = [start]
-	_areas[level][start.y * grid.size.x + start.x] = area
+func _flood(start: int, open: PackedByteArray, cells: PackedInt32Array, area: int) -> int:
+	var width: int = grid.size.x
+	var size: int = open.size()
+	var queue: PackedInt32Array = [start]
+	cells[start] = area
 	var head: int = 0
 	while head < queue.size():
-		var cell: Vector2i = queue[head]
+		var cell: int = queue[head]
 		head += 1
-		for side: Vector2i in SIDES:
-			var next: Vector2i = cell + side
-			if grid.is_open(next, level) and _area(next, level) == NO_AREA:
-				_areas[level][next.y * grid.size.x + next.x] = area
-				queue.append(next)
+		var column: int = cell % width
+		if column + 1 < width and open[cell + 1] == 1 and cells[cell + 1] == NO_AREA:
+			cells[cell + 1] = area
+			queue.append(cell + 1)
+		if column > 0 and open[cell - 1] == 1 and cells[cell - 1] == NO_AREA:
+			cells[cell - 1] = area
+			queue.append(cell - 1)
+		if cell + width < size and open[cell + width] == 1 and cells[cell + width] == NO_AREA:
+			cells[cell + width] = area
+			queue.append(cell + width)
+		if cell >= width and open[cell - width] == 1 and cells[cell - width] == NO_AREA:
+			cells[cell - width] = area
+			queue.append(cell - width)
 	return queue.size()
 
 

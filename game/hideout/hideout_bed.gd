@@ -73,6 +73,7 @@ func _physics_process(delta: float) -> void:
 		var step: float = minf(_minutes_left, 60.0)
 		_minutes_left -= step
 		_hours_slept += step / 60.0
+		_mend(step / 60.0)
 		GameClock.advance(step)
 
 
@@ -89,6 +90,13 @@ func _on_interacted(actor: Node) -> void:
 	_until_hour = _tuning.number("sleep.seconds_per_hour")
 	var target: float = _tuning.number("sleep.evening_hour" if _is_day() else "sleep.morning_hour")
 	_minutes_left = fposmod(target - GameClock.hour(), GameClock.HOURS) * 60.0
+
+
+## A whole night makes up for most wounds, so that a bad day does not ruin the next one.
+func _mend(hours: float) -> void:
+	var health: HealthComponent = HealthComponent.of(_sleeper)
+	if health != null:
+		health.heal(health.max_health * _tuning.number("sleep.healed_per_hour") * hours)
 
 
 func _wake_rested() -> void:

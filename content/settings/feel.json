@@ -1,0 +1,9 @@
+[
+  {
+    "id": "setting.accessibility.rumble",
+    "name_key": "feel.setting.rumble",
+    "category": "accessibility",
+    "type": "range",
+    "default": 1.0
+  }
+]
