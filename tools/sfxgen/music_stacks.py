@@ -9,7 +9,8 @@ from band import (
     Rng, Score, anvil, brass, chords, cluster, crowd, foghorn, glass, kick, n, pulse, steam, swells, tom,
 )
 from music import pad, pluck
-from synth import drive, filtered, resonant, space, struck, tone, unit, wobble
+from synth import drive, filtered, resonant, struck, tone, unit, wobble
+from wide import hall
 
 SECONDS = 96.0
 BEAT = 0.75
@@ -46,7 +47,7 @@ def explore(rng: Rng) -> np.ndarray:
     for beat, name in ((36, "G#4"), (37.5, "A4"), (39, "E4"), (44, "D4"), (68, "C#5"), (70, "B4"), (71, "G#4"), (76, "A4"),
                        (100, "E4"), (101.5, "F#4"), (103, "D4"), (108, "C#4")):
         score.add(beat * BEAT, 0.24, pluck(n(name)))
-    return space(rng, score.sound, 1.6, 0.5)
+    return hall(rng, score.sound, 1.6, 0.5)
 
 
 def tension(rng: Rng) -> np.ndarray:
@@ -66,7 +67,7 @@ def tension(rng: Rng) -> np.ndarray:
             score.add(at, 0.1, score.once(anvil, 610.0, 0.3))
     for index in (1, 3, 5, 7):
         score.add(index * CHORD, 0.14, bowed_plate(rng, CHORDS[index][3] + 13, 9.0))
-    return space(rng, score.sound, 1.1, 0.35)
+    return hall(rng, score.sound, 1.1, 0.35)
 
 
 def grind(pitch: float) -> np.ndarray:
@@ -97,7 +98,7 @@ def chase(rng: Rng) -> np.ndarray:
         if bar >= 8 and place in (0, 3) and bar % 2 == 0:
             score.add(at, 0.26, score.once(brass, root + 24, 0.3, 1600))
             score.add(at, 0.2, score.once(brass, root + 30, 0.3, 1600))
-    return space(rng, drive(score.sound, 1.6), 0.3, 0.14)
+    return hall(rng, drive(score.sound, 1.6), 0.3, 0.14)
 
 
 def siege(rng: Rng) -> np.ndarray:
@@ -119,7 +120,7 @@ def siege(rng: Rng) -> np.ndarray:
         if index % 2:
             score.add(start, 0.3, foghorn(rng, chord[0] + 13, 8.0))
         score.add(start + 14 * BEAT, 0.06, glass(chord[3] + 25, 3.0))
-    return space(rng, drive(score.sound, 1.3), 0.9, 0.28)
+    return hall(rng, drive(score.sound, 1.3), 0.9, 0.28)
 
 
 SUITES = {"stacks": {"explore": explore, "tension": tension, "chase": chase, "siege": siege}}

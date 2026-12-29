@@ -49,7 +49,10 @@ class Tones:
 	extends AudioMusic
 
 	func _stream_of(id: StringName) -> AudioStream:
-		var hertz: int = TONES[StringName(String(id).get_extension())]
+		var layer: StringName = StringName(String(id).get_extension())
+		if not TONES.has(layer):
+			return null
+		var hertz: int = TONES[layer]
 		var data: PackedByteArray = []
 		# The engine reads a little past the end of a loop, so the wave goes on there.
 		data.resize((RATE + 16) * 2)
