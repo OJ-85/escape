@@ -70,7 +70,7 @@ func test_a_beam_of_light_brings_a_lurker_down() -> void:
 	var lurker: Infected = await spawn(&"enemy.lurker", Vector2(-280, 0))
 	await seconds(1.0)
 	assert_eq(lurker.state, Infected.State.DORMANT, "in the dark it waits")
-	TorchLight.of(player()).switch(true)
+	TorchLight.of(player()).lend(true)
 	player().rotation = 0.0
 	assert_true(
 		await bot.wait_until(func() -> bool: return lurker.state == Infected.State.STAGGER, 3.0),

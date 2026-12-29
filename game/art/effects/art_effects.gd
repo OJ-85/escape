@@ -167,6 +167,9 @@ func _add_flash(data: Dictionary, host: Node2D, at: Vector2, level: Layers.Level
 	light.shadow_item_cull_mask = Layers.light_bit(level)
 	light.shadow_filter = Light2D.SHADOW_FILTER_PCF5
 	host.add_child(light)
+	var senses: SensesSystem = SensesSystem.current(get_tree())
+	if senses != null and light.is_in_group(Groups.LIGHT_SOURCE):
+		senses.flash(at, Units.m(data["radius_m"] as float))
 	var tween: Tween = light.create_tween()
 	# Full for a moment, so that the eye catches what it shows.
 	tween.tween_interval(data["seconds"] as float * 0.35)

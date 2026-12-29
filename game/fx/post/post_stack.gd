@@ -4,6 +4,7 @@ extends CanvasLayer
 ## player is hurt. It covers the world and leaves the display above it alone.
 
 const GROUP: StringName = &"art_post_stack"
+const BRIGHTNESS: StringName = &"setting.video.brightness"
 const HURT: StringName = &"hurt"
 const SHADER: Shader = preload("res://game/fx/post/post.gdshader")
 
@@ -82,6 +83,7 @@ func refresh() -> void:
 	_material.set_shader_parameter(
 		&"grain_seed", float(floori(_seconds * _tuning.number("post.grain_fps")) % 997)
 	)
+	_material.set_shader_parameter(&"brightness", Settings.number(BRIGHTNESS))
 	_material.set_shader_parameter(HURT, _hurt)
 
 

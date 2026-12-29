@@ -63,3 +63,12 @@ func test_grain_setting_turns_grain_off() -> void:
 	stack.refresh()
 	var cover: ColorRect = stack.get_child(0) as ColorRect
 	assert_eq((cover.material as ShaderMaterial).get_shader_parameter(&"grain") as float, 0.0)
+
+
+func test_the_brightness_setting_reaches_the_picture() -> void:
+	Settings.set_value(PostStack.BRIGHTNESS, 1.4)
+	stack.refresh()
+	var cover: ColorRect = stack.get_child(0) as ColorRect
+	var shown: float = (cover.material as ShaderMaterial).get_shader_parameter(&"brightness")
+	Settings.reset_to_default(PostStack.BRIGHTNESS)
+	assert_almost_eq(shown, 1.4, 0.001)

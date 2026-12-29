@@ -19,7 +19,7 @@ func golden_setup(params: Dictionary) -> void:
 	WorldStreamer.current(get_tree()).load_now(player.global_position)
 	for camera: Node in player.find_children("*", "Camera2D", true, false):
 		(camera as Camera2D).reset_smoothing()
-	TorchLight.of(player).switch(params.get("torch", true) as bool)
+	TorchLight.of(player).lend(params.get("torch", true) as bool)
 	if not params.get("hud", true) as bool:
 		for child: Node in get_children():
 			if child is CanvasLayer:

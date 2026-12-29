@@ -5,6 +5,7 @@ extends Node2D
 ## calls `set_weather` gets a picture for it.
 
 const GROUP: StringName = &"weather_system"
+const QUALITY: StringName = &"setting.video.weather"
 
 ## Ash in the air, from 0 to 1. Fog and rain are in LightingSystem, because they change the rules.
 var ash: float = 0.0
@@ -105,6 +106,7 @@ func draw_now(lighting: LightingSystem) -> void:
 		&"wetness": wetness,
 		&"storm": storm(),
 		&"glow": 1.0 + lighting.fog * _glow("fog") + lighting.rain * _glow("rain"),
+		&"is_plain": Settings.value(QUALITY) as String == "low",
 		&"ash_cover": maxf(ash * _tuning.number("ash_settles"), _lying_ash()),
 	}
 	_ground.show_over(view, level, values)

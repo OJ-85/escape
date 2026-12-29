@@ -1,0 +1,22 @@
+keys,en
+graphics.brightness,Brightness
+graphics.brightness.title,Brightness
+graphics.brightness.help,Move the slider until the figure on the left can hardly be seen and the one in the middle is just clear.
+graphics.brightness.done,Continue
+graphics.frame_limit,Frame rate limit
+graphics.frame_limit.none,None
+graphics.frame_limit.30,30
+graphics.frame_limit.40,40
+graphics.frame_limit.60,60
+graphics.frame_limit.120,120
+graphics.frame_limit.144,144
+graphics.resolution,Resolution
+graphics.resolution.native,Same as the screen
+graphics.resolution.1080,1080p at most (faster)
+graphics.shadows,Shadows
+graphics.shadows.high,High
+graphics.shadows.medium,Medium
+graphics.shadows.low,Low
+graphics.weather,Rain and ash
+graphics.weather.high,High
+graphics.weather.low,Low

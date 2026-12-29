@@ -42,7 +42,7 @@
     "glow": 0.4
   },
   "lights": {
-    "max_shadows": 12,
+    "max_shadows": {"high": 12, "medium": 6, "low": 2},
     "on_from_hour": 21.2,
     "on_until_hour": 22.6,
     "off_hour": 6.3,

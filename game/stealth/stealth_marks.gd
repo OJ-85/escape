@@ -3,8 +3,12 @@ extends Control
 ## Shows who is about to notice the player. A mark over a creature fills as it grows surer, and
 ## an arc around the player points to one that the player does not see. Shapes differ as well as
 ## colours. While the player crouches, an eye at their feet opens with their visibility.
+## Left on `auto`, creatures get marks only while the player sneaks or on the easiest
+## difficulty, so that somebody who walks upright has to look and listen.
 
 const SETTING: StringName = &"setting.interface.awareness"
+const ALWAYS: String = "always"
+const NEVER: String = "never"
 const OUTLINE: Color = Color(0.05, 0.05, 0.06, 0.8)
 const HUNTING: Color = Color(0.86, 0.24, 0.18)
 const MIN_EDGE_PX: float = 0.5
@@ -23,11 +27,15 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var system: StealthSystem = StealthSystem.current(get_tree())
-	visible = system != null and _player() != null and Settings.is_on(SETTING)
+	var setting: String = Settings.value(SETTING) as String
+	visible = system != null and _player() != null and setting != NEVER
 	if not visible:
 		return
 	var step: float = delta / _tuning.number("marks.fade_seconds")
 	var hunting_limit: float = _tuning.number("marks.hunting_seconds")
+	var crouch: StealthCrouch = StealthCrouch.of(_player())
+	var is_sneaking: bool = crouch != null and crouch.is_sneaking
+	var are_wanted: bool = setting == ALWAYS or is_sneaking or RunMode.current().id == &"story"
 	var present: Dictionary[int, bool] = {}
 	for watcher: StealthWatcher in system.watchers():
 		if not is_instance_valid(watcher.body):
@@ -41,14 +49,13 @@ func _process(delta: float) -> void:
 		var mood: StealthWatcher.Mood = watcher.mood()
 		var is_hunting: bool = mood == StealthWatcher.Mood.HUNTING
 		_hunting_for[id] = _hunting_for.get(id, 0.0) + delta if is_hunting else 0.0
-		var target: float = 1.0 if _wants_mark(mood, _hunting_for[id]) else 0.0
+		var is_wanted: bool = are_wanted and _wants_mark(mood, _hunting_for[id])
+		var target: float = 1.0 if is_wanted else 0.0
 		_shown[id] = move_toward(_shown.get(id, 0.0), target, step)
 	for id: int in _shown.keys():
 		if not present.has(id):
 			_shown.erase(id)
 			_hunting_for.erase(id)
-	var crouch: StealthCrouch = StealthCrouch.of(_player())
-	var is_sneaking: bool = crouch != null and crouch.is_sneaking
 	_eye = move_toward(_eye, 1.0 if is_sneaking else 0.0, step)
 	queue_redraw()
 

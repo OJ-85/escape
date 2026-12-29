@@ -7,13 +7,17 @@ signal switched(is_on: bool)
 ## The warm light of an ordinary torch.
 const COLOUR: Color = Color(1.0, 0.95, 0.84)
 
-## Whatever owns the torch as an item can take it away.
+## Whether there is a torch to switch on. Whatever owns the torch as an item decides.
 var available: bool = true:
 	set(value):
-		available = value
-		if not value:
+		available = value or _is_lent
+		if not available:
 			switch(false)
 
+## Asked just before the torch goes on, if set. Returns whether it may, such as with a full battery.
+var may_light: Callable = Callable()
+
+var _is_lent: bool = false
 var _glow: PointLight2D = PointLight2D.new()
 
 
@@ -51,11 +55,23 @@ func _apply_level(level: Layers.Level) -> void:
 
 
 func switch(on: bool) -> void:
-	if on == enabled or (on and not available):
+	if on == enabled:
+		return
+	if on and not _is_lent and may_light.is_valid() and not may_light.call() as bool:
+		return
+	if on and not available:
 		return
 	enabled = on
 	_glow.enabled = on
 	switched.emit(on)
+
+
+## Light without an item or a battery, for sandboxes, pictures and the console.
+func lend(on: bool = true) -> void:
+	_is_lent = on
+	if on:
+		available = true
+	switch(on)
 
 
 func set_colour(colour: Color) -> void:
