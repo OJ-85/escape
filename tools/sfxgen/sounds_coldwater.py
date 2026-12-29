@@ -69,7 +69,7 @@ def hum(rng: Rng) -> np.ndarray:
     return unit(total) + 0.08 * unit(breath)
 
 
-COLDWATER: dict[str, Recipe] = {
+ONE_SHOTS: dict[str, Recipe] = {
     "infected.caller_call": plea,
     "infected.caller_notice": lambda r: two(r, 0.8, [(0, 190), (0.3, 260), (0.8, 110)], burst(0.8), 0.6),
     "infected.caller_special": lambda r: two(r, 0.5, [(0, 170), (0.5, 330)], burst(0.5), 0.9),
@@ -94,4 +94,4 @@ COLDWATER: dict[str, Recipe] = {
         0.35, (0, 0.8, noise(r, 0.25, 300, 2500) * decay(0.25, 0.03)), (0, 0.6, thud(0.25, 105, 52, 0.03))),
 }
 
-COLDWATER_LOOPS: dict[str, Recipe] = {"infected.cantor_hum": hum}
+LOOPS: dict[str, Recipe] = {"infected.cantor_hum": hum}

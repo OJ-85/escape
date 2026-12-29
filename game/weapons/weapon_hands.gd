@@ -118,14 +118,16 @@ func throw() -> void:
 	var target: Vector2 = aim_point()
 	_cooldown = _number("throw.seconds")
 	Services.audio.play_at(&"sfx.combat.swing", global_position, LevelBody.level_of(self))
-	WeaponThrown.launch(what, _player, target, _shooter.team)
+	WeaponThrown.launch(what, _player, target, _shooter.team, _number("throw.reach"))
 	_inventory.hotbar.take(_inventory.selected, 1)
 
 
 ## The place the player points at, within the range of what is thrown. A stick sets the distance
 ## by how far it is tilted.
 func aim_point() -> Vector2:
-	var reach: float = Units.m(throwable.range_m if throwable != null else 0.0)
+	var reach: float = Units.m(
+		throwable.range_m * _number("throw.reach") if throwable != null else 0.0
+	)
 	var nearest: float = Units.m(_number("throw.nearest_m"))
 	var aim: PlayerAim = _player.get_node_or_null(^"Aim") as PlayerAim
 	if aim != null and aim.mouse_used_last:
@@ -145,7 +147,7 @@ func reload() -> bool:
 	if is_jammed:
 		_start_reload(_number("wear.clear_jam_seconds"))
 		return true
-	if weapon.loaded() >= weapon.def.magazine:
+	if weapon.loaded() >= weapon.magazine():
 		return false
 	if reserve() <= 0:
 		Events.ui.toast_requested.emit(&"weapons.no_ammo", {"item": _name_of(weapon.def.ammo)})
@@ -179,6 +181,9 @@ func speed_multiplier() -> float:
 
 ## Call after changing the weapon in the hand from outside, such as on a workbench.
 func refresh() -> void:
+	if weapon != null:
+		_melee.moveset.extra["stamina"] = weapon.scale_of(&"stamina_scale")
+		_melee.moveset.extra["stagger"] = weapon.scale_of(&"stagger_scale")
 	_show_light()
 	changed.emit()
 
@@ -258,13 +263,13 @@ func _advance_reload(delta: float) -> void:
 		is_jammed = false
 		changed.emit()
 		return
-	var wanted: int = 1 if weapon.def.reload_single else weapon.def.magazine - weapon.loaded()
+	var wanted: int = 1 if weapon.def.reload_single else weapon.magazine() - weapon.loaded()
 	var rounds: int = mini(wanted, reserve())
 	if rounds > 0 and _inventory.spend(weapon.def.ammo, rounds):
 		weapon.set_loaded(weapon.loaded() + rounds)
 	reloaded.emit()
 	changed.emit()
-	if weapon.def.reload_single and weapon.loaded() < weapon.def.magazine and reserve() > 0:
+	if weapon.def.reload_single and weapon.loaded() < weapon.magazine() and reserve() > 0:
 		_start_reload(weapon.def.reload_seconds)
 
 
@@ -303,7 +308,7 @@ func _on_move_landed(target: Node, info: DamageInfo) -> void:
 
 
 func _wear(uses: float) -> void:
-	if weapon.wear(uses):
+	if weapon.wear(uses * _number("wear.per_use")):
 		Events.ui.toast_requested.emit(&"weapons.broke", {"item": _name_of(weapon.stack.item_id)})
 	changed.emit()
 

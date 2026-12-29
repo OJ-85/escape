@@ -15,13 +15,27 @@ func _ready() -> void:
 		_take(inventory.held())
 
 
-## The moves for an item, from `held` in the tuning file, or the player's own.
+## The moves for an item: those its weapon is like, or from `held` in the tuning file, or the
+## player's own.
 static func moveset_for(stack: ItemStack) -> StringName:
 	var tuning: TuningTable = CombatDamage.tuning()
 	var bare: String = tuning.table("player")["moveset"]
 	if stack == null:
 		return StringName(bare)
+	var weapon: WeaponDef = WeaponDef.of(stack)
+	if weapon != null and not weapon.moves.is_empty():
+		return StringName(weapon.moves["like"] as String)
 	return StringName(tuning.table("held").get(String(stack.item_id), bare) as String)
+
+
+## The same, with what is special about this weapon.
+static func moves_of(stack: ItemStack) -> MeleeMoveset:
+	var moveset: MeleeMoveset = MeleeMoveset.tuned(moveset_for(stack))
+	var weapon: WeaponDef = WeaponDef.of(stack)
+	if weapon != null and not weapon.moves.is_empty():
+		moveset.shape = weapon.shape()
+		moveset.type = StringName(weapon.moves.get("type", String(moveset.type)) as String)
+	return moveset
 
 
 func _on_equipped(entity: Node, slot: StringName, stack: ItemStack) -> void:
@@ -46,7 +60,7 @@ func _on_picked_up(entity: Node, stack: ItemStack) -> void:
 
 
 func _take(stack: ItemStack) -> void:
-	MeleeAttacker.of(_player).moveset = MeleeMoveset.tuned(moveset_for(stack))
+	MeleeAttacker.of(_player).moveset = moves_of(stack)
 	var input: MeleePlayerInput = MeleePlayerInput.of(_player)
 	var def: ItemDef = ItemDef.of(stack)
 	# The same button uses a bandage or a drink, and must not swing it as well.

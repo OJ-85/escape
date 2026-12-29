@@ -36,7 +36,7 @@ def crack(rng: Rng) -> np.ndarray:
 
 
 VOICE = "infected.foreman"
-FOREMAN: dict[str, Recipe] = {
+ONE_SHOTS: dict[str, Recipe] = {
     f"{VOICE}_call": lambda r: voice(r, 2.0, [(0, 42), (0.9, 55), (2.0, 36)], swell(2.0), 0.4),
     f"{VOICE}_notice": lambda r: voice(r, 1.3, [(0, 50), (0.4, 92), (1.3, 48)], swell(1.3)),
     f"{VOICE}_special": lambda r: voice(r, 1.0, [(0, 46), (0.9, 105), (1.0, 100)], [(0, 0), (0.8, 1), (1.0, 0)]),

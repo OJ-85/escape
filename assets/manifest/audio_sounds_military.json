@@ -1,0 +1,13 @@
+[
+  {"id": "sfx.military.mine_tick", "type": "sfx", "path": "assets/generated/audio/military/mine_tick.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.military.mine_click", "type": "sfx", "path": "assets/generated/audio/military/mine_click.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.military.mine_disarmed", "type": "sfx", "path": "assets/generated/audio/military/mine_disarmed.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.gavel.notice", "type": "sfx", "path": "assets/generated/audio/gavel/notice.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.gavel.mark", "type": "sfx", "path": "assets/generated/audio/gavel/mark.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.gavel.dive", "type": "sfx", "path": "assets/generated/audio/gavel/dive.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.gavel.slam", "type": "sfx", "path": "assets/generated/audio/gavel/slam.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.gavel.rise", "type": "sfx", "path": "assets/generated/audio/gavel/rise.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.gavel.hurt", "type": "sfx", "path": "assets/generated/audio/gavel/hurt.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.gavel.death", "type": "sfx", "path": "assets/generated/audio/gavel/death.wav", "origin": "generated", "licence": "project"},
+  {"id": "sfx.gavel.rotors", "type": "sfx", "path": "assets/generated/audio/gavel/rotors.ogg", "origin": "generated", "licence": "project"}
+]

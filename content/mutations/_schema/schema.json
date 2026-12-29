@@ -62,6 +62,15 @@
         },
         "stamina_regen": {
           "type": "number"
+        },
+        "daylight_damage_per_second": {
+          "type": "number"
+        },
+        "kill_health": {
+          "type": "number"
+        },
+        "provoke": {
+          "type": "number"
         }
       },
       "description": "Added to those of the state. See docs/features/viral.md."

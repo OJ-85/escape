@@ -11,9 +11,9 @@ static func apply_mods(weapon: WeaponStack, target: Node, hit: DamageInfo) -> vo
 			continue
 		if not mod.extra_hit.is_empty():
 			_hit_again(mod, target, hit)
-		for wound: String in mod.wounds:
-			if Rng.stream(&"weapons").randf() < (mod.wounds[wound] as float):
-				_wound(target, StringName(wound))
+		for kind: String in mod.wounds:
+			if Rng.stream(&"weapons").randf() < (mod.wounds[kind] as float):
+				wound(target, StringName(kind))
 
 
 static func _hit_again(mod: WeaponModDef, target: Node, hit: DamageInfo) -> void:
@@ -34,7 +34,7 @@ static func _hit_again(mod: WeaponModDef, target: Node, hit: DamageInfo) -> void
 
 
 ## The infected have no wounds of their own accord, so the first cut brings them.
-static func _wound(target: Node, wound: StringName) -> void:
+static func wound(target: Node, kind: StringName) -> void:
 	var health: HealthComponent = HealthComponent.of(target)
 	if health == null or health.is_dead():
 		return
@@ -42,4 +42,4 @@ static func _wound(target: Node, wound: StringName) -> void:
 	if wounds == null:
 		wounds = CombatWounds.new()
 		target.add_child(wounds)
-	wounds.inflict(wound)
+	wounds.inflict(kind)

@@ -22,7 +22,7 @@ Wear, repair, mods, guns and throwables. Try it with `make run ARGS="--sandbox=w
 - **Wear:** each hit or shot costs one use of `durability`. Below half, damage falls slowly. A broken weapon hits weakly and a broken gun does not fire. Nothing is destroyed, so it can always be repaired.
 - **Jams:** a gun in bad condition can jam. Reloading clears it, and the round is kept.
 - **Repair** costs a share of the full price, by how worn the weapon is.
-- **Mods:** two slots, never the same mod twice. Taking one off returns it.
+- **Mods:** two slots, never the same mod twice. Taking one off returns it, and with it the rounds that no longer fit.
 - **Aiming:** hold `block` with a gun in the hand, then `attack_light` fires. The spread starts wide and settles. Moving and firing widen it. Without aiming, a gun is a club.
 - **Reloading:** `reload`, or firing an empty gun. Firing, a stagger or changing the weapon interrupts it. The shotgun loads shell by shell.
 - **Shots** arrive at once, on the shooter's own height level. Walls and closed doors stop them, low cover does not. A shot at a door damages it.
@@ -53,7 +53,7 @@ Wear, repair, mods, guns and throwables. Try it with `make run ARGS="--sandbox=w
 
 - **A character with a gun:** add a `WeaponShooter` with its `team`, and call `shoot(def, direction, spread_scale)` in a physics frame, at most every `fire_seconds`.
 - **Damage to a weapon,** such as acid: `WeaponHands.of(player).weapon.wear(uses)`, then `WeaponHands.refresh()`.
-- **A new weapon:** an item of the category `weapon`, a definition in `content/weapons/`, a moveset under `held` in `content/tuning/combat.json`, and the pictures `icon.*` and `sprite.weapons.<name>`.
+- **A new weapon:** an item of the category `weapon`, a definition in `content/weapons/`, and the pictures `icon.*` and `sprite.weapons.<name>`. A melee weapon says in `moves` which moveset it is `like` and how it differs; a gun needs a moveset under `held` in `content/tuning/combat.json`.
 - **A new mod:** an item and a definition. Factors, a second hit, wounds and a light need no code.
 - **Who fired:** `DamageInfo.source` is the shooter and `meta.weapon` the weapon. `Events.combat.attack_started` has the kind `shoot`.
 

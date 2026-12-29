@@ -6,7 +6,9 @@ const NIGHT: StringName = &"night"
 const COMMON: String = "common"
 
 ## Each is {"item": <ID>, "chance": 0 to 1, "min": <count>, "max": <count>, "tier": <name>,
-## "condition": [<least>, <most>], "loaded": [<least>, <most>]}. Only `item` is needed.
+## "condition": [<least>, <most>], "loaded": [<least>, <most>],
+## "or": [<IDs>]}. Only `item` is needed. With `or` it is that item or one of those, each as
+## likely as the others.
 var rolls: Array[Dictionary] = []
 
 
@@ -52,7 +54,16 @@ static func items_not_found() -> Array[StringName]:
 	for def: ContentDef in Content.loot.all():
 		if String(def.id).begins_with("loot.common."):
 			for entry: Dictionary in (def as LootTable).rolls:
-				result.erase(StringName(entry["item"] as String))
+				for item: StringName in items_of(entry):
+					result.erase(item)
+	return result
+
+
+## Everything an entry may turn out to be.
+static func items_of(entry: Dictionary) -> Array[StringName]:
+	var result: Array[StringName] = [StringName(entry["item"] as String)]
+	for other: String in entry.get("or", []):
+		result.append(StringName(other))
 	return result
 
 
@@ -66,17 +77,25 @@ func _draw(container_id: StringName, scarcity: float, at_night: bool) -> Array[I
 		var most: int = maxi(int(entry.get("max", float(least)) as float), least)
 		var count: int = random.randi_range(least, most)
 		if is_night_only(entry) == at_night and luck < chance_of(entry, scarcity):
-			var item: StringName = StringName(entry["item"] as String)
-			found.append(ItemStack.create(item, count, _state(entry, container_id)))
+			var item: StringName = _pick(entry, container_id)
+			found.append(ItemStack.create(item, count, _state(entry, item, container_id)))
 	return found
+
+
+## Drawn apart from the rest, so that adding an alternative leaves the other rolls alone.
+func _pick(entry: Dictionary, container_id: StringName) -> StringName:
+	var items: Array[StringName] = items_of(entry)
+	if items.size() == 1:
+		return items[0]
+	var random: RandomNumberGenerator = Rng.fixed(&"loot_or", "%s/%s" % [container_id, items[0]])
+	return items[random.randi_range(0, items.size() - 1)]
 
 
 ## Weapons are found used, with whatever rounds were left. Drawn apart from the rest, for the
 ## same reason as above.
-func _state(entry: Dictionary, container_id: StringName) -> Dictionary:
+func _state(entry: Dictionary, item: StringName, container_id: StringName) -> Dictionary:
 	if not entry.has("condition") and not entry.has("loaded"):
 		return {}
-	var item: StringName = StringName(entry["item"] as String)
 	var weapon: WeaponStack = WeaponStack.of(ItemStack.create(item))
 	if weapon == null:
 		push_error("%s gives %s a condition, but it is not a weapon" % [id, item])

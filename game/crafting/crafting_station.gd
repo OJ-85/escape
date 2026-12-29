@@ -62,7 +62,7 @@ func is_full() -> bool:
 func minutes_left() -> float:
 	var total: float = pause_minutes
 	for job: Job in jobs:
-		total += job.left()
+		total += job.left() / _tuning.number("work_speed")
 	return total
 
 
@@ -100,10 +100,11 @@ func remove(index: int) -> RecipeDef:
 func advance(minutes: float, power: HideoutPower = null) -> void:
 	var left: float = minutes - minf(pause_minutes, minutes)
 	pause_minutes -= minutes - left
+	var speed: float = _tuning.number("work_speed")
 	while not jobs.is_empty() and left > TINY and _is_fed(power):
 		var job: Job = jobs[0]
-		var step: float = minf(job.left(), left)
-		job.done += step
+		var step: float = minf(job.left() / speed, left)
+		job.done += step * speed
 		left -= step
 		if job.left() <= TINY:
 			jobs.remove_at(0)

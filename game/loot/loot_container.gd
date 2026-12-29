@@ -52,6 +52,8 @@ func _physics_process(delta: float) -> void:
 	if searcher == null:
 		_until_noise = 0.0
 		return
+	# The pace may have changed since the last look.
+	interactable.hold_seconds = _seconds_to_search()
 	_until_noise -= delta
 	if _until_noise > 0.0:
 		return
@@ -116,11 +118,15 @@ func _read_kind() -> void:
 		_search_noise = &"noise.loot.search_loud"
 
 
+func _seconds_to_search() -> float:
+	return _search_seconds * Content.tuning(&"loot").number("search.pace")
+
+
 func _refresh_search() -> void:
 	var searching: bool = needs_search()
 	set_physics_process(searching)
 	if searching:
-		interactable.hold_seconds = _search_seconds
+		interactable.hold_seconds = _seconds_to_search()
 		interactable.prompt_key = SEARCH
 		return
 	interactable.hold_seconds = Content.tuning(&"loot").number("search.reopen_seconds")

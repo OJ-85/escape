@@ -17,6 +17,7 @@
     "category": "gear",
     "stack_max": 1,
     "value": 25,
-    "equip_slot": "body"
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.92}
   }
 ]

@@ -36,7 +36,7 @@ def beeps(seconds: float, pitch: float, gaps: list[float]) -> np.ndarray:
     return mix(seconds, *[(at, 0.8, short) for at in gaps])
 
 
-MILITARY: dict[str, Recipe] = {
+ONE_SHOTS: dict[str, Recipe] = {
     "military.mine_tick": lambda r: mix(0.08, (0, 1.0, click(r, 1900, 0.006))),
     "military.mine_click": lambda r: mix(0.5, (0, 1.0, click(r, 620, 0.02)), (0.05, 0.5, beeps(0.4, 2300, [0, 0.1, 0.2, 0.3]))),
     "military.mine_disarmed": lambda r: mix(0.7, (0, 0.7, click(r, 500, 0.02)), (0.25, 0.8, click(r, 340, 0.03)),
@@ -52,4 +52,4 @@ MILITARY: dict[str, Recipe] = {
                                  (0.2, 0.6, crackle(r, 2.4, 50, 0.005)), (1.7, 1.0, slam(r))),
 }
 
-MILITARY_LOOPS: dict[str, Recipe] = {"gavel.rotors": rotor_loop}
+LOOPS: dict[str, Recipe] = {"gavel.rotors": rotor_loop}

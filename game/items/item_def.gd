@@ -16,6 +16,11 @@ var value: float = 0.0
 var equip_slot: StringName = &""
 ## What using it does: {"effect": <ID in the item_effects slot>, "amount": <number>}.
 var use_effects: Array[Dictionary] = []
+## What wearing it does, by the names of perk effects, and factors on tuning values.
+var worn_effects: Dictionary = {}
+var worn_tuning: Dictionary = {}
+## For the light slot: factors on the player's torch, and what else is new about it.
+var lamp: Dictionary = {}
 
 
 static func of(stack: ItemStack) -> ItemDef:

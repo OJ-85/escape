@@ -12,6 +12,8 @@ const LEGS: StringName = &"legs"
 ## Keys in DamageInfo.meta.
 const META_AIM_LIMB: StringName = &"aim_limb"
 const META_BLOCKED: StringName = &"blocked"
+## Extra share of damage of this hit against somebody who is off balance.
+const META_STAGGER_BONUS: StringName = &"stagger_bonus"
 const META_MOVE: StringName = &"move"
 
 

@@ -1,17 +1,32 @@
 class_name WeaponDef
 extends ContentDef
 ## How a weapon wears and, for a gun, how it shoots. From content/weapons, one for each item of
-## the category `weapon`: `weapon.pistol` belongs to `item.pistol`. The melee moves stay in
-## content/tuning/combat.json. See docs/features/weapons.md.
+## the category `weapon`: `weapon.pistol` belongs to `item.pistol`. The melee movesets stay in
+## content/tuning/combat.json, and `moves` says how a weapon differs from one of them. See
+## docs/features/weapons.md.
 
 const MELEE: StringName = &"melee"
 const GUN: StringName = &"gun"
+## The numbers of a move that each factor in `moves` changes.
+const SHAPES: Dictionary[String, Array] = {
+	"damage": ["damage"],
+	"seconds": ["windup_seconds", "recovery_seconds"],
+	"reach": ["reach_m"],
+	"arc": ["arc_degrees"],
+	"stagger": ["stagger"],
+	"knockback": ["knockback_m"],
+	"stamina": ["stamina"],
+}
 
 var kind: StringName = MELEE
 ## Hits or shots until it is broken.
 var durability: float = 100.0
 ## Items that repair it from broken to new, with their numbers.
 var repair: Dictionary = {}
+## From 1, picked up anywhere, to 4, made with care or taken from soldiers.
+var tier: int = 1
+## The moveset it is `like`, a damage `type` of its own, and factors named in SHAPES.
+var moves: Dictionary = {}
 ## Share of its melee damage. Below 1 for a gun, which is a poor club.
 var melee_damage: float = 1.0
 
@@ -62,6 +77,16 @@ static func of(stack: ItemStack) -> WeaponDef:
 
 func is_gun() -> bool:
 	return kind == GUN
+
+
+## The factors in `moves`, by the numbers they change.
+func shape() -> Dictionary[String, float]:
+	var result: Dictionary[String, float] = {}
+	for factor: String in SHAPES:
+		if moves.has(factor):
+			for key: String in SHAPES[factor]:
+				result[key] = moves[factor] as float
+	return result
 
 
 ## Damage of one pellet after a flight of this length.
