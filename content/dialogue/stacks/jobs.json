@@ -1,0 +1,1021 @@
+[
+  {
+    "id": "dialogue.stacks.job_beacon",
+    "npc": "npc.stacks.tam",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_beacon",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_beacon.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_beacon.a_1"
+          },
+          {
+            "text_key": "stacks.job_beacon.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_beacon.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_beacon"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_beacon.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_beacon_done",
+    "npc": "npc.stacks.tam",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_beacon",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_beacon_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_beacon_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_harbour",
+    "npc": "npc.stacks.tam",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_harbour",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_harbour.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_harbour.a_1"
+          },
+          {
+            "text_key": "stacks.job_harbour.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_harbour.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_harbour"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_harbour.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_harbour_done",
+    "npc": "npc.stacks.tam",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_harbour",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_harbour_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_harbour_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_manifest",
+    "npc": "npc.stacks.ruiz",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_manifest",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_manifest.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_manifest.a_1"
+          },
+          {
+            "text_key": "stacks.job_manifest.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_manifest.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_manifest"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_manifest.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_manifest_done",
+    "npc": "npc.stacks.ruiz",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_manifest",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_manifest_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_manifest_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_fuel",
+    "npc": "npc.stacks.ruiz",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_fuel",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_fuel.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_fuel.a_1"
+          },
+          {
+            "text_key": "stacks.job_fuel.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_fuel.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_fuel"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_fuel.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_fuel_done",
+    "npc": "npc.stacks.ruiz",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_fuel",
+        "stage": "bring"
+      },
+      {
+        "if": "item",
+        "item": "item.fuel",
+        "count": 4
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_fuel_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_fuel_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_cold",
+    "npc": "npc.stacks.mercer",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_cold",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_cold.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_cold.a_1"
+          },
+          {
+            "text_key": "stacks.job_cold.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_cold.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_cold"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_cold.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_cold_done",
+    "npc": "npc.stacks.mercer",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_cold",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_cold_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_cold_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_silos",
+    "npc": "npc.stacks.ruiz",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_silos",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_silos.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_silos.a_1"
+          },
+          {
+            "text_key": "stacks.job_silos.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_silos.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_silos"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_silos.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_silos_done",
+    "npc": "npc.stacks.ruiz",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_silos",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_silos_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_silos_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_foreman",
+    "npc": "npc.stacks.ruiz",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_foreman",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_foreman.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_foreman.a_1"
+          },
+          {
+            "text_key": "stacks.job_foreman.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_foreman.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_foreman"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_foreman.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_foreman_done",
+    "npc": "npc.stacks.ruiz",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_foreman",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_foreman_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_foreman_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_doses",
+    "npc": "npc.stacks.mercer",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_doses",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_doses.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_doses.a_1"
+          },
+          {
+            "text_key": "stacks.job_doses.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_doses.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_doses"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_doses.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_doses_done",
+    "npc": "npc.stacks.mercer",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_doses",
+        "stage": "bring"
+      },
+      {
+        "if": "item",
+        "item": "item.suppressant",
+        "count": 2
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_doses_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_doses_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_samples",
+    "npc": "npc.stacks.mercer",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_samples",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_samples.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_samples.a_1"
+          },
+          {
+            "text_key": "stacks.job_samples.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_samples.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_samples"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_samples.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_samples_done",
+    "npc": "npc.stacks.mercer",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_samples",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_samples_done.a_1"
+          },
+          {
+            "text_key": "stacks.job_samples_done.a_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_debt",
+    "npc": "npc.stacks.mercer",
+    "mode": "topic",
+    "when": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_debt",
+        "state": "available"
+      }
+    ],
+    "priority": 10,
+    "topic_key": "stacks.job_debt.topic",
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_debt.a_1"
+          },
+          {
+            "text_key": "stacks.job_debt.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_debt.a_c1",
+            "to": "end",
+            "effects": [
+              {
+                "do": "start_quest",
+                "quest": "quest.stacks.job_debt"
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_debt.a_c2",
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.debt_voss",
+    "npc": "npc.stacks.voss",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_debt",
+        "stage": "voss"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.debt_voss.a_1"
+          },
+          {
+            "text_key": "stacks.debt_voss.a_2"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.debt_voss.a_c1",
+            "to": "pay"
+          },
+          {
+            "text_key": "stacks.debt_voss.a_c2",
+            "to": "spare"
+          }
+        ]
+      },
+      {
+        "id": "pay",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "stacks.voss.paid"
+          },
+          {
+            "do": "set_flag",
+            "flag": "stacks.voss.decided"
+          },
+          {
+            "do": "give_item",
+            "item": "item.fuel",
+            "count": 3
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "stacks.debt_voss.pay_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "spare",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "stacks.voss.decided"
+          },
+          {
+            "do": "give_item",
+            "item": "item.rifle_rounds",
+            "count": 8
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "stacks.debt_voss.spare_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.stacks.job_debt_done",
+    "npc": "npc.stacks.mercer",
+    "when": [
+      {
+        "if": "stage",
+        "quest": "quest.stacks.job_debt",
+        "stage": "tell"
+      }
+    ],
+    "priority": 15,
+    "start": [
+      {
+        "to": "a"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "stacks.job_debt_done.hub"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.job_debt_done.c_fuel",
+            "to": "fuel",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "stacks.voss.paid"
+              },
+              {
+                "if": "item",
+                "item": "item.fuel",
+                "count": 3
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_debt_done.c_empty",
+            "to": "empty",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "stacks.voss.paid",
+                "not": true
+              }
+            ]
+          },
+          {
+            "text_key": "stacks.job_debt_done.c_forgive",
+            "to": "forgive"
+          }
+        ]
+      },
+      {
+        "id": "fuel",
+        "effects": [
+          {
+            "do": "take_item",
+            "item": "item.fuel",
+            "count": 3
+          },
+          {
+            "do": "reputation",
+            "faction": "faction.ferrymen",
+            "amount": 8
+          },
+          {
+            "do": "give_item",
+            "item": "item.blades",
+            "count": 3
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "stacks.job_debt_done.fuel_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "empty",
+        "effects": [
+          {
+            "do": "reputation",
+            "faction": "faction.ferrymen",
+            "amount": -6
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "stacks.job_debt_done.empty_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "forgive",
+        "lines": [
+          {
+            "text_key": "stacks.job_debt_done.forgive_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "end"
+          }
+        ]
+      }
+    ]
+  }
+]

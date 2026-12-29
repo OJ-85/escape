@@ -20,10 +20,9 @@ The display shows his health, golden while he is cracked. After three blows on t
 
 ## How it works
 
-`ForemanBehaviour` builds on `InfectedTypeBehaviour`. The machines are those of [industrial.md](industrial.md), and `meta.industrial` of a hit tells him what cracked him. `ForemanRing` is the warning on the ground, `ForemanBar` the display. His voice is in `tools/sfxgen/sounds_foreman.py`.
+`ForemanBehaviour` builds on `InfectedTypeBehaviour`. The machines are those of [industrial.md](industrial.md), and `meta.industrial` of a hit tells him what cracked him. `ForemanRing` is the warning on the ground, `ForemanBar` the display. His voice is in `tools/sfxgen/sounds_foreman.py`. `ForemanRig` is his body (`content/rigs/foreman.json`): it holds the wrench and shows the torn plate while he is cracked. The slam reaches further than the wrench, so go by the ring.
 
 ## Known gaps
 
-- He wears the body of a Brute until his own rig is drawn (backlog item D14). The rig is `content/rigs/foreman.json`.
 - There is no ending scene and no music of his own.
 - How often he was cracked is not saved, but leaving the den heals him anyway.

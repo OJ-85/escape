@@ -39,3 +39,15 @@ Sandboxes: `stacks/cold_store`, `stacks/grain_silos` and `stacks/refinery`.
 - **Loot:** `content/loot/stacks/` as in Millrace, on top of the `loot.common` tables.
 
 All numbers are first guesses that nobody has played.
+
+## The jobs of the Ferrymen
+
+Ten side jobs in `content/quests/stacks/jobs.json`, with their conversations in `content/dialogue/stacks/jobs.json` and their text in `content/text/stacks_jobs.csv`. All raise the reputation with the Ferrymen, which lowers the prices of the black market.
+
+| From | Jobs, in the order they open |
+| --- | --- |
+| Old Tam | `beacon` (a lamp on the containers), then `harbour` (route power at the substation) |
+| Ines Ruiz | `manifest` (rail yard), then `fuel` and `silos`, then `foreman` |
+| Odile Mercer | `doses`, then `samples` (campus). After the manifest also `cold` and `debt`. |
+
+`debt` has more than one end: collect from Emil Voss, lie for him, or ask Mercer to let it go.

@@ -149,3 +149,7 @@ func test_he_can_still_be_hurt_after_loading() -> void:
 	assert_gt(_hit(boss, 200.0), 0.0)
 	_hit(boss, 80.0, &"load")
 	assert_true(_mind(boss).is_cracked())
+	await seconds(0.1)
+	var rigs: Array[Node] = boss.find_children("*", "ForemanRig", true, false)
+	assert_eq(rigs.size(), 1)
+	assert_true((rigs[0] as ForemanRig).shows_open_plate(), "and it shows")
