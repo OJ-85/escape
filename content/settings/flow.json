@@ -1,0 +1,17 @@
+[
+  {
+    "id": "setting.video.window_mode",
+    "name_key": "flow.setting.window_mode",
+    "category": "video",
+    "type": "choice",
+    "default": "fullscreen",
+    "options": ["windowed", "fullscreen", "exclusive"]
+  },
+  {
+    "id": "setting.video.vsync",
+    "name_key": "flow.setting.vsync",
+    "category": "video",
+    "type": "toggle",
+    "default": true
+  }
+]

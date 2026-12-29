@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {"id": "main", "scene": "res://game/flow/start.tscn", "order": 10},
+    {"id": "main_menu", "script": "res://game/flow/default_menu.gd"},
+    {"id": "loading", "script": "res://game/flow/loading_screen.gd"},
+    {"id": "play", "scene": "res://game/flow/holding_room.tscn"},
+    {"id": "death", "script": "res://game/flow/default_death.gd"},
+    {"id": "ending", "script": "res://game/flow/default_ending.gd"}
+  ]
+}
