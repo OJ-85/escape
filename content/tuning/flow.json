@@ -1,0 +1,7 @@
+{
+  "autosave": {"at_phase": {"dawn": true, "dusk": true}},
+  "keepsake": {"every_days": 7, "keep": 8},
+  "settings": {"save_delay_seconds": 1.0},
+  "death": {"screen_delay_seconds": 2.5},
+  "loading": {"fade_seconds": 0.5, "advice_count": 6}
+}

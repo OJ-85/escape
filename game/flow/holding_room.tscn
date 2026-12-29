@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/flow/play.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="2"]
+
+[node name="HoldingRoom" instance=ExtResource("1")]
+
+[node name="Floor" type="Polygon2D" parent="."]
+z_index = -200
+color = Color(0.2, 0.21, 0.2, 1)
+polygon = PackedVector2Array(-960, -640, 960, -640, 960, 640, -960, 640)
+
+[node name="WallNorth" parent="." instance=ExtResource("2")]
+position = Vector2(0, -256)
+size = Vector2(768, 32)
+
+[node name="WallSouth" parent="." instance=ExtResource("2")]
+position = Vector2(0, 256)
+size = Vector2(768, 32)
+
+[node name="WallWest" parent="." instance=ExtResource("2")]
+position = Vector2(-368, 0)
+size = Vector2(32, 480)
+
+[node name="WallEast" parent="." instance=ExtResource("2")]
+position = Vector2(368, 0)
+size = Vector2(32, 480)

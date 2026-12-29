@@ -1,0 +1,31 @@
+keys,en
+flow.menu.title,ESCAPE
+flow.menu.continue,Continue
+flow.menu.slot,"Slot {slot}: day {day}, {time}"
+flow.menu.slot_empty,Slot {slot}: new game
+flow.menu.slot_damaged,Slot {slot}: damaged save
+flow.menu.quit,Quit
+flow.to_menu,Main menu
+flow.death.title,YOU DIED
+flow.death.load,Load last save
+flow.ending.title,THE END
+flow.ending.days,Days in Calder: {days}
+flow.loading.title,Loading
+flow.advice.1,The Pale hunt by sound. Crouch when you cannot see what is ahead.
+flow.advice.2,Be somewhere you can defend before the clock reaches 23:00.
+flow.advice.3,By day the Pale hide in the dark. Think twice before you enter an unlit building.
+flow.advice.4,Ultraviolet light burns the Pale. It also tells them where you are.
+flow.advice.5,Sleeping saves your run.
+flow.advice.6,Your torch shows you the way. It shows others the way to you.
+flow.load.missing,That save no longer exists.
+flow.load.damaged,"That save is damaged, and so is its backup."
+flow.load.newer,That save was made by a newer version of the game.
+flow.load.no_world,The world could not be opened.
+flow.load.recovered,"The latest save was damaged, so an older copy was loaded."
+flow.save.failed,The game could not be saved. Check your disk space.
+flow.settings.failed,Your settings could not be saved.
+flow.setting.window_mode,Window mode
+flow.setting.window_mode.windowed,Windowed
+flow.setting.window_mode.fullscreen,Borderless full screen
+flow.setting.window_mode.exclusive,Exclusive full screen
+flow.setting.vsync,Vertical sync
