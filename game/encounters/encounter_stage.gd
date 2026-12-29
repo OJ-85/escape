@@ -22,6 +22,8 @@ var _nodes: Array[Node2D] = []
 var _foes: Array[Node2D] = []
 var _items: Array[ItemPickup] = []
 var _released: Dictionary[String, bool] = {}
+## Leads walkers around the big things. Null while there are none.
+var _ways: EncounterWays = null
 
 
 func _init(owner: EncounterDirector, from: EncounterDef) -> void:
@@ -102,6 +104,9 @@ func is_silent() -> bool:
 
 
 func clear_away() -> void:
+	if _ways != null:
+		_ways.open_all()
+		_ways = null
 	for node: Node2D in _nodes + _foes:
 		if is_instance_valid(node):
 			node.queue_free()
@@ -164,6 +169,15 @@ func _prop(piece: Dictionary, spot: Vector2) -> void:
 	if piece.has("size"):
 		holder.add_child(_body(piece["size"] as Array))
 	_add(holder, spot)
+	if piece.has("size"):
+		if _ways == null:
+			_ways = EncounterWays.new(_director.get_tree())
+		_ways.close(holder.global_transform, _units(piece["size"] as Array))
+
+
+## A size in metres from the data, in units.
+static func _units(size: Array) -> Vector2:
+	return Vector2(size[0] as float, size[1] as float) * Units.PER_METRE
 
 
 func _light(piece: Dictionary) -> WorldLight:
@@ -179,7 +193,7 @@ func _body(size: Array) -> StaticBody2D:
 	body.collision_layer = Layers.bit(Layers.Category.LOW, Layers.Level.STREET)
 	body.collision_mask = 0
 	var shape: RectangleShape2D = RectangleShape2D.new()
-	shape.size = Vector2(size[0] as float, size[1] as float) * Units.PER_METRE
+	shape.size = _units(size)
 	var outline: CollisionShape2D = CollisionShape2D.new()
 	outline.shape = shape
 	body.add_child(outline)

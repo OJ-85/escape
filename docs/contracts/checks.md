@@ -26,6 +26,10 @@ tools/ci/run_all.sh import unit          # several stages
 
 After changing or adding a `class_name` script or an asset, run `make import` before running a single stage.
 
+## Room for more scenarios
+
+`tools/ci/scenario_parts.py` deals the folders of `tests/scenario/` over machines and runs by the seconds in `tools/ci/scenario_seconds.json`, so that all runs take about as long. A new folder counts as a minute until somebody measures it, so there is nothing to register. Each run prints its time at its end. When they come near 600 seconds, raise `MACHINES` there, the only setting. When they drift apart, run `make scenario` and then `tools/ci/scenario_parts.py measure`.
+
 ## Strictness
 
 - Any engine or script error or warning in the log of the import stage fails it. In the unit and scenario stages, an unexpected error fails the test that raised it, even if every assertion passed. In a test, use `assert_push_error` or `assert_engine_error` for an error you expect.
