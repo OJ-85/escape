@@ -1,0 +1,6 @@
+[
+  {"id": "night_spawn.shrieker", "enemy": "enemy.shrieker", "cost": 2, "weight": 1.5, "min_day": 3, "regions": ["millrace"], "elsewhere_from_day": 7, "max_per_wave": 1},
+  {"id": "night_spawn.bloater", "enemy": "enemy.bloater", "cost": 3, "weight": 1, "min_day": 5, "regions": ["brennock"], "elsewhere_from_day": 10, "max_per_wave": 1},
+  {"id": "night_spawn.spitter", "enemy": "enemy.spitter", "cost": 3, "weight": 1, "min_day": 8, "regions": ["stacks"], "elsewhere_from_day": 13, "max_per_wave": 1},
+  {"id": "night_spawn.brute", "enemy": "enemy.brute", "cost": 8, "weight": 0.4, "min_day": 12, "regions": ["stacks"], "elsewhere_from_day": 18, "max_per_wave": 1}
+]

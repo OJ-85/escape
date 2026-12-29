@@ -179,8 +179,8 @@ func test_events_that_need_a_home_wait_for_one() -> void:
 	director.plan.waves.clear()
 	assert_not_null(_start(director, "heavy_at_the_door"))
 	await seconds(3.0)
-	assert_eq(director.living().size(), 3)
-	assert_eq(director.living()[0].def_id, &"enemy.sprinter")
+	assert_eq(director.living().size(), 1)
+	assert_eq(director.living()[0].def_id, &"enemy.brute")
 
 
 func test_who_knocks_decides_what_an_open_door_brings() -> void:

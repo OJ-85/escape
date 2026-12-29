@@ -36,7 +36,7 @@ func test_no_single_blow_kills_a_healthy_player() -> void:
 	for def: EnemyDef in _types():
 		assert_lt(def.attack_damage, 60.0, String(def.id))
 		for key: String in def.params:
-			if key.ends_with("_damage"):
+			if key.ends_with("_damage") and key != "structure_damage":
 				assert_lt(def.param(key), 60.0, "%s %s" % [def.id, key])
 
 

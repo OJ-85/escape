@@ -15,5 +15,9 @@
     "damage_per_second": 9,
     "structure_factor": 2.5,
     "wear_per_second": 1.5
+  },
+  "weak_wall": {
+    "health": 200,
+    "weakest_blow": 80
   }
 }
