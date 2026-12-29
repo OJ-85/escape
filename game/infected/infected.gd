@@ -198,6 +198,12 @@ func _apply_def() -> void:
 	hit_node.shape = hit_shape
 	hit_node.position.x = reach * 0.7
 	mover.apply_def(def)
+	# A loaded game builds the behaviour anew. What the old one added to the health has to go
+	# with it, because a modifier without its owner stops every hit from counting.
+	behaviour = null
+	_health.modifiers.assign(
+		_health.modifiers.filter(func(modifier: Callable) -> bool: return modifier.is_valid())
+	)
 	behaviour = InfectedBehaviour.new()
 	if def.behaviour != "":
 		behaviour = (load(def.behaviour) as GDScript).new() as InfectedBehaviour

@@ -17,6 +17,16 @@ var player: Node2D:
 	get:
 		return tree.get_first_node_in_group(Groups.PLAYER) as Node2D
 
+## Asked in every frame on the way. When it returns true, the bot stops where it is and the
+## walk counts as not arrived. For callers that have to react to danger.
+var interrupted: Callable = Callable()
+
+## Steps back in a fight when several enemies are close.
+var avoids_crowds: bool = false
+
+## Whether the engine rebuilds navigation on another thread, so that the bot has to wait for it.
+var has_background_navigation: bool = true
+
 var _sidestep: float = 1.0
 
 
@@ -164,7 +174,8 @@ func navigation_settled() -> void:
 
 
 func _travel(goal: Callable, arrived: Callable, time_limit: float) -> bool:
-	await navigation_settled()
+	if has_background_navigation:
+		await navigation_settled()
 	var path: PackedVector2Array = []
 	var last: Vector2 = NOWHERE
 	var success: bool = false
@@ -177,6 +188,8 @@ func _travel(goal: Callable, arrived: Callable, time_limit: float) -> bool:
 			break
 		if arrived.call() as bool:
 			success = true
+			break
+		if interrupted.is_valid() and interrupted.call() as bool:
 			break
 		var here: Vector2 = player.global_position
 		if frame % REPATH_FRAMES == 0:

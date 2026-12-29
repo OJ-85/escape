@@ -129,3 +129,11 @@ func test_a_bot_that_only_swings_loses() -> void:
 	assert_true(HealthComponent.of(_player()).is_dead())
 	var health: HealthComponent = HealthComponent.of(mother)
 	assert_gt(health.health, health.max_health * 0.5)
+
+
+## Loading builds her mind anew. Once, a leftover of the old one stopped every hit from counting.
+func test_she_can_still_be_hurt_after_loading() -> void:
+	var mother: Infected = await _open()
+	mother.load_state(mother.save_state())
+	assert_eq(HealthComponent.of(mother).modifiers.size(), 2, "her body and her hide, once each")
+	assert_gt(_hit(mother, 200.0), 0.0)
