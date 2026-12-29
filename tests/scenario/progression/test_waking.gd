@@ -105,3 +105,17 @@ func test_nobody_keeps_hunting_who_has_woken() -> void:
 	Debug.execute("die")
 	Debug.execute("wake")
 	assert_eq(husk.state, Infected.State.IDLE)
+
+
+## Whoever got in at night would otherwise kill the player again, dawn after dawn.
+func test_nobody_is_left_inside_the_home() -> void:
+	var home: Vector2 = await _sleep_in("Workshop")
+	var husk: Infected = InfectedSystem.current(get_tree()).spawn(
+		&"enemy.husk", home + Vector2(40, 0), Layers.Level.STREET
+	)
+	await wait_physics_frames(5)
+	husk.set_state(Infected.State.CHASE)
+	Debug.execute("die")
+	Debug.execute("wake")
+	await wait_physics_frames(5)
+	assert_false(is_instance_valid(husk))

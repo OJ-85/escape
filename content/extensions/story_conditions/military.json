@@ -1,0 +1,4 @@
+{"entries": [
+  {"id": "post_dark", "script": "res://game/hazards/military/military_rules.gd", "params": {"fields": {"location": "location"}}},
+  {"id": "mines_disarmed", "script": "res://game/hazards/military/military_rules.gd", "params": {"fields": {"min": "number?", "max": "number?"}}}
+]}

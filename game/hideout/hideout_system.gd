@@ -35,6 +35,7 @@ func _ready() -> void:
 	Events.world.phase_changed.connect(_on_phase_changed)
 	Events.hideout.siege_started.connect(_on_siege.bind(true))
 	Events.hideout.siege_ended.connect(_on_siege.bind(false))
+	Events.player.respawned.connect(_on_respawned)
 	# The night director may not be part of this build.
 	if Extensions.pick(&"event_domains", DIRECTOR) != null:
 		Events.domain(DIRECTOR).connect(&"power_cut", cut_power)
@@ -197,6 +198,20 @@ func _on_phase_changed(_from: StringName, to: StringName) -> void:
 
 func _on_siege(_id: StringName, active: bool) -> void:
 	is_besieged = active
+
+
+## A player who died at home would wake among those who got in, and die again dawn after dawn.
+func _on_respawned(player: Node2D) -> void:
+	var home: HideoutState = home_at(player.global_position, LevelBody.level_of(player))
+	if home == null:
+		return
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		var infected: Infected = node as Infected
+		if infected == null or infected.state == Infected.State.DORMANT:
+			continue
+		if home.covers(infected.global_position, LevelBody.level_of(infected), 0.0):
+			Services.save.mark_destroyed(infected.save_id())
+			infected.queue_free()
 
 
 func _lit_lamps(state: HideoutState) -> int:

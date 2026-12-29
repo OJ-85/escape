@@ -1,0 +1,81 @@
+{
+  "id": "region.sandbox.roofs",
+  "name_key": "worldgen.region.sandbox_roofs",
+  "origin_m": [
+    800,
+    0
+  ],
+  "blocks": [
+    2,
+    2
+  ],
+  "block_cells": 26,
+  "road_cells": 9,
+  "start": "location.worldgen.block_a",
+  "landmarks": [
+    {
+      "location": "location.worldgen.block_a"
+    },
+    {
+      "location": "location.worldgen.block_b"
+    },
+    {
+      "location": "location.worldgen.block_c"
+    },
+    {
+      "location": "location.worldgen.block_d"
+    }
+  ],
+  "sites": {
+    "pool": [],
+    "min": 0,
+    "max": 0
+  },
+  "crossings": [],
+  "ground": {
+    "road": "tile.world.asphalt",
+    "verge": "tile.world.concrete",
+    "path": "tile.world.gravel",
+    "border": "tile.world.wall_block"
+  },
+  "roads": {
+    "verge_cells": 1
+  },
+  "yards": [
+    {
+      "weight": 3,
+      "tile": "tile.world.grass",
+      "clutter": [
+        {
+          "asset": "sprite.world.tree_dead",
+          "per_hectare": 60,
+          "physics": "low",
+          "turn": "any"
+        },
+        {
+          "asset": "sprite.world.bush",
+          "per_hectare": 60,
+          "physics": "veil",
+          "turn": "any"
+        },
+        {
+          "asset": "sprite.world.leaves",
+          "per_hectare": 60,
+          "turn": "any"
+        }
+      ],
+      "fence": {
+        "asset": "sprite.world.fence_wood",
+        "length_cells": 4,
+        "share": 0.7
+      }
+    }
+  ],
+  "roofways": {
+    "tile": "tile.world.floor_grate",
+    "spare_share": 0.5,
+    "cables_share": 0.35,
+    "broken_share": 0.35,
+    "broken_cells": 3
+  }
+}

@@ -122,6 +122,16 @@ class ValidatorTest(unittest.TestCase):
         self.assertIn("cannot lead upwards", errors(["Z....", "E...."], upwards))
         self.assertIn("has a line", errors(street, legend.replace(" line=a\nz", "\nz"), roof=roof))
 
+    def test_a_roof_only_opens_to_the_outside_at_a_port(self) -> None:
+        legend = "A link to=roof kind=ladder\nP roof_port"
+        street = ["#####", "#.A.#", "##+##", ".....", "E...."]
+        roof = ["_____", "_.A.P", "_____", ",,,,,", ",,,,,"]
+        self.assertEqual(errors(street, legend, roof=roof), "")
+        roof[1] = "_.A.."
+        self.assertIn("open at the edge", errors(street, legend, roof=roof))
+        roof[1] = "_.AP_"
+        self.assertIn("belongs at the edge", errors(street, legend, roof=roof))
+
     def test_a_place_behind_a_gap_counts_as_reached_when_a_jump_gets_there(self) -> None:
         legend = "A link to=roof kind=pipe\nM marker id=a"
         for gap, expected in {4: "", 5: "marker cannot be reached"}.items():

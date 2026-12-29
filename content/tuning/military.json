@@ -1,0 +1,22 @@
+{
+  "mark": {"show_m": 6.5, "clear_m": 5.2, "tick_near_s": 0.16, "tick_far_s": 0.9},
+  "mine": {
+    "trigger_m": 0.45,
+    "fuse_seconds": 0.6,
+    "hit_seconds": 0.15,
+    "disarm_seconds": 3.5,
+    "blast": {"type": "fire", "amount": 75, "edge": 0.3, "radius_m": 3, "stagger": 120, "knockback_m": 1.8},
+    "parts": {"item.scrap": 1, "item.chemicals": 1}
+  },
+  "fuse_box": {"hold_seconds": 2.5},
+  "patrol": {
+    "regions": {"region.buffer": true},
+    "first_s": 45,
+    "day_s": 170,
+    "night_s": 80,
+    "most": 2,
+    "from_m": 26,
+    "miss_m": 5,
+    "gone_m": 34
+  }
+}

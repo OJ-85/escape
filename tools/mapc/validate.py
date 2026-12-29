@@ -161,7 +161,11 @@ def _check_borders(blueprint: Blueprint) -> None:
                 continue
             line = blueprint.line_of(level, y)
             sides = [(x + dx, y + dy) for dx, dy in SIDES]
-            if not all(blueprint.inside(*side) for side in sides):
+            is_edge = not all(blueprint.inside(*side) for side in sides)
+            if kind.type == "roof_port":
+                if level != "roof" or not is_edge:
+                    blueprint.error(line, f"column {x + 1}: a roof_port belongs at the edge of the roof level")
+            elif is_edge:
                 blueprint.error(line, f"column {x + 1}: {level} is open at the edge of the map")
             elif level == "below" and any(
                 blueprint.kind(level, *side).type == "void" for side in sides
