@@ -1,0 +1,242 @@
+[
+  {
+    "id": "dialogue.paper.mott",
+    "npc": "npc.paper.mott",
+    "when": [{"if": "stage", "quest": "quest.paper.finale", "stage": "gate"}],
+    "priority": 10,
+    "start": [
+      {"when": [{"if": "phase", "phase": "day", "not": true}], "to": "shut"},
+      {"when": [{"if": "disguised", "not": true}], "to": "who"},
+      {"to": "name"}
+    ],
+    "nodes": [
+      {"id": "shut", "lines": [{"text_key": "paper.mott.shut"}], "next": [{"to": "end"}]},
+      {"id": "who", "lines": [{"text_key": "paper.mott.who"}], "next": [{"to": "end"}]},
+      {
+        "id": "name",
+        "lines": [{"text_key": "paper.mott.look", "narration": true}, {"text_key": "paper.mott.name_ask"}],
+        "choices": [
+          {
+            "text_key": "paper.mott.name_1",
+            "to": "name_bad",
+            "effects": [{"do": "paper_suspicion", "amount": 0.35}]
+          },
+          {"text_key": "paper.mott.name_2", "to": "firm"},
+          {
+            "text_key": "paper.mott.name_3",
+            "to": "name_bad",
+            "effects": [{"do": "paper_suspicion", "amount": 0.35}]
+          }
+        ]
+      },
+      {
+        "id": "name_bad",
+        "lines": [{"text_key": "paper.mott.name_bad"}],
+        "next": [{"when": [{"if": "disguised", "not": true}], "to": "caught"}, {"to": "firm"}]
+      },
+      {
+        "id": "firm",
+        "lines": [{"text_key": "paper.mott.firm_ask"}],
+        "choices": [
+          {"text_key": "paper.mott.firm_1", "to": "day"},
+          {
+            "text_key": "paper.mott.firm_2",
+            "to": "firm_bad",
+            "effects": [{"do": "paper_suspicion", "amount": 0.35}]
+          },
+          {
+            "text_key": "paper.mott.firm_3",
+            "to": "firm_bad",
+            "effects": [{"do": "paper_suspicion", "amount": 0.35}]
+          }
+        ]
+      },
+      {
+        "id": "firm_bad",
+        "lines": [{"text_key": "paper.mott.firm_bad"}],
+        "next": [{"when": [{"if": "disguised", "not": true}], "to": "caught"}, {"to": "day"}]
+      },
+      {
+        "id": "day",
+        "lines": [{"text_key": "paper.mott.day_ask"}],
+        "choices": [
+          {
+            "text_key": "paper.mott.day_1",
+            "to": "day_bad",
+            "effects": [{"do": "paper_suspicion", "amount": 0.35}]
+          },
+          {
+            "text_key": "paper.mott.day_2",
+            "to": "day_bad",
+            "effects": [{"do": "paper_suspicion", "amount": 0.35}]
+          },
+          {"text_key": "paper.mott.day_3", "to": "pass"}
+        ]
+      },
+      {
+        "id": "day_bad",
+        "lines": [{"text_key": "paper.mott.day_bad"}],
+        "next": [{"when": [{"if": "disguised", "not": true}], "to": "caught"}, {"to": "pass"}]
+      },
+      {"id": "caught", "lines": [{"text_key": "paper.mott.caught"}], "next": [{"to": "end"}]},
+      {
+        "id": "pass",
+        "effects": [{"do": "set_flag", "flag": "paper.papers_ok"}],
+        "lines": [
+          {"text_key": "paper.mott.pass_1"},
+          {
+            "text_key": "paper.mott.pass_drost",
+            "when": [{"if": "flag", "flag": "main.reyes_looks_away", "not": true}]
+          },
+          {"text_key": "paper.mott.pass_free", "when": [{"if": "flag", "flag": "main.reyes_looks_away"}]}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.paper.ilves",
+    "npc": "npc.paper.ilves",
+    "when": [{"if": "stage", "quest": "quest.paper.finale", "stage": "blood"}],
+    "priority": 10,
+    "start": [{"to": "ask"}],
+    "nodes": [
+      {
+        "id": "ask",
+        "lines": [
+          {"text_key": "paper.ilves.ask"},
+          {"text_key": "paper.ilves.watched", "narration": true, "when": [{"if": "paper_suspected"}]}
+        ],
+        "choices": [
+          {"text_key": "paper.ilves.arm", "to": "arm"},
+          {
+            "text_key": "paper.ilves.swap",
+            "to": "swap",
+            "when": [{"if": "item", "item": "item.blood_sample", "count": 1}]
+          },
+          {"text_key": "paper.ilves.wait", "to": "end"}
+        ]
+      },
+      {
+        "id": "arm",
+        "lines": [{"text_key": "paper.ilves.needle", "narration": true}],
+        "next": [
+          {"when": [{"if": "paper_blood", "give": "arm"}], "to": "clean"},
+          {"when": [{"if": "viral_load", "min": 75}], "to": "eyes"},
+          {"to": "positive"}
+        ]
+      },
+      {
+        "id": "swap",
+        "lines": [{"text_key": "paper.ilves.swapping", "narration": true}],
+        "next": [
+          {"when": [{"if": "paper_blood", "give": "sample"}], "to": "swapped"},
+          {"when": [{"if": "viral_load", "min": 75}], "to": "eyes"},
+          {"to": "noticed"}
+        ]
+      },
+      {
+        "id": "clean",
+        "effects": [{"do": "set_flag", "flag": "paper.tested"}],
+        "lines": [{"text_key": "paper.ilves.clean_own"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "swapped",
+        "effects": [
+          {"do": "take_item", "item": "item.blood_sample", "count": 1},
+          {"do": "set_flag", "flag": "paper.tested"}
+        ],
+        "lines": [{"text_key": "paper.ilves.swapped"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "positive",
+        "effects": [{"do": "paper_caught"}],
+        "lines": [
+          {"text_key": "paper.ilves.positive", "narration": true},
+          {"text_key": "paper.ilves.guard"}
+        ],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "eyes",
+        "effects": [{"do": "paper_caught"}],
+        "lines": [{"text_key": "paper.ilves.eyes"}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "noticed",
+        "effects": [{"do": "paper_caught"}],
+        "lines": [{"text_key": "paper.ilves.noticed"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.paper.nell",
+    "npc": "npc.paper.nell",
+    "when": [
+      {"if": "stage", "quest": "quest.paper.finale", "stage": "line"},
+      {"if": "flag", "flag": "paper.gave_sample", "not": true},
+      {"if": "flag", "flag": "paper.nell_held", "not": true}
+    ],
+    "priority": 10,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "paper.nell.look", "narration": true},
+          {"text_key": "paper.nell.a_1"},
+          {"text_key": "paper.nell.a_2"}
+        ],
+        "choices": [
+          {
+            "text_key": "paper.nell.give_clean",
+            "to": "gave",
+            "when": [
+              {"if": "item", "item": "item.blood_sample", "count": 1},
+              {"if": "paper_blood", "give": "arm"}
+            ],
+            "effects": [
+              {"do": "take_item", "item": "item.blood_sample", "count": 1},
+              {"do": "set_flag", "flag": "paper.gave_sample"}
+            ]
+          },
+          {
+            "text_key": "paper.nell.give_need",
+            "to": "gave",
+            "when": [
+              {"if": "item", "item": "item.blood_sample", "count": 1},
+              {"if": "paper_blood", "give": "arm", "not": true}
+            ],
+            "effects": [
+              {"do": "take_item", "item": "item.blood_sample", "count": 1},
+              {"do": "set_flag", "flag": "paper.gave_sample"}
+            ]
+          },
+          {"text_key": "paper.nell.keep", "to": "end"}
+        ]
+      },
+      {
+        "id": "gave",
+        "lines": [{"text_key": "paper.nell.gave_1", "narration": true}, {"text_key": "paper.nell.gave_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.paper.drost",
+    "npc": "npc.paper.drost",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "effects": [{"do": "paper_suspicion", "amount": 0.6}],
+        "lines": [{"text_key": "paper.drost.a_1"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  }
+]

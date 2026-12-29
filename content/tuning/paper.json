@@ -29,5 +29,140 @@
     "clean_below": 20,
     "eyes_from": 75,
     "watched_from": 0.6
+  },
+  "shift": {
+    "check_seconds": 0.5,
+    "near_m": 25,
+    "leave_m": 24,
+    "call_out_seconds": 4
+  },
+  "line": {
+    "spacing_m": 2,
+    "place_m": 1.2,
+    "call_seconds": 4,
+    "test_seconds": 3,
+    "attention": 0.6
+  },
+  "drost": {
+    "sight_m": 5.5,
+    "view_degrees": 170,
+    "face_degrees": 150,
+    "rest_seconds": 3
+  },
+  "cells": {
+    "mott": [
+      17,
+      41
+    ],
+    "ilves": [
+      15,
+      17
+    ],
+    "patient": [
+      15,
+      19
+    ],
+    "front": [
+      16,
+      25
+    ],
+    "held": [
+      30,
+      15
+    ],
+    "exit": [
+      38,
+      41
+    ],
+    "drost_east": [
+      27,
+      28
+    ],
+    "drost_west": [
+      11,
+      28
+    ],
+    "call_out": [
+      27,
+      41
+    ]
+  },
+  "zones": {
+    "dress": [
+      [
+        0,
+        36,
+        20,
+        11
+      ]
+    ],
+    "gate": [
+      [
+        0,
+        36,
+        20,
+        11
+      ]
+    ],
+    "line": [
+      [
+        0,
+        36,
+        26,
+        11
+      ],
+      [
+        9,
+        32,
+        26,
+        6
+      ],
+      [
+        9,
+        14,
+        26,
+        19
+      ]
+    ],
+    "blood": [
+      [
+        0,
+        36,
+        26,
+        11
+      ],
+      [
+        9,
+        32,
+        26,
+        6
+      ],
+      [
+        9,
+        14,
+        26,
+        19
+      ]
+    ],
+    "out": [
+      [
+        0,
+        36,
+        42,
+        11
+      ],
+      [
+        9,
+        32,
+        26,
+        6
+      ],
+      [
+        9,
+        14,
+        26,
+        19
+      ]
+    ]
   }
 }

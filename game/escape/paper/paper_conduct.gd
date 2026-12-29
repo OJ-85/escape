@@ -24,6 +24,8 @@ var is_trespassing: bool = false
 var viral_load: float = 0.0
 ## Distance to the nearest person who watches, in metres.
 var nearest_m: float = INF
+## How well it is seen, from 0 for not at all to 1.
+var attention: float = 0.0
 
 
 ## Everything that is wrong, the worst first.

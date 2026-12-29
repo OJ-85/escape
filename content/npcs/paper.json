@@ -1,0 +1,56 @@
+[
+  {
+    "id": "npc.paper.mott",
+    "name_key": "paper.mott.name",
+    "look": "trooper",
+    "colour": "#9aa38c",
+    "essential": true,
+    "walk_speed_mps": 1.6,
+    "barks": ["paper.mott.bark_1"]
+  },
+  {
+    "id": "npc.paper.ilves",
+    "name_key": "paper.ilves.name",
+    "look": "trooper",
+    "colour": "#dfe6e2",
+    "essential": true,
+    "walk_speed_mps": 1.6,
+    "barks": ["paper.ilves.bark_1"]
+  },
+  {
+    "id": "npc.paper.drost",
+    "name_key": "paper.drost.name",
+    "look": "trooper",
+    "colour": "#8fa0c4",
+    "essential": true,
+    "walk_speed_mps": 1.5,
+    "barks": ["paper.drost.bark_1"]
+  },
+  {
+    "id": "npc.paper.nell",
+    "name_key": "paper.nell.name",
+    "look": "survivor",
+    "colour": "#c9a78f",
+    "essential": true,
+    "walk_speed_mps": 1.9,
+    "barks": ["paper.nell.bark_1"]
+  },
+  {
+    "id": "npc.paper.hand_1",
+    "name_key": "paper.hand.name",
+    "look": "survivor",
+    "colour": "#a9bccb",
+    "essential": true,
+    "walk_speed_mps": 1.9,
+    "barks": ["paper.hand_1.bark_1"]
+  },
+  {
+    "id": "npc.paper.hand_2",
+    "name_key": "paper.hand.name",
+    "look": "survivor",
+    "colour": "#a9bccb",
+    "essential": true,
+    "walk_speed_mps": 1.9,
+    "barks": ["paper.hand_2.bark_1"]
+  }
+]

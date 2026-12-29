@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "paper_suspicion",
+      "script": "res://game/escape/paper/paper_rules.gd",
+      "params": {"fields": {"amount": "number"}}
+    },
+    {"id": "paper_caught", "script": "res://game/escape/paper/paper_rules.gd", "params": {"fields": {}}},
+    {
+      "id": "paper_kit",
+      "script": "res://game/escape/paper/paper_rules.gd",
+      "params": {"fields": {"taken": "boolean"}}
+    },
+    {
+      "id": "paper_leave_behind",
+      "script": "res://game/escape/paper/paper_rules.gd",
+      "params": {"fields": {}}
+    }
+  ]
+}

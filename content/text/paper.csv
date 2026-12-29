@@ -14,3 +14,88 @@ paper.panel.veins,Your veins show. Keep your distance.
 paper.panel.close,Not so close
 paper.panel.watched,They see a contractor
 paper.panel.unwatched,Nobody is looking
+paper.item.orders.name,Transfer order
+paper.item.orders.desc,"Robin Aldous, Halden Sanitation. Entered on day 61. Released through Checkpoint 9."
+paper.item.sample.name,Vial of clean blood
+paper.item.sample.desc,"Somebody else's, and warm from your pocket. It will do for one test."
+paper.hand.name,Contractor
+paper.mott.name,Sergeant Mott
+paper.mott.bark_1,Keep the road clear.
+paper.ilves.name,Corporal Ilves
+paper.ilves.bark_1,Wait until you are called.
+paper.drost.name,Lieutenant Drost
+paper.drost.bark_1,As you were.
+paper.nell.name,Nell
+paper.nell.bark_1,Eyes front. That is what they like.
+paper.hand_1.bark_1,Ninety days in here. Ninety.
+paper.hand_2.bark_1,Do not talk in the line.
+paper.route.name,Paper
+paper.route.plan,"Walk out through Checkpoint 9 as a contractor of the Authority. A uniform, a transfer order, and blood that does not show."
+paper.need.uniform,A contractor's uniform
+paper.need.uniform_hint,The contractors of the Buffer kept theirs in the motor pool.
+paper.need.orders,A transfer order with a stamp and a name
+paper.need.orders_hint,Emmett Sayre in the Brennock terminal draws the sheet.
+paper.need.blood,"Blood that passes: a Viral Load below 20, or a clean vial and eyes that have not turned"
+paper.need.blood_hint,Dr. Okafor at the field hospital can draw a vial. Carry it with you.
+paper.finale.title,Robin Aldous
+paper.finale.summary,"Walk through Checkpoint 9 by day. Put on the uniform, keep your hands empty, do not run, and know what your papers say."
+paper.toast.failed,You tear off the uniform. There are copies of everything at the board.
+paper.finale.dress,Put on the uniform
+paper.finale.gate,"Show your papers to the sergeant on the road at Checkpoint 9, by day"
+paper.finale.line,Stand at the end of the line in the yard until you are called
+paper.finale.blood,Take the blood test in the tent
+paper.finale.out,Walk to the inner gate. Do not run.
+paper.mott.shut,The line opens at seven and closes at nine in the evening. Come back by daylight.
+paper.mott.who,"Contractors only, in uniform. Step away from the barrier."
+paper.mott.look,"The sergeant holds your sheet up to the light, and then looks at you the same way."
+paper.mott.name_ask,Name?
+paper.mott.name_1,Robin Aldiss.
+paper.mott.name_2,Robin Aldous.
+paper.mott.name_3,It is on the sheet.
+paper.mott.name_bad,"It says Aldous. I would know my own name before breakfast, but that is me."
+paper.mott.firm_ask,And you work for?
+paper.mott.firm_1,Halden Sanitation.
+paper.mott.firm_2,Ostrander.
+paper.mott.firm_3,The motor pool.
+paper.mott.firm_bad,"Not according to this, you do not."
+paper.mott.day_ask,Which day did you come in?
+paper.mott.day_1,Day 16.
+paper.mott.day_2,I have lost count.
+paper.mott.day_3,Day 61.
+paper.mott.day_bad,"Long shift, was it?"
+paper.mott.caught,Stay exactly where you are.
+paper.mott.pass_1,"Fine. Through the gap into the yard, end of the line. Hands where we can see them."
+paper.mott.pass_drost,"Lieutenant Drost walks the line today. You two shared a hut, so you will have things to talk about."
+paper.mott.pass_free,Nobody walks the line today. Captain Reyes wanted the lieutenant for something.
+paper.ilves.ask,Left sleeve up. It takes a second.
+paper.ilves.watched,The guard at the door has not taken their eyes off your hands.
+paper.ilves.arm,(Hold out your own arm.)
+paper.ilves.swap,(Palm the vial and let Ilves draw from that.)
+paper.ilves.wait,Give me a moment.
+paper.ilves.needle,The needle goes in. The strip lies on the tray between you.
+paper.ilves.swapping,"You cough, and turn, and the vial is where your arm should be."
+paper.ilves.clean_own,"White. You would be surprised how rarely I see that. Go on, out to the road and through."
+paper.ilves.swapped,"White. Cold hands, though. Go on, out to the road and through."
+paper.ilves.positive,The strip goes dark from one end to the other. Ilves takes one step back.
+paper.ilves.guard,Guard. Guard!
+paper.ilves.eyes,I do not need the strip. Look at me. Look at me. Guard!
+paper.ilves.noticed,What is that in your hand? Guard!
+paper.nell.look,The woman ahead of you keeps her sleeve pulled down over her wrist.
+paper.nell.a_1,My bunkmate bit me on Tuesday. She did not mean to. It hardly shows.
+paper.nell.a_2,My boy is on the other side of that gate. So I am going to the test. What else can I do?
+paper.nell.give_clean,(Give her your vial. Your own blood will do.)
+paper.nell.give_need,(Give her your vial. Without it you will not pass.)
+paper.nell.keep,I am sorry.
+paper.nell.gave_1,She closes her hand around it without looking down.
+paper.nell.gave_2,"His name is Tobias. I will tell him yours, whatever it is."
+paper.drost.a_1,You are not Aldous. Are you? Turn to the light.
+paper.ilves.next,Next.
+paper.ilves.clean,White. Go on through.
+paper.ilves.nell_held,"Dark. I am sorry. Over there, please, and sit down."
+paper.mott.you,You! Aldous!
+paper.mott.luck,You forgot to sign out. Never mind. Good luck out there.
+ending.paper.title,Paper
+ending.paper.gate,"The inner gate rolls shut behind Robin Aldous, who came in on day 61 to wash trucks and went home. You keep walking at the same pace until the road bends."
+ending.paper.nell_out,"At the bus shelter a woman is on her knees in the gravel, holding a boy who is too big to be held like that. She sees you over his shoulder. She does not say your name, because she never learned it."
+ending.paper.nell_held,At the bus shelter a boy is waiting with a bag on his lap. He looks at every uniform that comes through the gate. He looks at yours.
+ending.paper.name,"For years you answer to Aldous. Sayre wrote down whose name it was, and one day somebody does ask."
