@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "name_key",
+    "desc_key",
+    "state",
+    "effects"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "desc_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "attuned",
+        "kin",
+        "turning"
+      ],
+      "description": "The state that offers it. It works while the load is at least that high."
+    },
+    "effects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sense_m": {
+          "type": "number"
+        },
+        "night_vision": {
+          "type": "number"
+        },
+        "glare": {
+          "type": "number"
+        },
+        "bleed_stop_seconds": {
+          "type": "number"
+        },
+        "max_health": {
+          "type": "number"
+        },
+        "melee_damage": {
+          "type": "number"
+        },
+        "speed": {
+          "type": "number"
+        },
+        "stamina_regen": {
+          "type": "number"
+        }
+      },
+      "description": "Added to those of the state. See docs/features/viral.md."
+    }
+  }
+}

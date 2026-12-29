@@ -110,6 +110,7 @@ func _loot(loot: String) -> bool:
 
 ## Fights whatever hunts the player, heals, and reports whether the player is still alive.
 func _clear_hunters(reach_m: float = 9.0) -> bool:
+	await _answer_choice()
 	await _heal()
 	for _round: int in 12:
 		var enemy: Infected = _nearest(reach_m)
@@ -127,6 +128,19 @@ func _heal() -> void:
 		if _health() <= 0.0 or (_health() >= FIT_HEALTH and not bleeds):
 			return
 		await _bot.press(&"quick_heal")
+
+
+## Enough bites offer a mutation, and the game waits until the player has picked one.
+func _answer_choice() -> void:
+	for layer: Node in _things("ViralChoiceLayer"):
+		if (layer as ViralChoiceLayer).screen != null:
+			for pressed: bool in [true, false]:
+				var event: InputEventAction = InputEventAction.new()
+				event.action = &"ui_accept"
+				event.pressed = pressed
+				Input.parse_input_event(event)
+				await _bot.frames(5)
+			assert_false(get_tree().paused, "picking a mutation lets the game go on")
 
 
 func _nearest(reach_m: float) -> Infected:

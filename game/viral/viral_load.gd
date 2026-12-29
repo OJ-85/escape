@@ -29,6 +29,9 @@ const EFFECTS: Array[StringName] = [
 	&"glare",
 	&"daylight_damage_per_second",
 	&"trade_refused",
+	&"false_ripples_per_minute",
+	&"phantoms_per_minute",
+	&"bleed_stop_seconds",
 	&"max_health",
 	&"melee_damage",
 	&"price",
@@ -39,6 +42,8 @@ const EFFECTS: Array[StringName] = [
 const NEARLY: float = 0.001
 
 var state: StringName = CLEAN
+## The mutation picked for each state. It stays when the load falls, but sleeps.
+var mutations: Dictionary[StringName, StringName] = {}
 
 var _announced_value: float = -1.0
 
@@ -123,14 +128,42 @@ func is_trade_refused() -> bool:
 	return effect(&"trade_refused") > 0.0
 
 
+## The first state reached whose mutation has not been picked yet, or empty.
+func pending_choice() -> StringName:
+	for each: StringName in STATES:
+		if is_at_least(each) and not mutations.has(each):
+			if not ViralMutationDef.offered_by(each).is_empty():
+				return each
+	return &""
+
+
+func choose(mutation: ViralMutationDef) -> void:
+	mutations[mutation.state] = mutation.id
+
+
 func save_state() -> Dictionary:
-	return {"state": String(state), "health_factor": body.health_factor}
+	var picked: Array[String] = []
+	for id: StringName in mutations.values():
+		picked.append(String(id))
+	return {
+		"state": String(state),
+		"health_factor": body.health_factor,
+		"mutations": picked,
+	}
 
 
 func load_state(data: Dictionary) -> void:
 	state = StringName(data["state"] as String)
 	body.health_factor = data["health_factor"] as float
+	mutations.clear()
+	for id: String in data.get("mutations", []):
+		if Content.registry(ViralMutationDef.KIND).has(StringName(id)):
+			choose(ViralMutationDef.find(StringName(id)))
 
 
 func _effect_sources() -> Array[Dictionary]:
-	return [tuning().table("states.%s.effects" % state)]
+	var sources: Array[Dictionary] = [tuning().table("states.%s.effects" % state)]
+	for each: StringName in mutations:
+		if is_at_least(each):
+			sources.append(ViralMutationDef.find(mutations[each]).effects)
+	return sources
