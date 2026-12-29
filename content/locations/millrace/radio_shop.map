@@ -30,7 +30,7 @@ e escape_board
 T tile asset=tile.world.floor_lino physics=low
 k prop asset=sprite.world.counter physics=low
 V container kind=shelf loot=loot.millrace.radio_parts
-0 marker id=millrace.radio_shop.set
+0 marker id=millrace.radio_shop.set radio=npc.act1.wren
 z spawn enemy=enemy.husk state=dormant
 N container kind=crate loot=loot.common.electronics
 Y container kind=crate loot=loot.common.night_cache

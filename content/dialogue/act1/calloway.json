@@ -1,0 +1,36 @@
+[
+  {
+    "id": "dialogue.act1.calloway", "npc": "npc.act1.calloway",
+    "start": [{"when": [{"if": "flag", "flag": "act1.calloway_met"}], "to": "hub"}, {"to": "first"}],
+    "nodes": [
+      {
+        "id": "first", "effects": [{"do": "set_flag", "flag": "act1.calloway_met"}],
+        "lines": [
+          {"text_key": "act1.calloway.first_1", "narration": true},
+          {"text_key": "act1.calloway.first_2"},
+          {"text_key": "act1.calloway.first_3"}
+        ],
+        "next": [{"to": "hub"}]
+      },
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "act1.calloway.hub_1"}],
+        "choices": [
+          {"text_key": "act1.calloway.hub_c1", "to": "brennock", "once": true},
+          {"text_key": "act1.calloway.hub_c2", "to": "gate", "once": true},
+          {"text_key": "act1.calloway.hub_c3", "to": "ankle", "once": true},
+          {"text_key": "act1.calloway.hub_c4", "to": "end"}
+        ]
+      },
+      {
+        "id": "brennock",
+        "lines": [
+          {"text_key": "act1.calloway.brennock_1"},
+          {"text_key": "act1.calloway.brennock_2"}
+        ],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "gate", "lines": [{"text_key": "act1.calloway.gate_1"}], "next": [{"to": "hub"}]},
+      {"id": "ankle", "lines": [{"text_key": "act1.calloway.ankle_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]

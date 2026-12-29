@@ -1,0 +1,90 @@
+[
+  {
+    "id": "quest.act1.air_dusk", "hidden": true, "auto_start": true, "title_key": "act1.band.title",
+    "summary_key": "act1.band.summary",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "phase", "phase": "dusk"},
+      {"if": "day", "max": 1},
+      {"if": "quest", "quest": "quest.act1.band", "state": "completed"}
+    ],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.act1.dusk_one"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "act1.band.title",
+            "when": [{"if": "region", "region": "region.millrace"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.air_night", "hidden": true, "auto_start": true, "title_key": "act1.band.title",
+    "summary_key": "act1.band.summary",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "phase", "phase": "night"},
+      {"if": "day", "max": 1},
+      {"if": "hideout_claimed", "hideout": "hideout.millrace.firehouse"}
+    ],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.act1.night_one"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "act1.band.title",
+            "when": [{"if": "region", "region": "region.millrace"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.air_bulletin", "hidden": true, "auto_start": true,
+    "title_key": "act1.band.title", "summary_key": "act1.band.summary",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "phase", "phase": "day"},
+      {"if": "day", "min": 3},
+      {"if": "quest", "quest": "quest.act1.band", "state": "completed"}
+    ],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.act1.bulletin"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "act1.band.title",
+            "when": [{"if": "region", "region": "region.millrace"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.air_scream", "hidden": true, "auto_start": true,
+    "title_key": "act1.band.title", "summary_key": "act1.band.summary",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "phase", "phase": "dusk"},
+      {"if": "day", "min": 4},
+      {"if": "quest", "quest": "quest.act1.band", "state": "completed"}
+    ],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.act1.scream"}],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said", "type": "meet", "text_key": "act1.band.title",
+            "when": [{"if": "region", "region": "region.millrace"}]
+          }
+        ]
+      }
+    ]
+  }
+]

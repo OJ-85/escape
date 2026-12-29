@@ -193,7 +193,7 @@ low = PackedInt32Array(8, 0, 1, 5, 0, 5, 9, 1)
 gap = PackedInt32Array(9, 0, 7, 6, 0, 6, 16, 10)
 walk_points = PackedVector2Array(3, 110, 3, 146, 206, 3, 206, 110, 242, 3, 242, 110, 242, 146)
 walk_polygons = Array[PackedInt32Array]([PackedInt32Array(2, 4, 5, 3), PackedInt32Array(0, 3, 5, 6, 1)])
-markers = Array[Dictionary]([{"type": &"link", "cell": Vector2i(16, 20), "props": {"kind": "ladder", "to": "street"}}, {"type": &"marker", "cell": Vector2i(23, 20), "props": {"id": "millrace.tower.top"}}])
+markers = Array[Dictionary]([{"type": &"link", "cell": Vector2i(16, 20), "props": {"kind": "ladder", "to": "street"}}, {"type": &"marker", "cell": Vector2i(23, 20), "props": {"hold": "3", "id": "millrace.tower.top", "use": "act1.use.relay"}}])
 
 [sub_resource type="Resource" id="roof_2_1"]
 script = ExtResource("2")

@@ -74,6 +74,10 @@ func test_the_trader_lives_away_from_the_infected() -> void:
 	var people: Array[String] = []
 	for marker: Dictionary in _info("church").markers(&"spawn"):
 		people.append((marker["props"] as Dictionary).get("npc", "somebody else") as String)
-	assert_eq(people, ["npc.millrace.pruitt"] as Array[String])
+	people.sort()
+	var expected: Array[String] = [
+		"npc.act1.calloway", "npc.act1.dunn", "npc.act1.haddad", "npc.millrace.pruitt"
+	]
+	assert_eq(people, expected)
 	var trader: TraderDef = Content.registry(&"traders").get_def(&"trader.millrace.pruitt")
 	assert_eq(trader.npc, &"npc.millrace.pruitt")

@@ -1,0 +1,147 @@
+[
+  {
+    "id": "dialogue.act1.wren", "npc": "npc.act1.wren",
+    "start": [
+      {"when": [{"if": "quest", "quest": "quest.act1.band", "state": "completed"}], "to": "hub"},
+      {"to": "early"}
+    ],
+    "nodes": [
+      {"id": "early", "lines": [{"text_key": "act1.wren.early_1"}], "next": [{"to": "end"}]},
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "act1.wren.hub_1"}],
+        "choices": [
+          {"text_key": "act1.wren.hub_c1", "to": "where", "once": true},
+          {"text_key": "act1.wren.hub_c2", "to": "rules"},
+          {"text_key": "act1.wren.hub_c3", "to": "now"},
+          {"text_key": "act1.wren.hub_c4", "to": "end"}
+        ]
+      },
+      {
+        "id": "where",
+        "lines": [{"text_key": "act1.wren.where_1"}, {"text_key": "act1.wren.where_2"}],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "rules", "lines": [{"text_key": "act1.wren.rules_1"}], "next": [{"to": "hub"}]},
+      {
+        "id": "now",
+        "lines": [
+          {
+            "text_key": "act1.wren.now_1",
+            "when": [{"if": "quest", "quest": "quest.act1.engine_house", "state": "active"}]
+          },
+          {
+            "text_key": "act1.wren.now_2",
+            "when": [{"if": "quest", "quest": "quest.act1.hall", "state": "active"}]
+          },
+          {
+            "text_key": "act1.wren.now_3",
+            "when": [{"if": "quest", "quest": "quest.act1.tower", "state": "active"}]
+          },
+          {"text_key": "act1.wren.now_4"}
+        ],
+        "next": [{"to": "hub"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.wren_first", "npc": "npc.act1.wren",
+    "when": [{"if": "stage", "quest": "quest.act1.band", "stage": "answer"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.wren_first.a_1", "narration": true},
+          {"text_key": "act1.wren_first.a_2"},
+          {"text_key": "act1.wren_first.a_3"}
+        ],
+        "choices": [
+          {"text_key": "act1.wren_first.a_c1", "to": "who", "once": true},
+          {"text_key": "act1.wren_first.a_c2", "to": "what", "once": true},
+          {"text_key": "act1.wren_first.a_c3", "to": "out"}
+        ]
+      },
+      {"id": "who", "lines": [{"text_key": "act1.wren_first.who_1"}], "next": [{"to": "more"}]},
+      {
+        "id": "what",
+        "lines": [{"text_key": "act1.wren_first.what_1"}, {"text_key": "act1.wren_first.what_2"}],
+        "next": [{"to": "more"}]
+      },
+      {
+        "id": "more",
+        "choices": [
+          {"text_key": "act1.wren_first.more_c1", "to": "who", "once": true},
+          {"text_key": "act1.wren_first.more_c2", "to": "what", "once": true},
+          {"text_key": "act1.wren_first.more_c3", "to": "out"}
+        ]
+      },
+      {
+        "id": "out",
+        "lines": [
+          {"text_key": "act1.wren_first.out_1"},
+          {"text_key": "act1.wren_first.out_2"},
+          {"text_key": "act1.wren_first.out_3"},
+          {"text_key": "act1.wren_first.out_4"}
+        ],
+        "choices": [
+          {"text_key": "act1.wren_first.out_c1", "to": "where"},
+          {"text_key": "act1.wren_first.out_c2", "to": "why", "once": true}
+        ]
+      },
+      {"id": "why", "lines": [{"text_key": "act1.wren_first.why_1"}], "next": [{"to": "where"}]},
+      {
+        "id": "where",
+        "lines": [{"text_key": "act1.wren_first.where_1"}, {"text_key": "act1.wren_first.where_2"}],
+        "choices": [{"text_key": "act1.wren_first.where_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.wren_board", "npc": "npc.act1.wren",
+    "when": [{"if": "stage", "quest": "quest.act1.tower", "stage": "call"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.wren_board.a_1"},
+          {"text_key": "act1.wren_board.a_2"},
+          {"text_key": "act1.wren_board.a_3"},
+          {"text_key": "act1.wren_board.a_4"}
+        ],
+        "choices": [
+          {"text_key": "act1.wren_board.a_c1", "to": "help", "once": true},
+          {"text_key": "act1.wren_board.a_c2", "to": "say", "once": true},
+          {"text_key": "act1.wren_board.a_c3", "to": "first"}
+        ]
+      },
+      {"id": "help", "lines": [{"text_key": "act1.wren_board.help_1"}], "next": [{"to": "more"}]},
+      {
+        "id": "say",
+        "lines": [{"text_key": "act1.wren_board.say_1"}, {"text_key": "act1.wren_board.say_2"}],
+        "next": [{"to": "more"}]
+      },
+      {
+        "id": "more",
+        "choices": [
+          {"text_key": "act1.wren_board.more_c1", "to": "help", "once": true},
+          {"text_key": "act1.wren_board.more_c2", "to": "say", "once": true},
+          {"text_key": "act1.wren_board.more_c3", "to": "first"}
+        ]
+      },
+      {
+        "id": "first",
+        "lines": [{"text_key": "act1.wren_board.first_1"}, {"text_key": "act1.wren_board.first_2"}],
+        "choices": [
+          {
+            "text_key": "act1.wren_board.first_c1", "to": "yes",
+            "effects": [{"do": "set_flag", "flag": "act1.wren_trust"}]
+          },
+          {"text_key": "act1.wren_board.first_c2", "to": "no"}
+        ]
+      },
+      {"id": "yes", "lines": [{"text_key": "act1.wren_board.yes_1"}], "next": [{"to": "end"}]},
+      {"id": "no", "lines": [{"text_key": "act1.wren_board.no_1"}], "next": [{"to": "end"}]}
+    ]
+  }
+]

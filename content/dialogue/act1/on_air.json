@@ -1,0 +1,95 @@
+[
+  {
+    "id": "dialogue.act1.static", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.static.a_1", "speaker": "npc.act1.voice"},
+          {"text_key": "act1.static.a_2", "speaker": "npc.act1.voice"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.torch", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "act1.torch.a_1"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.act1.arrived", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "act1.arrived.a_1"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.act1.claimed", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "act1.claimed.a_1"}, {"text_key": "act1.claimed.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.dusk_one", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "act1.dusk_one.a_1"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.act1.night_one", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "act1.night_one.a_1"}, {"text_key": "act1.night_one.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.morning", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.morning.a_1"},
+          {"text_key": "act1.morning.a_2"},
+          {"text_key": "act1.morning.a_3"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.bulletin", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.bulletin.a_1", "speaker": "npc.act1.bulletin"},
+          {"text_key": "act1.bulletin.a_2", "speaker": "npc.act1.bulletin"},
+          {"text_key": "act1.bulletin.a_3"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.scream", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "act1.scream.a_1"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.act1.spliced", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.spliced.a_1"},
+          {"text_key": "act1.spliced.a_2"},
+          {"text_key": "act1.spliced.a_3"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.pinned", "npc": "npc.act1.wren", "mode": "radio", "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "act1.pinned.a_1"}], "next": [{"to": "end"}]}]
+  }
+]

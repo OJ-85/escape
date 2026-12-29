@@ -1,0 +1,122 @@
+[
+  {
+    "id": "quest.act1.job_food", "title_key": "act1.job_food.title",
+    "summary_key": "act1.job_food.summary", "faction": "faction.holdouts",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "quest", "quest": "quest.act1.hall", "state": "completed"}
+    ],
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 8},
+      {"do": "give_item", "item": "item.wood", "count": 8},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "bring",
+        "objectives": [
+          {
+            "id": "tins", "type": "deliver", "text_key": "act1.job_food.tins",
+            "item": "item.canned_food", "count": 4, "npc": "npc.millrace.pruitt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.job_clinic", "title_key": "act1.job_clinic.title",
+    "summary_key": "act1.job_clinic.summary", "faction": "faction.holdouts",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "quest", "quest": "quest.act1.hall", "state": "completed"}
+    ],
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 12},
+      {"do": "give_item", "item": "item.respirator", "count": 1},
+      {"do": "give_item", "item": "item.suppressant", "count": 1}
+    ],
+    "stages": [
+      {
+        "id": "den",
+        "objectives": [
+          {
+            "id": "heart", "type": "meet", "text_key": "act1.job_clinic.heart",
+            "when": [{"if": "den_cleared", "den": "den.millrace.clinic"}]
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "haddad", "type": "talk", "text_key": "act1.job_clinic.haddad",
+            "npc": "npc.act1.haddad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.job_shop", "title_key": "act1.job_shop.title",
+    "summary_key": "act1.job_shop.summary", "faction": "faction.holdouts",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "den_cleared", "den": "den.millrace.clinic"}
+    ],
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 10},
+      {"do": "give_item", "item": "item.uv_lamp", "count": 1},
+      {"do": "give_item", "item": "item.battery", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "claim",
+        "objectives": [
+          {
+            "id": "shop", "type": "meet", "text_key": "act1.job_shop.shop",
+            "when": [{"if": "hideout_claimed", "hideout": "hideout.millrace.radio_shop"}]
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {"id": "dunn", "type": "talk", "text_key": "act1.job_shop.dunn", "npc": "npc.act1.dunn"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.job_letters", "title_key": "act1.job_letters.title",
+    "summary_key": "act1.job_letters.summary", "faction": "faction.holdouts",
+    "requires": [
+      {"if": "region", "region": "region.millrace"},
+      {"if": "quest", "quest": "quest.act1.hall", "state": "completed"}
+    ],
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 10},
+      {"do": "give_item", "item": "item.firecrackers", "count": 4}
+    ],
+    "stages": [
+      {
+        "id": "find",
+        "objectives": [
+          {
+            "id": "bag", "type": "interact", "text_key": "act1.job_letters.bag",
+            "place": "millrace.station.bag"
+          }
+        ],
+        "on_done": [{"do": "give_item", "item": "item.courier_bag", "count": 1}]
+      },
+      {
+        "id": "bring",
+        "objectives": [
+          {
+            "id": "letters", "type": "deliver", "text_key": "act1.job_letters.letters",
+            "item": "item.courier_bag", "npc": "npc.act1.calloway"
+          }
+        ]
+      }
+    ]
+  }
+]

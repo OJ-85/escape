@@ -1,0 +1,202 @@
+keys,en
+act1.static.a_1,Any station. Any station on the utility band.
+act1.static.a_2,"If you can hear this, find the set and key it. I will wait."
+act1.torch.a_1,Good. Use it indoors and keep it off in the street. Light shows you to everything that looks.
+act1.arrived.a_1,"That is the place. There will be some inside. By day they sleep, so go slowly and strike first."
+act1.claimed.a_1,Good work. Now the doors. Boards hold longer than hinges do.
+act1.claimed.a_2,"The generator runs the lamps, but it is loud. Use it when you need it."
+act1.dusk_one.a_1,"That is the light going. Whatever you are doing, finish it indoors."
+act1.night_one.a_1,They are moving. I can hear it through your set.
+act1.night_one.a_2,Stay behind the boards. Morning is at six. I will be here.
+act1.morning.a_1,"Six o'clock, and you are still there. The one before you was not."
+act1.morning.a_2,"There is a handbell on your side of town. Every morning, the same time."
+act1.morning.a_3,I think it is Saint Brendan's. Somebody there is alive.
+act1.bulletin.a_1,This is the Federal Containment Authority. Calder remains closed.
+act1.bulletin.a_2,There are no survivors inside the Line. Do not approach it.
+act1.bulletin.a_3,"Every day, the same words. You get used to it. No. You do not."
+act1.scream.a_1,"If you hear a scream tonight, do not go and look. It is calling the others."
+act1.spliced.a_1,There you are. Clear as a wire. I can hear the wind up there.
+act1.spliced.a_2,"Look east, past the river. The tall one is the Brennock mast. Remember it."
+act1.spliced.a_3,Now go home and call me from your own set. I want to show you how people get out.
+act1.pinned.a_1,One pin is not a plan. But yesterday you had none.
+act1.wren_first.a_1,The set in the bunk room is warm. Somebody is breathing on the other end.
+act1.wren_first.a_2,Say again? There is a person on this band? Keep the volume low.
+act1.wren_first.a_3,My name is Wren. I have called on this band for two weeks. You are the first to answer.
+act1.wren_first.a_c1,Who are you?
+act1.wren_first.a_c2,"What are they, out there?"
+act1.wren_first.a_c3,How do I get out of here?
+act1.wren_first.who_1,Someone with a receiver and a map of the power grid. That is all I can say over the air.
+act1.wren_first.what_1,"You saw how it began. The fever, the white skin, and the Line going up on day six."
+act1.wren_first.what_2,This is day forty-one. They are not sick any more. They are what the sickness made.
+act1.wren_first.more_c1,Who are you?
+act1.wren_first.more_c2,"What are they, out there?"
+act1.wren_first.more_c3,How do I get out?
+act1.wren_first.out_1,Not today. Today you learn three things.
+act1.wren_first.out_2,"One. Light hurts them. By day they lie in dark rooms. If a window is black at noon, leave it be."
+act1.wren_first.out_3,"Two. They hunt by sound. Walk when you want to run, and shut what you open."
+act1.wren_first.out_4,Three. At nine in the evening the sun goes and they come out. Be behind a good door by then.
+act1.wren_first.out_c1,Where is a good door?
+act1.wren_first.out_c2,Why are you helping me?
+act1.wren_first.why_1,Because you answered.
+act1.wren_first.where_1,"Engine House 3. Brick walls, real doors, a generator. It is a few blocks from you."
+act1.wren_first.where_2,Take a torch first. A line depot has torches in the lockers.
+act1.wren_first.where_c1,I am on my way.
+act1.wren_board.a_1,"That is your own set. Good. Sit down, this takes a minute."
+act1.wren_board.a_2,"I keep a board here, with every way out that anybody has tried. You should have one too."
+act1.wren_board.a_3,The first pin is the mast in Brennock. The transmitter still works.
+act1.wren_board.a_4,"If the world heard who is alive in here, they could not keep the Line shut."
+act1.wren_board.a_c1,Would you help me do it?
+act1.wren_board.a_c2,What do they say about us out there?
+act1.wren_board.a_c3,What do I do first?
+act1.wren_board.help_1,I can open the channel. I cannot climb the mast.
+act1.wren_board.say_1,That nobody inside is alive. I have read that sentence twice a day since it started.
+act1.wren_board.say_2,Heard it. I have heard it read.
+act1.wren_board.more_c1,Would you help me do it?
+act1.wren_board.more_c2,What do they say about us out there?
+act1.wren_board.more_c3,What do I do first?
+act1.wren_board.first_1,Put it on the board in the engine house. Then we find you a way over the river.
+act1.wren_board.first_2,"And I need to know one thing. If I tell you to move, will you move?"
+act1.wren_board.first_c1,Yes. I trust you.
+act1.wren_board.first_c2,I will decide that when it happens.
+act1.wren_board.yes_1,Then I will try to deserve it.
+act1.wren_board.no_1,Good. That is what I would say.
+act1.wren.early_1,"Find that torch, then get to Engine House 3. We can talk when you have a door to shut."
+act1.wren.hub_1,Wren here. Go ahead.
+act1.wren.hub_c1,"Where are you, Wren?"
+act1.wren.hub_c2,Tell me the rules again.
+act1.wren.hub_c3,What should I do now?
+act1.wren.hub_c4,Out.
+act1.wren.where_1,Somewhere with four walls and a door that locks from the outside.
+act1.wren.where_2,Ask me something else.
+act1.wren.rules_1,"Light hurts them. Sound brings them. Nine in the evening, behind a door."
+act1.wren.now_1,"Make that engine house yours, and be inside it when the light goes."
+act1.wren.now_2,The bell. Go to Saint Brendan's and see who rings it.
+act1.wren.now_3,Get me a better line. There is a relay box at the top of the water tower.
+act1.wren.now_4,Keep your lamps fuelled and your doors boarded. I will call.
+act1.calloway.first_1,A woman leans on a camp bed with one boot off. The ankle above it is black.
+act1.calloway.first_2,Ines Calloway. I carry letters for the terminal in Brennock. Carried.
+act1.calloway.first_3,"I came over the bridge nine days ago. Then the gate shut behind me, and then I fell off a roof."
+act1.calloway.hub_1,What do you want to know?
+act1.calloway.hub_c1,What is in Brennock?
+act1.calloway.hub_c2,What shut the gate?
+act1.calloway.hub_c3,How is the ankle?
+act1.calloway.hub_c4,Rest now.
+act1.calloway.brennock_1,"Two hundred people in a bus terminal, with lights and a kitchen. Marguerite Osei runs it."
+act1.calloway.brennock_2,"There is also a man there who sells other people's names. Good papers, they say."
+act1.calloway.gate_1,"Nobody I saw. It rolled shut by itself, like something had been told to."
+act1.calloway.ankle_1,Noor says I keep the foot if I keep still. So you will have to do the walking.
+act1.haddad.first_1,She looks at your eyes and your gums before she looks at your face.
+act1.haddad.first_2,"No fever. Good. Noor Haddad, I was a nurse at the urgent care on Ward Street."
+act1.haddad.hub_1,"Are you hurt, or are you asking?"
+act1.haddad.hub_c1,How does it spread?
+act1.haddad.hub_c2,Is there a cure?
+act1.haddad.hub_c3,Nothing. Thank you.
+act1.haddad.spread_1,Bites. And the air where they sleep. It gets into you a little at a time.
+act1.haddad.spread_2,You will hear things that are not there. That is how you know it is working.
+act1.haddad.cure_1,No. Suppressant pushes it back for a while. There is never enough of it.
+act1.dunn.first_1,"Other ear, please. This one went in the navy."
+act1.dunn.first_2,"Walter Dunn. Radio and Repair, on the corner by the clinic. Forty years."
+act1.dunn.first_3,So you are the one with a set. I heard you this morning. You and somebody else.
+act1.dunn.hub_1,What is it?
+act1.dunn.hub_c1,What do you know about Wren?
+act1.dunn.hub_c2,Can the set in the depot reach further?
+act1.dunn.hub_c3,"Later, Walter."
+act1.dunn.wren_1,"Clean signal. No hum, no drift. That is not a person in a basement with a battery."
+act1.dunn.wren_2,"I would say it comes from the east. From the Line, or close to it."
+act1.dunn.reach_1,"Not from down there. The old relay is on the water tower. Splice that, and you could talk to the moon."
+act1.job_food.topic,Do you need anything?
+act1.job_food.a_1,"Food. There are nineteen of us behind that door, and we count the tins every night."
+act1.job_food.a_2,Bring me four tins and I will find you something useful.
+act1.job_food.a_c1,Four tins. All right.
+act1.job_food.a_c2,Not now.
+act1.job_food_done.a_1,"Four. That is two days if nobody is greedy, and nobody is."
+act1.job_food_done.a_2,Take these. Boards do more for you than for us.
+act1.job_clinic.topic,Can I bring you anything?
+act1.job_clinic.a_1,"My clinic. They moved into the cellar in the first week, and there is medicine on every shelf above them."
+act1.job_clinic.a_2,"Somewhere down there is the thing that keeps them. Break it, and the rest will not come back."
+act1.job_clinic.a_3,Go by day. Go quietly. It can be done without waking one of them.
+act1.job_clinic.a_c1,I will clear it.
+act1.job_clinic.a_c2,Not now.
+act1.job_clinic_done.a_1,You smell of that cellar. So it is done.
+act1.job_clinic_done.a_2,"Take this respirator. The air in the school is worse. And one dose, for after."
+act1.job_shop.topic,What about your shop?
+act1.job_shop.a_1,"If the clinic cellar is empty, my street is safe. Then somebody should live in the shop. Not me."
+act1.job_shop.a_2,"Make it yours. There is a bench, a generator and a good roof. Come back and tell me it still stands."
+act1.job_shop.a_c1,I will take care of it.
+act1.job_shop.a_c2,Not now.
+act1.job_shop_done.a_1,Still standing. My wife painted that sign.
+act1.job_shop_done.a_2,"This lamp was on my bench. It gives the violet light, the kind they cannot bear."
+act1.job_letters.topic,Did you lose anything on the way?
+act1.job_letters.a_1,"My bag. I left it in the hall of the commuter station, when I had to choose between it and running."
+act1.job_letters.a_2,It is only letters. Forty people wrote them. I would like to say that I delivered one.
+act1.job_letters.a_c1,I will look for it.
+act1.job_letters.a_c2,Not now.
+act1.job_letters_done.a_1,All of them. Even the wet ones.
+act1.job_letters_done.a_2,"There is one for this hall, for Noor. I will let her read it first."
+act1.job_letters_done.a_3,Take the firecrackers. I used to throw them behind me.
+act1.band.radio,Answer the radio in the bunk room
+act1.band.light,Find a torch in the lockers
+act1.band.there,Go to Engine House 3
+act1.band.title,The utility band
+act1.band.summary,Somebody is calling on the depot radio.
+act1.engine_house.home,Clear the engine house and claim it at the board
+act1.engine_house.dawn,Live until morning
+act1.engine_house.power,Fuel the generator and switch it on
+act1.engine_house.boards,Board up a door or a window
+act1.engine_house.title,Before the light goes
+act1.engine_house.summary,Wren says the engine house has good doors. It has to be yours by nine.
+act1.hall.church,Go to Saint Brendan's
+act1.hall.pruitt,Talk to the woman who runs the hall
+act1.hall.calloway,Talk to the courier by the camp bed
+act1.hall.dunn,Ask the radio man about the set
+act1.hall.title,The bell
+act1.hall.summary,Every morning somebody rings a handbell at Saint Brendan's.
+act1.tower.relay,Climb the water tower and splice the relay
+act1.tower.talk,Call Wren from the radio in the engine house
+act1.tower.board,Look at the board in the engine house
+act1.tower.title,Line of sight
+act1.tower.summary,The relay on the water tower would carry Wren's voice much further. It is work you know.
+act1.job_food.tins,Bring Ada Pruitt canned food
+act1.job_food.title,Nineteen people
+act1.job_food.summary,Ada Pruitt counts the tins in the church hall every night.
+act1.job_clinic.heart,Break the den below the clinic
+act1.job_clinic.haddad,Tell Noor Haddad
+act1.job_clinic.title,Ward Street
+act1.job_clinic.summary,Noor Haddad wants her clinic back. They sleep in the cellar.
+act1.job_shop.shop,Claim Dunn's shop as a hideout
+act1.job_shop.dunn,Tell Walter Dunn
+act1.job_shop.title,Radio and Repair
+act1.job_shop.summary,Walter Dunn's shop needs somebody to live in it.
+act1.job_letters.bag,Find the bag in the station hall
+act1.job_letters.letters,Bring Ines Calloway her bag
+act1.job_letters.title,Forty letters
+act1.job_letters.summary,Ines Calloway left her bag in the hall of the commuter station.
+act1.signal.finale.title,The longest night
+act1.signal.finale.summary,The evidence is on the air. The mast has to stand until morning.
+act1.signal.hold,Hold the mast until dawn
+act1.signal.name,Signal
+act1.signal.plan,"Broadcast from the Brennock mast that people are alive in Calder, and hold it until the Line has to open."
+act1.signal.mast,"Be in Brennock, near the mast"
+act1.signal.mast_hint,It stands across the river. Start from a hideout there.
+act1.signal.wren,Wren on the channel
+act1.signal.wren_hint,Wren has to know that you will listen.
+act1.signal.parts,Electronics for the transmitter
+act1.signal.parts_hint,"Radio shops, offices, the station."
+act1.signal.fuel,Fuel for its generator
+act1.signal.fuel_hint,Garages and the gas station.
+ending.signal.title,Signal
+ending.signal.heard,Every set in the country says it at once. There are people alive in Calder. Then it says their names.
+ending.signal.open,"By noon there is a gap in the Line, and buses in it."
+act1.wren.name,Wren
+act1.voice.name,Radio
+act1.bulletin.name,Authority bulletin
+act1.calloway.name,Ines Calloway
+act1.calloway.bark_1,Mind the foot.
+act1.dunn.name,Walter Dunn
+act1.dunn.bark_1,Other ear.
+act1.haddad.name,Noor Haddad
+act1.haddad.bark_1,Wash your hands.
+act1.item.courier_bag.name,Courier's bag
+act1.item.courier_bag.desc,"Forty letters, some of them wet. None of them opened."
+act1.use.relay,Splice the relay
+act1.use.bag,Take the bag

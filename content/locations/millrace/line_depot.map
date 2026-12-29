@@ -16,7 +16,7 @@ R room size=20x12 daylight=0.4
 t prop asset=sprite.world.bed physics=low
 k prop asset=sprite.world.shelf physics=low
 C container kind=locker loot=loot.millrace.depot_locker
-0 marker id=millrace.depot.radio
+0 marker id=millrace.depot.radio radio=npc.act1.wren
 b prop asset=sprite.world.papers
 o prop asset=sprite.world.counter physics=low
 K container kind=fridge loot=loot.common.kitchen

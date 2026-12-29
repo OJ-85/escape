@@ -63,6 +63,7 @@ P prop asset=sprite.world.bush physics=veil
 > prop asset=sprite.world.puddle angle=130
 ( prop asset=sprite.world.leaves_small angle=130
 ) prop asset=sprite.world.leaves_small
+2 marker id=millrace.station.bag use=act1.use.bag hold=1
 
 @level street
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
@@ -92,7 +93,7 @@ cccccccccccccccccccc#################=###++###=#################ccccccccccccbccc
 cccccccccccccccccccc#BlllllllUlVl#Dllllllllllllllll#IllllllOlNl#cccccccccccccccccccc
 ccQQfQQQfQQQfQQQfQcc#llllllllllll#lllllllllllllllll#lllllllllll#ccQQfQQQfQcccccccccc
 cccccccccccccccccccc#lkTkTkllllll#llkTkllllllkTklll#lllllllllll#cccccccccccccccccccc
-cccccc(ccccccccccccc#llllllllllll#llllllbllllllllll#llllkTkTkll#cccccccccccccccccccc
+cccccc(ccccccccccccc#lllllllll2ll#llllllbllllllllll#llllkTkTkll#cccccccccccccccccccc
 cccccccccccccccccccc#llllllllllll#llllllllLllllllll#lllllllllll=cccccccccccccccccccc
 cccccccccccccccccccc#lllzllllllll+lllllllllllllllll+lllllllllll#cccccccccccc)ccccccc
 cccccXccccccc)cccccc#Jlllllllllll#llkTkllllllkTklll#lllllllllll#cccccczccccccccccccc
