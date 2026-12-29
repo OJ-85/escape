@@ -123,13 +123,14 @@ func _wants_repair() -> bool:
 ## Hammering is heard.
 func _knock() -> void:
 	_noise.emit_noise(&"noise.hideout.hammer")
-	Services.audio.play_at(&"sfx.combat.block", global_position, LevelBody.level_of(self))
+	Services.audio.play_at(&"sfx.hideout.hammer", global_position, LevelBody.level_of(self))
 
 
 ## Boards hold much longer against hands than against tools, fire and acid.
 func _soften(info: DamageInfo) -> void:
 	var shares: Dictionary = _tuning.table("barricade.damage_share")
 	info.amount *= shares.get(String(info.type), shares["other"]) as float
+	Services.audio.play_at(&"sfx.hideout.board_hit", global_position, LevelBody.level_of(self))
 
 
 func _shield_host(info: DamageInfo) -> void:

@@ -43,4 +43,5 @@ func think(delta: float) -> bool:
 	_body.mover.stop()
 	_body.rig.set_stance(&"chant")
 	_body.say(&"chant")
+	_body.play(&"sfx.humans.chant")
 	return true

@@ -18,7 +18,7 @@
     "sight_angle_deg": 70,
     "dark_sight_share": 0.45,
     "notice_seconds": 0.9,
-    "sound_notice": "sfx.world.switch",
+    "sound_notice": "sfx.machine.turret_notice",
     "params": {
       "resistance": {
         "slash": 0.1,
@@ -32,6 +32,7 @@
       "sweep_dps": 20,
       "gun": {
         "weapon": "weapon.rifle",
+        "sound": "sfx.machine.turret_shot",
         "damage": 7,
         "magazine": 40,
         "fire_seconds": 0.1,
@@ -82,8 +83,9 @@
     "sight_angle_deg": 30,
     "dark_sight_share": 0.6,
     "notice_seconds": 0.5,
-    "sound_notice": "sfx.world.switch",
+    "sound_notice": "sfx.machine.searchlight_notice",
     "params": {
+      "hum": "sfx.machine.searchlight",
       "call_m": 40,
       "sweep_degrees": 100,
       "sweep_dps": 14,
@@ -124,8 +126,9 @@
     "sight_angle_deg": 60,
     "dark_sight_share": 0.3,
     "notice_seconds": 0.6,
-    "sound_notice": "sfx.world.switch",
+    "sound_notice": "sfx.machine.drone_notice",
     "params": {
+      "hum": "sfx.machine.drone",
       "resistance": {
         "bite": 0,
         "uv": 0

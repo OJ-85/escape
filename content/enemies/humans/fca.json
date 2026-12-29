@@ -21,7 +21,11 @@
     "hearing_threshold": 0.05,
     "poise": 65,
     "stagger_seconds": 0.6,
-    "sound_step": "sfx.humans.step",
+    "sound_notice": "sfx.humans.trooper_notice",
+    "sound_attack": "sfx.humans.trooper_attack",
+    "sound_hurt": "sfx.humans.trooper_hurt",
+    "sound_death": "sfx.humans.trooper_death",
+    "sound_step": "sfx.humans.trooper_step",
     "step_m": 0.8,
     "params": {
       "voice": "fca",

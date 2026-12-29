@@ -6,7 +6,11 @@ extends Node
 const GROUP: StringName = &"viral_visions"
 const STREAM: StringName = &"viral_visions"
 const SOUNDS: Array[StringName] = [
-	&"sfx.infected.husk_step", &"sfx.infected.husk_notice", &"sfx.infected.sprinter_step"
+	&"sfx.infected.husk_step",
+	&"sfx.infected.husk_notice",
+	&"sfx.infected.sprinter_step",
+	&"sfx.viral.whisper",
+	&"sfx.world.knock"
 ]
 ## Room that a figure needs around it, in metres.
 const BODY_M: float = 0.4

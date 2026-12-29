@@ -101,7 +101,7 @@ func _start(recipe: RecipeDef) -> void:
 		Events.ui.toast_requested.emit(problem, {"tier": recipe.tier})
 		return
 	_system.start(station, recipe, _inventory)
-	Services.audio.play_ui(&"sfx.items.equip")
+	Services.audio.play_ui(&"sfx.crafting.start")
 	refresh()
 
 
@@ -204,7 +204,7 @@ func _show_tier() -> void:
 
 func _upgrade() -> void:
 	if _system.upgrade(station, _inventory):
-		Services.audio.play_ui(&"sfx.items.equip")
+		Services.audio.play_ui(&"sfx.hideout.hammer")
 	refresh.call_deferred()
 
 

@@ -4,6 +4,11 @@ extends Node
 
 const WIND: StringName = &"sfx.ambience.wind"
 const NIGHT: StringName = &"sfx.ambience.night"
+const DAWN: StringName = &"sfx.ambience.dawn"
+const DAY: StringName = &"sfx.ambience.day"
+const RAIN: StringName = &"sfx.ambience.rain"
+const DEN: StringName = &"sfx.ambience.den"
+const HEART: StringName = &"sfx.player.heartbeat_loop"
 const INTERIOR: StringName = &"sfx.ambience.interior"
 const SEWER: StringName = &"sfx.ambience.sewer"
 
@@ -22,6 +27,7 @@ func _ready() -> void:
 	Events.hideout.siege_started.connect(_on_siege.bind(true))
 	Events.hideout.siege_ended.connect(_on_siege.bind(false))
 	_audio().set_music_suite(&"music.millrace")
+	add_child(AudioCalls.new())
 
 
 func _exit_tree() -> void:
@@ -65,8 +71,25 @@ func _choose_beds() -> void:
 	var beds: AudioAmbience = _audio().ambience
 	beds.set_bed(WIND, outside * lerpf(1.0, _tuning.number("ambience.night_wind"), night))
 	beds.set_bed(NIGHT, outside * night)
+	beds.set_bed(DAWN, outside if GameClock.phase() == &"dawn" else 0.0)
+	beds.set_bed(DAY, outside if GameClock.phase() == &"day" else 0.0)
+	var lighting: LightingSystem = LightingSystem.current(get_tree())
+	beds.set_bed(RAIN, outside * lighting.rain if lighting != null else 0.0)
 	beds.set_bed(INTERIOR, 1.0 if space == &"interior" else 0.0)
-	beds.set_bed(SEWER, 1.0 if space == &"sewer" else 0.0)
+	var dens: DenSystem = DenSystem.current(get_tree())
+	var in_den: bool = dens != null and dens.is_open()
+	beds.set_bed(DEN, 1.0 if in_den else 0.0)
+	beds.set_bed(SEWER, 1.0 if space == &"sewer" and not in_den else 0.0)
+	beds.set_bed(HEART, _heart(ears))
+
+
+## How loud the player's own heart is: only when little health is left.
+func _heart(player: Node2D) -> float:
+	var health: HealthComponent = HealthComponent.of(player) if player != null else null
+	if health == null or health.is_dead():
+		return 0.0
+	var share: float = health.health / health.max_health
+	return clampf(1.0 - share / _tuning.number("cues.heart_below"), 0.0, 1.0)
 
 
 func _choose_music() -> void:
@@ -86,6 +109,9 @@ func _choose_music() -> void:
 
 
 func _on_noticed(by: Node) -> void:
+	# Once for each hunt, not for everyone who joins it.
+	if not is_hunted() and _uneasy_seconds <= 0.0:
+		Services.audio.play_ui(&"sfx.progress.noticed")
 	_hunters[by.get_instance_id()] = true
 
 

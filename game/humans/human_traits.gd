@@ -32,6 +32,9 @@ var sweep_dps: float = 22.0
 ## Share of each damage type that harms it. A type left out does all of its damage.
 var resistance: Dictionary = {}
 
+## A loop that is heard while it has power.
+var hum: StringName = &""
+
 # --- People
 
 ## Share of its health at which it gives up. 0 never does.

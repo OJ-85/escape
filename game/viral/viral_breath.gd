@@ -17,6 +17,7 @@ var strength: float = 0.0
 var _gas: float = 0.0
 var _until_sniff: float = 0.0
 var _warned: bool = false
+var _until_cough: float = 0.0
 
 @onready var _load: ViralLoad = get_parent() as ViralLoad
 @onready var _player: Node2D = Components.entity_of(self) as Node2D
@@ -41,6 +42,8 @@ func _physics_process(delta: float) -> void:
 		_warned = false
 		return
 	var mask: ItemStack = respirator()
+	if mask == null or filter_left(mask) <= 0.0:
+		_cough(delta)
 	if mask == null:
 		_load.add(air * delta)
 	elif filter_left(mask) <= 0.0:
@@ -59,6 +62,16 @@ func respirator() -> ItemStack:
 func is_protected() -> bool:
 	var mask: ItemStack = respirator()
 	return mask != null and filter_left(mask) > 0.0
+
+
+## Only a sound. Infected do not hear it.
+func _cough(delta: float) -> void:
+	_until_cough -= delta
+	if _until_cough <= 0.0:
+		_until_cough = ViralLoad.tuning().number("air.cough_seconds") * randf_range(0.7, 1.5)
+		Services.audio.play_at(
+			&"sfx.viral.cough", _player.global_position, LevelBody.level_of(self)
+		)
 
 
 func _use_filter(mask: ItemStack, delta: float) -> void:

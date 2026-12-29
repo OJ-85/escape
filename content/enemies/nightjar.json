@@ -44,11 +44,11 @@
     "attack_knockback_m": 0.6,
     "poise": 70,
     "stagger_seconds": 0.7,
-    "sound_notice": "sfx.infected.sprinter_notice",
-    "sound_attack": "sfx.infected.sprinter_attack",
-    "sound_hurt": "sfx.infected.sprinter_hurt",
-    "sound_death": "sfx.infected.sprinter_death",
-    "sound_step": "sfx.infected.sprinter_step",
+    "sound_notice": "sfx.infected.nightjar_notice",
+    "sound_attack": "sfx.infected.nightjar_attack",
+    "sound_hurt": "sfx.infected.nightjar_hurt",
+    "sound_death": "sfx.infected.nightjar_death",
+    "sound_step": "sfx.infected.nightjar_step",
     "step_m": 1.5,
     "visual": "res://game/infected/types/nightjar/nightjar_rig.tscn"
   }

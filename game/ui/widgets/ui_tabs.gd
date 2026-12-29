@@ -72,5 +72,5 @@ func _input(event: InputEvent) -> void:
 		if event.is_action_pressed(action):
 			var step: int = 1 if action == &"ui_tab_next" else -1
 			get_viewport().set_input_as_handled()
-			Services.audio.play_ui(UiKit.SOUND_ACCEPT)
+			Services.audio.play_ui(&"sfx.ui.page")
 			open(posmod(current + step, _pages.size()))

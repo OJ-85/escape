@@ -18,6 +18,7 @@ var _think_seconds: float = 0.0
 var _until_report: float = 0.0
 var _until_lamp: float = 0.0
 var _corpse_seconds: float = 0.0
+var _voice: int = AudioService.NO_VOICE
 
 @onready var look: HumanMachineLook = $Look
 
@@ -41,6 +42,7 @@ func apply_def() -> void:
 		add_child(lamp)
 	look.colour = def.colour
 	_show_alert()
+	_hum(is_powered)
 
 
 func advance(delta: float) -> void:
@@ -168,10 +170,23 @@ func _switch_lamp() -> void:
 	look.is_lit = lamp.enabled
 
 
+func _hum(is_on: bool) -> void:
+	Services.audio.stop(_voice, 0.4)
+	_voice = AudioService.NO_VOICE
+	if is_on and traits.hum != &"":
+		_voice = Services.audio.play_on(traits.hum, self)
+
+
 func _set_powered(value: bool) -> void:
+	var was_powered: bool = is_powered
 	is_powered = value
-	if not is_node_ready() or value:
+	if not is_node_ready() or value == was_powered:
 		return
+	_hum(value)
+	if value:
+		return
+	if not health.is_dead():
+		play(&"sfx.machine.switch_off")
 	var before: Alert = alert
 	alert = Alert.CALM
 	_show_alert()
@@ -191,7 +206,7 @@ func _on_died(info: DamageInfo) -> void:
 	velocity = Vector2.ZERO
 	_corpse_seconds = _tuning.number("corpse_s")
 	look.break_down()
-	play(&"sfx.world.glass")
+	play(&"sfx.machine.broken")
 	HumanDrops.leave(self, true)
 
 

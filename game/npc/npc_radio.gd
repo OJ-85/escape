@@ -51,7 +51,7 @@ func _process(delta: float) -> void:
 		_runner = DialogueRunner.new()
 		_runner.begin(DialogueDef.find(_queue[0]))
 		StoryEvents.bus().conversation_started.emit(_queue[0])
-		Services.audio.play_ui(STATIC)
+		Services.audio.play_ui(&"sfx.radio.tune")
 		_continue()
 
 
@@ -90,6 +90,7 @@ func _continue() -> void:
 		var ended: StringName = _queue.pop_front()
 		_runner = null
 		_seconds_left = _tuning.number("radio.pause_seconds")
+		Services.audio.play_ui(&"sfx.radio.off")
 		StoryEvents.bus().conversation_ended.emit(ended)
 		return
 	var text_key: StringName = StringName(_runner.line["text_key"] as String)

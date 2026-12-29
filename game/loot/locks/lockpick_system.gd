@@ -118,6 +118,8 @@ func _follow_up(result: LockAttempt.Result) -> void:
 			if not is_timed():
 				InventoryComponent.of(_player).spend(LOCKPICK, 1)
 			_door.unlock()
+			var level: Layers.Level = LevelBody.level_of(_door)
+			Services.audio.play_at(&"sfx.loot.lock_open", _door.global_position, level)
 			_toast(&"loot.lock.open")
 			stop()
 		LockAttempt.Result.SLIP:

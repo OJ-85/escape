@@ -59,6 +59,7 @@ func rearm(actor: Node) -> bool:
 		Events.ui.toast_requested.emit(&"hideout.trap.needs", needs)
 		return false
 	uses_left = def.uses
+	Services.audio.play_at(&"sfx.trap.rearm", global_position, LevelBody.level_of(self))
 	_refresh()
 	return true
 

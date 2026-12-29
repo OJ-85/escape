@@ -1,0 +1,21 @@
+[
+  {"id": "sfx.progress.level", "volume_db": -9, "bus": "ui", "on_event": "progress.skill_level_reached"},
+  {"id": "sfx.progress.quest_new", "volume_db": -10, "bus": "ui", "on_event": "progress.quest_changed", "when": {"1": "active"}},
+  {"id": "sfx.progress.quest_done", "volume_db": -8, "bus": "ui", "on_event": "progress.quest_changed", "when": {"1": "completed"}},
+  {"id": "sfx.progress.quest_failed", "volume_db": -8, "bus": "ui", "on_event": "progress.quest_changed", "when": {"1": "failed"}},
+  {"id": "sfx.progress.objective", "volume_db": -14, "bus": "ui", "on_event": "progress.objective_changed"},
+  {"id": "sfx.progress.reputation", "volume_db": -13, "bus": "ui", "on_event": "progress.reputation_changed"},
+  {"id": "sfx.progress.route", "volume_db": -9, "bus": "ui", "on_event": "progress.route_changed", "when": {"1": ["known", "chosen", "ready"]}},
+  {"id": "sfx.progress.respawned", "volume_db": -6, "bus": "ui", "on_event": "player.respawned"},
+  {"id": "sfx.progress.ending", "volume_db": -5, "bus": "ui", "on_event": "progress.ending_reached"},
+  {"id": "sfx.progress.crossing", "volume_db": -8, "bus": "ui", "on_event": "regions.crossing_opened"},
+  {"id": "sfx.progress.noticed", "volume_db": -13, "bus": "ambience"},
+  {"id": "sfx.crafting.start", "volume_db": -9, "bus": "ui"},
+  {"id": "sfx.crafting.done", "volume_db": -9, "bus": "ui", "on_event": "items.crafted"},
+  {"id": "sfx.trade.deal", "volume_db": -8, "bus": "ui"},
+  {"id": "sfx.viral.whisper", "variants": ["sfx.viral.whisper_1", "sfx.viral.whisper_2", "sfx.viral.whisper_3"], "volume_db": -8, "reach_m": 30},
+  {"id": "sfx.viral.worse", "volume_db": -5, "bus": "ui", "on_event": "progress.viral_state_changed", "when": {"1": ["attuned", "kin", "turning"]}},
+  {"id": "sfx.viral.better", "volume_db": -10, "bus": "ui", "on_event": "progress.viral_state_changed", "when": {"1": "clean"}},
+  {"id": "sfx.viral.cough", "variants": ["sfx.viral.cough_1", "sfx.viral.cough_2"], "volume_db": -6, "reach_m": 20},
+  {"id": "sfx.viral.bleeding", "volume_db": -7, "reach_m": 15, "on_event": "combat.wound_changed", "when": {"1": "bleeding", "2": "true"}}
+]

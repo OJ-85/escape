@@ -116,6 +116,7 @@ func _give_up(state: Human.State, line: StringName) -> void:
 	_body.attacker.cancel()
 	_body.set_state(state)
 	_body.say(line)
+	_body.play(StringName("sfx.humans.%s" % line))
 
 
 func _on_spared(_actor: Node) -> void:
