@@ -17,6 +17,7 @@
             "id": "firehouse",
             "type": "meet",
             "text_key": "side.room_12.follow_firehouse",
+            "at": "location.millrace.firehouse",
             "when": [{"if": "flag", "flag": "side.room_12.firehouse"}]
           }
         ]
@@ -29,6 +30,7 @@
             "id": "station",
             "type": "meet",
             "text_key": "side.room_12.train_station",
+            "at": "location.millrace.station",
             "when": [{"if": "flag", "flag": "side.room_12.station"}]
           }
         ]
@@ -41,6 +43,7 @@
             "id": "done",
             "type": "meet",
             "text_key": "side.room_12.name_done",
+            "at": "location.millrace.church",
             "when": [{"if": "flag", "flag": "side.room_12.done"}]
           }
         ]
@@ -65,18 +68,21 @@
             "id": "depot",
             "type": "meet",
             "text_key": "side.cold_box.round_depot",
+            "at": "location.millrace.line_depot",
             "when": [{"if": "flag", "flag": "side.cold_box.depot"}]
           },
           {
             "id": "church",
             "type": "meet",
             "text_key": "side.cold_box.round_church",
+            "at": "location.millrace.church",
             "when": [{"if": "flag", "flag": "side.cold_box.church"}]
           },
           {
             "id": "tower",
             "type": "meet",
             "text_key": "side.cold_box.round_tower",
+            "at": "location.millrace.water_tower",
             "when": [{"if": "flag", "flag": "side.cold_box.tower"}]
           }
         ]
@@ -89,6 +95,7 @@
             "id": "clinic",
             "type": "meet",
             "text_key": "side.cold_box.back_clinic",
+            "at": "location.millrace.clinic",
             "when": [{"if": "flag", "flag": "side.cold_box.clinic"}]
           }
         ]
@@ -113,6 +120,7 @@
             "id": "open",
             "type": "meet",
             "text_key": "side.locker_31.locker_open",
+            "at": "location.millrace.line_depot",
             "when": [{"if": "flag", "flag": "side.locker_31.open"}]
           }
         ]
@@ -125,6 +133,7 @@
             "id": "told",
             "type": "meet",
             "text_key": "side.locker_31.letter_told",
+            "at": "location.millrace.radio_shop",
             "when": [{"if": "flag", "flag": "side.locker_31.told"}]
           }
         ]
@@ -148,6 +157,7 @@
             "id": "lorne",
             "type": "meet",
             "text_key": "side.two_brothers.other_lorne",
+            "at": "location.millrace.firehouse",
             "when": [{"if": "flag", "flag": "side.two_brothers.lorne"}]
           }
         ]
@@ -160,6 +170,7 @@
             "id": "found",
             "type": "meet",
             "text_key": "side.two_brothers.look_found",
+            "at": "location.millrace.school",
             "when": [{"if": "flag", "flag": "side.two_brothers.found"}]
           }
         ]
@@ -172,6 +183,7 @@
             "id": "told",
             "type": "meet",
             "text_key": "side.two_brothers.tell_told",
+            "at": "location.millrace.strip_mall",
             "when": [{"if": "flag", "flag": "side.two_brothers.told"}]
           }
         ]

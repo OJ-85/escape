@@ -29,7 +29,8 @@
             "id": "lamp_it",
             "type": "interact",
             "place": "stacks.port.beacon",
-            "text_key": "stacks.job_beacon.lamp"
+            "text_key": "stacks.job_beacon.lamp",
+            "at": "location.stacks.container_port"
           }
         ]
       },
@@ -40,6 +41,7 @@
             "id": "tam",
             "type": "talk",
             "text_key": "stacks.job_beacon.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.tam"
           }
         ]
@@ -89,7 +91,8 @@
                 "circuit": "harbour"
               }
             ],
-            "text_key": "stacks.job_harbour.power"
+            "text_key": "stacks.job_harbour.power",
+            "at": "location.stacks.substation"
           }
         ]
       },
@@ -100,6 +103,7 @@
             "id": "tam",
             "type": "talk",
             "text_key": "stacks.job_harbour.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.tam"
           }
         ]
@@ -136,7 +140,8 @@
             "id": "paper_it",
             "type": "interact",
             "place": "stacks.yard.manifest",
-            "text_key": "stacks.job_manifest.paper"
+            "text_key": "stacks.job_manifest.paper",
+            "at": "location.stacks.rail_yard"
           }
         ]
       },
@@ -147,6 +152,7 @@
             "id": "ruiz",
             "type": "talk",
             "text_key": "stacks.job_manifest.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.ruiz"
           }
         ]
@@ -190,6 +196,7 @@
             "id": "give",
             "type": "deliver",
             "text_key": "stacks.job_fuel.bring",
+            "at": "location.stacks.ferry_dock",
             "item": "item.fuel",
             "count": 4,
             "npc": "npc.stacks.ruiz"
@@ -240,7 +247,8 @@
                 "den": "den.stacks.cold_store"
               }
             ],
-            "text_key": "stacks.job_cold.den"
+            "text_key": "stacks.job_cold.den",
+            "at": "location.stacks.cold_store"
           }
         ]
       },
@@ -251,6 +259,7 @@
             "id": "mercer",
             "type": "talk",
             "text_key": "stacks.job_cold.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.mercer"
           }
         ]
@@ -299,7 +308,8 @@
                 "den": "den.stacks.grain_silos"
               }
             ],
-            "text_key": "stacks.job_silos.den"
+            "text_key": "stacks.job_silos.den",
+            "at": "location.stacks.grain_silos"
           }
         ]
       },
@@ -310,6 +320,7 @@
             "id": "ruiz",
             "type": "talk",
             "text_key": "stacks.job_silos.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.ruiz"
           }
         ]
@@ -363,7 +374,8 @@
                 "den": "den.stacks.refinery"
               }
             ],
-            "text_key": "stacks.job_foreman.den"
+            "text_key": "stacks.job_foreman.den",
+            "at": "location.stacks.refinery"
           }
         ]
       },
@@ -374,6 +386,7 @@
             "id": "ruiz",
             "type": "talk",
             "text_key": "stacks.job_foreman.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.ruiz"
           }
         ]
@@ -410,6 +423,7 @@
             "id": "give",
             "type": "deliver",
             "text_key": "stacks.job_doses.bring",
+            "at": "location.stacks.ferry_dock",
             "item": "item.suppressant",
             "count": 2,
             "npc": "npc.stacks.mercer"
@@ -455,7 +469,8 @@
             "id": "box_it",
             "type": "interact",
             "place": "stacks.campus.samples",
-            "text_key": "stacks.job_samples.box"
+            "text_key": "stacks.job_samples.box",
+            "at": "location.stacks.campus"
           }
         ]
       },
@@ -466,6 +481,7 @@
             "id": "mercer",
             "type": "talk",
             "text_key": "stacks.job_samples.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.mercer"
           }
         ]
@@ -509,7 +525,8 @@
                 "flag": "stacks.voss.decided"
               }
             ],
-            "text_key": "stacks.job_debt.voss"
+            "text_key": "stacks.job_debt.voss",
+            "at": "location.stacks.rail_yard"
           }
         ]
       },
@@ -520,6 +537,7 @@
             "id": "mercer",
             "type": "talk",
             "text_key": "stacks.job_debt.tell",
+            "at": "location.stacks.ferry_dock",
             "npc": "npc.stacks.mercer"
           }
         ]

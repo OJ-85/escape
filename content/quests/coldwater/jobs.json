@@ -30,6 +30,7 @@
             "id": "tins",
             "type": "deliver",
             "text_key": "coldwater.job_food.bring",
+            "at": "location.coldwater.choir_hall",
             "item": "item.canned_food",
             "count": 4,
             "npc": "npc.coldwater.loam"
@@ -75,6 +76,7 @@
             "id": "hives",
             "type": "interact",
             "text_key": "coldwater.job_hives.look",
+            "at": "location.coldwater.beekeeper",
             "place": "coldwater.beekeeper.hives"
           }
         ]
@@ -86,6 +88,7 @@
             "id": "loam",
             "type": "talk",
             "text_key": "coldwater.job_hives.tell",
+            "at": "location.coldwater.choir_hall",
             "npc": "npc.coldwater.loam"
           }
         ]
@@ -129,6 +132,7 @@
             "id": "heart",
             "type": "meet",
             "text_key": "coldwater.job_creamery.den",
+            "at": "location.coldwater.creamery",
             "when": [
               {
                 "if": "den_cleared",
@@ -145,6 +149,7 @@
             "id": "loam",
             "type": "talk",
             "text_key": "coldwater.job_creamery.tell",
+            "at": "location.coldwater.choir_hall",
             "npc": "npc.coldwater.loam"
           }
         ]
@@ -182,12 +187,14 @@
             "id": "row",
             "type": "interact",
             "text_key": "coldwater.job_graves.tie_1",
+            "at": "location.coldwater.company_row",
             "place": "coldwater.company_row.graves"
           },
           {
             "id": "chapel",
             "type": "interact",
             "text_key": "coldwater.job_graves.tie_2",
+            "at": "location.coldwater.old_chapel",
             "place": "coldwater.chapel.graves"
           }
         ]
@@ -199,6 +206,7 @@
             "id": "edda",
             "type": "talk",
             "text_key": "coldwater.job_graves.tell",
+            "at": "location.coldwater.choir_hall",
             "npc": "npc.coldwater.edda"
           }
         ]
@@ -242,6 +250,7 @@
             "id": "altar",
             "type": "interact",
             "text_key": "coldwater.job_altar.light",
+            "at": "location.coldwater.old_chapel",
             "place": "coldwater.chapel.altar"
           }
         ]
@@ -253,6 +262,7 @@
             "id": "edda",
             "type": "talk",
             "text_key": "coldwater.job_altar.tell",
+            "at": "location.coldwater.choir_hall",
             "npc": "npc.coldwater.edda"
           }
         ]
@@ -296,6 +306,7 @@
             "id": "heart",
             "type": "meet",
             "text_key": "coldwater.job_sawmill.den",
+            "at": "location.coldwater.sawmill",
             "when": [
               {
                 "if": "den_cleared",
@@ -312,6 +323,7 @@
             "id": "edda",
             "type": "talk",
             "text_key": "coldwater.job_sawmill.tell",
+            "at": "location.coldwater.choir_hall",
             "npc": "npc.coldwater.edda"
           }
         ]
@@ -349,6 +361,7 @@
             "id": "radio",
             "type": "interact",
             "text_key": "coldwater.job_tower.off",
+            "at": "location.coldwater.fire_tower",
             "place": "coldwater.fire_tower.top"
           }
         ]
@@ -360,6 +373,7 @@
             "id": "tobin",
             "type": "talk",
             "text_key": "coldwater.job_tower.tell",
+            "at": "location.coldwater.choir_hall",
             "npc": "npc.coldwater.tobin"
           }
         ]
@@ -403,6 +417,7 @@
             "id": "callers",
             "type": "kill",
             "text_key": "coldwater.job_callers.kill",
+            "at": "anywhere",
             "enemy": "enemy.caller",
             "count": 2
           }
@@ -415,6 +430,7 @@
             "id": "tobin",
             "type": "talk",
             "text_key": "coldwater.job_callers.tell",
+            "at": "location.coldwater.choir_hall",
             "npc": "npc.coldwater.tobin"
           }
         ]
@@ -458,6 +474,7 @@
             "id": "heart",
             "type": "meet",
             "text_key": "coldwater.job_mine.den",
+            "at": "location.coldwater.mine",
             "when": [
               {
                 "if": "den_cleared",
@@ -474,6 +491,7 @@
             "id": "tobin",
             "type": "talk",
             "text_key": "coldwater.job_mine.tell",
+            "at": "location.coldwater.choir_hall",
             "npc": "npc.coldwater.tobin"
           }
         ]
@@ -511,6 +529,7 @@
             "id": "bloom",
             "type": "deliver",
             "text_key": "coldwater.job_bloom.bring",
+            "at": "location.coldwater.choir_hall",
             "item": "item.bloom",
             "count": 3,
             "npc": "npc.coldwater.wick"

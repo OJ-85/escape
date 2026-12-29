@@ -26,7 +26,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -57,7 +65,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -81,13 +97,22 @@
             "text_key": "jobs.choir_hunt_shrieker.work",
             "type": "kill",
             "enemy": "enemy.shrieker",
-            "count": 2
+            "count": 2,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -111,13 +136,22 @@
             "text_key": "jobs.choir_hunt_spitter.work",
             "type": "kill",
             "enemy": "enemy.spitter",
-            "count": 2
+            "count": 2,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -142,7 +176,8 @@
             "type": "deliver",
             "item": "item.bandage",
             "count": 4,
-            "npc": "npc.coldwater.wick"
+            "npc": "npc.coldwater.wick",
+            "at": "location.coldwater.choir_hall"
           }
         ]
       }
@@ -169,7 +204,8 @@
             "type": "deliver",
             "item": "item.water_bottle",
             "count": 3,
-            "npc": "npc.coldwater.wick"
+            "npc": "npc.coldwater.wick",
+            "at": "location.coldwater.choir_hall"
           }
         ]
       }
@@ -196,7 +232,8 @@
             "type": "deliver",
             "item": "item.cloth",
             "count": 5,
-            "npc": "npc.coldwater.wick"
+            "npc": "npc.coldwater.wick",
+            "at": "location.coldwater.choir_hall"
           }
         ]
       }
@@ -227,7 +264,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -256,7 +301,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -285,7 +338,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -318,7 +379,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -351,7 +420,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   },
@@ -384,7 +461,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.coldwater.wick", "text_key": "jobs.choir.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.coldwater.wick",
+            "text_key": "jobs.choir.report",
+            "at": "location.coldwater.choir_hall"
+          }
+        ]
       }
     ]
   }

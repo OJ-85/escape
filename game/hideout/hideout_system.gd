@@ -67,6 +67,15 @@ func state_of(id: StringName) -> HideoutState:
 	return _states[id]
 
 
+## Every hideout of the player, in all regions.
+func claimed() -> Array[HideoutState]:
+	var result: Array[HideoutState] = []
+	for state: HideoutState in _states.values():
+		if state.is_claimed:
+			result.append(state)
+	return result
+
+
 ## The claimed hideout at a place, or within a distance of it, or null.
 func home_at(point: Vector2, level: Layers.Level, margin_m: float = 0.0) -> HideoutState:
 	for state: HideoutState in _states.values():

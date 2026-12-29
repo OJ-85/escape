@@ -26,7 +26,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -57,7 +65,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -88,7 +104,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -112,13 +136,22 @@
             "text_key": "jobs.ferrymen_hunt_spitter.work",
             "type": "kill",
             "enemy": "enemy.spitter",
-            "count": 3
+            "count": 3,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -142,13 +175,22 @@
             "text_key": "jobs.ferrymen_hunt_bloater.work",
             "type": "kill",
             "enemy": "enemy.bloater",
-            "count": 2
+            "count": 2,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -173,7 +215,8 @@
             "type": "deliver",
             "item": "item.fuel",
             "count": 2,
-            "npc": "npc.stacks.tam"
+            "npc": "npc.stacks.tam",
+            "at": "location.stacks.ferry_dock"
           }
         ]
       }
@@ -200,7 +243,8 @@
             "type": "deliver",
             "item": "item.scrap",
             "count": 8,
-            "npc": "npc.stacks.tam"
+            "npc": "npc.stacks.tam",
+            "at": "location.stacks.ferry_dock"
           }
         ]
       }
@@ -227,7 +271,8 @@
             "type": "deliver",
             "item": "item.tape",
             "count": 2,
-            "npc": "npc.stacks.tam"
+            "npc": "npc.stacks.tam",
+            "at": "location.stacks.ferry_dock"
           }
         ]
       }
@@ -258,7 +303,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -287,7 +340,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -320,7 +381,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -353,7 +422,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   },
@@ -386,7 +463,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.stacks.tam", "text_key": "jobs.ferrymen.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.stacks.tam",
+            "text_key": "jobs.ferrymen.report",
+            "at": "location.stacks.ferry_dock"
+          }
+        ]
       }
     ]
   }

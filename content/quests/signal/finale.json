@@ -66,6 +66,7 @@
             "id": "there",
             "type": "reach",
             "text_key": "signal.finale.there",
+            "at": "location.brennock.tv_mast",
             "place": "brennock.mast.transmitter",
             "radius_m": 16
           }
@@ -79,6 +80,7 @@
             "id": "start",
             "type": "meet",
             "text_key": "signal.finale.start",
+            "at": "location.brennock.tv_mast",
             "when": [
               {
                 "if": "flag",
@@ -96,6 +98,7 @@
             "id": "hold",
             "type": "meet",
             "text_key": "signal.finale.hold",
+            "at": "location.brennock.tv_mast",
             "when": [
               {
                 "if": "flag",
@@ -112,6 +115,7 @@
             "id": "answer",
             "type": "talk",
             "text_key": "signal.finale.answer",
+            "at": "location.brennock.tv_mast",
             "npc": "npc.act1.wren"
           }
         ]

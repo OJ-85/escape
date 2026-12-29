@@ -26,7 +26,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -57,7 +65,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -88,7 +104,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -113,13 +137,22 @@
             "text_key": "jobs.terminal_hunt_shrieker.work",
             "type": "kill",
             "enemy": "enemy.shrieker",
-            "count": 2
+            "count": 2,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -144,13 +177,22 @@
             "text_key": "jobs.terminal_hunt_bloater.work",
             "type": "kill",
             "enemy": "enemy.bloater",
-            "count": 2
+            "count": 2,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -175,13 +217,22 @@
             "text_key": "jobs.terminal_hunt_sprinter.work",
             "type": "kill",
             "enemy": "enemy.sprinter",
-            "count": 5
+            "count": 5,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -206,7 +257,8 @@
             "type": "deliver",
             "item": "item.water_bottle",
             "count": 4,
-            "npc": "npc.main.osei"
+            "npc": "npc.main.osei",
+            "at": "location.brennock.bus_terminal"
           }
         ]
       }
@@ -232,7 +284,8 @@
             "type": "deliver",
             "item": "item.canned_food",
             "count": 6,
-            "npc": "npc.main.osei"
+            "npc": "npc.main.osei",
+            "at": "location.brennock.bus_terminal"
           }
         ]
       }
@@ -258,7 +311,8 @@
             "type": "deliver",
             "item": "item.battery",
             "count": 3,
-            "npc": "npc.main.osei"
+            "npc": "npc.main.osei",
+            "at": "location.brennock.bus_terminal"
           }
         ]
       }
@@ -290,7 +344,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -320,7 +382,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -353,7 +423,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -386,7 +464,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   },
@@ -419,7 +505,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.main.osei",
+            "text_key": "jobs.terminal.report",
+            "at": "location.brennock.bus_terminal"
+          }
+        ]
       }
     ]
   }
