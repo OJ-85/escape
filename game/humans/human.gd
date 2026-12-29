@@ -5,7 +5,7 @@ extends HumanUnit
 
 signal state_changed(from: State, to: State)
 
-enum State { IDLE, INVESTIGATE, FIGHT, STAGGER, DEAD }
+enum State { IDLE, INVESTIGATE, FIGHT, STAGGER, SURRENDER, FLEE, DEAD }
 
 var state: State = State.IDLE
 ## Combat slows people down through these.
@@ -27,6 +27,8 @@ var _last_step_at: Vector2 = Vector2.INF
 var _since_step: float = 0.0
 
 @onready var attacker: MeleeAttacker = $MeleeAttacker
+## Lets the player spare somebody who has surrendered.
+@onready var mercy: Interactable = $Mercy
 @onready var rig: HumanRig = $Rig
 
 
@@ -123,6 +125,7 @@ func speed_scale() -> float:
 
 func save_state() -> Dictionary:
 	var data: Dictionary = super()
+	data["given_up"] = has_given_up
 	data["body"] = CombatBody.of(self).save_state()
 	return data
 
@@ -131,7 +134,10 @@ func load_state(data: Dictionary) -> void:
 	super(data)
 	CombatBody.of(self).load_state(data["body"] as Dictionary)
 	velocity = Vector2.ZERO
-	set_state(State.IDLE)
+	has_given_up = data["given_up"] as bool
+	if has_given_up:
+		rig.hold(&"hand_r", &"")
+	set_state(State.FLEE if has_given_up else State.IDLE)
 
 
 func _on_damaged(info: DamageInfo) -> void:
@@ -149,6 +155,7 @@ func _on_died(info: DamageInfo) -> void:
 	_corpse_seconds = _tuning.number("corpse_s")
 	($Agent as NavigationAgent2D).avoidance_enabled = false
 	rig.play(&"dead")
+	HumanDrops.leave(self, not has_given_up)
 	# The dead lie below everything that still moves.
 	rig.z_index = -1
 

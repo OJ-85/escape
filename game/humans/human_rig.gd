@@ -20,8 +20,14 @@ func dress(enemy: EnemyDef, traits: HumanTraits) -> void:
 
 ## The posture that fits what the person is doing.
 func show_mood(human: Human) -> void:
-	var is_aiming: bool = human.state == Human.State.FIGHT and human.gun != null
-	set_stance(&"aim" if is_aiming else &"")
+	match human.state:
+		Human.State.SURRENDER:
+			release()
+			set_stance(&"surrender")
+		Human.State.FIGHT when human.gun != null:
+			set_stance(&"aim")
+		_:
+			set_stance(&"")
 
 
 func _apply_level(level: Layers.Level) -> void:

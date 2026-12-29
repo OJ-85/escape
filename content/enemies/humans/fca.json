@@ -40,7 +40,15 @@
       "aim_seconds": 0.6,
       "near_m": 4.5,
       "far_m": 12,
-      "takes_cover": true
+      "takes_cover": true,
+      "break_share": 0.2,
+      "surrender_chance": 0.5,
+      "drops": [
+        {"item": "item.rifle", "chance": 0.12, "held": true},
+        {"item": "item.rifle_rounds", "chance": 0.6, "min": 1, "max": 3},
+        {"item": "item.first_aid_kit", "chance": 0.15},
+        {"item": "item.battery", "chance": 0.3}
+      ]
     }
   }
 ]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://game/humans/human.gd" id="1"]
 [ext_resource type="Script" path="res://game/core/components/level_body.gd" id="2"]
@@ -11,6 +11,11 @@
 [ext_resource type="Script" path="res://game/weapons/weapon_shooter.gd" id="9"]
 [ext_resource type="Script" path="res://game/core/components/noise_emitter.gd" id="10"]
 [ext_resource type="Script" path="res://game/humans/human_rig.gd" id="11"]
+
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="12"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 22.0
 
 [node name="Human" type="CharacterBody2D" groups=["entity", "human"]]
 motion_mode = 1
@@ -45,6 +50,16 @@ script = ExtResource("10")
 [node name="LightSensor" type="Node2D" parent="."]
 script = ExtResource("6")
 
+[node name="Mercy" type="Area2D" parent="."]
+script = ExtResource("12")
+prompt_key = &"humans.spare"
+hold_seconds = 0.7
+rank = 1
+enabled = false
+
+[node name="Shape" type="CollisionShape2D" parent="Mercy"]
+shape = SubResource("reach")
+
 [node name="Agent" type="NavigationAgent2D" parent="."]
 avoidance_enabled = true
 path_desired_distance = 8.0
@@ -52,7 +67,7 @@ target_desired_distance = 8.0
 
 [node name="Rig" type="Node2D" parent="."]
 script = ExtResource("11")
-rig_id = &"rig.player"
+rig_id = &"rig.human"
 
 [node name="Saveable" type="Node" parent="."]
 script = ExtResource("7")

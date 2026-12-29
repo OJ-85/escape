@@ -7,6 +7,7 @@ People who fight the player, the infected and each other. Try them with `make ru
 | `enemy.scavenger` | scavengers | with a club, and sometimes blocks |
 | `enemy.scavenger_gunman` | scavengers | with a pistol, at a distance |
 | `enemy.fca_trooper` | Containment Authority | in armour, with a carbine, from cover and in squads. Carries a torch. |
+| `enemy.choir_acolyte` | the Choir | with a knife, and calls every infected in earshot. Infected leave the Choir alone. |
 
 On a map: `S spawn enemy=enemy.scavenger`, like infected.
 
@@ -23,6 +24,9 @@ On a map: `S spawn enemy=enemy.scavenger`, like infected.
 | `HumanTactics` | Finds cover and ways around, with rays and paths |
 | `HumanSquad` | Those who fight one target together, what they know and who goes around |
 | `HumanTorch` | Goes on by itself in the dark |
+| `HumanMorale` | Surrender and flight |
+| `HumanChant` | The Choir's call |
+| `HumanDrops` | What they leave behind |
 | `HumanVoices` | Shouts as subtitles, so that the player knows of a flank or a reload |
 | `HumanGun` | Aim, bursts and reloading, on top of `WeaponShooter` |
 | `HumanRig`, `HumanGear` | The player's rig in other clothes, until item B15 paints them |
@@ -39,6 +43,9 @@ On a map: `S spawn enemy=enemy.scavenger`, like infected.
 - **The call:** `call_seconds` after noticing a foe, a person shouts or uses the radio, and everybody of their side within `call_m` joins the fight. Killing or staggering them first prevents or delays it. Infected hear the shout too.
 - **Cover** is what stops shots, so walls and not low things. Troopers hide, reload there, and step out to shoot.
 - **Flanking:** once a squad has two gunners, the one nearest to the target holds it from the front and shoots at the place where it hid. Up to half of the others go around, out of its sight where they can, until they see it from the side.
+- **Giving up:** below `break_share` of its health somebody has had enough, sooner when it is the last of its squad. Near the player it may surrender. Otherwise, and from infected, it runs until it is out of sight and gone for good.
+- **Mercy:** whoever surrenders drops the weapon and kneels. Holding `interact` lets them go, which their faction likes. Killing them costs reputation as always.
+- **The call of the Choir** takes a few seconds in which the acolyte stands still. A stagger ends it before anybody hears.
 - **Doors:** people open closed doors. Locked ones stop them.
 
 ## Adding a type
@@ -54,6 +61,9 @@ Add it to `content/enemies/humans/` with the tag `human` and the scene `res://ga
 | `burst`, `burst_rest_s`, `aim_seconds`, `spread_scale` | how it shoots |
 | `near_m`, `far_m`, `takes_cover` | the distance it keeps, and whether it hides between bursts |
 | `call_seconds`, `call_m` | the call for the others |
+| `break_share`, `surrender_chance` | when it gives up, and the chance that it surrenders to the player instead of running |
+| `drops` | `item`, `chance`, `min`, `max`. What is `held` falls at a surrender, the rest at death. |
+| `chant_rest_s` | time between two calls to the infected. 0 for everybody but the Choir. |
 | `torch`, `weight` | carries a torch, and how hard it is to push |
 
 ## For other features

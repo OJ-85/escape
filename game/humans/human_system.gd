@@ -93,7 +93,12 @@ func foes_of(unit: HumanUnit) -> Array[Node2D]:
 
 
 func is_foe(unit: HumanUnit, other: Node2D) -> bool:
-	if other == unit or HealthComponent.of(other) == null or HealthComponent.of(other).is_dead():
+	if (
+		other == unit
+		or unit.has_given_up
+		or HealthComponent.of(other) == null
+		or HealthComponent.of(other).is_dead()
+	):
 		return false
 	var team: StringName = team_of(other)
 	if team == &"player":
