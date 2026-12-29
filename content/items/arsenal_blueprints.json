@@ -1,0 +1,7 @@
+[
+  {"id": "item.blueprint_bladesmith", "name_key": "arsenal.blueprint_bladesmith.name", "desc_key": "arsenal.blueprint_bladesmith.desc", "icon": "icon.crafting.blueprint", "category": "consumable", "stack_max": 1, "value": 45, "tags": ["blueprint"], "use_effects": [{"effect": "learn_bladesmith", "amount": 1}]},
+  {"id": "item.blueprint_heavy_tools", "name_key": "arsenal.blueprint_heavy_tools.name", "desc_key": "arsenal.blueprint_heavy_tools.desc", "icon": "icon.crafting.blueprint", "category": "consumable", "stack_max": 1, "value": 45, "tags": ["blueprint"], "use_effects": [{"effect": "learn_heavy_tools", "amount": 1}]},
+  {"id": "item.blueprint_gunsmith", "name_key": "arsenal.blueprint_gunsmith.name", "desc_key": "arsenal.blueprint_gunsmith.desc", "icon": "icon.crafting.blueprint", "category": "consumable", "stack_max": 1, "value": 45, "tags": ["blueprint"], "use_effects": [{"effect": "learn_gunsmith", "amount": 1}]},
+  {"id": "item.blueprint_field_medicine", "name_key": "arsenal.blueprint_field_medicine.name", "desc_key": "arsenal.blueprint_field_medicine.desc", "icon": "icon.crafting.blueprint", "category": "consumable", "stack_max": 1, "value": 60, "tags": ["blueprint"], "use_effects": [{"effect": "learn_field_medicine", "amount": 1}]},
+  {"id": "item.blueprint_armour", "name_key": "arsenal.blueprint_armour.name", "desc_key": "arsenal.blueprint_armour.desc", "icon": "icon.crafting.blueprint", "category": "consumable", "stack_max": 1, "value": 45, "tags": ["blueprint"], "use_effects": [{"effect": "learn_armour", "amount": 1}]}
+]

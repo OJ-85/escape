@@ -4,7 +4,8 @@ from functools import partial
 
 import numpy as np
 from sounds import HUMAN, Recipe, Rng, click, clicks, distant, hit, shot, step, voice
-from sounds import ONE_SHOTS as FIRST
+from sounds import ONE_SHOTS as BASICS
+from sounds_infected import ONE_SHOTS as INFECTED
 from sounds_infected import burst, swell, throat
 from synth import (
     RATE, crackle, curve, decay, drive, filtered, mix, noise, struck, sweep, times, tone,
@@ -15,6 +16,7 @@ NIGHTJAR = [(900, 160, 1.0), (2100, 260, 0.9), (4700, 900, 0.7)]
 DRIFT = [(300, 110, 1.0), (760, 150, 0.8), (1900, 380, 0.3)]
 WOMAN = [(760, 190, 1.0), (1400, 260, 0.6), (3000, 600, 0.3)]
 KINDS = ("notice", "attack", "hurt", "death")
+FIRST = {**BASICS, **INFECTED}
 CALLERS = ("crawler", "shrieker", "bloater", "lurker", "spitter", "brute")
 
 
@@ -126,7 +128,7 @@ def searchlight(rng: Rng) -> np.ndarray:
     return 0.6 * hum + 0.12 * noise(rng, 4.0, 2500, 6000) * (0.6 + 0.4 * wobble(rng, 4.0, 6))
 
 
-MORE_PEOPLE: dict[str, Recipe] = {
+ONE_SHOTS: dict[str, Recipe] = {
     **second_takes(),
     "infected.nightjar_call": lambda r: distant(r, trill(r, 2.6, 640, 560, 27), 3.6),
     "infected.nightjar_call_2": lambda r: distant(r, trill(r, 2.2, 720, 590, 31), 3.2),
@@ -191,4 +193,4 @@ MORE_PEOPLE: dict[str, Recipe] = {
     "machine.switch_off": lambda r: mix(1.0, (0, 0.6, clicks(r, 0.2, (0, 900))), (0.02, 0.8, servo(r, 0.9, 420, 50))),
 }
 
-MORE_PEOPLE_LOOPS: dict[str, Recipe] = {"machine.drone": drone, "machine.searchlight": searchlight}
+LOOPS: dict[str, Recipe] = {"machine.drone": drone, "machine.searchlight": searchlight}

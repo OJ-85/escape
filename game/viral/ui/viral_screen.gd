@@ -55,7 +55,9 @@ func _blend(step: float) -> void:
 	for look: StringName in LOOKS:
 		var goal: float = _tuning.number("screen.%s.%s" % [state, look])
 		if look == &"glare" and viral != null:
-			goal *= viral.body.sun()
+			var own: float = ViralLoad.tuning().table("states.%s.effects" % state).get("glare", 0.0)
+			var left: float = viral.effect(&"glare") / own if own > 0.0 else 1.0
+			goal *= viral.body.sun() * clampf(left, 0.0, 1.0)
 		_shown[look] = move_toward(_shown.get(look, 0.0), goal, step)
 		_material.set_shader_parameter(look, _shown[look])
 		total += _shown[look]

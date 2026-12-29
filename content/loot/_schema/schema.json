@@ -74,6 +74,15 @@
             "minItems": 2,
             "maxItems": 2,
             "description": "For guns: least and most rounds in it. Empty, when left out."
+          },
+          "or": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Other items it may be instead, each as likely as the first.",
+            "items": {
+              "type": "string",
+              "x-ref": "items"
+            }
           }
         }
       }

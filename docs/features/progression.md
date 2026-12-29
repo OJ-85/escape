@@ -11,7 +11,7 @@ Sandboxes, opened with `make run ARGS="--sandbox=<name>"`: `progression/progress
 | `ProgressionSystem` | One per world: experience, levels and perks. Saved as the section `progression`. |
 | `SkillSources` | Turns fights, searches, crafts and blueprints into experience |
 | `PerkDef` | A perk from `content/perks/` |
-| `SkillBody` | On the player. Carries out what perks do. |
+| `SkillBody`, `SkillBlows` | On the player. Carry out what perks do. |
 | `RunRules` | A service that puts factors on tuning values, from perks and from everything else that scales the game |
 | `SkillsPage` | The page of the pause menu |
 | `DeathSystem` | One per world: where the player wakes and where the backpack lies. Saved as the section `death`. |
@@ -34,7 +34,7 @@ Each tree has 10 levels. `Events.progress.skill_level_reached` reports each one.
 
 ## Perks
 
-A level can hold two perks, and the player learns one of them, for good and whenever they like. There are 12 so far, at levels 1 and 4. Levels without perks only count toward the next ones.
+A level can hold two perks, and the player learns one of them, for good and whenever they like. There are 60, one pair at every level of every tree. `tests/unit/arsenal/test_arsenal_perks.gd` tests each of them, and fails for a new one without a test.
 
 ```json
 {"id": "perk.thick_skin", "tree": "force", "level": 1, "name_key": "...", "desc_key": "...", "effects": {"damage_taken": 0.88}}
@@ -42,7 +42,7 @@ A level can hold two perks, and the player learns one of them, for good and when
 ```
 
 - **`tuning`** needs no code: a factor for any number in `content/tuning/`, as `<feature>.<key>`. It works only for numbers that are read with `number()` when they are used, and it applies to everybody who reads them, enemies included.
-- **`effects`** are for the player alone. The schema lists them. A new one is added to the schema and to `skill_body.gd`, and to `PerkDef.FACTORS` if it multiplies.
+- **`effects`** are for the player alone. The schema lists them. A new one is added to the schema and to `skill_body.gd` (`skill_blows.gd` for the player's own blows), and to `PerkDef.FACTORS` if it multiplies. Others can add to them through `SkillBody.extra_sources`.
 - Always write perks in pairs. A unit test checks this and the names in `tuning`.
 
 ## Death

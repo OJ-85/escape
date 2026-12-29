@@ -16,6 +16,7 @@ What containers on a map hold, and what it takes to get it. Try it with `make ru
 
 - Each roll is drawn on its own. Without a `chance` the item is always there, whatever the scarcity. Use that for keys.
 - The same run seed and container always give the same loot, in whatever order they are searched.
+- `or` lists other items it may be instead, each as likely as the first. It saves room in a full container, and leaves the other rolls as they were.
 - `condition` and `loaded` are for weapons: how worn they are, and the rounds in them.
 - What is left in a container is saved. A table that does not exist leaves it empty.
 
@@ -53,6 +54,7 @@ A lockpick works on doors with `lock=simple`, for a player without the key. Try 
 | `abundance` | factor on every chance, for difficulty modes |
 | `scarcity.<region>` | what is missing in a region. One that is not listed is not scarce. |
 | `tier_loss.<tier>` | how much of the scarcity a tier feels |
+| `search.pace` | factor on the time to search, for perks and gear |
 | `search.seconds`, `search.kinds` | time to search, and what differs by kind. `loud` uses the louder noise. |
 | `search.reopen_seconds`, `search.noise_every_seconds` | opening it again, and time between noises |
 | `lock.pins`, `lock.zone`, `lock.sweep_seconds` | number of pins, width of the first zone as a share of the track, and time from one end to the other |

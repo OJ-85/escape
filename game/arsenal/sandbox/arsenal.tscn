@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/arsenal/sandbox/arsenal_sandbox.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="3"]
+
+[node name="ArsenalSandbox" instance=ExtResource("1")]
+script = ExtResource("2")
+start_hour = 24.0
+kit = Dictionary[StringName, int]({
+&"item.machete": 1,
+&"item.riot_helmet": 1,
+&"item.night_goggles": 1,
+&"item.kevlar_vest": 1,
+&"item.ghillie_cloak": 1,
+&"item.handler_jacket": 1,
+&"item.binoculars": 1,
+&"item.lock_gun": 1,
+&"item.multitool": 1,
+&"item.headlamp": 1,
+&"item.uv_torch": 1,
+&"item.adrenaline_shot": 2,
+&"item.clotting_powder": 2,
+&"item.bloom_extract": 2,
+&"item.prophylactic": 2,
+&"item.caffeine_pills": 2,
+&"item.jerky": 2,
+&"item.moonshine": 2,
+&"item.trauma_kit": 1
+})
+
+[node name="Wall" parent="." instance=ExtResource("3")]
+position = Vector2(-160, -96)
+size = Vector2(16, 128)

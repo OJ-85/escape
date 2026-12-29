@@ -1,41 +1,9 @@
 [
-  {
-    "id": "sfx.infected.den_mother_call",
-    "volume_db": -3,
-    "pitch_spread": 0.08,
-    "reach_m": 32,
-    "ripple_m": 22
-  },
-  {
-    "id": "sfx.infected.den_mother_notice",
-    "reach_m": 36,
-    "ripple_m": 22
-  },
-  {
-    "id": "sfx.infected.den_mother_special",
-    "reach_m": 40,
-    "ripple_m": 22
-  },
-  {
-    "id": "sfx.infected.den_mother_daze",
-    "volume_db": 1,
-    "reach_m": 40,
-    "ripple_m": 24
-  },
-  {
-    "id": "sfx.infected.den_mother_brood",
-    "volume_db": 1,
-    "reach_m": 45,
-    "ripple_m": 28
-  },
-  {
-    "id": "sfx.infected.den_mother_death",
-    "volume_db": 2,
-    "reach_m": 45
-  },
-  {
-    "id": "sfx.den_mother.crash",
-    "on_noise": "noise.den_mother.crash",
-    "reach_m": 40
-  }
+  {"id": "sfx.infected.den_mother_call", "volume_db": -3, "pitch_spread": 0.08, "reach_m": 32, "ripple_m": 22},
+  {"id": "sfx.infected.den_mother_notice", "reach_m": 36, "ripple_m": 22, "volume_db": -2.3},
+  {"id": "sfx.infected.den_mother_special", "reach_m": 40, "ripple_m": 22, "volume_db": -0.5},
+  {"id": "sfx.infected.den_mother_daze", "volume_db": -4.2, "reach_m": 40, "ripple_m": 24},
+  {"id": "sfx.infected.den_mother_brood", "volume_db": -0.6, "reach_m": 45, "ripple_m": 28},
+  {"id": "sfx.infected.den_mother_death", "volume_db": -2.7, "reach_m": 45},
+  {"id": "sfx.den_mother.crash", "on_noise": "noise.den_mother.crash", "reach_m": 40}
 ]

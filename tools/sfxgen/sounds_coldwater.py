@@ -105,7 +105,7 @@ def mine_horn(rng: Rng) -> np.ndarray:
     return mix(seconds, *parts) * loud + 0.15 * noise(rng, seconds, 400, 5000) * loud
 
 
-COLDWATER: dict[str, Recipe] = {
+ONE_SHOTS: dict[str, Recipe] = {
     "coldwater.mine_horn": mine_horn,
     "infected.deep_choir_call": lambda r: many(r, 2.2, [(0, 92), (1.1, 98), (2.2, 87)], swell(2.2), 0.2),
     "infected.deep_choir_notice": lambda r: many(r, 1.4, [(0, 98), (0.4, 147), (1.4, 92)], burst(1.4), 0.4),
@@ -143,4 +143,4 @@ COLDWATER: dict[str, Recipe] = {
         0.35, (0, 0.8, noise(r, 0.25, 300, 2500) * decay(0.25, 0.03)), (0, 0.6, thud(0.25, 105, 52, 0.03))),
 }
 
-COLDWATER_LOOPS: dict[str, Recipe] = {"infected.cantor_hum": hum, "infected.deep_choir_song": song}
+LOOPS: dict[str, Recipe] = {"infected.cantor_hum": hum, "infected.deep_choir_song": song}

@@ -7,6 +7,9 @@ const BLEEDING: StringName = &"bleeding"
 const FRACTURE: StringName = &"fracture"
 const ALL: Array[StringName] = [BLEEDING, FRACTURE]
 
+## Factor on the chance that a hit opens a wound. For perks and gear.
+var chance_scale: float = 1.0
+
 var _active: Dictionary[StringName, bool] = {}
 var _bleed_left: float = 0.0
 var _until_tick: float = 0.0
@@ -103,7 +106,7 @@ func _on_damaged(info: DamageInfo) -> void:
 	if _health.is_dead() or info.meta.has(CombatDamage.META_BLOCKED):
 		return
 	for wound: StringName in ALL:
-		var chance: float = CombatDamage.wound_chance(info.type, wound, info.amount)
+		var chance: float = CombatDamage.wound_chance(info.type, wound, info.amount) * chance_scale
 		if chance > 0.0 and Rng.stream(&"combat").randf() < chance:
 			inflict(wound)
 

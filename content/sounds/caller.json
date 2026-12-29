@@ -1,9 +1,9 @@
 [
   {"id": "sfx.infected.caller_step", "variants": ["sfx.infected.caller_step_1", "sfx.infected.caller_step_2"], "volume_db": -12, "pitch_spread": 0.12, "reach_m": 20, "ripple_m": 13},
-  {"id": "sfx.infected.caller_call", "volume_db": -3, "pitch_spread": 0.03, "reach_m": 28, "ripple_m": 20},
-  {"id": "sfx.infected.caller_special", "reach_m": 26, "ripple_m": 12},
-  {"id": "sfx.infected.caller_notice", "reach_m": 30},
-  {"id": "sfx.infected.caller_attack", "reach_m": 30},
-  {"id": "sfx.infected.caller_hurt", "reach_m": 30},
-  {"id": "sfx.infected.caller_death", "reach_m": 30}
+  {"id": "sfx.infected.caller_call", "volume_db": -8.4, "pitch_spread": 0.03, "reach_m": 28, "ripple_m": 20},
+  {"id": "sfx.infected.caller_special", "reach_m": 26, "ripple_m": 12, "volume_db": -1.5},
+  {"id": "sfx.infected.caller_notice", "reach_m": 30, "volume_db": -2.5},
+  {"id": "sfx.infected.caller_attack", "reach_m": 30, "volume_db": -2.6},
+  {"id": "sfx.infected.caller_hurt", "reach_m": 30, "volume_db": -4.4},
+  {"id": "sfx.infected.caller_death", "reach_m": 30, "volume_db": -5.4}
 ]
