@@ -25,8 +25,6 @@ L light colour=#cfe0ff radius_m=6 flicker=0.4
 z spawn enemy=enemy.husk state=dormant
 M tile asset=tile.world.asphalt physics=low
 p prop asset=sprite.world.car_burnt physics=low
-q prop asset=sprite.world.car_sedan physics=low angle=190
-r prop asset=sprite.world.car_sedan_cream physics=low angle=6
 s prop asset=sprite.world.barrier physics=low angle=90
 h spawn enemy=enemy.crawler state=dormant
 x spawn enemy=enemy.husk state=idle
@@ -39,7 +37,7 @@ F container kind=crate loot=loot.common.police
 0 marker id=millrace.bridge.gate use=act1.use.gate hold=2
 N tile asset=tile.millrace.hedge physics=veil
 y prop asset=sprite.world.tree_dead physics=low
-f prop asset=sprite.world.tree_dead physics=low angle=110
+f prop asset=sprite.world.tree_pine physics=low angle=110
 e prop asset=sprite.world.bush physics=veil
 Y prop asset=sprite.world.bush physics=veil angle=110
 J prop asset=sprite.world.leaves
@@ -50,6 +48,17 @@ Q prop asset=sprite.world.skid angle=75
 D prop asset=sprite.world.papers angle=200
 B prop asset=sprite.world.papers angle=75
 A prop asset=sprite.world.papers
+G prop asset=sprite.world.ambulance physics=low angle=190
+H prop asset=sprite.world.van physics=low angle=6
+P prop asset=sprite.world.sandbags physics=low angle=90
+S prop asset=sprite.world.floodlight physics=low angle=200
+W prop asset=sprite.world.body_bag angle=10
+u prop asset=sprite.world.body_bag angle=350
+v prop asset=sprite.world.rock_flat
+w prop asset=sprite.world.tree_pine physics=low angle=60
+1 tile asset=tile.world.grass physics=low
+2 prop asset=sprite.world.log physics=low angle=30
+3 prop asset=sprite.world.office_chair angle=90
 
 @level street
 gggEggggggggggcccccccccccccccccccccccccc
@@ -61,23 +70,23 @@ gggNNNNNggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
 ggggggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
 gggfggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
 ggggggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
-gggggggggeggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggggggggegvddTTTTTTTTTTTTTTTTTTTTTTTTTT
 ggggggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
 ggVgggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
-gggggVggfgggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggwggVggfgggddTTTTTTTTTTTTTTTTTTTTTTTTTT
 gggeggggggYgddTTTTTTTTTTTTTTTTTTTTTTTTTT
 ggggggggggggIIIIIIIIIIIIIIIIIIIIIIIIIIII
 ccccccccccccccccnccccccccccccccccccccccc
-aaaaaaaaaMaaaaaaaaaaaaaaZaaaaaaaaaaFaaaa
-aaaaaQaaasaaaaaaiMMMMMaaaaaMMMMMaaMaaaaa
-aaBaaaaaaMaOaaaaaMMpMMaaaaaMMrMMaasaaaaa
+aaaaaaaaaMaaaaMaaaaaaaaaZaaaaaaaaaaFaaaa
+aaaaaQaaasaaaaPaiMMMMMaaaaaMMMMMaaMaaaaa
+aaBaaaaaaMaOaaMaaMMpMMaaaaaMMHMMaasaaaaa
 aaaaaaaaaaaaaaaaaMMMMMahaaaMMMMMakMaaaaa
-EaAaaaaaaaaaaxaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaabaaabaaabaaabaaabaaabaaabaaabkaaaXaa
-aDaaaaaaaaaaaaaaaaaaaaaaMMMMMaazaaaaaaaa
-aaaaaaaaaMaaaaaaaaaaaaaaMMqMMaaaaaMa0aaa
-aaaaaaaaasaaaaaaMtMaaazaMMMMMajaaasaaaaa
-aaaaaaaaaMaaaaaaaaaaaaaaaaaaaaaaaaMaaaaa
+EaAaaaaaaaaaaxaaaaaaaaaaaaaaaaaaaaaaWaaa
+aaaabaaabaaabaaabaaabaaabaaabaaabkaauXaa
+aDaaaaaaaaaaMaaaaaaaaaaaMMMMMaazaaaaaaaa
+aaaaaaaaaMaaPaaaaaaaaaaaMMGMMMaaaaMa0aaa
+aaaaaaaaasaaMaaaMtMaaazaMMMMMPjaaasaaaaa
+aaaaaaaaaMaaaaaaaaaaaaaaaaaaaMSaaaMaaaaa
 ccccccccccccccccccccccccccccccmccccccccc
 ggggggggggggIIIIIIIIIIIIIIIIIIIIIIIIIIII
 gggg###+##=#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
@@ -85,10 +94,10 @@ gggg#Rlllll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
 gggg#llllll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
 ggeg#llllLl#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
 gggg=llolll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
-gggg#llllll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggg#ll3lll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
 ggJg#CllzlK#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
 gggg########ddTTTTTTTTTTTTTTTTTTTTTTTTTT
-ggggggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gg121gggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
 ggggggYggNNgddTTTTTTTTTTTTTTTTTTTTTTTTTT
 gggggggggNNgddIIIIIIIIIIIIIIIIIIIIIIIIII
 ggyggggggNNgggcccccccccccccccccccccccccc

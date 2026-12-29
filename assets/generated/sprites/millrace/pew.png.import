@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://diu3eq71n0gtc"
-path="res://.godot/imported/desk.svg-bfe71f26139568704ce7e7682968e304.ctex"
+uid="uid://d1ffnx0h54x5b"
+path="res://.godot/imported/pew.png-18d209f5f6c14de3c1ed49cb2208cd71.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/generated/millrace/desk.svg"
-dest_files=["res://.godot/imported/desk.svg-bfe71f26139568704ce7e7682968e304.ctex"]
+source_file="res://assets/generated/sprites/millrace/pew.png"
+dest_files=["res://.godot/imported/pew.png-18d209f5f6c14de3c1ed49cb2208cd71.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

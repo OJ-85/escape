@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://di7805ld2gxr7"
-path="res://.godot/imported/pump.svg-b929b996df363f1e79df8954ba8603b7.ctex"
+uid="uid://2c0565ttr41e"
+path="res://.godot/imported/pump_s.png-16a46ba132a449c138a420f26fb97d42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/generated/millrace/pump.svg"
-dest_files=["res://.godot/imported/pump.svg-b929b996df363f1e79df8954ba8603b7.ctex"]
+source_file="res://assets/generated/sprites/millrace/pump_s.png"
+dest_files=["res://.godot/imported/pump_s.png-16a46ba132a449c138a420f26fb97d42.ctex"]
 
 [params]
 
@@ -24,7 +24,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
@@ -41,6 +41,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

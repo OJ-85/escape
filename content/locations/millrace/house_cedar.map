@@ -32,11 +32,11 @@ h spawn enemy=enemy.sprinter state=dormant
 i light colour=#ff5a46 radius_m=5
 c tile asset=tile.world.concrete
 I tile asset=tile.world.grass physics=low
-p prop asset=sprite.world.fence_wood physics=low
-q prop asset=sprite.world.fence_wood physics=low angle=90
+p prop asset=sprite.world.fence_picket physics=low
+q prop asset=sprite.world.fence_picket physics=low angle=90
 W container kind=trash loot=loot.common.trash
 r prop asset=sprite.world.tree_dead physics=low
-s prop asset=sprite.world.tree_dead physics=low angle=110
+s prop asset=sprite.world.tree_leafy physics=low angle=110
 n prop asset=sprite.world.bush physics=veil angle=110
 m prop asset=sprite.world.bush physics=veil
 y prop asset=sprite.world.leaves angle=75
@@ -45,6 +45,16 @@ e prop asset=sprite.world.leaves
 M prop asset=sprite.world.leaves_small
 Y prop asset=sprite.world.leaves_small angle=200
 Q prop asset=sprite.world.leaves_small angle=75
+D prop asset=sprite.world.pallet_boxes physics=low
+G prop asset=sprite.world.mattress angle=4
+H prop asset=sprite.world.rug
+S prop asset=sprite.world.wardrobe physics=low
+X prop asset=sprite.world.nightstand physics=low
+Z prop asset=sprite.world.armchair physics=low angle=90
+a prop asset=sprite.world.sink physics=low
+d prop asset=sprite.world.rug_blue
+j prop asset=sprite.world.swing_set physics=low
+u prop asset=sprite.world.picnic_table physics=low
 
 @level below
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
@@ -62,10 +72,10 @@ Q prop asset=sprite.world.leaves_small angle=75
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
 ,,,,,,,,,,,,#############,,,,,
-,,,,,,,,,,,,#B...%......#,,,,,
-,,,,,,,,,,,,#....%....N.#,,,,,
-,,,,,,,,,,,,#....%z.....#,,,,,
-,,,,,,,,,,,,#...........#,,,,,
+,,,,,,,,,,,,#B...D......#,,,,,
+,,,,,,,,,,,,#....D....N.#,,,,,
+,,,,,,,,,,,,#....Dz.....#,,,,,
+,,,,,,,,,,,,#.......G...#,,,,,
 ,,,,,,,,,,,,#P......h.O.#,,,,,
 ,,,,,,,,,,,,#....i......#,,,,,
 ,,,,,,,,,,,,#############,,,,,
@@ -86,25 +96,25 @@ ggIIpIIIpIgccggggggggggggggggg
 gggggggggggccggggggggggggggggg
 gggggg#####+#####gggMggggggggg
 ggIgmg#RwwwwwwCw#gggggggggggyg
-ggIggg#wwwwwwwww#gggggggrggggg
-ggqgsg=wwtwwwwww#gggYgnggggggg
-ggIggg#wwwwwzwww#ggggggggggggg
-ggIggg#wwwwwwwww#ggggggggggggg
-ggIgmg#Kwwwwwwww#ggggggggggggg
+ggIggg#TSTwwwwww#gggggggrggggg
+ggqgsg=wwtwwHwww#gggYgnggggggg
+ggIggg#wwwwwzwXw#ggggIIIgggggg
+ggIggg#wwwwwwwww#ggggIjIgggggg
+ggIgmg#Kwwwwwwww#ggggIIIgggggg
 ggqggg#####+#####ggggggggggggg
 ggIggg#wwwwwwwww#########ggggg
 ggIggg#wwwwwbTbw#AUlVlll#ggggg
-ggIgQg#wwwwwwwww#lllllll#ggggg
-ggqggg#wwkwwwwww#lllllLl#ggggg
-ggIggg=wwwwwwwww#lllllll#ggggg
+ggIgQg#wwwwwwwww#allllll#ggggg
+ggqggg#wwkwwwwZw#lllllLl#ggggg
+ggIggg=wwwwdwwww#lllllll#ggggg
 ggIggg#wwwwzwwww+lllolll=ggggg
 ggIgsg#wwwwww^ww#lllllll#ggggg
 ggqggg#wwwwwwwww#lllllll#ggggg
 ggIggg#FwwwwwwJw#lllllll#ggegg
 gggggg##############+####ggggg
-ggggggggggggggggggggccgggggggg
-ggggggggggggggggggggccgggggggg
-ggggggggggggggggggggccgnggWggg
+gggggggIIIggggggggggccgggggggg
+gggggggIuIggggggggggccgggggggg
+gggggggIIIggggggggggccgnggWggg
 ggIIpIIIpIIIpIIIpIggccgggggggg
 ggggggggggggggggggggccgggggggg
 gggggggggyggggggggggccggggyggg

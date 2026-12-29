@@ -18,7 +18,7 @@ W workbench tier=1
 T tile asset=tile.world.concrete physics=low
 t prop asset=sprite.world.shelf physics=low
 C container kind=shelf loot=loot.common.hardware
-k prop asset=sprite.world.car_burnt physics=low angle=180
+k prop asset=sprite.world.ambulance physics=low angle=180
 b prop asset=sprite.world.oil_stain
 L light colour=#cfe0ff radius_m=6 flicker=0.4
 K container kind=locker loot=loot.common.garage
@@ -49,10 +49,8 @@ f prop asset=sprite.world.mailbox physics=low
 Q container kind=trash loot=loot.common.trash
 D tile asset=tile.world.grass physics=low
 A prop asset=sprite.world.dumpster physics=low
-X prop asset=sprite.world.fence_wood physics=low
-P prop asset=sprite.world.fence_wood physics=low angle=90
 h tile asset=tile.millrace.hedge physics=veil
-x prop asset=sprite.world.tree_dead physics=low angle=110
+x prop asset=sprite.world.tree_leafy physics=low angle=110
 ? prop asset=sprite.world.tree_dead physics=low
 & prop asset=sprite.world.bush physics=veil
 * prop asset=sprite.world.bush physics=veil angle=110
@@ -63,12 +61,19 @@ x prop asset=sprite.world.tree_dead physics=low angle=110
 ( prop asset=sprite.world.puddle angle=75
 ) prop asset=sprite.world.manhole angle=200
 ^ link to=roof kind=pipe
+Z prop asset=sprite.world.fence_chain physics=low
+d prop asset=sprite.world.fence_chain physics=low angle=90
+u prop asset=sprite.world.picnic_table physics=low
+v prop asset=sprite.world.barbecue physics=low
+w prop asset=sprite.world.pallet_boxes physics=low
+1 prop asset=sprite.world.air_conditioner physics=low
+2 prop asset=sprite.world.roof_vent physics=low
 
 @level street
 gggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggg:ggg
 gggggggggggggggggggggggggggggggggggggg
-ggDDXDDDXDDDXDDDXDDDXDDDXDDDXDDDXDgggg
+ggDDZDDDZDDDZDDDZDDDZDDDZDDDZDDDZDgggg
 gggggggggggggggggggggggggggggggggggggg
 gggggggggggggggggggggggggggggggggggggg
 gggg##################=#####=###gggggg
@@ -77,25 +82,25 @@ g:gg#cGcccccccccccH#FlllllllBll#gggggg
 gggg#cccccccccccccc#Jllllilllll+gggggg
 gggg#cccccccccccccc+lllllllllll#gDADgg
 gggg#ccccccccccLccc#llplllzlpll#gggggg
-gggg=ccTTTTTTTccccc#lllllllllll#gggggg
+gggg=ccTTTTTTTcccwc#lllllllllll#gggggg
 gggg#ccTTTkTTTccccc####+########gg?ggg
 gggg#ccTTTTTTTbcccc#OlUll#lel0l#^ggggg
 gggg#cccccccccccccc#lllll#lllzl#gggggg
 gg*g#ccccccczcccccc+lllll+llsll=gggggg
 gggg#cocccccccccccc#lrqll#llqll#gggDgg
 gggg#KcccccccccccSc#Vllll#lillN#gggDgg
-gggg####++###=##########+#######gggPgg
+gggg####++###=##########+#######gggdgg
 gg;ggaaaaaaaaaaaaaagggggccgggggggggDgg
 gggggaaaaaaaaaaaaaagggggccgggggggggDgg
 gggggaaaaaaaaaaaaaagggggccgfgggggggDgg
-gggggaaaaaaaaaaaaaag*gggccggggggg&gPgg
+gggggaaaaaaaaaaaaaag*gggccggggggg&gdgg
 ggggmaaaaaaaaaaaaaagggggccgg<gxggggDgg
 gggggaaaaaaMMMaaa(agggggccgggggggQgDgg
 gggggaaaaaaMMMaaaaagggggccgggggggggDgg
-g;gggaaa>aaMnMaaaaagggggccgggggg&ggPgg
-gggggaaaaaaMMMaaaaagg:ggccgg<ggggggDgg
-gggxgaaaaaaMMMaaaaagggggccgggggggggggg
-gggggaaaaaaaaaaaa)agyjggccghhhhggggggg
+g;gggaaa>aaMnMaaaaagggggccgggDDD&ggdgg
+gggggaaaaaaMMMaaaaagg:ggccgg<DuDgggDgg
+gggxgaaaaaaMMMaaaaagggggccgggDDDgggggg
+gggggaaaaaaaaaaaa)agyjggccghhhhgvggggg
 gggggaaaaaaaaaaaaaagggggccghhhhggg&ggg
 gggggaaaaaaaaaaaaaagggggccgggggggggggg
 gggggaaaaaaaaaaaaaagggggccgggggggggggg
@@ -114,9 +119,9 @@ gggggaaaaaaaEaaaaaagggggEcgggggggggggg
 ,,,,_.......................Y.._,,,,,,
 ,,,,_..I......................._,,,,,,
 ,,,,_.........................._,,,,,,
-,,,,_.........%%%%............._,,,,,,
-,,,,_.........%%%%............._,,,,,,
-,,,,_.........%%%%............._,,,,,,
+,,,,_.........2................_,,,,,,
+,,,,_.........1.1.............._,,,,,,
+,,,,_.........................._,,,,,,
 ,,,,_...........................^,,,,,
 ,,,,_.........................._,,,,,,
 ,,,,_.........................._,,,,,,

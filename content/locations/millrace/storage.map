@@ -8,8 +8,8 @@
 @legend
 a tile asset=tile.world.asphalt
 T tile asset=tile.world.asphalt physics=low
-t prop asset=sprite.world.fence_wood physics=low
-k prop asset=sprite.world.fence_wood physics=low angle=90
+t prop asset=sprite.world.fence_chain physics=low
+k prop asset=sprite.world.fence_chain physics=low angle=90
 c tile asset=tile.world.concrete
 S door lock=simple
 R room size=27x4 daylight=0.12
@@ -30,7 +30,6 @@ L light colour=#ff9a4a radius_m=7 flicker=0.3
 o prop asset=sprite.world.sofa physics=low
 p prop asset=sprite.world.table_kitchen physics=low
 M container kind=crate loot=loot.common.kitchen
-q prop asset=sprite.world.car_sedan_cream physics=low angle=90
 r prop asset=sprite.world.barricade physics=low
 z spawn enemy=enemy.scavenger
 h spawn enemy=enemy.scavenger_gunman
@@ -48,40 +47,51 @@ e prop asset=sprite.world.oil_stain angle=75
 Q prop asset=sprite.world.oil_stain
 D prop asset=sprite.world.tyre angle=75
 B prop asset=sprite.world.tyre angle=200
+A prop asset=sprite.world.pickup physics=low angle=90
+G prop asset=sprite.world.armchair physics=low angle=200
+H prop asset=sprite.world.pallet_boxes physics=low
+P tile asset=tile.world.concrete physics=low
+X prop asset=sprite.world.bookcase physics=low
+Z prop asset=sprite.world.television physics=low
+d prop asset=sprite.world.table physics=low
+g prop asset=sprite.world.floodlight physics=low angle=200
+i prop asset=sprite.world.pallet physics=low
+j prop asset=sprite.world.mattress angle=2
+l prop asset=sprite.world.van physics=low
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaTTtTTTtTTTtTTTtTTTtTTTtTTTtTTTtTTTtTaa
 aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
-aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
+aTaaaaaaaaaaaaaaaaaaiaaaaaaaaaaaaaaaaaTa
 akaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaka
 aTaaa#############################aBaaTa
 aTaaa#RCcccK#Fccccc#cUcccc#ccNccV#aaaaTa
 aTaaa#cccccc#cccccJ#cccccc!cccccc#aaaaTa
-akama#cccccc#cccccc#cccccc#cccccc#aaDaka
+akama#cccccc#cccccc#ccccdc#cccccc#aaDaka
 aTaaa#cccccc#cccccc#cccccc#cccccc#aaaaTa
 aTaaa###+######+######+#######S###aaaaTa
 aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
 akaaaafaaaaaa0aaaaaaaaaaaaaa1aaaaaaaaaka
 aTaasaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
 aTaaaaaaaaaaazaaaaaaaaaahaaaaaTTTaaaaaaa
-aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaTTTaaaaaaa
-akaaaaaarTraaaaaaaaabaapaaQaaaTqTaaaaaaE
+aTaaaaaaaaaaaaaaaaaaaaHaaaaaaaTTTagaaaaa
+akaaaaaarTraaaaaaaaabaapaaQaaaTATaaaaaaE
 aTaaaaaaaaaaaaaaaaoaaLaaaaaaaaTTTaaaaaaa
-aTaaaaaaaaaaaaaaaaaaaaaaMaaaaaTTTaaaaaaa
-aTaaaaaaaaQaaaaaaaaaaaaaaaazaaaaaaaaaaTa
-akaaaaaaaaaaa3aaaaaaaaaaaaaa2aaaaaaaaaTa
-aTaaaeaaaDaaaaaaaaaaaaaaaaaaaaaaaaaamaka
+aTaaaaaaaaaaaaaaaGaaaaaaMaaaaaTTTaaaaaaa
+aTaaaaTTTTTaaaaaaaaaaaaaaaazaaaaaaaaaaTa
+akaaaaTTlTTaa3aaaaaaaaaaaaaa2aaaaaaaaaTa
+aTaaaeTTTTTaaaaaaaaaaaaaaaaaaaaaaaaamaka
 aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
 aTaaa###+######+######+#######+###aaaaTa
 akaaa#Rccccc#cccccc#cccccc#cccccc#aaaaTa
-aTaaa#cccccc#cccxcc#cccccc#cccccc#aaaaka
-aTaaa#cccccc#cccccc#cccccc#cccccc#aaaaTa
+aTaaa#cccccc#cccxcc#ccccjc#cZcccc#aaaaka
+aTaaa#cccccc#PXPccc#cccccc#cccccc#aaaaTa
 aTaaa#OccccW#ccccYc#ccccKc#cCcccI#aaaaTa
 akaaa#############################aaaaTa
 aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaka
-aaaaaaaaaaaaaaaaaaaaaaaaaanaaaayaaaaaaTa
+aaaaaaaaaaaaaaaaaaaaaaaaaanaaaHyaaaaaaTa
 aaaaaaaaaaaaaaaaaaaBayaaaaaaaaaaaaaaaaaa
 aaTTtTTTtTTTtTTTtTaaaaaTTtTTTtTTTtTTTtTa
 aaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaa

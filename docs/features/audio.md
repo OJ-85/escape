@@ -11,7 +11,7 @@
 | `sounds_people.py` | more takes of the infected, the Nightjar, the Drift, human voices, machines |
 | `sounds_actions.py` | steps by ground, climbing, reloading, looting, crafting, building, traps |
 | `sounds_places.py` | far away sounds, the night, the story, the radio, the player's body |
-| `music.py` | the music suites. A suite has the layers `explore`, `tension`, `chase` and `siege`, all of the same length. |
+| `music.py` | the music suites. A suite has the layers `explore`, `tension`, `chase` and `siege`, all of the same length. Millrace's is 96 seconds long: twelve chords in three parts, a full one, a thin one and the fullest. All layers follow the same chords, so any of them can fade in at any moment. |
 
 Each sound is seeded by its own ID, so changing one recipe leaves the other files as they are.
 

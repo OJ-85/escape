@@ -106,14 +106,14 @@
     "clutter": [
       {
         "asset": "sprite.world.car_sedan",
-        "per_hectare": 10,
+        "per_hectare": 7,
         "size": [5, 3],
         "physics": "low",
         "turn": "along"
       },
       {
         "asset": "sprite.world.car_sedan_cream",
-        "per_hectare": 7,
+        "per_hectare": 5,
         "size": [5, 3],
         "physics": "low",
         "turn": "along"
@@ -125,6 +125,8 @@
         "physics": "low",
         "turn": "square"
       },
+      {"asset": "sprite.world.van", "per_hectare": 4, "size": [6, 3], "physics": "low", "turn": "along"},
+      {"asset": "sprite.world.pickup", "per_hectare": 5, "size": [5, 3], "physics": "low", "turn": "along"},
       {"asset": "sprite.world.barrier", "per_hectare": 5, "size": [3, 1], "physics": "low", "turn": "square"},
       {"asset": "sprite.world.traffic_cone", "per_hectare": 7, "turn": "any"},
       {"asset": "sprite.world.skid", "per_hectare": 9, "turn": "any"},
@@ -140,7 +142,9 @@
       "weight": 5,
       "tile": "tile.world.grass",
       "clutter": [
-        {"asset": "sprite.world.tree_dead", "per_hectare": 45, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_dead", "per_hectare": 20, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_leafy", "per_hectare": 18, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_pine", "per_hectare": 7, "physics": "low", "turn": "any"},
         {"asset": "sprite.world.bush", "per_hectare": 85, "physics": "veil", "turn": "any"},
         {"asset": "sprite.world.leaves", "per_hectare": 70, "turn": "any"},
         {"asset": "sprite.world.leaves_small", "per_hectare": 60, "turn": "any"},
@@ -152,7 +156,9 @@
       "weight": 2,
       "tile": "tile.world.dirt",
       "clutter": [
-        {"asset": "sprite.world.tree_dead", "per_hectare": 70, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_dead", "per_hectare": 35, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_pine", "per_hectare": 30, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.rock_flat", "per_hectare": 18, "turn": "any"},
         {"asset": "sprite.world.bush", "per_hectare": 50, "physics": "veil", "turn": "any"},
         {"asset": "sprite.world.rubble", "per_hectare": 35, "turn": "any"},
         {"asset": "sprite.world.puddle", "per_hectare": 14, "turn": "any"},
@@ -179,6 +185,8 @@
           "turn": "square"
         },
         {"asset": "sprite.world.barrel", "per_hectare": 14, "physics": "low"},
+        {"asset": "sprite.world.pallet_boxes", "per_hectare": 9, "physics": "low", "turn": "square"},
+        {"asset": "sprite.world.pallet", "per_hectare": 9, "turn": "any"},
         {"asset": "sprite.world.rubble", "per_hectare": 45, "turn": "any"},
         {"asset": "sprite.world.tyre", "per_hectare": 25, "turn": "any"},
         {"asset": "sprite.world.trash_bag", "per_hectare": 20, "turn": "any"}
