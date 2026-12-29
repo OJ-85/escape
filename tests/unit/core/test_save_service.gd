@@ -46,6 +46,17 @@ func test_entities_made_during_play_come_back() -> void:
 	assert_eq(LevelBody.level_of(beacon), Layers.Level.ROOF)
 
 
+func test_entities_made_during_play_survive_a_second_save() -> void:
+	_spawn(&"made", true)
+	Services.save.save_game(&"a")
+	_live_beacons()[0].free()
+	Services.save.load_game(&"a")
+	Services.save.save_game(&"b")
+	_live_beacons()[0].free()
+	Services.save.load_game(&"b")
+	assert_eq(_live_beacons().size(), 1)
+
+
 func test_entities_made_after_the_save_go_away() -> void:
 	_spawn(&"kept", true)
 	Services.save.save_game(&"a")
