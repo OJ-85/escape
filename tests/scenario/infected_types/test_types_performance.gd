@@ -15,7 +15,7 @@ func test_a_mixed_crowd_of_60_holds_the_frame_budget() -> void:
 	await open_yard()
 	health_of(player()).invulnerable = true
 	var types: Array[ContentDef] = Content.enemies.with_tag(&"special")
-	assert_eq(types.size(), 6)
+	assert_eq(types.size(), 8)
 	var crowd: Array[Infected] = []
 	var system: InfectedSystem = InfectedSystem.current(get_tree())
 	for index: int in COUNT:
