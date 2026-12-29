@@ -1,0 +1,139 @@
+// The lock gate on the east side. Beyond it the road follows the river up to the dam in Coldwater Valley.
+// The crossing stays shut until the story opens it.
+@location location.stacks.spillway_gate
+@name stacks.place.spillway_gate
+@size 40 42
+@tags landmark crossing
+
+@legend
+a tile asset=tile.world.gravel
+b tile asset=tile.world.concrete
+c tile asset=tile.stacks.water physics=gap
+d prop asset=sprite.world.bush physics=veil
+e prop asset=sprite.world.oil_stain angle=130
+f spawn enemy=enemy.husk state=dormant
+g prop asset=sprite.world.tyre
+h prop asset=sprite.world.tree_dead physics=low
+i tile asset=tile.world.concrete physics=low
+j prop asset=sprite.world.barrier physics=low
+k tile asset=tile.world.asphalt
+l prop asset=sprite.world.rubble angle=200
+m prop asset=sprite.world.rubble angle=310
+n tile asset=tile.world.asphalt physics=low
+o prop asset=sprite.world.barrier physics=low angle=90
+p prop asset=sprite.world.pickup physics=low angle=10
+q prop asset=sprite.world.papers angle=310
+r prop asset=sprite.world.sandbags physics=low angle=90
+s prop asset=sprite.world.puddle angle=130
+t crossing id=crossing.stacks_coldwater
+u prop asset=sprite.world.car_burnt physics=low angle=190
+v spawn enemy=enemy.sprinter state=dormant
+w marker id=stacks.crossing.gate use=main.use.gate hold=3
+x prop asset=sprite.world.puddle
+y light colour=#ffb366 radius_m=8
+z prop asset=sprite.world.lamp_post physics=low
+A prop asset=sprite.world.trash_bag angle=310
+B prop asset=sprite.world.papers angle=40
+C container kind=crate loot=loot.common.police
+D prop asset=sprite.world.floodlight physics=low angle=210
+F prop asset=sprite.world.skid angle=40
+G tile asset=tile.world.wall_brick physics=solid
+H room size=7x8 daylight=0.3
+I tile asset=tile.world.floor_lino
+J tile asset=tile.world.floor_lino physics=low
+K prop asset=sprite.world.desk physics=low angle=90
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+M container kind=locker loot=loot.common.police
+N link to=roof kind=pipe
+O container kind=shelf loot=loot.common.office
+P prop asset=sprite.world.oil_stain angle=310
+Q container kind=crate loot=loot.stacks.roof_cache
+R link to=street kind=pipe
+
+@level street
+aaaaaaEaaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaaadaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbcccccccccccccccccccccccccc
+aaaaadaaaaaebbcccccccccccccccccccccccccc
+aaafaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaagaaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaahabbcccccccccccccccccccccccccc
+aaaaaaadaaaabbcccccccccccccccccccccccccc
+aaahaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbbijibbbbbijibbbbbijibbbbbb
+aaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbbb
+klkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkmkkkkkkkkkkknnnnnkkkkkkkokkkkk
+kkkkkkkkkkkkkkfkkkkkkknnpnnqkkkkkkrkkkkk
+kkkkkkkkkkkkkkkkkkkkkknnnnnkkkkkkkokkkkk
+Ekkkkkkkkkkkkkkkkfkkkkkkkkkkkkkkkskkktkk
+kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkknnnnnkkkkkkkkkkkkkkkkkkk
+kkkkkkkkkkkkkkkknnunnkkkkkvkkkkkkkrkwkkk
+kkkkkkkkkkkkkkkknnnnnkkkkkkkkkkkkkokkkkk
+aaaaaaaaaaaabbbxbbbbbbbbbbbbbbybbbbbbbbb
+aaaaaaaaaaaabzbbbbAbbbbbbbbBbbCbbDbbbbbb
+aaaaaaaaaaaabbbijibbbbbijibFbbbijibbbbbb
+aaGGGG+GGGGabbcccccccccccccccccccccccccc
+aaGHIIIIIIGabbcccccccccccccccccccccccccc
+aaGIIIIIIJGabbcccccccccccccccccccccccccc
+aaGIIIIIIKGabbcccccccccccccccccccccccccc
+aa=IIIIIIJGabbcccccccccccccccccccccccccc
+aaGIIILIIM=Nbbcccccccccccccccccccccccccc
+aaGOIIIIIIGabbcccccccccccccccccccccccccc
+aaGIIIIIIIGabbcccccccccccccccccccccccccc
+aaGIIIIIIIGabbcccccccccccccccccccccccccc
+aaGGGGGGGGGabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaPaaaaaabbcccccccccccccccccccccccccc
+aaaaaaaaaaaabbcccccccccccccccccccccccccc
+aaaaaaEaaaaabbcccccccccccccccccccccccccc
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_________,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_......._,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_......._,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_..Q...._,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_......._,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_........R,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_......._,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_......._,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_......._,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,_________,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

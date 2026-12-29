@@ -1,0 +1,8 @@
+{
+  "id": "den.stacks.grain_silos",
+  "name_key": "dens.stacks.grain_silos",
+  "shell": "location.stacks.grain_silos",
+  "map": "den_grain_silos",
+  "enter_key": "dens.stacks.grain_silos.enter",
+  "air_points_per_second": 0.2
+}

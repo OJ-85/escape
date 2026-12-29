@@ -1,0 +1,130 @@
+// The harbour pilots' house, the first hideout of the district: a watch room, a workshop and bunks.
+// Its roof looks over the river.
+@location location.stacks.pilot_house
+@name stacks.place.pilot_house
+@size 38 36
+@tags landmark hideout port
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.puddle angle=40
+c prop asset=sprite.stacks.bollard physics=low
+d tile asset=tile.world.wall_brick physics=solid
+e room size=25x12 daylight=0.4
+f tile asset=tile.world.floor_wood
+g workbench tier=2
+h hideout size=25x12 offset=6x0
+i marker id=stacks.pilot_house.radio radio=npc.act1.wren
+j container kind=shelf loot=loot.common.hardware
+k tile asset=tile.world.floor_wood physics=low
+l prop asset=sprite.world.sofa physics=low
+m escape_board
+n prop asset=sprite.world.television physics=low
+o rest
+p spawn enemy=enemy.husk state=dormant
+q prop asset=sprite.world.shelf physics=low angle=90
+r container kind=fridge loot=loot.common.kitchen
+s link to=roof kind=ladder
+t light colour=#ffb366 radius_m=7
+u prop asset=sprite.world.papers angle=310
+v prop asset=sprite.world.trash_bag angle=130
+w prop asset=sprite.world.table_kitchen physics=low
+x prop asset=sprite.world.tyre angle=200
+y generator
+z container kind=locker loot=loot.common.garage
+A stash
+B prop asset=sprite.world.bed physics=low angle=180
+C container kind=locker loot=loot.common.bedroom
+D stove
+F prop asset=sprite.world.oil_stain angle=310
+G prop asset=sprite.world.oil_stain angle=200
+H prop asset=sprite.world.lamp_post physics=low
+I prop asset=sprite.world.puddle angle=130
+J container kind=trash loot=loot.common.trash
+K light colour=#ffb366 radius_m=8
+L tile asset=tile.world.concrete physics=low
+M prop asset=sprite.world.rubble angle=310
+N prop asset=sprite.stacks.boat physics=low angle=8
+O prop asset=sprite.stacks.cable_drum physics=low
+P prop asset=sprite.world.skid angle=40
+Q prop asset=sprite.world.fence_chain physics=low
+R prop asset=sprite.world.rubble angle=40
+S container kind=crate loot=loot.stacks.roof_cache
+T link to=street kind=ladder
+U prop asset=sprite.world.skylight physics=low
+
+@level street
+aaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaa
+aaaaaaaaaacaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaadddd=ddddddd=ddddddd=ddddddaaaaaa
+aaaaadefgfffhffifj#klkfmfffffnfdaaaaaa
+aaaaadfffffffffffk#ffffffffofffdaaaaaa
+aaaaadfffpfffffffq#ffffffffffffdaaaaaa
+aaaaadfffffffffffk#rfffffffffffdaaaaaa
+aaaaadffffffffffff#ffffpfffffffdaaaaaa
+aaaasdffffffffffff#ffffffffffff+aaaaaa
+aaaaa=fffffftfffff#fffffffftfffduaaaaa
+aaaaadffffffffffff#fffvkwkfffffdaaaaau
+aaaaadffffffffffff+ffffffffffffdaxaaaa
+aaaaadffffffffffff#ffffffffffffdaaaaaa
+aaaaadffffffffffff#ffffffffffffdaaaaaa
+aaaaadyffffffffzfA#ffkBkffCfffDdaaaaaE
+aaaaaddddddd+dddddd=dddddd=dddddaaaaaa
+aaaaaaaFaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaGaaaaaaaaaaaaaaaaaaaaaaaHaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaIaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaJaKaaa
+aaaaaaaLLLLLLLLLLLaaaaaaaaaaaaaaaaaaaa
+aaaaaaaLLLLLLLLLLLaaaaaaaaaaMaaaaaaaaa
+aaaaaaaLLLLLNLLLLLaaaaaaaaaaaaaaaaaaaa
+aaaaaaaLLLLLLLLLLLaaaaaaaaOaaaaaaaaaaa
+aaaaaaaLLLLLLLLLLLaaaaaaaaaaaaaaaaaaaa
+Eaaaaaaaaaaaaaaaaaaaaaaaaapaaaaaaaaaaa
+aaaaaaaaaPaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaLLQLLLQLLLQLLLQLaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaRaaaaaaaEaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,___________________________,,,,,,
+,,,,,_........................._,,,,,,
+,,,,,_........................._,,,,,,
+,,,,,_......................S.._,,,,,,
+,,,,,_........................._,,,,,,
+,,,,,_........................._,,,,,,
+,,,,T.........................._,,,,,,
+,,,,,_........................._,,,,,,
+,,,,,_......U.................._,,,,,,
+,,,,,_........................._,,,,,,
+,,,,,_........................._,,,,,,
+,,,,,_........................._,,,,,,
+,,,,,_........................._,,,,,,
+,,,,,___________________________,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

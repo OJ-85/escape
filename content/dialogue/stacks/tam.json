@@ -1,0 +1,120 @@
+[
+  {
+    "id": "dialogue.stacks.tam",
+    "npc": "npc.stacks.tam",
+    "start": [
+      {
+        "when": [
+          {
+            "if": "flag",
+            "flag": "stacks.tam.met"
+          }
+        ],
+        "to": "hub"
+      },
+      {
+        "to": "first"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "first",
+        "effects": [
+          {
+            "do": "set_flag",
+            "flag": "stacks.tam.met"
+          }
+        ],
+        "lines": [
+          {
+            "text_key": "stacks.tam.look",
+            "narration": true
+          },
+          {
+            "text_key": "stacks.tam.hello_1"
+          },
+          {
+            "text_key": "stacks.tam.hello_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "hub",
+        "topics": true,
+        "lines": [
+          {
+            "text_key": "stacks.tam.hub"
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "stacks.tam.ask_gas",
+            "to": "gas"
+          },
+          {
+            "text_key": "stacks.tam.ask_power",
+            "to": "power"
+          },
+          {
+            "text_key": "stacks.tam.ask_crane",
+            "to": "crane"
+          },
+          {
+            "text_key": "stacks.tam.bye",
+            "to": "end"
+          }
+        ]
+      },
+      {
+        "id": "gas",
+        "lines": [
+          {
+            "text_key": "stacks.tam.gas_1"
+          },
+          {
+            "text_key": "stacks.tam.gas_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "power",
+        "lines": [
+          {
+            "text_key": "stacks.tam.power_1"
+          },
+          {
+            "text_key": "stacks.tam.power_2"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      },
+      {
+        "id": "crane",
+        "lines": [
+          {
+            "text_key": "stacks.tam.crane_1"
+          }
+        ],
+        "next": [
+          {
+            "to": "hub"
+          }
+        ]
+      }
+    ]
+  }
+]

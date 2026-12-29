@@ -1,0 +1,137 @@
+// The Eastbank substation. Its board feeds two of four circuits: the harbour, the yard lamps, the store and the pump, which floods the way with current.
+@location location.stacks.substation
+@name stacks.place.substation
+@size 42 40
+@tags landmark industrial power
+
+@legend
+a tile asset=tile.world.gravel
+b tile asset=tile.world.gravel physics=low
+c prop asset=sprite.world.fence_chain physics=low
+d prop asset=sprite.world.fence_chain physics=low angle=90
+e prop asset=sprite.world.rubble angle=40
+f spawn enemy=enemy.husk state=dormant
+g power_lamp circuit=harbour radius_m=6 colour=#9ad8ff
+h prop asset=sprite.stacks.transformer physics=low
+i prop asset=sprite.world.puddle angle=200
+j live_floor circuit=pump size=18x1
+k power_lamp circuit=lamps radius_m=9
+l prop asset=sprite.world.papers angle=310
+m prop asset=sprite.stacks.transformer physics=low angle=180
+n prop asset=sprite.stacks.cable_drum physics=low
+o power_spark circuit=pump
+p container kind=crate loot=loot.common.workshop
+q tile asset=tile.world.wall_brick physics=solid
+r prop asset=sprite.world.puddle angle=310
+s room size=20x11 daylight=0.25
+t tile asset=tile.world.floor_lino
+u power_switch circuit=harbour
+v power_switch circuit=lamps on=yes
+w power_switch circuit=store
+x power_switch circuit=pump on=yes
+y prop asset=sprite.world.oil_stain
+z container kind=shelf loot=loot.common.electronics
+A container kind=crate loot=loot.stacks.power_store
+B tile asset=tile.world.floor_lino physics=low
+C link to=roof kind=pipe
+D prop asset=sprite.world.desk physics=low angle=270
+F prop asset=sprite.world.shelf physics=low angle=90
+G power_shutter circuit=store
+H light colour=#cfe0ff radius_m=6 flicker=0.4
+I spawn enemy=enemy.sprinter state=dormant
+J light colour=#cfe0ff radius_m=5 flicker=0.4
+K prop asset=sprite.world.locker_row physics=low angle=180
+L prop asset=sprite.world.filing_cabinets physics=low angle=180
+M door lock=simple
+N prop asset=sprite.world.papers
+O prop asset=sprite.world.rubble angle=200
+P prop asset=sprite.world.oil_stain angle=130
+Q prop asset=sprite.world.skid angle=130
+R prop asset=sprite.world.tyre angle=130
+S prop asset=sprite.world.trash_bag
+T container kind=crate loot=loot.stacks.roof_cache
+U link to=street kind=pipe
+
+@level street
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaabbcbbbcbbbcbbbcbaaaabbcbbbcbbbcbbbcbaaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aadaaaaaaaaaaeaaaaaaaaaaaaaaaafaaagaaaadaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aabaaaaabbbaaaabbbaaaabbbaaaaaaaaaaaaaabaa
+aabaaaaabhbaaaabhbaaaabhbaaaaaaaaaaaaaabaa
+aadaaaaabbbaaaabbbaaaabbbaaaaaaaaaaaaaadaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaiaaaaaaaaaaabaa
+aabaaaaajaaaaaaaaaaaaaaaaaakaaaaaaaaalabaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aadaaaaabbbaaaabbbaaaabbbaaaaaaaabbbaaadaa
+aabaaaaabmbaaaabmbaaaabmbaaaaaaaabnbaaabaa
+aabaaaaabbbaaaabbbaaaabbbaaaaaaaabbbaaabaa
+aabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aadaaaaaaaaaakaaaaaaaaaaaaaaaaaaaaaaaaadaa
+aabaaaoaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaapaaaabaE
+Eaaaaaaaqqqqq+qqqqq=qqqqqqqqqqaaraaaaaabaa
+aaaaaaaaqsttutvtwtxtyt#zttttAqaaaaaaaaadaa
+aaaaaaaaqttttttttttttt#ttttttqaaaaaaaaabaa
+aabaaaaaqBtttttttttttt#tttttBqCaaaaaaaabaa
+aabaaaaaqDtttttttttttt#tttttFqaaaaaaaaabaa
+aadaaaaaqBtttttttttttt#tttttBqaaaakaaaadaa
+aabaaaaaqtttttttttttttGttttttqaaaaaaaaabaa
+aabaaaaaqttttttHtttttt#ttttttqaIaaaaaaabaa
+aabaaaaa+ttttttttttttt#tttJttqaaaaaaaaabaa
+aadaaaaaqttttttftttttt#ttttttqaaaaaaaaadaa
+aabaaaaaqttttttttftttt#ttttttqaaaaaaaaabaa
+aabaaaaaqttztBKBttBLBt#ttttttqaaaaaaaaabaa
+aabaaaaaqqqq=qqqq=qqqqqqqMqqqqaaaaaaaaabaa
+aadaaaaaaaaaaaaaaNaaaaaaaaaaaaOaaaaaaaadaa
+aabaaaaaPaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaQaaaaaaaa
+aaabbcbbbcbaaaabbcbbbcbbbcbbbcbbbcbbbcbaaa
+aaaaaaaaaaaaaaaaaaaRaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaSaaaEaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,______________________,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...T.................U,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,_...................._,,,,,,,,,,,,
+,,,,,,,,______________________,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

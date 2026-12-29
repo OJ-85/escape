@@ -1,0 +1,131 @@
+// Three houses for the men of the port, wall to wall. The roofs join.
+@location location.stacks.workers_row
+@name stacks.place.workers_row
+@size 42 38
+@tags home
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.fence_chain physics=low
+d prop asset=sprite.world.rubble angle=40
+e prop asset=sprite.world.tree_leafy physics=low angle=108
+f prop asset=sprite.world.tree_leafy physics=low angle=297
+g tile asset=tile.world.wall_brick physics=solid
+h room size=10x16 daylight=0.3
+i tile asset=tile.world.floor_wood physics=low
+j prop asset=sprite.world.wardrobe physics=low
+k tile asset=tile.world.floor_wood
+l container kind=locker loot=loot.common.bedroom
+m prop asset=sprite.world.nightstand physics=low
+n prop asset=sprite.world.nightstand physics=low angle=90
+o prop asset=sprite.world.bed physics=low angle=270
+p prop asset=sprite.world.puddle angle=130
+q spawn enemy=enemy.sprinter state=dormant
+r spawn enemy=enemy.husk state=dormant
+s prop asset=sprite.world.wardrobe physics=low angle=90
+t link to=roof kind=pipe
+u prop asset=sprite.world.skid angle=40
+v container kind=shelf loot=loot.common.kitchen
+w prop asset=sprite.world.papers angle=130
+x prop asset=sprite.world.sink physics=low angle=90
+y prop asset=sprite.world.tyre angle=310
+z prop asset=sprite.world.oil_stain
+A prop asset=sprite.world.sofa physics=low angle=270
+B prop asset=sprite.world.sofa physics=low angle=90
+C light colour=#ffb366 radius_m=5
+D light colour=#ffb366 radius_m=5 flicker=0.2
+F prop asset=sprite.world.sink physics=low angle=270
+G container kind=fridge loot=loot.common.kitchen
+H tile asset=tile.world.concrete
+I prop asset=sprite.world.lamp_post physics=low
+J container kind=trash loot=loot.common.trash
+K prop asset=sprite.world.oil_stain angle=40
+L tile asset=tile.world.asphalt
+M light colour=#ffb366 radius_m=8
+N tile asset=tile.world.asphalt physics=low
+O prop asset=sprite.world.car_sedan physics=low angle=4
+P prop asset=sprite.world.car_burnt physics=low angle=12
+Q prop asset=sprite.world.trash_bag angle=310
+R container kind=crate loot=loot.stacks.roof_cache
+S link to=street kind=pipe
+
+@level street
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaabbcbbbcbaaaabbcbbbcbaaaabbcbbbcbaaaaaa
+aadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaaafaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaggg=ggg+gggggg=ggg+gggggg=ggg+ggggaaaa
+aaaaghijikkkkklghijikkkkkmghkkkkkkkkngaaaa
+aaaagkkkkkkkkkkgkkkkkkkkkkgkkkkkkkkkkgaaaa
+aaaagikkkkkkkkkgkkkkkkkkkkgkkkkkkkkklgaaaa
+aaaagokkkkkkkkkgkkkkkkkkkkgipkkkkkkkkgaaaa
+aaaagikkkkkkkkngikkkkkkkkkgokkqkkkkkigaaaa
+aaaagkkkkkkkrkkgokkkkkkkklgikkkkkkkksgaaaa
+aaaagkkkkkkkkkkgikkkkkkkkkgkkkkkkkkkigtuaa
+aaaag#####+####g####+#####g#####+####gaaaa
+aaaagkkkkkkkkkkgkkkkkkkkkvgkkkkkkkkkkgaaaa
+aawagkkkkkkkkkxgkkrkkkkkkkgkkkkkkkkkkgaaaa
+aaaagikkkkkkkkkgkykkkkkkkigkkkkkkkkzigaaaa
+aaaagAkkkkkkkkkgkkkkkkkkkBgkkkkkkkkkBgaaaa
+aaaagikkkkCkkkkgkkkkkDkkkigFkkkkCkkkigaaaa
+aaaagkkkkkkkkkkgkkkkkkkkkkgkkkkkkkkkkgaaaa
+aaaagkkkkkkkkkGgkkkkkkkkkkgkkkkkkkkkkgaaaa
+aaaagkkkkkkkvkkgkkkkkkkkkGgkGvkkkkkkkgaaaa
+aaaagggg+ggg=ggggggg+ggg=ggggggg+g=gggaaaa
+aaaaaaaaHaaaaaaaaaaaHaaaaaaaaaaaHaaaaaaaaa
+aaaaaaaaHaaaaaaaaaaaHaaaaaaaaaaaHaaaaaaaaa
+aaaaaaaaHaaaaaaaaaaaIaJaaaaaaaaaHaaaaaaaaa
+aaaaaaaaHaaaaaaaaaaaHaaaaaaaaaaaHKaaaaaaaa
+LLLLLLLLLLLLLLLLLLLLMLLLLLLLLLLLLLLLLLLLLL
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+ELLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLE
+LLLLLLLLNNNNNLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+LLLLLLLLNNONNLLLLLLLLLLLLLrLNNNNNLLLLLLLLL
+LLLLLLLLNNNNNLLLLLLLLLLLLLLLNNPNNLLLLQLLLL
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLNNNNNLLLLLLLLL
+LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL
+LLLLLLLLLLLLLLLLLLLLELLLLLLLLLLLLLLLLLLLLL
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,__________________________________,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_...R............................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_.................................S,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,_................................_,,,,
+,,,,__________________________________,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

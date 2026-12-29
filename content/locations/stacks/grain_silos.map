@@ -1,0 +1,137 @@
+// Eastbank grain silos. The tunnel under them carried grain, and is a den now. A belt bridge leads across the tops.
+@location location.stacks.grain_silos
+@name stacks.place.grain_silos
+@size 42 42
+@tags landmark den industrial
+
+@legend
+a tile asset=tile.world.gravel
+b prop asset=sprite.world.puddle angle=40
+c spawn enemy=enemy.husk state=dormant
+d prop asset=sprite.world.oil_stain angle=40
+e prop asset=sprite.world.oil_stain angle=130
+f tile asset=tile.world.gravel physics=solid
+g prop asset=sprite.world.papers angle=200
+h prop asset=sprite.stacks.silo physics=solid angle=56
+i prop asset=sprite.stacks.silo physics=solid angle=119
+j prop asset=sprite.stacks.silo physics=solid angle=182
+k prop asset=sprite.stacks.silo physics=solid angle=245
+l prop asset=sprite.world.oil_stain angle=200
+m prop asset=sprite.world.rubble angle=40
+n link to=roof kind=ladder
+o prop asset=sprite.world.tyre
+p prop asset=sprite.world.papers angle=130
+q prop asset=sprite.world.lamp_post physics=low
+r prop asset=sprite.world.trash_bag angle=130
+s room size=20x10 daylight=0.2
+t tile asset=tile.world.floor_grate
+u tile asset=tile.world.floor_grate physics=low
+v prop asset=sprite.world.desk physics=low
+w prop asset=sprite.world.shelf physics=low
+x light colour=#ffb366 radius_m=8
+y prop asset=sprite.world.skid angle=200
+z spawn enemy=enemy.sprinter state=dormant
+A container kind=locker loot=loot.common.garage
+B spawn enemy=enemy.bloater state=dormant
+C light colour=#cfe0ff radius_m=6 flicker=0.5
+D tile asset=tile.world.gravel physics=low
+F prop asset=sprite.world.van physics=low angle=20
+G den
+H prop asset=sprite.world.rubble
+I light colour=#cfe0ff radius_m=6 flicker=0.4
+J prop asset=sprite.stacks.conveyor physics=low
+K prop asset=sprite.world.den_threads_thin
+L container kind=crate loot=loot.common.workshop
+M prop asset=sprite.world.puddle
+N container kind=crate loot=loot.common.car
+O tile asset=tile.world.roof_metal
+P container kind=crate loot=loot.stacks.roof_cache
+Q link to=street kind=ladder
+
+@level street
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaba
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaacaaaaa
+adaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaacaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffffffaafffffffaafffffffgafffffffaaa
+aaaaafffhfffaafffifffaafffjfffaafffkfffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaaaaaaaaaalaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaamaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffhfffaafffifffaafffjfffaafffkfffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaafffffffaafffffffaafffffffaafffffffaaa
+aaaaaaaanaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aoaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaaaaaaaaaaaaaaaapaaaaaaaaaaqaaaaaaaraa
+aaaaaa############+#########aaaaaaaaaaaaaa
+aaaaaa#stuvuuwutttttttttttt#aaaxaaaaaaaaaa
+aaaaaa#tytttttttttttttttttt#aazaaaaaaaaaaa
+aaaaaa#AttttttBtttttttttttt#aaaaaaaaaaaaaa
+aaaaaa#tttttCtttttttttttttt#aaaaDDDDDDDaaa
+aaaaaa#tttttttttttttttttttt+aaaaDDDFDDDaaa
+aaaaaa+tttttttttttGtttttttt#aaaaDDDDDDDaaa
+Haaaaa#tttttttttctttttttttt#aaaaaaaaaaaaaa
+aaaaaa#ttttttttttttttttIttt#aaaaaaaaaaaaaa
+aaaaaa#tuuJuuuJuttttKtttttt#aaaaaaaaaaaaaa
+aaaaaa#tttttttttttttttLtttt#aaaaaaaaaaaaaa
+aaaaaa#####=########=#######aMaaNaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OPO,,,,,
+,,,,,,,OOtttttttOOtttttttOOtttttttOOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOtttttttOOtttttttOOtttttttOOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,,.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,Q,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,______________________,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,_...................._,,,,,,,,,,,,,,
+,,,,,,______________________,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
