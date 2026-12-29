@@ -273,3 +273,22 @@ def diner(c):
     c.tint(np.clip(1 - np.abs(c.x) / 420, 0, 1) * np.clip(1 - (c.y - 100) / 90, 0, 1) * (c.y > 100), LAMP, 0.3)
     _falling(c, 90, COLD, 1.5, 0.35)
     _done(c, 0.3)
+
+
+@_view("river_dawn")
+def river_dawn(c):
+    """Past the boom: the same boat, adrift, with fields on both banks and no lamp on either."""
+    _sky(c, rgb("41505b"), rgb("c9a27c"), 44, 0.22)
+    _glow(c, -190, 34, 430, 170, DAWN, 0.55)
+    _land(c, 38, 22, 320, rgb("6d655c"), 341)
+    _land(c, 48, 9, 90, rgb("4c4a42"), 342)
+    c.paint(54 - c.y, rgb("6f675f"))
+    c.tint(smooth((c.noise(14, 4, stretch=12) - 0.52) * 7) * (c.y > 54), DAWN, 0.32)
+    ink = rgb("14151a")
+    c.paint(polygon(c.x, c.y, [(22, 96), (188, 96), (166, 118), (38, 118)]), ink)
+    c.paint(box(c.x, c.y, 66, 80, 48, 34, 3), ink)
+    # The engine is tipped out of the water.
+    c.paint(segment(c.x, c.y, 24, 94, 4, 84, 5, 4), ink)
+    _person(c, 122, 98, 50, ink)
+    c.tint((c.y > 117) * np.clip(1 - (c.y - 117) / 26, 0, 1) * np.clip((70 - np.abs(c.x - 102)) / 14, 0, 1), ink, 0.6)
+    _done(c, 0.4)

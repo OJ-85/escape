@@ -32,15 +32,24 @@
     },
     {
       "text_key": "river.ending.out",
-      "mood": "dawn"
+      "mood": "dawn",
+      "image": "sprite.story.river_dawn"
+    },
+    {
+      "text_key": "ending.river.carrier",
+      "mood": "dark",
+      "image": "sprite.story.river_dawn",
+      "carrier": true
     },
     {
       "text_key": "river.ending.magda",
-      "mood": "dawn"
+      "mood": "dawn",
+      "image": "sprite.story.bus_shelter"
     },
     {
       "text_key": "river.ending.brandt",
-      "mood": "dark"
+      "mood": "dark",
+      "image": "sprite.story.skyline_dark"
     }
   ]
 }
