@@ -38,6 +38,8 @@ var is_blackout: bool = false
 var _shore: Vector2 = Vector2.ZERO
 var _is_ending: bool = false
 var _holds_weather: bool = false
+## A loaded trip that waits for the player. Empty while there is none.
+var _resuming: StringName = &""
 var _time: float = 0.0
 var _until_look: float = 0.0
 var _fade: ColorRect = null
@@ -70,6 +72,7 @@ func has_cover() -> bool:
 ## Sets off. The player comes back to `shore`, which is where they stand unless told otherwise.
 func start(new_course: StringName, shore: Vector2 = Vector2.INF) -> void:
 	close()
+	_resuming = &""
 	var player: PlayerController = _player()
 	_shore = shore if shore.is_finite() else player.global_position
 	course_name = new_course
@@ -329,24 +332,31 @@ func _player() -> PlayerController:
 
 
 func save_state() -> Dictionary:
-	return {"course": String(course_name), "shore": [_shore.x, _shore.y]}
+	var course_id: StringName = course_name if is_open() else _resuming
+	return {"course": String(course_id), "shore": [_shore.x, _shore.y]}
 
 
 ## A trip that was saved half way begins again at its start.
 func load_state(data: Dictionary) -> void:
 	close()
+	_resuming = &""
 	var course_id: String = data["course"]
 	if course_id == "" or not _tuning.table("courses").has(course_id):
 		return
 	var shore: Array = data["shore"]
+	_shore = Vector2(shore[0] as float, shore[1] as float)
+	_resuming = StringName(course_id)
 	# The scene is still being put together when this is called.
-	_resume.call_deferred(StringName(course_id), Vector2(shore[0] as float, shore[1] as float))
+	_resume.call_deferred(_resuming)
 
 
-func _resume(course_id: StringName, shore: Vector2) -> void:
+## A real load creates the player several frames after the systems of the world.
+func _resume(course_id: StringName) -> void:
 	await get_tree().process_frame
-	if _player() != null and not is_open():
-		start(course_id, shore)
+	while _player() == null:
+		await get_tree().process_frame
+	if _resuming == course_id and not is_open():
+		start(course_id, _shore)
 
 
 func _add_fade() -> void:

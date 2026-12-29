@@ -101,6 +101,7 @@ func save_state() -> Dictionary:
 		"held": is_held,
 		"flown": is_flown,
 		"night": defence.save_state() if defence != null else {},
+		"waiting": _waiting.map(func(enemy: StringName) -> String: return String(enemy)),
 	}
 
 
@@ -113,6 +114,8 @@ func load_state(state: Dictionary) -> void:
 	if not night.is_empty():
 		_begin_night()
 		defence.load_state(night)
+		for enemy: String in state.get("waiting", []):
+			_waiting.append(StringName(enemy))
 
 
 # --- The night

@@ -48,6 +48,11 @@ Every save lists the migrations it already has. On loading, the missing ones run
 - After building a world on top of a loaded save, call `respawn_missing(world)` once. It creates dropped items and everything else with a `respawn_scene`. `PlayScene` does it.
 - Free the old world before `reset()`, because a world stores its state as it goes.
 
+- The player is created several frames after the world systems. A system that continues something with the player in it, such as `RiverRun`, has to wait until there is one.
+- A player who was saved where no map is wakes beside the bed instead (`RegionPlay`).
+
 ## Tests
+
+`tests/scenario/set_pieces/test_quit_and_continue.gd` quits to the menu in the middle of every trip, siege, den and boss fight, and continues. Add a test there for anything that goes on for a while. `load_state(save_state())` on a running world is no replacement: there the player already exists, which hid a save that ended runs.
 
 `test_round_trip.gd` finds every scene with a `Saveable`, puts it in random states, and compares it before and after a save. New features are covered as soon as their scene exists. If yours needs a property set before it is placed, such as a definition ID, add it to `PLACED_WITH`. `fixtures/version_1.save` is a real file in the first format and must keep loading.
