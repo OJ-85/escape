@@ -10,7 +10,7 @@
 | unit | GUT tests in `tests/unit/<feature>/test_*.gd` | add a file |
 | scenario | GUT tests in `tests/scenario/<feature>/test_*.gd`, at a fixed 60 frames per second, faster than real time | add a file |
 | golden | screenshot cases in `tests/golden/<feature>/*.json` | add a file |
-| export | Linux and Windows release builds, plus a start test of each on its own system | runs on the main branch and in `make export-*` |
+| export | Linux, Windows and browser release builds, a check that the pack kept its maps, and a start test of Linux and Windows on their own systems | runs on the main branch and in `make export-*` |
 | nightly | `tools/<tool>/nightly.sh` | add a file |
 
 Assets are imported on one thread (`editor/import/use_multiple_threads` in `project.godot`). Godot 4.8 sometimes crashes with "double free or corruption" when it imports text CSV files in parallel.

@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
 # Installs the pinned Godot build into .tools/godot, verified by checksum.
 #   tools/get_godot.sh              engine only (67 MB download)
-#   tools/get_godot.sh --templates  engine plus Linux and Windows export templates (1.3 GB download)
+#   tools/get_godot.sh --templates  engine plus Linux, Windows and web export templates (1.3 GB download)
 set -euo pipefail
 
 VERSION="4.8"
 CHANNEL="stable"
 ENGINE_SHA512="3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b"
 TEMPLATES_SHA512="1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307"
+
+# Names the set that is unpacked below, so an older install without the web templates is renewed.
+TEMPLATES_WANTED="$TEMPLATES_SHA512 web"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$ROOT/.tools/godot"
@@ -42,7 +45,7 @@ if [[ ! -x "$DEST/godot" || "$(cat "$STAMP" 2>/dev/null)" != "$ENGINE_SHA512" ]]
 	echo "$ENGINE_SHA512" > "$STAMP"
 fi
 
-if [[ "${1:-}" == "--templates" && "$(cat "$TEMPLATE_DIR/.sha512" 2>/dev/null)" != "$TEMPLATES_SHA512" ]]; then
+if [[ "${1:-}" == "--templates" && "$(cat "$TEMPLATE_DIR/.sha512" 2>/dev/null)" != "$TEMPLATES_WANTED" ]]; then
 	name="Godot_v$VERSION-${CHANNEL}_export_templates.tpz"
 	fetch "$name" "$TEMPLATES_SHA512"
 	mkdir -p "$TEMPLATE_DIR"
@@ -50,8 +53,9 @@ if [[ "${1:-}" == "--templates" && "$(cat "$TEMPLATE_DIR/.sha512" 2>/dev/null)" 
 		templates/version.txt \
 		templates/linux_debug.x86_64 templates/linux_release.x86_64 \
 		templates/windows_debug_x86_64.exe templates/windows_release_x86_64.exe \
+		templates/web_nothreads_debug.zip templates/web_nothreads_release.zip \
 		-d "$TEMPLATE_DIR"
-	echo "$TEMPLATES_SHA512" > "$TEMPLATE_DIR/.sha512"
+	echo "$TEMPLATES_WANTED" > "$TEMPLATE_DIR/.sha512"
 fi
 
 echo "Godot $("$DEST/godot" --headless --version) is ready in .tools/godot"
