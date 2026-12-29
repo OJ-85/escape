@@ -1,0 +1,12 @@
+{
+  "entries": [
+    {
+      "id": "main",
+      "scene": "res://game/core/sandbox/room.tscn"
+    },
+    {
+      "id": "player",
+      "scene": "res://game/core/sandbox/placeholder_actor.tscn"
+    }
+  ]
+}

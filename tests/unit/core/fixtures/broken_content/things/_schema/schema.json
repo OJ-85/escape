@@ -1,0 +1,1 @@
+{"type":"object","required":["id","size"],"additionalProperties":false,"properties":{"id":{"type":"string"},"size":{"type":"number"},"next":{"type":"string","x-ref":"things"}}}

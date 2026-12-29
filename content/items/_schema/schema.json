@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "name_key",
+    "desc_key",
+    "icon",
+    "category"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "desc_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "icon": {
+      "type": "string",
+      "x-asset": true
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "material",
+        "consumable",
+        "weapon",
+        "throwable",
+        "tool",
+        "gear",
+        "ammo",
+        "quest"
+      ]
+    },
+    "stack_max": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "value": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[
+  {
+    "id": "example.beacon.warm",
+    "name_key": "example_feature.beacon.warm",
+    "sprite": "sprite.example_feature.beacon",
+    "noise": "noise.example_feature.click",
+    "light_colour": "#ffd9a0",
+    "light_radius_m": 6
+  },
+  {
+    "id": "example.beacon.uv",
+    "tags": [
+      "uv"
+    ],
+    "name_key": "example_feature.beacon.uv",
+    "sprite": "sprite.example_feature.beacon",
+    "noise": "noise.example_feature.click",
+    "light_colour": "#8c5cff",
+    "light_radius_m": 4
+  }
+]
