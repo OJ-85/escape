@@ -55,6 +55,14 @@ func test_any_cut_or_flipped_byte_is_noticed() -> void:
 		assert_null(read, "flipped at %d" % at)
 
 
+## The test above meets this place only when the header has the right length.
+func test_a_file_cut_right_after_its_header_is_noticed() -> void:
+	_save_day(&"slot_1", 1)
+	var whole: PackedByteArray = FileAccess.get_file_as_bytes(path_of(&"slot_1"))
+	write_bytes(path_of(&"cut"), whole.slice(0, whole.find(10) + 1))
+	assert_null(SaveFile.read(path_of(&"cut")))
+
+
 func test_a_damaged_save_never_replaces_the_backup() -> void:
 	_save_day(&"slot_1", 1)
 	_save_day(&"slot_1", 2)
