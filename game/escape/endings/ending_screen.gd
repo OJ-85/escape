@@ -31,6 +31,8 @@ func _ready() -> void:
 	root.add_child(_picture)
 	if outcome == null:
 		outcome = EscapeOutcome.of_ending(EscapeSystem.ASH)
+	# The world that was left silences the music as it closes, so ask for it after that.
+	_play_music.call_deferred()
 	if outcome.slides.is_empty():
 		show_summary()
 		return
@@ -47,6 +49,13 @@ func show_summary() -> void:
 	_picture.modulate = Color(DIMMED, DIMMED, DIMMED)
 	summary = EndingSummaryScreen.create(outcome)
 	root.add_child(summary)
+
+
+func _play_music() -> void:
+	var def: EndingDef = EndingDef.find(outcome.ending_id)
+	var is_out: bool = def != null and def.escaped
+	Services.audio.set_music_suite(&"music.ending" if is_out else &"music.den")
+	Services.audio.set_music_layer(&"explore", 1.0)
 
 
 func _show_view(slide: EndingSlide, fade: float = _fade_seconds()) -> void:

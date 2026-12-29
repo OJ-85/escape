@@ -3,7 +3,7 @@ extends UiLayer
 ## The first screen of the game: the title over a view of the containment line.
 
 const LAYER: int = 40
-const MUSIC: StringName = &"music.millrace"
+const MUSIC: StringName = &"music.title"
 
 var screen: UiMainMenuScreen = null
 var backdrop: UiBackdrop = null

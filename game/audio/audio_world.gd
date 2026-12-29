@@ -11,6 +11,10 @@ const DEN: StringName = &"sfx.ambience.den"
 const HEART: StringName = &"sfx.player.heartbeat_loop"
 const INTERIOR: StringName = &"sfx.ambience.interior"
 const SEWER: StringName = &"sfx.ambience.sewer"
+const GROUP: StringName = &"audio_world"
+const SUITE_PREFIX: String = "music."
+const DEFAULT_SUITE: StringName = &"music.millrace"
+const DEN_SUITE: StringName = &"music.den"
 
 var _tuning: TuningTable = Content.tuning(&"audio")
 ## By instance ID, because a hunter can be freed without a word.
@@ -18,6 +22,26 @@ var _hunters: Dictionary[int, bool] = {}
 var _besieged: bool = false
 var _uneasy_seconds: float = 0.0
 var _until_check: float = 0.0
+## The boss that is in the fight, by instance ID, and its suite. It keeps its music for a while
+## after it has lost the player.
+var _boss: int = 0
+var _boss_suite: StringName = &""
+## What a set piece asked for with hold_music. Empty most of the time.
+var _held_suite: StringName = &""
+var _held_layers: Dictionary[StringName, float] = {}
+
+
+## The one of the open world, or null in menus.
+static func current(tree: SceneTree) -> AudioWorld:
+	var world: WorldRoot = WorldRoot.current(tree)
+	for node: Node in tree.get_nodes_in_group(GROUP):
+		if world != null and world.is_ancestor_of(node):
+			return node as AudioWorld
+	return null
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP)
 
 
 func _ready() -> void:
@@ -26,7 +50,7 @@ func _ready() -> void:
 	Events.combat.entity_died.connect(_on_died)
 	Events.hideout.siege_started.connect(_on_siege.bind(true))
 	Events.hideout.siege_ended.connect(_on_siege.bind(false))
-	_audio().set_music_suite(&"music.millrace")
+	_audio().set_music_suite(suite())
 	add_child(AudioCalls.new())
 
 
@@ -59,6 +83,47 @@ func is_hunted() -> bool:
 	return not _hunters.is_empty()
 
 
+## Gives the music to a set piece, such as the run for a way out, until let_go_music. Layers that
+## are not named are silent. Call it again to change the layers.
+func hold_music(suite_id: StringName, layers: Dictionary[StringName, float]) -> void:
+	_held_suite = suite_id
+	_held_layers = layers
+	_choose_music()
+
+
+func let_go_music() -> void:
+	_held_suite = &""
+	_choose_music()
+
+
+## A set piece comes first, then a boss, then a den, then the region. Regions and bosses find
+## their suite by name: `region.stacks` has `music.stacks`, `enemy.gavel` has `music.gavel`.
+func suite() -> StringName:
+	if _held_suite != &"":
+		return _held_suite
+	if _boss_suite != &"":
+		return _boss_suite
+	if _is_in_den():
+		return DEN_SUITE
+	var regions: RegionService = RegionService.current()
+	var own: StringName = _suite_of(regions.region_id if regions != null else &"")
+	return own if own != &"" else DEFAULT_SUITE
+
+
+## The suite named like a region or an enemy, or &"" when there is none.
+static func _suite_of(id: StringName) -> StringName:
+	var wanted: String = SUITE_PREFIX + String(id).get_slice(".", 1)
+	for layer: StringName in AudioMusic.LAYERS:
+		if Assets.has(StringName("%s.%s" % [wanted, layer])):
+			return StringName(wanted)
+	return &""
+
+
+func _is_in_den() -> bool:
+	var dens: DenSystem = DenSystem.current(get_tree())
+	return dens != null and dens.is_open()
+
+
 func _choose_beds() -> void:
 	var space: StringName = &""
 	var ears: Node2D = _audio().listener()
@@ -76,8 +141,7 @@ func _choose_beds() -> void:
 	var lighting: LightingSystem = LightingSystem.current(get_tree())
 	beds.set_bed(RAIN, outside * lighting.rain if lighting != null else 0.0)
 	beds.set_bed(INTERIOR, 1.0 if space == &"interior" else 0.0)
-	var dens: DenSystem = DenSystem.current(get_tree())
-	var in_den: bool = dens != null and dens.is_open()
+	var in_den: bool = _is_in_den()
 	beds.set_bed(DEN, 1.0 if in_den else 0.0)
 	beds.set_bed(SEWER, 1.0 if space == &"sewer" and not in_den else 0.0)
 	beds.set_bed(HEART, _heart(ears))
@@ -93,19 +157,52 @@ func _heart(player: Node2D) -> float:
 
 
 func _choose_music() -> void:
-	var hunted: bool = is_hunted()
-	if hunted:
+	if is_hunted():
 		_uneasy_seconds = _tuning.number("music.uneasy_seconds")
-	var calm: float = _tuning.number("music.explore.%s" % GameClock.phase())
-	var unease: float = _tuning.number("music.tension.%s" % GameClock.phase())
+	_follow_boss()
+	var layers: Dictionary[StringName, float] = _held_layers if _held_suite != &"" else _layers()
+	_audio().set_music_suite(suite())
+	for layer: StringName in AudioMusic.LAYERS:
+		_audio().set_music_layer(layer, layers.get(layer, 0.0))
+
+
+func _layers() -> Dictionary[StringName, float]:
+	if _besieged:
+		var phase: float = _tuning.number("music.tension.%s" % GameClock.phase())
+		return {&"siege": 1.0, &"tension": 1.0 if _uneasy_seconds > 0.0 else phase}
 	if _uneasy_seconds > 0.0:
-		calm = 0.0
-		unease = 1.0
-	var audio: AudioSystem = _audio()
-	audio.set_music_layer(&"explore", 0.0 if _besieged else calm)
-	audio.set_music_layer(&"tension", unease)
-	audio.set_music_layer(&"chase", 1.0 if hunted and not _besieged else 0.0)
-	audio.set_music_layer(&"siege", 1.0 if _besieged else 0.0)
+		var layers: Dictionary[StringName, float] = {&"tension": 1.0}
+		layers[&"chase"] = 1.0 if is_hunted() else 0.0
+		layers[&"siege"] = 1.0 if is_hunted() and _is_boss_furious() else 0.0
+		return layers
+	var place: StringName = &"den" if _is_in_den() else GameClock.phase()
+	return {
+		&"explore": _tuning.number("music.explore.%s" % place),
+		&"tension": _tuning.number("music.tension.%s" % place)
+	}
+
+
+## Finds a boss among the hunters, and lets go of one that has lost the player for good.
+func _follow_boss() -> void:
+	if _uneasy_seconds <= 0.0 or not is_instance_id_valid(_boss):
+		_boss = 0
+		_boss_suite = &""
+	if _boss != 0:
+		return
+	for id: int in _hunters:
+		var def: EnemyDef = instance_from_id(id).get(&"def") as EnemyDef
+		if def != null and def.has_tag(&"boss") and _suite_of(def.id) != &"":
+			_boss = id
+			_boss_suite = _suite_of(def.id)
+			return
+
+
+## The second half of a boss fight.
+func _is_boss_furious() -> bool:
+	if not is_instance_id_valid(_boss):
+		return false
+	var health: HealthComponent = HealthComponent.of(instance_from_id(_boss) as Node)
+	return health != null and health.health < health.max_health * _tuning.number("music.fury_below")
 
 
 func _on_noticed(by: Node) -> void:
@@ -121,6 +218,11 @@ func _on_lost(by: Node) -> void:
 
 func _on_died(entity: Node, _info: DamageInfo) -> void:
 	_hunters.erase(entity.get_instance_id())
+	if entity.get_instance_id() == _boss:
+		# Relief at once, unless something else is still hunting.
+		_boss = 0
+		_boss_suite = &""
+		_uneasy_seconds = 0.0
 
 
 func _on_siege(_hideout_id: StringName, active: bool) -> void:

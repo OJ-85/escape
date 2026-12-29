@@ -51,3 +51,18 @@ func test_the_old_suite_fades_under_the_new_one() -> void:
 func test_an_unknown_layer_is_reported() -> void:
 	_music.set_layer(&"disco", 1.0)
 	assert_push_error("disco")
+
+
+func test_the_layers_of_every_suite_are_equally_long() -> void:
+	var suites: Array[StringName] = [&"title", &"den", &"way_out", &"ending"]
+	suites += [&"den_mother", &"roost_alpha", &"foreman", &"deep_choir", &"gavel"]
+	suites += [&"millrace", &"brennock", &"stacks", &"coldwater", &"buffer"]
+	for suite: StringName in suites:
+		var lengths: Dictionary[float, bool] = {}
+		for layer: StringName in AudioMusic.LAYERS:
+			var id: StringName = StringName("music.%s.%s" % [suite, layer])
+			if Assets.has(id):
+				var stream: AudioStream = Assets.sound(id)
+				assert_true(AudioSystem.is_loop(stream), id)
+				lengths[snappedf(stream.get_length(), 0.0001)] = true
+		assert_eq(lengths.size(), 1, suite)
