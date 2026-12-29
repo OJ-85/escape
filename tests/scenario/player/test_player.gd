@@ -24,6 +24,11 @@ func _speed() -> float:
 	return Units.to_metres(_player.get_real_velocity().length())
 
 
+## What crouching leaves of a walk. The stealth feature slows and quietens it.
+func _crouch(what: String) -> float:
+	return Content.tuning(&"stealth").number("crouch.%s" % what)
+
+
 func _stamina() -> float:
 	return MeterComponent.of(_player, MeterComponent.STAMINA).value
 
@@ -94,7 +99,7 @@ func test_noise_follows_the_gait() -> void:
 	Events.senses.noise_emitted.connect(listen)
 	Input.action_press(&"crouch")
 	await hold(&"move_down", 1.0)
-	assert_almost_eq(heard[&"noise.walk"], 3.0, 0.001)
+	assert_almost_eq(heard[&"noise.walk"], 3.0 * _crouch("noise"), 0.001)
 	Input.action_release(&"crouch")
 	await hold(&"move_down", 1.0)
 	assert_almost_eq(heard[&"noise.walk"], 3.0 * _tuning.number("jog.noise_scale"), 0.001)
@@ -118,7 +123,7 @@ func test_keyboard_and_mouse() -> void:
 	await _key(KEY_SHIFT, false)
 	await _key(KEY_CTRL, true)
 	await seconds(0.5)
-	assert_almost_eq(_speed(), _tuning.number("walk.speed_mps"), 0.01)
+	assert_almost_eq(_speed(), _tuning.number("walk.speed_mps") * _crouch("speed"), 0.01)
 	await _key(KEY_CTRL, false)
 
 	# The pointer is straight above the player, near the top of the screen.

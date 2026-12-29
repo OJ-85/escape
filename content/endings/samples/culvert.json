@@ -1,0 +1,10 @@
+{
+  "id": "ending.samples.culvert",
+  "tags": ["sample"],
+  "title_key": "ending.samples.culvert.title",
+  "escaped": true,
+  "slides": [
+    {"text_key": "ending.samples.culvert.out", "mood": "dawn"},
+    {"text_key": "ending.samples.culvert.mae", "mood": "dawn", "survivor": "npc.samples.mae"}
+  ]
+}

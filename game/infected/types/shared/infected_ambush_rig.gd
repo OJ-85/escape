@@ -1,5 +1,5 @@
 class_name InfectedAmbushRig
-extends InfectedTypeRig
+extends ArtRig
 ## The rig of a type that lies in wait. While it hides it cannot be seen, unless light falls on
 ## it. The definition's param `reveal_exposure` says how much.
 

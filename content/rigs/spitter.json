@@ -1,0 +1,83 @@
+{
+  "id": "rig.spitter",
+  "shadow_m": 0.85,
+  "lean": 0.01,
+  "parts": [
+    {"name": "leg_l", "sprite": "sprite.infected.spitter_leg", "at_m": [-0.1, -0.1], "layer": "leg"},
+    {"name": "leg_r", "sprite": "sprite.infected.spitter_leg", "at_m": [-0.1, 0.1], "layer": "leg"},
+    {"name": "torso", "sprite": "sprite.infected.spitter_torso", "at_m": [-0.04, 0]},
+    {"name": "head", "sprite": "sprite.infected.spitter_head", "at_m": [0.14, 0]}
+  ],
+  "arms": [
+    {"name": "hand_l", "upper": "sprite.infected.spitter_arm_upper", "lower": "sprite.infected.spitter_arm_lower", "shoulder_m": [0.02, -0.27], "rest_m": [0.3, -0.24], "lengths_m": [0.2, 0.23], "bend": -1},
+    {"name": "hand_r", "upper": "sprite.infected.spitter_arm_upper", "lower": "sprite.infected.spitter_arm_lower", "shoulder_m": [0.02, 0.27], "rest_m": [0.3, 0.24], "lengths_m": [0.2, 0.23], "bend": 1}
+  ],
+  "gaits": [
+    {"animation": "idle", "speed_mps": 0},
+    {"animation": "walk", "speed_mps": 1.2},
+    {"animation": "run", "speed_mps": 3.2}
+  ],
+  "animations": [
+    {"name": "idle", "mode": "gait", "seconds": 4.6, "tracks": [
+      {"target": "torso", "keys": [[0, 0, 0, -4], [0.5, 0.02, 0.02, 5], [1, 0, 0, -4]]},
+      {"target": "head", "keys": [[0, 0, 0, 12], [0.3, 0.01, 0.02, -10], [0.55, 0, 0, -14], [0.62, 0.02, 0, 8], [1, 0, 0, 12]]},
+      {"target": "hand_l", "keys": [[0, -0.12, 0.02, 0], [0.5, -0.09, -0.02, 8], [1, -0.12, 0.02, 0]]},
+      {"target": "hand_r", "keys": [[0, -0.06, 0.02, 0], [0.5, -0.12, 0, -8], [1, -0.06, 0.02, 0]]}
+    ]},
+    {"name": "walk", "mode": "gait", "stride_m": 0.95, "tracks": [
+      {"target": "leg_l", "keys": [[0, 0.13, 0, 0], [0.45, -0.13, 0, 0], [1, 0.13, 0, 0]]},
+      {"target": "leg_r", "keys": [[0, -0.12, 0.02, 14], [0.35, -0.1, 0.04, 22], [0.6, 0.08, 0.02, 10], [1, -0.12, 0.02, 14]]},
+      {"target": "body", "keys": [[0, 0, -0.03, -4], [0.5, 0.02, 0.04, 5], [1, 0, -0.03, -4]]},
+      {"target": "torso", "keys": [[0, 0, 0, 8], [0.5, 0.02, 0, -7], [1, 0, 0, 8]]},
+      {"target": "head", "keys": [[0, 0, -0.02, -14], [0.5, 0.02, 0.02, 12], [1, 0, -0.02, -14]]},
+      {"target": "hand_l", "keys": [[0, -0.06, 0.0, 0], [0.5, 0.05, 0.03, 0], [1, -0.06, 0.0, 0]]},
+      {"target": "hand_r", "keys": [[0, 0.02, 0, 0], [0.5, -0.1, -0.02, 0], [1, 0.02, 0, 0]]}
+    ]},
+    {"name": "run", "mode": "gait", "stride_m": 1.5, "tracks": [
+      {"target": "leg_l", "keys": [[0, 0.2, 0, 0], [0.5, -0.2, 0, 0], [1, 0.2, 0, 0]]},
+      {"target": "leg_r", "keys": [[0, -0.2, 0, 0], [0.5, 0.2, 0, 0], [1, -0.2, 0, 0]]},
+      {"target": "body", "keys": [[0, 0, -0.04, -6], [0.5, 0.04, 0.04, 6], [1, 0, -0.04, -6]]},
+      {"target": "torso", "keys": [[0, 0.04, 0, 12], [0.5, 0.06, 0, -10], [1, 0.04, 0, 12]]},
+      {"target": "head", "keys": [[0, 0.05, -0.02, -16], [0.5, 0.07, 0.02, 14], [1, 0.05, -0.02, -16]]},
+      {"target": "hand_l", "keys": [[0, 0.0, 0.05, 0], [0.5, 0.08, 0.08, 0], [1, 0.0, 0.05, 0]]},
+      {"target": "hand_r", "keys": [[0, 0.08, -0.05, 0], [0.5, 0, -0.08, 0], [1, 0.08, -0.05, 0]]}
+    ]},
+    {"name": "sleep", "mode": "stance", "seconds": 5.5, "tracks": [
+      {"target": "torso", "keys": [[0, 0.05, 0, 10], [0.5, 0.06, 0, 12], [1, 0.05, 0, 10]]},
+      {"target": "head", "keys": [[0, 0.03, 0.05, 48], [0.5, 0.035, 0.05, 50], [1, 0.03, 0.05, 48]]},
+      {"target": "hand_l", "keys": [[0, -0.26, 0.06, 0]]},
+      {"target": "hand_r", "keys": [[0, -0.24, -0.08, 0]]}
+    ]},
+    {"name": "search", "mode": "stance", "seconds": 2.6, "tracks": [
+      {"target": "head", "keys": [[0, 0.03, 0, -30], [0.35, 0.03, 0, 34], [0.6, 0.05, 0, 10], [1, 0.03, 0, -30]]},
+      {"target": "torso", "keys": [[0, 0, 0, -8], [0.4, 0, 0, 10], [1, 0, 0, -8]]}
+    ]},
+    {"name": "chase", "mode": "stance", "seconds": 0.7, "tracks": [
+      {"target": "hand_l", "keys": [[0, 0.06, 0.06, 0], [0.5, 0.1, 0.1, 0], [1, 0.06, 0.06, 0]]},
+      {"target": "hand_r", "keys": [[0, 0.1, -0.05, 0], [0.5, 0.04, -0.09, 0], [1, 0.1, -0.05, 0]]},
+      {"target": "head", "keys": [[0, 0.04, 0, -4], [0.5, 0.05, 0, 5], [1, 0.04, 0, -4]]}
+    ]},
+    {"name": "attack", "mode": "action", "seconds": 1.15, "tracks": [
+      {"target": "hand_l", "keys": [[0, 0, 0, 0], [0.36, -0.24, -0.12, 0], [0.52, 0.1, 0.15, 0], [0.7, -0.02, 0.22, 0], [1, 0, 0, 0]]},
+      {"target": "hand_r", "keys": [[0, 0, 0, 0], [0.3, -0.16, 0.14, 0], [0.44, 0.1, -0.14, 0], [0.66, 0, -0.2, 0], [1, 0, 0, 0]]},
+      {"target": "torso", "keys": [[0, 0, 0, 0], [0.33, -0.07, 0, -12], [0.5, 0.1, 0, 10], [1, 0, 0, 0]]},
+      {"target": "head", "keys": [[0, 0, 0, 0], [0.33, -0.05, 0, -10], [0.5, 0.16, 0, 6], [1, 0, 0, 0]]}
+    ]},
+    {"name": "stagger", "mode": "action", "seconds": 0.7, "tracks": [
+      {"target": "body", "keys": [[0, 0, 0, 0], [0.18, -0.08, 0, -10], [1, 0, 0, 0]]},
+      {"target": "torso", "keys": [[0, 0, 0, 0], [0.18, -0.06, 0.03, 20], [1, 0, 0, 0]]},
+      {"target": "head", "keys": [[0, 0, 0, 0], [0.18, -0.12, -0.05, -44], [0.5, -0.03, 0.02, 14], [1, 0, 0, 0]]},
+      {"target": "hand_l", "keys": [[0, 0, 0, 0], [0.18, 0.02, -0.18, 0], [1, 0, 0, 0]]},
+      {"target": "hand_r", "keys": [[0, 0, 0, 0], [0.18, -0.1, 0.16, 0], [1, 0, 0, 0]]}
+    ]},
+    {"name": "dead", "mode": "hold", "seconds": 0.8, "tracks": [
+      {"target": "body", "keys": [[0, 0, 0, 0], [1, -0.08, 0, -18]]},
+      {"target": "head", "keys": [[0, 0, 0, 0], [0.6, 0.07, 0.06, 60], [1, 0.1, 0.07, 68]]},
+      {"target": "torso", "keys": [[0, 0, 0, 0], [1, 0, 0, -6]]},
+      {"target": "hand_l", "keys": [[0, 0, 0, 0], [1, -0.02, -0.24, 0]]},
+      {"target": "hand_r", "keys": [[0, 0, 0, 0], [1, -0.5, 0.2, 0]]},
+      {"target": "leg_l", "keys": [[0, 0, 0, 0], [1, -0.1, -0.05, -152]]},
+      {"target": "leg_r", "keys": [[0, 0, 0, 0], [1, -0.08, 0.02, 176]]}
+    ]}
+  ]
+}

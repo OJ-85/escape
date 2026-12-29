@@ -42,8 +42,7 @@ All in `game/infected/types/shared/`.
 | `InfectedTypeBehaviour` | A type with a second attack. Override `wants_special`, `_special_begins`, `_special_runs` and `_special_ends`. A stagger interrupts it at any time. |
 | `InfectedAmbusher` | A type that lies in wait. The state dormant is the ambush. |
 | `InfectedSkirmisher` | A type that fights from a distance and backs away while its special rests |
-| `InfectedTypeRig`, `InfectedGrowth` | A rig from the art kit with growths that change its outline, until painted art exists |
-| `InfectedAmbushRig` | The same for ambushers: shows nothing, or only a `hint`, until light falls on it |
+| `InfectedAmbushRig` | A rig for ambushers: shows nothing, or only a `hint`, until light falls on it |
 
 ## Tuning
 
@@ -68,7 +67,6 @@ A type has the sounds `sfx.infected.<type>_` with `call`, `notice`, `special`, `
 
 ## Known gaps
 
-- The rigs are parts of the Husk and the Sprinter with drawn growths. Art kit II (B15) replaces them: keep the scene paths, or change `visual`.
 - Bites do not raise the Viral Load here. That belongs to B9.
 - A walker with broken legs slows down but does not turn into a Crawler.
 - Hazards and globs in the air are not saved.
