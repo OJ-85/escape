@@ -1,0 +1,32 @@
+[
+  {
+    "id": "icon.viral.filter",
+    "type": "sprite",
+    "path": "assets/generated/viral/filter.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "icon.viral.tainted_rations",
+    "type": "sprite",
+    "path": "assets/generated/viral/tainted_rations.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  }
+]
