@@ -54,6 +54,10 @@ Add `content/night_events/<feature>.json` and a script that extends `NightEvent`
 - When one is certain of the player, all of them come. A loud noise lures the horde away once nobody sees the player.
 - `horde.route` holds places to visit in turn. Without one it wanders.
 
+## Windows
+
+From day `windows.from_day` on, a share of the common infected (`windows.share`) does not wait at the doors of a hideout. They take the bare window nearest to the player, `windows.at_once` at a time and one at each. `NightIntruder` leads one there, breaks the glass and climbs in. No path leads through a window, so it moves the body itself and holds `has_hands_full` meanwhile. Boards stop it at any moment, and any damage throws it back out. A home offers its bare windows with `night_windows()`. The mast of Channel 9 does not.
+
 ## The Nightjar
 
 `enemy.nightjar` hunts in packs of up to four, in `game/infected/types/nightjar/`.

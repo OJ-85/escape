@@ -24,7 +24,7 @@ A building the player claims, boards up, powers and sleeps in. Try it with `make
 | `rest` | the bed, two cells wide with the marker in the middle. It also works in a location without a hideout, and then needs no claim. |
 | `generator`, `stash` | belong to the hideout of their location. They block the way, but the walkable area does not know it, so put them in corners. |
 
-A location has one hideout at most. Its ID is `hideout.<region>.<name>`. Doors and windows in the outer wall get a barricade by themselves.
+A location has one hideout at most. Its ID is `hideout.<region>.<name>`. Doors and windows in the outer wall get a barricade by themselves. Give a home 4 to 6 windows, because from day 4 infected climb through those without boards.
 
 ## Rules
 
