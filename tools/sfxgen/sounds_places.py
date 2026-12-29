@@ -145,7 +145,7 @@ def den(rng: Rng) -> np.ndarray:
     return low + air + space(rng, mix_loop(12.0, *drips), 0.5, 0.6)
 
 
-MORE_PLACES: dict[str, Recipe] = {
+ONE_SHOTS: dict[str, Recipe] = {
     "world.knock_1": partial(knocks, count=3, pitch=190, pause=0.24),
     "world.knock_2": partial(knocks, count=4, pitch=175, pause=0.2),
     "world.knock_3": partial(knocks, count=2, pitch=200, pause=0.34),
@@ -210,7 +210,7 @@ MORE_PLACES: dict[str, Recipe] = {
     "radio.off": lambda r: mix(0.4, (0, 0.7, static(r)[: round(0.2 * RATE)] * curve(0.2, (0, 1), (0.2, 0))), (0.18, 0.9, click(r, 1300))),
 }
 
-MORE_PLACES_LOOPS: dict[str, Recipe] = {
+LOOPS: dict[str, Recipe] = {
     "ambience.dawn": dawn,
     "ambience.day": insects,
     "ambience.den": den,

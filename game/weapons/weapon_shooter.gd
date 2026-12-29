@@ -12,6 +12,9 @@ const MOST_THINGS: int = 32
 
 @export var team: StringName = &""
 
+## Factor on all damage of its shots. For perks.
+var damage_scale: float = 1.0
+
 
 static func of(node: Node) -> WeaponShooter:
 	return Components.find(node, KEY) as WeaponShooter
@@ -49,9 +52,9 @@ func shoot(
 	for _pellet: int in def.pellets:
 		var ray: Vector2 = direction.normalized().rotated(rng.randf_range(-spread, spread))
 		_fly(def, ray, hits, boxes)
-	var power: float = 1.0
+	var power: float = damage_scale
 	if weapon != null:
-		power = weapon.power() * weapon.scale_of(&"damage_scale")
+		power *= weapon.power() * weapon.scale_of(&"damage_scale")
 	_announce(def, direction, weapon)
 	for target: Node in hits:
 		var info: DamageInfo = hits[target]

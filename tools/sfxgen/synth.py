@@ -98,7 +98,12 @@ def mix_loop(seconds: float, *parts: tuple[float, float, np.ndarray]) -> np.ndar
     """Like mix, but the overhang comes back in at the start."""
     result = np.zeros(round(seconds * RATE))
     for start, gain, part in parts:
-        np.add.at(result, (round(start * RATE) + np.arange(len(part))) % len(result), gain * part)
+        first = round(start * RATE) % len(result)
+        part = gain * part
+        while len(part) > 0:
+            here = part[: len(result) - first]
+            result[first : first + len(here)] += here
+            part, first = part[len(here) :], 0
     return result
 
 

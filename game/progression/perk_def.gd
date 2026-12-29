@@ -5,7 +5,22 @@ extends ContentDef
 const KIND: StringName = &"perks"
 ## These effects multiply and are 1 when nobody sets them. All others add up from 0.
 const FACTORS: Array[StringName] = [
-	&"stamina_cost", &"stamina_regen", &"damage_taken", &"melee_damage"
+	&"stamina_cost",
+	&"stamina_regen",
+	&"damage_taken",
+	&"melee_damage",
+	&"speed",
+	&"noise",
+	&"visibility",
+	&"viral_gain",
+	&"wound_chance",
+	&"poise",
+	&"arc",
+	&"guard_arc",
+	&"guard_break",
+	&"finisher_damage",
+	&"heavy_damage",
+	&"gun_damage",
 ]
 
 var tree: StringName = &""
@@ -36,11 +51,19 @@ static func at(tree_id: StringName, at_level: int) -> Array[PerkDef]:
 
 ## What several perks do together.
 static func total(perks: Array[PerkDef], effect: StringName) -> float:
+	var sources: Array[Dictionary] = []
+	for perk: PerkDef in perks:
+		sources.append(perk.effects)
+	return combined(sources, effect)
+
+
+## What several lists of effects do together. Gear uses the same names as perks.
+static func combined(sources: Array[Dictionary], effect: StringName) -> float:
 	var multiplies: bool = effect in FACTORS
 	var result: float = 1.0 if multiplies else 0.0
-	for perk: PerkDef in perks:
-		if not perk.effects.has(String(effect)):
+	for source: Dictionary in sources:
+		if not source.has(String(effect)):
 			continue
-		var strength: float = perk.effects[String(effect)] as float
+		var strength: float = source[String(effect)] as float
 		result = result * strength if multiplies else result + strength
 	return result

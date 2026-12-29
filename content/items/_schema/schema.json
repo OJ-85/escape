@@ -80,6 +80,58 @@
           }
         }
       }
+    },
+    "worn_effects": {
+      "type": "object",
+      "description": "What wearing it does, by the effects of content/perks/_schema/schema.json.",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "worn_tuning": {
+      "type": "object",
+      "description": "Factors on tuning values while it is worn, such as {\"loot.lock.zone\": 1.4}.",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0
+      }
+    },
+    "lamp": {
+      "type": "object",
+      "description": "For the light slot: how it differs from the plain torch. The first four are factors.",
+      "additionalProperties": false,
+      "properties": {
+        "radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cone": {
+          "type": "number",
+          "minimum": 0
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0
+        },
+        "carrier_exposure": {
+          "type": "number",
+          "minimum": 0
+        },
+        "uv": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "color": {
+          "type": "string"
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 1,
+          "description": "How long a full charge lasts. Without it the lamp never goes out."
+        }
+      }
     }
   }
 }

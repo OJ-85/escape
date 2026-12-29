@@ -1,6 +1,6 @@
-"""The generated music suites. A suite has four layers of equal length that fit on each other.
+"""The music of Millrace, and the instruments the other suites share.
 
-The Millrace suite is 96 seconds in D minor at 120 beats a minute: twelve chords of eight seconds,
+A suite has up to four layers of equal length that fit on each other. The Millrace suite is 96 seconds in D minor at 120 beats a minute: twelve chords of eight seconds,
 in three parts. The second part thins out and the third is the fullest, in every layer at once, so
 that a layer can fade in at any moment and still belong to what is playing.
 """
@@ -16,7 +16,6 @@ Rng = np.random.Generator
 BEAT = 0.5
 SECONDS = 96.0
 CHORD = 8.0
-LAYERS = ("explore", "tension", "chase", "siege")
 
 
 def note(semitones_from_a4: float) -> float:
@@ -199,5 +198,4 @@ def siege(rng: Rng) -> np.ndarray:
     return space(rng, mix_loop(SECONDS, *parts) + embers, 0.9, 0.3)
 
 
-RECIPES = {"explore": explore, "tension": tension, "chase": chase, "siege": siege}
-SUITES = ("millrace",)
+SUITES = {"millrace": {"explore": explore, "tension": tension, "chase": chase, "siege": siege}}

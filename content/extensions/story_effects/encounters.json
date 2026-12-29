@@ -1,0 +1,36 @@
+{
+  "entries": [
+    {
+      "id": "encounter_release",
+      "script": "res://game/encounters/encounter_rules.gd",
+      "params": {
+        "fields": {
+          "group": "string"
+        }
+      }
+    },
+    {
+      "id": "encounter_turn",
+      "script": "res://game/encounters/encounter_rules.gd",
+      "params": {
+        "fields": {}
+      }
+    },
+    {
+      "id": "encounter_noise",
+      "script": "res://game/encounters/encounter_rules.gd",
+      "params": {
+        "fields": {
+          "noise": "ref:noise"
+        }
+      }
+    },
+    {
+      "id": "encounter_end",
+      "script": "res://game/encounters/encounter_rules.gd",
+      "params": {
+        "fields": {}
+      }
+    }
+  ]
+}

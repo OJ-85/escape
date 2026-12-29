@@ -1,0 +1,64 @@
+class_name EncounterGround
+extends RefCounted
+## Finds open ground for an encounter: ahead of the player, out of the picture, and with room
+## for every piece. RegionFill keeps open ground connected, so the player can always get there
+## and away again.
+
+var fill: RegionFill = null
+
+var _tuning: TuningTable = Content.tuning(&"encounters")
+
+
+func _init(on: RegionFill) -> void:
+	fill = on
+
+
+## Where the middle can be and how far it is turned, in quarter turns, as {"at", "turn"}.
+## Empty when there is no room.
+func find(
+	def: EncounterDef, around: Vector2, heading: Vector2, random: RandomNumberGenerator
+) -> Dictionary:
+	var ahead: float = heading.angle() if not heading.is_zero_approx() else random.randf() * TAU
+	for index: int in _tuning.integer("place.tries"):
+		# Straight ahead at first, then further and further to the sides.
+		var spread: float = PI * index / _tuning.number("place.tries")
+		var angle: float = ahead + random.randf_range(-spread, spread)
+		var distance: float = random.randf_range(
+			_tuning.number("place.nearest_m"), _tuning.number("place.farthest_m")
+		)
+		var cell: Vector2i = fill.plan.world_to_cell(
+			around + Vector2.from_angle(angle) * Units.m(distance)
+		)
+		var first: int = random.randi() % 4
+		for turn: int in 4:
+			if fits(def, cell, (first + turn) % 4):
+				return {"at": fill.plan.cell_to_world(cell), "turn": (first + turn) % 4}
+	return {}
+
+
+func fits(def: EncounterDef, cell: Vector2i, turn: int) -> bool:
+	if not is_open(cell):
+		return false
+	for piece: Dictionary in def.pieces:
+		if piece.get("arrives", false):
+			continue
+		var offset: Vector2i = Vector2i(turned(offset_of(piece), turn).round())
+		if not is_open(cell + offset):
+			return false
+	return true
+
+
+func is_open(cell: Vector2i) -> bool:
+	if not Rect2i(Vector2i.ZERO, fill.size).has_point(cell):
+		return false
+	return fill.cell_kind(cell) == RegionFill.Cell.OPEN
+
+
+## Metres from the middle, before turning.
+static func offset_of(piece: Dictionary) -> Vector2:
+	var pair: Array = piece.get("at", [0.0, 0.0])
+	return Vector2(pair[0] as float, pair[1] as float)
+
+
+static func turned(offset: Vector2, turn: int) -> Vector2:
+	return offset.rotated(turn * PI / 2.0)

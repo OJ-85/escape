@@ -144,6 +144,8 @@ func load_state(state: Dictionary) -> void:
 ## A HealthComponent modifier, so that hits without damage, such as a shove, count too.
 func _take_hit(info: DamageInfo) -> void:
 	info.amount *= CombatDamage.resistance(StringName(_profile()["material"] as String), info.type)
+	if is_staggered():
+		info.amount *= 1.0 + (info.meta.get(CombatDamage.META_STAGGER_BONUS, 0.0) as float)
 	if not CombatDamage.ignores_limbs(info.type):
 		_hit_limb(info)
 	if info.knockback > 0.0:

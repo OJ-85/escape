@@ -1,0 +1,326 @@
+keys,en
+encounters.nobody.name,You
+encounters.traveller.name,Traveller
+encounters.traveller.bark_1,I can still hear them.
+encounters.traveller.bark_2,Which way is quiet?
+encounters.cornered.busy_1,Behind you! Please!
+encounters.cornered.safe_1,Is that all of them? I counted four. I think I counted four.
+encounters.cornered.safe_2,"I had a bag for exactly this. Bandages, tape, a list of what to do. It is still in my hand."
+encounters.cornered.safe_c1,Keep it. You will need it.
+encounters.cornered.safe_c2,I will take the bandages.
+encounters.cornered.safe_c3,Where were you going?
+encounters.cornered.where_1,Anywhere with a door that shuts. There was a battery in the glovebox of every car but mine.
+encounters.cornered.where_c1,Take the bandages and go.
+encounters.cornered.where_c2,Then the battery is my price.
+encounters.cornered.kept_1,Nobody has said that to me in weeks. Go well.
+encounters.cornered.paid_1,That is fair. That is more than fair.
+encounters.cornered.battery_1,Take it. It was never going to start anyway.
+encounters.cornered.hint,"Help! Over here, by the van!"
+encounters.pedlar.name,Pedlar
+encounters.pedlar.bark_1,Fair prices. Mostly.
+encounters.pedlar.bark_2,I walk by day. I am not brave.
+encounters.pedlar.hello_1,A shopping cart stands in the road with a blanket over it. The owner keeps one hand on the handle.
+encounters.pedlar.hello_2,"No money, no stories. I trade things for things."
+encounters.pedlar.hub_1,What have you got too much of?
+encounters.pedlar.hub_c1,Two cans of food for pistol rounds.
+encounters.pedlar.hub_c2,Six scrap for lockpicks.
+encounters.pedlar.hub_c3,A bandage for a battery.
+encounters.pedlar.hub_c4,What is the road like?
+encounters.pedlar.hub_c5,Nothing today.
+encounters.pedlar.road_1,"Quiet until ten, bad after eleven. If the birds stop, get off the street."
+encounters.pedlar.done_1,"Pleasure. One trade each, that is my rule. It keeps people from thinking about the cart."
+encounters.pedlar.hint,Trade? I am only here to trade.
+encounters.bitten.name,Man on the bench
+encounters.bitten.bark_1,"It is a nice day, is it not?"
+encounters.bitten.a_1,"He has rolled his sleeve down over the bite, but the cuff is wet."
+encounters.bitten.a_2,Do not come too close. It is only from this morning. I would like to sit here while I still know what a bench is.
+encounters.bitten.a_c1,Here. Suppressant.
+encounters.bitten.a_c2,I can sit with you for a while.
+encounters.bitten.a_c3,I am sorry.
+encounters.bitten.dose_1,You do not know me. Why would you...
+encounters.bitten.dose_2,Take this line. I used to climb. I was going to use it for something else today.
+encounters.bitten.stay_1,You talk about nothing much. A dog he had. The price of tyres. After an hour he asks you to go before it gets dark.
+encounters.bitten.stay_2,Take the flares. They were for a rescue. I think you were it.
+encounters.warm_car.a_1,The engine still ticks as it cools. The driver's door is open and there is a coat on the seat.
+encounters.warm_car.a_c1,Open the boot.
+encounters.warm_car.a_c2,Take only the coat.
+encounters.warm_car.a_c3,Leave it.
+encounters.warm_car.loot_1,"Spare wheel, a jack, and a box somebody packed in a hurry."
+encounters.warm_car.coat_1,"It is a good coat. There is a bus ticket in the pocket, one way."
+encounters.warm_car.alarm_1,"The boot opens, and so does the throat of the alarm. Every head in the street comes up."
+encounters.warm_car.use,Search the car
+encounters.warm_car.hint,The engine of that car is still ticking.
+encounters.dropped_pack.a_1,"A full backpack in the middle of the road, standing up, straps neatly folded."
+encounters.dropped_pack.a_c1,Take it.
+encounters.dropped_pack.a_c2,Look around first.
+encounters.dropped_pack.a_c3,Walk on.
+encounters.dropped_pack.look_1,"Two sets of boot prints lead away from it and do not come back. Somebody coughs, and somebody else tells them to shut up."
+encounters.dropped_pack.look_c1,Kick the pack over and get ready.
+encounters.dropped_pack.look_c2,Back away slowly.
+encounters.dropped_pack.trap_1,"Whistles, left and right. They were hoping for somebody slower."
+encounters.dropped_pack.use,Look at the backpack
+encounters.dropped_pack.hint,Somebody has left a backpack in the road.
+encounters.two_graves.a_1,"Two graves, a few days old. On one board: MARTHA. On the other: ROOM FOR ME, IF SOMEBODY WOULD."
+encounters.two_graves.a_2,"A little way off lies a body in a clean shirt, with a shovel beside it."
+encounters.two_graves.a_c1,Do what the board asks.
+encounters.two_graves.a_c2,Take the shovel and what is in the shirt.
+encounters.two_graves.a_c3,Leave them.
+encounters.two_graves.bury_1,It takes an hour and a half. Under the shovel was a kit with a note: for whoever did it.
+encounters.two_graves.rob_1,"Painkillers, not one of them used."
+encounters.two_graves.use,Read the boards
+encounters.filter_a.name,Tall stranger
+encounters.filter_a.bark_1,We are fine. We are always like this.
+encounters.filter_b.name,Short stranger
+encounters.filter_b.bark_1,Do not mind us.
+encounters.one_filter.a_1,We have two masks and one filter. I say whoever scouts wears it.
+encounters.one_filter.a_2,And who always scouts? Ask that. Ask who always scouts.
+encounters.one_filter.a_c1,I have a filter to spare.
+encounters.one_filter.a_c2,Cut it and wear half each.
+encounters.one_filter.a_c3,Whoever scouts should wear it.
+encounters.one_filter.a_c4,I will leave you to it.
+encounters.one_filter.gift_1,Well. Now we have to find something else to argue about.
+encounters.one_filter.gift_2,You hold the map upside down.
+encounters.one_filter.gift_3,Take these. She collects parts and never builds anything.
+encounters.one_filter.half_1,Half a filter does nothing.
+encounters.one_filter.half_2,"Half a filter does nothing. See, that is two of us agreeing. Thank you."
+encounters.one_filter.scout_1,There.
+encounters.one_filter.scout_2,Then you scout. Hand it over and walk in front.
+encounters.one_filter.hint,You always do this. You always do exactly this.
+encounters.sleeping_ring.hint,They are asleep. All around the boxes.
+encounters.music.a_1,"A kitchen table in the open, a radio on it, and a waltz. Somebody laid two plates."
+encounters.music.a_c1,Take the batteries.
+encounters.music.a_c2,Turn it up and leave it.
+encounters.music.a_c3,Let it play.
+encounters.music.quiet_1,The waltz stops in the middle of a bar. You notice how much it was covering.
+encounters.music.loud_1,"It carries a long way. Whatever is near will come here, and not to where you are going."
+encounters.music.use,Turn the radio
+encounters.music.hint,A waltz. Out here.
+encounters.toll.name,Man with a clipboard
+encounters.toll.bark_1,Road is closed. Unless it is open.
+encounters.toll_mate.name,Quiet one
+encounters.toll_mate.bark_1,Talk to him.
+encounters.toll.a_1,Morning. Road maintenance. There is a small fee.
+encounters.toll.a_2,There has been no road maintenance here for a month. The quiet one is standing where you cannot see both of them at once.
+encounters.toll.a_c1,Two cans of food.
+encounters.toll.a_c2,"Five scrap, and I never saw you."
+encounters.toll.a_c3,I fixed these lines for ten years. I know every crew. You are not one.
+encounters.toll.a_c4,No.
+encounters.toll.a_c5,I will go another way.
+encounters.toll.paid_1,Pleasure doing business. Mind the potholes.
+encounters.toll.bluff_1,"He looks at your belt, and at the climbing scars on your boots."
+encounters.toll.bluff_2,Right. Well. No fee for colleagues. Have a flare.
+encounters.toll.fight_1,"He sighs, and puts down the clipboard."
+encounters.toll.hint,Hold on there. Road works.
+encounters.toll_mate.a_1,Talk to him. He has the clipboard.
+encounters.courier.a_1,"A courier, face down, satchel still buckled. Eleven letters with names on them and one without."
+encounters.courier.a_c1,Read the one without.
+encounters.courier.a_c2,"Take them to the next post box, for whoever comes after."
+encounters.courier.a_c3,Take the satchel's lining and straps.
+encounters.courier.read_1,It says: if you are reading this I was too slow. Do not run on the flat. They hear flat ground.
+encounters.courier.read_c1,Post the rest.
+encounters.courier.read_c2,Keep the straps.
+encounters.courier.post_1,Word gets around that the letters came through.
+encounters.courier.strip_1,Good canvas. The letters go under a stone.
+encounters.courier.use,Search the courier
+encounters.teacher.name,Mrs. Abbott
+encounters.teacher.bark_1,They are only late.
+encounters.teacher.bark_2,"Two by two, holding hands."
+encounters.late_bus.a_1,"An old woman stands at the bus stop in her good coat, with a register under her arm."
+encounters.late_bus.a_2,You are not one of mine. Have you seen the bus? It was due at half past eight.
+encounters.late_bus.a_c1,The school was cleared. The children got out.
+encounters.late_bus.a_c2,There is no bus. There has not been one since the cordon.
+encounters.late_bus.a_c3,Wait at the church. It is warm there.
+encounters.late_bus.kind_1,She looks at you for a long moment. She has caught better liars than you.
+encounters.late_bus.kind_2,"That is good to hear. Then I will wait a little longer, in case."
+encounters.late_bus.true_1,Yes. I marked them all present the last day. All twenty-six. I have been trying to think who else could keep the register.
+encounters.late_bus.church_1,"St. Brannock's. I taught the organist. Very well. Take this, you look dry."
+encounters.late_bus.hint,Excuse me. Have you seen the bus?
+encounters.lineman.name,Hollis from Crew Four
+encounters.lineman.bark_1,"Dead line, live line. Check twice."
+encounters.crew_four.a_1,"A man in your own company's jacket is strapped to the pole, two metres up, testing a wire that has been dead for days."
+encounters.crew_four.a_2,You are from the depot! I am one splice from lighting this street. One. I need electronics and I have used everything I own.
+encounters.crew_four.a_c1,Here. Two boards.
+encounters.crew_four.a_c2,"Light brings them, Hollis."
+encounters.crew_four.a_c3,I will see what I can find.
+encounters.crew_four.lit_1,"Look at that. Look at that! All right, off it goes again before they notice. But it works."
+encounters.crew_four.lit_2,Have my spare line. You always did climb better than me.
+encounters.crew_four.dark_1,I know. I only wanted to finish the ticket. It is the last one in the book.
+encounters.crew_four.hint,Hey! Depot! Are you depot?
+encounters.walker.name,Woman with a pram
+encounters.walker.bark_1,It is only water. In the pram. Do not look so sad.
+encounters.walker_b.name,Boy's father
+encounters.walker_b.bark_1,"Left at the firehouse, she says."
+encounters.water_walk.a_1,"The pram is full of empty bottles. There is no child in it, and she sees you check."
+encounters.water_walk.a_2,"Everybody looks. It has good wheels, that is all. The church has forty people and one tap that coughs."
+encounters.water_walk.a_c1,Take my water.
+encounters.water_walk.a_c2,The road behind me is clear.
+encounters.water_walk.a_c3,Good luck.
+encounters.water_walk.gift_1,"Two! That is a whole row of pews. Here, it was hot an hour ago."
+encounters.water_walk.road_1,Clear is a big word. But thank you.
+encounters.water_walk_b.a_1,Ask her. She knows the way and I carry.
+encounters.looters.hint,"Hurry up, load it, load it!"
+encounters.jumper.name,Woman with a rope
+encounters.jumper.bark_1,Never look at the street. Look at the next edge.
+encounters.rope_bet.a_1,"She is coiling a rope and looking at the roofs, not at you."
+encounters.rope_bet.a_2,"Three storeys, one gap, no run-up. I say it can be done. Everybody who said otherwise is down here with the dead."
+encounters.rope_bet.a_c1,Show me your knot.
+encounters.rope_bet.a_c2,I need a line more than you do.
+encounters.rope_bet.a_c3,You will break your neck.
+encounters.rope_bet.knot_1,"Around, under, and back through its own mistake. There. Now you know something the street does not."
+encounters.rope_bet.trade_1,Food for rope. That is the best rate in the city.
+encounters.concierge.name,Concierge
+encounters.concierge.bark_1,"The lift is out of order, I am afraid."
+encounters.concierge.a_1,He wears a hotel cap and has swept a perfect square of street. Beside him stand nine suitcases with labels.
+encounters.concierge.a_2,"Checking out? Luggage is held until collected. I am sorry, policy."
+encounters.concierge.a_c1,I am collecting for room 412.
+encounters.concierge.a_c2,Come to the terminal. They need people who hold on to things.
+encounters.concierge.a_c3,Carry on.
+encounters.concierge.right_1,Room 412. Mr. Ivers. You have his eyes. Sign here.
+encounters.concierge.wrong_1,"Room 412 was a cupboard, sir or madam. But you asked politely, which nobody does. Take the umbrella stand."
+encounters.concierge.come_1,Is there a desk? I would need a desk. ... Then I shall bring the bell.
+encounters.stretcher.a_1,"The drawer is locked, and the key is on a chain. The chain is around the neck of the one asleep on your left."
+encounters.stretcher.a_c1,"Force it, loudly."
+encounters.stretcher.a_c2,Work it open with a pick.
+encounters.stretcher.a_c3,Not worth it.
+encounters.stretcher.force_1,It gives with a bang.
+encounters.stretcher.pick_1,It gives with a click. Nobody turns over.
+encounters.stretcher.use,Open the medicine drawer
+encounters.stretcher.hint,They fell asleep around their ambulance.
+encounters.hauler.name,Ferryman with a crate
+encounters.hauler.bark_1,"Back straight, he says. He is not carrying it."
+encounters.broken_wheel.a_1,"Wheel is gone, tide is going, and Mercer counts the crates. Do you have an hour and a back?"
+encounters.broken_wheel.a_c1,I will push.
+encounters.broken_wheel.a_c2,What is in it?
+encounters.broken_wheel.a_c3,No time.
+encounters.broken_wheel.what_1,Lamps. Pears. A sort of machine. You know what I would be if I knew? Swimming.
+encounters.broken_wheel.what_c1,Fine. I will push.
+encounters.broken_wheel.what_c2,Then I will take a pear.
+encounters.broken_wheel.push_1,It is not pears.
+encounters.broken_wheel.push_2,You are all right. Tell them at the dock that Bram says so.
+encounters.broken_wheel.pear_1,"One. And I dropped it, if anybody asks."
+encounters.broken_wheel.hint,"You there! Strong arms, are they yours?"
+encounters.siphoner.name,Man with a hose
+encounters.siphoner.bark_1,"Suck, spit, do not swallow. Easy."
+encounters.siphon.a_1,"He has a hose in a tank, a can at his feet and a lit cigarette in his mouth."
+encounters.siphon.a_c1,Cigarette.
+encounters.siphon.a_c2,"Give me the can, or I shout."
+encounters.siphon.a_c3,Walk away. Quickly.
+encounters.siphon.cig_1,What about it? Oh. OH.
+encounters.siphon.cig_2,He puts it out on his own sleeve and hands you two cans without a word.
+encounters.siphon.shout_1,You are already shouting!
+encounters.siphon.shout_2,Something in the yard has noticed as well.
+encounters.drone_watch.hint,Something is humming above that crate.
+encounters.night_shift.a_1,"They are standing in line at the time clock, in vests and hard hats, waiting to punch out. The clock wants a card."
+encounters.night_shift.a_c1,"Punch their cards, one by one."
+encounters.night_shift.a_c2,Ring the shift bell.
+encounters.night_shift.a_c3,Leave the line alone.
+encounters.night_shift.punch_1,"Five cards, five stamps. Nobody wakes. The supervisor's locker behind the clock swings open, as it should at end of shift."
+encounters.night_shift.bell_1,They all turn around at once. It is not the end of the shift.
+encounters.night_shift.use,Look at the time clock
+encounters.night_shift.hint,They are standing in line.
+encounters.stowaway.name,Stowaway
+encounters.stowaway.bark_1,Is the boat still there?
+encounters.stowaway.a_1,"The container is open a hand's width. Inside is a sleeping bag, a bucket and somebody holding a spanner very tightly."
+encounters.stowaway.a_2,"I paid Brandt's people. They said wait, they would knock. That was eleven days ago."
+encounters.stowaway.a_c1,The dock is south. Ask for Ruiz.
+encounters.stowaway.a_c2,Nobody is coming. Go inland.
+encounters.stowaway.a_c3,Keep the door shut.
+encounters.stowaway.dock_1,Ruiz. South. I can do that. I have been practising walking.
+encounters.stowaway.dock_2,Take these. They fit nothing I own.
+encounters.stowaway.inland_1,A long breath.
+encounters.stowaway.inland_2,"You know, I think I knew on day four."
+encounters.stowaway.hint,Is that a knock? Was that the knock?
+encounters.pilgrim.name,Pilgrim
+encounters.pilgrim.bark_1,Shh. It is nearly the chorus.
+encounters.pilgrims.a_1,"Two people kneel in the road among the sleeping infected, breathing when they breathe."
+encounters.pilgrims.a_2,"Kneel with us, or walk softly. Either is welcome."
+encounters.pilgrims.a_c1,Kneel.
+encounters.pilgrims.a_c2,How are you not dead?
+encounters.pilgrims.a_c3,Walk softly.
+encounters.pilgrims.a_c4,"Wake up, all of you!"
+encounters.pilgrims.how_1,"They bite what is afraid. We were afraid for a long time, and then we got tired."
+encounters.pilgrims.how_c1,Kneel.
+encounters.pilgrims.how_c2,Walk on.
+encounters.pilgrims.kneel_1,"After a while there is one breath, and you are somewhere in it. Getting up is harder than it should be."
+encounters.pilgrims.wake_1,The chorus stops.
+encounters.pilgrim_b.name,Second pilgrim
+encounters.pilgrim_b.bark_1,In. Out. In.
+encounters.pilgrims_b.a_1,They do not look up. In. Out. In.
+encounters.widow.name,Woman with firewood
+encounters.widow.bark_1,Winter does not care who is sick.
+encounters.firewood.a_1,"She has a sled, an axe and hardly any wood."
+encounters.firewood.a_2,"My hands are done and the stove is not. Pine tea for anything that burns. It keeps the shaking down, whatever they tell you."
+encounters.firewood.a_c1,Four wood.
+encounters.firewood.a_c2,Sit down. I will chop.
+encounters.firewood.a_c3,Another time.
+encounters.firewood.tea_1,That is tonight and tomorrow. Drink it hot.
+encounters.firewood.chop_1,"You chop. She talks about a husband, two hives and a fox. The tea is terrible and it helps."
+encounters.hunter.name,Hunter in a snare
+encounters.hunter.bark_1,Slow on the wire. Slow.
+encounters.snare.a_1,"A wire snare has him by the boot. His crossbow lies just out of reach, and he is looking at how close you are to it."
+encounters.snare.a_2,"It is my own snare. Go on, laugh. Then cut me out, before something hears you laughing."
+encounters.snare.a_c1,Cut him out.
+encounters.snare.a_c2,Take the crossbow and go.
+encounters.snare.a_c3,Give me a moment.
+encounters.snare.free_1,"He flexes the foot, swears at it, and counts out half his bolts."
+encounters.snare.free_2,Eight. One for each minute I would have had left.
+encounters.snare.rob_1,"You cannot be... HEY! Hey, somebody!"
+encounters.snare.rob_2,Somebody hears.
+encounters.snare.hint,Do not step there. Or there.
+encounters.voice_in_the_ditch.hint,Hello? I think my leg is broken. Hello? I think my leg is broken.
+encounters.effigy.a_1,"A figure of branches and radio wire with its mouth open. At its feet: cans, a watch, a wedding ring, a jar of teeth."
+encounters.effigy.a_c1,Add a can of food.
+encounters.effigy.a_c2,Take the useful things.
+encounters.effigy.a_c3,Leave it alone.
+encounters.effigy.add_1,The wire hums a little. It is the wind. It is probably the wind.
+encounters.effigy.rob_1,"The wire hums while you do it, and stops when you are done."
+encounters.effigy.use,Look at the offerings
+encounters.deserter.name,Private Lowe
+encounters.deserter.bark_1,I am off duty. I am very off duty.
+encounters.deserter.a_1,A soldier sits behind a stump with his helmet in his lap. His hands are empty and he wants you to see it.
+encounters.deserter.a_2,They shoot this uniform from in front and from behind. Do you have anything else I could wear?
+encounters.deserter.a_c1,A jacket.
+encounters.deserter.a_c2,Three pieces of cloth and an idea.
+encounters.deserter.a_c3,There are mines west of here. Walk on the ruts.
+encounters.deserter.a_c4,I have nothing.
+encounters.deserter.jacket_1,"It smells of somebody's house. Thank you. Take the rest of this, I am finished with it."
+encounters.deserter.cloth_1,A poncho. My mother would be proud. She would also laugh.
+encounters.deserter.ruts_1,"I laid them. But thank you, that was meant well."
+encounters.deserter.hint,Do not shoot. Please. I am sitting down.
+encounters.parachute.a_1,A crate under a torn parachute. The leaflets say: FOOD IS SAFE. STAY WHERE YOU ARE.
+encounters.parachute.a_c1,"Eat first, read later."
+encounters.parachute.a_c2,Check the seals.
+encounters.parachute.a_c3,Take only the parachute.
+encounters.parachute.eat_1,It tastes of pennies. The date on the tin is next year's.
+encounters.parachute.check_1,"Half the seals have been opened and pressed shut again. You keep the other half, and one bad tin for whoever deserves it."
+encounters.parachute.silk_1,Good silk. The leaflets blow away over the wire.
+encounters.parachute.use,Open the relief crate
+encounters.patrol.name,Authority sergeant
+encounters.patrol.bark_1,Move along.
+encounters.patrol_b.name,Authority private
+encounters.patrol_b.bark_1,Eyes front.
+encounters.papers.a_1,Stop. Papers.
+encounters.papers.a_2,The private has already taken the safety off.
+encounters.papers.a_c1,"Here. All of it, stamped."
+encounters.papers.a_c2,Your private is bleeding. Take this.
+encounters.papers.a_c3,They are in my other coat.
+encounters.papers.a_c4,Run.
+encounters.papers.coat_1,"Hands on your head. Private, count to ten. If this person is still here at ten, I will have to write a report. I hate reports."
+encounters.papers.coat_c1,Leave.
+encounters.papers.coat_c2,Reach for the weapon.
+encounters.papers.stamp_1,"He reads it twice, disappointed."
+encounters.papers.stamp_2,Carry on.
+encounters.papers.kit_1,They look at each other. Nobody has given them anything all month.
+encounters.papers.kit_2,We came this way and saw nobody. Go.
+encounters.papers.run_1,Somebody shouts a number.
+encounters.papers_b.a_1,Talk to the sergeant. Slowly.
+encounters.papers.hint,Stop where you are. Papers.
+encounters.sweeper.name,Woman with a broom
+encounters.sweeper.bark_1,"Left, right, and never where it is tidy."
+encounters.sweeper.a_1,"She sweeps the mud in front of her with a kitchen broom, a finger's width at a time. Behind her stand eleven little flags."
+encounters.sweeper.a_2,"Everyone asks if I am mad. The army buried them where they would bury them. I raised four boys, I know where people hide things."
+encounters.sweeper.a_c1,Tape for your broom?
+encounters.sweeper.a_c2,Teach me to see them.
+encounters.sweeper.a_c3,"I will walk behind you, then."
+encounters.sweeper.tape_1,"Now it will last to the wire. Here, two of theirs, made over. Do not drop them."
+encounters.sweeper.teach_1,"Forty minutes, three flags. You learn to look for the places that are too tidy."

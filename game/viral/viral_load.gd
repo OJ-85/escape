@@ -20,7 +20,7 @@ const STATES: Array[StringName] = [CLEAN, ATTUNED, KIN, TURNING, LOST]
 
 ## These effects multiply and are 1 when nobody sets them. All others add up from 0.
 const FACTORS: Array[StringName] = [
-	&"max_health", &"melee_damage", &"price", &"speed", &"stamina_regen"
+	&"max_health", &"melee_damage", &"price", &"provoke", &"speed", &"stamina_regen", &"viral_gain"
 ]
 const EFFECTS: Array[StringName] = [
 	&"sense_m",
@@ -37,6 +37,9 @@ const EFFECTS: Array[StringName] = [
 	&"price",
 	&"speed",
 	&"stamina_regen",
+	&"provoke",
+	&"kill_health",
+	&"viral_gain",
 ]
 ## The meter ignores tiny changes, so it can stop just short of a threshold.
 const NEARLY: float = 0.001
@@ -44,6 +47,9 @@ const NEARLY: float = 0.001
 var state: StringName = CLEAN
 ## The mutation picked for each state. It stays when the load falls, but sleeps.
 var mutations: Dictionary[StringName, StringName] = {}
+
+## Return more effects, by the names above. For perks and gear that work like the infection.
+var extra_sources: Array[Callable] = []
 
 var _announced_value: float = -1.0
 
@@ -101,7 +107,7 @@ func amount() -> float:
 
 ## Raises the load, or lowers it with a negative amount.
 func add(points: float) -> void:
-	_meter.value += points
+	_meter.value += points * effect(&"viral_gain") if points > 0.0 else points
 
 
 func is_at_least(wanted: StringName) -> bool:
@@ -166,4 +172,6 @@ func _effect_sources() -> Array[Dictionary]:
 	for each: StringName in mutations:
 		if is_at_least(each):
 			sources.append(ViralMutationDef.find(mutations[each]).effects)
+	for extra: Callable in extra_sources:
+		sources.append(extra.call() as Dictionary)
 	return sources

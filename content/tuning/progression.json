@@ -12,6 +12,11 @@
       "blueprint": 30
     }
   },
+  "skills": {
+    "hurt_speed_seconds": 3,
+    "frenzy_seconds": 5,
+    "last_stand_below": 0.33
+  },
   "death": {
     "health_share": 0.75,
     "footing_seconds": 0.25,

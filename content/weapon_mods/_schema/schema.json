@@ -43,6 +43,18 @@
       "type": "number",
       "minimum": 0
     },
+    "stamina_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "stagger_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "magazine_scale": {
+      "type": "number",
+      "minimum": 0
+    },
     "extra_hit": {
       "type": "object",
       "description": "A second hit with every hit",

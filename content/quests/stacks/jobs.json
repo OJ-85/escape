@@ -1,0 +1,529 @@
+[
+  {
+    "id": "quest.stacks.job_beacon",
+    "title_key": "stacks.job_beacon.title",
+    "summary_key": "stacks.job_beacon.summary",
+    "faction": "faction.ferrymen",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 8
+      },
+      {
+        "do": "give_item",
+        "item": "item.flares",
+        "count": 3
+      },
+      {
+        "do": "give_item",
+        "item": "item.battery",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "lamp",
+        "objectives": [
+          {
+            "id": "lamp_it",
+            "type": "interact",
+            "place": "stacks.port.beacon",
+            "text_key": "stacks.job_beacon.lamp"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "tam",
+            "type": "talk",
+            "text_key": "stacks.job_beacon.tell",
+            "npc": "npc.stacks.tam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_harbour",
+    "title_key": "stacks.job_harbour.title",
+    "summary_key": "stacks.job_harbour.summary",
+    "faction": "faction.ferrymen",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_beacon",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 10
+      },
+      {
+        "do": "give_item",
+        "item": "item.electronics",
+        "count": 3
+      },
+      {
+        "do": "give_item",
+        "item": "item.trap_shock",
+        "count": 1
+      }
+    ],
+    "stages": [
+      {
+        "id": "power",
+        "objectives": [
+          {
+            "id": "power_it",
+            "type": "meet",
+            "when": [
+              {
+                "if": "circuit_live",
+                "location": "location.stacks.substation",
+                "circuit": "harbour"
+              }
+            ],
+            "text_key": "stacks.job_harbour.power"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "tam",
+            "type": "talk",
+            "text_key": "stacks.job_harbour.tell",
+            "npc": "npc.stacks.tam"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_manifest",
+    "title_key": "stacks.job_manifest.title",
+    "summary_key": "stacks.job_manifest.summary",
+    "faction": "faction.ferrymen",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 8
+      },
+      {
+        "do": "give_item",
+        "item": "item.fuel",
+        "count": 2
+      },
+      {
+        "do": "give_item",
+        "item": "item.lockpick",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "paper",
+        "objectives": [
+          {
+            "id": "paper_it",
+            "type": "interact",
+            "place": "stacks.yard.manifest",
+            "text_key": "stacks.job_manifest.paper"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "ruiz",
+            "type": "talk",
+            "text_key": "stacks.job_manifest.tell",
+            "npc": "npc.stacks.ruiz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_fuel",
+    "title_key": "stacks.job_fuel.title",
+    "summary_key": "stacks.job_fuel.summary",
+    "faction": "faction.ferrymen",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_manifest",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 10
+      },
+      {
+        "do": "give_item",
+        "item": "item.rifle_rounds",
+        "count": 6
+      },
+      {
+        "do": "give_item",
+        "item": "item.canned_food",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "bring",
+        "objectives": [
+          {
+            "id": "give",
+            "type": "deliver",
+            "text_key": "stacks.job_fuel.bring",
+            "item": "item.fuel",
+            "count": 4,
+            "npc": "npc.stacks.ruiz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_cold",
+    "title_key": "stacks.job_cold.title",
+    "summary_key": "stacks.job_cold.summary",
+    "faction": "faction.ferrymen",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_manifest",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 12
+      },
+      {
+        "do": "give_item",
+        "item": "item.suppressant",
+        "count": 1
+      },
+      {
+        "do": "give_item",
+        "item": "item.shells",
+        "count": 6
+      }
+    ],
+    "stages": [
+      {
+        "id": "den",
+        "objectives": [
+          {
+            "id": "den_it",
+            "type": "meet",
+            "when": [
+              {
+                "if": "den_cleared",
+                "den": "den.stacks.cold_store"
+              }
+            ],
+            "text_key": "stacks.job_cold.den"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "mercer",
+            "type": "talk",
+            "text_key": "stacks.job_cold.tell",
+            "npc": "npc.stacks.mercer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_silos",
+    "title_key": "stacks.job_silos.title",
+    "summary_key": "stacks.job_silos.summary",
+    "faction": "faction.ferrymen",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_manifest",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 12
+      },
+      {
+        "do": "give_item",
+        "item": "item.hot_meal",
+        "count": 2
+      },
+      {
+        "do": "give_item",
+        "item": "item.respirator_filter",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "den",
+        "objectives": [
+          {
+            "id": "den_it",
+            "type": "meet",
+            "when": [
+              {
+                "if": "den_cleared",
+                "den": "den.stacks.grain_silos"
+              }
+            ],
+            "text_key": "stacks.job_silos.den"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "ruiz",
+            "type": "talk",
+            "text_key": "stacks.job_silos.tell",
+            "npc": "npc.stacks.ruiz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_foreman",
+    "title_key": "stacks.job_foreman.title",
+    "summary_key": "stacks.job_foreman.summary",
+    "faction": "faction.ferrymen",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_silos",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 20
+      },
+      {
+        "do": "give_item",
+        "item": "item.blueprint_explosives",
+        "count": 1
+      },
+      {
+        "do": "give_item",
+        "item": "item.pipe_bomb",
+        "count": 2
+      },
+      {
+        "do": "give_item",
+        "item": "item.suppressant",
+        "count": 1
+      }
+    ],
+    "stages": [
+      {
+        "id": "den",
+        "objectives": [
+          {
+            "id": "den_it",
+            "type": "meet",
+            "when": [
+              {
+                "if": "den_cleared",
+                "den": "den.stacks.refinery"
+              }
+            ],
+            "text_key": "stacks.job_foreman.den"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "ruiz",
+            "type": "talk",
+            "text_key": "stacks.job_foreman.tell",
+            "npc": "npc.stacks.ruiz"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_doses",
+    "title_key": "stacks.job_doses.title",
+    "summary_key": "stacks.job_doses.summary",
+    "faction": "faction.ferrymen",
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 12
+      },
+      {
+        "do": "give_item",
+        "item": "item.first_aid_kit",
+        "count": 2
+      },
+      {
+        "do": "give_item",
+        "item": "item.blueprint_suppressant",
+        "count": 1
+      }
+    ],
+    "stages": [
+      {
+        "id": "bring",
+        "objectives": [
+          {
+            "id": "give",
+            "type": "deliver",
+            "text_key": "stacks.job_doses.bring",
+            "item": "item.suppressant",
+            "count": 2,
+            "npc": "npc.stacks.mercer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_samples",
+    "title_key": "stacks.job_samples.title",
+    "summary_key": "stacks.job_samples.summary",
+    "faction": "faction.ferrymen",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_doses",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 14
+      },
+      {
+        "do": "give_item",
+        "item": "item.suppressant",
+        "count": 2
+      },
+      {
+        "do": "give_item",
+        "item": "item.uv_flare",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "box",
+        "objectives": [
+          {
+            "id": "box_it",
+            "type": "interact",
+            "place": "stacks.campus.samples",
+            "text_key": "stacks.job_samples.box"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "mercer",
+            "type": "talk",
+            "text_key": "stacks.job_samples.tell",
+            "npc": "npc.stacks.mercer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.stacks.job_debt",
+    "title_key": "stacks.job_debt.title",
+    "summary_key": "stacks.job_debt.summary",
+    "faction": "faction.ferrymen",
+    "requires": [
+      {
+        "if": "quest",
+        "quest": "quest.stacks.job_manifest",
+        "state": "completed"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "reputation",
+        "faction": "faction.ferrymen",
+        "amount": 6
+      },
+      {
+        "do": "give_item",
+        "item": "item.lockpick",
+        "count": 2
+      }
+    ],
+    "stages": [
+      {
+        "id": "voss",
+        "objectives": [
+          {
+            "id": "voss_it",
+            "type": "meet",
+            "when": [
+              {
+                "if": "flag",
+                "flag": "stacks.voss.decided"
+              }
+            ],
+            "text_key": "stacks.job_debt.voss"
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "objectives": [
+          {
+            "id": "mercer",
+            "type": "talk",
+            "text_key": "stacks.job_debt.tell",
+            "npc": "npc.stacks.mercer"
+          }
+        ]
+      }
+    ]
+  }
+]
