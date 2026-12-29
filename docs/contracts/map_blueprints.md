@@ -74,6 +74,7 @@ ____________
 | `prop` | `asset`, `physics`, `angle` in degrees |
 | `workbench` | `tier`: 1 to 4, 1 if left out |
 | `stove` | a place to cook |
+| `escape_board` | where the escape routes are planned. Put it against a wall of a hideout. |
 | `hideout`, `den` | markers for those features |
 | `marker` | `id`, and any other keys. For quests and scripts. |
 
