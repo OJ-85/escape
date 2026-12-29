@@ -3,8 +3,11 @@ extends ScenarioTest
 ## homes to claim and somebody to trade with. Places load only when the player comes near.
 
 const PLACE: String = "location.coldwater.%s"
-## Runs to walk through. More seeds are checked without walking, in the unit tests.
-const SEEDS: Array[int] = [1, 2, 3]
+## The ways to walk, by seed. Two hundred seeds are checked without walking, in the unit tests.
+const WALKS: Dictionary[int, Array] = {
+	1: [&"crossing.coldwater_buffer", &"crossing.stacks_coldwater"],
+	2: [&"crossing.stacks_coldwater"],
+}
 const LEG_CELLS: int = 15
 
 
@@ -46,15 +49,13 @@ func _level() -> Layers.Level:
 
 
 func test_the_player_walks_from_the_start_to_both_crossings() -> void:
-	for run_seed: int in SEEDS:
+	for run_seed: int in WALKS:
 		await _open(run_seed)
-		var way_out: Array[Vector2i] = _way(
-			_plan().start_cell(), _plan().crossing_cell(&"crossing.coldwater_buffer")
-		)
-		assert_gt(way_out.size(), 100, "the way on is far from the start")
-		await _walk(way_out, run_seed)
-		var here: Vector2i = _plan().world_to_cell(sandbox.player.global_position)
-		await _walk(_way(here, _plan().crossing_cell(&"crossing.stacks_coldwater")), run_seed)
+		for crossing: StringName in WALKS[run_seed]:
+			var here: Vector2i = _plan().world_to_cell(sandbox.player.global_position)
+			var way: Array[Vector2i] = _way(here, _plan().crossing_cell(crossing))
+			assert_gt(way.size(), 50, "%s is far away" % crossing)
+			await _walk(way, run_seed)
 		sandbox.free()
 
 

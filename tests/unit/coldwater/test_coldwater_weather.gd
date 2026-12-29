@@ -41,9 +41,12 @@ func test_the_sky_changes_slowly_and_stays_in_range() -> void:
 func test_dawn_is_foggier_than_noon() -> void:
 	var dawn: float = 0.0
 	var noon: float = 0.0
+	GameClock.reset()
+	var hours_to_dawn: float = fposmod(6.0 - GameClock.hour(), 24.0)
+	var first_dawn: float = GameClock.total_minutes() + hours_to_dawn * 60.0
 	for day: int in DAYS:
-		dawn += ColdwaterWeather.sky_at((day * 24 + 6) * 60.0).x
-		noon += ColdwaterWeather.sky_at((day * 24 + 12) * 60.0).x
+		dawn += ColdwaterWeather.sky_at(first_dawn + day * 1440.0).x
+		noon += ColdwaterWeather.sky_at(first_dawn + day * 1440.0 + 360.0).x
 	assert_gt(dawn, noon)
 
 

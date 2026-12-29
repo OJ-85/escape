@@ -11,7 +11,6 @@ const REGION: StringName = &"region.coldwater"
 const FOREST: String = "tile.world.forest"
 const MINUTES_PER_HOUR: float = 60.0
 ## Fog lies in the valley from before dawn until the sun is up.
-const DAWN_HOUR: float = 6.0
 const DAWN_REACH_HOURS: float = 3.0
 
 ## Fog in x and rain in y, as they are now. They move slowly toward what the hour asks for.
@@ -43,14 +42,16 @@ func _physics_process(delta: float) -> void:
 		lighting.set_weather(shown.x, shown.y)
 
 
-## Fog in x and rain in y at a time of the run, out in the open.
+## Fog in x and rain in y at a time of `GameClock.total_minutes()`, out in the open.
 static func sky_at(minutes: float) -> Vector2:
 	var tuning: TuningTable = Content.tuning(&"coldwater")
 	var slot: float = minutes / (tuning.number("weather.slot_hours") * MINUTES_PER_HOUR)
 	var first: int = floori(slot)
 	var sky: Vector2 = _slot(first).lerp(_slot(first + 1), smoothstep(0.0, 1.0, slot - first))
-	var hour: float = fposmod(minutes / MINUTES_PER_HOUR, 24.0)
-	var dawn: float = clampf(1.0 - absf(hour - DAWN_HOUR) / DAWN_REACH_HOURS, 0.0, 1.0)
+	# The clock counts its minutes from dawn, not from midnight.
+	var since_dawn: float = fposmod(minutes / MINUTES_PER_HOUR, 24.0)
+	var from_dawn: float = minf(since_dawn, 24.0 - since_dawn)
+	var dawn: float = clampf(1.0 - from_dawn / DAWN_REACH_HOURS, 0.0, 1.0)
 	return Vector2(minf(sky.x + dawn * tuning.number("weather.dawn_fog"), 1.0), sky.y)
 
 
