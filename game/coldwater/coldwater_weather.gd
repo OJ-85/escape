@@ -8,7 +8,7 @@ extends Node
 ## LightingSystem, and the picture to whatever listens to its `weather_changed`.
 
 const REGION: StringName = &"region.coldwater"
-const FOREST: String = "tile.world.forest"
+const FOREST: String = "tile.coldwater.forest"
 const MINUTES_PER_HOUR: float = 60.0
 ## Fog lies in the valley from before dawn until the sun is up.
 const DAWN_REACH_HOURS: float = 3.0

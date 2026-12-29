@@ -165,6 +165,8 @@ func _prepare() -> void:
 	await _use_place(&"brennock.mast.transmitter")
 	assert_eq(_quests.stage_of(MAST), &"valve")
 	await _use_place(&"brennock.hospital.xray")
+	HeistSystem.current(get_tree()).finish(HeistSystem.WON)
+	await _bot.seconds(0.4)
 	await _give(&"item.electronics", 4)
 	assert_eq(_quests.stage_of(MAST), &"fit")
 	await _use_place(&"brennock.mast.transmitter")

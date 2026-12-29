@@ -95,6 +95,8 @@ func test_ruth_the_sheet_and_the_dynamo() -> void:
 	assert_eq(quests.stage_of(SURVEY), &"sheet")
 	await _put(_marker(&"marker", "id", &"coldwater.company_row.graves"))
 	assert_true(await bot.use(_place(&"under.sheet"), 8.0), "dug up the tin")
+	await seconds(0.4)
+	HeistSystem.current(get_tree()).finish(HeistSystem.WON)
 	await seconds(0.6)
 	assert_eq(quests.stage_of(SURVEY), &"back")
 	await _talk(&"npc.main.lindqvist", ["under.ruth_back.topic", "under.ruth_back.yes"])

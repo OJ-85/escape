@@ -238,6 +238,8 @@ func test_the_buffer_has_the_instruments() -> void:
 	_quests.set_flag(&"air.looked")
 	await _bot.seconds(0.3)
 	await _use(&"buffer.drone_shed.log", &"buffer.drone_shed.log")
+	HeistSystem.current(get_tree()).finish(HeistSystem.WON)
+	await _bot.seconds(0.4)
 	assert_eq(_has(&"item.avionics"), 1)
 
 

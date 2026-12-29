@@ -229,6 +229,11 @@ func test_the_whole_route_in_a_storm() -> void:
 	_give(&"item.electronics", 2)
 	_give(&"item.tape", 2)
 	await _talk(MAGDA)
+	_expect("engine", "take")
+	_quests.finish_objective(&"quest.river.engine", &"take")
+	await _bot.seconds(0.4)
+	HeistSystem.current(get_tree()).finish(HeistSystem.WON)
+	await _bot.seconds(0.4)
 	_expect("engine", "fit")
 	await _use(BOAT)
 	assert_true(_need(&"engine"))
@@ -269,7 +274,7 @@ func test_a_lost_boat_costs_the_night_and_not_the_plan() -> void:
 	await _choose_the_river()
 	_quests.set_flag(&"river.seat")
 	_quests.set_flag(&"river.blackout")
-	for part: StringName in [&"magda", &"scrap", &"electronics", &"tape", &"fit"]:
+	for part: StringName in [&"magda", &"scrap", &"electronics", &"tape", &"take", &"away", &"fit"]:
 		_quests.finish_objective(&"quest.river.engine", part)
 		await _bot.seconds(0.3)
 	assert_true(_need(&"engine"))

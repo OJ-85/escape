@@ -58,6 +58,12 @@ Look at the whole of a region with `make golden FEATURE=<region>` or in its sand
 
 `RegionGroundLook` draws all open ground of a region with one material, also inside the places. Grounds meet along ragged edges, kerbs follow the road, and no patch of a texture repeats. A ground needs only one texture of 4 by 4 metres. Its ID has to be in `ground.rough` (it grew, so it may be turned) or `ground.built` (slabs, never turned) in `content/tuning/worldgen.json`. Ground that is in neither, such as floors, is drawn tile by tile.
 
+**Each region has ground of its own.** Region files and maps name the shared kinds, such as `tile.world.grass`. Where `tile.<region>.grass` exists, that is drawn instead, so adding a texture is all it takes. The textures are drawn in `tools/artgen/artgen/generators/ground_own.py`. The mild color tone of a region is under `post.regions` in `content/tuning/art.json`.
+
+## What is left of what happened
+
+`RegionTraces` lays the dead, dried blood, broken barricades and nests on a finished region: in the open, at doors, along walls and under windows. The scenes and how many a region gets are in `content/tuning/traces.json`. There are more around dens, and in the part of a region that a condition has struck. Traces lie flat, block nothing, and follow from the seed, so they are not saved. Places with a tag of `quiet.tags` get none, because people live there.
+
 ### Changing a region that players have saves in
 
 Raise `layout` in the region file. A run with another number gets the new ground plan when it is opened, and `RegionMove` takes everything along: what was inside a place moves with it, the player and dropped things from a street go to the nearest place that still exists, notes on the paper map move with their place, and explored squares and roaming infected are forgotten. Keep `origin_m`, the IDs of locations and the cells of doors, crates and spawns, because the save finds them that way.
