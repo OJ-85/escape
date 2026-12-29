@@ -175,6 +175,10 @@ func test_stories_of_millrace() -> void:
 	await _play_all("millrace")
 
 
+func test_stories_of_brennock() -> void:
+	await _play_all("brennock")
+
+
 func test_stories_of_the_stacks() -> void:
 	await _play_all("stacks")
 

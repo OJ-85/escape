@@ -1,0 +1,124 @@
+[
+  {
+    "id": "side_spot.last_edition_page",
+    "location": "location.brennock.print_works",
+    "cell": [19, 4],
+    "prop": "sprite.world.papers",
+    "use_key": "side.last_edition.page_use",
+    "dialogue": "dialogue.side.last_edition_page",
+    "when": [{"if": "quest", "quest": "quest.side.last_edition", "state": "available"}]
+  },
+  {
+    "id": "side_spot.last_edition_many",
+    "location": "location.brennock.hospital",
+    "cell": [65, 14],
+    "prop": "sprite.world.papers",
+    "angle": 90,
+    "use_key": "side.last_edition.many_use",
+    "dialogue": "dialogue.side.last_edition_many",
+    "when": [
+      {"if": "stage", "quest": "quest.side.last_edition", "stage": "ask"},
+      {"if": "flag", "flag": "side.last_edition.many", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.last_edition_fired",
+    "location": "location.brennock.crash_tower",
+    "cell": [29, 13],
+    "prop": "sprite.world.rubble",
+    "angle": 20,
+    "use_key": "side.last_edition.fired_use",
+    "dialogue": "dialogue.side.last_edition_fired",
+    "when": [
+      {"if": "stage", "quest": "quest.side.last_edition", "stage": "ask"},
+      {"if": "flag", "flag": "side.last_edition.fired", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.last_edition_mayor",
+    "location": "location.brennock.hotel",
+    "cell": [29, 4],
+    "prop": "sprite.world.papers",
+    "angle": 200,
+    "use_key": "side.last_edition.mayor_use",
+    "dialogue": "dialogue.side.last_edition_mayor",
+    "when": [
+      {"if": "stage", "quest": "quest.side.last_edition", "stage": "ask"},
+      {"if": "flag", "flag": "side.last_edition.mayor", "not": true}
+    ]
+  },
+  {
+    "id": "side_spot.last_edition_press",
+    "location": "location.brennock.print_works",
+    "cell": [13, 4],
+    "prop": "sprite.world.table",
+    "use_key": "side.last_edition.press_use",
+    "dialogue": "dialogue.side.last_edition_press",
+    "when": [{"if": "stage", "quest": "quest.side.last_edition", "stage": "print"}],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.pigeon_chess_bird",
+    "location": "location.brennock.cannery_loft",
+    "cell": [37, 11],
+    "prop": "sprite.world.table",
+    "use_key": "side.pigeon_chess.bird_use",
+    "dialogue": "dialogue.side.pigeon_chess_bird",
+    "when": [{"if": "quest", "quest": "quest.side.pigeon_chess", "state": "available"}]
+  },
+  {
+    "id": "side_spot.pigeon_chess_player",
+    "location": "location.brennock.tv_mast",
+    "cell": [32, 4],
+    "prop": "sprite.world.rug",
+    "use_key": "side.pigeon_chess.player_use",
+    "dialogue": "dialogue.side.pigeon_chess_player",
+    "when": [{"if": "stage", "quest": "quest.side.pigeon_chess", "stage": "answer"}]
+  },
+  {
+    "id": "side_spot.pigeon_chess_board",
+    "location": "location.brennock.cannery_loft",
+    "cell": [37, 5],
+    "prop": "sprite.world.chair",
+    "use_key": "side.pigeon_chess.board_use",
+    "dialogue": "dialogue.side.pigeon_chess_board",
+    "when": [{"if": "stage", "quest": "quest.side.pigeon_chess", "stage": "game"}],
+    "hold": 1
+  },
+  {
+    "id": "side_spot.unit_nine_radio",
+    "location": "location.brennock.bridgehead",
+    "cell": [20, 28],
+    "prop": "sprite.buffer.desk_radio",
+    "use_key": "side.unit_nine.radio_use",
+    "dialogue": "dialogue.side.unit_nine_radio",
+    "when": [{"if": "quest", "quest": "quest.side.unit_nine", "state": "available"}]
+  },
+  {
+    "id": "side_spot.unit_nine_car",
+    "location": "location.brennock.parking",
+    "cell": [26, 16],
+    "prop": "sprite.world.medical_cart",
+    "use_key": "side.unit_nine.car_use",
+    "dialogue": "dialogue.side.unit_nine_car",
+    "when": [{"if": "stage", "quest": "quest.side.unit_nine", "stage": "find"}]
+  },
+  {
+    "id": "side_spot.unit_nine_drawer",
+    "location": "location.brennock.hospital",
+    "cell": [31, 25],
+    "prop": "sprite.world.nightstand",
+    "use_key": "side.unit_nine.drawer_use",
+    "dialogue": "dialogue.side.unit_nine_drawer",
+    "when": [{"if": "stage", "quest": "quest.side.unit_nine", "stage": "fetch"}]
+  },
+  {
+    "id": "side_spot.unit_nine_back",
+    "location": "location.brennock.parking",
+    "cell": [13, 7],
+    "prop": "sprite.world.chair",
+    "use_key": "side.unit_nine.back_use",
+    "dialogue": "dialogue.side.unit_nine_back",
+    "when": [{"if": "stage", "quest": "quest.side.unit_nine", "stage": "bring"}]
+  }
+]

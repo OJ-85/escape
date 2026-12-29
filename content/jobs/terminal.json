@@ -1,0 +1,140 @@
+[
+  {
+    "id": "job.terminal.board",
+    "kind": "board",
+    "giver": "npc.main.osei",
+    "faction": "faction.holdouts",
+    "words": {
+      "topic": "What does the terminal need?",
+      "hello": "Two hundred people, one roof, and a list that gets longer from the bottom. This is what is on top of it today.",
+      "accept": "Give me that one.",
+      "other": "Read me the others.",
+      "leave": "Another day.",
+      "report": "Tell Osei at the bus terminal",
+      "thanks": "I will cross it off myself. I like that part. Here, before somebody else needs it."
+    }
+  },
+  {
+    "id": "job.terminal.clear",
+    "kind": "clear",
+    "words": {
+      "title": "Clear {name}",
+      "summary": "{name} is on the way to the water, and it is full of them.",
+      "offer": "Our water carriers go past {name}. This week they went past it running. Can you give them back the walk?",
+      "work": "Clear {name}"
+    },
+    "targets": [
+      {
+        "key": "bridgehead",
+        "name": "the bridgehead",
+        "location": "location.brennock.bridgehead",
+        "enemy": "enemy.husk",
+        "count": 6
+      },
+      {
+        "key": "hotel",
+        "name": "the Hotel Calder",
+        "location": "location.brennock.hotel",
+        "enemy": "enemy.sprinter",
+        "count": 4
+      },
+      {
+        "key": "subway",
+        "name": "Fourth Street station",
+        "location": "location.brennock.subway",
+        "enemy": "enemy.husk",
+        "count": 7
+      }
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.bandage", "count": 2}
+    ],
+    "reputation": 5,
+    "rest_hours": 48
+  },
+  {
+    "id": "job.terminal.hunt",
+    "kind": "hunt",
+    "words": {
+      "title": "Hunt {name}",
+      "summary": "The night watch on the roof has asked for help.",
+      "offer": "The watch on the roof marks them on a wall. {name}, they say, and they can sleep in turns again. Take them where you meet them.",
+      "work": "Put down {name}"
+    },
+    "targets": [
+      {"key": "shrieker", "name": "two shriekers", "enemy": "enemy.shrieker", "count": 2},
+      {"key": "bloater", "name": "two bloaters", "enemy": "enemy.bloater", "count": 2},
+      {"key": "sprinter", "name": "five sprinters", "enemy": "enemy.sprinter", "count": 5}
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
+      {"do": "give_item", "item": "item.energy_drink"}
+    ],
+    "reputation": 6,
+    "rest_hours": 60
+  },
+  {
+    "id": "job.terminal.bring",
+    "kind": "bring",
+    "words": {
+      "title": "Bring {name}",
+      "summary": "The stores of the terminal are low.",
+      "offer": "I have counted it twice, and it does not get more. {name} would do. I will not say what happens without.",
+      "work": "Bring Osei {name}"
+    },
+    "targets": [
+      {"key": "water_bottle", "name": "four bottles of water", "item": "item.water_bottle", "count": 4},
+      {"key": "canned_food", "name": "four tins of food", "item": "item.canned_food", "count": 4},
+      {"key": "battery", "name": "two batteries", "item": "item.battery", "count": 2}
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "reputation": 5,
+    "rest_hours": 60
+  },
+  {
+    "id": "job.terminal.scout",
+    "kind": "scout",
+    "words": {
+      "title": "Look at {name}",
+      "summary": "Smoke was seen over {name}.",
+      "offer": "There was smoke over {name} last night. Cooking smoke, or the other kind. Go and see, and stay on the roofs if you can.",
+      "work": "Go to {name}"
+    },
+    "targets": [
+      {"key": "tv_mast", "name": "the TV mast", "location": "location.brennock.tv_mast"},
+      {"key": "crash_tower", "name": "Meridian Tower", "location": "location.brennock.crash_tower"}
+    ],
+    "rewards": [{"do": "give_item", "item": "item.grapple_line"}, {"do": "give_item", "item": "item.water_bottle"}],
+    "reputation": 3,
+    "rest_hours": 36
+  },
+  {
+    "id": "job.terminal.sign",
+    "kind": "handle",
+    "words": {
+      "title": "A sign at {name}",
+      "summary": "People who come into the city do not know where the terminal is.",
+      "offer": "People still come into the city, and they walk straight past us. Hang one of these at {name}. An arrow, and the word SOUP. It works better than SAFE.",
+      "work": "Hang the sign at {name}",
+      "use": "Hang up the sign"
+    },
+    "targets": [
+      {
+        "key": "freight_tunnel",
+        "name": "the freight tunnel",
+        "location": "location.brennock.freight_tunnel",
+        "cell": [31, 37]
+      },
+      {"key": "hospital", "name": "the hospital", "location": "location.brennock.hospital", "cell": [27, 29]},
+      {"key": "hotel", "name": "the Hotel Calder", "location": "location.brennock.hotel", "cell": [19, 13]}
+    ],
+    "rewards": [{"do": "give_item", "item": "item.hot_meal", "count": 2}, {"do": "give_item", "item": "item.tape"}],
+    "reputation": 4,
+    "rest_hours": 48,
+    "prop": "sprite.world.papers"
+  }
+]

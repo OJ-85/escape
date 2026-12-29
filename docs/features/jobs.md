@@ -1,19 +1,18 @@
 # Repeatable jobs
 
-Fifty small jobs from four people. Each day a giver has three on offer, no two of the same sort, and a finished one can be had again after some days.
+Small repeatable jobs from five people. Each day a giver has three on offer, no two of the same sort, and a finished one can be had again after some days.
 
 | Faction | Giver | Where |
 | --- | --- | --- |
 | Holdouts | Pruitt | Millrace |
+| Holdouts | Osei | Brennock |
 | Ferrymen | Tam | The Stacks |
 | Choir | Sister Wick | Coldwater Valley |
 | Authority | Amsel | The Buffer |
 
-Brennock has none yet. Copy a file for it once somebody there can give jobs.
-
 ## Templates
 
-A file in `content/jobs/` holds a `board`, which is what the giver says, and templates. A template and one of its `targets` make one quest. `{name}` in its words stands for the target.
+A file in `content/jobs/` stands for one giver and holds a `board`, which is what the giver says, and templates. A template and one of its `targets` make one quest. `{name}` in its words stands for the target.
 
 | `kind` | The player has to | A target needs |
 | --- | --- | --- |
@@ -31,6 +30,7 @@ The objective types `clear_out` and `handle` and the condition `job_offered` can
 
 - Places are landmarks, which every run has. A unit test draws twelve regions of each kind to make sure.
 - The pack of a `clear` job comes when the player is there. Whoever is lost on the way is replaced.
+- A `clear` job never names a place that can be a hideout, or the pack would come to the player's own home.
 - What is hunted must be among the night spawns, so that more of them come.
 - Jobs have no time limit, and the givers cannot be killed.
 

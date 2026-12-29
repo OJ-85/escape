@@ -2,7 +2,11 @@ extends ScenarioTest
 ## Takes every job in its region, does it, reports and is paid, and takes one again later.
 
 const GIVERS: Dictionary[String, String] = {
-	"millrace": "holdouts", "stacks": "ferrymen", "coldwater": "choir", "buffer": "fca"
+	"millrace": "holdouts",
+	"brennock": "terminal",
+	"stacks": "ferrymen",
+	"coldwater": "choir",
+	"buffer": "fca"
 }
 
 var _quests: QuestLog = null
@@ -144,6 +148,10 @@ func _work_through(region: String) -> void:
 
 func test_jobs_of_millrace() -> void:
 	await _work_through("millrace")
+
+
+func test_jobs_of_brennock() -> void:
+	await _work_through("brennock")
 
 
 func test_jobs_of_the_stacks() -> void:

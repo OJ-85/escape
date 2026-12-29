@@ -16,9 +16,9 @@
             "to": "job_choir_quiet_company_row"
           },
           {
-            "text_key": "jobs.choir_quiet_orchard_farm.title",
-            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_quiet_orchard_farm"}],
-            "to": "job_choir_quiet_orchard_farm"
+            "text_key": "jobs.choir_quiet_assay_office.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_quiet_assay_office"}],
+            "to": "job_choir_quiet_assay_office"
           },
           {
             "text_key": "jobs.choir_hunt_shrieker.title",
@@ -91,13 +91,13 @@
         ]
       },
       {
-        "id": "job_choir_quiet_orchard_farm",
-        "lines": [{"text_key": "jobs.choir_quiet_orchard_farm.offer"}],
+        "id": "job_choir_quiet_assay_office",
+        "lines": [{"text_key": "jobs.choir_quiet_assay_office.offer"}],
         "choices": [
           {
             "text_key": "jobs.choir.accept",
             "to": "end",
-            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_quiet_orchard_farm"}]
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_quiet_assay_office"}]
           },
           {"text_key": "jobs.choir.other", "to": "list"}
         ]
@@ -245,9 +245,9 @@
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
   },
   {
-    "id": "dialogue.jobs.choir_quiet_orchard_farm_done",
+    "id": "dialogue.jobs.choir_quiet_assay_office_done",
     "npc": "npc.coldwater.wick",
-    "when": [{"if": "stage", "quest": "quest.jobs.choir_quiet_orchard_farm", "stage": "report"}],
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_quiet_assay_office", "stage": "report"}],
     "priority": 12,
     "start": [{"to": "a"}],
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]

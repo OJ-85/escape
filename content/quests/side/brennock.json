@@ -1,0 +1,134 @@
+[
+  {
+    "id": "quest.side.last_edition",
+    "title_key": "side.last_edition.title",
+    "summary_key": "side.last_edition.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 150},
+      {"do": "give_item", "item": "item.battery", "count": 2},
+      {"do": "give_item", "item": "item.chemicals", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "ask",
+        "text_key": "side.last_edition.ask",
+        "objectives": [
+          {
+            "id": "many",
+            "type": "meet",
+            "text_key": "side.last_edition.ask_many",
+            "when": [{"if": "flag", "flag": "side.last_edition.many"}]
+          },
+          {
+            "id": "fired",
+            "type": "meet",
+            "text_key": "side.last_edition.ask_fired",
+            "when": [{"if": "flag", "flag": "side.last_edition.fired"}]
+          },
+          {
+            "id": "mayor",
+            "type": "meet",
+            "text_key": "side.last_edition.ask_mayor",
+            "when": [{"if": "flag", "flag": "side.last_edition.mayor"}]
+          }
+        ]
+      },
+      {
+        "id": "print",
+        "text_key": "side.last_edition.print",
+        "objectives": [
+          {
+            "id": "printed",
+            "type": "meet",
+            "text_key": "side.last_edition.print_printed",
+            "when": [{"if": "flag", "flag": "side.last_edition.printed"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.pigeon_chess",
+    "title_key": "side.pigeon_chess.title",
+    "summary_key": "side.pigeon_chess.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 130},
+      {"do": "give_item", "item": "item.canned_food", "count": 2},
+      {"do": "give_item", "item": "item.bolts", "count": 6}
+    ],
+    "stages": [
+      {
+        "id": "answer",
+        "text_key": "side.pigeon_chess.answer",
+        "objectives": [
+          {
+            "id": "met",
+            "type": "meet",
+            "text_key": "side.pigeon_chess.answer_met",
+            "when": [{"if": "flag", "flag": "side.pigeon_chess.met"}]
+          }
+        ]
+      },
+      {
+        "id": "game",
+        "text_key": "side.pigeon_chess.game",
+        "objectives": [
+          {
+            "id": "over",
+            "type": "meet",
+            "text_key": "side.pigeon_chess.game_over",
+            "when": [{"if": "flag", "flag": "side.pigeon_chess.over"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.unit_nine",
+    "title_key": "side.unit_nine.title",
+    "summary_key": "side.unit_nine.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "force", "amount": 140},
+      {"do": "give_item", "item": "item.first_aid_kit"},
+      {"do": "give_item", "item": "item.suppressant"}
+    ],
+    "stages": [
+      {
+        "id": "find",
+        "text_key": "side.unit_nine.find",
+        "objectives": [
+          {
+            "id": "found",
+            "type": "meet",
+            "text_key": "side.unit_nine.find_found",
+            "when": [{"if": "flag", "flag": "side.unit_nine.found"}]
+          }
+        ]
+      },
+      {
+        "id": "fetch",
+        "text_key": "side.unit_nine.fetch",
+        "objectives": [
+          {
+            "id": "plasma",
+            "type": "meet",
+            "text_key": "side.unit_nine.fetch_plasma",
+            "when": [{"if": "flag", "flag": "side.unit_nine.plasma"}]
+          }
+        ]
+      },
+      {
+        "id": "bring",
+        "text_key": "side.unit_nine.bring",
+        "objectives": [
+          {
+            "id": "done",
+            "type": "meet",
+            "text_key": "side.unit_nine.bring_done",
+            "when": [{"if": "flag", "flag": "side.unit_nine.done"}]
+          }
+        ]
+      }
+    ]
+  }
+]
