@@ -1,0 +1,88 @@
+// Stay-Safe Storage, held by scavengers. Two walk the lane and a third has a gun.
+// Their own locker is locked, but the wall to the next one is cracked: a pipe bomb opens it.
+@location location.millrace.storage
+@name millrace.place.storage
+@size 40 36
+@tags work scavengers
+
+@legend
+a tile asset=tile.world.asphalt
+T tile asset=tile.world.asphalt physics=low
+t prop asset=sprite.world.fence_wood physics=low
+k prop asset=sprite.world.fence_wood physics=low angle=90
+c tile asset=tile.world.concrete
+S door lock=simple
+R room size=27x4 daylight=0.12
+! weak_wall floor=none
+C container kind=crate loot=loot.common.garage
+K container kind=crate loot=loot.common.bedroom
+F container kind=crate loot=loot.common.electronics
+J container kind=shelf loot=loot.common.hardware
+U container kind=crate loot=loot.common.trash
+V container kind=safe loot=loot.millrace.scavengers
+N container kind=crate loot=loot.common.hunting
+O container kind=crate loot=loot.common.office
+W container kind=shelf loot=loot.common.shop
+Y container kind=crate loot=loot.common.workshop
+I container kind=shelf loot=loot.common.electronics
+b prop asset=sprite.world.barrel physics=low
+L light colour=#ff9a4a radius_m=7 flicker=0.3
+o prop asset=sprite.world.sofa physics=low
+p prop asset=sprite.world.table_kitchen physics=low
+M container kind=crate loot=loot.common.kitchen
+q prop asset=sprite.world.car_sedan_cream physics=low angle=90
+r prop asset=sprite.world.barricade physics=low
+z spawn enemy=enemy.scavenger
+h spawn enemy=enemy.scavenger_gunman
+x spawn enemy=enemy.husk state=dormant
+0 marker id=millrace.storage.patrol_1 patrol=storage step=1
+1 marker id=millrace.storage.patrol_2 patrol=storage step=2
+2 marker id=millrace.storage.patrol_3 patrol=storage step=3
+3 marker id=millrace.storage.patrol_4 patrol=storage step=4
+s prop asset=sprite.world.lamp_post physics=low
+n prop asset=sprite.world.papers
+m prop asset=sprite.world.papers angle=200
+y prop asset=sprite.world.papers angle=75
+f prop asset=sprite.world.oil_stain angle=200
+e prop asset=sprite.world.oil_stain angle=75
+Q prop asset=sprite.world.oil_stain
+D prop asset=sprite.world.tyre angle=75
+B prop asset=sprite.world.tyre angle=200
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaTTtTTTtTTTtTTTtTTTtTTTtTTTtTTTtTTTtTaa
+aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
+aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
+akaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaka
+aTaaa#############################aBaaTa
+aTaaa#RCcccK#Fccccc#cUcccc#ccNccV#aaaaTa
+aTaaa#cccccc#cccccJ#cccccc!cccccc#aaaaTa
+akama#cccccc#cccccc#cccccc#cccccc#aaDaka
+aTaaa#cccccc#cccccc#cccccc#cccccc#aaaaTa
+aTaaa###+######+######+#######S###aaaaTa
+aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
+akaaaafaaaaaa0aaaaaaaaaaaaaa1aaaaaaaaaka
+aTaasaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
+aTaaaaaaaaaaazaaaaaaaaaahaaaaaTTTaaaaaaa
+aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaTTTaaaaaaa
+akaaaaaarTraaaaaaaaabaapaaQaaaTqTaaaaaaE
+aTaaaaaaaaaaaaaaaaoaaLaaaaaaaaTTTaaaaaaa
+aTaaaaaaaaaaaaaaaaaaaaaaMaaaaaTTTaaaaaaa
+aTaaaaaaaaQaaaaaaaaaaaaaaaazaaaaaaaaaaTa
+akaaaaaaaaaaa3aaaaaaaaaaaaaa2aaaaaaaaaTa
+aTaaaeaaaDaaaaaaaaaaaaaaaaaaaaaaaaaamaka
+aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaTa
+aTaaa###+######+######+#######+###aaaaTa
+akaaa#Rccccc#cccccc#cccccc#cccccc#aaaaTa
+aTaaa#cccccc#cccxcc#cccccc#cccccc#aaaaka
+aTaaa#cccccc#cccccc#cccccc#cccccc#aaaaTa
+aTaaa#OccccW#ccccYc#ccccKc#cCcccI#aaaaTa
+akaaa#############################aaaaTa
+aTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaka
+aaaaaaaaaaaaaaaaaaaaaaaaaanaaaayaaaaaaTa
+aaaaaaaaaaaaaaaaaaaBayaaaaaaaaaaaaaaaaaa
+aaTTtTTTtTTTtTTTtTaaaaaTTtTTTtTTTtTTTtTa
+aaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaa

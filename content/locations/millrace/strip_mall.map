@@ -1,0 +1,147 @@
+// Millrace Plaza: seven shop fronts in two rows under flat roofs, with an alley to jump between them.
+// The hardware shop is locked. A shrieker sleeps in the grocery.
+@location location.millrace.strip_mall
+@name millrace.place.strip_mall
+@size 82 38
+@tags landmark shop
+
+@legend
+a tile asset=tile.world.asphalt
+c tile asset=tile.world.concrete
+l tile asset=tile.world.floor_lino
+R room size=15x12 daylight=0.3
+A room size=9x12 daylight=0.3
+B room size=12x12 daylight=0.12
+D room size=10x12 daylight=0.3
+I room size=8x12 daylight=0.3
+T tile asset=tile.world.floor_lino physics=low
+t prop asset=sprite.world.shelf physics=low
+C container kind=shelf loot=loot.common.shop
+K container kind=fridge loot=loot.common.shop
+k prop asset=sprite.world.counter physics=low
+z spawn enemy=enemy.shrieker state=dormant
+h spawn enemy=enemy.husk state=dormant
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+F container kind=crate loot=loot.common.kitchen
+J container kind=shelf loot=loot.common.bedroom
+U container kind=crate loot=loot.common.bedroom
+S door lock=simple
+V container kind=shelf loot=loot.common.hardware
+N container kind=safe loot=loot.millrace.till
+O container kind=crate loot=loot.common.workshop
+i light colour=#ffd9a0 radius_m=6
+W container kind=shelf loot=loot.common.electronics
+Y container kind=crate loot=loot.common.electronics
+M container kind=shelf loot=loot.common.kitchen
+b prop asset=sprite.world.table_kitchen physics=low
+o prop asset=sprite.world.chair angle=30
+x spawn enemy=enemy.sprinter state=dormant
+Q container kind=locker loot=loot.common.office
+X container kind=shelf loot=loot.common.office
+p prop asset=sprite.world.papers
+q prop asset=sprite.world.papers angle=90
+H container kind=crate loot=loot.common.hardware
+G container kind=crate loot=loot.millrace.roof_cache
+P container kind=crate loot=loot.common.night_cache
+j tile asset=tile.world.asphalt physics=low
+r prop asset=sprite.world.car_sedan physics=low angle=90
+s prop asset=sprite.world.car_burnt physics=low angle=90
+n prop asset=sprite.world.car_sedan_cream physics=low angle=90
+m prop asset=sprite.world.car_burnt physics=low
+y prop asset=sprite.world.car_sedan_cream physics=low angle=184
+Z spawn enemy=enemy.crawler state=dormant
+f spawn enemy=enemy.husk state=idle
+e prop asset=sprite.world.lamp_post physics=low angle=270
+? light colour=#ffb366 radius_m=8
+& prop asset=sprite.world.dumpster physics=low angle=90
+* container kind=trash loot=loot.common.trash
+: prop asset=sprite.world.trash_bag
+; tile asset=tile.world.concrete physics=low
+< prop asset=sprite.world.dumpster physics=low
+> prop asset=sprite.world.papers angle=130
+( prop asset=sprite.world.oil_stain
+) prop asset=sprite.world.oil_stain angle=130
+[ prop asset=sprite.world.puddle angle=130
+] prop asset=sprite.world.puddle
+{ prop asset=sprite.world.drain
+^ link to=roof kind=pipe
+
+@level street
+ccccccccccccccccccccccccccccccccccccccccccccccEccccccccccccccccccccccccccccccccccc
+ccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc;<;cccccccccccccccccccc
+cccccccccccccccccccccccccccc*c:ccccccccccccccccccccccccccccccccccccccccccccccccccc
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaa###+################################S###aaaa##################+############aaa
+aaaa#RlllllllClCllKl#AlUllllll#BlVlVllVllll#aaaa#Dlllllllll#AClMlllll#IllllllQ#aaa
+aaaa#Fllllllllllllll#llllhllll#lllllllllllO#aaaa#Ylllllllll#lllllllll#llllllll#aaa
+aaaa#lllllllllllllll#lllllllll#llllllllllll#ajaa#llllllllll#lkTkTklll#llllllll#aaa
+aaaa#ltTtTtllltTtllK#ltlllltll#ltTtllltTtll#a&aa#ltTtlltTtl#lllllllll#llblllll#aaa
+aaaa#llllzllllllllll#lllllllll#lllllhllllll#ajaa#llllllllll#lllllxlll#llllllll#aaa
+aaaa#lllllllllllllll#lllllllll#llllllllllll#aaaa#llllllllll#lllllllll#lqllllll#^aa
+aaa^#ltTtTtllltTtllC#ltlllltll#ltTtllltTtll#aaaa#ltTtllllll#llblllbll#lllllbll#aaa
+aaaa#lllllllllllllll#lllllllll#llllllllllll#aa*a#lllllllhll#llllillll#lllpllll#aaa
+aaaa#lllllllllllllll+lllllllll#llllllllllll#aaaa#llllllllll#lllllllll#llllllll#aaa
+aaaa#lClklllllllhlll#JlllllllJ#lllllillkllN#a:aa#lllllLlllW#llbllloll#Xlllllll#aaa
+aaaa#lllllllllllllLl#lllllllll#llllllllllll#aaaa#llllllllll#lllllllll#llllllll#aaa
+aaaa#lllllllllllllll#lllllllll#llllllllllll#aaaa#llllllllll#lllllllll#llllllll#aaa
+aaaa####=###++##=#=###=##+##=####=##S###=###aaaa##=##+##=####=##+##=####=#+#=##aaa
+aaacccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccca[a
+apaccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaa(aaaaaaaaaa>aaaaaaaaaaaaaaaaaaaaaaa(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaa]aapaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaapaaaaa
+aaaaaaaaajjjaaajjjaaaaaaaaajjjaaaaaaaaaaaaaaaa{aaaajjjaaaaaaaaaaaaaaajjjaaaaaaaaaa
+aaaaaaaaajjjaaajjjaaaaaaaaajjjaaaaapaaaaaaaaaaaaaaajjjaaaaaaaaaaaaaaajjjaaaaaaaaaa
+aaaaaaaaajrjaaajsjaaaaaaaaajnjaaaaaaa)aaaaaaaaaaaaajrjaaaaaaaaaaaaaaajsjaaaaaaaaaa
+aaaaaaaaajjjaaajjjaaaaaaaaajjjaaaaaaaaaaaaaaaZaaaaajjjaaaaaaaaaaaaaaajjjaaaaaaaaaa
+aaaaaaaaajjjaZajjjaaaaaaaaajjjapaaaaaaajjjjjaaaaaaajjjaaaaaaaaaaaaaaajjjaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaa?aaaaaaaaaaaaaajjmjjaaaaaaaaaaaaaaaLjjjjjaaaaaaaaa(aaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaahaaaajjjjjaa[aaaaaaaaaaaaajjyjjaaaaaaaaaaaaaaaaa
+aaaapaaaaaaa{aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaajjjjjaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa>aaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaa>aaaa]aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,________________________________________,,,,_______________________________,,,
+,,,,_......................................_,,,,_............................._,,,
+,,,,_......................................_,,,,_............................._,,,
+,,,,_......................................_,,,,_............................._,,,
+,,,,_.......%%%....................H......._,,,,_.......%%%%.................._,,,
+,,,,_.......%%%............................_,,,,_.......%%%%.................._,,,
+,,,,_...................%%................._,,,,_..............................^,,
+,,,^....................%%................._,,,,_............................._,,,
+,,,,_...................%%................._,,,,_............................._,,,
+,,,,_......................................_,,,,_.....................G......._,,,
+,,,,_.................................P...._,,,,_............................._,,,
+,,,,_......................................_,,,,_............................._,,,
+,,,,_......................................_,,,,_............................._,,,
+,,,,________________________________________,,,,_______________________________,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,63 @@
+// The Silver Mill Diner. Booths in front, a kitchen behind, and a back door that never shut properly.
+@location location.millrace.diner
+@name millrace.place.diner
+@size 34 28
+@tags shop food
+
+@legend
+a tile asset=tile.world.asphalt
+g tile asset=tile.world.grass
+l tile asset=tile.world.floor_lino
+R room size=22x11 daylight=0.4
+C container kind=fridge loot=loot.common.kitchen
+T tile asset=tile.world.floor_lino physics=low
+t prop asset=sprite.world.counter physics=low
+K container kind=shelf loot=loot.common.kitchen
+F container kind=crate loot=loot.common.shop
+k prop asset=sprite.world.table_kitchen physics=low
+b prop asset=sprite.world.chair angle=90
+J container kind=safe loot=loot.millrace.till
+L light colour=#ffd9a0 radius_m=6
+i light colour=#cfe0ff radius_m=6 flicker=0.4
+z spawn enemy=enemy.husk state=dormant
+I tile asset=tile.world.asphalt physics=low
+o prop asset=sprite.world.car_sedan_cream physics=low angle=90
+p prop asset=sprite.world.car_burnt physics=low
+h spawn enemy=enemy.crawler state=dormant
+q prop asset=sprite.world.dumpster physics=low angle=90
+U container kind=trash loot=loot.common.trash
+r prop asset=sprite.world.papers angle=200
+s prop asset=sprite.world.papers
+n prop asset=sprite.world.papers angle=75
+m prop asset=sprite.world.puddle angle=75
+y prop asset=sprite.world.puddle angle=200
+
+@level street
+gggggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggggg
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaa#####################+##aaaaa
+aaaaa#RClCllllKlllKlllFlllll#aaaaa
+amaaa#llllllllllllllllllllll#aaIaa
+aaaaa#lllllltTtTtTtlllllzlll#aaqaa
+aaaaa#llllllllllllllllllllll#aaIaa
+aaraa#####+#############+####aaaaa
+aaaaa#llllllllllllllllllllll#aaUaa
+aaaaa#lllllltTtTtTtllllllllJ#aaaaa
+aaaaa#lllzllllllllllllllllll#aaaaa
+aaaaa=blllblllLlllzbllibllll#aasaa
+aayaa#lklllkllllllllklllklll#aaaaa
+aaaaa#llllllllllllllllllllll#aaaaa
+aaaaa###=##=####+####=###=###anaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaraaaaaaaaaaaaa
+aaaaaaaIIIaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaaaIIIaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaIoIaaaaaaaaaaaaaaIIIIIaaaaa
+aaaaaaaIIIahaaaaaaaaaaaaIIpIIaaaaa
+aaaaaaaIIIaaaaaaaaaaaaaaIIIIIaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaasaaaaaa
+aaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaa

@@ -1,0 +1,83 @@
+// Saint Brendan's. Holdouts keep the hall behind the nave, and Ada Pruitt trades there.
+// Nothing infected is placed here, so it stays a place to breathe.
+@location location.millrace.church
+@name millrace.place.church
+@size 38 36
+@tags landmark holdouts trader
+
+@legend
+g tile asset=tile.world.grass
+c tile asset=tile.world.concrete
+w tile asset=tile.world.floor_wood
+l tile asset=tile.world.floor_lino
+R room size=13x19 daylight=0.4
+A room size=11x10 daylight=0.45
+T tile asset=tile.world.floor_wood physics=low
+t prop asset=sprite.millrace.pew physics=low
+k prop asset=sprite.world.counter physics=low
+L light colour=#ffd9a0 radius_m=6
+C container kind=locker loot=loot.common.bedroom
+K container kind=shelf loot=loot.common.trash
+z spawn npc=npc.millrace.pruitt
+I tile asset=tile.world.floor_lino physics=low
+b prop asset=sprite.world.shelf physics=low
+o prop asset=sprite.world.table_kitchen physics=low
+p prop asset=sprite.world.chair
+q prop asset=sprite.world.chair angle=180
+r prop asset=sprite.world.bed physics=low
+s prop asset=sprite.world.barrel physics=low
+0 marker id=millrace.church.hall
+1 marker id=millrace.church.yard
+M tile asset=tile.world.grass physics=low
+n prop asset=sprite.world.barricade physics=low
+m prop asset=sprite.world.lamp_post physics=low angle=180
+i light colour=#ffb366 radius_m=8
+y prop asset=sprite.millrace.gravestone physics=low
+f prop asset=sprite.world.fence_wood physics=low
+e prop asset=sprite.world.fence_wood physics=low angle=90
+N prop asset=sprite.world.tree_dead physics=low angle=110
+Y prop asset=sprite.world.tree_dead physics=low
+J prop asset=sprite.world.bush physics=veil
+V prop asset=sprite.world.bush physics=veil angle=110
+U prop asset=sprite.world.leaves angle=200
+O prop asset=sprite.world.leaves angle=75
+Q prop asset=sprite.world.leaves
+D prop asset=sprite.world.leaves_small
+
+@level street
+gggggggggggggggggggggggggggggggggggggg
+gggggggggggggggggggggggggggggggggggggg
+gMMfMMMfMMMfMMMfMMMfMMMfMMMfMMMfMMMfMg
+gggggggggggggggggggggggggggggggggggggg
+ggUgggggggggggggggggggggggggggggggJgMg
+gggggg###############gggggggggggggggMg
+ggNgJg#RCwwwwwwwwwww#gggggYgggggggggeg
+gggggg#wwwwwwkwwwwww#gggggggggggggggMg
+gggygg#wwwLwwwwwLwww####=###=####gOgMg
+gggggg=wwwwwwwwwwwww#AbIblllllll#gggMg
+gggggg#wwwwwwwwwwwww#lllllllllLl#gggeg
+gggygg#wtTtwwwwwtTtw#llllllzllll#gggMg
+gggggg#wwwwwwwwwwwww#sllllllllll#gggMg
+gggggg=wtTtwwwwwtTtw#llllkIkIkll#gJgMg
+gggygg#wwwwwwwwwwwww+l0lllllllll#gggeg
+gggggg#wtTtwwwwwtTtw#lllllllllll#gggMg
+gUgggg#wwwwwwwwwwwww#lllllllllll+gggMg
+gggygg=wtTtwwwwwtTtw#lpoqlllllll#gggMg
+gggggg#wwwwwwwwwwwww#llllllllllr#gggeg
+gggggg#wtTtwwwwwtTtw########=####gggMg
+gggygg#wwwwwwwwwwwww#gggggggggggggNgMg
+gggggg=wtTtwwwwwtTtw#gggggggVgggggggMg
+gggggg#wwwwwwwwwwwww=gJgggQgggggggggeg
+gggggg#wwwwwwLwwwwKw#gggggggNgggggggMg
+gggggg#wwwwwwwwwwwww#gQgggggggggigmggg
+ggggUg#######++######ggggggggggggggggg
+ggggggggggggccccgggggggggggggggggUgggg
+ggggggggggggccccgggggggggVgggggggggggg
+gggggnMnMnggcc1cggnMnMnggggggggggggggg
+ggggggggggggccccgggggggggggggggggggggg
+gggccccccccccccccccccccccccccccccccggg
+EcccccccccccDcccccccccccccDccDDccccggg
+gggccccccccccccccccccccccccccccccccggg
+gOggggggggggccccgggggggggggggggggggggg
+ggggggggggggccccggggggUggggggggggggggg
+ggggggggggggccEcgggggggggggggggggggggg

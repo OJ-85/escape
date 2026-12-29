@@ -1,0 +1,117 @@
+// A block of flats that stopped at the first floor. Planks, gaps and a cable make it the roof course of Millrace.
+@location location.millrace.construction
+@name millrace.place.construction
+@size 40 38
+@tags work heights
+
+@legend
+d tile asset=tile.world.dirt
+v tile asset=tile.world.gravel
+c tile asset=tile.world.concrete
+R room size=10x7 daylight=0.45
+A room size=11x7 daylight=0.45
+^ link to=street kind=zipline line=crane
+Z anchor line=crane
+C container kind=crate loot=loot.millrace.roof_cache
+K container kind=crate loot=loot.common.night_cache
+F container kind=crate loot=loot.common.hardware
+J container kind=crate loot=loot.common.garage
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.sprinter state=dormant
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+i light colour=#ffb366 radius_m=8
+T tile asset=tile.world.dirt physics=low
+t prop asset=sprite.world.barricade physics=low
+I tile asset=tile.world.gravel physics=low
+k prop asset=sprite.world.fence_wood physics=low
+b prop asset=sprite.world.car_burnt physics=low
+o prop asset=sprite.world.barrel physics=low
+p prop asset=sprite.world.fence_wood physics=low angle=90
+q prop asset=sprite.world.rubble angle=75
+r prop asset=sprite.world.rubble angle=200
+s prop asset=sprite.world.rubble
+n prop asset=sprite.world.tyre angle=75
+m prop asset=sprite.world.tyre angle=200
+y prop asset=sprite.world.puddle angle=75
+f prop asset=sprite.world.puddle angle=200
+P link to=roof kind=ladder
+
+@level street
+dddddddddddddddddddddddddddddddddddddddd
+dddddddddddddddddddddddddddddddddddddddd
+dddTTkTTTkTTTkTTTkTTTkTTTkTTTkTTTkTddddd
+dddddddddddddddddddddddddddddddddddddddd
+dddddrdddddddddrdddddddddddddddddddddddd
+dddddddddddddddddddddddddddddddddddddTdd
+ddddd##=#####=###ddd####=####=###ddddTdd
+ddddd#Rccccccccc#ddd#Acccccccccc#ddddpdd
+ddddd#cFcccccccc#ddd#cccccccccJc#ddddTdd
+ddddd#ccccccLccc#ddd#cccczcccccc#ddddTdd
+ddddP#cccccccccc+ddd+ccccccccccc=dddzTdd
+ddddd#ccczcccccc#ddd#ccccccczccc#ddddpdd
+ddddd#ccccccccJc#ddd#ccccccccccc#dyddTdd
+ddddd#cccccccccc#ddd#ccccccccccc#ddddTdd
+ddddd#####+######ddd######+######ddddTdd
+ddddddddddddddddddrddddddddddddddddqdpdd
+dddddddddddddddddddddddddddddddddddddTdd
+EddddddddtTtddddddddddddtTtddddddddddTdd
+ddddddddddddddddddqddddddddddddddddddTdd
+ddddd#####+######dddd############ddddpdd
+ddddd#Rccccccccc#dddd#Rccccccccc#ddodTdd
+ddddd#cccccccccF#dddd#cccccccccc#dddoTdd
+ddddd#cccccccccc#dsdd#cccccchccc#ddddTdd
+dyddd=cccccccccc+dddd+cccccccccc=dqddpdd
+ddddd#cccccczccc#dddd#cccciccccc#ddddTdd
+ddddd#cccccccccc#dddd#cFcccccccc#Pdddddd
+ddddd#Jccccccccc#dddd#cccccccccc#ddddddd
+dddfd########=###dddd######+#####ddddddd
+dddddddddddddddddddddddddddddddddddddddd
+dddddddddddddddddddddddddddddddddddddddd
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvIIIIIvvvvvvvvvvvvvvvvnvvvvvvvvvvvv
+vvvvvvIIbIIvvvvvIIkIIvvvvvvvvvvvvvvvZvvv
+vvvvvvIIIIIvvvvvvvvvvvvvvvvvvvmvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvnvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvEvvvvvvvvvvvvvvvvvvv
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,____________,,,_____________,,,,,,,
+,,,,,_.........._,,,_..........._,,,,,,,
+,,,,,_.........._,,,_.........^._,,,,,,,
+,,,,,_....%%%..._,,,_..........._,,,,,,,
+,,,,P..........._,,,_....%%....._,,,,,,,
+,,,,,_.........._,,,_....%%....._,,,,,,,
+,,,,,_.........._,,,_..........._,,,,,,,
+,,,,,_.........._,,,_........C.._,,,,,,,
+,,,,,____________,,,_____________,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,____________,,,,____________,,,,,,,
+,,,,,_.........._,,,,_.........._,,,,,,,
+,,,,,_.........._,,,,_.........._,,,,,,,
+,,,,,_.........._,,,,_..F......._,,,,,,,
+,,,,,_.........._,,,,_.....%%..._,,,,,,,
+,,,,,_..K......._,,,,_.....%%..._,,,,,,,
+,,,,,_.........._,,,,_...........P,,,,,,
+,,,,,_.........._,,,,_.........._,,,,,,,
+,,,,,____________,,,,____________,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

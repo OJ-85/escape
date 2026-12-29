@@ -1,0 +1,99 @@
+// Two rental units, 40 A and 40 B, close enough to jump from roof to roof.
+@location location.millrace.duplex
+@name millrace.place.duplex
+@size 34 28
+@tags home
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+l tile asset=tile.world.floor_lino
+R room size=10x11 daylight=0.35
+C container kind=fridge loot=loot.common.kitchen
+K container kind=shelf loot=loot.common.kitchen
+t prop asset=sprite.world.table_kitchen physics=low
+k prop asset=sprite.world.sofa physics=low
+b prop asset=sprite.world.bed physics=low
+F container kind=locker loot=loot.common.bedroom
+c tile asset=tile.world.concrete
+L light colour=#ffd9a0 radius_m=6
+i light colour=#cfe0ff radius_m=6 flicker=0.4
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.sprinter state=dormant
+J container kind=crate loot=loot.common.bedroom
+U container kind=crate loot=loot.millrace.roof_cache
+V container kind=crate loot=loot.common.hardware
+T tile asset=tile.world.grass physics=low
+o prop asset=sprite.world.car_burnt physics=low angle=90
+x spawn enemy=enemy.crawler state=dormant
+N container kind=trash loot=loot.common.trash
+p prop asset=sprite.world.fence_wood physics=low
+q prop asset=sprite.world.tree_dead physics=low angle=110
+r prop asset=sprite.world.bush physics=veil angle=110
+s prop asset=sprite.world.bush physics=veil
+n prop asset=sprite.world.leaves angle=75
+m prop asset=sprite.world.leaves
+y prop asset=sprite.world.leaves angle=200
+f prop asset=sprite.world.leaves_small angle=200
+e prop asset=sprite.world.leaves_small
+^ link to=roof kind=pipe
+
+@level street
+gggggggggggggggggggggggggggggggggg
+ggggggggggggggggggggggggggggggnggg
+ggggTTpTTTpTTTpTTTpTTTpTTTpTgggggg
+gggggggggggggggggggggggggggggggggg
+gggggggggggggfgsggggggrgqgggeggggg
+gggggggggggggggggggggggggggggggggg
+gggg#####=######ggg#####=######ggg
+gggg#RlKlllllll#ggg#RlKlllllll#ggg
+gggg#Clllllltll#gmg#Clllllltll#ggg
+ggrg#llllllllll#ggg#llllllllll#ggg
+gggg#lllzllllll#ggg#llllhlllll#ggg
+ggg^#llllllllll#ggg#llllllllll#ggg
+gggg#######+####ggg#######+####ggg
+gggg#wwwwwwwwwF#ggg#wwwwwwwwwF#ggg
+gggg#wwkwwwwwww#gNg#wwkwwwwwww#ggg
+gggg#wwwwLwwwww#ggg#wwwwwwzwww#ggg
+ggng#wwwwwwwwbw#ggg#wwwwiwwwbw#ggg
+gggg#wwwwwwwwww#ggg#Jwwwwwwwww#ggg
+gggg##=##+###=##ggg##=##+###=##ggg
+gggggggggccgggggggggggggccgggggggg
+ggggnggggccgggggggggggggccgggggggg
+gggggggggccgggggggggggggccggrgggfg
+gggggggggccgggggTTTgggggccgggggggg
+gggggggggccgggggTTTgggggccgggggqgg
+ggggggyggccgggxgToTgggggccgggggggg
+gggggggggccgggggTTTgggfgccgggggggg
+gggggggggccggmggTTTgggggccgggggggg
+gggggggggEcgggggggggggggEcgggggggg
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,____________,,,____________,,,
+,,,,_.........._,,,_.........._,,,
+,,,,_.........._,,,_.......U.._,,,
+,,,,_.........._,,,_.........._,,,
+,,,,_.........._,,,_.........._,,,
+,,,^..........._,,,_.........._,,,
+,,,,_.........._,,,_.........._,,,
+,,,,_.........._,,,_.........._,,,
+,,,,_.........._,,,_.........._,,,
+,,,,_..V......._,,,_.........._,,,
+,,,,_.........._,,,_.........._,,,
+,,,,_.........._,,,_.........._,,,
+,,,,____________,,,____________,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

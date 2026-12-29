@@ -1,0 +1,30 @@
+[{
+  "id": "dialogue.millrace.pruitt", "npc": "npc.millrace.pruitt",
+  "start": [{"when": [{"if": "flag", "flag": "millrace.pruitt.met"}], "to": "hub"}, {"to": "first"}],
+  "nodes": [
+    {"id": "first", "effects": [{"do": "set_flag", "flag": "millrace.pruitt.met"}],
+     "lines": [
+       {"text_key": "millrace.pruitt.look", "narration": true},
+       {"text_key": "millrace.pruitt.hello"},
+       {"text_key": "millrace.pruitt.terms"}
+     ],
+     "next": [{"to": "hub"}]},
+    {"id": "hub", "topics": true,
+     "lines": [
+       {"text_key": "millrace.pruitt.infected", "when": [{"if": "can_trade", "trader": "trader.millrace.pruitt", "not": true}]},
+       {"text_key": "millrace.pruitt.hub", "when": [{"if": "can_trade", "trader": "trader.millrace.pruitt"}]}
+     ],
+     "choices": [
+       {"text_key": "millrace.pruitt.show", "to": "end",
+        "when": [{"if": "can_trade", "trader": "trader.millrace.pruitt"}],
+        "effects": [{"do": "trade", "trader": "trader.millrace.pruitt"}]},
+       {"text_key": "millrace.pruitt.ask_dark", "to": "dark"},
+       {"text_key": "millrace.pruitt.ask_home", "to": "home"},
+       {"text_key": "millrace.pruitt.bye", "to": "end"}
+     ]},
+    {"id": "dark", "lines": [{"text_key": "millrace.pruitt.dark_1"}, {"text_key": "millrace.pruitt.dark_2"}],
+     "next": [{"to": "hub"}]},
+    {"id": "home", "lines": [{"text_key": "millrace.pruitt.home_1"}, {"text_key": "millrace.pruitt.home_2"}],
+     "next": [{"to": "hub"}]}
+  ]
+}]

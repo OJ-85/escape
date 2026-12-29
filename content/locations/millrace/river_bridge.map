@@ -1,0 +1,96 @@
+// The Mill Race bridge to Brennock, blocked by a wreck and an old toll post. The river took the road beside it.
+// The crossing stays shut until the story opens it.
+@location location.millrace.river_bridge
+@name millrace.place.river_bridge
+@size 40 42
+@tags landmark crossing
+
+@legend
+g tile asset=tile.world.grass
+a tile asset=tile.world.asphalt
+c tile asset=tile.world.concrete
+T tile asset=tile.millrace.water physics=gap
+d tile asset=tile.world.dirt
+I tile asset=tile.world.concrete physics=low
+t prop asset=sprite.world.barrier physics=low
+k prop asset=sprite.world.traffic_cone
+X crossing id=crossing.millrace_brennock
+b prop asset=sprite.world.road_line
+l tile asset=tile.world.floor_lino
+R room size=6x6 daylight=0.3
+C container kind=locker loot=loot.common.police
+K container kind=shelf loot=loot.common.office
+o prop asset=sprite.world.table_kitchen physics=low
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+z spawn enemy=enemy.husk state=dormant
+M tile asset=tile.world.asphalt physics=low
+p prop asset=sprite.world.car_burnt physics=low
+q prop asset=sprite.world.car_sedan physics=low angle=190
+r prop asset=sprite.world.car_sedan_cream physics=low angle=6
+s prop asset=sprite.world.barrier physics=low angle=90
+h spawn enemy=enemy.crawler state=dormant
+x spawn enemy=enemy.husk state=idle
+Z spawn enemy=enemy.sprinter state=dormant
+n prop asset=sprite.world.lamp_post physics=low angle=90
+i light colour=#ffb366 radius_m=8
+m prop asset=sprite.world.lamp_post physics=low angle=270
+j light colour=#ff5a46 radius_m=5
+F container kind=crate loot=loot.common.police
+0 marker id=millrace.bridge.gate
+N tile asset=tile.millrace.hedge physics=veil
+y prop asset=sprite.world.tree_dead physics=low
+f prop asset=sprite.world.tree_dead physics=low angle=110
+e prop asset=sprite.world.bush physics=veil
+Y prop asset=sprite.world.bush physics=veil angle=110
+J prop asset=sprite.world.leaves
+V prop asset=sprite.world.leaves angle=75
+U prop asset=sprite.world.leaves angle=200
+O prop asset=sprite.world.skid angle=200
+Q prop asset=sprite.world.skid angle=75
+D prop asset=sprite.world.papers angle=200
+B prop asset=sprite.world.papers angle=75
+A prop asset=sprite.world.papers
+
+@level street
+gggEggggggggggcccccccccccccccccccccccccc
+ggUggVggggggggccctItcccckcctItItcccckccc
+ggggggggggggggcccccccccccccccccccccccccc
+ggggggggggggddIIIIIIIIIIIIIIIIIIIIIIIIII
+gggNNNNNggegddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggNNNNNggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggggggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggfggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggggggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggggggggeggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggggggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggVgggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggggVggfgggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggeggggggYgddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggggggggggggIIIIIIIIIIIIIIIIIIIIIIIIIIII
+ccccccccccccccccnccccccccccccccccccccccc
+aaaaaaaaaMaaaaaaaaaaaaaaZaaaaaaaaaaFaaaa
+aaaaaQaaasaaaaaaiMMMMMaaaaaMMMMMaaMaaaaa
+aaBaaaaaaMaOaaaaaMMpMMaaaaaMMrMMaasaaaaa
+aaaaaaaaaaaaaaaaaMMMMMahaaaMMMMMakMaaaaa
+EaAaaaaaaaaaaxaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaabaaabaaabaaabaaabaaabaaabaaabkaaaXaa
+aDaaaaaaaaaaaaaaaaaaaaaaMMMMMaazaaaaaaaa
+aaaaaaaaaMaaaaaaaaaaaaaaMMqMMaaaaaMa0aaa
+aaaaaaaaasaaaaaaMtMaaazaMMMMMajaaasaaaaa
+aaaaaaaaaMaaaaaaaaaaaaaaaaaaaaaaaaMaaaaa
+ccccccccccccccccccccccccccccccmccccccccc
+ggggggggggggIIIIIIIIIIIIIIIIIIIIIIIIIIII
+gggg###+##=#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggg#Rlllll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggg#llllll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggeg#llllLl#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggg=llolll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggg#llllll#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggJg#CllzlK#ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggg########ddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggggggggggggddTTTTTTTTTTTTTTTTTTTTTTTTTT
+ggggggYggNNgddTTTTTTTTTTTTTTTTTTTTTTTTTT
+gggggggggNNgddIIIIIIIIIIIIIIIIIIIIIIIIII
+ggyggggggNNgggcccccccccccccccccccccccccc
+ggggggggggggggccctItcccckcctItItcccckccc
+gggEggggggggggcccccccccccccccccccccccccc

@@ -1,0 +1,68 @@
+// Community gardens. Tall rows cut every line of sight, and two sheds are worth the walk.
+@location location.millrace.allotments
+@name millrace.place.allotments
+@size 38 36
+@tags open garden
+
+@legend
+g tile asset=tile.world.grass
+d tile asset=tile.world.dirt
+T tile asset=tile.millrace.hedge physics=veil
+w tile asset=tile.world.floor_wood
+R room size=5x4 daylight=0.3
+C container kind=crate loot=loot.common.hardware
+K container kind=shelf loot=loot.common.hardware
+F container kind=crate loot=loot.common.hunting
+J container kind=shelf loot=loot.common.workshop
+z spawn enemy=enemy.husk state=dormant
+h spawn enemy=enemy.sprinter state=dormant
+x spawn enemy=enemy.crawler state=dormant
+Z spawn enemy=enemy.husk state=idle
+t prop asset=sprite.world.barrel_blue physics=low
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+U container kind=crate loot=loot.common.night_growth
+I tile asset=tile.world.grass physics=low
+k prop asset=sprite.world.fence_wood physics=low
+b prop asset=sprite.world.tree_dead physics=low angle=110
+o prop asset=sprite.world.bush physics=veil angle=110
+p prop asset=sprite.world.leaves angle=200
+q prop asset=sprite.world.leaves angle=75
+r prop asset=sprite.world.leaves
+
+@level street
+ggggggggggggggggggEdgggggggggggggggggg
+ggggggggggggggggggddgggggggggggggggggg
+gIIkIIIkIIIkIIIkIgddgIIkIIIkIIIkIIIkIg
+ggggggggggggggggggddgggggggggggggggggg
+ggggggggggggggggggddgggggggggggggggggg
+ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
+ggggddddxdddddddggddggddZdddddddddgggg
+ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
+ggggggggggggggggggddgggggggggggggggggg
+ggggggggpgggogggggddgggggogggggggggggg
+ggggggggggggggggggddgggggggggggggggggg
+ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
+ggggddddddddddddggddggddddzdddddddgggg
+ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
+ggqgggggggggggggggddgggggggggggggggggg
+gggggggggggggqggggddLggggggggggggggggg
+gggg###=###gggggggddgggggg#######ggggg
+gggg#RwwwK#gggggtgddgggggg#RwwwF#ggggg
+gggg#wwwww#gggggggddgtgggg#wwhww#ggggg
+gggg#wwwzw+gggggggddgggggg+wwwww#ggggg
+gggg#Cwwww#gggggggddgggggg#wwwwJ#ggggg
+gpgg#######gbgggggddgggggg###=###ggggg
+ggggggggggggggggggddgggggggggggggggggg
+ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
+ggggdddddxddddddggddggddddddddddddggqg
+ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
+ggggggggggggggggggddgggggggggggggggggg
+grggggggggggggqgggddggggggggggggbggpgg
+ggggggggggggggggggddgggggggggggggggggg
+ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgggg
+ggggdddddddddzddggddggddddddddzdddgggg
+ggggTTTTTTTTTTTTggddggTTTTTTTTTTTTgogg
+ggggggggggggggggggddgggggggggggggggggg
+gIIkIIIkIIIkIIIkIgddgIIkIIIkIIIkIggUgg
+ggggggggggggggggggddgggggggggggggggggg
+ggggggggggggggggggEdgggggggggggggggggg

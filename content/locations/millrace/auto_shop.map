@@ -1,0 +1,74 @@
+// Pike Auto: two service bays, an office and a yard of wrecks where things hide under the cars.
+@location location.millrace.auto_shop
+@name millrace.place.auto_shop
+@size 38 32
+@tags shop garage
+
+@legend
+v tile asset=tile.world.gravel
+c tile asset=tile.world.concrete
+l tile asset=tile.world.floor_lino
+R room size=22x11 daylight=0.3
+T tile asset=tile.world.concrete physics=low
+t prop asset=sprite.world.car_sedan physics=low angle=90
+k prop asset=sprite.world.car_burnt physics=low angle=90
+b prop asset=sprite.world.workbench physics=low
+W workbench tier=1
+C container kind=shelf loot=loot.common.garage
+K container kind=crate loot=loot.common.workshop
+F container kind=crate loot=loot.common.garage
+o prop asset=sprite.world.tyre
+L light colour=#cfe0ff radius_m=6 flicker=0.4
+z spawn enemy=enemy.husk state=dormant
+J container kind=shelf loot=loot.common.office
+U container kind=locker loot=loot.common.office
+p prop asset=sprite.world.table_kitchen physics=low
+i light colour=#ffd9a0 radius_m=6
+I tile asset=tile.world.gravel physics=low
+q prop asset=sprite.world.car_burnt physics=low
+r prop asset=sprite.world.car_sedan_cream physics=low angle=90
+h spawn enemy=enemy.crawler state=dormant
+V container kind=crate loot=loot.common.car
+s prop asset=sprite.world.fence_wood physics=low
+n prop asset=sprite.world.barrel physics=low
+m prop asset=sprite.world.barrel_blue physics=low
+y prop asset=sprite.world.oil_stain angle=75
+f prop asset=sprite.world.oil_stain
+e prop asset=sprite.world.tyre angle=75
+M prop asset=sprite.world.tyre angle=200
+N prop asset=sprite.world.rubble angle=75
+Y prop asset=sprite.world.rubble angle=200
+
+@level street
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vIIsIIIsIIIsIIIsIIIsIIIsIIIsIIIsIIIsIv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvv########=###############vnvvvvvyv
+vyvvv#RbTbcccWcccccCc#lJllll#vvmvvvvvv
+vvvvv#ccccccccccccccc#lllllU#vvvvvvvvv
+vvvvv#ccccccccccccccc#llilll#vvvIIIvvv
+vvvvv#cccTTTcccTTTccc#llllll#vvvIIIvvv
+vvvvv=cccTTTcccTTTccK#lllpll=vvvIkIvvv
+vvvYv#cccTtTcccTkTccc#llllll#vvvIIIvvv
+vvvvv#cccTTTcccTTTccc+llllll#vvvIIIvvv
+vvvvv#cccTTTcLcTTTccc#lllzll#vvvvvvvvv
+vvYvv#Fcccccccccccczc#llllll#vveovvvvv
+vvvvv#ccccccocccccccc#llllll#vvvvvvvvE
+vvvvv#coccccccccccccc#llllll#vvvvvvvvv
+vvvvv####++#####++#######+###vvvvvvvvv
+vovvvvvvvvvvvvvvvvvvvvvvvvvvvvvvIIIvvv
+vvvvvvvvvvvvvvvvvvvvvvyvvvvvvvvvIIIvvv
+vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvhvItIvvv
+vvvvVvvvvvvvvvvvvvvvvvvvvvvvvvvvIIIvvv
+vvvvvvvvvvvvvvvvvvyvvvvIIIvvvvvvIIIvvv
+vvvvvvIIIvvvvvvvvvvvvvvIIIvvvvvvvvvvvv
+vvvvvvIIIvvvvvvvvvvvvhvIrIvvvvvvvvvvvv
+vvvvvvIkIvhvIIIIIvvYvvvIIIvvvvvvvvvvvv
+vvvvvvIIIvvvIIqIIvvvvvvIIIvvvvvvvvvVvv
+vvvvvvIIIvvvIIIIIvvvvvvvvvvvvvvvvvvvvv
+vvvvyvvvvvvvvvvvvvvvvvvvvvvvzvvvvvvvvv
+vvvvvvvvMvvvfvvvvvvvvvvvvvvvvvvvvvvvvv
+vvvvvvNvvvvvvvvvvvvevvvvvvvvvvvvvvvvvv
+vvvvvvvvvvvvvvvvvvEvvvvvvvvvvvvvvvvvvv

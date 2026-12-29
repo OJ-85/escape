@@ -4,12 +4,14 @@ extends GutTest
 const FOLDER: String = "user://test_first_playable"
 const SLOT: StringName = &"slot_1"
 const RUN_SEED: int = 5
+const SCENE: String = "res://game/world/first_playable/first_playable.tscn"
 const FIT_HEALTH: float = 80.0
 
 var _flow: FlowService = null
 var _saves: SaveFiles = null
 var _test_scene: Node = null
 var _usual_folder: String = ""
+var _usual_play: Array = []
 var _bot: Bot = null
 
 
@@ -19,6 +21,11 @@ func before_each() -> void:
 	_usual_folder = _saves.folder
 	_saves.folder = FOLDER
 	_empty_folder()
+	# New runs start in Millrace, so ask for this map.
+	var entry: ExtensionEntry = Extensions.pick(&"scenes", &"play")
+	_usual_play = [entry.resource_path, entry.params]
+	entry.resource_path = SCENE
+	entry.params = {}
 	_test_scene = get_tree().current_scene
 	# The flow frees the current scene, which must not be the test runner.
 	get_tree().current_scene = null
@@ -37,6 +44,9 @@ func after_each() -> void:
 		opened.free()
 	get_tree().current_scene = _test_scene
 	GameFlow.force(GameFlow.State.BOOT)
+	var entry: ExtensionEntry = Extensions.pick(&"scenes", &"play")
+	entry.resource_path = _usual_play[0]
+	entry.params = _usual_play[1]
 	_empty_folder()
 	_saves.reset()
 	_saves.folder = _usual_folder
