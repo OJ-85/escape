@@ -54,6 +54,8 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	add_child(sources)
+	# Creates the service, so that the mode is saved with the run.
+	RunMode.current()
 	Events.progress.experience_gained.connect(_on_experience_gained)
 	Services.save.register_section(SECTION, save_state, load_state)
 

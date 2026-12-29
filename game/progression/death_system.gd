@@ -1,0 +1,255 @@
+class_name DeathSystem
+extends Node
+## What death costs, and the way back: the player wakes at the next dawn where they last slept,
+## and the backpack stays where they fell until they die again. A world system, saved as the
+## section `death`.
+
+const GROUP: StringName = &"death_system"
+const SECTION: StringName = &"death"
+const NOWHERE: Vector2 = Vector2.INF
+const STAMP: StringName = &"loot"
+
+## Where the player wakes: beside the bed slept in last, or where the run began.
+var wake_at: Vector2 = NOWHERE
+var wake_level: Layers.Level = Layers.Level.STREET
+## Empty on maps outside the regions.
+var wake_region: StringName = &""
+
+## The backpack left behind, or empty.
+var _pack_id: StringName = &""
+var _pack_at: Vector2 = NOWHERE
+var _pack_region: StringName = &""
+## Where the player last stood on firm ground, because nobody can fetch a backpack from a gap.
+var _footing: Vector2 = NOWHERE
+var _footing_level: Layers.Level = Layers.Level.STREET
+var _until_footing: float = 0.0
+
+
+static func current(tree: SceneTree) -> DeathSystem:
+	return tree.get_first_node_in_group(GROUP) as DeathSystem
+
+
+func _enter_tree() -> void:
+	add_to_group(GROUP)
+
+
+func _ready() -> void:
+	Events.player.spawned.connect(_on_spawned)
+	Events.player.died.connect(_on_died)
+	Events.hideout.slept.connect(_on_slept)
+	Services.save.register_section(SECTION, save_state, load_state)
+
+
+func _physics_process(delta: float) -> void:
+	_until_footing -= delta
+	if _until_footing <= 0.0 and _player() != null and not is_player_dead():
+		_until_footing = _number("footing_seconds")
+		_note_footing()
+
+
+func is_player_dead() -> bool:
+	return _player() != null and HealthComponent.of(_player()).is_dead()
+
+
+## Brings the dead player back. Time moves on to the next dawn, with everything it brings.
+func wake() -> void:
+	if not is_player_dead():
+		return
+	if GameFlow.state == GameFlow.State.PAUSED:
+		GameFlow.change_to(GameFlow.State.PLAYING)
+	_leave_backpack()
+	GameClock.advance_to_hour(Content.tuning(&"clock").number("phase_start.dawn"))
+	var player: PlayerController = _player()
+	var is_elsewhere: bool = wake_region != RegionService.current().region_id
+	if not is_elsewhere:
+		var streamer: WorldStreamer = WorldStreamer.current(get_tree())
+		if streamer != null:
+			streamer.load_now(wake_at)
+	player.place(wake_at, wake_level)
+	_footing = NOWHERE
+	_until_footing = 0.0
+	_clear_infected()
+	CombatBody.of(player).restore()
+	var health: HealthComponent = HealthComponent.of(player)
+	health.revive(health.max_health * _number("health_share"))
+	var stamina: MeterComponent = MeterComponent.of(player, MeterComponent.STAMINA)
+	stamina.value = stamina.maximum
+	Events.player.respawned.emit(player)
+	if is_elsewhere:
+		await _open_region_of_bed()
+
+
+## Called by the backpack when nothing is left in it.
+func forget_backpack() -> void:
+	_erase_note()
+	_pack_id = &""
+
+
+func save_state() -> Dictionary:
+	return {
+		"wake_at": _pair(wake_at),
+		"wake_level": wake_level,
+		"wake_region": String(wake_region),
+		"pack": String(_pack_id),
+		"pack_at": _pair(_pack_at),
+		"pack_region": String(_pack_region),
+	}
+
+
+func load_state(state: Dictionary) -> void:
+	wake_at = _point(state["wake_at"] as Array)
+	wake_level = int(state["wake_level"] as float) as Layers.Level
+	wake_region = StringName(state["wake_region"] as String)
+	_pack_id = StringName(state["pack"] as String)
+	_pack_at = _point(state["pack_at"] as Array)
+	_pack_region = StringName(state["pack_region"] as String)
+
+
+# --- Where to wake
+
+
+## Only the first time in a run. Later the last bed counts.
+func _on_spawned(_who: Node2D) -> void:
+	if wake_at == NOWHERE:
+		_note_bed()
+
+
+func _on_slept(_hideout_id: StringName, _hours: float) -> void:
+	_note_bed()
+
+
+func _note_bed() -> void:
+	wake_at = _player().global_position
+	wake_level = LevelBody.level_of(_player())
+	wake_region = RegionService.current().region_id
+
+
+## Saves the player beside the bed and opens the run again, as travelling does.
+func _open_region_of_bed() -> void:
+	var flow: FlowService = Services.other(&"flow") as FlowService
+	RegionService.current().region_id = wake_region
+	RegionService.current().arriving_by = &""
+	if flow.autosave.save_now():
+		await flow.load_save(SaveFiles.autosave_of(flow.current_slot))
+
+
+# --- The end
+
+
+## At once and not with the death screen, so that closing the game does not save a life.
+func _on_died(_info: DamageInfo) -> void:
+	var flow: FlowService = Services.other(&"flow") as FlowService
+	if RunMode.current().is_one_life() and flow.autosave.is_running():
+		(Services.save as SaveFiles).delete_run(flow.current_slot)
+
+
+## Those the night sent are gone by morning, and the others have lost the trail.
+func _clear_infected() -> void:
+	var reach: float = Units.m(_number("clear_m"))
+	var director: NightDirector = NightDirector.current(get_tree())
+	var sent: Array[Infected] = []
+	if director != null:
+		sent = director.living()
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		var infected: Infected = node as Infected
+		if infected == null or infected.perception == null:
+			continue
+		if infected in sent and infected.global_position.distance_to(wake_at) <= reach:
+			Services.save.mark_destroyed(infected.save_id())
+			infected.queue_free()
+			continue
+		infected.perception.forget()
+		if infected.state in [Infected.State.CHASE, Infected.State.ATTACK]:
+			infected.set_state(Infected.State.IDLE)
+
+
+# --- The backpack
+
+
+## Things needed for the story are never left behind, because a second death would lose them.
+func _leave_backpack() -> void:
+	_remove_old_backpack()
+	var backpack: ItemGrid = InventoryComponent.of(_player()).backpack
+	var stacks: Array[ItemStack] = []
+	for index: int in backpack.size():
+		if backpack.at(index) != null and ItemDef.of(backpack.at(index)).can_drop():
+			stacks.append(backpack.take(index))
+	if stacks.is_empty():
+		return
+	if _footing == NOWHERE:
+		_note_footing()
+	var pack: LostBackpack = LostBackpack.spawn(
+		WorldRoot.current(get_tree()), stacks, _footing, _footing_level
+	)
+	_pack_id = pack.save_id()
+	_pack_at = _footing
+	_pack_region = RegionService.current().region_id
+	_write_note()
+
+
+## It may lie in a part of the world that is not loaded.
+func _remove_old_backpack() -> void:
+	if _pack_id == &"":
+		return
+	Services.save.mark_destroyed(_pack_id)
+	for node: Node in get_tree().get_nodes_in_group(LostBackpack.GROUP):
+		node.queue_free()
+	forget_backpack()
+
+
+func _note_footing() -> void:
+	var traversal: TraversalComponent = TraversalComponent.of(_player())
+	if traversal != null and traversal.is_moving():
+		return
+	_footing = _player().global_position
+	_footing_level = LevelBody.level_of(_player())
+
+
+func _write_note() -> void:
+	var def: RegionDef = _region_of_pack()
+	if def != null:
+		var text: String = Localization.text(&"progression.backpack.note")
+		WorldMapService.current().record_of(def).add_note(_cell_of_pack(def), STAMP, text)
+
+
+func _erase_note() -> void:
+	var def: RegionDef = _region_of_pack()
+	if def == null:
+		return
+	var record: WorldMapRecord = WorldMapService.current().record_of(def)
+	var text: String = Localization.text(&"progression.backpack.note")
+	for index: int in range(record.notes.size() - 1, -1, -1):
+		var is_near: bool = _cell_of_pack(def).distance_to(record.notes[index]["cell"]) < 1.0
+		if is_near and record.notes[index]["text"] == text:
+			record.remove_note(index)
+
+
+func _region_of_pack() -> RegionDef:
+	return RegionDef.find(_pack_region) if _pack_id != &"" and _pack_region != &"" else null
+
+
+func _cell_of_pack(def: RegionDef) -> Vector2:
+	return (_pack_at - def.corner()) / Units.PER_METRE
+
+
+# --- Helpers
+
+
+func _player() -> PlayerController:
+	return get_tree().get_first_node_in_group(Groups.PLAYER) as PlayerController
+
+
+func _number(key: String) -> float:
+	return ProgressionSystem.tuning().number("death." + key)
+
+
+## An empty list stands for nowhere.
+static func _pair(point: Vector2) -> Array[float]:
+	var pair: Array[float] = []
+	if point.is_finite():
+		pair = [point.x, point.y]
+	return pair
+
+
+static func _point(pair: Array) -> Vector2:
+	return Vector2(pair[0] as float, pair[1] as float) if pair.size() == 2 else NOWHERE

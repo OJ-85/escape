@@ -7,7 +7,7 @@ var _system: ProgressionSystem:
 
 
 func before_each() -> void:
-	await open_sandbox("progression")
+	await open_sandbox("progression/progression")
 
 
 func after_each() -> void:

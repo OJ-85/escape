@@ -11,5 +11,38 @@
       "craft": 8,
       "blueprint": 30
     }
+  },
+  "death": {
+    "health_share": 0.6,
+    "footing_seconds": 0.25,
+    "clear_m": 20,
+    "fade_seconds": 1.6
+  },
+  "modes": {
+    "story": {
+      "damage_taken": 0.6,
+      "tuning": {
+        "loot.abundance": 1.25,
+        "director.budget.first_night": 0.7,
+        "director.budget.per_day": 0.7
+      }
+    },
+    "standard": {
+      "damage_taken": 1.0,
+      "tuning": {}
+    },
+    "harsh": {
+      "damage_taken": 1.35,
+      "tuning": {
+        "loot.abundance": 0.75,
+        "director.budget.first_night": 1.25,
+        "director.budget.per_day": 1.25
+      }
+    },
+    "one_life": {
+      "damage_taken": 1.0,
+      "one_life": true,
+      "tuning": {}
+    }
   }
 }
