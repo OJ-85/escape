@@ -1,23 +1,92 @@
 {
-  "id": "route.signal", "name_key": "act1.signal.name", "plan_key": "act1.signal.plan", "order": 30,
-  "known_when": [{"if": "flag", "flag": "act1.signal_lead"}], "finale": "quest.signal.finale",
+  "id": "route.signal",
+  "name_key": "signal.name",
+  "plan_key": "signal.plan",
+  "order": 30,
+  "known_when": [
+    {
+      "if": "flag",
+      "flag": "act1.signal_lead"
+    }
+  ],
+  "finale": "quest.signal.finale",
   "ending": "ending.signal",
   "requirements": [
     {
-      "id": "mast", "kind": "knowledge", "text_key": "act1.signal.mast",
-      "hint_key": "act1.signal.mast_hint", "when": [{"if": "region", "region": "region.brennock"}]
+      "id": "orders",
+      "kind": "gear",
+      "text_key": "signal.need.orders",
+      "hint_key": "signal.need.orders_hint",
+      "item": "item.evidence_orders",
+      "count": 1
     },
     {
-      "id": "wren", "kind": "ally", "text_key": "act1.signal.wren",
-      "hint_key": "act1.signal.wren_hint", "when": [{"if": "flag", "flag": "act1.wren_trust"}]
+      "id": "ledger",
+      "kind": "gear",
+      "text_key": "signal.need.ledger",
+      "hint_key": "signal.need.ledger_hint",
+      "item": "item.evidence_ledger",
+      "count": 1
     },
     {
-      "id": "parts", "kind": "gear", "text_key": "act1.signal.parts",
-      "hint_key": "act1.signal.parts_hint", "item": "item.electronics", "count": 6
+      "id": "tape",
+      "kind": "gear",
+      "text_key": "signal.need.tape",
+      "hint_key": "signal.need.tape_hint",
+      "item": "item.evidence_tape",
+      "count": 1
     },
     {
-      "id": "fuel", "kind": "gear", "text_key": "act1.signal.fuel",
-      "hint_key": "act1.signal.fuel_hint", "item": "item.fuel", "count": 3
+      "id": "transmitter",
+      "kind": "gear",
+      "text_key": "signal.need.transmitter",
+      "hint_key": "signal.need.transmitter_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "signal.repaired"
+        }
+      ]
+    },
+    {
+      "id": "power",
+      "kind": "gear",
+      "text_key": "signal.need.power",
+      "hint_key": "signal.need.power_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "signal.power"
+        }
+      ]
+    },
+    {
+      "id": "feed",
+      "kind": "gear",
+      "text_key": "signal.need.feed",
+      "hint_key": "signal.need.feed_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "signal.feed"
+        }
+      ]
+    },
+    {
+      "id": "wren",
+      "kind": "ally",
+      "text_key": "signal.need.wren",
+      "hint_key": "signal.need.wren_hint",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "act1.wren_trust"
+        },
+        {
+          "if": "flag",
+          "flag": "signal.wren"
+        }
+      ]
     }
   ]
 }

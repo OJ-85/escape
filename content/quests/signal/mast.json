@@ -1,0 +1,197 @@
+[
+  {
+    "id": "quest.signal.mast",
+    "title_key": "signal.mast.title",
+    "summary_key": "signal.mast.summary",
+    "auto_start": true,
+    "requires": [
+      {
+        "if": "route",
+        "route": "route.signal",
+        "state": "chosen"
+      }
+    ],
+    "on_complete": [
+      {
+        "do": "experience",
+        "tree": "wits",
+        "amount": 100
+      }
+    ],
+    "stages": [
+      {
+        "id": "look",
+        "on_done": [
+          {
+            "do": "talk",
+            "dialogue": "dialogue.signal.look"
+          }
+        ],
+        "objectives": [
+          {
+            "id": "look",
+            "type": "interact",
+            "text_key": "signal.mast.look",
+            "place": "brennock.mast.transmitter"
+          }
+        ]
+      },
+      {
+        "id": "valve",
+        "objectives": [
+          {
+            "id": "xray",
+            "type": "interact",
+            "text_key": "signal.mast.xray",
+            "place": "brennock.hospital.xray",
+            "on_done": [
+              {
+                "do": "give_item",
+                "item": "item.signal_valve",
+                "count": 1
+              }
+            ]
+          },
+          {
+            "id": "parts",
+            "type": "collect",
+            "text_key": "signal.mast.parts",
+            "item": "item.electronics",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "fit",
+        "on_done": [
+          {
+            "do": "take_item",
+            "item": "item.signal_valve",
+            "count": 1
+          },
+          {
+            "do": "take_item",
+            "item": "item.electronics",
+            "count": 4
+          },
+          {
+            "do": "set_flag",
+            "flag": "signal.repaired"
+          },
+          {
+            "do": "experience",
+            "tree": "wits",
+            "amount": 60
+          }
+        ],
+        "objectives": [
+          {
+            "id": "fit",
+            "type": "interact",
+            "text_key": "signal.mast.fit",
+            "place": "brennock.mast.transmitter"
+          }
+        ]
+      },
+      {
+        "id": "fuel",
+        "objectives": [
+          {
+            "id": "fuel",
+            "type": "collect",
+            "text_key": "signal.mast.fuel",
+            "item": "item.fuel",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "power",
+        "on_done": [
+          {
+            "do": "take_item",
+            "item": "item.fuel",
+            "count": 2
+          },
+          {
+            "do": "set_flag",
+            "flag": "signal.power"
+          },
+          {
+            "do": "toast",
+            "text_key": "signal.toast.home"
+          }
+        ],
+        "objectives": [
+          {
+            "id": "power",
+            "type": "interact",
+            "text_key": "signal.mast.power",
+            "place": "brennock.mast.generator"
+          }
+        ]
+      },
+      {
+        "id": "feed",
+        "on_done": [
+          {
+            "do": "set_flag",
+            "flag": "signal.feed"
+          },
+          {
+            "do": "experience",
+            "tree": "agility",
+            "amount": 60
+          },
+          {
+            "do": "radio",
+            "dialogue": "dialogue.signal.carrier"
+          }
+        ],
+        "objectives": [
+          {
+            "id": "feed",
+            "type": "interact",
+            "text_key": "signal.mast.feed",
+            "place": "brennock.mast.top"
+          }
+        ]
+      },
+      {
+        "id": "wren",
+        "objectives": [
+          {
+            "id": "wren",
+            "type": "talk",
+            "text_key": "signal.mast.wren",
+            "npc": "npc.act1.wren"
+          },
+          {
+            "id": "osei",
+            "type": "meet",
+            "text_key": "signal.mast.osei",
+            "optional": true,
+            "when": [
+              {
+                "if": "flag",
+                "flag": "signal.osei"
+              }
+            ]
+          },
+          {
+            "id": "tran",
+            "type": "meet",
+            "text_key": "signal.mast.tran",
+            "optional": true,
+            "when": [
+              {
+                "if": "flag",
+                "flag": "signal.tran"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {"id": "sfx.signal.hum", "volume_db": -12, "pitch_spread": 0, "reach_m": 14},
+  {"id": "sfx.signal.on_air", "bus": "ui", "volume_db": -4, "pitch_spread": 0},
+  {"id": "sfx.signal.reel", "bus": "ui", "volume_db": -8},
+  {"id": "sfx.signal.reel_out", "bus": "ui", "volume_db": -8},
+  {"id": "sfx.signal.trip", "bus": "ui", "volume_db": -4},
+  {"id": "sfx.signal.breaker", "volume_db": -4, "reach_m": 20},
+  {
+    "id": "sfx.signal.struck", "variants": ["sfx.signal.struck_1", "sfx.signal.struck_2", "sfx.signal.struck_3"],
+    "volume_db": -4, "pitch_spread": 0.08, "reach_m": 40, "ripple_m": 30
+  }
+]
