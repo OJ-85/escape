@@ -4,7 +4,7 @@ extends RefCounted
 
 
 ## Drops everything on death. What was in the hand is left out if it has fallen before.
-static func leave(human: Human, with_held: bool) -> void:
+static func leave(human: HumanUnit, with_held: bool) -> void:
 	for drop: Dictionary in human.traits.drops:
 		if with_held or not drop.get("held", false) as bool:
 			_roll(human, drop)
@@ -17,7 +17,7 @@ static func let_go(human: Human) -> void:
 			_roll(human, drop)
 
 
-static func _roll(human: Human, drop: Dictionary) -> void:
+static func _roll(human: HumanUnit, drop: Dictionary) -> void:
 	var random: RandomNumberGenerator = Rng.stream(&"humans.drops")
 	if random.randf() >= (drop.get("chance", 1.0) as float):
 		return

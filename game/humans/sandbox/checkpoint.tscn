@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/humans/sandbox/checkpoint.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="3"]
+
+[node name="Checkpoint" groups=["senses_presented"] instance=ExtResource("1")]
+script = ExtResource("2")
+player_position = Vector2(-96, 32)
+start_hour = 23.0
+
+[node name="Post" parent="." instance=ExtResource("3")]
+position = Vector2(150, 40)
+size = Vector2(32, 64)
+
+[node name="Hut" parent="." instance=ExtResource("3")]
+position = Vector2(-96, -120)
+size = Vector2(96, 32)

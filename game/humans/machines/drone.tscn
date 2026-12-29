@@ -1,0 +1,47 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/humans/machines/human_drone.gd" id="1"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="2"]
+[ext_resource type="Script" path="res://game/core/components/health_component.gd" id="3"]
+[ext_resource type="Script" path="res://game/core/components/hurtbox.gd" id="4"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="5"]
+[ext_resource type="Script" path="res://game/weapons/weapon_shooter.gd" id="6"]
+[ext_resource type="Script" path="res://game/core/components/noise_emitter.gd" id="7"]
+[ext_resource type="Script" path="res://game/humans/machines/human_machine_look.gd" id="8"]
+
+[node name="Drone" type="CharacterBody2D" groups=["entity", "human"]]
+motion_mode = 1
+script = ExtResource("1")
+def_id = &"enemy.fca_drone"
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("2")
+collides_with = Array[int]([0])
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+
+[node name="Hurtbox" type="Area2D" parent="."]
+script = ExtResource("4")
+
+[node name="Shape" type="CollisionShape2D" parent="Hurtbox"]
+
+[node name="WeaponShooter" type="Node2D" parent="."]
+script = ExtResource("6")
+
+[node name="NoiseEmitter" type="Node2D" parent="."]
+script = ExtResource("7")
+
+[node name="Agent" type="NavigationAgent2D" parent="."]
+avoidance_enabled = true
+path_desired_distance = 8.0
+target_desired_distance = 8.0
+
+[node name="Look" type="Node2D" parent="."]
+script = ExtResource("8")
+kind = &"drone"
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("5")

@@ -13,6 +13,10 @@ var is_provoked: bool = false
 ## Has surrendered or is running, and is no enemy to anybody any more.
 var has_given_up: bool = false
 var home: Vector2 = Vector2.ZERO
+## Places to visit in turn, for patrols. Without any it stays around its home.
+var route: PackedVector2Array = []
+
+var _next_on_route: int = 0
 
 @onready var health: HealthComponent = $Health
 @onready var hurtbox: Hurtbox = $Hurtbox
@@ -45,6 +49,14 @@ func is_active() -> bool:
 
 func provoke() -> void:
 	is_provoked = true
+
+
+## The place to go to next, or Vector2.INF without a route.
+func next_on_route() -> Vector2:
+	if route.is_empty():
+		return Vector2.INF
+	_next_on_route = (_next_on_route + 1) % route.size()
+	return route[_next_on_route]
 
 
 func play(sound: StringName) -> void:
@@ -92,7 +104,8 @@ func save_state() -> Dictionary:
 		"def": String(def_id),
 		"health": health.health,
 		"position": [global_position.x, global_position.y],
-		"rotation": global_rotation,
+		# The engine keeps the sine and cosine, which return a slightly different angle.
+		"rotation": snappedf(global_rotation, 0.0001),
 		"home": [home.x, home.y],
 		"provoked": is_provoked,
 	}

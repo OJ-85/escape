@@ -1,0 +1,152 @@
+[
+  {
+    "id": "enemy.fca_turret",
+    "tags": [
+      "human",
+      "machine"
+    ],
+    "team": "fca",
+    "colour": "#8f9bb0",
+    "memory_seconds": 5,
+    "hearing_threshold": 1.0,
+    "name_key": "humans.fca_turret",
+    "scene": "res://game/humans/machines/turret.tscn",
+    "health": 120,
+    "radius_m": 0.45,
+    "turn_speed_dps": 75,
+    "sight_range_m": 14,
+    "sight_angle_deg": 70,
+    "dark_sight_share": 0.45,
+    "notice_seconds": 0.9,
+    "sound_notice": "sfx.world.switch",
+    "params": {
+      "resistance": {
+        "slash": 0.1,
+        "bite": 0,
+        "pierce": 0.5,
+        "blunt": 0.6,
+        "uv": 0
+      },
+      "call_m": 20,
+      "sweep_degrees": 110,
+      "sweep_dps": 20,
+      "gun": {
+        "weapon": "weapon.rifle",
+        "damage": 7,
+        "magazine": 40,
+        "fire_seconds": 0.1,
+        "reload_seconds": 4.5,
+        "range_m": 20,
+        "near_m": 12,
+        "far_damage": 0.7,
+        "pierces": 0,
+        "spread_degrees": 3,
+        "stagger": 5,
+        "knockback_m": 0.05,
+        "shake": 0,
+        "hit_stop_seconds": 0
+      },
+      "burst": 5,
+      "burst_rest_s": 0.7,
+      "aim_seconds": 0.7,
+      "drops": [
+        {
+          "item": "item.electronics",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "item": "item.scrap",
+          "min": 1,
+          "max": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "enemy.fca_searchlight",
+    "tags": [
+      "human",
+      "machine"
+    ],
+    "team": "fca",
+    "colour": "#8f9bb0",
+    "memory_seconds": 5,
+    "hearing_threshold": 1.0,
+    "name_key": "humans.fca_searchlight",
+    "scene": "res://game/humans/machines/searchlight.tscn",
+    "health": 40,
+    "radius_m": 0.4,
+    "turn_speed_dps": 55,
+    "sight_range_m": 17,
+    "sight_angle_deg": 30,
+    "dark_sight_share": 0.6,
+    "notice_seconds": 0.5,
+    "sound_notice": "sfx.world.switch",
+    "params": {
+      "call_m": 40,
+      "sweep_degrees": 100,
+      "sweep_dps": 14,
+      "needs_lamp": true,
+      "lamp": {
+        "radius_m": 16,
+        "cone_degrees": 30,
+        "brightness": 1.4
+      },
+      "drops": [
+        {
+          "item": "item.electronics",
+          "chance": 0.6
+        }
+      ]
+    }
+  },
+  {
+    "id": "enemy.fca_drone",
+    "tags": [
+      "human",
+      "machine"
+    ],
+    "team": "fca",
+    "colour": "#8f9bb0",
+    "memory_seconds": 5,
+    "hearing_threshold": 0.05,
+    "name_key": "humans.fca_drone",
+    "scene": "res://game/humans/machines/drone.tscn",
+    "health": 25,
+    "radius_m": 0.3,
+    "wander_speed_mps": 2.0,
+    "investigate_speed_mps": 3.0,
+    "chase_speed_mps": 4.8,
+    "acceleration_mps2": 9,
+    "turn_speed_dps": 200,
+    "sight_range_m": 11,
+    "sight_angle_deg": 60,
+    "dark_sight_share": 0.3,
+    "notice_seconds": 0.6,
+    "sound_notice": "sfx.world.switch",
+    "params": {
+      "resistance": {
+        "bite": 0,
+        "uv": 0
+      },
+      "call_m": 35,
+      "lamp": {
+        "radius_m": 8,
+        "cone_degrees": 52,
+        "brightness": 1.1
+      },
+      "drops": [
+        {
+          "item": "item.electronics",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "item": "item.battery",
+          "chance": 0.5
+        }
+      ]
+    }
+  }
+]
