@@ -1,0 +1,150 @@
+[
+ {
+  "id": "trader.brennock.novak",
+  "npc": "npc.brennock.novak",
+  "restock_hours": 48,
+  "wants": [
+   {
+    "item": "item.suppressant",
+    "factor": 1.4
+   },
+   {
+    "tag": "food",
+    "factor": 1.4
+   },
+   {
+    "item": "item.battery",
+    "factor": 1.2
+   },
+   {
+    "item": "item.bottle",
+    "factor": 0
+   }
+  ],
+  "stock": [
+   {
+    "item": "item.bandage",
+    "min": 2,
+    "max": 5
+   },
+   {
+    "item": "item.lockpick",
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "item.battery",
+    "min": 2,
+    "max": 4
+   },
+   {
+    "item": "item.fuel",
+    "chance": 0.8,
+    "min": 1,
+    "max": 3
+   },
+   {
+    "item": "item.uv_strip",
+    "chance": 0.6
+   },
+   {
+    "item": "item.uv_flare",
+    "chance": 0.7,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "item.respirator_filter",
+    "chance": 0.8,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "item.shells",
+    "chance": 0.6,
+    "min": 3,
+    "max": 6
+   },
+   {
+    "item": "item.pistol_rounds",
+    "chance": 0.7,
+    "min": 6,
+    "max": 12
+   },
+   {
+    "item": "item.fire_axe",
+    "chance": 0.4,
+    "condition": [
+     0.6,
+     0.9
+    ]
+   },
+   {
+    "item": "item.crowbar",
+    "chance": 0.6,
+    "condition": [
+     0.6,
+     0.9
+    ]
+   },
+   {
+    "item": "item.machete",
+    "chance": 0.4,
+    "condition": [
+     0.6,
+     0.9
+    ]
+   },
+   {
+    "item": "item.caffeine_pills",
+    "chance": 0.7,
+    "min": 1,
+    "max": 2
+   },
+   {
+    "item": "item.padded_jacket",
+    "chance": 0.6,
+    "standing": "trusted"
+   },
+   {
+    "item": "item.grapple_line",
+    "chance": 0.7,
+    "standing": "trusted"
+   },
+   {
+    "item": "item.blueprint_electrics",
+    "chance": 0.6,
+    "standing": "trusted"
+   },
+   {
+    "item": "item.headlamp",
+    "chance": 0.7,
+    "standing": "trusted"
+   },
+   {
+    "item": "item.multitool",
+    "chance": 0.6,
+    "standing": "trusted"
+   },
+   {
+    "item": "item.blueprint_heavy_tools",
+    "chance": 0.5,
+    "standing": "trusted"
+   },
+   {
+    "item": "item.rifle",
+    "chance": 0.6,
+    "condition": [
+     0.6,
+     0.9
+    ],
+    "standing": "allied"
+   },
+   {
+    "item": "item.uv_torch",
+    "chance": 0.7,
+    "standing": "allied"
+   }
+  ]
+ }
+]

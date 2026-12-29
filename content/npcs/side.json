@@ -62,5 +62,19 @@
     "colour": "#7a8a70",
     "barks": ["side.walker.bark_1", "side.walker.bark_2"],
     "essential": true
+  },
+  {
+    "id": "npc.side.chess",
+    "name_key": "side.chess.name",
+    "look": "survivor",
+    "colour": "#a08c78",
+    "barks": ["side.chess.bark_1"]
+  },
+  {
+    "id": "npc.side.driver",
+    "name_key": "side.driver.name",
+    "look": "survivor",
+    "colour": "#a08c78",
+    "barks": ["side.driver.bark_1"]
   }
 ]

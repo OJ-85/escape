@@ -16,9 +16,9 @@
             "to": "job_fca_clear_razed_street"
           },
           {
-            "text_key": "jobs.fca_clear_last_house.title",
-            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_clear_last_house"}],
-            "to": "job_fca_clear_last_house"
+            "text_key": "jobs.fca_clear_trench_line.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_clear_trench_line"}],
+            "to": "job_fca_clear_trench_line"
           },
           {
             "text_key": "jobs.fca_clear_convoy_wreck.title",
@@ -86,13 +86,13 @@
         ]
       },
       {
-        "id": "job_fca_clear_last_house",
-        "lines": [{"text_key": "jobs.fca_clear_last_house.offer"}],
+        "id": "job_fca_clear_trench_line",
+        "lines": [{"text_key": "jobs.fca_clear_trench_line.offer"}],
         "choices": [
           {
             "text_key": "jobs.fca.accept",
             "to": "end",
-            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_clear_last_house"}]
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_clear_trench_line"}]
           },
           {"text_key": "jobs.fca.other", "to": "list"}
         ]
@@ -228,9 +228,9 @@
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
   },
   {
-    "id": "dialogue.jobs.fca_clear_last_house_done",
+    "id": "dialogue.jobs.fca_clear_trench_line_done",
     "npc": "npc.buffer.amsel",
-    "when": [{"if": "stage", "quest": "quest.jobs.fca_clear_last_house", "stage": "report"}],
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_clear_trench_line", "stage": "report"}],
     "priority": 12,
     "start": [{"to": "a"}],
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]

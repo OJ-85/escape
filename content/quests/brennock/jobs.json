@@ -1,0 +1,536 @@
+[
+ {
+  "id": "quest.brennock.job_shelf",
+  "title_key": "brennock.job_shelf.title",
+  "summary_key": "brennock.job_shelf.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 8
+   },
+   {
+    "do": "give_item",
+    "item": "item.lockpick",
+    "count": 3
+   },
+   {
+    "do": "give_item",
+    "item": "item.battery",
+    "count": 2
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "deliver",
+      "item": "item.canned_food",
+      "count": 6,
+      "npc": "npc.brennock.novak",
+      "text_key": "brennock.job_shelf.do_1"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_hotel",
+  "title_key": "brennock.job_hotel.title",
+  "summary_key": "brennock.job_hotel.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 14
+   },
+   {
+    "do": "give_item",
+    "item": "item.first_aid_kit",
+    "count": 1
+   },
+   {
+    "do": "give_item",
+    "item": "item.cloth",
+    "count": 8
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "meet",
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.hotel"
+       }
+      ],
+      "text_key": "brennock.job_hotel.do_1"
+     }
+    ]
+   },
+   {
+    "id": "tell",
+    "objectives": [
+     {
+      "id": "back",
+      "type": "talk",
+      "npc": "npc.brennock.novak",
+      "text_key": "brennock.job_hotel.back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_ledger",
+  "title_key": "brennock.job_ledger.title",
+  "summary_key": "brennock.job_ledger.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "interact",
+      "place": "brennock.print.ledger",
+      "text_key": "brennock.job_ledger.do_1"
+     }
+    ]
+   },
+   {
+    "id": "tell",
+    "objectives": [
+     {
+      "id": "back",
+      "type": "talk",
+      "npc": "npc.brennock.novak",
+      "text_key": "brennock.job_ledger.back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_morgue",
+  "title_key": "brennock.job_morgue.title",
+  "summary_key": "brennock.job_morgue.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 16
+   },
+   {
+    "do": "give_item",
+    "item": "item.suppressant",
+    "count": 2
+   },
+   {
+    "do": "give_item",
+    "item": "item.respirator_filter",
+    "count": 2
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "meet",
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.hospital"
+       }
+      ],
+      "text_key": "brennock.job_morgue.do_1"
+     }
+    ]
+   },
+   {
+    "id": "tell",
+    "objectives": [
+     {
+      "id": "back",
+      "type": "talk",
+      "npc": "npc.brennock.raman",
+      "text_key": "brennock.job_morgue.back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_records",
+  "title_key": "brennock.job_records.title",
+  "summary_key": "brennock.job_records.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 10
+   },
+   {
+    "do": "give_item",
+    "item": "item.first_aid_kit",
+    "count": 1
+   },
+   {
+    "do": "give_item",
+    "item": "item.painkillers",
+    "count": 2
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "interact",
+      "place": "brennock.hospital.records",
+      "text_key": "brennock.job_records.do_1"
+     }
+    ]
+   },
+   {
+    "id": "tell",
+    "objectives": [
+     {
+      "id": "back",
+      "type": "talk",
+      "npc": "npc.brennock.raman",
+      "text_key": "brennock.job_records.back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_dressings",
+  "title_key": "brennock.job_dressings.title",
+  "summary_key": "brennock.job_dressings.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 9
+   },
+   {
+    "do": "give_item",
+    "item": "item.suppressant",
+    "count": 1
+   },
+   {
+    "do": "give_item",
+    "item": "item.energy_drink",
+    "count": 2
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "deliver",
+      "item": "item.bandage",
+      "count": 4,
+      "npc": "npc.brennock.raman",
+      "text_key": "brennock.job_dressings.do_1"
+     },
+     {
+      "id": "do_2",
+      "type": "deliver",
+      "item": "item.splint",
+      "count": 1,
+      "npc": "npc.brennock.raman",
+      "text_key": "brennock.job_dressings.do_2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_parts",
+  "title_key": "brennock.job_parts.title",
+  "summary_key": "brennock.job_parts.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 9
+   },
+   {
+    "do": "give_item",
+    "item": "item.trap_shock",
+    "count": 1
+   },
+   {
+    "do": "give_item",
+    "item": "item.uv_lamp",
+    "count": 1
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "deliver",
+      "item": "item.scrap",
+      "count": 10,
+      "npc": "npc.brennock.pike",
+      "text_key": "brennock.job_parts.do_1"
+     },
+     {
+      "id": "do_2",
+      "type": "deliver",
+      "item": "item.electronics",
+      "count": 4,
+      "npc": "npc.brennock.pike",
+      "text_key": "brennock.job_parts.do_2"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_platforms",
+  "title_key": "brennock.job_platforms.title",
+  "summary_key": "brennock.job_platforms.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 14
+   },
+   {
+    "do": "give_item",
+    "item": "item.fuel",
+    "count": 3
+   },
+   {
+    "do": "give_item",
+    "item": "item.shock_coil",
+    "count": 1
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "meet",
+      "when": [
+       {
+        "if": "den_cleared",
+        "den": "den.brennock.subway"
+       }
+      ],
+      "text_key": "brennock.job_platforms.do_1"
+     }
+    ]
+   },
+   {
+    "id": "tell",
+    "objectives": [
+     {
+      "id": "back",
+      "type": "talk",
+      "npc": "npc.brennock.pike",
+      "text_key": "brennock.job_platforms.back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_marks",
+  "title_key": "brennock.job_marks.title",
+  "summary_key": "brennock.job_marks.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 10
+   },
+   {
+    "do": "give_item",
+    "item": "item.grapple_line",
+    "count": 1
+   },
+   {
+    "do": "give_item",
+    "item": "item.energy_drink",
+    "count": 2
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "interact",
+      "place": "brennock.mark.hotel",
+      "text_key": "brennock.job_marks.do_1"
+     },
+     {
+      "id": "do_2",
+      "type": "interact",
+      "place": "brennock.mark.print",
+      "text_key": "brennock.job_marks.do_2"
+     },
+     {
+      "id": "do_3",
+      "type": "interact",
+      "place": "brennock.mark.hospital",
+      "text_key": "brennock.job_marks.do_3"
+     }
+    ]
+   },
+   {
+    "id": "tell",
+    "objectives": [
+     {
+      "id": "back",
+      "type": "talk",
+      "npc": "npc.brennock.alvarado",
+      "text_key": "brennock.job_marks.back"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "quest.brennock.job_roost",
+  "title_key": "brennock.job_roost.title",
+  "summary_key": "brennock.job_roost.summary",
+  "faction": "faction.holdouts",
+  "requires": [
+   {
+    "if": "region",
+    "region": "region.brennock"
+   }
+  ],
+  "on_complete": [
+   {
+    "do": "reputation",
+    "faction": "faction.holdouts",
+    "amount": 20
+   },
+   {
+    "do": "give_item",
+    "item": "item.flare_gun",
+    "count": 1
+   },
+   {
+    "do": "give_item",
+    "item": "item.flares",
+    "count": 6
+   }
+  ],
+  "stages": [
+   {
+    "id": "do",
+    "objectives": [
+     {
+      "id": "do_1",
+      "type": "meet",
+      "when": [
+       {
+        "if": "flag",
+        "flag": "brennock.roost_cleared"
+       }
+      ],
+      "text_key": "brennock.job_roost.do_1"
+     }
+    ]
+   },
+   {
+    "id": "tell",
+    "objectives": [
+     {
+      "id": "back",
+      "type": "talk",
+      "npc": "npc.brennock.alvarado",
+      "text_key": "brennock.job_roost.back"
+     }
+    ]
+   }
+  ]
+ }
+]

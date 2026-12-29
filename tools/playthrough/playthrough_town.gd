@@ -87,6 +87,8 @@ func _claim(place: String) -> bool:
 	# The home itself is the middle of the building, and the board to claim it hangs on a wall.
 	if not await _me.go(board.global_position() + Vector2(0, Units.m(1)), 0.5):
 		return false
+	# Close enough that nothing else is nearer, such as a shelf that would get the key instead.
+	await _me.bot.go_to(board.global_position(), Units.m(0.3), 3.0)
 	await _me.bot.use(home, 4.0)
 	return home.state.is_claimed
 

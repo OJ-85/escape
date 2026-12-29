@@ -13,8 +13,12 @@ from .png import encode, to_bytes
 from .registry import Asset
 
 FOLDER = "assets/generated/sprites"
-MANIFEST = "assets/manifest/art.json"
-SHEET = "docs/style/sheet.png"
+# One manifest and one sheet for each generator module. A single file for all would be changed
+# by every branch that draws something, and so conflict in every one of them.
+MANIFEST = "assets/manifest/art_{module}.json"
+SHEET = "docs/style/sheets/{module}.png"
+# Everything these match belongs to the generator. The first and the last are the single files of old.
+OWNED = ("assets/manifest/art.json", "assets/manifest/art_*.json", "docs/style/sheets/*.png", "docs/style/sheet.png")
 
 # Godot fills in the rest of the import settings, and gives the file its own UID.
 IMPORT = """[remap]
@@ -88,18 +92,20 @@ def manifest_of(asset: Asset, paths: list[str]) -> list[dict]:
 def generate(only: str) -> dict[str, bytes]:
     assets = [asset for asset in registry.load_all().values() if only in asset.id]
     files: dict[str, bytes] = {}
-    entries: list[dict] = []
     # The largest first, so that no process is left with a long job at the end.
     order = sorted(assets, key=lambda asset: -asset.width * asset.height)
     with ProcessPoolExecutor() as pool:
         made = dict(zip([a.id for a in order], pool.map(files_of, [a.id for a in order]), strict=True))
     for asset in assets:
         files.update(made[asset.id])
-        entries += manifest_of(asset, list(made[asset.id]))
-    if not only:
+    if only:
+        return files
+    for module in sorted({asset.module for asset in assets}):
+        own = [asset for asset in assets if asset.module == module]
+        entries = [entry for asset in own for entry in manifest_of(asset, list(made[asset.id]))]
         lines = ",\n".join("  " + json.dumps(entry) for entry in entries)
-        files[MANIFEST] = f"[\n{lines}\n]\n".encode()
-        files[SHEET] = sheet.draw(assets, made)
+        files[MANIFEST.format(module=module)] = f"[\n{lines}\n]\n".encode()
+        files[SHEET.format(module=module)] = sheet.draw(own, made)
     return files
 
 
@@ -116,7 +122,8 @@ def check(root: Path, files: dict[str, bytes]) -> list[str]:
 
 
 def stale(root: Path, files: dict[str, bytes]) -> list[Path]:
-    found = (path for path in (root / FOLDER).rglob("*") if path.is_file())
+    found = [path for path in (root / FOLDER).rglob("*") if path.is_file()]
+    found += [path for pattern in OWNED for path in root.glob(pattern)]
     return sorted(
         path
         for path in found

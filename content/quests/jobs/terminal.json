@@ -1,0 +1,423 @@
+[
+  {
+    "id": "quest.jobs.terminal_clear_bridgehead",
+    "title_key": "jobs.terminal_clear_bridgehead.title",
+    "summary_key": "jobs.terminal_clear_bridgehead.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.bandage", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_clear_bridgehead.work",
+            "type": "clear_out",
+            "location": "location.brennock.bridgehead",
+            "enemy": "enemy.husk",
+            "count": 6
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_clear_hotel",
+    "title_key": "jobs.terminal_clear_hotel.title",
+    "summary_key": "jobs.terminal_clear_hotel.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.bandage", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_clear_hotel.work",
+            "type": "clear_out",
+            "location": "location.brennock.hotel",
+            "enemy": "enemy.sprinter",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_clear_subway",
+    "title_key": "jobs.terminal_clear_subway.title",
+    "summary_key": "jobs.terminal_clear_subway.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.shells", "count": 6},
+      {"do": "give_item", "item": "item.bandage", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_clear_subway.work",
+            "type": "clear_out",
+            "location": "location.brennock.subway",
+            "enemy": "enemy.husk",
+            "count": 7
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_hunt_shrieker",
+    "title_key": "jobs.terminal_hunt_shrieker.title",
+    "summary_key": "jobs.terminal_hunt_shrieker.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 6},
+      {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
+      {"do": "give_item", "item": "item.energy_drink"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_hunt_shrieker.work",
+            "type": "kill",
+            "enemy": "enemy.shrieker",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_hunt_bloater",
+    "title_key": "jobs.terminal_hunt_bloater.title",
+    "summary_key": "jobs.terminal_hunt_bloater.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 6},
+      {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
+      {"do": "give_item", "item": "item.energy_drink"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_hunt_bloater.work",
+            "type": "kill",
+            "enemy": "enemy.bloater",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_hunt_sprinter",
+    "title_key": "jobs.terminal_hunt_sprinter.title",
+    "summary_key": "jobs.terminal_hunt_sprinter.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 6},
+      {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
+      {"do": "give_item", "item": "item.energy_drink"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_hunt_sprinter.work",
+            "type": "kill",
+            "enemy": "enemy.sprinter",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_bring_water_bottle",
+    "title_key": "jobs.terminal_bring_water_bottle.title",
+    "summary_key": "jobs.terminal_bring_water_bottle.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_bring_water_bottle.work",
+            "type": "deliver",
+            "item": "item.water_bottle",
+            "count": 4,
+            "npc": "npc.main.osei"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_bring_canned_food",
+    "title_key": "jobs.terminal_bring_canned_food.title",
+    "summary_key": "jobs.terminal_bring_canned_food.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_bring_canned_food.work",
+            "type": "deliver",
+            "item": "item.canned_food",
+            "count": 4,
+            "npc": "npc.main.osei"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_bring_battery",
+    "title_key": "jobs.terminal_bring_battery.title",
+    "summary_key": "jobs.terminal_bring_battery.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.suppressant"},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_bring_battery.work",
+            "type": "deliver",
+            "item": "item.battery",
+            "count": 2,
+            "npc": "npc.main.osei"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_scout_tv_mast",
+    "title_key": "jobs.terminal_scout_tv_mast.title",
+    "summary_key": "jobs.terminal_scout_tv_mast.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 3},
+      {"do": "give_item", "item": "item.grapple_line"},
+      {"do": "give_item", "item": "item.water_bottle"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_scout_tv_mast.work",
+            "type": "reach",
+            "location": "location.brennock.tv_mast"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_scout_crash_tower",
+    "title_key": "jobs.terminal_scout_crash_tower.title",
+    "summary_key": "jobs.terminal_scout_crash_tower.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 3},
+      {"do": "give_item", "item": "item.grapple_line"},
+      {"do": "give_item", "item": "item.water_bottle"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_scout_crash_tower.work",
+            "type": "reach",
+            "location": "location.brennock.crash_tower"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_sign_freight_tunnel",
+    "title_key": "jobs.terminal_sign_freight_tunnel.title",
+    "summary_key": "jobs.terminal_sign_freight_tunnel.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+      {"do": "give_item", "item": "item.hot_meal", "count": 2},
+      {"do": "give_item", "item": "item.tape"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_sign_freight_tunnel.work",
+            "type": "handle",
+            "location": "location.brennock.freight_tunnel",
+            "column": 31,
+            "row": 37,
+            "use_key": "jobs.terminal_sign.use",
+            "prop": "sprite.world.papers"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_sign_hospital",
+    "title_key": "jobs.terminal_sign_hospital.title",
+    "summary_key": "jobs.terminal_sign_hospital.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+      {"do": "give_item", "item": "item.hot_meal", "count": 2},
+      {"do": "give_item", "item": "item.tape"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_sign_hospital.work",
+            "type": "handle",
+            "location": "location.brennock.hospital",
+            "column": 27,
+            "row": 29,
+            "use_key": "jobs.terminal_sign.use",
+            "prop": "sprite.world.papers"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.terminal_sign_hotel",
+    "title_key": "jobs.terminal_sign_hotel.title",
+    "summary_key": "jobs.terminal_sign_hotel.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+      {"do": "give_item", "item": "item.hot_meal", "count": 2},
+      {"do": "give_item", "item": "item.tape"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.terminal_sign_hotel.work",
+            "type": "handle",
+            "location": "location.brennock.hotel",
+            "column": 19,
+            "row": 13,
+            "use_key": "jobs.terminal_sign.use",
+            "prop": "sprite.world.papers"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.main.osei", "text_key": "jobs.terminal.report"}]
+      }
+    ]
+  }
+]

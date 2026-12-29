@@ -62,12 +62,10 @@ func _empty_folder() -> void:
 # --- What the bot can do
 
 
-## Starts a run in a region, at the quest that brings the player there.
-func _open(region: StringName, quest: StringName) -> void:
+func _open(region: StringName) -> void:
 	RegionPlay.play_instead(region)
 	await _flow.new_game(SLOT, RUN_SEED)
 	_settle_in()
-	_quests.start(quest, true)
 	await _bot.seconds(0.6)
 
 
@@ -191,8 +189,10 @@ func _expect_unseen(where: String) -> void:
 # --- The regions
 
 
-func test_from_the_stacks_to_the_way_out() -> void:
-	await _open(&"region.stacks", &"quest.main.toll")
+func test_from_brennock_to_the_way_out() -> void:
+	await _open(&"region.brennock")
+	await _brennock()
+	await _cross(&"crossing.brennock_stacks", &"region.stacks")
 	await _stacks()
 	await _cross(&"crossing.stacks_coldwater", &"region.coldwater")
 	await _coldwater()
@@ -209,6 +209,25 @@ func _cross(crossing: StringName, region: StringName) -> void:
 	assert_eq(RegionService.current().region_id, region)
 	_settle_in()
 	await _bot.seconds(0.6)
+
+
+func _brennock() -> void:
+	# Arriving is enough to begin. Nobody has to hand the player this quest.
+	assert_eq(_quests.state_of(&"quest.main.terminal"), QuestLog.ACTIVE)
+	await _put(_marker(&"marker", "id", &"brennock.terminal.hall"))
+	await _talk(&"npc.main.osei")
+	_expect("rooftops", "way")
+	await _talk(&"npc.main.tran")
+	await _use(&"brennock.crash.recorder")
+	_expect("date", "play")
+	await _call_wren(["main.wren_date.b_c1", "main.wren_date.knew_c1"])
+	await _talk(&"npc.main.osei", ["main.osei_date.a_c1"])
+	_expect("ways", "ask")
+	await _talk(&"npc.main.sayre")
+	await _talk(&"npc.main.tran")
+	_expect("ways", "proof")
+	await _talk(&"npc.main.osei")
+	await _use(&"brennock.tunnel.switch")
 
 
 func _coldwater() -> void:

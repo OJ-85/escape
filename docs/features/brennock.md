@@ -46,8 +46,32 @@ Ordinary containers use the `loot.common` tables. `content/loot/brennock/` holds
 
 As in [millrace.md](millrace.md), with one more rule: give it at least two roof ports, each two cells wide, on different sides. `make scenario FEATURE=brennock` crosses the city on foot and by roof, and plans the roofs of three more seeds. `tools/brennock/nightly.sh` does the same with ten seeds.
 
+## Weak roofs and car alarms
+
+- `weak_roof size=<w>x<h>` gives way under feet that run or land on it. Crouching and slow steps are safe. It cracks first, and a player who jumps in time gets off. A hole stays a hole.
+- `car_alarm` belongs to a parked car north of it. Running past, blows and loud noises set it off, and it calls the infected. Disarm it from close by for a battery.
+
+The numbers are in `content/tuning/brennock.json`. Sandboxes: `brennock/weak_roof`, `brennock/car_alarm`. The boss has a page of its own, [roost.md](roost.md).
+
+## The jobs
+
+All in `content/quests/brennock/jobs.json`, from the start of the region, for the Holdouts of the bus terminal.
+
+| Quest | For | Job | Pay |
+| --- | --- | --- | --- |
+| `job_shelf` | Del Novak | six tins | lockpicks, batteries |
+| `job_hotel` | Del Novak | break the hotel den | first aid kit, cloth |
+| `job_ledger` | Del Novak | the book in the print works, then a choice | rounds and electronics, or more trust |
+| `job_morgue` | Priya Raman | break the hospital den | suppressant, filters |
+| `job_records` | Priya Raman | donor cards from the hospital | first aid kit, painkillers |
+| `job_dressings` | Priya Raman | bandages and a splint | suppressant, energy drinks |
+| `job_parts` | Walt Pike | scrap and electronics | shock trap, UV lamp |
+| `job_platforms` | Walt Pike | break the subway den | fuel, shock coil |
+| `job_marks` | Bex Alvarado | paint arrows on three roofs | grapple line, energy drinks |
+| `job_roost` | Bex Alvarado | break the Roost | flare gun, flares |
+
+Dens and the Roost also count when they were done before the job was given. A job may only use places in landmarks, because the others are missing in some cities. Novak also trades, see `content/traders/brennock.json`. Flags: `brennock.ledger_burned` or `brennock.ledger_read`.
+
 ## Known gaps
 
-- `weak_roof`, `car_alarm`, `roost`, `roost_nest` and `roost_light` are on the maps, but nothing answers to them yet.
-- The people of the region have nothing to say yet.
 - All numbers are first guesses that nobody has played.

@@ -1,0 +1,377 @@
+[
+  {
+    "id": "dialogue.jobs.terminal_offer",
+    "npc": "npc.main.osei",
+    "mode": "topic",
+    "topic_key": "jobs.terminal.topic",
+    "start": [{"to": "list"}],
+    "nodes": [
+      {
+        "id": "list",
+        "lines": [{"text_key": "jobs.terminal.hello"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal_clear_bridgehead.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_clear_bridgehead"}],
+            "to": "job_terminal_clear_bridgehead"
+          },
+          {
+            "text_key": "jobs.terminal_clear_hotel.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_clear_hotel"}],
+            "to": "job_terminal_clear_hotel"
+          },
+          {
+            "text_key": "jobs.terminal_clear_subway.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_clear_subway"}],
+            "to": "job_terminal_clear_subway"
+          },
+          {
+            "text_key": "jobs.terminal_hunt_shrieker.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_hunt_shrieker"}],
+            "to": "job_terminal_hunt_shrieker"
+          },
+          {
+            "text_key": "jobs.terminal_hunt_bloater.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_hunt_bloater"}],
+            "to": "job_terminal_hunt_bloater"
+          },
+          {
+            "text_key": "jobs.terminal_hunt_sprinter.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_hunt_sprinter"}],
+            "to": "job_terminal_hunt_sprinter"
+          },
+          {
+            "text_key": "jobs.terminal_bring_water_bottle.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_bring_water_bottle"}],
+            "to": "job_terminal_bring_water_bottle"
+          },
+          {
+            "text_key": "jobs.terminal_bring_canned_food.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_bring_canned_food"}],
+            "to": "job_terminal_bring_canned_food"
+          },
+          {
+            "text_key": "jobs.terminal_bring_battery.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_bring_battery"}],
+            "to": "job_terminal_bring_battery"
+          },
+          {
+            "text_key": "jobs.terminal_scout_tv_mast.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_scout_tv_mast"}],
+            "to": "job_terminal_scout_tv_mast"
+          },
+          {
+            "text_key": "jobs.terminal_scout_crash_tower.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_scout_crash_tower"}],
+            "to": "job_terminal_scout_crash_tower"
+          },
+          {
+            "text_key": "jobs.terminal_sign_freight_tunnel.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_sign_freight_tunnel"}],
+            "to": "job_terminal_sign_freight_tunnel"
+          },
+          {
+            "text_key": "jobs.terminal_sign_hospital.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_sign_hospital"}],
+            "to": "job_terminal_sign_hospital"
+          },
+          {
+            "text_key": "jobs.terminal_sign_hotel.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.terminal_sign_hotel"}],
+            "to": "job_terminal_sign_hotel"
+          },
+          {"text_key": "jobs.terminal.leave", "to": "end"}
+        ]
+      },
+      {
+        "id": "job_terminal_clear_bridgehead",
+        "lines": [{"text_key": "jobs.terminal_clear_bridgehead.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_clear_bridgehead"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_clear_hotel",
+        "lines": [{"text_key": "jobs.terminal_clear_hotel.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_clear_hotel"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_clear_subway",
+        "lines": [{"text_key": "jobs.terminal_clear_subway.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_clear_subway"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_hunt_shrieker",
+        "lines": [{"text_key": "jobs.terminal_hunt_shrieker.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_hunt_shrieker"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_hunt_bloater",
+        "lines": [{"text_key": "jobs.terminal_hunt_bloater.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_hunt_bloater"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_hunt_sprinter",
+        "lines": [{"text_key": "jobs.terminal_hunt_sprinter.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_hunt_sprinter"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_bring_water_bottle",
+        "lines": [{"text_key": "jobs.terminal_bring_water_bottle.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_bring_water_bottle"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_bring_canned_food",
+        "lines": [{"text_key": "jobs.terminal_bring_canned_food.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_bring_canned_food"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_bring_battery",
+        "lines": [{"text_key": "jobs.terminal_bring_battery.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_bring_battery"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_scout_tv_mast",
+        "lines": [{"text_key": "jobs.terminal_scout_tv_mast.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_scout_tv_mast"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_scout_crash_tower",
+        "lines": [{"text_key": "jobs.terminal_scout_crash_tower.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_scout_crash_tower"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_sign_freight_tunnel",
+        "lines": [{"text_key": "jobs.terminal_sign_freight_tunnel.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_sign_freight_tunnel"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_sign_hospital",
+        "lines": [{"text_key": "jobs.terminal_sign_hospital.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_sign_hospital"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_terminal_sign_hotel",
+        "lines": [{"text_key": "jobs.terminal_sign_hotel.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.terminal.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.terminal_sign_hotel"}]
+          },
+          {"text_key": "jobs.terminal.other", "to": "list"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.jobs.terminal_clear_bridgehead_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_clear_bridgehead", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_clear_hotel_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_clear_hotel", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_clear_subway_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_clear_subway", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_hunt_shrieker_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_hunt_shrieker", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_hunt_bloater_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_hunt_bloater", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_hunt_sprinter_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_hunt_sprinter", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_bring_water_bottle_done",
+    "npc": "npc.main.osei",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.terminal_bring_water_bottle", "stage": "work"},
+      {"if": "item", "item": "item.water_bottle", "count": 4}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_bring_canned_food_done",
+    "npc": "npc.main.osei",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.terminal_bring_canned_food", "stage": "work"},
+      {"if": "item", "item": "item.canned_food", "count": 4}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_bring_battery_done",
+    "npc": "npc.main.osei",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.terminal_bring_battery", "stage": "work"},
+      {"if": "item", "item": "item.battery", "count": 2}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_scout_tv_mast_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_scout_tv_mast", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_scout_crash_tower_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_scout_crash_tower", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_sign_freight_tunnel_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_sign_freight_tunnel", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_sign_hospital_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_sign_hospital", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.terminal_sign_hotel_done",
+    "npc": "npc.main.osei",
+    "when": [{"if": "stage", "quest": "quest.jobs.terminal_sign_hotel", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.terminal.thanks"}], "next": [{"to": "end"}]}]
+  }
+]

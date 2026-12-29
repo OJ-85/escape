@@ -66,6 +66,16 @@ func _read(part: MapPart, corner: Vector2i) -> void:
 	for data: Dictionary in part.markers:
 		if data["type"] == &"container":
 			_cells[corner + (data["cell"] as Vector2i)] = Ground.SOLID
+		elif data["type"] == &"weak_roof":
+			_keep_off(corner + (data["cell"] as Vector2i), data["props"] as Dictionary)
+
+
+## There has to be a way around a roof that may have fallen in.
+func _keep_off(from: Vector2i, props: Dictionary) -> void:
+	var sides: PackedStringArray = (props["size"] as String).split("x")
+	for y: int in sides[1].to_int():
+		for x: int in sides[0].to_int():
+			_cells[from + Vector2i(x, y)] = Ground.SOLID
 
 
 func _connect(from: Vector2i, to: Vector2i) -> void:
