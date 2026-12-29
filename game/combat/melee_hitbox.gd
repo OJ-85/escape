@@ -1,6 +1,6 @@
 class_name MeleeHitbox
-extends Hitbox
-## A swing: a sector in front of the attacker that does not reach through walls.
+extends WalledHitbox
+## A swing: a sector in front of the attacker.
 
 const ARC_POINTS: int = 8
 
@@ -24,17 +24,3 @@ static func sector(reach: float, arc_degrees: float) -> PackedVector2Array:
 		var angle: float = lerpf(-half, half, float(index) / ARC_POINTS)
 		points.append(Vector2.from_angle(angle) * reach)
 	return points
-
-
-func _try_hit(hurtbox: Hurtbox) -> void:
-	if _is_walled_off(hurtbox.global_position):
-		return
-	super(hurtbox)
-
-
-func _is_walled_off(target: Vector2) -> bool:
-	var walls: int = Layers.bit(Layers.Category.SOLID, LevelBody.level_of(self))
-	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
-		global_position, target, walls
-	)
-	return not get_world_2d().direct_space_state.intersect_ray(query).is_empty()
