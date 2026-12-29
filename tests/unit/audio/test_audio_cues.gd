@@ -138,7 +138,8 @@ func test_every_enemy_has_its_own_voice() -> void:
 		if def.has_tag(&"machine"):
 			continue
 		for sound: StringName in [def.sound_notice, def.sound_hurt, def.sound_step]:
-			assert_true(Content.registry(&"sounds").has(sound), "%s: %s" % [def.id, sound])
+			var known: bool = Content.registry(&"sounds").has(sound) or Assets.has(sound)
+			assert_true(known, "%s: %s" % [def.id, sound])
 		var family: StringName = StringName(String(def.id).trim_suffix("_gunman"))
 		var first: StringName = owners.get_or_add(def.sound_notice, family)
 		assert_eq(first, family, "%s borrows its voice" % def.id)

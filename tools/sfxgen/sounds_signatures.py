@@ -78,6 +78,16 @@ def mother_step(rng: Rng) -> np.ndarray:
     return mix(0.8, (0, 1, heavy_step(rng)), (0.03, 0.6, wet_step(rng)), (0.12, 0.25, bubbles(rng, 0.5, 5, 120, 400)))
 
 
+def crowd_step(rng: Rng) -> np.ndarray:
+    """The Deep Choir walks on the feet of everybody it is made of."""
+    return mix(0.9, (0, 1, heavy_step(rng)), *[(rng.uniform(0.02, 0.32), rng.uniform(0.3, 0.6), wet_step(rng)) for _ in range(4)])
+
+
+def sung(rng: Rng, seconds: float, notes: list[tuple[float, float]], loud: list[tuple[float, float]]) -> np.ndarray:
+    """One thin voice that has left the Choir and still sings its part."""
+    return throat(rng, seconds, notes, loud, WOMAN, 0.12, 0.3)
+
+
 def plated_step(rng: Rng) -> np.ndarray:
     plate = struck(0.6, rng.uniform(210, 260), [1, 1.83, 2.71, 3.9], 0.07)
     return mix(0.8, (0, 1, heavy_step(rng)), (0.02, 0.35, plate), (0.16, 0.18, struck(0.4, 540, [1, 2.3], 0.04)))
@@ -141,6 +151,15 @@ ONE_SHOTS: dict[str, Recipe] = {
     "infected.den_brood_death": lambda r: mix(0.9, (0, 1, chirp(r, 0.6, 1150, 260, burst(0.6))), (0.3, 0.5, bubbles(r, 0.5, 8, 300, 900))),
     "infected.den_brood_step_1": patter,
     "infected.den_brood_step_2": patter,
+    # The Deep Choir, and the voices that come loose from it
+    "infected.deep_choir_step_1": crowd_step,
+    "infected.deep_choir_step_2": crowd_step,
+    "infected.deep_choir_voice_call": lambda r: sung(r, 1.4, [(0, 392), (0.6, 392), (0.7, 466), (1.4, 440)], swell(1.4)),
+    "infected.deep_choir_voice_call_2": lambda r: sung(r, 1.2, [(0, 440), (0.5, 440), (0.6, 349), (1.2, 349)], swell(1.2)),
+    "infected.deep_choir_voice_notice": lambda r: sung(r, 0.9, [(0, 392), (0.2, 587), (0.9, 622)], burst(0.9)),
+    "infected.deep_choir_voice_attack": lambda r: sung(r, 0.35, [(0, 622), (0.35, 392)], burst(0.35)),
+    "infected.deep_choir_voice_hurt": lambda r: sung(r, 0.25, [(0, 740), (0.25, 554)], burst(0.25)),
+    "infected.deep_choir_voice_death": lambda r: sung(r, 1.3, [(0, 622), (0.4, 466), (1.3, 196)], burst(1.3)),
     # People who do not know yet that somebody is there
     "humans.scavenger_call": lambda r: mutter(r, 1.6, 128, 3),
     "humans.scavenger_call_2": lambda r: mix(1.4, (0, 0.8, noise(r, 0.3, 500, 4000) * decay(0.3, 0.05, 0.02)), (0.4, 0.9, mutter(r, 0.9, 118, 2))),
