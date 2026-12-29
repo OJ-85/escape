@@ -66,7 +66,9 @@ ____________
 | `light` | `colour`, `radius_m`, `uv`, `powered`, `flicker`: 0 for steady to 1 |
 | `room` | `size=<width>x<height>` in cells from this cell to the right and down, `daylight`: the share of outside light from 0 to 1, `sound`: how it echoes, one of `interior`, `sewer`, `mine`, `interior` if left out. Makes the area dark and echoing. Do not overlap two. |
 | `rest` | a bed. Only the first playable map has a scene for it, until B6. |
-| `link` | `to` (level), `kind`: `ladder`, `stairs`, `hatch`, `zipline`. The same cell on the other level needs a link back, except for a zipline. One character can stand for both ends. |
+| `link` | `to` (level), `kind`: `ladder`, `pipe`, `ledge`, `stairs`, `hatch`, `zipline`. The same cell on the other level needs a link back, except for a zipline. One character can stand for both ends. |
+| `link` with `kind=zipline` | also `line`: a word that names the cable. It leads to the one `anchor` with that `line` on the level `to`, which may be the same level but not a higher one. |
+| `anchor` | `line`. Where a zipline ends. |
 | `door` | `lock`, `key`: the ID of the item that opens it. A `lock=simple` also gives way to a lockpick. |
 | `tile` | `asset`, `physics`: a category name in lower case |
 | `prop` | `asset`, `physics`, `angle` in degrees |
@@ -79,4 +81,6 @@ Features read markers they know and ignore the rest, so a new type does not brea
 
 - One node per level in the world, with collision, occluders and navigation on that level's layers.
 - Everything placed gets the save ID `<location>.<level>.<x>_<y>`, so moving a thing between releases gives it a new identity.
+- `mapc` adds `vault` markers by itself: one along each straight run of `LOW` cells, one cell thick, with open floor on both sides. `axis` is the direction of the vault, and `way` joins the walkable areas. Windows are left out.
+- A place counts as reachable when the player gets there on foot, by a link, over one `LOW` cell or over a roof gap of up to 4 cells. Maps for later unlocks need another way in.
 - The validator checks sizes, unknown characters, reachability of every marker from an exit, matching links and known IDs.
