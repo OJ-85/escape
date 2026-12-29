@@ -200,6 +200,7 @@
             "id": "answer",
             "type": "meet",
             "text_key": "strand.telephone.answer",
+            "at": "location.buffer.relay_station",
             "when": [
               {
                 "if": "flag",
