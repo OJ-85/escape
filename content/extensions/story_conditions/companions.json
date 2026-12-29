@@ -1,0 +1,6 @@
+{"entries": [
+  {"id": "companion", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {"npc": "ref:npcs", "state": "one_of:stranded|with_us|follow|wait|hide|home|safe|hurt|down|dead|left"}}},
+  {"id": "companions", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {"min": "number?", "max": "number?"}}},
+  {"id": "companion_skill", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {"skill": "one_of:repair|watch|nurse|forage"}}},
+  {"id": "has_home", "script": "res://game/companions/companion_rules.gd", "params": {"fields": {}}}
+]}

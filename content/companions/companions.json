@@ -1,0 +1,26 @@
+[
+  {
+    "id": "companion.teo",
+    "npc": "npc.companions.teo",
+    "skill": "repair",
+    "found": {"location": "location.millrace.strip_mall", "level": "roof", "cell": [28, 10]}
+  },
+  {
+    "id": "companion.thole",
+    "npc": "npc.companions.thole",
+    "skill": "watch",
+    "found": {"location": "location.buffer.quarantine_pens", "level": "street", "cell": [15, 21]}
+  },
+  {
+    "id": "companion.dahl",
+    "npc": "npc.companions.dahl",
+    "skill": "watch",
+    "found": {"location": "location.stacks.container_port", "level": "roof", "cell": [52, 35]}
+  },
+  {
+    "id": "companion.rusk",
+    "npc": "npc.companions.rusk",
+    "skill": "forage",
+    "found": {"location": "location.coldwater.old_chapel", "level": "street", "cell": [13, 12]}
+  }
+]

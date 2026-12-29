@@ -1,0 +1,51 @@
+{
+  "id": "ending.companions",
+  "role": "epilogue",
+  "order": 10,
+  "slides": [
+    {"text_key": "companions.teo.saved", "mood": "dawn", "survivor": "npc.companions.teo"},
+    {
+      "text_key": "companions.teo.left",
+      "mood": "dark",
+      "when": [{"if": "companion", "npc": "npc.companions.teo", "state": "left"}]
+    },
+    {
+      "text_key": "companions.teo.dead",
+      "mood": "ash",
+      "when": [{"if": "companion", "npc": "npc.companions.teo", "state": "dead"}]
+    },
+    {"text_key": "companions.thole.saved", "mood": "dawn", "survivor": "npc.companions.thole"},
+    {
+      "text_key": "companions.thole.left",
+      "mood": "dark",
+      "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "left"}]
+    },
+    {
+      "text_key": "companions.thole.dead",
+      "mood": "ash",
+      "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "dead"}]
+    },
+    {"text_key": "companions.dahl.saved", "mood": "dawn", "survivor": "npc.companions.dahl"},
+    {
+      "text_key": "companions.dahl.left",
+      "mood": "dark",
+      "when": [{"if": "companion", "npc": "npc.companions.dahl", "state": "left"}]
+    },
+    {
+      "text_key": "companions.dahl.dead",
+      "mood": "ash",
+      "when": [{"if": "companion", "npc": "npc.companions.dahl", "state": "dead"}]
+    },
+    {"text_key": "companions.rusk.saved", "mood": "dawn", "survivor": "npc.companions.rusk"},
+    {
+      "text_key": "companions.rusk.left",
+      "mood": "dark",
+      "when": [{"if": "companion", "npc": "npc.companions.rusk", "state": "left"}]
+    },
+    {
+      "text_key": "companions.rusk.dead",
+      "mood": "ash",
+      "when": [{"if": "companion", "npc": "npc.companions.rusk", "state": "dead"}]
+    }
+  ]
+}
