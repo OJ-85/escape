@@ -58,6 +58,9 @@ func _go_quiet() -> void:
 
 
 func is_ready() -> bool:
+	# The den closes a frame before its things are gone.
+	if not den().is_open():
+		return false
 	return den().power.is_live(circuit) and not den().state_of(den().def.id).is_cleared
 
 
