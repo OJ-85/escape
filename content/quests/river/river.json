@@ -127,6 +127,75 @@
         ]
       },
       {
+        "id": "take",
+        "objectives": [
+          {
+            "id": "take",
+            "type": "handle",
+            "text_key": "heists.river.take",
+            "at": "location.stacks.container_port",
+            "location": "location.stacks.container_port",
+            "column": 24,
+            "row": 8,
+            "prop": "sprite.world.pallet_boxes",
+            "use_key": "heists.river.use"
+          }
+        ],
+        "on_done": [
+          {
+            "do": "heist_begin",
+            "heist": "heist.river.gearbox"
+          }
+        ]
+      },
+      {
+        "id": "away",
+        "need": "any",
+        "objectives": [
+          {
+            "id": "away",
+            "type": "meet",
+            "text_key": "heists.river.away",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.river.gearbox",
+                "state": "won"
+              }
+            ]
+          },
+          {
+            "id": "dropped",
+            "type": "meet",
+            "text_key": "heists.lost",
+            "at": "anywhere",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.river.gearbox",
+                "state": "lost"
+              }
+            ]
+          }
+        ],
+        "next": [
+          {
+            "to": "take",
+            "when": [
+              {
+                "if": "heist",
+                "heist": "heist.river.gearbox",
+                "state": "lost"
+              }
+            ]
+          },
+          {
+            "to": "fit"
+          }
+        ]
+      },
+      {
         "id": "fit",
         "objectives": [
           {

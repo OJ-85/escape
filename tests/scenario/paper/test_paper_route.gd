@@ -127,6 +127,8 @@ func test_a_bot_goes_the_whole_route() -> void:
 		return
 	assert_eq(_state("uniform"), QuestLog.ACTIVE, "the errands wait here")
 	await _use(&"buffer.motor_pool.uniform")
+	HeistSystem.current(get_tree()).finish(HeistSystem.WON)
+	await _bot.seconds(0.4)
 	assert_eq(_bag().count_of(PaperDisguise.UNIFORM), 1)
 	await _stamp()
 	await _talk(&"npc.buffer.amsel", ["paper.name_ask.topic", "paper.name_ask.yes"])
@@ -158,6 +160,8 @@ func test_the_favours_that_not_everybody_needs() -> void:
 	assert_eq(_bag().count_of(&"item.tape"), 0)
 	await _travel_to_the_buffer()
 	await _use(&"buffer.motor_pool.uniform")
+	HeistSystem.current(get_tree()).finish(HeistSystem.WON)
+	await _bot.seconds(0.4)
 	await _talk(&"npc.buffer.okafor", ["paper.blood_ask.topic", "paper.blood_ask.own"])
 	assert_eq(_bag().count_of(PaperBlood.SAMPLE), 1, "clean blood of their own")
 	PaperDisguise.undress(_bag())
