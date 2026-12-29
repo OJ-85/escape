@@ -1,0 +1,42 @@
+[
+  {
+    "id": "faction.holdouts",
+    "name_key": "factions.holdouts",
+    "desc_key": "factions.holdouts.desc",
+    "team": "holdouts",
+    "start": 0,
+    "rivals": {
+      "faction.choir": 0.5
+    }
+  },
+  {
+    "id": "faction.ferrymen",
+    "name_key": "factions.ferrymen",
+    "desc_key": "factions.ferrymen.desc",
+    "team": "ferrymen",
+    "start": 0,
+    "rivals": {
+      "faction.fca": 0.25
+    }
+  },
+  {
+    "id": "faction.fca",
+    "name_key": "factions.fca",
+    "desc_key": "factions.fca.desc",
+    "team": "fca",
+    "start": -60,
+    "rivals": {
+      "faction.ferrymen": 0.5
+    }
+  },
+  {
+    "id": "faction.choir",
+    "name_key": "factions.choir",
+    "desc_key": "factions.choir.desc",
+    "team": "choir",
+    "start": -20,
+    "rivals": {
+      "faction.holdouts": 0.5
+    }
+  }
+]

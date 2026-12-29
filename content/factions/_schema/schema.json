@@ -1,0 +1,52 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key",
+    "team"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "desc_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "team": {
+      "type": "string",
+      "enum": [
+        "holdouts",
+        "ferrymen",
+        "fca",
+        "choir"
+      ]
+    },
+    "start": {
+      "type": "integer",
+      "minimum": -100,
+      "maximum": 100,
+      "description": "Reputation at the start of a run."
+    },
+    "rivals": {
+      "type": "object",
+      "description": "Faction IDs with the share of every gain that they take badly.",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    }
+  }
+}

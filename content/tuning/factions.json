@@ -1,0 +1,21 @@
+{
+  "standing": {
+    "hostile": -100,
+    "cold": -50,
+    "neutral": -15,
+    "trusted": 30,
+    "allied": 70
+  },
+  "price_factor": {
+    "hostile": 2.0,
+    "cold": 1.4,
+    "neutral": 1.0,
+    "trusted": 0.85,
+    "allied": 0.7
+  },
+  "harm": {
+    "attack": -8,
+    "kill": -30,
+    "repeat_after_hours": 1
+  }
+}

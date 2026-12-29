@@ -1,0 +1,13 @@
+{"entries": [
+  {"id": "collect", "script": "res://game/quests/objectives/collect_objective.gd", "params": {"fields": {"item": "ref:items"}}},
+  {"id": "deliver", "script": "res://game/quests/objectives/deliver_objective.gd", "params": {"fields": {"item": "ref:items", "npc": "ref:npcs"}}},
+  {"id": "talk", "script": "res://game/quests/objectives/talk_objective.gd", "params": {"fields": {"npc": "ref:npcs"}}},
+  {"id": "reach", "script": "res://game/quests/objectives/reach_objective.gd", "params": {"fields": {"place": "place?", "radius_m": "number?", "location": "location?"}}},
+  {"id": "interact", "script": "res://game/quests/objectives/interact_objective.gd", "params": {"fields": {"place": "place"}}},
+  {"id": "kill", "script": "res://game/quests/objectives/kill_objective.gd", "params": {"fields": {"enemy": "ref:enemies?", "npc": "ref:npcs?", "by": "one_of:player|anyone?"}}},
+  {"id": "survive", "script": "res://game/quests/objectives/survive_objective.gd", "params": {"fields": {}}},
+  {"id": "craft", "script": "res://game/quests/objectives/craft_objective.gd", "params": {"fields": {"item": "ref:items"}}},
+  {"id": "use", "script": "res://game/quests/objectives/use_objective.gd", "params": {"fields": {"item": "ref:items"}}},
+  {"id": "claim", "script": "res://game/quests/objectives/claim_objective.gd", "params": {"fields": {"hideout": "string?"}}},
+  {"id": "meet", "script": "res://game/quests/objectives/meet_objective.gd", "params": {"fields": {"when": "conditions"}}}
+]}

@@ -1,0 +1,13 @@
+{"entries": [
+  {"id": "set_flag", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"flag": "flag", "value": "boolean?"}}},
+  {"id": "start_quest", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"quest": "ref:quests"}}},
+  {"id": "fail_quest", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"quest": "ref:quests"}}},
+  {"id": "finish_objective", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"quest": "ref:quests", "objective": "objective"}}},
+  {"id": "reputation", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"faction": "ref:factions", "amount": "number"}}},
+  {"id": "give_item", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"item": "ref:items", "count": "number?"}}},
+  {"id": "take_item", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"item": "ref:items", "count": "number?"}}},
+  {"id": "viral_load", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"amount": "number"}}},
+  {"id": "pass_time", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"minutes": "number"}}},
+  {"id": "toast", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"text_key": "text"}}},
+  {"id": "ending", "script": "res://game/quests/rules/core_effects.gd", "params": {"fields": {"ending": "string"}}}
+]}
