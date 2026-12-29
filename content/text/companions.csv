@@ -39,16 +39,16 @@ companions.teo.first_2,You climbed. I'd started talking to the vent.
 companions.teo.first_3,"Something sleeps in the grocery. It screams in its sleep. So I stay up here, and my hand gets fatter."
 companions.teo.need,It needs a clean bandage. Mine was clean on Monday.
 companions.teo.give,Hold still. This will hurt.
-companions.teo.freed_1,That's better. That's a lot better.
-companions.teo.freed_2,"I'm Teo. I kept forty buses running on no money. Lead on, I'll climb what you climb."
+companions.teo.freed_1,"That's better. See, now it's just a hand again."
+companions.teo.freed_2,"I'm Teo. I kept two dozen buses running on no money. Lead on, I'll climb what you climb."
 companions.teo.hub,What do you need?
-companions.teo.home_hub,Your back door drags. I'll get to it.
+companions.teo.home_hub,"See, your back door drags. I'll get to it."
 companions.teo.follow,Right behind you.
-companions.teo.wait,I'll be here. Don't make it three days.
+companions.teo.wait,I'll be here. Don't leave me idling for three days.
 companions.teo.hide,I know how to be a bag of rags.
 companions.teo.home,"I'll have the kettle on, if there's a kettle."
 companions.teo.story_1,The last run was the elementary school. Sixteen kids on the 17. I drove them right up to the Line.
-companions.teo.story_2,They took the kids through and turned me around. The gate was open for as long as it takes to count to sixteen. I think about that.
+companions.teo.story_2,"They took the kids through and turned me around. The gate was open for as long as it takes to count to sixteen. See, that's not long."
 companions.teo.leave,"If it has an engine, or a door that won't open, you'll want me there."
 companions.teo.work,"Boards, hinges, anything with a screw in it. That's me."
 companions.teo.radio_1,"Is this thing on? My name is Teo. I'm on the roof of the plaza, the long one with the grocery."
@@ -64,7 +64,7 @@ companions.teo.dead,Nobody ever learned what became of the driver of the 17. Six
 companions.thole.name,Anneke Thole
 companions.thole.first_1,"A soldier without a rifle sits at the desk. She has filled in a form about herself, and signed it as the witness."
 companions.thole.first_2,"You're not relief. Stay on that side of the desk, I'm positive."
-companions.thole.first_3,Three points over the limit. I locked in forty people for less. They were very polite about it.
+companions.thole.first_3,Three points over the limit. I locked in twenty-six people for less. They were very polite about it.
 companions.thole.need,"One dose of suppressant would put me under the limit. I wouldn't ask, but you did come."
 companions.thole.give,Take it. You're under the limit now.
 companions.thole.freed_1,Under the limit. So that's what it feels like.
@@ -86,13 +86,13 @@ companions.thole.summary,Corporal Thole guarded the holding pens until her own t
 companions.thole.find,Get to the holding pens
 companions.thole.free,Talk to the corporal in the office of the pens
 companions.thole.bring_home,Bring Anneke to one of your hideouts
-companions.thole.saved,"Anneke read forty names into the record. She held up the paper, so that they could see it for themselves."
-companions.thole.left,Corporal Thole walked back to the wire with her hands up. It bought you eleven minutes.
+companions.thole.saved,"Anneke read twenty-six names into the record. She held up the paper, so that they could see it for themselves."
+companions.thole.left,Corporal Thole walked back to the wire with her hands up. It bought you seven minutes.
 companions.thole.dead,The form on the desk is complete. Under remarks it says: She came with me.
 companions.dahl.name,Sunniva Dahl
 companions.dahl.first_1,A broad woman in an orange coat lowers her binoculars. She has seen you coming for an hour.
-companions.dahl.first_2,You took the long way round the tanks. Good. The short way burns.
-companions.dahl.first_3,I count them at night. Two hundred and six yesterday. I write it down for whoever asks.
+companions.dahl.first_2,You took the long way around the tanks. Good. The short way burns.
+companions.dahl.first_3,"I count everybody at night. Ninety-four yesterday, that I can see from here. I write it down for whoever asks."
 companions.dahl.need,"The floodlight stays on when I go, or they come up after us. It takes one can of fuel."
 companions.dahl.give,One can. Fill it up.
 companions.dahl.freed_1,There. Let them look at that instead of us.
@@ -103,7 +103,7 @@ companions.dahl.follow,After you. I'll watch behind.
 companions.dahl.wait,Good spot. I can see the road.
 companions.dahl.hide,Then I'll be a coat on a hook.
 companions.dahl.home,I'll take the upstairs window.
-companions.dahl.story_1,"The day it began I had a box on the hook, eleven tonnes. They told me to put it on the ship and not to ask."
+companions.dahl.story_1,The day it began I had a box on the hook. Nine tons. They told me to put it on the ship and not to ask.
 companions.dahl.story_2,"It was cold on the outside, that box. I've had time to think about what they shipped in, and for whom."
 companions.dahl.leave,I'll be your eyes. You'll know what's coming before it knows you.
 companions.dahl.work,Put me at a window. Nobody will walk up to this house unseen.
@@ -114,7 +114,7 @@ companions.dahl.summary,"Sunniva Dahl ran a crane in The Stacks. She has kept wa
 companions.dahl.find,Get to the container port
 companions.dahl.free,Find Sunniva on the roof and give her fuel
 companions.dahl.bring_home,Bring Sunniva to one of your hideouts
-companions.dahl.saved,Sunniva told a hearing about a cold box and a ship. She brought her notebooks. They needed a trolley.
+companions.dahl.saved,Sunniva told a hearing about a cold box and a ship. She brought her notebooks. They needed a cart.
 companions.dahl.left,"From the far side you could still see the light that Sunniva kept on, so that you would find the way."
 companions.dahl.dead,Her notebook ends in the middle of a count.
 companions.rusk.name,Amos Rusk
@@ -126,12 +126,12 @@ companions.rusk.give,Drink. Slowly.
 companions.rusk.freed_1,Tastes of plastic. Best I ever had.
 companions.rusk.freed_2,"I'm too old to outrun it, but not to outwalk it. Let's go before dark."
 companions.rusk.hub,Speak up. The wax is in.
-companions.rusk.home_hub,Thin woods round here. I've set for worse.
+companions.rusk.home_hub,Thin woods around here. I've set for worse.
 companions.rusk.follow,Go on. I've a long stride left.
 companions.rusk.wait,I've sat out longer than this.
 companions.rusk.hide,Deer never saw me. Nor will they.
 companions.rusk.home,I'll come round by the creek. I'll be there.
-companions.rusk.story_1,"We had forty-one years. She used to call me in for supper from the porch, that's the sentence it has."
+companions.rusk.story_1,We had fifty-two years. She'd call me in for supper from the porch. That's the sentence it's got.
 companions.rusk.story_2,"First night, I set a plate. I'm not ashamed of that. The second night I put in the wax."
 companions.rusk.leave,I know how to walk where a thing expects you not to. Put me at the back.
 companions.rusk.work,"Snares, roots, dead men's cellars. You won't go hungry."
@@ -143,22 +143,22 @@ companions.rusk.find,Get to the old chapel
 companions.rusk.free,Bring the old hunter some water
 companions.rusk.bring_home,Bring Amos to one of your hideouts
 companions.rusk.saved,"Amos rents a room with a porch. In the evening he sits on it, and it is quiet, and he goes in by himself."
-companions.rusk.left,"Amos turned round at the treeline. He said that somebody was calling, and that this time it was her."
+companions.rusk.left,"Amos turned around at the tree line. He said that somebody was calling, and that this time it was her."
 companions.rusk.dead,"They found wax plugs, a pair, laid neatly on a stone."
 companions.imani.name,Imani Frost
-companions.imani.first_1,A woman in grey scrubs is folding a sheet over somebody on the office floor. She does the corners properly.
+companions.imani.first_1,A woman in gray scrubs is folding a sheet over somebody on the office floor. She does the corners properly.
 companions.imani.first_2,He went at four this morning. I said I'd stay until he did.
 companions.imani.first_3,Give me a minute. Then tell me what you came for.
 companions.imani.need,I won't walk out there with empty hands. Bring me a first aid kit and I'm yours.
 companions.imani.give,Here. Take the whole kit.
 companions.imani.freed_1,"Gauze, saline, scissors. You have no idea."
 companions.imani.freed_2,All right. My shift is over. Where do we go?
-companions.imani.hub,Are you hurt? Then talk.
-companions.imani.home_hub,Sit down when you talk to me. You look grey.
-companions.imani.follow,Go. I'm used to walking fast.
+companions.imani.hub,I'm going to look at you while we talk. Go on.
+companions.imani.home_hub,I'm going to ask you to sit down. You look gray.
+companions.imani.follow,"I'm right behind you, on your left. I'm used to walking fast."
 companions.imani.wait,I'll wait. I'm good at it.
 companions.imani.hide,Nobody looks under a sheet.
-companions.imani.home,I'll boil water. Somebody will need it.
+companions.imani.home,I'll go and boil water. Somebody's going to need it.
 companions.imani.story_1,They evacuated the ward from the top floor down. My floor was the third. The helicopters stopped at the fifth.
 companions.imani.story_2,Nine beds. I told each of them it would be soon. I still can't say that word.
 companions.imani.leave,Someone always bleeds on the way out. I'll be there for that.
@@ -174,21 +174,21 @@ companions.imani.saved,"Imani works nights again. When a patient asks if she wil
 companions.imani.left,Imani heard somebody calling from the wrong side. She went back with the kit under her arm.
 companions.imani.dead,There were nine beds on the third floor. Now there are ten names.
 companions.kit.name,Kit Alvarado
-companions.kit.first_1,"A teenager lies flat on the roof with a satchel for a pillow, watching the gap they cannot cross."
+companions.kit.first_1,"A teenager lies flat on the roof with a satchel for a pillow, watching a gap they can't cross."
 companions.kit.first_2,You're not from the terminal. Nobody from the terminal jumps like that.
 companions.kit.first_3,I've done that gap a hundred times. Not on two days of nothing.
-companions.kit.need,"Got any food? Real food, out of a tin?"
+companions.kit.need,"Got any food? Like, real food? Out of a can?"
 companions.kit.give,Peaches. Don't eat them all at once.
 companions.kit.freed_1,Too late.
 companions.kit.freed_2,Okay. I'm Kit. I know every roof here. Try to keep up.
 companions.kit.hub,Yeah? What?
-companions.kit.home_hub,I found a way up to your roof. I found three.
+companions.kit.home_hub,"I found a way up to your roof. Okay, I found three."
 companions.kit.follow,"Finally. Go, go."
 companions.kit.wait,Boring. Fine.
 companions.kit.hide,You won't find me either.
 companions.kit.home,Race you. I'll win.
-companions.kit.story_1,"Bex is my sister. She runs the long routes, I get the short ones. We don't really talk about it."
-companions.kit.story_2,She thinks I stopped after the first month. So don't tell her about the plank.
+companions.kit.story_1,"Bex is my sister. She gets the long routes, I get the short ones. It's fine. We don't talk about it."
+companions.kit.story_2,"She thinks I quit after the first month. So, like, don't tell her about the plank."
 companions.kit.leave,"You'll need somebody small and quick. That's me, both of them."
 companions.kit.work,"I can find things. People never look up, so there's stuff everywhere."
 companions.kit.radio_1,"Hey. Hey, terminal? It's Kit. The plank is gone, the one by the print works."
@@ -198,6 +198,6 @@ companions.kit.summary,Kit Alvarado is seventeen and carries messages over the r
 companions.kit.find,Get to the Courier print works
 companions.kit.free,Bring Kit something to eat on the roof
 companions.kit.bring_home,Bring Kit to one of your hideouts
-companions.kit.saved,Kit is not allowed on the roof of the new school. The caretaker has stopped putting the ladder away.
+companions.kit.saved,Kit is not allowed on the roof of the new school. The janitor has stopped putting the ladder away.
 companions.kit.left,"Kit went ahead to look, as always. This time nobody saw them come back over the edge."
 companions.kit.dead,"At the terminal, somebody still writes notes. They lie in a stack with nobody to carry them."

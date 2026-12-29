@@ -6,27 +6,23 @@
     "faction": "faction.holdouts",
     "words": {
       "topic": "Is there any work?",
-      "hello": "There is always work. There are never enough hands. Today it is this.",
-      "accept": "I will do it.",
+      "hello": "Oh, good, somebody with legs. I've got a page and a half of small jobs here, take your pick.",
+      "accept": "I'll do it.",
       "other": "What else is there?",
       "leave": "Not today.",
       "report": "Report to Pruitt at the hall",
-      "thanks": "That is done, then. One thing less to lie awake over. This is yours."
+      "thanks": "There, that's crossed out. Now don't run off, this is for you. And there's a page two."
     }
   },
   {
     "id": "job.holdouts.clear",
     "kind": "clear",
-    "words": {
-      "title": "Clear {name}",
-      "summary": "A pack has moved into {name}.",
-      "offer": "A pack has moved into {name}. People walk past there for water. I would like them to be able to go on walking.",
-      "work": "Clear {name}"
-    },
+    "words": {"title": "Clear {name}", "summary": "A pack has moved into {name}.", "work": "Clear {name}"},
     "targets": [
       {
         "key": "school",
         "name": "the school",
+        "offer": "You know the school? There's a pack got in. Folks walk by there for water, and one of my ladies won't go around, she says it's her street.",
         "location": "location.millrace.school",
         "enemy": "enemy.husk",
         "count": 5
@@ -34,6 +30,7 @@
       {
         "key": "strip_mall",
         "name": "the strip mall",
+        "offer": "Since you're up. The strip mall has a pack in it again. I need them out before somebody goes shopping.",
         "location": "location.millrace.strip_mall",
         "enemy": "enemy.husk",
         "count": 5
@@ -41,6 +38,7 @@
       {
         "key": "station",
         "name": "the station",
+        "offer": "It's the station, dear. A whole pack of them, standing about on the platform like it's a workday. Would you see to it?",
         "location": "location.millrace.station",
         "enemy": "enemy.sprinter",
         "count": 3
@@ -59,12 +57,23 @@
     "words": {
       "title": "Hunt {name}",
       "summary": "The hall wants fewer of them on the roads.",
-      "offer": "The night watch keeps seeing {name} on our road, and then nobody sleeps. Get rid of them for us. I don't care where you find them.",
       "work": "Put down {name}"
     },
     "targets": [
-      {"key": "shrieker", "name": "two shriekers", "enemy": "enemy.shrieker", "count": 2},
-      {"key": "sprinter", "name": "four sprinters", "enemy": "enemy.sprinter", "count": 4}
+      {
+        "key": "shrieker",
+        "name": "two shriekers",
+        "offer": "Two shriekers on our road, every night this week. I've got children sleeping in the choir stalls with hats on. Get rid of them for me? Anywhere you find them.",
+        "enemy": "enemy.shrieker",
+        "count": 2
+      },
+      {
+        "key": "sprinter",
+        "name": "four sprinters",
+        "offer": "Four sprinters. The boys on the night watch have started giving them names, and I won't have it. Four, please, and I'm not fussy which.",
+        "enemy": "enemy.sprinter",
+        "count": 4
+      }
     ],
     "rewards": [{"do": "give_item", "item": "item.shells", "count": 5}, {"do": "give_item", "item": "item.canned_food"}],
     "reputation": 5,
@@ -73,16 +82,29 @@
   {
     "id": "job.holdouts.bring",
     "kind": "bring",
-    "words": {
-      "title": "Bring {name}",
-      "summary": "The hall has run out again.",
-      "offer": "We are out again. {name} would see us through the week. I do not ask where things come from.",
-      "work": "Bring Pruitt {name}"
-    },
+    "words": {"title": "Bring {name}", "summary": "The hall has run out again.", "work": "Bring Pruitt {name}"},
     "targets": [
-      {"key": "wood", "name": "six planks", "item": "item.wood", "count": 6},
-      {"key": "canned_food", "name": "three tins of food", "item": "item.canned_food", "count": 3},
-      {"key": "cloth", "name": "four pieces of cloth", "item": "item.cloth", "count": 4}
+      {
+        "key": "wood",
+        "name": "six planks",
+        "offer": "Planks. We've burned the hymn board and I'm looking at the pews. Six would save me a talk with the Lord.",
+        "item": "item.wood",
+        "count": 6
+      },
+      {
+        "key": "canned_food",
+        "name": "three cans of food",
+        "offer": "I could use three cans of food. It's soup tonight, and just now it's mostly the idea of soup.",
+        "item": "item.canned_food",
+        "count": 3
+      },
+      {
+        "key": "cloth",
+        "name": "four pieces of cloth",
+        "offer": "Four pieces of cloth, if you see any. I've got diapers to make and I've already cut up the altar cloth.",
+        "item": "item.cloth",
+        "count": 4
+      }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.painkillers", "count": 2},
@@ -94,15 +116,20 @@
   {
     "id": "job.holdouts.scout",
     "kind": "scout",
-    "words": {
-      "title": "Look in on {name}",
-      "summary": "Nobody has been to {name} for days.",
-      "offer": "Nobody has come back from {name} to say that it is all right, and nobody has come back to say that it is not. Go and look. Only look.",
-      "work": "Go to {name}"
-    },
+    "words": {"title": "Look in on {name}", "summary": "Nobody has been to {name} for days.", "work": "Go to {name}"},
     "targets": [
-      {"key": "water_tower", "name": "the water tower", "location": "location.millrace.water_tower"},
-      {"key": "river_bridge", "name": "the river bridge", "location": "location.millrace.river_bridge"}
+      {
+        "key": "water_tower",
+        "name": "the water tower",
+        "offer": "I need somebody to look in on the water tower. Just look! Then come back here and tell me it's still standing.",
+        "location": "location.millrace.water_tower"
+      },
+      {
+        "key": "river_bridge",
+        "name": "the river bridge",
+        "offer": "It's days since anybody's been by the river bridge. Go and have a look, would you, and hold on to your hat. That's all. Just look.",
+        "location": "location.millrace.river_bridge"
+      }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.water_bottle", "count": 2},
@@ -117,15 +144,21 @@
     "words": {
       "title": "A parcel for {name}",
       "summary": "Somebody at {name} is waiting for a parcel from the hall.",
-      "offer": "There is somebody at {name} who will not come to the hall, and will not take help. So we leave it, and nobody says anything. Will you carry it?",
       "work": "Leave the parcel at {name}",
       "use": "Leave the parcel"
     },
     "targets": [
-      {"key": "station", "name": "the station", "location": "location.millrace.station", "cell": [56, 24]},
+      {
+        "key": "station",
+        "name": "the station",
+        "offer": "There's a man at the station who won't come in and won't take charity. So I lose a parcel there every week. Would you go and lose this one?",
+        "location": "location.millrace.station",
+        "cell": [56, 24]
+      },
       {
         "key": "river_bridge",
         "name": "the toll house on the bridge",
+        "offer": "This goes to the toll house, on the bridge. Leave it on the step and don't knock. If you knock, he gives it back.",
         "location": "location.millrace.river_bridge",
         "cell": [6, 33]
       }

@@ -1,26 +1,26 @@
 keys,en
 main.osei.name,Marguerite Osei
-main.osei.bark_1,Doors stay shut after nine.
+main.osei.bark_1,"Doors close at nine. No exceptions, I drive this one."
 main.sayre.name,Emmett Sayre
-main.sayre.bark_1,I never forget a face. I sell them.
+main.sayre.bark_1,A new face! How delightful. Do turn to the light.
 main.tran.name,Josie Tran
-main.tran.bark_1,Check your line twice.
+main.tran.bark_1,Check your knot. Now check it like it's somebody else's.
 main.brandt.name,Tobias Brandt
-main.brandt.bark_1,Everybody pays.
+main.brandt.bark_1,Mind the edge. The river's hungry this time of day.
 main.kowal.name,Magda Kowal
-main.kowal.bark_1,"Pass me that. No, the other one."
+main.kowal.bark_1,"Half-inch. No, the, that one. Thanks."
 main.lindqvist.name,Ruth Lindqvist
-main.lindqvist.bark_1,Mind the porch step.
+main.lindqvist.bark_1,"Mind the third step. She's rotten, like the rest of us."
 main.aurel.name,Mother Aurel
 main.aurel.bark_1,Softly. They are asleep.
 main.solvay.name,Imre Solvay
 main.solvay.bark_1,Please do not turn on the light.
 main.hale.name,Corporal Hale
-main.hale.bark_1,I did not see you.
+main.hale.bark_1,"I didn't see you. I mean, I did."
 main.reyes.name,Captain Dana Reyes
-main.reyes.bark_1,Hands where I can see them.
+main.reyes.bark_1,Hands. Where I can see them.
 main.wren.name,Wren
-main.wren.bark_1,Keep your voice low.
+main.wren.bark_1,Keep your voice down. Sorry. Please.
 main.recorder.name,Flight recorder
 main.item.orders.name,Flight recorder
 main.item.orders.desc,An orange box from an Authority helicopter. Somebody talked while it was running.
@@ -42,159 +42,159 @@ main.terminal.title,The terminal
 main.terminal.summary,Two hundred people live in the bus terminal in Brennock. Marguerite Osei runs it.
 main.terminal.there,Find the bus terminal
 main.terminal.osei,Talk to Marguerite Osei
-main.over.a_1,You are across. I was holding my breath. I did not know I still did that.
-main.over.a_2,The streets there belong to them. The roofs belong to the Holdouts. Go up as soon as you can.
-main.over.a_3,"Look for the bus terminal. If there are lights, it is standing."
+main.over.a_1,You're across. I was holding my breath. I didn't know I still did that.
+main.over.a_2,The streets over there are theirs. The roofs are the Holdouts'. So get up high as soon as you can.
+main.over.a_3,"Look for the bus terminal. If there are lights on, it's still standing."
 main.osei_first.a_1,A tall woman is writing names on the back of a timetable. She finishes the line before she looks up.
-main.osei_first.a_2,You came over the Mill Race. Nobody has done that since the gate shut.
-main.osei_first.a_3,Marguerite Osei. I drove the 14 for nineteen years. Now I drive this.
+main.osei_first.a_2,You came over the Mill Race. Nobody's done that run since the gate shut.
+main.osei_first.a_3,Marguerite Osei. I drove the 14 for nineteen years. This is the same job with fewer windows.
 main.osei_first.a_c1,Ines Calloway sent me.
-main.osei_first.a_c2,I am trying to get out of Calder.
-main.osei_first.ines_1,Ines is alive. Good. That is one name I can rub out of the wrong column.
-main.osei_first.out_1,Everybody here is trying to get out. I have two hundred and six people and no way to do it.
-main.osei_first.out_2,Three nights ago an Authority helicopter came down on a roof downtown. They do not fly for nothing.
-main.osei_first.out_3,I want to know what it was doing here. Josie Tran can tell you the way. She strung the lines up there.
-main.osei_first.out_c1,I will look at it.
+main.osei_first.a_c2,I'm trying to get out of Calder.
+main.osei_first.ines_1,Ines is alive? Well. I had her down in the wrong column. Give me that eraser.
+main.osei_first.out_1,"So's everybody here. I've got two hundred and six on board, and no road."
+main.osei_first.out_2,Three nights ago an Authority helicopter came down on a roof downtown. They don't run a service out here for nothing.
+main.osei_first.out_3,"I want to know what it was carrying. Ask Josie Tran for the way, she strung the lines up there."
+main.osei_first.out_c1,I'll take a look.
 main.osei_first.out_c2,What do I get?
-main.osei_first.get_1,"A bed, a bowl, and a door that somebody else guards. Ask around what that is worth."
+main.osei_first.get_1,"A bed, a bowl, and somebody else on the door at night. Ask around what that goes for."
 main.rooftops.title,What fell on the roof
 main.rooftops.summary,An Authority helicopter came down on a roof in Brennock. Osei wants to know why.
 main.rooftops.tran,Ask Josie Tran for the way over the roofs
 main.rooftops.recorder,Search the crashed helicopter
 main.tran_first.a_1,She has a climbing harness on and a coil of cable over each shoulder.
-main.tran_first.a_2,You are the one from the line depot. Then I do not have to explain rope to you.
-main.tran_first.a_3,"The helicopter is on the tower with the broken corner. Stay high the whole way. The lines hold, I hung them."
-main.tran_first.a_4,"Go by day. At night something hunts up there, and it does not need the lines."
+main.tran_first.a_2,"You're the one from the line depot? Oh, thank God, a stagehand. I won't have to explain rope."
+main.tran_first.a_3,"It's on the tower with the broken corner. Stay up in the grid the whole way. They'll hold, I hung them. Show me that knot."
+main.tran_first.a_4,"Matinees only. There's something hunts up there after dark, and it doesn't need the lines."
 main.tran_first.a_c1,What hunts up there?
-main.tran_first.a_c2,I will stay high.
-main.tran_first.jar_1,"We call them nightjars. You hear a click, and then you do not hear anything."
-main.tran_first.jar_2,They hate the violet lamps. Nothing else stops them.
+main.tran_first.a_c2,I'll stay high.
+main.tran_first.jar_1,"Nightjars, we call them. First you get a click. That's your cue, and there's only the one."
+main.tran_first.jar_2,"They can't stand the violet lamps. We've tried fire, we've tried noise, we tried a trombone. Just the lamps."
 main.crash.a_1,"The pilot is still strapped in. He has been dead for days, and nobody has come for him."
 main.crash.a_2,"There is a sheet of paper on his knee, with the streets of Brennock drawn in squares. Every square has a number."
 main.crash.a_3,Behind the seat is an orange box with a handle. A flight recorder.
 main.crash.a_c1,Take the box.
-main.crash_call.a_1,"You have a recorder? Then somebody talked in that cabin, and it wrote it down."
-main.crash_call.a_2,"Those boxes are locked with a code. I can open it, if you hold it up to a set. Do not ask me how. Not yet."
+main.crash_call.a_1,"You've got a recorder? Then somebody talked in that cabin, and it was listening."
+main.crash_call.a_2,"Those are locked with a code. I can open it, if you hold it up to a set. Don't ask me how. I mean, ask me later."
 main.date.title,Squares on a map
-main.date.summary,The flight recorder has a voice in it. Wren says they can open it over the radio.
+main.date.summary,The flight recorder has a voice in it. Wren says it can be opened over the radio.
 main.date.wren,Play the recorder to Wren on a radio
 main.date.osei,Tell Marguerite Osei what is coming
-main.wren_date.a_1,Hold it against the microphone. Closer. Now wait.
-main.wren_date.a_2,"Marking run four, Brennock centre. Grid is good. Fuel load confirmed for all squares."
+main.wren_date.a_1,"Hold it up to the microphone. Closer. Sorry, not that close. Now wait."
+main.wren_date.a_2,"Marking run four, Brennock center. Grid is good. Fuel load confirmed, all squares."
 main.wren_date.a_3,"Copy. Cauterize stays on the calendar. Millrace first, then north, one town at a time."
 main.wren_date.a_4,Evening of day seventy. Everybody out of the air by nine.
-main.wren_date.a_5,Date to follow. They will not give us long.
+main.wren_date.a_5,Date to follow. They won't give us long.
 main.wren_date.a_6,And the people down there? I saw washing on a line.
-main.wren_date.a_7,There are no people down there. Read your sheet.
+main.wren_date.a_7,There's nobody down there. Read your sheet.
 main.wren_date.b_1,For a while there is only the hum of the set.
 main.wren_date.b_2,"Day seventy, by their count. By yours, that's the thirtieth evening since you answered me."
 main.wren_date.b_c1,Wren? Did you know?
-main.wren_date.b_c2,They are going to burn it all.
-main.wren_date.knew_1,I knew the word. I have seen it at the top of a page. I did not know it was a date.
-main.wren_date.knew_2,I should have told you about the word.
+main.wren_date.b_c2,They're going to burn it all.
+main.wren_date.knew_1,"I knew the word. I'd seen it at the top of a page. I didn't know it was, I thought it was a name for a file."
+main.wren_date.knew_2,I should've told you about the word.
 main.wren_date.knew_c1,Yes. You should have.
-main.wren_date.knew_c2,You are telling me now.
-main.wren_date.burn_1,Yes. That is what the squares are for.
-main.wren_date.after_1,Go to Osei. Tell her to her face. That is not a thing to hear from a radio.
+main.wren_date.knew_c2,You're telling me now.
+main.wren_date.burn_1,Yes. That's what the squares are. Copy. Yes.
+main.wren_date.after_1,Go to Osei. Tell her in person. Nobody ought to get that from a radio.
 main.osei_date.a_1,She listens to the end. Then she turns the timetable over and looks at the names.
-main.osei_date.a_2,"Washing on a line. That's ours. Mrs. Bertram, on the north roof, every Tuesday."
-main.osei_date.a_3,"So I have a date now. I have wanted one for weeks, and I would like to give it back."
-main.osei_date.a_4,No date. So every evening could be the one.
-main.osei_date.a_5,Do I tell them? You have been outside. You tell me what people do when they hear a thing like that.
+main.osei_date.a_2,"Washing on a line. That's ours. That's Mrs. Bertram, on the north roof, every Tuesday."
+main.osei_date.a_3,"Well, I kept asking for a timetable. Now I've got one, and there's only the one departure on it."
+main.osei_date.a_4,No date. So it could be any evening. I can't run people on that.
+main.osei_date.a_5,"Do I tell them? You've been out there. What do people do, when you tell them a thing like that?"
 main.osei_date.a_c1,Tell them. They have a right to know.
-main.osei_date.a_c2,Wait until there is a way out.
-main.osei_date.tell_1,Yes. I will do it after supper. People should eat first.
-main.osei_date.wait_1,"Then two of us carry it. And that boy at the kitchen door, who thinks I do not see him."
-main.osei_date.plan_1,Now find me a way out that is wider than one person. Josie has an idea about the mast.
-main.osei_date.plan_2,"And there is Emmett Sayre, by the ticket windows. I do not like him. Talk to him anyway."
+main.osei_date.a_c2,Wait until there's a way out.
+main.osei_date.tell_1,All right. After supper. They'll want something in their stomachs.
+main.osei_date.wait_1,"Then it's you and me. And that boy by the kitchen door, who thinks I can't see him."
+main.osei_date.plan_1,Now find me a way out that takes more than one passenger. Josie's got an idea about the mast.
+main.osei_date.plan_2,"And there's Emmett Sayre, by the ticket windows. I don't like him. Go and talk to him anyway."
 main.ways.title,Wider than one person
 main.ways.summary,There may be more than one way out. Ask the people in the terminal who think about it all day.
 main.ways.tran,Ask Josie Tran about the mast
 main.ways.sayre,Ask Emmett Sayre what he sells
 main.ways.board,Look at an escape board
 main.ways.osei,Talk it over with Marguerite Osei
-main.tran_mast.a_1,"The mast? The transmitter is fine. I was up there on day ten. It wants parts, power and somebody with a voice."
-main.tran_mast.a_2,"But who believes a voice? The Authority would say it is a tape, or a trick, or a sick man."
-main.tran_mast.a_3,Bring something that nobody can say away. Papers with stamps. A name they know.
+main.tran_mast.a_1,"The mast? The mast's gorgeous. I was up there on day ten. She wants parts, power, and somebody with a voice."
+main.tran_mast.a_2,"But who's going to buy it? They'll say it's a tape. They'll say it's a trick, or some poor guy with a fever."
+main.tran_mast.a_3,"So bring me props. Real ones. Papers with stamps, and a name they know from the news."
 main.tran_mast.a_c1,I have a flight recorder.
-main.tran_mast.a_c2,I will find something.
-main.tran_mast.rec_1,That is one. It says when. It does not say that they knew about us. Get me the part where they knew.
+main.tran_mast.a_c2,I'll find something.
+main.tran_mast.rec_1,"Okay, that's when. That's your first act. Now get me the bit where they knew we were in here."
 main.sayre_first.a_1,"He has a clean collar, and he smells of soap. Nobody else in this hall has any soap."
-main.sayre_first.a_2,"Emmett Sayre. I was a notary. I still am, if you ask the right people."
-main.sayre_first.a_3,"The Authority lets its contractors in and out through Checkpoint 9. A face, a uniform, a sheet with a stamp."
-main.sayre_first.a_4,"I can make the sheet. I can make you somebody. I cannot make your blood clean, and they do look."
+main.sayre_first.a_2,"Emmett Sayre, notary public. What a splendid coat that must have been. Do sit."
+main.sayre_first.a_3,"The Authority's contractors come and go through Checkpoint 9, you know. A face, a uniform, a sheet with a stamp."
+main.sayre_first.a_4,"The sheet I can make you, and a very pretty one. I can make you somebody. Your blood I must leave to you, and they do look."
 main.sayre_first.a_c1,Whose names do you sell?
 main.sayre_first.a_c2,Why are you still here?
-main.sayre_first.a_c3,I will think about it.
-main.sayre_first.whose_1,People who do not need them any more. I write each one down. Somebody will ask one day.
-main.sayre_first.here_1,"Because I am on their list, and I drew half of it. No sheet of mine will ever carry me."
-main.sayre_first.b_1,"Go through my door alone, mind. It is not wide."
-main.sayre_first.b_c1,I will think about it.
-main.osei_ways.a_1,"So. Emmett's door is one person wide, and Josie's needs a proof that we do not have."
-main.osei_ways.a_2,The number on that pilot's sheet is an Ostrander number. My sister cleaned offices there. She knew the letterhead.
-main.osei_ways.a_3,"Ostrander Biologics. Their campus is in The Stacks, behind the refinery. If they wrote it down, it is there."
+main.sayre_first.a_c3,I'll think about it.
+main.sayre_first.whose_1,What a decent thing to ask. They belonged to people who've finished with them. I keep a register. It's only manners.
+main.sayre_first.here_1,"Ah. You see, there's a list at that gate, and I drew up half of it. They'd know my hand anywhere."
+main.sayre_first.b_1,"It's a door for one, I'm afraid. I do say that to everybody, before they pay."
+main.sayre_first.b_c1,I'll think about it.
+main.osei_ways.a_1,"So Emmett's door seats one, and Josie's needs proof we haven't got."
+main.osei_ways.a_2,"That number on the pilot's sheet, that's an Ostrander number. My sister cleaned offices there. She used to bring the notepads home."
+main.osei_ways.a_3,"Ostrander Biologics. They're in The Stacks, behind the refinery. If they wrote it down, that's where it'll be."
 main.osei_ways.a_c1,How do I get to The Stacks?
 main.osei_ways.a_c2,What happened to your sister?
-main.osei_ways.sister_1,She went to work on the Monday. That is all anybody can tell me.
-main.osei_ways.how_1,"The freight tunnel. The door is electric, and the power on our side is out. You know power."
-main.osei_ways.how_2,"On the other side are the Ferrymen. They will let you pass, and they will count your fingers after."
-main.osei_ways.how_c1,I will open it.
+main.osei_ways.sister_1,"She caught the 6:10 that Monday, same as always. I've asked everybody who was on it."
+main.osei_ways.how_1,Freight tunnel. The door's electric and our side's dead. You're the one from the power company.
+main.osei_ways.how_2,After that you're with the Ferrymen. They'll let you through. Count your fingers when you're past them.
+main.osei_ways.how_c1,I'll open it.
 main.tunnel.title,The freight tunnel
 main.tunnel.summary,The freight tunnel leads under the hill to The Stacks. Its door has no power.
 main.tunnel.switch,Restore the power at the freight tunnel
-main.tunnel_open.a_1,That is the tunnel. I heard the whole line wake up.
-main.tunnel_open.a_2,The Ferrymen hold the river on the other side. Ask for a man they call Toll. He will want paying for his name.
-main.osei.hub_1,Sit down if you want to talk. I have to keep counting.
-main.osei.hub_2,They know now. Nobody shouted. Somebody swept the floor.
+main.tunnel_open.a_1,That's the tunnel! I heard the whole line wake up. Sorry. That was loud. I'm meant to be asleep.
+main.tunnel_open.a_2,The Ferrymen have the river on the other side. Ask for the one they call Toll. He'll want paying before he tells you his name.
+main.osei.hub_1,"Sit, if you want to talk. Mind the timetable, that's everybody."
+main.osei.hub_2,They know now. I thought there'd be shouting. Somebody got a broom and did the whole floor.
 main.osei.hub_c1,How do you keep this place going?
 main.osei.hub_c2,What do you know about the Authority?
-main.osei.hub_c3,Is there news?
+main.osei.hub_c3,Any news?
 main.osei.hub_c4,I have to go.
-main.osei.how_1,"Same as a bus. You leave on time, you do not take money for a seat, and nobody stands in front of the line."
-main.osei.fca_1,They came on day six with loudspeakers and told us to stay calm. On day nine they took the loudspeakers away.
-main.osei.news_1,"Bring me something from Ostrander, and I will have news."
-main.osei.news_2,You showed me the count. I read our number out at supper. They clapped. I did not know what to do.
-main.osei.news_3,"Two born, one dead, soup on Thursday. That is the news."
-main.tran.hub_1,Watch your feet. What is it?
-main.tran.hub_c1,What is the mast like?
+main.osei.how_1,"Same as a bus. Leave on time, don't sell anybody a seat twice, and nobody talks to the driver."
+main.osei.fca_1,"They came on day six, with loudspeakers. Stay calm, they said. Day nine they came back for the loudspeakers."
+main.osei.news_1,"Two new roofs mapped, and the toilet on platform four works. Bring me something from Ostrander, and I'll have better."
+main.osei.news_2,"You showed me that count. So I read ours out at supper, two hundred and six. They clapped. I didn't know where to look."
+main.osei.news_3,"Two born, one dead. Soup's on Thursday."
+main.tran.hub_1,"Mind your feet. Mind that. Okay, you're clear, what is it?"
+main.tran.hub_c1,What's the mast like?
 main.tran.hub_c2,Where did you learn this?
 main.tran.hub_c3,Stay safe up there.
-main.tran.mast_1,"Tall. In a wind it hums, and you feel it in your teeth. From the top you can see the Line."
-main.tran.learn_1,"Theatre. I hung lamps over actors for ten years. Nobody died, except on purpose."
-main.sayre.hub_1,Discretion is included in the price.
+main.tran.mast_1,"Tall. When the wind's up she hums, and you get it in your teeth. From the top you can see right to the Line."
+main.tran.learn_1,"Theater! Ten years hanging lamps over actors. I only ever dropped one, and it was a dress rehearsal."
+main.sayre.hub_1,My dear friend. You look rested. Whom shall we make of you today?
 main.sayre.hub_c1,Tell me about Checkpoint 9 again.
 main.sayre.hub_c2,Nothing today.
-main.sayre.nine_1,"A uniform, a sheet, and blood that does not show. Two of them you can buy."
-main.sayre.nine_2,I can start whenever you make it your plan.
+main.sayre.nine_1,"A uniform, a sheet, and clean blood. The first two are a matter of price, and I'm very reasonable."
+main.sayre.nine_2,"Say the word, and I'll warm the ink. No hurry at all."
 main.toll.title,Toll
 main.toll.summary,The Ferrymen hold the river port. Nobody passes without paying their boss.
 main.toll.there,Find the Ferrymen at the dock
 main.toll.toll,Ask for the man they call Toll
 main.toll.fuel,Bring Brandt fuel
-main.toll.owe,Or owe him a favour
+main.toll.owe,Or owe him a favor
 main.toll.campus,Ask Brandt about the Ostrander campus
 main.brandt_first.a_1,A big man sits in a barber's chair on the quay. Two others stand behind it and watch your hands.
-main.brandt_first.a_2,"Tobias Brandt. My friends say Toll, and so do the others. You walked through my tunnel."
-main.brandt_first.a_3,"Everybody pays. It is nothing personal, it is how I know who is a person."
-main.brandt_first.a_c1,What is the price?
-main.brandt_first.a_c2,It is not your tunnel.
-main.brandt_first.mine_1,It has my people at the end of it. Show me a better deed.
-main.brandt_first.price_1,"Three cans of fuel. Or you owe me one, and I choose when. Fuel is cheaper. Everybody says so afterwards."
-main.brandt_pay.a_1,Three cans. Set them down there. Slowly.
-main.brandt_pay.a_2,I do not see three cans.
+main.brandt_first.a_2,"Tobias Brandt! Toll, to my friends, and to the ones who are late. That was my tunnel you walked through. Sit, there's fish."
+main.brandt_first.a_3,The fish is free. The tunnel isn't. The river's got to eat too.
+main.brandt_first.a_c1,What's the price?
+main.brandt_first.a_c2,It's not your tunnel.
+main.brandt_first.mine_1,"Is that so? Go back and ask the man at the end of it. He's got a deed about so long, with a trigger on it."
+main.brandt_first.price_1,"Three cans of fuel. Or you owe me one, and I say when. Take the fuel. I like you, so take the fuel."
+main.brandt_pay.a_1,"Three cans. Beautiful. Set them down there, nice and slow, he's nervous."
+main.brandt_pay.a_2,You came back with your hands empty. The river notices a thing like that.
 main.brandt_pay.a_c1,Then I owe you one.
-main.brandt_pay.a_c2,A moment.
+main.brandt_pay.a_c2,Give me a moment.
 main.brandt_pay.owe_1,He writes something small in a small book.
-main.brandt_pay.owe_2,Good. Now you are a person.
-main.brandt_campus.a_1,Paid is paid. Ask.
+main.brandt_pay.owe_2,"There, you're in the book! Have some fish. We're going to know each other a long time."
+main.brandt_campus.a_1,Paid is paid. Ask me anything. The first one's free.
 main.brandt_campus.a_c1,How do I get into the Ostrander campus?
 main.brandt_campus.a_c2,Can you take people out by the river?
-main.brandt_campus.river_1,"Past their searchlights? At night, in the right weather, with an engine that does not cough. It has been done."
-main.brandt_campus.river_2,"Magda has the boat in pieces. Talk to her, if you ever want to be cargo."
+main.brandt_campus.river_1,"Past their searchlights? With a dark night, bad weather and an engine that doesn't cough. The river's done it before."
+main.brandt_campus.river_2,"Magda's got the boat in pieces. Go see her, if you ever feel like being cargo."
 main.brandt_campus.b_c1,And the Ostrander campus?
-main.brandt_campus.campus_1,"The fence is down on the refinery side. My people do not go in. Not for money, and I have offered."
-main.brandt_campus.campus_2,The archive is upstairs and dry. The laboratory is not dry.
-main.brandt_campus.campus_3,And here is one for free. The Authority has a fuel train in my yard. It is not for lorries. Ask Magda.
+main.brandt_campus.campus_1,"There's a hole in the fence, refinery side. My people won't go in. I offered them double. I offered them a boat."
+main.brandt_campus.campus_2,"The archive's upstairs, nice and dry. The laboratory's downstairs. Wear boots."
+main.brandt_campus.campus_3,And this one's on the house. The Authority has a fuel train sitting in my yard. You couldn't run a truck on it. Ask Magda.
 main.campus.title,Not for release
 main.campus.summary,Ostrander Biologics made a sheet for that pilot. Whatever else they wrote down is still on their campus.
 main.campus.archive,Search the archive on the Ostrander campus
@@ -207,23 +207,23 @@ main.archive.a_4,"And in the corner of every page, two small letters. E. W., Sig
 main.archive.a_c1,Take the pages.
 main.lab.a_1,The cold room has been open for weeks. The smell is only old now.
 main.lab.a_2,"PX-4, says the board. Under it a list of names, and one is crossed out. SOLVAY, I. Refused to sign."
-main.lab.a_3,"Somebody has pencilled beside it: gone north to Coldwater, with the ones who live in the dark."
+main.lab.a_3,"Somebody has penciled beside it: gone north to Coldwater, with the ones who live in the dark."
 main.lab.a_c1,Remember the name.
 main.wren_count.a_1,Go ahead. What did they write down?
 main.wren_count.a_c1,They counted us. Every day.
 main.wren_count.b_1,"You read out one number, the last one. You don't say which sheet it's from."
 main.wren_count.b_2,Four thousand three hundred and six. Yes. That was the morning it rained.
-main.wren_count.b_3,That is the proof you need. That is them knowing.
+main.wren_count.b_3,"That's your proof. That's them knowing. Copy. That's, yes."
 main.wren_count.b_c1,"Every page is signed E. W., Signals."
 main.wren_count.b_c2,I didn't tell you which day that was.
 main.wren_count.ew_1,The hum again. Longer this time.
 main.wren_count.ew_2,There are a lot of initials in the world.
 main.wren_count.ew_c1,"Tell me the truth, Wren."
-main.wren_count.ew_c2,"When you are ready, then."
-main.wren_count.press_1,"If I say it on this band, somebody hears it who is not you. Get to the Line, and I will say it to your face."
-main.wren_count.leave_1,"Thank you. I will be. Get to the Line, and I will say it to your face."
-main.wren_count.next_1,Solvay is the name you want. A page can be called a forgery. A man who was there cannot.
-main.wren_count.next_2,Coldwater lies past the dam. Brandt keeps the wheel for the gate.
+main.wren_count.ew_c2,"When you're ready, then."
+main.wren_count.press_1,Not on this band. Other people can hear it. Get to the Line and I'll say it to your face. I will. That's a promise.
+main.wren_count.leave_1,"Thank you. I'm not, yet. Get to the Line, and I'll say it to your face."
+main.wren_count.next_1,Solvay's the name you want. They can call a page a forgery. It's harder with a man who was in the room.
+main.wren_count.next_2,"Coldwater's past the dam. Brandt has the wheel for the gate. Take a coat, there's fog in the valley."
 main.wren_count.day_1,No. You didn't. I was hoping you'd be too tired to notice.
 main.fuel.title,The train in the yard
 main.fuel.summary,The Authority parked a fuel train in the rail yard. It is meant for the planes.
@@ -231,73 +231,73 @@ main.fuel.kowal,Ask Magda Kowal about the fuel train
 main.fuel.valve,Drain the fuel train in the rail yard
 main.fuel.kowal_back,Tell Magda Kowal
 main.kowal_train.a_1,Only her boots show from under the hull. One of them points at a wrench. You hand it over.
-main.kowal_train.a_2,The train? Nine wagons. Smells like jelly and sticks to your hand. You do not run a lorry on that.
-main.kowal_train.a_3,"There is a valve under the third wagon that empties the lot into the ballast. I would do it, but I have a boat."
-main.kowal_train.a_c1,What is it for?
-main.kowal_train.a_c2,I will open the valve.
-main.kowal_train.what_1,You drop it on things.
-main.kowal_train.what_c1,I will open the valve.
-main.drained.a_1,"Whatever you did in that yard, four people are shouting on four channels."
-main.drained.a_2,They will have to bring it in again by road. That is days. You bought us days.
-main.drained.a_3,They will have to bring it in again by road. That will hurt them.
-main.kowal_done.a_1,You smell of it. Do not stand near the lamp.
-main.kowal_done.a_2,I kept two clean cans back for you. Toll does not know. Toll always knows.
+main.kowal_train.a_2,"Train? Nine wagons. Stuff's like jelly, sticks to your hand. Can't run a truck on it. Rag. Behind you. Rag."
+main.kowal_train.a_3,"Valve under the third wagon. Turn it left, it all goes in the ballast. I'd do it, only, boat."
+main.kowal_train.a_c1,What's it for?
+main.kowal_train.a_c2,I'll open the valve.
+main.kowal_train.what_1,You drop it on things. People. Is that my nine-sixteenths?
+main.kowal_train.what_c1,I'll open the valve.
+main.drained.a_1,What did you do in that yard? I've got four people shouting on four channels.
+main.drained.a_2,"They'll have to bring it in all over again, by road. That's days. You got us days!"
+main.drained.a_3,"They'll have to bring it in all over again, by road. That's going to hurt them."
+main.kowal_done.a_1,"Phew. That's you. Get away from the lamp. No, further."
+main.kowal_done.a_2,"Two clean cans, there, under the tarp. Kept them back for you. Toll doesn't know. Well. He knows."
 main.north.title,The wheel
 main.north.summary,The way to Coldwater goes over the dam. Brandt has the wheel that opens the gate.
 main.north.brandt,Ask Brandt for the wheel to the dam gate
 main.north.gate,Open the gate to Coldwater
-main.brandt_wheel.a_1,Coldwater. I send nobody to Coldwater. The last two came back smiling.
-main.brandt_wheel.a_2,"People up there gave up on lamps. They call it the Choir. They sing, a little. You will not like how much you like it."
-main.brandt_wheel.a_c1,I am looking for a doctor. Solvay.
+main.brandt_wheel.a_1,Coldwater? Nobody goes up there for me anymore. The last two came back smiling. They still are.
+main.brandt_wheel.a_2,"They gave up on lamps, those people. The Choir, they call it. They'll sing for you. Put wax in your ears, or don't, I won't pay for it."
+main.brandt_wheel.a_c1,I'm looking for a doctor. Solvay.
 main.brandt_wheel.a_c2,Just give me the wheel.
-main.brandt_wheel.doc_1,"Pale man, good shoes. He paid me in medicine, for helicopter fuel. At noon something flew over the dam, very low. I thought, there goes a dead man."
+main.brandt_wheel.doc_1,"Pale man, lovely shoes. Paid me in medicine for helicopter fuel. Noon that day something went over the dam, so low it wet its feet."
 main.brandt_wheel.wheel_1,One of the men brings an iron wheel and puts it down in front of you.
-main.brandt_wheel.wheel_2,No charge. I would like to see if you come back.
-main.dam_open.a_1,There is not much of a grid where you are going. I will lose you now and then.
-main.dam_open.a_2,"When you do not hear me, it is only hills."
-main.brandt.hub_1,You still owe me one. I am in no hurry.
-main.brandt.hub_2,The river is quiet. I do not trust it.
+main.brandt_wheel.wheel_2,"No charge. I've got money on you with the big fellow there, and I won't say which way."
+main.dam_open.a_1,There isn't much of a grid where you're going. I'll lose you now and then.
+main.dam_open.a_2,"If I go quiet, it's hills. It's only hills. I'll still be talking."
+main.brandt.hub_1,"My favorite debtor! No, no, sit. When I want it, you'll hear."
+main.brandt.hub_2,Eat something. You're making the river look cheap.
 main.brandt.hub_c1,Why do you stay?
 main.brandt.hub_c2,Tell me about the river.
 main.brandt.hub_c3,Another time.
-main.brandt.stay_1,Out there I am a man with four warrants. In here I am the river.
-main.brandt.river_1,"Two patrol boats, three lights, and a bend where none of them look. You need a dark night or a loud one."
-main.brandt.river_2,"Make it your plan, and we will talk about what a seat costs."
-main.kowal.hub_1,Talk. I can hear you from down here.
+main.brandt.stay_1,There are four warrants out there with my name on them. In here people name their boats after me.
+main.brandt.river_1,"Two patrol boats, three lights, and one bend where they all look the other way. Wait for a dark night. Or make a loud one."
+main.brandt.river_2,"You make it your plan, then we'll sit down and talk about what a seat costs."
+main.kowal.hub_1,"Whoever that is, hold this. Up. Up. There."
 main.kowal.hub_c1,Will that boat float?
-main.kowal.hub_c2,I will let you work.
-main.kowal.boat_1,It floats. It does not go. Those are different jobs.
+main.kowal.hub_c2,I'll let you work.
+main.kowal.boat_1,"Floats, yes. Goes, no. Float was Tuesday. Go is, pass me the thing, go is next."
 main.valley.title,Past the dam
 main.valley.summary,Dr. Solvay went to Coldwater. Somebody there must have seen a man with good shoes.
 main.valley.lindqvist,Find somebody in the mining town who still keeps a lamp
 main.lindqvist_first.a_1,An old woman sits on a porch with a rifle and a jar of plums. The jar is open.
-main.lindqvist_first.a_2,Ruth Lindqvist. Thirty-one years I drew the galleries under this valley. Plum?
-main.lindqvist_first.a_3,"You have a lamp in your hand, so you are not one of theirs."
-main.lindqvist_first.a_c1,I am looking for Dr. Solvay.
-main.lindqvist_first.a_c2,What is under this valley?
-main.lindqvist_first.mine_1,"Coal, water, and Number 6. She runs east, further than the company ever told anybody."
-main.lindqvist_first.mine_2,"East is the Line. I still have the survey. If you ever want to walk under a wall, ask me."
-main.lindqvist_first.b_c1,First I need Dr. Solvay.
-main.lindqvist_first.doc_1,"The doctor lives with the Choir. In the hall, with the windows painted black."
-main.lindqvist_first.doc_2,They will not touch you if you go in slowly. Take this ribbon and wear it where they can see it.
-main.lindqvist_first.doc_3,"My husband went to them in the second month. He waves, when he sees me. I wave back."
+main.lindqvist_first.a_2,Ruth Lindqvist. I drew the galleries under this valley for thirty-one years. Plum?
+main.lindqvist_first.a_3,"You've got a lamp in your hand, so you're not one of theirs. Wipe your fingers after, they stain."
+main.lindqvist_first.a_c1,I'm looking for Dr. Solvay.
+main.lindqvist_first.a_c2,What's under this valley?
+main.lindqvist_first.mine_1,"Coal, water, and Number 6. She runs east. She goes a good deal further than the company ever owned up to."
+main.lindqvist_first.mine_2,"East is where your Line is. I've still got the survey, in with the tablecloths. You come and ask me, if you ever care to walk under a wall."
+main.lindqvist_first.b_c1,I need Dr. Solvay first.
+main.lindqvist_first.doc_1,He's in with the Choir. The hall with its windows painted black. That was a dance hall. They had a very good floor.
+main.lindqvist_first.doc_2,"They won't touch you if you go in slowly. Wear this ribbon where they can see it. It's off a cake box, they don't mind."
+main.lindqvist_first.doc_3,"My husband went over to them, in the second month. He waves when he sees me. You haven't finished your plum."
 main.lindqvist_first.doc_c1,"Thank you, Ruth."
 main.choir.title,The quiet
 main.choir.summary,"The Choir lives in a hall with black windows. Dr. Solvay is their guest, or something else."
 main.choir.aurel,Go into the hall and speak with Mother Aurel
 main.aurel_first.a_1,Nobody stops you. Thirty-seven people stand in the dark and breathe in time. One of them turns around.
-main.aurel_first.a_2,"You left your lamp on. It is all right. Everybody does, the first time."
-main.aurel_first.a_3,"I am Aurel. I was a hospice nurse. I sat with people who were afraid, and now I do not have to."
+main.aurel_first.a_2,"You have left your lamp on. That is all right. Everybody does, the first time."
+main.aurel_first.a_3,I am Aurel. I was a hospice nurse. You have walked a long way with your jaw shut like that. Does it hurt?
 main.aurel_first.a_c1,I need to speak with Dr. Solvay.
 main.aurel_first.a_c2,What did you do to these people?
-main.aurel_first.people_1,"I asked them to stop fighting it. That is all. It is loud in there, when you fight. Listen to yourself."
-main.aurel_first.solvay_1,"Imre is not a prisoner. He came to say sorry, and he has not finished yet."
-main.aurel_first.solvay_2,"You may sit with him. I ask one thing first. Breathe with us, once. So you know what you are running from."
+main.aurel_first.people_1,"I asked them to stop fighting it. It is very loud in there when you fight. What do you hear, when you lie down at night?"
+main.aurel_first.solvay_1,"Imre may leave whenever he likes. He came here to say that he was sorry, and he is still saying it."
+main.aurel_first.solvay_2,"You may sit with him. I would ask one thing first. Breathe with us, once, and tell me how it feels."
 main.aurel_first.solvay_c1,Breathe with them.
-main.aurel_first.solvay_c2,No. I keep my own breath.
+main.aurel_first.solvay_c2,No. I'll keep my own breath.
 main.aurel_first.yes_1,"It is cold, and then it is not. For a moment you hear all thirty-seven of them, and they hear you."
-main.aurel_first.yes_2,"There. If it ever fills you to the top, do not be afraid. Come here. There is room."
-main.aurel_first.no_1,"Then keep it. It is a small thing, one breath. I hope it lasts you."
+main.aurel_first.yes_2,"There. When it has filled you to the top, you may be frightened. Come here, if you are. We will make room."
+main.aurel_first.no_1,"Then you shall keep it. Go in. Mind the step, it is a little higher than you expect."
 main.aurel_first.go_1,He is awake. He is always awake.
 main.doctor.title,The one who did not sign
 main.doctor.summary,Imre Solvay helped to make PX-4 and refused to sign what came after.
@@ -305,195 +305,195 @@ main.doctor.solvay,Speak with Dr. Solvay
 main.doctor.notes,Fetch the notes that Solvay left behind
 main.doctor.solvay_back,Bring Solvay the notes
 main.solvay_first.a_1,He sits on a bench with his back to the wall. His shoes are very good.
-main.solvay_first.a_2,Solvay. You have been to the campus. You smell of the cold room. One does not lose that.
-main.solvay_first.a_3,"PX-4 was meant to repair skin. Then somebody asked what else it could do, and I drew them a graph."
+main.solvay_first.a_2,Solvay. You have been to the campus. One recognizes the cold room. It gets into the wool.
+main.solvay_first.a_3,PX-4 was meant to repair skin. Then somebody asked what else it might do. One is easily flattered. I drew them a graph.
 main.solvay_first.a_c1,They knew there were survivors.
 main.solvay_first.a_c2,Will you say that out loud?
-main.solvay_first.knew_1,On day eight I told them forty thousand people were alive. They asked me to sign for none. So I left.
-main.solvay_first.say_1,"Yes. I will say it, with dates. I have wanted to say it to somebody who was angry."
-main.solvay_first.say_2,"I need my notes first. I left them where it is cold, away from this hall. I did not trust myself with them."
-main.solvay_first.say_c1,I will get them.
+main.solvay_first.knew_1,On day eight I told them that forty thousand people were alive. They asked me to sign for none. One does not sign such a thing.
+main.solvay_first.say_1,"Yes. With dates. One has rehearsed it, you know. I hoped that the person who came would be angry."
+main.solvay_first.say_2,"I shall need my notes. They are somewhere cold, a good way from this hall. One could not be trusted in the same room with them."
+main.solvay_first.say_c1,I'll get them.
 main.solvay_tape.a_1,He talks for an hour. The tape turns. He does not leave himself out of it.
-main.solvay_tape.a_2,There. That is what happened. Please do not lose it. I could not do it twice.
-main.solvay_tape.a_3,One more thing. I can still send readings to their laboratory. They still read them.
-main.solvay_tape.a_4,I could write that fire would carry PX-4 over the Line. It is not true. They would need days to be sure.
+main.solvay_tape.a_2,There. That is what happened. Please be careful with it. I do not think that I could do that twice.
+main.solvay_tape.a_3,A further matter. I can still send readings to their laboratory. It appears that they are still read.
+main.solvay_tape.a_4,I could write that fire would carry PX-4 over the Line. It is false. They would need some days to establish that.
 main.solvay_tape.a_c1,Send it.
-main.solvay_tape.a_c2,Stay hidden. You have done enough.
-main.solvay_tape.send_1,Then they will know where I am. Good. I was tired of being the only one who did.
-main.solvay_tape.send_2,Aurel will not be pleased. She does not like letters.
-main.solvay_tape.hide_1,That is kind. I am not sure that it is right.
-main.solvay_tape.air_1,"I came here in a medevac helicopter. It stands at Tanner Field. It does not fly, but it is not a wreck."
-main.solvay_tape.air_2,Somebody braver than I am might look at it.
+main.solvay_tape.a_c2,Stay hidden. You've done enough.
+main.solvay_tape.send_1,Then they will know where I am. Good. One tires of being the only person who does.
+main.solvay_tape.send_2,Aurel will not be pleased. She does not care for letters.
+main.solvay_tape.hide_1,That is kind. One is not sure that it is correct.
+main.solvay_tape.air_1,"I came here in a medevac helicopter. It stands at Tanner Field. It does not fly, but it is not quite a wreck."
+main.solvay_tape.air_2,Somebody with better nerves might take a look at it.
 main.solvay_tape.air_c1,"Goodbye, doctor."
 main.road.title,The logging road
 main.road.summary,"The orders, the count and the witness. Now there is only the Line."
 main.road.wren,Call Wren and say what you have
 main.road.gate,Open the gate on the logging road
-main.wren_road.a_1,There you are. I had only hills for two days.
-main.wren_road.a_2,You have him? On tape? Read me the first line.
+main.wren_road.a_1,There you are! I've had nothing but hills for two days.
+main.wren_road.a_2,You've got him? On tape? Read me the first line. Please.
 main.wren_road.a_c1,"My name is Imre Solvay, and I drew the graph."
 main.wren_road.b_1,Somebody at the other end puts down a pencil.
-main.wren_road.b_2,"That is all three. When, how many, and who. Nobody can call that a trick."
-main.wren_road.b_3,"The logging road goes to the Buffer. They cleared it, so there is no roof and no shade. There, the light is against you."
-main.wren_road.b_4,Look for a corporal by the road. He leaves his torch off. And then look for me.
+main.wren_road.b_2,"That's all three, then. When, how many, and who. Let them call that a trick."
+main.wren_road.b_3,"The logging road goes to the Buffer. They cleared it, so there's no roof and no shade. A light won't keep you safe there. It'll get you shot."
+main.wren_road.b_4,"There's a corporal by the road. He leaves his flashlight off. Find him, and then, well. Then find me."
 main.wren_road.b_c1,Where will you be?
-main.wren_road.b_c2,I am coming.
-main.wren_road.where_1,"You asked me that in Millrace. Four walls, and a door that locks from the outside."
-main.wren_road.where_c1,I am coming.
-main.lindqvist.hub_1,Sit. The plums will not eat themselves.
+main.wren_road.b_c2,I'm coming.
+main.wren_road.where_1,You asked me that in Millrace. Four walls. A kettle. The door locks from the outside.
+main.wren_road.where_c1,I'm coming.
+main.lindqvist.hub_1,"Sit down. There are nine more jars of these, and only the one of me."
 main.lindqvist.hub_c1,Tell me about Number 6.
 main.lindqvist.hub_c2,Do you see your husband?
 main.lindqvist.hub_c3,"Take care, Ruth."
-main.lindqvist.six_1,"Runs east, under the Line. The last stretch was never propped. You would need charges, good air and a reason."
-main.lindqvist.six_2,And something sleeps in her now. The Choir goes down there on Sundays.
-main.lindqvist.him_1,"Most evenings. He stands by the pump. I put his coat out, and in the morning it is folded."
-main.aurel.hub_1,Softly. What is it that you still want?
+main.lindqvist.six_1,"She runs east, right under the Line. Nobody ever propped the last stretch. You'd want charges, good air, and a very good reason."
+main.lindqvist.six_2,"There's something asleep in her now, too. The Choir goes down on Sundays, in their good clothes."
+main.lindqvist.him_1,"Most evenings. He stands by the pump. I put his coat out, and in the morning he's folded it. He never folded a thing in his life."
+main.aurel.hub_1,Come in. You are breathing more slowly than last time. Did you notice?
 main.aurel.hub_c1,What happens to me if I stay?
 main.aurel.hub_c2,Do you know what is coming?
 main.aurel.hub_c3,Nothing.
-main.aurel.stay_1,"You stop counting. When it has filled you to the top, come back, and nobody will ever shoot at you again."
-main.aurel.stay_2,That is a way out too. They never put it on their boards.
-main.aurel.coming_1,The fire? Imre told me. We have deep places. And I have sat beside worse.
-main.solvay.hub_1,Yes? I was not sleeping.
+main.aurel.stay_1,"You would stop counting the days. When it has filled you to the top, come back. After that nobody will shoot at you again."
+main.aurel.stay_2,"It is a way out, too. I have heard that it is not on your board."
+main.aurel.coming_1,"The fire? Imre told me. We have deep places here, and I have sat beside worse things. How do you feel about it?"
+main.solvay.hub_1,Yes? One was not sleeping.
 main.solvay.hub_c1,Is there a cure?
 main.solvay.hub_c2,How is it with the Choir?
 main.solvay.hub_c3,What about that helicopter?
 main.solvay.hub_c4,"Rest, doctor."
-main.solvay.cure_1,"Not from me. Suppressant is mine too, if that counts for anything. It buys time. It was the only honest thing I made."
-main.solvay.choir_1,They forgive me. It is unbearable. Aurel says that will pass.
-main.solvay.air_1,"Tanner Field. A rotor, some instruments, and somebody who can fly. I was only ever luggage."
+main.solvay.cure_1,"Not from me. Suppressant was my work, if that counts. It buys time. It is the only honest item on a rather long list."
+main.solvay.choir_1,"They forgive me. Every morning, before the water is even warm. One finds it unbearable. Aurel says that this will pass."
+main.solvay.air_1,"Tanner Field. It would want a rotor, some instruments, and somebody who can fly. I was only ever luggage."
 main.line.title,In front of the Line
-main.line.summary,The Authority cleared everything for two kilometres. Somebody inside it leaves a torch off.
+main.line.summary,The Authority cleared everything for more than a mile. Somebody inside it leaves a flashlight off.
 main.line.hale,Find the corporal by the logging road
 main.line.reyes,Meet Captain Reyes on open ground
 main.hale_first.a_1,"A young man in an Authority coat sits in the ditch with his rifle across his knees, unloaded."
-main.hale_first.a_2,Hale. Corporal. You are the one Wren talks to. I thought you would be bigger.
-main.hale_first.a_3,"I was told to shoot at anything that walks. Then something walked, and it asked me for water."
+main.hale_first.a_2,"Hale. Corporal Hale. You're the one Wren talks to, I guess. I thought you'd be, I don't know. Bigger."
+main.hale_first.a_3,"The order's anything that walks. So, okay, something walked. And it asked if I had any water."
 main.hale_first.a_c1,What did you do?
-main.hale_first.a_c2,Where is Wren?
-main.hale_first.did_1,"I gave it water. She was about nine. Then I put my rifle down, and I have not found a reason to pick it up."
-main.hale_first.where_1,"In the relay station. Signals gets locked in for the shift. Then somebody heard a voice on a dead band, and Wren's shift hasn't ended since."
-main.hale_first.where_2,"You will want the captain first. Reyes has the key and the guns, and has stopped sleeping."
-main.hale_first.where_3,Go to the meeting place with your hands empty. I said you would come. Watch the ground. We put things in it.
-main.hale_first.where_c1,"Thank you, Hale."
-main.hale_first.where_4,They can't prove whose voice it was. And nobody else can run the board.
-main.reyes_first.a_1,"The captain stands alone in the open, where forty rifles can see you both. The hands are steady. The eyes are not."
-main.reyes_first.a_2,Dana Reyes. I have the north sector. I have orders that say you are not here.
-main.reyes_first.a_3,Hale says you carry something. You have as long as it takes me to finish this cigarette.
+main.hale_first.a_c2,Where's Wren?
+main.hale_first.did_1,"I gave her the water. She was nine, about. Then I sort of put the rifle down. I keep meaning to load it again."
+main.hale_first.where_1,"The relay station. They lock Signals in for the shift. Only somebody heard a voice on a dead band, so, the shift's still going. It's been a while."
+main.hale_first.where_2,"You need the captain first, though. Reyes has the key. And the guns. I don't think Reyes sleeps, I guess none of us do."
+main.hale_first.where_3,"Just go to the spot with your hands empty. I said you'd come. And, um, look at the ground. We put stuff in it."
+main.hale_first.where_c1,"Thanks, Hale."
+main.hale_first.where_4,"They can't prove whose voice it was. And, I mean, nobody else knows how to run the board."
+main.reyes_first.a_1,"The captain stands alone in the open, where thirty rifles can see you both. The hands are steady. The eyes are not."
+main.reyes_first.a_2,Dana Reyes. North sector's mine. Got orders here that say you don't exist.
+main.reyes_first.a_3,Hale says you're carrying something. You've got one cigarette. Talk.
 main.reyes_first.a_c1,You counted us. Every day.
 main.reyes_first.a_c2,Listen to this tape.
 main.reyes_first.count_1,"The captain reads four pages, and then the last one again."
-main.reyes_first.count_2,"These went up the chain. I saw the covers. Nobody opened one in front of me, and I did not ask."
+main.reyes_first.count_2,"Went up through my office, these. Saw the covers. Nobody opened one in front of me. Didn't ask."
 main.reyes_first.tape_1,You play one minute of it. The cigarette goes out by itself.
-main.reyes_first.tape_2,Solvay. They told us he was the first to die.
-main.reyes_first.b_1,I have a hundred and ten people on this wire. Most of them think they are guarding a graveyard.
-main.reyes_first.b_c1,Tell them what they are guarding.
+main.reyes_first.tape_2,Solvay. Told us he was the first to die. Had us stand in a row for it.
+main.reyes_first.b_1,Hundred and ten people on this wire. Most of them think it's a graveyard they're guarding.
+main.reyes_first.b_c1,Tell them what they're guarding.
 main.reyes_first.b_c2,Then look away for one night.
-main.reyes_first.tell_1,"If I say it, I am a captain without a sector. All right. Some of them will listen. I know which."
-main.reyes_first.away_1,I have had practice at that. One night. Do not make me count again.
-main.reyes_first.wren_1,"Your friend is Lieutenant Wren, Signals. They wrote those numbers down, and they wrote the other sentence too."
-main.reyes_first.wren_2,The station door is open now. Ask them yourself. I never could.
+main.reyes_first.tell_1,"Say that out loud, and I'm a captain without a sector. Fine. Some of them will listen. Know which."
+main.reyes_first.away_1,Had practice at that. One night. Don't bring me another number.
+main.reyes_first.wren_1,"Your friend is Lieutenant Wren, Signals. Wrote those numbers down. Wrote the other sentence, too."
+main.reyes_first.wren_2,Station door's open now. Ask them yourself. Been past it every day. Never knocked.
 main.reyes_first.wren_c1,Lieutenant Wren.
 main.wren.title,Four walls
 main.wren.summary,Wren is a signals officer of the Authority. The door is open now.
 main.wren.face,Find Wren in the relay station
 main.wren.beacon,Switch off the beacon that guides the planes
 main.wren_face.a_1,"A small room, a cot, a wall of receivers. The person at the desk takes off the headphones and does not get up."
-main.wren_face.a_2,You are taller than your voice.
-main.wren_face.a_3,"Ellis Wren. Lieutenant, Signals. I read the bulletin twice a day. There are no survivors inside the Line. That was me."
+main.wren_face.a_2,You're taller than your voice.
+main.wren_face.a_3,"Ellis Wren. Lieutenant, Signals. I read the bulletin, twice a day. There are no survivors inside the Line. That's me. That was me."
 main.wren_face.a_c1,You wrote down that we were alive.
 main.wren_face.a_c2,"All this time, you were one of them."
-main.wren_face.wrote_1,"Every evening. I counted lamps, and radios, and washing. I sent it up, and it came back with one sentence on it."
-main.wren_face.wrote_2,"I read out the sentence. Then I went to a band that nobody used, and I called."
-main.wren_face.them_1,"Yes. I had the coat, and the pay, and the key to the gate. I was one of them the whole time."
-main.wren_face.why_1,"You asked me once for the truth, and I hid behind the band. I am sorry for that."
-main.wren_face.why_2,"You could have made me say it, and you did not. I thought about that every night."
-main.wren_face.why_3,"You were the first to answer. The one before you only breathed. After you, I could not read it the same way."
+main.wren_face.wrote_1,"Every evening. I counted lamps, and radios, and washing. I sent it up, and it came back down with one sentence on it."
+main.wren_face.wrote_2,"And I read out the sentence. Then I'd go and find a band that nobody used, and call."
+main.wren_face.them_1,"Yes. I had the coat, and the pay, and the key to the gate. I was one of them the whole time. I'm still wearing the coat."
+main.wren_face.why_1,"You asked me for the truth once, and I hid behind the band. I'm sorry. I've had that ready for days and it's come out very short."
+main.wren_face.why_2,"You could've made me say it, and you let me off. I thought about that. Most nights, actually."
+main.wren_face.why_3,"You were the first to answer. The one before you only breathed. After that I'd get to the word survivors and, well. You've heard it."
 main.wren_face.why_c1,You kept me alive. Come with us.
 main.wren_face.why_c2,Then say it to everybody.
-main.wren_face.why_c3,I do not forgive you. But I need the channel.
-main.wren_face.come_1,I have not been outside in weeks. I would not know which way to look.
-main.wren_face.come_2,"Yes. When you go, whichever way you go, I will be on the channel until the last of you is through. Then I will walk."
+main.wren_face.why_c3,I don't forgive you. But I need the channel.
+main.wren_face.come_1,I haven't been outside in weeks. I wouldn't know which way to look. Is it still raining?
+main.wren_face.come_2,"Yes. When you go, whichever way it is, I'll be on the channel till the last of you is through. Then I'll walk."
 main.wren_face.say_1,In my own voice? With my name?
-main.wren_face.say_2,"Yes. If you get me the mast, I will read the right sentence."
-main.wren_face.need_1,That is fair. You will have it. You do not need to like the person who holds the switch.
-main.wren_face.side_1,There. I have picked a side. It took me long enough.
-main.wren_face.side_2,The planes find their way by a beacon in this station. I am watched when I go near it. You are not.
+main.wren_face.say_2,"Yes. Okay. Get me the mast, and I'll read the right sentence. I've had it written out for a month."
+main.wren_face.need_1,That's fair. You'll have it. You don't have to like whoever's holding the switch.
+main.wren_face.side_1,There. That's me on a side. It took long enough. Sorry. Right. The planes.
+main.wren_face.side_2,They find their way by a beacon in this station. I get watched if I go near it. You don't.
 main.wren_face.side_3,Switch it off. They'll need a couple of days to hang a new one.
-main.wren_face.side_4,Switch it off. They will fly blind until they hang a new one.
+main.wren_face.side_4,Switch it off. They'll be flying blind till they hang a new one.
 main.wren_face.side_c1,Show me where.
-main.beacon_off.a_1,It is dark on my board. That is the best thing I have seen on it.
-main.beacon_off.a_2,"Now the board that matters. Yours. Pick one way, and go before they find the time to stop you."
+main.beacon_off.a_1,"It's gone dark on my board. I've never been so pleased to see a red light. Sorry, no light. You know what I mean."
+main.beacon_off.a_2,"Now your board. Pick one way, and go before they have time to stop you."
 main.way_out.title,The way out
-main.way_out.summary,Everything you have learned hangs on one board. Pick one way out and take it.
+main.way_out.summary,Everything you've learned hangs on one board. Pick one way out and take it.
 main.way_out.choose,Choose a way out on an escape board
 main.way_out.gather,Gather what the plan takes
 main.way_out.go,Set out
-main.ready.a_1,That is all of it. I have gone down your list twice.
-main.ready.a_2,I said on the first day that I would call. So. This is me calling. Go.
-main.wren_here.hub_1,The kettle works. I found that out this morning.
+main.ready.a_1,That's everything. I've been down your list twice. Three times.
+main.ready.a_2,"I said on the first day that I'd call. So. This is me, calling. Go."
+main.wren_here.hub_1,The kettle works! It was the fuse. It's been the fuse for three weeks.
 main.wren_here.hub_2,What do you need?
 main.wren_here.hub_c1,"What was it like, reading that sentence?"
 main.wren_here.hub_c2,Which way would you go?
-main.wren_here.hub_c3,I am going.
-main.wren_here.like_1,The first time I was sick. The tenth time I had tea beside me. The tenth time was worse.
-main.wren_here.way_1,The one with the most people in it. But I have only ever seen them as numbers. Ask Osei.
-main.hale.hub_1,Keep low. They sweep this ditch on the hour.
+main.wren_here.hub_c3,I'm going.
+main.wren_here.like_1,"The first time, I was sick in that bucket. By the tenth time I had a cup of tea next to me. That's the one I think about."
+main.wren_here.way_1,Whichever has the most people in it. But I've only ever had them as numbers. Osei knows their names. Ask her.
+main.hale.hub_1,"Stay low, okay? They do this ditch on the hour. It's a good ditch, though."
 main.hale.hub_c1,What are the lights like here?
 main.hale.hub_c2,What will you do now?
 main.hale.hub_c3,Stay down.
-main.hale.lights_1,"They turn at one speed, always the same way. Count it once and you know it. Drones are worse. They get curious."
-main.hale.now_1,"Walk out with you, or walk in. I have not decided which side of it is out."
-main.reyes.hub_1,I have told eleven of them. Nine have put their patches in their pockets.
-main.reyes.hub_2,I do not see you. I am very good at it.
+main.hale.lights_1,"They only go the one speed, and always the same way round. So you count it once. It's the drones that, I don't know. They get curious."
+main.hale.now_1,"Walk out with you, I guess. Or walk in. I keep thinking about it, and then it's lunch."
+main.reyes.hub_1,Told fourteen of them so far. Nine took their patches off. Didn't order it.
+main.reyes.hub_2,Nobody here. Carry on.
 main.reyes.hub_c1,What happens at Checkpoint 9?
 main.reyes.hub_c2,"Good luck, captain."
-main.reyes.nine_1,"A sheet, a face, a needle. The needle is the honest one. If you go that way, go clean."
+main.reyes.nine_1,"Sheet. Face. Needle. You can fool the first two. Go that way, go in clean."
 main.wren.hub_1,Wren here. Go ahead.
-main.wren.hub_2,This is Lieutenant Wren. Go ahead.
+main.wren.hub_2,This is Lieutenant Wren. Just Wren. Go ahead.
 main.wren.hub_c1,What should I do now?
-main.wren.hub_c2,What is at the Line?
+main.wren.hub_c2,What's at the Line?
 main.wren.hub_c3,Are you all right?
 main.wren.hub_c4,How long do we have?
 main.wren.hub_c5,Out.
-main.wren.now_1,The bus terminal. Follow the roofs until you see lights.
+main.wren.now_1,The bus terminal. Follow the roofs till you see lights.
 main.wren.now_2,"That helicopter. Ask the rigger, and go by day."
-main.wren.now_3,"That recorder. Whatever is on it, we should both hear it."
-main.wren.now_4,Ask about ways out. Everybody in that hall has thought of one.
-main.wren.now_5,The freight tunnel wants power. You are the only one there who can give it some.
-main.wren.now_6,Pay the man at the dock. He opens more doors than you would think.
-main.wren.now_7,Ostrander. The archive and the laboratory. Then call me.
+main.wren.now_3,"That recorder. Whatever's on it, we should both hear it."
+main.wren.now_4,Ask about ways out. Everybody in that hall's thought of one.
+main.wren.now_5,The freight tunnel needs power. You're the only one over there who'd know what to do about it.
+main.wren.now_6,Pay the man at the dock. I'm told he opens all sorts of doors.
+main.wren.now_7,"Ostrander. The archive and the laboratory. Then call me, would you?"
 main.wren.now_8,The gate at the dam. Brandt has the wheel.
 main.wren.now_9,Find somebody in Coldwater who still keeps a lamp.
-main.wren.now_10,The hall with the black windows. Do not stay long.
-main.wren.now_11,"Solvay. Get it on tape, all of it."
+main.wren.now_10,The hall with the black windows. Please don't stay long.
+main.wren.now_11,"Solvay. Get him on tape. All of it, even the dull parts."
 main.wren.now_12,"The logging road, and then the Line."
 main.wren.now_13,"The corporal, and then the captain. Hands empty."
 main.wren.now_14,Come to the relay station. Please.
 main.wren.now_15,"Your board. Pick one, get it ready, and go."
-main.wren.line_1,"A wall, a road behind it, and people who were told a story. Some of them have started to doubt it."
-main.wren.well_1,Nobody has asked me that in a while. I have tea. I have you on the line. Yes.
-main.wren.long_1,More than two weeks. Use them.
+main.wren.line_1,"A wall, and a road behind it, and a lot of people who were told a story. Some of them have started asking me about it."
+main.wren.well_1,Nobody's asked me that in a while. I have tea. I've got you on the line. Yes. I think so. Yes.
+main.wren.long_1,"More than two weeks. That sounds like a lot. It isn't, sorry."
 main.wren.long_2,Less than two weeks. Not much less.
 main.wren.long_3,Days. Stop collecting things and choose.
-main.stacks_in.a_1,"The Stacks. If you smell gas, put out whatever is burning, and do not run."
-main.stacks_in.a_2,They come in hundreds there at night. You cannot fight that. Make a noise somewhere else.
-main.coldwater_in.a_1,There are no roofs to run on where you are. Stay with your lamp.
-main.coldwater_in.a_2,"And if you hear me knock on a door out there, do not open it. I am on the radio. I do not knock."
-main.buffer_in.a_1,"You are in front of the Line. If I can see you on a screen, so can they."
-main.buffer_in.a_2,"Everything you learned about light, turn it round. Here you want the dark."
+main.stacks_in.a_1,"That's The Stacks. If you smell gas, put out anything that's burning. And walk, don't run."
+main.stacks_in.a_2,"They come in hundreds there, at night. You can't fight that. Make a noise, and then be somewhere else."
+main.coldwater_in.a_1,There aren't any roofs to run on up there. Stay near your lamp.
+main.coldwater_in.a_2,"And if you hear me knocking on a door, don't open it. I'm on the radio. I mean it. I don't knock."
+main.buffer_in.a_1,You're in front of the Line. I can see you on a screen. Which means so can they. Get down.
+main.buffer_in.a_2,"Everything I told you about light, turn it around. You want the dark now. Sorry. I know."
 main.bulletin_two.a_1,This is the Federal Containment Authority. Calder remains closed.
 main.bulletin_two.a_2,There are no survivors inside the Line. Lights seen at night are fires.
-main.bulletin_two.a_3,Lights are fires. That one is new. Somebody out there has been asking.
-main.night_talk.a_1,Are you awake? You do not have to answer.
-main.night_talk.a_2,I used to know everybody on my street by their kitchen lamps. That is all. Good night.
+main.bulletin_two.a_3,Lights are fires. That's new. Somebody out there must've been asking.
+main.night_talk.a_1,Are you awake? You don't have to answer. It's only me.
+main.night_talk.a_2,I used to know everybody on my street by their kitchen lamps. I don't know why I'm telling you. Good night. Out.
 main.one_before.a_1,You never asked about the one before you.
-main.one_before.a_2,They keyed the set for nine nights and never said a word. I talked anyway. On the tenth night the set stayed off.
+main.one_before.a_2,"They keyed the set for nine nights and never said a word. So I talked. Weather, mostly. On the tenth night it stayed off."
 main.bulletin_three.a_1,Calder remains closed. There are no survivors inside the Line.
 main.bulletin_three.a_2,Residents of the border counties should keep their windows shut next month.
-main.bulletin_three.a_3,Did you hear the voice shake on the word survivors? I did.
-main.last_night.a_1,I read the count again tonight. Four thousand two hundred and ninety.
-main.last_night.a_2,I know some of the names now. It is much harder to write.
+main.bulletin_three.a_3,"Did you hear that voice shake, on the word survivors? I did."
+main.last_night.a_1,I did the count again tonight. Four thousand two hundred and ninety.
+main.last_night.a_2,I know some of the names now. My handwriting's gone to pieces.
 ending.main_pause.title,The road goes on
 ending.main_pause.open,"The way is open, and there is wind on the other side of it."
 ending.main_pause.end,This is as far as the road goes for now.
