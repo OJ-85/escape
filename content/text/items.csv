@@ -6,7 +6,7 @@ items.wood.desc,Boards pried from floors and fences. Good for barricades.
 items.cloth.name,Cloth
 items.cloth.desc,"Torn sheets and shirts, mostly clean."
 items.chemicals.name,Chemicals
-items.chemicals.desc,"Bleach, drain cleaner, pool acid. Do not breathe in."
+items.chemicals.desc,"Bleach, drain cleaner, pool acid. Don't breathe in."
 items.electronics.name,Electronics
 items.electronics.desc,Boards and wire stripped from dead machines.
 items.tape.name,Tape
@@ -14,7 +14,7 @@ items.tape.desc,Holds a weapon together for one more night.
 items.blades.name,Blades
 items.blades.desc,"Saw teeth, razors, broken shears."
 items.fuel.name,Fuel
-items.fuel.desc,"One litre of petrol. An hour of light, or a fire."
+items.fuel.desc,"A can of gasoline. An hour of light, or a fire."
 items.bloom.name,Bloom
 items.bloom.desc,Pale growth cut from the infected at night. It is still warm.
 items.bandage.name,Bandage
@@ -28,11 +28,11 @@ items.splint.desc,Two slats and a strap. Sets a broken bone.
 items.suppressant.name,Suppressant
 items.suppressant.desc,"An Ostrander autoinjector. Pushes Pallor back, never out."
 items.canned_food.name,Canned food
-items.canned_food.desc,The label is gone. It is probably beans.
+items.canned_food.desc,The label is gone. Probably beans.
 items.water_bottle.name,Water bottle
 items.water_bottle.desc,"Boiled, filtered and boiled again."
 items.energy_drink.name,Energy drink
-items.energy_drink.desc,"Warm, flat and two years out of date. Still works."
+items.energy_drink.desc,"Warm, flat and two years past its date. Still works."
 items.kitchen_knife.name,Kitchen knife
 items.kitchen_knife.desc,Quick and quiet. You have to get close.
 items.claw_hammer.name,Claw hammer
@@ -41,20 +41,20 @@ items.pipe_wrench.name,Pipe wrench
 items.pipe_wrench.desc,"Slow, heavy and hard to break."
 items.baseball_bat.name,Baseball bat
 items.baseball_bat.desc,"Millrace Little League, 2019. Long reach."
-items.fire_axe.name,Fire axe
+items.fire_axe.name,Fire ax
 items.fire_axe.desc,"Opens doors, and everything behind them."
 items.bottle.name,Glass bottle
-items.bottle.desc,Throw it. They will go and look.
+items.bottle.desc,Throw it. They'll go and look.
 items.firecrackers.name,Firecrackers
-items.firecrackers.desc,Ten seconds of noise somewhere you are not.
-items.petrol_bomb.name,Petrol bomb
+items.firecrackers.desc,Ten seconds of noise somewhere you aren't.
+items.petrol_bomb.name,Molotov cocktail
 items.petrol_bomb.desc,"A bottle, a rag and a bad idea."
-items.torch.name,Torch
+items.torch.name,Flashlight
 items.torch.desc,"It shows you the dark, and shows you to the dark. A battery lasts six minutes."
 items.lockpick.name,Lockpick
 items.lockpick.desc,Bent wire. Breaks when you hurry.
 items.battery.name,Battery
-items.battery.desc,"Half charged, if you are lucky. Goes into torches and headlamps."
+items.battery.desc,"Half charged, if you're lucky. Goes into flashlights and headlamps."
 items.respirator.name,Respirator
 items.respirator.desc,Makes den air safe to breathe. Listen to the filter.
 items.padded_jacket.name,Padded jacket
