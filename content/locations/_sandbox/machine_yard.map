@@ -1,0 +1,50 @@
+// Every industrial hazard once, for the sandbox and the tests.
+@location location.sandbox.machine_yard
+@name industrial.sandbox.location
+@size 40 24
+@tags industrial
+
+@legend
+c tile asset=tile.world.concrete
+g tile asset=tile.world.floor_grate
+V gas_valve line=main open=yes
+L gas_leak line=main radius_m=4
+K gas_leak line=main radius_m=3
+v gas_valve line=side
+M gas_leak line=side radius_m=3
+A power_switch circuit=yard on=yes
+B power_switch circuit=water
+D power_switch circuit=crane
+F power_lamp circuit=yard radius_m=8
+S power_spark circuit=yard
+W live_floor circuit=water size=5x3
+G power_shutter circuit=crane floor=none
+C crane line=yard circuit=crane way=12x0
+P crane_control line=yard
+i prop asset=sprite.world.barrel physics=low
+
+@level street
+cccccccccccccccccccccccccccccccccccccccc
+c######################################c
+c#gggggggggggggggggg#cccccccccccccccccc#
+c#gggggggggggggggggg#cccccccccccccccccc#
+c#gggggggggggggggggg#cccccccccccccccccc#
+c#ggggLgggggKggggggg#cccccccccccccccccc#
+c#gggggggggggggggggg#ccCccccccccccccccc#
+c#gggggggggggggggggg#cccccccccccccccccc#
+c#gggggggggggggggggg#cccccccccccccccccc#
+c#gggggggggggggggggg#ccccccccccccccPccc#
+c#gggVgggggggggggggg#cccccccccccccccccc#
+c#gggggggggggggggggg#cccccccccccccccccc#
+c########++#############++########G#####
+cccccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccccccc
+cAcccBcccDcccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccccccc
+ccccccFcccccccccccccccccccccccccccvccccc
+ccccccccccccccWcccccccccccccccccccccccic
+cccccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccMcScccccccccc
+cccccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccccccccccccccc
+cccccccccccccccccccEcccccccccccccccccccc
