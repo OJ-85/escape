@@ -6,6 +6,7 @@ People who fight the player, the infected and each other. Try them with `make ru
 | --- | --- | --- |
 | `enemy.scavenger` | scavengers | with a club, and sometimes blocks |
 | `enemy.scavenger_gunman` | scavengers | with a pistol, at a distance |
+| `enemy.fca_trooper` | Containment Authority | in armour, with a carbine, from cover and in squads. Carries a torch. |
 
 On a map: `S spawn enemy=enemy.scavenger`, like infected.
 
@@ -18,6 +19,11 @@ On a map: `S spawn enemy=enemy.scavenger`, like infected.
 | `HumanBrain` | Decisions |
 | `HumanSenses` | Who it sees, how sure it is, where the target last was |
 | `HumanMover` | Paths, doors, walking one way while facing another |
+| `HumanGunplay` | Where somebody with a gun goes: cover, corner, flank |
+| `HumanTactics` | Finds cover and ways around, with rays and paths |
+| `HumanSquad` | Those who fight one target together, what they know and who goes around |
+| `HumanTorch` | Goes on by itself in the dark |
+| `HumanVoices` | Shouts as subtitles, so that the player knows of a flank or a reload |
 | `HumanGun` | Aim, bursts and reloading, on top of `WeaponShooter` |
 | `HumanRig`, `HumanGear` | The player's rig in other clothes, until item B15 paints them |
 | `HumanSystem` | One per world: spawns them and knows who fights whom |
@@ -30,6 +36,9 @@ On a map: `S spawn enemy=enemy.scavenger`, like infected.
 - **Hearing:** steps of the player, and anything louder than `sense.loud_m`, such as a shot.
 - **Sleepers:** nobody attacks dormant infected.
 - **Shots** come after `aim_seconds` of steady aim. Breaking the line of sight or staggering the shooter starts the aim anew.
+- **The call:** `call_seconds` after noticing a foe, a person shouts or uses the radio, and everybody of their side within `call_m` joins the fight. Killing or staggering them first prevents or delays it. Infected hear the shout too.
+- **Cover** is what stops shots, so walls and not low things. Troopers hide, reload there, and step out to shoot.
+- **Flanking:** once a squad has two gunners, the one nearest to the target holds it from the front and shoots at the place where it hid. Up to half of the others go around, out of its sight where they can, until they see it from the side.
 - **Doors:** people open closed doors. Locked ones stop them.
 
 ## Adding a type
@@ -43,7 +52,9 @@ Add it to `content/enemies/humans/` with the tag `human` and the scene `res://ga
 | `moveset`, `damage_type`, `strike_range_m`, `strike_rest_s`, `block_chance` | hand to hand. Movesets are in the tuning file. |
 | `gun` | `weapon` names a gun of the player, and every other field replaces one of its numbers |
 | `burst`, `burst_rest_s`, `aim_seconds`, `spread_scale` | how it shoots |
-| `near_m`, `far_m` | the distance it keeps |
+| `near_m`, `far_m`, `takes_cover` | the distance it keeps, and whether it hides between bursts |
+| `call_seconds`, `call_m` | the call for the others |
+| `torch`, `weight` | carries a torch, and how hard it is to push |
 
 ## For other features
 

@@ -15,6 +15,10 @@ var brain: HumanBrain = null
 var mover: HumanMover = null
 ## Null for those who fight hand to hand.
 var gun: HumanGun = null
+## The others it fights with, or null.
+var squad: HumanSquad = null
+
+var _torch: HumanTorch = null
 
 var _tuning: TuningTable = Content.tuning(&"humans")
 var _think_seconds: float = 0.0
@@ -38,7 +42,9 @@ func apply_def() -> void:
 	super()
 	var body: CombatBody = CombatBody.of(self)
 	body.profile = def.body
-	body.overrides = {"poise": def.poise, "stagger_seconds": def.stagger_seconds}
+	body.overrides = {
+		"poise": def.poise, "stagger_seconds": def.stagger_seconds, "weight": traits.weight
+	}
 	mover.apply_def(def)
 	attacker.team = def.team
 	attacker.moveset = MeleeMoveset.new(
@@ -48,6 +54,9 @@ func apply_def() -> void:
 	shooter.team = def.team
 	gun = HumanGun.new(shooter, traits) if traits.has_gun() else null
 	rig.dress(def, traits)
+	if traits.torch and _torch == null:
+		_torch = HumanTorch.new()
+		add_child(_torch)
 
 
 func advance(delta: float) -> void:
@@ -74,6 +83,11 @@ func warn(target: Node2D, at: Vector2) -> void:
 		senses.alert_to(target, at)
 	if state == State.IDLE or state == State.INVESTIGATE:
 		set_state(State.FIGHT)
+
+
+## A line for the subtitles, see HumanVoices.
+func say(what: StringName) -> void:
+	system.voices.say(self, what)
 
 
 func is_calm() -> bool:

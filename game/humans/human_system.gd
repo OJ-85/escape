@@ -7,6 +7,9 @@ const GROUP: StringName = &"human_system"
 ## Every HumanUnit, also the dead ones that still lie there.
 const UNITS: StringName = &"human_units"
 
+var voices: HumanVoices = HumanVoices.new()
+
+var _squads: Array[HumanSquad] = []
 var _tuning: TuningTable = Content.tuning(&"humans")
 var _others: Array[Node2D] = []
 var _units: Array[HumanUnit] = []
@@ -112,6 +115,25 @@ func is_against_player(unit: HumanUnit) -> bool:
 	return faction == &"" or factions == null or factions.is_hostile(faction)
 
 
+## Somebody calls out a foe: everybody of that side in earshot joins the fight as one squad.
+func raise_alarm(caller: Human) -> void:
+	var target: Node2D = caller.senses.valid_target()
+	if target == null:
+		return
+	var squad: HumanSquad = HumanSquad.new(caller)
+	_squads.append(squad)
+	for mate: HumanUnit in mates_of(caller, caller.traits.call_m):
+		if caller.is_provoked:
+			mate.provoke()
+		if not is_foe(mate, target):
+			continue
+		if mate is Human:
+			squad.add(mate as Human)
+		mate.warn(target, caller.senses.last_known)
+	NoiseEmitter.of(caller).emit_noise(&"noise.humans.shout")
+	caller.say(&"contact")
+
+
 ## The player attacked one of them, and the others nearby take their side.
 func provoke_side(unit: HumanUnit) -> void:
 	unit.provoke()
@@ -131,6 +153,10 @@ func _physics_process(delta: float) -> void:
 			if player.global_position.distance_to(unit.global_position) > asleep:
 				continue
 		unit.advance(delta)
+	for squad: HumanSquad in _squads:
+		squad.advance(delta)
+	_squads = _squads.filter(func(squad: HumanSquad) -> bool: return not squad.is_over())
+	voices.advance(delta)
 
 
 func _refresh() -> void:

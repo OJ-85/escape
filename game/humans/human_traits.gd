@@ -12,6 +12,14 @@ var gear: StringName = &""
 ## The picture in its hand.
 var holds: StringName = &""
 
+## Carries a torch, see HumanTorch.
+var torch: bool = false
+## How hard it is to push.
+var weight: float = 1.0
+## Time from noticing a foe to calling the others, and how far the call reaches.
+var call_seconds: float = 1.0
+var call_m: float = 14.0
+
 # --- Hand to hand
 
 ## A moveset in content/tuning/humans.json. Everybody has one, for when a foe is close.
@@ -34,6 +42,7 @@ var spread_scale: float = 1.0
 ## Distance it likes to keep from its target.
 var near_m: float = 4.0
 var far_m: float = 9.0
+var takes_cover: bool = false
 
 
 static func of(def: EnemyDef) -> HumanTraits:
