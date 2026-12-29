@@ -29,6 +29,13 @@ func has(id: StringName) -> bool:
 	return _entries.has(id)
 
 
+## Every ID that starts with a prefix, such as "sprite.stacks.", to load a group before it is seen.
+func ids(prefix: String) -> Array[StringName]:
+	return _entries.keys().filter(
+		func(id: StringName) -> bool: return String(id).begins_with(prefix)
+	)
+
+
 func texture(id: StringName) -> Texture2D:
 	var found: Texture2D = _load(id) as Texture2D
 	return found if found != null else _placeholder(id)
