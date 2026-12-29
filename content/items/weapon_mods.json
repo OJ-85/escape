@@ -1,0 +1,50 @@
+[
+  {
+    "id": "item.shock_coil",
+    "name_key": "weapons.shock_coil.name",
+    "desc_key": "weapons.shock_coil.desc",
+    "icon": "icon.weapons.shock_coil",
+    "category": "material",
+    "stack_max": 3,
+    "value": 25,
+    "tags": [
+      "weapon_mod"
+    ]
+  },
+  {
+    "id": "item.burn_wrap",
+    "name_key": "weapons.burn_wrap.name",
+    "desc_key": "weapons.burn_wrap.desc",
+    "icon": "icon.weapons.burn_wrap",
+    "category": "material",
+    "stack_max": 3,
+    "value": 18,
+    "tags": [
+      "weapon_mod"
+    ]
+  },
+  {
+    "id": "item.serrated_edge",
+    "name_key": "weapons.serrated_edge.name",
+    "desc_key": "weapons.serrated_edge.desc",
+    "icon": "icon.weapons.serrated_edge",
+    "category": "material",
+    "stack_max": 3,
+    "value": 15,
+    "tags": [
+      "weapon_mod"
+    ]
+  },
+  {
+    "id": "item.uv_strip",
+    "name_key": "weapons.uv_strip.name",
+    "desc_key": "weapons.uv_strip.desc",
+    "icon": "icon.weapons.uv_strip",
+    "category": "material",
+    "stack_max": 3,
+    "value": 30,
+    "tags": [
+      "weapon_mod"
+    ]
+  }
+]

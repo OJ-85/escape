@@ -1,0 +1,130 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "fits"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "mod.<name> for the item item.<name>"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "melee",
+          "gun"
+        ]
+      }
+    },
+    "damage_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "wear_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "noise_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "spread_scale": {
+      "type": "number",
+      "minimum": 0
+    },
+    "extra_hit": {
+      "type": "object",
+      "description": "A second hit with every hit",
+      "required": [
+        "type",
+        "amount"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "blunt",
+            "slash",
+            "pierce",
+            "fire",
+            "shock",
+            "uv",
+            "acid"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "stagger": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "wounds": {
+      "type": "object",
+      "description": "Chance to cause a wound, by its name",
+      "additionalProperties": false,
+      "properties": {
+        "bleeding": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fracture": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "light": {
+      "type": "object",
+      "required": [
+        "radius_m",
+        "brightness",
+        "colour",
+        "exposure"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "radius_m": {
+          "type": "number",
+          "minimum": 0
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0
+        },
+        "uv": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "exposure": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "How far it lights up who holds it"
+        }
+      }
+    }
+  }
+}

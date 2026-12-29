@@ -1,0 +1,50 @@
+[
+  {
+    "id": "item.pistol_rounds",
+    "name_key": "weapons.pistol_rounds.name",
+    "desc_key": "weapons.pistol_rounds.desc",
+    "icon": "icon.weapons.pistol_rounds",
+    "category": "ammo",
+    "stack_max": 24,
+    "value": 2,
+    "tags": [
+      "ammo"
+    ]
+  },
+  {
+    "id": "item.shells",
+    "name_key": "weapons.shells.name",
+    "desc_key": "weapons.shells.desc",
+    "icon": "icon.weapons.shells",
+    "category": "ammo",
+    "stack_max": 12,
+    "value": 4,
+    "tags": [
+      "ammo"
+    ]
+  },
+  {
+    "id": "item.rifle_rounds",
+    "name_key": "weapons.rifle_rounds.name",
+    "desc_key": "weapons.rifle_rounds.desc",
+    "icon": "icon.weapons.rifle_rounds",
+    "category": "ammo",
+    "stack_max": 10,
+    "value": 5,
+    "tags": [
+      "ammo"
+    ]
+  },
+  {
+    "id": "item.bolts",
+    "name_key": "weapons.bolts.name",
+    "desc_key": "weapons.bolts.desc",
+    "icon": "icon.weapons.bolts",
+    "category": "ammo",
+    "stack_max": 10,
+    "value": 3,
+    "tags": [
+      "ammo"
+    ]
+  }
+]

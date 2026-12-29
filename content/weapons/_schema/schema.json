@@ -1,0 +1,154 @@
+{
+  "type": "object",
+  "required": [
+    "id",
+    "kind",
+    "durability",
+    "repair"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "description": "weapon.<name> for the item item.<name>"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "melee",
+        "gun"
+      ]
+    },
+    "durability": {
+      "type": "number",
+      "minimum": 1,
+      "description": "Hits or shots until it is broken"
+    },
+    "repair": {
+      "type": "object",
+      "description": "Items that repair it from broken to new",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "melee_damage": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Share of its melee damage"
+    },
+    "ammo": {
+      "type": "string",
+      "x-ref": "items"
+    },
+    "magazine": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fire_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "reload_seconds": {
+      "type": "number",
+      "minimum": 0
+    },
+    "reload_single": {
+      "type": "boolean",
+      "description": "Loads one round after the other"
+    },
+    "damage": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of one pellet, up to near_m"
+    },
+    "damage_type": {
+      "type": "string",
+      "enum": [
+        "blunt",
+        "slash",
+        "pierce",
+        "fire",
+        "shock",
+        "uv",
+        "acid"
+      ]
+    },
+    "pellets": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "near_m": {
+      "type": "number",
+      "minimum": 0
+    },
+    "range_m": {
+      "type": "number",
+      "minimum": 0
+    },
+    "far_damage": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Share of the damage left at range_m"
+    },
+    "pierces": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Bodies it goes through"
+    },
+    "spread_degrees": {
+      "type": "number",
+      "minimum": 0,
+      "description": "To each side, when aimed calmly"
+    },
+    "recoil": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "stagger": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of one pellet"
+    },
+    "knockback_m": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Of one pellet"
+    },
+    "recover_chance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Chance to find the round again"
+    },
+    "noise": {
+      "type": "string",
+      "x-ref": "noise"
+    },
+    "sound": {
+      "type": "string",
+      "x-asset": true
+    },
+    "effect": {
+      "type": "string",
+      "x-ref": "effects"
+    },
+    "shake": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "hit_stop_seconds": {
+      "type": "number",
+      "minimum": 0
+    }
+  }
+}

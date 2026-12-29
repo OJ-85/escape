@@ -1,0 +1,54 @@
+[
+  {
+    "id": "mod.shock_coil",
+    "fits": [
+      "melee"
+    ],
+    "wear_scale": 1.25,
+    "extra_hit": {
+      "type": "shock",
+      "amount": 4,
+      "stagger": 30
+    }
+  },
+  {
+    "id": "mod.burn_wrap",
+    "fits": [
+      "melee"
+    ],
+    "wear_scale": 1.25,
+    "extra_hit": {
+      "type": "fire",
+      "amount": 9
+    }
+  },
+  {
+    "id": "mod.serrated_edge",
+    "fits": [
+      "melee"
+    ],
+    "damage_scale": 1.1,
+    "wear_scale": 1.15,
+    "wounds": {
+      "bleeding": 0.3
+    }
+  },
+  {
+    "id": "mod.uv_strip",
+    "fits": [
+      "melee",
+      "gun"
+    ],
+    "extra_hit": {
+      "type": "uv",
+      "amount": 6
+    },
+    "light": {
+      "radius_m": 3.5,
+      "brightness": 0.5,
+      "uv": 0.6,
+      "colour": "#9a6bff",
+      "exposure": 0.35
+    }
+  }
+]

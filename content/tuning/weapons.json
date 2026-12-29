@@ -1,0 +1,24 @@
+{
+  "wear": {
+    "weakens_below": 0.5,
+    "worn_damage": 0.6,
+    "broken_damage": 0.3,
+    "jams_below": 0.35,
+    "jam_chance": 0.25,
+    "clear_jam_seconds": 0.9,
+    "warn_below": 0.3
+  },
+  "aim": {
+    "speed": 0.55,
+    "reload_speed": 0.75,
+    "settle_seconds": 0.55,
+    "hasty_spread": 4.0,
+    "moving_unrest": 0.5,
+    "moving_mps": 4.5,
+    "buffer_seconds": 0.15
+  },
+  "muzzle_m": 0.9,
+  "dry_seconds": 0.3,
+  "shake_seconds": 0.18,
+  "tracer_seconds": 0.09
+}
