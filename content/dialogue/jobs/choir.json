@@ -61,9 +61,9 @@
             "to": "job_choir_walk_spillway"
           },
           {
-            "text_key": "jobs.choir_lamp_old_chapel.title",
-            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_lamp_old_chapel"}],
-            "to": "job_choir_lamp_old_chapel"
+            "text_key": "jobs.choir_lamp_creamery.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_lamp_creamery"}],
+            "to": "job_choir_lamp_creamery"
           },
           {
             "text_key": "jobs.choir_lamp_mine.title",
@@ -199,13 +199,13 @@
         ]
       },
       {
-        "id": "job_choir_lamp_old_chapel",
-        "lines": [{"text_key": "jobs.choir_lamp_old_chapel.offer"}],
+        "id": "job_choir_lamp_creamery",
+        "lines": [{"text_key": "jobs.choir_lamp_creamery.offer"}],
         "choices": [
           {
             "text_key": "jobs.choir.accept",
             "to": "end",
-            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_lamp_old_chapel"}]
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_lamp_creamery"}]
           },
           {"text_key": "jobs.choir.other", "to": "list"}
         ]
@@ -326,9 +326,9 @@
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
   },
   {
-    "id": "dialogue.jobs.choir_lamp_old_chapel_done",
+    "id": "dialogue.jobs.choir_lamp_creamery_done",
     "npc": "npc.coldwater.wick",
-    "when": [{"if": "stage", "quest": "quest.jobs.choir_lamp_old_chapel", "stage": "report"}],
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_lamp_creamery", "stage": "report"}],
     "priority": 12,
     "start": [{"to": "a"}],
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]

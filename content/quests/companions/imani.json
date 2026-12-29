@@ -33,7 +33,7 @@
           {
             "id": "home",
             "type": "meet",
-            "text_key": "companions.imani.home",
+            "text_key": "companions.imani.bring_home",
             "when": [{"if": "companion", "npc": "npc.companions.imani", "state": "safe"}]
           }
         ]

@@ -106,18 +106,18 @@
     "id": "job.choir.lamp",
     "kind": "handle",
     "words": {
-      "title": "A lamp for {name}",
-      "summary": "The lamp at {name} has gone out.",
-      "offer": "The lamp at {name} has gone out. It is only a lamp. But somebody may be on the road who thinks of it as a promise.",
-      "work": "Light the lamp at {name}",
-      "use": "Light the lamp"
+      "title": "Dark for {name}",
+      "summary": "A lamp is still burning at {name}.",
+      "offer": "Somebody has left a lamp burning at {name}. It hurts the ones who sleep there, and then they walk. Put it out. The dark is kinder to everyone.",
+      "work": "Put out the lamp at {name}",
+      "use": "Put out the lamp"
     },
     "targets": [
       {
-        "key": "old_chapel",
-        "name": "the old chapel",
-        "location": "location.coldwater.old_chapel",
-        "cell": [10, 15]
+        "key": "creamery",
+        "name": "the creamery",
+        "location": "location.coldwater.creamery",
+        "cell": [10, 16]
       },
       {"key": "mine", "name": "the mine", "location": "location.coldwater.mine", "cell": [8, 21]},
       {"key": "sawmill", "name": "the sawmill", "location": "location.coldwater.sawmill", "cell": [26, 21]}

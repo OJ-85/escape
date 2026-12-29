@@ -33,7 +33,7 @@
           {
             "id": "home",
             "type": "meet",
-            "text_key": "companions.thole.home",
+            "text_key": "companions.thole.bring_home",
             "when": [{"if": "companion", "npc": "npc.companions.thole", "state": "safe"}]
           }
         ]

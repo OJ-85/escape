@@ -234,9 +234,9 @@
     ]
   },
   {
-    "id": "quest.jobs.ferrymen_scout_signal_box",
-    "title_key": "jobs.ferrymen_scout_signal_box.title",
-    "summary_key": "jobs.ferrymen_scout_signal_box.summary",
+    "id": "quest.jobs.ferrymen_scout_refinery",
+    "title_key": "jobs.ferrymen_scout_refinery.title",
+    "summary_key": "jobs.ferrymen_scout_refinery.summary",
     "faction": "faction.ferrymen",
     "repeat_after_hours": 36,
     "on_complete": [
@@ -250,9 +250,9 @@
         "objectives": [
           {
             "id": "work",
-            "text_key": "jobs.ferrymen_scout_signal_box.work",
+            "text_key": "jobs.ferrymen_scout_refinery.work",
             "type": "reach",
-            "location": "location.stacks.signal_box"
+            "location": "location.stacks.refinery"
           }
         ]
       },

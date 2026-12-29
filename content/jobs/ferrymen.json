@@ -104,7 +104,7 @@
       "work": "Go to {name}"
     },
     "targets": [
-      {"key": "signal_box", "name": "the signal box", "location": "location.stacks.signal_box"},
+      {"key": "refinery", "name": "the refinery", "location": "location.stacks.refinery"},
       {"key": "grain_silos", "name": "the grain silos", "location": "location.stacks.grain_silos"}
     ],
     "rewards": [

@@ -46,19 +46,19 @@ jobs.choir_walk_spillway.title,Walk to the spillway
 jobs.choir_walk_spillway.summary,"A walk that the Choir makes, and nobody has made it lately."
 jobs.choir_walk_spillway.offer,We used to walk to the spillway every seventh day. Now we are few. Go for us. You need not say anything there.
 jobs.choir_walk_spillway.work,Walk to the spillway
-jobs.choir_lamp.use,Light the lamp
-jobs.choir_lamp_old_chapel.title,A lamp for the old chapel
-jobs.choir_lamp_old_chapel.summary,The lamp at the old chapel has gone out.
-jobs.choir_lamp_old_chapel.offer,The lamp at the old chapel has gone out. It is only a lamp. But somebody may be on the road who thinks of it as a promise.
-jobs.choir_lamp_old_chapel.work,Light the lamp at the old chapel
-jobs.choir_lamp_mine.title,A lamp for the mine
-jobs.choir_lamp_mine.summary,The lamp at the mine has gone out.
-jobs.choir_lamp_mine.offer,The lamp at the mine has gone out. It is only a lamp. But somebody may be on the road who thinks of it as a promise.
-jobs.choir_lamp_mine.work,Light the lamp at the mine
-jobs.choir_lamp_sawmill.title,A lamp for the sawmill
-jobs.choir_lamp_sawmill.summary,The lamp at the sawmill has gone out.
-jobs.choir_lamp_sawmill.offer,The lamp at the sawmill has gone out. It is only a lamp. But somebody may be on the road who thinks of it as a promise.
-jobs.choir_lamp_sawmill.work,Light the lamp at the sawmill
+jobs.choir_lamp.use,Put out the lamp
+jobs.choir_lamp_creamery.title,Dark for the creamery
+jobs.choir_lamp_creamery.summary,A lamp is still burning at the creamery.
+jobs.choir_lamp_creamery.offer,"Somebody has left a lamp burning at the creamery. It hurts the ones who sleep there, and then they walk. Put it out. The dark is kinder to everyone."
+jobs.choir_lamp_creamery.work,Put out the lamp at the creamery
+jobs.choir_lamp_mine.title,Dark for the mine
+jobs.choir_lamp_mine.summary,A lamp is still burning at the mine.
+jobs.choir_lamp_mine.offer,"Somebody has left a lamp burning at the mine. It hurts the ones who sleep there, and then they walk. Put it out. The dark is kinder to everyone."
+jobs.choir_lamp_mine.work,Put out the lamp at the mine
+jobs.choir_lamp_sawmill.title,Dark for the sawmill
+jobs.choir_lamp_sawmill.summary,A lamp is still burning at the sawmill.
+jobs.choir_lamp_sawmill.offer,"Somebody has left a lamp burning at the sawmill. It hurts the ones who sleep there, and then they walk. Put it out. The dark is kinder to everyone."
+jobs.choir_lamp_sawmill.work,Put out the lamp at the sawmill
 jobs.fca.topic,Does the Authority have work for me?
 jobs.fca.hello,"Officially you do not exist, and so you cannot be refused. These are open."
 jobs.fca.accept,Put me down for it.
@@ -80,11 +80,11 @@ jobs.fca_clear_convoy_wreck.offer,Contacts inside the wire at the wrecked convoy
 jobs.fca_clear_convoy_wreck.work,Clear the wrecked convoy
 jobs.fca_hunt_brute.title,Reduce one brute
 jobs.fca_hunt_brute.summary,The quota is not met.
-jobs.fca_hunt_brute.offer,"There is a quota, and it is not met. one brute would meet it. I am sorry. That is the word on the form."
+jobs.fca_hunt_brute.offer,"There is a quota, and it is not met. One brute would meet it. I am sorry. That is the word on the form."
 jobs.fca_hunt_brute.work,Put down one brute
 jobs.fca_hunt_bloater.title,Reduce three bloaters
 jobs.fca_hunt_bloater.summary,The quota is not met.
-jobs.fca_hunt_bloater.offer,"There is a quota, and it is not met. three bloaters would meet it. I am sorry. That is the word on the form."
+jobs.fca_hunt_bloater.offer,"There is a quota, and it is not met. Three bloaters would meet it. I am sorry. That is the word on the form."
 jobs.fca_hunt_bloater.work,Put down three bloaters
 jobs.fca_bring_painkillers.title,Hand in three packs of painkillers
 jobs.fca_bring_painkillers.summary,The hospital's own order was refused.
@@ -136,11 +136,11 @@ jobs.ferrymen_clear_substation.offer,"We had a crew at the substation. Now we ha
 jobs.ferrymen_clear_substation.work,Clear the substation
 jobs.ferrymen_hunt_spitter.title,Hunt three spitters
 jobs.ferrymen_hunt_spitter.summary,They have learned to wait by the boats.
-jobs.ferrymen_hunt_spitter.offer,"They wait by the boats now, where the ropes are. three spitters, and my people will sleep again. I do not mind where you find them."
+jobs.ferrymen_hunt_spitter.offer,"They wait by the boats now, where the ropes are. Three spitters, and my people will sleep again. I do not mind where you find them."
 jobs.ferrymen_hunt_spitter.work,Put down three spitters
 jobs.ferrymen_hunt_bloater.title,Hunt two bloaters
 jobs.ferrymen_hunt_bloater.summary,They have learned to wait by the boats.
-jobs.ferrymen_hunt_bloater.offer,"They wait by the boats now, where the ropes are. two bloaters, and my people will sleep again. I do not mind where you find them."
+jobs.ferrymen_hunt_bloater.offer,"They wait by the boats now, where the ropes are. Two bloaters, and my people will sleep again. I do not mind where you find them."
 jobs.ferrymen_hunt_bloater.work,Put down two bloaters
 jobs.ferrymen_bring_fuel.title,Bring two cans of fuel
 jobs.ferrymen_bring_fuel.summary,The boats need it.
@@ -154,10 +154,10 @@ jobs.ferrymen_bring_tape.title,Bring two rolls of tape
 jobs.ferrymen_bring_tape.summary,The boats need it.
 jobs.ferrymen_bring_tape.offer,"A boat eats more than a horse does. Bring me two rolls of tape, and it eats for another week."
 jobs.ferrymen_bring_tape.work,Bring Tam two rolls of tape
-jobs.ferrymen_scout_signal_box.title,See who is at the signal box
-jobs.ferrymen_scout_signal_box.summary,Lights were seen at the signal box.
-jobs.ferrymen_scout_signal_box.offer,"One of the pilots saw a light at the signal box. Ours have no light there. Walk over, look, and come back. Do not be a hero about it."
-jobs.ferrymen_scout_signal_box.work,Go to the signal box
+jobs.ferrymen_scout_refinery.title,See who is at the refinery
+jobs.ferrymen_scout_refinery.summary,Lights were seen at the refinery.
+jobs.ferrymen_scout_refinery.offer,"One of the pilots saw a light at the refinery. Ours have no light there. Walk over, look, and come back. Do not be a hero about it."
+jobs.ferrymen_scout_refinery.work,Go to the refinery
 jobs.ferrymen_scout_grain_silos.title,See who is at the grain silos
 jobs.ferrymen_scout_grain_silos.summary,Lights were seen at the grain silos.
 jobs.ferrymen_scout_grain_silos.offer,"One of the pilots saw a light at the grain silos. Ours have no light there. Walk over, look, and come back. Do not be a hero about it."
@@ -190,29 +190,29 @@ jobs.holdouts_clear_strip_mall.title,Clear the strip mall
 jobs.holdouts_clear_strip_mall.summary,A pack has moved into the strip mall.
 jobs.holdouts_clear_strip_mall.offer,A pack has moved into the strip mall. People walk past there for water. I would like them to be able to go on walking.
 jobs.holdouts_clear_strip_mall.work,Clear the strip mall
-jobs.holdouts_clear_church.title,Clear the church
-jobs.holdouts_clear_church.summary,A pack has moved into the church.
-jobs.holdouts_clear_church.offer,A pack has moved into the church. People walk past there for water. I would like them to be able to go on walking.
-jobs.holdouts_clear_church.work,Clear the church
+jobs.holdouts_clear_station.title,Clear the station
+jobs.holdouts_clear_station.summary,A pack has moved into the station.
+jobs.holdouts_clear_station.offer,A pack has moved into the station. People walk past there for water. I would like them to be able to go on walking.
+jobs.holdouts_clear_station.work,Clear the station
 jobs.holdouts_hunt_shrieker.title,Hunt two shriekers
 jobs.holdouts_hunt_shrieker.summary,The hall wants fewer of them on the roads.
-jobs.holdouts_hunt_shrieker.offer,"The wall crew has been counting two shriekers. They do not like the number. Bring it down for them, wherever you find them."
+jobs.holdouts_hunt_shrieker.offer,"The night watch keeps seeing two shriekers on our road, and then nobody sleeps. Get rid of them for us. I don't care where you find them."
 jobs.holdouts_hunt_shrieker.work,Put down two shriekers
 jobs.holdouts_hunt_sprinter.title,Hunt four sprinters
 jobs.holdouts_hunt_sprinter.summary,The hall wants fewer of them on the roads.
-jobs.holdouts_hunt_sprinter.offer,"The wall crew has been counting four sprinters. They do not like the number. Bring it down for them, wherever you find them."
+jobs.holdouts_hunt_sprinter.offer,"The night watch keeps seeing four sprinters on our road, and then nobody sleeps. Get rid of them for us. I don't care where you find them."
 jobs.holdouts_hunt_sprinter.work,Put down four sprinters
 jobs.holdouts_bring_wood.title,Bring six planks
 jobs.holdouts_bring_wood.summary,The hall has run out again.
-jobs.holdouts_bring_wood.offer,We are out again. six planks would see us through the week. I do not ask where things come from.
+jobs.holdouts_bring_wood.offer,We are out again. Six planks would see us through the week. I do not ask where things come from.
 jobs.holdouts_bring_wood.work,Bring Pruitt six planks
 jobs.holdouts_bring_canned_food.title,Bring three tins of food
 jobs.holdouts_bring_canned_food.summary,The hall has run out again.
-jobs.holdouts_bring_canned_food.offer,We are out again. three tins of food would see us through the week. I do not ask where things come from.
+jobs.holdouts_bring_canned_food.offer,We are out again. Three tins of food would see us through the week. I do not ask where things come from.
 jobs.holdouts_bring_canned_food.work,Bring Pruitt three tins of food
 jobs.holdouts_bring_cloth.title,Bring four pieces of cloth
 jobs.holdouts_bring_cloth.summary,The hall has run out again.
-jobs.holdouts_bring_cloth.offer,We are out again. four pieces of cloth would see us through the week. I do not ask where things come from.
+jobs.holdouts_bring_cloth.offer,We are out again. Four pieces of cloth would see us through the week. I do not ask where things come from.
 jobs.holdouts_bring_cloth.work,Bring Pruitt four pieces of cloth
 jobs.holdouts_scout_water_tower.title,Look in on the water tower
 jobs.holdouts_scout_water_tower.summary,Nobody has been to the water tower for days.
@@ -224,13 +224,13 @@ jobs.holdouts_scout_river_bridge.offer,"Nobody has come back from the river brid
 jobs.holdouts_scout_river_bridge.work,Go to the river bridge
 jobs.holdouts_parcel.use,Leave the parcel
 jobs.holdouts_parcel_station.title,A parcel for the station
-jobs.holdouts_parcel_station.summary,Somebody at the station waits for a parcel from the hall.
+jobs.holdouts_parcel_station.summary,Somebody at the station is waiting for a parcel from the hall.
 jobs.holdouts_parcel_station.offer,"There is somebody at the station who will not come to the hall, and will not take help. So we leave it, and nobody says anything. Will you carry it?"
 jobs.holdouts_parcel_station.work,Leave the parcel at the station
-jobs.holdouts_parcel_firehouse.title,A parcel for the firehouse
-jobs.holdouts_parcel_firehouse.summary,Somebody at the firehouse waits for a parcel from the hall.
-jobs.holdouts_parcel_firehouse.offer,"There is somebody at the firehouse who will not come to the hall, and will not take help. So we leave it, and nobody says anything. Will you carry it?"
-jobs.holdouts_parcel_firehouse.work,Leave the parcel at the firehouse
+jobs.holdouts_parcel_river_bridge.title,A parcel for the toll house on the bridge
+jobs.holdouts_parcel_river_bridge.summary,Somebody at the toll house on the bridge is waiting for a parcel from the hall.
+jobs.holdouts_parcel_river_bridge.offer,"There is somebody at the toll house on the bridge who will not come to the hall, and will not take help. So we leave it, and nobody says anything. Will you carry it?"
+jobs.holdouts_parcel_river_bridge.work,Leave the parcel at the toll house on the bridge
 jobs.terminal.topic,What does the terminal need?
 jobs.terminal.hello,"Two hundred people, one roof, and a list that gets longer from the bottom. This is what is on top of it today."
 jobs.terminal.accept,Give me that one.
@@ -252,27 +252,27 @@ jobs.terminal_clear_subway.offer,Our water carriers go past Fourth Street statio
 jobs.terminal_clear_subway.work,Clear Fourth Street station
 jobs.terminal_hunt_shrieker.title,Hunt two shriekers
 jobs.terminal_hunt_shrieker.summary,The night watch on the roof has asked for help.
-jobs.terminal_hunt_shrieker.offer,"The watch on the roof marks them on a wall. two shriekers, they say, and they can sleep in turns again. Take them where you meet them."
+jobs.terminal_hunt_shrieker.offer,"The watch on the roof marks them on a wall. Two shriekers, they say, and they can sleep in turns again. Take them where you meet them."
 jobs.terminal_hunt_shrieker.work,Put down two shriekers
 jobs.terminal_hunt_bloater.title,Hunt two bloaters
 jobs.terminal_hunt_bloater.summary,The night watch on the roof has asked for help.
-jobs.terminal_hunt_bloater.offer,"The watch on the roof marks them on a wall. two bloaters, they say, and they can sleep in turns again. Take them where you meet them."
+jobs.terminal_hunt_bloater.offer,"The watch on the roof marks them on a wall. Two bloaters, they say, and they can sleep in turns again. Take them where you meet them."
 jobs.terminal_hunt_bloater.work,Put down two bloaters
 jobs.terminal_hunt_sprinter.title,Hunt five sprinters
 jobs.terminal_hunt_sprinter.summary,The night watch on the roof has asked for help.
-jobs.terminal_hunt_sprinter.offer,"The watch on the roof marks them on a wall. five sprinters, they say, and they can sleep in turns again. Take them where you meet them."
+jobs.terminal_hunt_sprinter.offer,"The watch on the roof marks them on a wall. Five sprinters, they say, and they can sleep in turns again. Take them where you meet them."
 jobs.terminal_hunt_sprinter.work,Put down five sprinters
 jobs.terminal_bring_water_bottle.title,Bring four bottles of water
 jobs.terminal_bring_water_bottle.summary,The stores of the terminal are low.
-jobs.terminal_bring_water_bottle.offer,"I have counted it twice, and it does not get more. four bottles of water would do. I will not say what happens without."
+jobs.terminal_bring_water_bottle.offer,"I have counted it twice, and it does not get more. Four bottles of water would do. I will not say what happens without."
 jobs.terminal_bring_water_bottle.work,Bring Osei four bottles of water
 jobs.terminal_bring_canned_food.title,Bring six cans of food
 jobs.terminal_bring_canned_food.summary,The stores of the terminal are low.
-jobs.terminal_bring_canned_food.offer,"I have counted it twice, and it does not get more. six cans of food would do. I will not say what happens without."
+jobs.terminal_bring_canned_food.offer,"I have counted it twice, and it does not get more. Six cans of food would do. I will not say what happens without."
 jobs.terminal_bring_canned_food.work,Bring Osei six cans of food
 jobs.terminal_bring_battery.title,Bring three batteries
 jobs.terminal_bring_battery.summary,The stores of the terminal are low.
-jobs.terminal_bring_battery.offer,"I have counted it twice, and it does not get more. three batteries would do. I will not say what happens without."
+jobs.terminal_bring_battery.offer,"I have counted it twice, and it does not get more. Three batteries would do. I will not say what happens without."
 jobs.terminal_bring_battery.work,Bring Osei three batteries
 jobs.terminal_scout_tv_mast.title,Look at the TV mast
 jobs.terminal_scout_tv_mast.summary,Smoke was seen over the TV mast.

@@ -21,9 +21,9 @@
             "to": "job_holdouts_clear_strip_mall"
           },
           {
-            "text_key": "jobs.holdouts_clear_church.title",
-            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_clear_church"}],
-            "to": "job_holdouts_clear_church"
+            "text_key": "jobs.holdouts_clear_station.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_clear_station"}],
+            "to": "job_holdouts_clear_station"
           },
           {
             "text_key": "jobs.holdouts_hunt_shrieker.title",
@@ -66,9 +66,9 @@
             "to": "job_holdouts_parcel_station"
           },
           {
-            "text_key": "jobs.holdouts_parcel_firehouse.title",
-            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_parcel_firehouse"}],
-            "to": "job_holdouts_parcel_firehouse"
+            "text_key": "jobs.holdouts_parcel_river_bridge.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_parcel_river_bridge"}],
+            "to": "job_holdouts_parcel_river_bridge"
           },
           {"text_key": "jobs.holdouts.leave", "to": "end"}
         ]
@@ -98,13 +98,13 @@
         ]
       },
       {
-        "id": "job_holdouts_clear_church",
-        "lines": [{"text_key": "jobs.holdouts_clear_church.offer"}],
+        "id": "job_holdouts_clear_station",
+        "lines": [{"text_key": "jobs.holdouts_clear_station.offer"}],
         "choices": [
           {
             "text_key": "jobs.holdouts.accept",
             "to": "end",
-            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_clear_church"}]
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_clear_station"}]
           },
           {"text_key": "jobs.holdouts.other", "to": "list"}
         ]
@@ -206,13 +206,13 @@
         ]
       },
       {
-        "id": "job_holdouts_parcel_firehouse",
-        "lines": [{"text_key": "jobs.holdouts_parcel_firehouse.offer"}],
+        "id": "job_holdouts_parcel_river_bridge",
+        "lines": [{"text_key": "jobs.holdouts_parcel_river_bridge.offer"}],
         "choices": [
           {
             "text_key": "jobs.holdouts.accept",
             "to": "end",
-            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_parcel_firehouse"}]
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_parcel_river_bridge"}]
           },
           {"text_key": "jobs.holdouts.other", "to": "list"}
         ]
@@ -236,9 +236,9 @@
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
   },
   {
-    "id": "dialogue.jobs.holdouts_clear_church_done",
+    "id": "dialogue.jobs.holdouts_clear_station_done",
     "npc": "npc.millrace.pruitt",
-    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_clear_church", "stage": "report"}],
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_clear_station", "stage": "report"}],
     "priority": 12,
     "start": [{"to": "a"}],
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
@@ -317,9 +317,9 @@
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
   },
   {
-    "id": "dialogue.jobs.holdouts_parcel_firehouse_done",
+    "id": "dialogue.jobs.holdouts_parcel_river_bridge_done",
     "npc": "npc.millrace.pruitt",
-    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_parcel_firehouse", "stage": "report"}],
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_parcel_river_bridge", "stage": "report"}],
     "priority": 12,
     "start": [{"to": "a"}],
     "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]

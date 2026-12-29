@@ -33,7 +33,7 @@
           {
             "id": "home",
             "type": "meet",
-            "text_key": "companions.kit.home",
+            "text_key": "companions.kit.bring_home",
             "when": [{"if": "companion", "npc": "npc.companions.kit", "state": "safe"}]
           }
         ]
