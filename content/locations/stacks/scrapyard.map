@@ -1,0 +1,137 @@
+// Kovac Scrap. Scavengers sort what the district leaves behind, and they do not share.
+@location location.stacks.scrapyard
+@name stacks.place.scrapyard
+@size 42 40
+@tags industrial scavengers
+
+@legend
+a tile asset=tile.world.dirt
+b prop asset=sprite.world.trash_bag angle=130
+c prop asset=sprite.world.puddle angle=200
+d tile asset=tile.world.dirt physics=low
+e prop asset=sprite.world.fence_chain physics=low
+f prop asset=sprite.world.fence_chain physics=low angle=90
+g prop asset=sprite.world.car_burnt physics=low angle=170
+h prop asset=sprite.world.car_burnt physics=low angle=20
+i prop asset=sprite.world.car_burnt physics=low angle=10
+j prop asset=sprite.world.rubble angle=200
+k prop asset=sprite.world.barrel physics=low
+l prop asset=sprite.world.puddle angle=40
+m prop asset=sprite.world.tyre physics=low
+n prop asset=sprite.world.papers angle=40
+o prop asset=sprite.world.oil_stain angle=200
+p prop asset=sprite.world.car_sedan physics=low angle=5
+q prop asset=sprite.world.car_sedan_cream physics=low angle=340
+r prop asset=sprite.world.papers angle=310
+s prop asset=sprite.world.papers
+t room size=12x10 daylight=0.35
+u container kind=crate loot=loot.stacks.scavengers
+v container kind=crate loot=loot.common.garage
+w spawn enemy=enemy.scavenger state=idle
+x crane line=magnet circuit=magnet way=8x0
+y prop asset=sprite.world.shelf physics=low angle=90
+z prop asset=sprite.world.puddle
+A prop asset=sprite.world.skid angle=310
+B prop asset=sprite.world.rubble angle=40
+C light colour=#ffb366 radius_m=7
+D link to=roof kind=ladder
+F prop asset=sprite.world.oil_stain
+G crane_control line=magnet
+H power_switch circuit=magnet on=yes
+I prop asset=sprite.world.oil_stain angle=130
+J prop asset=sprite.world.mattress physics=low angle=180
+K container kind=locker loot=loot.common.workshop
+L prop asset=sprite.world.oil_stain angle=40
+M prop asset=sprite.world.car_burnt physics=low angle=200
+N spawn enemy=enemy.scavenger_gunman state=idle
+O prop asset=sprite.world.tyre
+P prop asset=sprite.world.pickup physics=low angle=10
+Q light colour=#ffb366 radius_m=6 flicker=0.4
+R prop asset=sprite.world.trash_bag angle=200
+S prop asset=sprite.world.skid angle=200
+T container kind=crate loot=loot.stacks.roof_cache
+U link to=street kind=ladder
+
+@level street
+aaaaaaaaaaaaabaaaaaaaEaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaddedddedddedddedaaaaddedddedddedddedaaa
+aadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadaa
+aadaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadaa
+aafaaaaaaaaaaadddddaaaaaaaaaaaaaaaaaaaafaa
+aadaaadddddaaaddgddaaaaaaadddddaaaaaaaadaa
+aadaaaddhddaaadddddaaaaaaaddiddaaaaaaaadaa
+aadaaadddddjaaaaaaaakaaaladddddaaaaaaaadaa
+aafaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafaa
+aadaaaaaaaaaaaaaaaaaaaaaaaaaamaaaaaaaaadaa
+aadaaaaaaaaaaaaaaaaaaaaanaaaaaaaaaaaaaadaa
+aadaaaadddddaaaaaaaaaamaaaaaaaaadddddaadao
+aafaaaaddpddaaaaaaaaaaaaaaaaaaaaddqddaafaa
+aadaaaadddddaaaaaaaaaaaaaaaaaraadddddaadaa
+aadaaajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaadaa
+aadaaaaaaaaaaaksaaaaaaa######=#######aadaa
+aafaaaaaaaaaaaaaaaaaaaa#tauaaaaaaaav#aafaa
+aadaaaaaaaaawaaaaaaaaaa#aaaaaaaaaaad#aadaa
+aadaaaaaaaaaxaaaaaaaaaa#aaaaaaaaaaay#aadaa
+aadaazaaAaaaaaaBaaaaaaa#aaaaaaaaaaad#aadaa
+aafaaaaaaaaaaaaaaaaaaaa+aaaaaaaaaaaa#aafaa
+aadaaaaaaaaaaaaaaaaakaa#aaaaaaCaaaaa#aadaa
+aaaaaaaaaaaaaaaaaaaaaaa#aaaaaaaaaaaa#Daaaa
+EaaaaaFaaaaaGaaaHaaaaaa#aaaaaaaaaaaa#aaaaE
+aaaaaaaaaaaaaaaaaaaaaaa#aaaaawaaIaaa#aaaaa
+aaaaaaaaaaaaaaaaaaaaaaa#adJdKaaaaaaa#aaaaa
+aadaaaaadddddaaaaaaaaaa########+#####aadaa
+aadaamaLddMddaaaaaaaaaaaaaaaaaaaaaaaaaadaa
+aafaaaaadddddaaaaaaaaaaaaaaaaaaaaaaaaaafaa
+aadaaaaaaaaaaaaadddddaaaaaNaaOaaaaaaaaadaa
+aadaaaaaaaaaaaaaddPddaaaaaaaaaaQaaaaaaadaa
+aadaaaaaaaaaaaaadddddaaaaakaaakaaaaaaaadaa
+aOfaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafaa
+aadaaaaaaaaaaaaaaaaaaaaaaRaaaaaaaaaaaaadaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaSaaaaaaaaa
+aaaddedddedddedddedaaaaddedddedddedddedaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,______________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_...T........_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_.............U,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,_............_,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,______________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

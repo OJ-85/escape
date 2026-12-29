@@ -1,0 +1,125 @@
+// Marrow Cold Storage. The freezers died with the power, and something moved in below: the way down is a den.
+@location location.stacks.cold_store
+@name stacks.place.cold_store
+@size 42 36
+@tags landmark den industrial
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.papers angle=310
+c prop asset=sprite.world.oil_stain angle=310
+d room size=29x18 daylight=0.12
+e tile asset=tile.world.floor_grate
+f container kind=fridge loot=loot.common.shop
+g container kind=shelf loot=loot.common.office
+h prop asset=sprite.world.pallet_boxes physics=low angle=270
+i prop asset=sprite.world.rubble angle=310
+j tile asset=tile.world.floor_grate physics=low
+k prop asset=sprite.world.filing_cabinets physics=low angle=90
+l light colour=#cfe0ff radius_m=6 flicker=0.4
+m container kind=fridge loot=loot.common.kitchen
+n spawn enemy=enemy.crawler state=dormant
+o prop asset=sprite.world.desk physics=low angle=90
+p prop asset=sprite.stacks.conveyor physics=low
+q spawn enemy=enemy.husk state=dormant
+r container kind=locker loot=loot.common.garage
+s prop asset=sprite.world.gondola_empty physics=low angle=270
+t prop asset=sprite.world.rubble angle=130
+u prop asset=sprite.world.papers angle=200
+v link to=roof kind=ladder
+w prop asset=sprite.world.den_threads_thin
+x prop asset=sprite.world.puddle angle=310
+y light colour=#cfe0ff radius_m=6 flicker=0.5
+z den
+A prop asset=sprite.world.den_cocoon physics=low angle=20
+B prop asset=sprite.world.oil_stain angle=40
+C container kind=trash loot=loot.common.trash
+D prop asset=sprite.world.tyre
+F prop asset=sprite.world.lamp_post physics=low
+G tile asset=tile.world.concrete physics=low
+H prop asset=sprite.world.van physics=low
+I tile asset=tile.world.concrete physics=solid
+J prop asset=sprite.world.puddle angle=40
+K light colour=#ffb366 radius_m=8
+L prop asset=sprite.stacks.container_grey physics=solid
+M prop asset=sprite.world.skid angle=200
+N prop asset=sprite.world.trash_bag
+O container kind=crate loot=loot.stacks.roof_cache
+P prop asset=sprite.world.air_conditioner physics=low
+Q link to=street kind=ladder
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaabaaaaacaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaa#####=################+########aaaaaa
+aaaaa#deeeeeeefeeeee#egeeeeeeeeeeee#aaaaaa
+aaaaa#heeeeeeeeeeeee#eeieeeeeeeeeej#aaaaaa
+aaaaa#eeeeeeeeeeeeee#eeeeeeeeeeeeek#aaaaaa
+aaaaa#eeeeeeeeeeeeee#eeeeeeeeeeeeej#aaaaaa
+aaaaa#eeeeeeeeeeeeee#eeeeeeleeeeeee#aaaaaa
+aaaaa=meeeeeeeeeeeee+eeeeeeeneeeeej#aaaaaa
+aaaaa#eeeeeeeeeeeeee#eeeeeeeeeeeeeo#aaaaaa
+aaaaa#jejjjpjjjeeeqe#eeeeeeeeeeeeej#aaaaaa
+aaaaa#jeeeeeeeeeeeee#reeeeeeeeeeeee#aaaaaa
+aaaaa#seeteeueeeeeee#eeeeeeeeeeeeee#aaaaaa
+aaaav#jeeeeeeeeeeeee########+#######aaaaaa
+aaaaa#eeeeeeeeeeeeee#eeeweeeeeeeeee#aaaaaa
+aaaaa#heeeeeeeeeeeee#eeeeeeeeeeeeee#aaaaaa
+aaaaa#exeeeeyeeeeeee+eeeeeeeeeeeeee+aaaaaa
+aaaaa#jeeeeeeeeeeeee#eeeeeeeeezeeee#aaaaaE
+aaaaa#jeqeeeeeeeeeee#eeeeeeeeeeeeee#aaaaaa
+aaaaa#seeeeeeeeeeeee#eeeeeeeeeeeAee#aaaaaa
+aaaaa#jeeeeeeeeeeeee#eeeeeeeeeeeeee#aaaaaa
+aaaaa########++#####################aaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaBaaaaaaaaaaqaaaaaaaaaaaaaaaaaa
+EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaCDaaFaaa
+aaaaaaaaaGGGGGGGaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaGGGHGGGaaaaaIIIIIIIaaaaaaaaaJKaaa
+aaaaaaaaaGGGGGGGaaaaaIIILIIIaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaIIIIIIIaaMaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaNaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,_______________________________,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_........................O...._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_......P...P.................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,Q.............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_............................._,,,,,,
+,,,,,_______________________________,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

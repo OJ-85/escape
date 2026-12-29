@@ -1,0 +1,112 @@
+// The cracking floor under the refinery, where the Foreman walks. Two gas lines with a valve and a torn
+// cable each, and a crane. The board by the door feeds two of the three circuits.
+@location location.stacks.den_refinery
+@name dens.stacks.refinery
+@size 41 30
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.concrete physics=low
+c prop asset=sprite.stacks.pipe_run physics=low
+d tile asset=tile.world.concrete
+e crane_control line=floor
+f prop asset=sprite.world.oil_stain
+g gas_valve line=north
+h light colour=#ffb060 radius_m=6 flicker=0.3
+i den_growth
+j den_lamp circuit=hall radius_m=8
+k gas_leak line=north radius_m=4
+l power_spark circuit=arc_north
+m tile asset=tile.world.concrete physics=solid
+n prop asset=sprite.world.papers angle=310
+o prop asset=sprite.world.trash_bag
+p prop asset=sprite.stacks.column physics=solid angle=136
+q breaker circuit=hall
+r tile asset=tile.world.floor_grate
+s power_switch circuit=arc_north
+t container kind=locker loot=loot.stacks.refinery_locker
+u prop asset=sprite.world.tyre angle=40
+v prop asset=sprite.world.den_threads
+w prop asset=sprite.world.skid angle=310
+x link to=street kind=stairs
+y crane line=floor circuit=crane way=20x0
+z prop asset=sprite.world.den_threads_thin
+A light colour=#ff8a4a radius_m=6 flicker=0.3
+B spawn enemy=enemy.foreman state=dormant
+C container kind=crate loot=loot.common.garage
+D power_switch circuit=arc_south
+F prop asset=sprite.world.puddle angle=40
+G prop asset=sprite.world.rubble angle=310
+H power_switch circuit=crane on=yes
+I prop asset=sprite.stacks.column physics=solid angle=357
+J spawn enemy=enemy.husk state=dormant
+K gas_leak line=south radius_m=4
+L power_spark circuit=arc_south
+M gas_valve line=south
+N container kind=crate loot=loot.stacks.den
+O link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaabbcbbbcbdddeddddddddddbbcbbbcbda
+aaaaaaaaadfdddddddddddddddddgddddddddddda
+aaaaaaaaadddddddddddddddddddddhddddddddia
+aaaaaaaaaddddddddddddddddddddddddddddddda
+aaaaaaaaaddddjdddddddddddddkddlddddddddda
+aaaaaaaaaddddddmmmmmdddddddddddddddddddda
+aaaaaaaaaddddddmmmmmddddddddddddnddjdddoa
+aaaaaaaaaddddddmmpmmddddjddddddddddddddda
+aaaaaaaaaqdddddmmmmmdddddddddddddddddddda
+aaaaaaaaaddddddmmmmmdddddddddddddddddddda
+arrrrrraasdddddddddddddddddddddddddddddda
+arrrrrtaadddddudddddddddddddddddddddddvda
+arrrrrraadddddddddddddwddddddddddddddddda
+arxrrrr+dddddddyddddddddddzddddddddddAdda
+arrrrrr+dddAdddddddddddddddddddddddddddda
+arrrrrraadddddddddddddddddddBddddddddddda
+arrrrrraadddddddddddddddddddddddddddzddda
+aCrrrrraaDdddddddddddddddddddddFdddddddda
+aaa+aaaaaddddddmmmmmddddGddddddddddddddda
+aaaraaaaaHdddddmmmmmdddddddddddddddddddda
+arrrrrraaddddddmmImmddddjddddddddddddddda
+arrrrrraaddddddmmmmmdddddddddddddddjdddda
+arJrrrraaddddddmmmmmdddddddddddddddddddda
+arrrrrraaddddjdddddddddddddKddLddddddddda
+arrrrrraaddddddddddddddddddddddddddddddda
+arrrJrraadddddddddddddddddddddhddddddddia
+arrrrrraadddddddddddddddddddMddddddddddda
+atrrrNraabbcbbbcbdddeddddddddddbbcbbbcbda
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,OE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

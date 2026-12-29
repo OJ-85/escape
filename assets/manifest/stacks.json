@@ -1,0 +1,47 @@
+[
+  {
+    "id": "tile.stacks.wall",
+    "type": "tile",
+    "path": "assets/generated/sprites/world/wall_metal.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "tile.stacks.floor",
+    "type": "tile",
+    "path": "assets/generated/sprites/world/concrete.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "tile.stacks.roof",
+    "type": "tile",
+    "path": "assets/generated/sprites/world/roof_metal.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "origin": "generated",
+    "licence": "project"
+  }
+]
