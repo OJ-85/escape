@@ -45,7 +45,7 @@ func _on_sent(infected: Infected) -> void:
 
 func test_waves_come_out_of_sight_and_reach_the_player() -> void:
 	var director: NightDirector = await _open()
-	GameClock.advance_to_hour(23.0)
+	GameClock.advance_to_hour(23.1)
 	assert_not_null(director.plan, "nightfall makes a plan")
 	GameClock.advance(30.0)
 	await seconds(8.0)
@@ -136,7 +136,7 @@ func _lit_lamps() -> int:
 func test_a_night_survives_saving() -> void:
 	var director: NightDirector = await _open()
 	Events.hideout.heat_changed.emit(&"hideout.test", 40.0)
-	GameClock.advance_to_hour(23.0)
+	GameClock.advance_to_hour(23.1)
 	GameClock.advance(30.0)
 	await seconds(5.0)
 	var living: int = director.living().size()
