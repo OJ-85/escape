@@ -22,6 +22,7 @@ func map_setup(from: MapMarker) -> void:
 func _ready() -> void:
 	_health.max_health = tuning().number("door.health")
 	_health.died.connect(func(_info: DamageInfo) -> void: break_down())
+	_health.modifiers.append(_hold_against_hands)
 	if marker != null and marker.text("axis") == "y":
 		for part: Node2D in [_shape, _shadow, $Hurtbox as Node2D]:
 			part.rotation = PI / 2.0
@@ -97,6 +98,17 @@ func load_state(state: Dictionary) -> void:
 	is_broken = state["broken"] as bool
 	_health.load_state(state["health"] as Dictionary)
 	_refresh()
+
+
+## Bare hands take long to get through wood. Heavy blows, tools and acid do not.
+func _hold_against_hands(info: DamageInfo) -> void:
+	var is_bare: bool = info.type in [DamageInfo.BLUNT, DamageInfo.SLASH, DamageInfo.BITE]
+	if (
+		is_bare
+		and info.team == Groups.INFECTED
+		and info.amount < tuning().number("door.heavy_blow")
+	):
+		info.amount *= tuning().number("door.claw_share")
 
 
 func _set_open(value: bool) -> void:
