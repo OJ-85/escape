@@ -92,7 +92,7 @@
       {
         "id": "drain",
         "on_done": [
-          {"do": "delay_cauterize", "action": "main.fuel", "days": 4},
+          {"do": "delay_cauterize", "action": "main.fuel", "days": 2},
           {"do": "radio", "dialogue": "dialogue.main.drained"}
         ],
         "objectives": [

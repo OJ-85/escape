@@ -40,7 +40,7 @@ The building is a home for the night director from the moment it has power, so i
 | `SignalFeed` | `signal_feed` on a map. The breaker on the roof |
 | `SignalPanel` | The panel at the top of the screen |
 
-The infected walk as if every door were open, and the director lets them beat only on the goal it gave them. `SignalMast.beat_on_doors()` lets them beat on any shut door of the building that they stand at. Without it a crowd of twenty waits in front of a door for the whole night.
+`night_entrances()` names one goal at a time once they are inside: the next shut door on the way, then the transmitter. The night siege lets them beat on any shut door on their way there.
 
 ## Numbers
 
@@ -48,7 +48,7 @@ All in `content/tuning/signal.json`. `siege.budget_factor` is on top of the usua
 
 - `tests/unit/signal/test_signal_night.gd` holds the budget of 100 nights on each difficulty inside its band.
 - `tests/scenario/signal/` plays a short night with a defender, and the whole route in Brennock.
-- `tools/signal/nightly.sh [seed...]` plays whole nights on all four difficulties and prints what they cost. It is day 38, and the defender has a shotgun with 80 shells, a vest, a helmet and boards on the doors, but no companion, trap or lamp. It has to hold more than half of the nights, and at least one on harsh. Run it after changing a number.
+- `tools/signal/nightly.sh [seed...]` plays whole nights on all four difficulties and prints what they cost. It is day 28, and the defender has a shotgun with 80 shells, a vest, a helmet and boards on the doors, but no companion, trap or lamp. It has to hold more than half of the nights, and at least one on harsh. Run it after changing a number.
 
 ## For the endings
 

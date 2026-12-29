@@ -11,6 +11,7 @@
     {"text_key": "ending.signal.terminal", "mood": "dawn", "image": "sprite.story.radio_set", "when": [{"if": "flag", "flag": "signal.osei", "not": true}]},
     {"text_key": "ending.signal.names", "mood": "dawn", "image": "sprite.story.porch", "when": [{"if": "flag", "flag": "signal.said_names"}]},
     {"text_key": "ending.signal.knew", "mood": "dark", "image": "sprite.story.skyline_dark", "when": [{"if": "flag", "flag": "signal.said_knew"}]},
+    {"text_key": "ending.signal.count", "mood": "dawn", "image": "sprite.story.bridge_dawn", "when": [{"if": "flag", "flag": "signal.said_count"}]},
     {"text_key": "ending.signal.quiet", "mood": "dark", "image": "sprite.story.mast_night", "when": [{"if": "flag", "flag": "signal.said_nothing"}]}
   ]
 }

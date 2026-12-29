@@ -7,7 +7,7 @@ extends Sandbox
 ## Where the player stands: in the transmitter room.
 const ROOM: Vector2i = Vector2i(34, 11)
 ## About when the evidence is together.
-const DAY: int = 38
+const DAY: int = 28
 ## About what somebody has who got as far as the evidence.
 const GEAR: Array[String] = [
 	"perk perk.thick_skin",

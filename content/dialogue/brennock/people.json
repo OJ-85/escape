@@ -442,6 +442,18 @@
       "to": "ask_2"
      },
      {
+      "text_key": "brennock.alvarado.kit",
+      "to": "kit",
+      "once": true,
+      "when": [
+       {
+        "if": "companion",
+        "npc": "npc.companions.kit",
+        "state": "with_us"
+       }
+      ]
+     },
+     {
       "text_key": "brennock.alvarado.bye",
       "to": "end"
      }
@@ -471,6 +483,22 @@
      },
      {
       "text_key": "brennock.alvarado.ask_2_2"
+     }
+    ],
+    "next": [
+     {
+      "to": "hub"
+     }
+    ]
+   },
+   {
+    "id": "kit",
+    "lines": [
+     {
+      "text_key": "brennock.alvarado.kit_1"
+     },
+     {
+      "text_key": "brennock.alvarado.kit_2"
      }
     ],
     "next": [

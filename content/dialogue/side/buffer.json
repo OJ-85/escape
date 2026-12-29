@@ -63,24 +63,31 @@
     ]
   },
   {
-    "id": "dialogue.side.dead_letters_to_relay",
-    "npc": "npc.side.nobody",
+    "id": "dialogue.side.dead_letters_wren",
+    "npc": "npc.main.wren",
+    "mode": "topic",
+    "topic_key": "side.dead_letters_wren.topic",
+    "when": [
+      {"if": "stage", "quest": "quest.side.dead_letters", "stage": "deliver"},
+      {"if": "flag", "flag": "side.dead_letters.relay", "not": true}
+    ],
     "start": [{"to": "a"}],
     "nodes": [
       {
         "id": "a",
-        "lines": [{"text_key": "side.dead_letters_to_relay.a_1", "narration": true}, {"text_key": "side.dead_letters_to_relay.a_2", "narration": true}],
+        "effects": [{"do": "set_flag", "flag": "side.dead_letters.relay"}, {"do": "experience", "tree": "wits", "amount": 20}],
+        "lines": [
+          {"text_key": "side.dead_letters_wren.a_1", "narration": true},
+          {"text_key": "side.dead_letters_wren.a_2"},
+          {"text_key": "side.dead_letters_wren.a_3", "narration": true}
+        ],
         "choices": [
-          {"text_key": "side.dead_letters_to_relay.a_c1", "to": "b", "effects": [{"do": "set_flag", "flag": "side.dead_letters.relay"}]},
-          {
-            "text_key": "side.dead_letters_to_relay.a_c2",
-            "to": "c",
-            "effects": [{"do": "set_flag", "flag": "side.dead_letters.relay"}, {"do": "experience", "tree": "wits", "amount": 20}]
-          }
+          {"text_key": "side.dead_letters_wren.a_c1", "to": "b"},
+          {"text_key": "side.dead_letters_wren.a_c2", "to": "c"}
         ]
       },
-      {"id": "b", "lines": [{"text_key": "side.dead_letters_to_relay.b_1", "narration": true}], "next": [{"to": "end"}]},
-      {"id": "c", "lines": [{"text_key": "side.dead_letters_to_relay.c_1", "narration": true}], "next": [{"to": "end"}]}
+      {"id": "b", "lines": [{"text_key": "side.dead_letters_wren.b_1"}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.dead_letters_wren.c_1", "narration": true}], "next": [{"to": "end"}]}
     ]
   },
   {
