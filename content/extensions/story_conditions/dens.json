@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "den_cleared",
+      "script": "res://game/dens/den_rules.gd",
+      "params": {
+        "fields": {
+          "den": "ref:dens"
+        }
+      }
+    }
+  ]
+}

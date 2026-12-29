@@ -1,0 +1,7 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://tests/golden/dens/den_view.gd" id="2"]
+
+[node name="DenView" groups=["senses_presented"] instance=ExtResource("1")]
+script = ExtResource("2")

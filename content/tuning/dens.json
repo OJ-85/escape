@@ -1,0 +1,33 @@
+{
+  "enter": {
+    "hold_seconds": 0.8
+  },
+  "unrest": {
+    "quiet_noise_m": 3.5,
+    "per_metre": 2.5,
+    "settle_per_second": 4,
+    "settle_awake_per_second": 2,
+    "stirs_at": 35
+  },
+  "breaker": {
+    "hold_seconds": 0.4,
+    "lit_seconds": 16,
+    "rest_seconds": 14,
+    "brightness": 0.95,
+    "daze_seconds": 2.2
+  },
+  "growth": {
+    "hold_seconds": 2.5,
+    "bloom": 1,
+    "more_at_night": 1
+  },
+  "heart": {
+    "hold_seconds": 6,
+    "bloom": 3,
+    "beat_seconds": 1.15
+  },
+  "look": {
+    "tint": 0.8,
+    "fade_seconds": 0.9
+  }
+}

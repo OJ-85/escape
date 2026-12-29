@@ -1,0 +1,16 @@
+{
+  "type": "object",
+  "required": ["id", "name_key", "shell", "map"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^den\\.[a-z0-9_]+\\.[a-z0-9_]+$"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "name_key": {"type": "string", "x-text": true},
+    "shell": {"type": "string", "description": "The location on the surface. Its `den` marker is the way in.", "pattern": "^location\\."},
+    "map": {"type": "string", "description": "Name of the .map file beside this one: the inside", "pattern": "^[a-z0-9_]+$"},
+    "enter_key": {"type": "string", "description": "What the way in says, if not the usual", "x-text": true},
+    "air_points_per_second": {"type": "number", "description": "Viral Load gained by breathing here", "minimum": 0},
+    "boss": {"type": "string", "description": "Its death breaks the den, so there is no heart to cut", "x-ref": "enemies"},
+    "unlocks_hideout": {"type": "string", "description": "A location whose hideout can only be claimed once this den is cleared", "pattern": "^location\\."}
+  }
+}
