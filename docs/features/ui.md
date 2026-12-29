@@ -1,0 +1,50 @@
+# Interface
+
+Menus, settings, key remapping and the display during play. Look at it with `make run ARGS="--sandbox=ui"` for the display and pause menu, or `--sandbox=ui/gallery` for the main menu with made-up saves.
+
+## Parts
+
+| Class | Does |
+| --- | --- |
+| `UiLayer` | A canvas layer whose `root` follows the interface size setting. The world is not scaled. |
+| `UiScreen` | Base of every menu screen: keeps the focus, goes back, opens a screen on top with `push` |
+| `UiPageScreen` | A screen with a heading, a body and the button prompts |
+| `UiKit` | Builds labels, buttons and lists with the right look, sound and focus |
+| `UiTabs`, `UiChoice`, `UiRow`, `UiSettingRow`, `UiGlyph`, `UiPrompt` | Shared widgets |
+| `UiService` | The device in use, and storing key bindings. `UiService.current()` |
+| `UiBindings` | Changes the `InputMap` and reads and writes `user://controls.cfg` |
+| `UiHudShell` | Holds the `hud` slot. Registered as `scenes/hud`. |
+| `UiMainMenu` | Registered as `scenes/main_menu` |
+| `UiPauseMenu` | A world system. Moves the flow between `PLAYING` and `PAUSED`. |
+
+## For other features
+
+- **A setting:** define it in `content/settings/<feature>.json` and it appears on the page of its category. A range is shown as a percentage. The options of a choice need the text keys `<name_key>.<option>`.
+- **A screen:** extend `UiScreen`, fill `content` in `_build()`, set `screen_id`, and open it with `push`. Everything focusable works with a gamepad, a keyboard and a mouse. Check it with a scenario that sends real gamepad events, like `tests/scenario/ui/test_ui_menus.gd`.
+- **A pause tab:** use the `pause_tabs` slot. Give the page something that can take the focus.
+- **A display widget:** use the `hud` slot. Free space: the status tag is bottom left, the hotbar bottom centre with subtitles above it, and notifications top right.
+- **A button prompt:** `UiPrompt.create(&"interact", &"my.text")`, or `UiGlyph.create(&"interact")` for the symbol alone. Both follow the device and the player's bindings.
+- **Notifications and subtitles:** emit `Events.ui.toast_requested` or `subtitle_requested`. The same notification again counts up.
+- **Colours:** `get_theme_color(&"accent", &"Palette")`. The palette has `text`, `muted`, `accent`, `danger`, `infection`, `steel`, `panel`, `line` and `backdrop`. Bone white (`infection`) is for the infection and red (`danger`) for damage, so do not use them for anything else.
+- **A new input action** that players may change goes into `UiBindings.SECTIONS`, with a name in `ui.action.<action>`.
+
+## How it works
+
+- **The status tag** shows itself when health, stamina or Viral Load changes, and stays while one is critical. A setting keeps it on or off.
+- **Remapping** keeps one input per action and device. Taking an input that is in use swaps the two actions. Pause, the console and the sticks cannot change, and menus always use the same buttons. While waiting for an input, Esc, Start or any input of the other device cancels.
+- **Resuming** waits until the button is released, so going back does not also dodge.
+- **A gamepad that disconnects** during play opens the pause menu.
+- **Game flow and saves** are reached through `UiRun`, by method name: the service `flow` and `saves_of` and `delete_run` on the save service. Until those exist, the entries that need them are disabled.
+- **Fonts** are Barlow and Barlow Condensed, stored as Godot resources. The project theme loads before the first import, when a `.ttf` cannot be read yet. To replace one, load the new file into a `FontFile` with `data` and save it as `.res`.
+
+## Tuning
+
+`content/tuning/ui.json`: timing of the status tag, notifications and held directions, the critical levels, and subtitle sizes.
+
+## Sounds
+
+`sfx.ui.move`, `sfx.ui.accept` and `sfx.ui.back`, through `Services.audio.play_ui`.
+
+## Debug
+
+`toast <text key>`, `subtitle <speaker key> <text key>`, `viral <0-100>` and `glyphs <keyboard|gamepad>`.

@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/ui/sandbox/ui.gd" id="2"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="3"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 24.0
+
+[node name="UiSandbox" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Lever" type="Node2D" parent="." groups=["entity"]]
+position = Vector2(40, 0)
+
+[node name="Shape" type="Polygon2D" parent="Lever"]
+color = Color(0.55, 0.45, 0.25, 1)
+polygon = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[node name="Interactable" type="Area2D" parent="Lever"]
+script = ExtResource("3")
+prompt_key = &"ui.sandbox.lever"
+hold_seconds = 0.6
+
+[node name="Reach" type="CollisionShape2D" parent="Lever/Interactable"]
+shape = SubResource("reach")
