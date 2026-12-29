@@ -15,6 +15,7 @@ var plan: NightPlan = null
 ## Events going on now.
 var active_events: Array[NightEvent] = []
 var siege: NightSiege = NightSiege.new()
+var roof_watch: NightRoofWatch = NightRoofWatch.new()
 
 ## The hideout may disappear with its chunk, so its name is kept apart. Empty when no siege.
 var _siege_id: StringName = &""
@@ -264,10 +265,13 @@ func _physics_process(delta: float) -> void:
 
 
 func _slow_tick() -> void:
+	if GameClock.phase() != GameClock.DAY:
+		roof_watch.tick(self, SLOW_TICK_SECONDS)
 	if GameClock.is_night():
 		# A run may begin in the middle of a night.
 		if plan == null:
 			begin_night()
+		siege.knows_roof = roof_watch.is_known
 		var is_attacked: bool = is_waiting_to_spawn() or not attackers().is_empty()
 		_set_siege(NightSiege.home_around(player()) if is_attacked else null)
 	else:

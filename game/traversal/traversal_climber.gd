@@ -1,11 +1,19 @@
 class_name TraversalClimber
 extends Node
 ## Gives an infected the moves that its type is tagged for: `vaults` over low obstacles,
-## `climbs` after prey that changed height level. TraversalSystem adds it.
+## `climbs` ladders, pipes and ledges after prey that changed height level. Everybody can use
+## stairs. TraversalSystem adds it.
 
 const NAME: StringName = &"TraversalClimber"
 const VAULTS: StringName = &"vaults"
 const CLIMBS: StringName = &"climbs"
+const STAIRS: StringName = &"stairs"
+const HUNTING: Array[Infected.State] = [
+	Infected.State.CHASE, Infected.State.ATTACK, Infected.State.STAGGER
+]
+## Links leave and return with their part of the map, so it looks again this often.
+const SEARCH_SECONDS: float = 0.4
+const MOST_TRIED: int = 4
 
 var vaults: bool = false
 var climbs: bool = false
@@ -19,8 +27,15 @@ var _is_vaulting: bool = false
 var _vault_seconds: float = 0.0
 var _vault_from: Vector2 = Vector2.ZERO
 var _climb_left: float = 0.0
+var _climb_length: float = 1.0
+var _climb_from: Layers.Level = Layers.Level.STREET
+## Has reached the edge above, with its hands full.
+var _is_hanging: bool = false
 var _link: TraversalLink = null
+var _can_use_link: bool = false
+var _until_search: float = 0.0
 var _pursue_left: float = 0.0
+var _wait_left: float = 0.0
 
 
 func _init() -> void:
@@ -32,11 +47,14 @@ func _ready() -> void:
 	_agent = _body.get_node("Agent") as NavigationAgent2D
 	vaults = vaults or _body.def.has_tag(VAULTS)
 	climbs = climbs or _body.def.has_tag(CLIMBS)
+	_pursue_left = _tuning.number("infected.climb_pursue_seconds")
+	_wait_left = _tuning.number("infected.gather_seconds")
 	_probe = TraversalProbe.new(_body, Units.m(_body.def.radius_m))
 	for child: Node in _body.get_children():
 		if child is ArtRig:
 			_rig = child as ArtRig
 	_body.speed_modifiers.append(_speed_factor)
+	HealthComponent.of(_body).damaged.connect(_on_damaged)
 	LevelBody.follow(self, _apply_level)
 
 
@@ -48,8 +66,7 @@ func _physics_process(delta: float) -> void:
 	elif _is_vaulting:
 		_vault(delta)
 	else:
-		if climbs:
-			_pursue(delta)
+		_pursue(delta)
 		var frame: int = Engine.get_physics_frames() + int(get_instance_id() % 7)
 		if vaults and frame % _tuning.integer("infected.check_frames") == 0:
 			_look_for_a_fence()
@@ -61,6 +78,11 @@ func is_vaulting() -> bool:
 
 func is_climbing() -> bool:
 	return _climb_left > 0.0
+
+
+## Whether it hangs on the edge of a higher level, where any blow throws it down.
+func is_hanging() -> bool:
+	return _is_hanging
 
 
 # --- Vaulting
@@ -113,74 +135,154 @@ func _end_vault() -> void:
 # --- Climbing
 
 
-## Prey on another level cannot be seen, so it runs for the way that leads there.
+## Whether this infected knows a way to somebody on another level.
+static func can_follow(infected: Infected, target: Node2D) -> bool:
+	var climber: TraversalClimber = infected.get_node_or_null(NodePath(NAME)) as TraversalClimber
+	return climber != null and climber._best_link(target, true) != null
+
+
+## Prey on another level cannot be seen, so it runs for the way that leads there. One that
+## cannot climb that way waits below for a while.
 func _pursue(delta: float) -> void:
 	var sense: InfectedPerception = _body.perception
 	var target: Node2D = sense.valid_target()
-	if target == null or _body.state != Infected.State.CHASE:
-		return
-	if LevelBody.level_of(target) == LevelBody.level_of(_body):
+	var is_near: bool = target != null and LevelBody.level_of(target) == LevelBody.level_of(_body)
+	if target == null or is_near or not _body.state in HUNTING:
 		_pursue_left = _tuning.number("infected.climb_pursue_seconds")
+		_wait_left = _tuning.number("infected.gather_seconds")
+		_until_search = 0.0
+		return
+	if _body.state != Infected.State.CHASE:
 		return
 	_pursue_left -= delta
-	_link = _best_link(target) if _pursue_left > 0.0 else null
-	if _link == null:
+	_until_search -= delta
+	if _until_search <= 0.0 or not is_instance_valid(_link):
+		_until_search = SEARCH_SECONDS
+		_link = _best_link(target, true) if _pursue_left > 0.0 else null
+		_can_use_link = _link != null
+		if _link == null:
+			_link = _best_link(target, false)
+	if not _can_use_link:
+		_wait_left -= delta
+	if _link == null or _wait_left <= 0.0:
 		return
 	sense.last_known = _link.global_position
 	sense.unseen_seconds = 0.0
 	sense.awareness = 1.0
 	var reach: float = Units.m(_tuning.number("infected.climb_reach_m"))
-	if _body.global_position.distance_to(_link.global_position) <= reach:
-		_climb_left = _tuning.number("infected.climb_seconds")
+	if _can_use_link and _body.global_position.distance_to(_link.global_position) <= reach:
+		_start_climb()
 
 
+func _start_climb() -> void:
+	_climb_length = _tuning.number("infected.climb_seconds")
+	if _link.kind() == STAIRS:
+		_climb_length = _tuning.number("infected.stairs_seconds")
+	_climb_left = _climb_length
+	_climb_from = LevelBody.level_of(_body)
+	_body.has_hands_full = true
+	_body.mover.stop()
+	_body.velocity = Vector2.ZERO
+
+
+## Up to half way it is still on the old level. After that it hangs on the edge of the new one,
+## where a blow throws it back down.
 func _climb(delta: float) -> void:
 	if not is_instance_valid(_link) or _body.state == Infected.State.STAGGER:
-		_climb_left = 0.0
-		_swell(0.0)
+		_end_climb()
 		return
+	var half: float = _climb_length / 2.0
+	var before: float = _climb_left
 	_climb_left -= delta
 	# A climb is not a loss of interest.
 	_body.perception.unseen_seconds = 0.0
 	_body.perception.awareness = 1.0
-	_swell(1.0 - _climb_left / _tuning.number("infected.climb_seconds"))
-	if _climb_left <= 0.0:
-		_swell(0.0)
+	_swell(1.0 - _climb_left / _climb_length)
+	if before > half and _climb_left <= half:
+		_is_hanging = _link.kind() != STAIRS
 		_change_level.call_deferred(_link.global_position, _link.target_level())
+	if _climb_left <= 0.0:
+		_end_climb()
+		_body.mover.step_aside(_body.perception.valid_target())
+
+
+func _end_climb() -> void:
+	_climb_left = 0.0
+	_is_hanging = false
+	_body.has_hands_full = false
+	_swell(0.0)
+
+
+func _on_damaged(info: DamageInfo) -> void:
+	if not _is_hanging or info.amount <= 0.0:
+		return
+	_end_climb()
+	_fall.call_deferred()
+
+
+func _fall() -> void:
+	if not _body.is_inside_tree():
+		return
+	_change_level(_body.global_position, _climb_from)
+	var health: HealthComponent = HealthComponent.of(_body)
+	health.apply_damage(DamageInfo.create(_tuning.number("infected.fall_damage"), DamageInfo.FALL))
+	_body.stagger(_tuning.number("infected.fall_seconds"))
 
 
 func _change_level(at: Vector2, level: Layers.Level) -> void:
 	if not _body.is_inside_tree():
 		return
 	_body.global_position = at
+	# It stays where the hunt took it, for the way back may be closed to it.
+	_body.home = at
 	WorldRoot.current(get_tree()).change_level(_body, level)
 	var target: Node2D = _body.perception.valid_target()
 	if target != null:
 		_body.perception.alert_to(target)
 
 
-## The shortest way round by one ladder, pipe, ledge, staircase or hatch.
-func _best_link(target: Node2D) -> TraversalLink:
+## The shortest way round by one ladder, pipe, ledge, staircase or hatch, from whose end the
+## target can be reached. With `usable` only what this type can climb.
+func _best_link(target: Node2D, usable: bool) -> TraversalLink:
 	var from: Layers.Level = LevelBody.level_of(_body)
 	var to: Layers.Level = LevelBody.level_of(target)
-	var best: TraversalLink = null
-	var shortest: float = INF
+	var lengths: Dictionary[TraversalLink, float] = {}
+	var links: Array[TraversalLink] = []
 	for node: Node in get_tree().get_nodes_in_group(TraversalLink.GROUP):
 		var link: TraversalLink = node as TraversalLink
 		if (
 			link.kind() == &"zipline"
 			or LevelBody.level_of(link) != from
 			or link.target_level() != to
+			or usable and not climbs and link.kind() != STAIRS
 		):
 			continue
 		var length: float = (
 			_body.global_position.distance_to(link.global_position)
 			+ link.global_position.distance_to(target.global_position)
 		)
-		if length < shortest:
-			best = link
-			shortest = length
-	return best
+		if length <= Units.m(_tuning.number("infected.climb_detour_m")):
+			lengths[link] = length
+			links.append(link)
+	links.sort_custom(
+		func(a: TraversalLink, b: TraversalLink) -> bool: return lengths[a] < lengths[b]
+	)
+	for link: TraversalLink in links.slice(0, MOST_TRIED):
+		if _leads_to(link, target, to):
+			return link
+	return null
+
+
+## Roofs have gaps, so not every way up leads to the prey.
+func _leads_to(link: TraversalLink, target: Node2D, level: Layers.Level) -> bool:
+	var path: PackedVector2Array = NavigationServer2D.map_get_path(
+		_body.get_world_2d().navigation_map,
+		link.global_position,
+		target.global_position,
+		true,
+		Layers.nav_bit(Layers.NavKind.WALK, level) | Layers.nav_bit(Layers.NavKind.VAULT, level)
+	)
+	return not path.is_empty() and path[-1].distance_to(target.global_position) < Units.m(1.5)
 
 
 func _speed_factor() -> float:

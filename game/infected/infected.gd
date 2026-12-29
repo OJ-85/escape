@@ -19,6 +19,8 @@ var state: State = State.IDLE
 var home: Vector2 = Vector2.ZERO
 ## Each takes no arguments and returns a factor for the movement speed.
 var speed_modifiers: Array[Callable] = []
+## On a ladder or half way through a window. It neither decides nor strikes until it is over.
+var has_hands_full: bool = false
 
 var system: InfectedSystem = null
 var perception: InfectedPerception = null
@@ -72,9 +74,11 @@ func advance(delta: float) -> void:
 	_stagger_points = maxf(_stagger_points - _tuning.number("poise_recovery_per_s") * delta, 0.0)
 	_think_seconds += delta
 	if _think_seconds >= system.think_interval(detail):
-		behaviour.think(_think_seconds)
+		if not has_hands_full:
+			behaviour.think(_think_seconds)
 		_think_seconds = 0.0
-	behaviour.act(delta)
+	if not has_hands_full:
+		behaviour.act(delta)
 	mover.step(delta, speed_scale())
 	_make_steps()
 

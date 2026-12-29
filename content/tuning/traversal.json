@@ -101,7 +101,13 @@
     "vault_give_up_seconds": 2.0,
     "vault_swell": 0.14,
     "climb_reach_m": 0.8,
-    "climb_seconds": 1.4,
-    "climb_pursue_seconds": 12
+    "climb_seconds": 2.6,
+    "stairs_seconds": 0.6,
+    "climb_pursue_seconds": 20,
+    "climb_detour_m": 45,
+    "gather_seconds": 25,
+    "fall_damage": 15,
+    "fall_seconds": 1.6,
+    "stay_on_level": ["boss_fight", "ambush", "hunter"]
   }
 }

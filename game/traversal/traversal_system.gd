@@ -21,16 +21,15 @@ func _physics_process(_delta: float) -> void:
 		equip_infected()
 
 
-## Adds the moves to every infected whose type has a tag for them.
+## Adds the moves to every infected, but for the types that have a way of their own or none.
 func equip_infected() -> void:
 	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
 		var infected: Infected = node as Infected
 		if infected == null or infected.def == null:
 			continue
-		var is_able: bool = (
-			infected.def.has_tag(TraversalClimber.VAULTS)
-			or infected.def.has_tag(TraversalClimber.CLIMBS)
-		)
+		var is_able: bool = true
+		for tag: String in _tuning.table("infected")["stay_on_level"]:
+			is_able = is_able and not infected.def.has_tag(StringName(tag))
 		if is_able and not infected.has_node(NodePath(TraversalClimber.NAME)):
 			infected.add_child(TraversalClimber.new())
 
