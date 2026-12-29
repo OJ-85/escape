@@ -1,6 +1,6 @@
 # Weapons
 
-Wear, repair, mods, guns and throwables. Try it with `make run ARGS="--sandbox=weapons/range"`. Melee moves themselves are in [combat.md](combat.md).
+Wear, repair, mods, guns and throwables. Try it with `make run ARGS="--sandbox=weapons/range"`, and the workbench page with `weapons/bench`. Melee moves themselves are in [combat.md](combat.md).
 
 ## Parts
 
@@ -15,6 +15,7 @@ Wear, repair, mods, guns and throwables. Try it with `make run ARGS="--sandbox=w
 | `WeaponFlight` | The way through the air. The aiming line and the object use the same one. |
 | `WeaponThrown`, `WeaponZone` | The object in flight, and the fire, light or bangs it leaves |
 | `WeaponHud` | Rounds and condition, bottom right |
+| `WeaponBenchPanel` | Repairs weapons and changes mods, in the `workbench_panels` slot. It opens once a workbench screen shows that slot; until then only the sandbox does. |
 
 ## Rules
 
