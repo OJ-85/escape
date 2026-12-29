@@ -1,0 +1,28 @@
+[
+  {"id": "loot.coldwater.fuel", "rolls": [
+    {"item": "item.fuel", "min": 3, "max": 5},
+    {"item": "item.tape", "chance": 0.7, "min": 1, "max": 2}
+  ]},
+  {"id": "loot.coldwater.hunter", "rolls": [
+    {"item": "item.crossbow", "chance": 0.5, "tier": "rare", "condition": [0.5, 0.9]},
+    {"item": "item.bolts", "chance": 0.8, "min": 3, "max": 6},
+    {"item": "item.rifle_rounds", "chance": 0.5, "min": 2, "max": 4},
+    {"item": "item.trap_jaws", "chance": 0.6}
+  ]},
+  {"id": "loot.coldwater.smokehouse", "rolls": [
+    {"item": "item.canned_food", "min": 2, "max": 4},
+    {"item": "item.trap_jaws", "chance": 0.6},
+    {"item": "item.trap_spikes", "chance": 0.6}
+  ]},
+  {"id": "loot.coldwater.store", "rolls": [
+    {"item": "item.shells", "chance": 0.6, "min": 2, "max": 5},
+    {"item": "item.pistol_rounds", "chance": 0.6, "min": 3, "max": 8},
+    {"item": "item.canned_food", "chance": 0.8, "min": 1, "max": 3},
+    {"item": "item.blueprint_crossbow", "chance": 0.2, "tier": "rare"}
+  ]},
+  {"id": "loot.coldwater.quarry", "rolls": [
+    {"item": "item.pipe_bomb", "min": 1, "max": 2},
+    {"item": "item.blueprint_explosives", "chance": 0.3, "tier": "rare"},
+    {"item": "item.fuel", "chance": 0.6, "min": 1, "max": 2}
+  ]}
+]

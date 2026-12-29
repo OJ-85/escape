@@ -1,0 +1,97 @@
+// Coldwater Creamery. The cold store below is a den now.
+@location location.coldwater.creamery
+@name coldwater.place.creamery
+@size 40 38
+@tags den town
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.rock_flat angle=200
+c tile asset=tile.coldwater.fern physics=veil
+d prop asset=sprite.world.tree_pine physics=low angle=200
+e prop asset=sprite.world.tree_pine physics=low
+f prop asset=sprite.world.bush physics=veil angle=200
+g prop asset=sprite.world.log physics=low angle=200
+h prop asset=sprite.world.tree_dead physics=low angle=200
+i prop asset=sprite.world.bush physics=veil
+j prop asset=sprite.world.rock_flat angle=110
+k tile asset=tile.world.grass physics=low
+l prop asset=sprite.world.fence_wood physics=low
+m prop asset=sprite.world.tree_leafy physics=low angle=110
+n room size=22x14 daylight=0.2
+o container kind=shelf loot=loot.common.kitchen
+p tile asset=tile.world.floor_clinic
+q container kind=locker loot=loot.coldwater.creamery
+r prop asset=sprite.world.tree_dead physics=low angle=110
+s prop asset=sprite.world.leaves angle=200
+t den
+u prop asset=sprite.world.tree_leafy physics=low angle=200
+v prop asset=sprite.world.tree_dead physics=low
+w prop asset=sprite.world.barrel_blue physics=low
+x light colour=#cfe0ff radius_m=5 flicker=0.5
+y prop asset=sprite.world.leaves angle=110
+z prop asset=sprite.world.rock physics=low
+A spawn enemy=enemy.husk state=dormant
+B prop asset=sprite.world.bush physics=veil angle=110
+C prop asset=sprite.world.pallet_boxes physics=low
+D tile asset=tile.world.floor_clinic physics=low
+F prop asset=sprite.world.counter physics=low
+G light colour=#cfe0ff radius_m=6 flicker=0.3
+H spawn enemy=enemy.bloater state=dormant
+I container kind=crate loot=loot.common.garage
+J prop asset=sprite.world.tree_leafy physics=low
+K container kind=fridge loot=loot.common.shop
+L container kind=crate loot=loot.common.shop
+M tile asset=tile.world.gravel
+N prop asset=sprite.world.leaves
+O prop asset=sprite.world.trash_bag
+P prop asset=sprite.world.van physics=low
+Q prop asset=sprite.world.leaves_small angle=200
+R prop asset=sprite.world.car_burnt physics=low
+S prop asset=sprite.world.lamp_post physics=low angle=180
+T prop asset=sprite.world.trash_bag angle=200
+U light colour=#ffb366 radius_m=8
+V spawn enemy=enemy.husk state=idle
+W prop asset=sprite.world.papers angle=200
+X prop asset=sprite.world.trash_bag angle=110
+Y prop asset=sprite.world.papers angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaabaacccaaaaaaaaaaaaaaa
+aaaaaadaaaaeafaaagaaaaaccadaaaahaaeaaaaa
+aaaaaaaaaaaaaiaaaaaaaaaaaaaaaaaaaaaaaaaj
+akklkkklkkklkkklkkklkkklkkklkkklkkklkkka
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aamaaaa#####=#############=####aaaaaaaaa
+aaaaaaa#nopppppppppqp#pppppppp#aaaaaaraa
+saaaaaa#ppppppppppppp#pppptppp#aaauaaaaa
+aaavaaa#pppwpppwppppp+pppppppp#aaaaaaaaa
+aaaaaaa#ppppppppppppp#pppxpppp#aaaycazaa
+aaaaaaa#ppppppppApppp#pApppppp#aaaaBaaaa
+fccaaaa#ppppppppppppp#pppppppp#aaaaBcaaa
+ccccaaa#######+################aaaaacama
+cBcBaaa#pppppppppppppppppppppp#aaaaaaaaa
+caaaaaa#pppppppppppppppppppCpp#aaaaaaaaa
+caraaaa#ppDFDppDFDpppppppppppp#aaaaaaaaa
+aaaaaaa=pppppppppppppppppCpppp+aaaaaaaaa
+aaaaaaa#ppppppGppppppppppppppp#aaaaaaaaa
+aaaaaaa#ppppApppppppppHppppppp#aaaIaaaaa
+aJaaaaa#KppppppppppppppppppppL#aaaaaaaaa
+aaaaaaa###########+#####=######aaaaaaaaa
+aaaaaaaaaaaaaaaaMMMMMaaaaaaaaaaaaaaaaaaa
+aaaaacaaaaaaaaaaMMMMMaaaaaaaaaaaaaaaaaaa
+aaazacaaaaaaaaaaMMMMMaaaaaaaaaaaaaaaaaaa
+aaaaafaaaaayaaaaMMMMMaaaakkkkkaaaaaaaaaa
+aaaNaOakkkkkaaaaMMMMMaaaakkPkkaaaaaaaaaa
+QasaaaakkRkkaaaaMMMMMaaaakkkkkaaaSaaaaaa
+aaaaaaakkkkkaaaaMMMMMaaaaaaaaaaaaaaaaaaa
+aajaaaaaaaTaaaaaMMMMMaaaaaaaaaaUaaaaaaaa
+aaaaaaaaaaaaaaaaMMMMMMMMMMMMMMMMMMMMMMMM
+aaaaaaaaaaaaaaaaMMMMMMMMMMMMMMMMMMMMMMME
+aaaaacaaaaaaaaayMMMMMMMMMMMMMMMMMMMMMMMM
+aaaJacaaaaayVaaaMMMMMWaaaVaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaMMMMMaaaaaaXaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaMMMMMaaaaYaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaMMEMMaaaaaaaaaaaaaaaaaaa

@@ -1,0 +1,79 @@
+// The assay office of Harlan, a mining town. Somebody still keeps the lamps lit by day.
+@location location.coldwater.assay_office
+@name coldwater.place.assay_office
+@size 34 32
+@tags landmark town
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.coldwater.fern physics=veil
+c prop asset=sprite.world.bush physics=veil angle=200
+d prop asset=sprite.world.bush physics=veil
+e prop asset=sprite.world.tree_dead physics=low angle=200
+f prop asset=sprite.world.tree_leafy physics=low
+g prop asset=sprite.world.rock physics=low angle=200
+h prop asset=sprite.world.tree_dead physics=low angle=110
+i prop asset=sprite.world.leaves_small angle=110
+j prop asset=sprite.world.bush physics=veil angle=110
+k tile asset=tile.world.grass physics=low
+l prop asset=sprite.world.fence_wood physics=low
+m room size=16x11 daylight=0.45
+n prop asset=sprite.world.filing_cabinets physics=low
+o tile asset=tile.world.floor_wood
+p container kind=shelf loot=loot.common.office
+q container kind=locker loot=loot.coldwater.assay
+r light colour=#ffd9a0 radius_m=6
+s prop asset=sprite.world.bed physics=low
+t tile asset=tile.world.floor_wood physics=low
+u prop asset=sprite.world.counter physics=low
+v spawn npc=npc.main.lindqvist
+w marker id=coldwater.assay.surveyor
+x prop asset=sprite.world.rug
+y prop asset=sprite.world.bench physics=low angle=90
+z prop asset=sprite.world.desk physics=low
+A container kind=fridge loot=loot.common.kitchen
+B tile asset=tile.world.gravel
+C prop asset=sprite.world.leaves
+D prop asset=sprite.world.puddle angle=110
+F prop asset=sprite.coldwater.mine_cart physics=low
+G prop asset=sprite.world.pickup physics=low
+H prop asset=sprite.world.leaves angle=110
+I prop asset=sprite.world.papers
+J prop asset=sprite.world.leaves angle=200
+K light colour=#ffb366 radius_m=8
+L prop asset=sprite.world.lamp_post physics=low angle=270
+M prop asset=sprite.world.phone_booth physics=low
+
+@level street
+aaaaabbcbbaaadbdbaaaaaaaaaaaaaaaaa
+aeaaaabbbaaaadbdbafaaagaaaaaahaaaa
+aaaaaaaaaaiaaacbjaaaaaaaaaaaaaaaea
+aaakklkkklkkklkkklkkklkkklkkklkaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaacaa###=#########=####aaaaaaja
+aaaaaaaa#mnooooopo#qooooo#aaaaaaaa
+acaaaaaa#ooooroooo#ooooso#aaaaaaaa
+aaaaaaaa#ooooooooo#oooooo#aaaaaaaa
+aaaaaaaa=oootutooo#oooooo#aaaaaaaa
+aaaaaaaa#ooooooooo#oooooo#aaajaaaa
+aaaacaaa#ooooovooo+oooroo#aaaaaaca
+adaaaaaa#oooowoooo#oooooo#aaaaaaaa
+aaaaaaaa#ooooooooo#oooooo#aaaaaaaa
+aaaaacaa#ooooxoooo#oooooo+aaaaaaaa
+aaaaaaaa#yoooooooo#ozoooo#aaaaaaaa
+aaaaaaaa#ooooooooo#oooooA#aaaacaaa
+aaaaaaaa###=###+#####=####aaaaaaaa
+aaaaaaaaaaaaaaaaBBBaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaBBBaaaaaaaaaCaaaaa
+aaaaaaaaaaaDaaaaBBBaaaaaaaakkkkkaa
+aaaaFaaaaaaaaaaaBBBaaaaaaaakkGkkaa
+aaaHaDaaaaaaIaaaBBBaJaaaaaakkkkkaa
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+EBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBE
+BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
+BBBBBBBBKBBBBBBBBBBBBBBBBBBBBBBBBB
+aaCaaCLaaaaaaaaaBBBaaaaaaaaMaaaaaa
+aaaaaaaaaaaaaaaaBBBaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaBEBaaaaaaaaaaaaaaa

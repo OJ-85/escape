@@ -1,0 +1,81 @@
+// The Last Shift, a bar for the miners. The jukebox still has power now and then.
+@location location.coldwater.miners_bar
+@name coldwater.place.miners_bar
+@size 32 32
+@tags shop town
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.tree_leafy physics=low
+c prop asset=sprite.world.tree_dead physics=low angle=200
+d prop asset=sprite.world.tree_leafy physics=low angle=200
+e container kind=crate loot=loot.common.night_cache
+f room size=17x12 daylight=0.2
+g container kind=shelf loot=loot.coldwater.bar
+h tile asset=tile.world.floor_wood
+i container kind=shelf loot=loot.common.kitchen
+j prop asset=sprite.world.vending_machine physics=low angle=270
+k prop asset=sprite.world.pallet_boxes physics=low
+l tile asset=tile.world.floor_wood physics=low
+m prop asset=sprite.world.counter physics=low
+n spawn enemy=enemy.husk state=dormant
+o spawn enemy=enemy.lurker state=dormant
+p light colour=#ffb366 radius_m=6 flicker=0.4
+q container kind=crate loot=loot.common.shop
+r container kind=trash loot=loot.common.trash
+s prop asset=sprite.world.table physics=low
+t prop asset=sprite.world.chair angle=270
+u prop asset=sprite.world.chair angle=90
+v light colour=#cfe0ff radius_m=5 flicker=0.5
+w container kind=locker loot=loot.common.office
+x prop asset=sprite.world.papers angle=110
+y prop asset=sprite.world.papers
+z tile asset=tile.world.grass physics=low
+A prop asset=sprite.world.dumpster physics=low
+B prop asset=sprite.world.trash_bag
+C prop asset=sprite.world.leaves
+D prop asset=sprite.world.lamp_post physics=low angle=90
+F prop asset=sprite.world.trash_bag angle=200
+G tile asset=tile.world.gravel
+H spawn enemy=enemy.sprinter state=dormant
+I light colour=#ffb366 radius_m=7
+J prop asset=sprite.world.puddle
+K prop asset=sprite.world.papers angle=200
+L prop asset=sprite.world.car_burnt physics=low
+M spawn enemy=enemy.husk state=idle
+N prop asset=sprite.world.puddle angle=200
+O prop asset=sprite.world.trash_bag angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaabaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaacaaaaaadaaaaaaaabaaaa
+aadaaaaaaaaaaaaaaaaaaaaaaaaaaeaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaa###################aaaaaaa
+aaaaaa#fghhhhihhhh#hhhhh#aaaaaaa
+aaaaaa#hhhhhhhhhhj#hhkhh#aaaaaaa
+aaaaaa#hhllmllhhhh#hhhhh#aaaaaaa
+aaaaaa#hnhhhhhhhhh+hhhhh#aaaaaaa
+aaaaaa#hhhhhhhhnhh#hhhoh#aaaaaaa
+aaaaaa=hhhhhphhhhh#hhhhq#aaaaaaa
+aaaaaa#hhhhhhhhhhh#hhhhh#aaaraaa
+aaaaaa#hhsthhushhh#hhvhh#aaaaaaa
+aaaaaa#hhhhhhhhhhh#hhhhh#aaaaaaa
+aaaaaa#hhhhnhhhhhh#hhhhh+aaaaaaa
+aaaaaa#hhhhhhhhshh#hhhhh#aaaaaaa
+aaaaaa#hhhhhhhhhhh#whhhh#aaaaaaa
+aaaaaa##=###+###=########aaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaxayaa
+aaaaaaaaaaaaaaaaaaaaaaaaaazAzaaa
+aaBaaCaaaDFaaaaaaaaaaaaaaaaaaaaa
+GGGGGGGGGGGGGGGGGGGHGGGGGGGGGGGG
+GGGGGGGGIGGGGGGGGGGGGGGGGGGGGGGG
+EGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGE
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG
+aaazzzzzaaaaJGGGaaaaKaaaaaaaaaaa
+aaazzLzzaaaaaGGGaaaaaaaaMaaaaaaa
+aaazzzzzaaaaaGGGaaaaaaaaNaaaaaaa
+aaaaaBaaaOaaaGEGaaaaaaaaaaaaaaaa

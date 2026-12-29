@@ -1,0 +1,84 @@
+// Harker campground. The tents are zipped shut, most of them from inside.
+@location location.coldwater.campground
+@name coldwater.place.campground
+@size 40 36
+@tags open forest
+
+@legend
+a tile asset=tile.world.forest
+b prop asset=sprite.world.rock_flat
+c prop asset=sprite.world.bush physics=veil
+d prop asset=sprite.world.bush physics=veil angle=200
+e tile asset=tile.coldwater.fern physics=veil
+f prop asset=sprite.world.bush physics=veil angle=110
+g prop asset=sprite.world.tree_pine physics=low angle=110
+h prop asset=sprite.world.log physics=low angle=200
+i prop asset=sprite.world.tree_pine physics=low angle=200
+j prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.tree_dead physics=low angle=110
+l prop asset=sprite.world.leaves angle=200
+m prop asset=sprite.world.tree_dead physics=low
+n spawn enemy=enemy.husk state=dormant
+o prop asset=sprite.world.rock_flat angle=110
+p prop asset=sprite.world.leaves_small
+q tile asset=tile.world.forest physics=low
+r prop asset=sprite.coldwater.tent physics=low
+s prop asset=sprite.world.log physics=low angle=90
+t prop asset=sprite.coldwater.campfire
+u container kind=crate loot=loot.common.bedroom
+v container kind=crate loot=loot.common.night_growth
+w tile asset=tile.world.dirt
+x spawn enemy=enemy.shrieker state=dormant
+y light colour=#ffb366 radius_m=7 flicker=0.3
+z prop asset=sprite.world.leaves angle=110
+A container kind=crate loot=loot.common.hunting
+B prop asset=sprite.world.log physics=low angle=110
+C prop asset=sprite.world.rock physics=low angle=110
+D spawn enemy=enemy.crawler state=dormant
+F prop asset=sprite.world.picnic_table physics=low
+G prop asset=sprite.world.tree_dead physics=low angle=200
+H spawn enemy=enemy.caller state=dormant
+I spawn enemy=enemy.husk state=idle
+J prop asset=sprite.world.rock_flat angle=200
+K container kind=crate loot=loot.common.kitchen
+L container kind=crate loot=loot.coldwater.camper
+M prop asset=sprite.world.rock physics=low
+N prop asset=sprite.world.leaves
+
+@level street
+abaacddaaaaaaadceeeeefdeeeaaaaaaaaaaaaaa
+aaaeeeaaafeagaaaaeeddefaaaahaaaaahaaiaaa
+aaaaadajaeeaaaakaeeeedeajaaaaaaaaaaaaaaa
+aaagaaaaadeeaaaaaaaaafcaaaeaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaiaalcfeaaaagaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaiaeeaa
+aaagaaakaaamaaagaaaenaiaaaaaopaaaaaaeeea
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaeeeaaqqqaaaaaaaqaaaaaqaaaaaqqqaaaaaaia
+aaaacaaqrqaaaaaaasaataasaaaaaqrqaaaaaaaa
+aaiaeeaqqqauaaaaaqaaaaaqaaaaaqqqavajaaaa
+aaaaeaaaaaaaaaaaaaawwwaaaaaaaaaaaaaaaama
+aaaaaanaaaaaaaaaaaawwwaaaaaanaaaaaalaaaa
+aaaaaaaaaaaaaaaaaaawwwaaaaaaaaaaaaaxaaaa
+aaamaaaaaaaaaaaaaaawywaaaaaaaaaaaaaaaaaa
+aaaaaaaqqqaaaaaaaaawwwaaaaaaaaaaaaaeecaa
+aazaaaaqrqaaaaaaaaawwwaaaaaaaaqqqaaaaaea
+aaaaaiaqqqaAaaaaaaawwwaaaaaaaaqrqaaaBaea
+aaaaaaaaaaaaaaaaaaawwwaaaaaaaaqqqauaaaea
+aaCaaDaaaaaaaaaaaaawwwaaaaaaaaaaaaaeefaa
+aaaaaaaaaaaaaqFqaaawwwaaaqFqaaaaaaaaaaaa
+wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww
+EwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwE
+aaaaaaaaaaaaaaaaaaawwwaaaaaaaaaaaaaaaaaa
+aaaiaaaaaaaaaaaaGaawwwaafefaaaaaaaaaaaga
+aaaaaaaaaaaaaaaaaaawwwaaHeeaCaaaaIJaaaaa
+aaaaaaaaaaaaaaaaaaawwwaaaaaaaaaaaapaaaaa
+aaaaajaaqqqahaaaaaawwwaaaaaaqqqaaaaaaaaa
+aaalaaaaqrqaaaahaaawwwaaaaaaqrqaaaagaaaa
+aaaaaaaaqqqaKaaaaaawwwaaaaiaqqqaLaaaaaaa
+aJaaiaaaadeeaaaaaaawwwaaaaaaaaaaaaaaaama
+aaaaaaeeeaaaeIeakaawwwaaaeaaaaamaaaMaaaa
+aaaaeeaaaajaceeaaaawwwaaaaeaafaaaeaaaNaa
+aaaaaaagaaaaaedffaawwwaaiaeaaafecceaaaaa
+aaJaGaaaaaaaaaeeeaawwwaaaaeaiadcdcaaaiaa
+aaaaaaaaaaaaaaaeeaawEwaaaeaaaaaaaaaaaaaa

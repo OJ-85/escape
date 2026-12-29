@@ -1,0 +1,80 @@
+// Company Row: three miners' houses, all the same, and the graves dug behind them.
+@location location.coldwater.company_row
+@name coldwater.place.company_row
+@size 42 34
+@tags home town
+
+@legend
+a tile asset=tile.world.dirt
+b tile asset=tile.world.dirt physics=low
+c prop asset=sprite.world.fence_wood physics=low
+d prop asset=sprite.world.tree_dead physics=low angle=200
+e prop asset=sprite.world.tree_dead physics=low angle=110
+f prop asset=sprite.world.tree_dead physics=low
+g prop asset=sprite.millrace.gravestone physics=low
+h marker id=coldwater.company_row.graves
+i spawn enemy=enemy.husk state=idle
+j container kind=crate loot=loot.common.night_cache
+k room size=8x10 daylight=0.3
+l container kind=locker loot=loot.common.bedroom
+m tile asset=tile.world.floor_wood
+n prop asset=sprite.world.bed physics=low
+o spawn enemy=enemy.husk state=dormant
+p spawn enemy=enemy.crawler state=dormant
+q container kind=fridge loot=loot.common.kitchen
+r spawn enemy=enemy.caller state=dormant
+s container kind=shelf loot=loot.coldwater.miner
+t prop asset=sprite.world.table_kitchen physics=low
+u light colour=#ffd9a0 radius_m=5
+v light colour=#ffd9a0 radius_m=5 flicker=0.3
+w prop asset=sprite.world.mailbox physics=low
+x prop asset=sprite.world.papers angle=110
+y prop asset=sprite.world.trash_bag
+z prop asset=sprite.world.trash_bag angle=200
+A tile asset=tile.world.gravel
+B prop asset=sprite.world.puddle
+C prop asset=sprite.world.puddle angle=200
+D prop asset=sprite.world.papers
+F prop asset=sprite.world.rubble angle=200
+G prop asset=sprite.world.puddle angle=110
+H container kind=crate loot=loot.common.garage
+I prop asset=sprite.world.trash_bag angle=110
+J spawn enemy=enemy.sprinter state=dormant
+K prop asset=sprite.world.car_burnt physics=low
+L prop asset=sprite.world.rubble angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aabbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaadaaaaaaaaaaaaeaaaaaaaaaaa
+afaaaaaaagaagaahaaagaagaaaiaaaaaaaafaajaaa
+aaaaaadaaaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa###=######aaa###=######aaa###=######aaa
+aaa#klmmmmmm#aaa#klmmmmmm#aaa#klmmmmmm#aaa
+aaa#mmmmmmnm#aaa#mmmmmmnm#aaa#mmmmmmnm#aaa
+aaa#mmmmmomm=aaa#mmmmmmmm=aaa#mmmpmmmm=aaa
+aaa#mmmmmmmm#aaa#mmmmmmmm#aaa#mmmmmmmm#aaa
+aaa####+#####aaa#####+####aaa####+#####aaa
+aaa#mmmmmmmm#aaa#mmmmmmmm#aaa#mmmmmmmm#aaa
+aaa#mmmmmmmq#aaa#mmmrmmms#aaa#mmmmmmmq#aaa
+aaa=mtmmmmmm#aaa=mtmmmmmm#aaa=mtmmmmmm#aaa
+aaa#mmmummmm#aaa#mmmvmmmm#aaa#mmmvmmmm#aaa
+aaa#mmmmmmmm#aaa#mmmmmmmm#aaa#mmmmmmmm#aaa
+aaa#####+####aaa#####+####aaa#####+####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaawaaaaaaaaaaaawaaaaaaaaaaaawaaaa
+aaaaxaaaaaaaaaaaaaaaaaaaaaaaayaaaaaaaaaaza
+AAAAAAAaaAAAAAAAAAAAaaAAAAAAAAAAAaaAAAAAAA
+AAAAAAAAAAAAAAAAAAAaaAAAAAAAAAAAAAAAAAAAAA
+EAAAAAAAAAAAAAAAAAAaaAAAAAAAAAAAAAAAAAAAAE
+AAAAAAAAAAAAAAAAAAAaaAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAaaAAAAAAAAAAAAAAAAAAAAA
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaBaaaaaaa
+aaaaaCaaaaDaCaaFaaaaaaaaaaaaaaibbbbbGaHaaa
+aaaaaaIJaaaaaaaBaaaaaaaaaaaaaaabbKbbaaaaaa
+aLaaaaaaIaaaaaGaaaaaaaaaaaaaaaabbbbbaaaaaa
+aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa

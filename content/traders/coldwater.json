@@ -1,0 +1,24 @@
+[{
+  "id": "trader.coldwater.wick", "npc": "npc.coldwater.wick", "restock_hours": 48,
+  "wants": [
+    {"item": "item.suppressant", "factor": 0},
+    {"item": "item.bloom", "factor": 1.4},
+    {"tag": "food", "factor": 1.3},
+    {"item": "item.cloth", "factor": 1.2},
+    {"item": "item.firecrackers", "factor": 0}
+  ],
+  "stock": [
+    {"item": "item.pine_tea", "min": 2, "max": 4},
+    {"item": "item.canned_food", "min": 1, "max": 3},
+    {"item": "item.bandage", "min": 1, "max": 3},
+    {"item": "item.wood", "chance": 0.8, "min": 3, "max": 6},
+    {"item": "item.battery", "chance": 0.6, "min": 1, "max": 2},
+    {"item": "item.bolts", "chance": 0.7, "min": 3, "max": 6},
+    {"item": "item.trap_jaws", "chance": 0.6, "min": 1, "max": 2},
+    {"item": "item.fire_axe", "chance": 0.5, "condition": [0.6, 0.9]},
+    {"item": "item.shells", "chance": 0.5, "min": 2, "max": 5},
+    {"item": "item.crossbow", "chance": 0.5, "condition": [0.6, 0.9], "standing": "trusted"},
+    {"item": "item.blueprint_explosives", "chance": 0.5, "standing": "trusted"},
+    {"item": "item.rifle", "chance": 0.6, "condition": [0.6, 0.9], "standing": "allied"}
+  ]
+}]

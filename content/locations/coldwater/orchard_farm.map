@@ -1,0 +1,90 @@
+// The Orchard farmhouse, the second hideout: two doors and rows of apple trees that hide whoever comes.
+@location location.coldwater.orchard_farm
+@name coldwater.place.orchard_farm
+@size 38 38
+@tags hideout farm home
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.fence_wood physics=low
+d prop asset=sprite.world.bush physics=veil angle=200
+e prop asset=sprite.world.fence_wood physics=low angle=90
+f hideout size=17x12
+g room size=16x12 daylight=0.35
+h tile asset=tile.world.floor_lino
+i container kind=fridge loot=loot.common.kitchen
+j stove
+k tile asset=tile.world.floor_wood
+l workbench tier=1
+m stash
+n prop asset=sprite.world.bush physics=veil
+o prop asset=sprite.world.bush physics=veil angle=110
+p spawn enemy=enemy.husk state=dormant
+q light colour=#ffd9a0 radius_m=6
+r prop asset=sprite.world.leaves angle=200
+s prop asset=sprite.world.rug
+t prop asset=sprite.world.chair angle=90
+u prop asset=sprite.world.table_kitchen physics=low
+v prop asset=sprite.world.chair angle=270
+w prop asset=sprite.world.sofa physics=low
+x container kind=shelf loot=loot.common.kitchen
+y container kind=locker loot=loot.common.bedroom
+z prop asset=sprite.world.nightstand physics=low
+A prop asset=sprite.coldwater.hay_bale physics=low
+B container kind=crate loot=loot.common.night_growth
+C marker id=coldwater.orchard.radio radio=npc.act1.wren
+D generator
+F escape_board
+G rest
+H prop asset=sprite.world.leaves
+I tile asset=tile.world.dirt
+J prop asset=sprite.world.leaves angle=110
+K prop asset=sprite.world.leaves_small angle=200
+L prop asset=sprite.world.tree_leafy physics=low angle=110
+M room size=5x4 daylight=0.2
+N container kind=crate loot=loot.common.garage
+O prop asset=sprite.coldwater.tractor physics=low
+P container kind=shelf loot=loot.common.hardware
+Q spawn enemy=enemy.husk state=idle
+R spawn enemy=enemy.crawler state=dormant
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcba
+abaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaba
+abaaaadaaaaaaaaaaaaaaaaaaaaaaaadaaaaba
+aeaaaaaaaa###=#########=#####aaaaaaaea
+abaaaaaaaa#fghihjh#klkkkkkkm#aaaaaaaba
+abaaaanaaa#hhhhhhh#kkkkkkkkk#aaaaaoaba
+abaaaaaaaa#hhhhhhh#kkkpkqkkk#aaaaaaaba
+aeaaaraaaa=hhhhqhh#kkkkskkkk+aaaaaaaea
+abaaaaaaaa#hhhhhhh#kkkkkkkkk#aaaaaaaba
+abaaaaaaaa#hhtuvhh+kkkwkkkkx#aaaaaoaba
+abaaoaaaaa#hhhhhhh#kkkkkkkkk#aaaaaaaba
+aeaaaaaaaa#hhhhhhh######+####aaaaaaaea
+abaaaaaaaa#hhhhhhh#kkykkkkkz#aaaaAaaba
+abaaaaBaaa#hhhhhhh#Ckkkkqkkk=aaaaaaaba
+abaaoaaaaa#DhhhhhF#kkkkkkkGk#aaaaAaaba
+aeaaaaadaa#hhhhhhh#kkkkkkkkk#aaaaaraea
+abaaaaaaaa####+#######=###=##aaaaaaaba
+abaaaaaHaaaaaIIIIaIIIaaaaaaaaaaaaaaaba
+abaaaaaaaaaaaaIIIIIIIaaaaaaaaaaaaJaaba
+aeaaaaaaaaaaaaaaIIIIIaaaaaaaaaaaaaaaaa
+ababbbabbbKbbbaaaaIIIaaaaaaaaaaaaaaaaa
+aaabLbabLbabLbaaaaIIIaaaaaaaa#######aa
+aaabbbabbbKbbbaaaaIIIaabbbbba#MkkkN#aa
+aaaaaaaaaaaaaaaaaaIIIaabbObba#kkkkk#aa
+IIIIIIIIIIIIIIIIIIIIIaabbbbba+kkpkk#aa
+EIIIIIIIIIIIIIIIIIIIIaaaaaaaa#kkkkP#aa
+IIIIIIIIIIIIIIIIIIIIIaaaaaaaa#######aa
+aaabbbabbbabbbaaaaIIIaaaaaaaaaaaaaaaaa
+aaabLbabLbabLbaaaaIIIaaaaaaaaraaaaaaaa
+aaabbbabbbabbbaaaaIIIaabbbabbbabbbaaaa
+aaaaaaaaQaaaaaaaaaIIIaabLbabLbabLbaaaa
+aaabbbabbbabbbaaaaIIIaabbbabbbabbbaaaa
+aaabLbabLbabLbaaaaIIIaaaaaaaaaaaHHaaaa
+aaabbbKbbbabbbaaaaIIIaaaaaRaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaIEIaaaaaaaaaaaaaaaaa

@@ -1,0 +1,12 @@
+{
+  "weather": {
+    "slot_hours": 4,
+    "clear_share": 0.35,
+    "fog_most": 0.55,
+    "rain_share": 0.35,
+    "rain_most": 0.9,
+    "dawn_fog": 0.3,
+    "trees_fog": 0.3,
+    "change_per_second": 0.05
+  }
+}
