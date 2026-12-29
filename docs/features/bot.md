@@ -94,4 +94,5 @@ tools/bot/run.sh probe infected/crowd 300 16.6                 # frames of a san
 - `go_to` waits for navigation to settle, which takes about a tenth of a second of real time.
 - It crosses doors but not height levels. Go to a link and `use` it.
 - A locked door stops it, and `go_to` fails when its time is up.
+- For numbers over many days, see [simulation.md](simulation.md).
 - Blocking uses the random stream `bot`, so a seed always gives the same fight.

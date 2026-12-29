@@ -31,6 +31,11 @@ func stop_listening() -> void:
 	_connections.clear()
 
 
+## Every event with the number of times it was emitted since `listen`.
+func event_counts() -> Dictionary[String, int]:
+	return _counts.duplicate()
+
+
 ## Evaluates an expression. Returns "" when it is true, otherwise what is wrong.
 func ask(expression: String) -> String:
 	answers.clear()

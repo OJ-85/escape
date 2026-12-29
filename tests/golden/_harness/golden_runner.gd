@@ -2,15 +2,18 @@ extends Node
 ## Renders each tests/golden/<feature>/<case>.json and compares it with <case>.png beside it.
 ## The case format is described in docs/contracts/checks.md.
 
+# This folder is hidden from the importer, so its classes have no global names.
+const GoldenDiff = preload("res://tests/golden/_harness/golden_diff.gd")
+const GoldenReport = preload("res://tests/golden/_harness/golden_report.gd")
 const ROOT: String = "res://tests/golden"
 const OUTPUT: String = "res://build/golden"
-## A pixel counts as different when any channel moves by more than this (0 to 1).
-const PIXEL_THRESHOLD: float = 0.06
 const DEFAULT_TOLERANCE: float = 0.005
+const SELF_CHECK: String = ROOT + "/_harness/self_check/shaded.tscn"
 
 var _failures: int = 0
 var _cases: int = 0
 var _update: bool = false
+var _report: GoldenReport = GoldenReport.new()
 
 
 func _ready() -> void:
@@ -26,6 +29,11 @@ func _ready() -> void:
 		for file: String in DirAccess.get_files_at(ROOT.path_join(feature)):
 			if file.get_extension() == "json":
 				await _run_case(feature, file.get_basename())
+	await _check_self()
+	if not _update:
+		_report.save(ProjectSettings.globalize_path(OUTPUT))
+		if _failures > 0:
+			print("Compare the images in build/golden/index.html")
 	print("Golden: %d cases, %d failed" % [_cases, _failures])
 	get_tree().quit(1 if _failures > 0 else 0)
 
@@ -52,20 +60,32 @@ func _run_case(feature: String, case_name: String) -> void:
 	if not FileAccess.file_exists(baseline_path):
 		_fail(feature, case_name, "no baseline. Check the image, then run make golden-update")
 		return
-	var baseline: Image = Image.load_from_file(baseline_path)
-	baseline.convert(Image.FORMAT_RGB8)
-	if baseline.get_size() != image.get_size():
-		_fail(feature, case_name, "size is %s, not %s" % [image.get_size(), baseline.get_size()])
-		return
+	# A copy, so that build/golden/ is complete when it is downloaded from a failed check.
+	DirAccess.copy_absolute(baseline_path, output + ".baseline.png")
 	var tolerance: float = (parsed as Dictionary).get("tolerance", DEFAULT_TOLERANCE)
-	var changed: float = _compare(baseline, image, output + ".diff.png")
-	if changed > tolerance:
-		var message: String = "%.2f%% of pixels changed, %.2f%% allowed. See %s"
-		_fail(
-			feature, case_name, message % [changed * 100.0, tolerance * 100.0, output + ".diff.png"]
-		)
+	var diff: GoldenDiff = GoldenDiff.new(Image.load_from_file(baseline_path), image)
+	if diff.image != null:
+		diff.image.save_png(output + ".diff.png")
+	var problem: String = diff.problem(tolerance)
+	if problem != "":
+		_fail(feature, case_name, problem)
 	else:
-		print("PASS %s/%s (%.3f%% changed)" % [feature, case_name, changed * 100.0])
+		print("PASS %s/%s (%.3f%% changed)" % [feature, case_name, diff.changed * 100.0])
+		_report.add("%s.%s" % [feature, case_name], "", diff.changed)
+
+
+## A check that cannot fail is worth nothing: a broken shader must be noticed, every time.
+func _check_self() -> void:
+	var good: Image = await _render({"scene": SELF_CHECK})
+	var again: Image = await _render({"scene": SELF_CHECK})
+	var broken: Image = await _render({"scene": SELF_CHECK, "params": {"broken": true}})
+	if GoldenDiff.new(good, again).problem(DEFAULT_TOLERANCE) != "":
+		_fail("self_check", "same", "the same scene rendered twice differs")
+	var diff: GoldenDiff = GoldenDiff.new(good, broken)
+	if diff.problem(DEFAULT_TOLERANCE) == "":
+		_fail("self_check", "broken", "a broken shader was not noticed")
+	else:
+		print("Self-check: a broken shader is noticed: %s" % diff.problem(DEFAULT_TOLERANCE))
 
 
 func _render(case: Dictionary) -> Image:
@@ -91,34 +111,7 @@ func _render(case: Dictionary) -> Image:
 	return image
 
 
-## Returns the share of changed pixels and writes an image that marks them in red.
-func _compare(baseline: Image, actual: Image, diff_path: String) -> float:
-	var a: PackedByteArray = baseline.get_data()
-	var b: PackedByteArray = actual.get_data()
-	var limit: int = roundi(PIXEL_THRESHOLD * 255.0)
-	var diff: PackedByteArray = PackedByteArray()
-	diff.resize(a.size())
-	var changed: int = 0
-	for i: int in range(0, a.size(), 3):
-		if (
-			absi(a[i] - b[i]) > limit
-			or absi(a[i + 1] - b[i + 1]) > limit
-			or absi(a[i + 2] - b[i + 2]) > limit
-		):
-			changed += 1
-			diff[i] = 255
-		else:
-			var grey: int = roundi((a[i] + a[i + 1] + a[i + 2]) / 9.0)
-			diff[i] = grey
-			diff[i + 1] = grey
-			diff[i + 2] = grey
-	if changed > 0:
-		var size: Vector2i = actual.get_size()
-		var image: Image = Image.create_from_data(size.x, size.y, false, Image.FORMAT_RGB8, diff)
-		image.save_png(diff_path)
-	return changed / (a.size() / 3.0)
-
-
 func _fail(feature: String, case_name: String, reason: String) -> void:
 	_failures += 1
 	print("FAIL %s/%s: %s" % [feature, case_name, reason])
+	_report.add("%s.%s" % [feature, case_name], reason, 1.0)
