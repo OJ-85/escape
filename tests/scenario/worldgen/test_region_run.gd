@@ -72,6 +72,27 @@ func _go_to_bridge() -> RegionCrossing:
 	return get_tree().current_scene.find_children("*", "RegionCrossing", true, false)[0]
 
 
+## Loading them in the street would stop the game for a moment.
+func test_what_a_region_needs_is_loaded_before_play() -> void:
+	var stock: RegionStock = _play().stock
+	var missing: Array[String] = []
+	for location: MapLocation in _play().find_children("*", "MapLocation", true, false):
+		for part: MapPart in location.parts:
+			for id: String in part.prop_assets:
+				if not stock.holds(id):
+					missing.append(id)
+			for marker: Dictionary in part.markers:
+				var enemy: String = (marker["props"] as Dictionary).get("enemy", "")
+				if (
+					enemy != ""
+					and not stock.holds(
+						(Content.enemies.get_def(StringName(enemy)) as EnemyDef).scene
+					)
+				):
+					missing.append(enemy)
+	assert_eq(missing, [] as Array[String])
+
+
 func test_a_run_starts_in_the_start_location() -> void:
 	assert_eq(RegionService.current().region_id, TOWN)
 	assert_eq(_cell_of_player(), _play().plan.start_cell())

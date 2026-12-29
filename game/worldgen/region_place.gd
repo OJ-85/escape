@@ -4,6 +4,8 @@ extends RefCounted
 
 const LANDMARK: StringName = &"landmark"
 const SITE: StringName = &"site"
+## A small thing to find, away from the houses.
+const SCENE: StringName = &"scene"
 const CROSSING: StringName = &"crossing"
 
 var location_id: StringName = &""

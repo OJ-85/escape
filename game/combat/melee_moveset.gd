@@ -21,6 +21,9 @@ var type: StringName = DamageInfo.BLUNT
 var shape: Dictionary[String, float] = {}
 var extra: Dictionary[String, float] = {}
 
+## What is true of the whole weapon and not of one move. See docs/features/combat.md.
+var traits: Dictionary = {}
+
 var _table: TuningTable = null
 var _prefix: String = ""
 
@@ -37,7 +40,15 @@ static func tuned(id: StringName) -> MeleeMoveset:
 	var values: Dictionary = tuning.table("movesets.%s" % id)
 	if values.is_empty():
 		return null
-	return MeleeMoveset.new(tuning, StringName(values["type"] as String), "movesets.%s." % id)
+	var result: MeleeMoveset = MeleeMoveset.new(
+		tuning, StringName(values["type"] as String), "movesets.%s." % id
+	)
+	result.traits = values.get("traits", {})
+	return result
+
+
+func trait_number(key: String, otherwise: float) -> float:
+	return traits.get(key, otherwise) as float
 
 
 func number(move: StringName, key: String) -> float:
@@ -58,6 +69,19 @@ func damage_info(move: StringName, attacker: Node, team: StringName) -> DamageIn
 	info.stagger = number(move, "stagger")
 	info.knockback = number(move, "knockback_m")
 	info.meta[CombatDamage.META_MOVE] = move
+	if is_shove:
+		info.meta[CombatDamage.META_DOWN] = CombatDamage.tuning().number("shove.down")
+	else:
+		_add_traits(info)
 	if stagger_bonus > 0.0:
 		info.meta[CombatDamage.META_STAGGER_BONUS] = stagger_bonus
 	return info
+
+
+func _add_traits(info: DamageInfo) -> void:
+	if traits.has("delay_seconds"):
+		info.meta[CombatDamage.META_DELAY] = trait_number("delay_seconds", 0.0)
+	if traits.has("down"):
+		info.meta[CombatDamage.META_DOWN] = trait_number("down", 1.0)
+	if traits.has("pin_seconds"):
+		info.meta[CombatDamage.META_PIN] = trait_number("pin_seconds", 0.0)

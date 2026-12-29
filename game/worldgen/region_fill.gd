@@ -7,7 +7,7 @@ extends RefCounted
 ## gaps. So clutter can never cut a place off.
 
 ## What a cell means for movement. PLACE_ cells belong to a location, which builds them itself.
-enum Cell { OPEN, SOLID, LOW, VEIL, PLACE_OPEN, PLACE_SHUT, OUTSIDE }
+enum Cell { OPEN, SOLID, LOW, VEIL, PLACE_OPEN, PLACE_SHUT, OUTSIDE, WATER }
 
 const NO_TILE: int = 255
 const ROAD: int = 0
@@ -26,6 +26,11 @@ var size: Vector2i = Vector2i.ZERO
 var palette: PackedStringArray = []
 var tiles: PackedByteArray = []
 var cells: PackedByteArray = []
+## The ground to draw, also inside the places: indices into `paint_names`, or NO_TILE.
+var paint: PackedByteArray = []
+var paint_names: PackedStringArray = []
+## What lies below the drawn roads, because their edges are finer than cells. Empty without them.
+var under_roads: PackedByteArray = []
 ## Each is {cell, asset, angle}.
 var props: Array[Dictionary] = []
 ## In the format of MapPart.markers.
@@ -52,17 +57,45 @@ func _init(from: RegionPlan, run_seed: int) -> void:
 	cells.resize(size.x * size.y)
 	tiles.fill(FIRST_YARD)
 	cells.fill(Cell.OUTSIDE)
+	if plan.drawing == null:
+		_lay_grid()
+	else:
+		RegionDrawnGround.new(self, _random).lay()
+	_mix_paint()
+	roofways = RegionRoofways.new(plan, run_seed)
+
+
+## Joins the ground of the places to that around them, for RegionGroundLook.
+func _mix_paint() -> void:
+	paint = tiles.duplicate() if under_roads.is_empty() else under_roads
+	paint_names = palette.duplicate()
+	var region: String = String(_def.id).get_slice(".", 1)
+	for place: RegionPlace in plan.places:
+		var info: RegionPlaceInfo = place.info()
+		var numbers: PackedInt32Array = []
+		for tile_name: String in info.ground_names:
+			var asset: String = String(MapTiles.of(region).asset_id(tile_name))
+			if not paint_names.has(asset):
+				paint_names.append(asset)
+			numbers.append(paint_names.find(asset))
+		for y: int in info.size.y:
+			for x: int in info.size.x:
+				var ground: int = info.ground[y * info.size.x + x]
+				var index: int = (place.cell.y + y) * size.x + place.cell.x + x
+				paint[index] = NO_TILE if ground == RegionPlaceInfo.NO_GROUND else numbers[ground]
+
+
+func _lay_grid() -> void:
 	_paint(_def.inner().grow(1), BORDER, Cell.SOLID)
 	_paint(_def.inner(), FIRST_YARD, Cell.OPEN)
 	_paint_roads()
 	var yards: Dictionary[Vector2i, int] = _paint_blocks()
 	_paint_closed(yards)
 	for place: RegionPlace in plan.places:
-		_stamp(place)
+		stamp(place)
 	for place: RegionPlace in plan.places:
 		_paint_paths(place)
 	_dress(yards)
-	roofways = RegionRoofways.new(plan, run_seed)
 
 
 func cell_kind(cell: Vector2i) -> Cell:
@@ -194,7 +227,7 @@ func _paint_closed(yards: Dictionary[Vector2i, int]) -> void:
 # --- Locations
 
 
-func _stamp(place: RegionPlace) -> void:
+func stamp(place: RegionPlace) -> void:
 	var open: PackedByteArray = place.info().open
 	for y: int in place.size.y:
 		var row: int = (place.cell.y + y) * size.x + place.cell.x
@@ -207,19 +240,11 @@ func _stamp(place: RegionPlace) -> void:
 ## Straight from every exit to the road it faces.
 func _paint_paths(place: RegionPlace) -> void:
 	for exit: Vector2i in place.info().exits:
+		var way: Vector2i = place.info().side_of(exit)
 		var last: Vector2i = place.size - Vector2i.ONE
-		var to_side: Dictionary[Vector2i, int] = {
-			Vector2i.DOWN: last.y - exit.y,
-			Vector2i.UP: exit.y,
-			Vector2i.LEFT: exit.x,
-			Vector2i.RIGHT: last.x - exit.x,
-		}
-		var way: Vector2i = Vector2i.DOWN
-		for side: Vector2i in to_side:
-			if to_side[side] < to_side[way]:
-				way = side
+		var to_side: int = maxi((way * last).x, (way * last).y) - (exit * way).x - (exit * way).y
 		var across: Vector2i = Vector2i(absi(way.y), absi(way.x))
-		var at: Vector2i = place.cell + exit + way * (to_side[way] + 1)
+		var at: Vector2i = place.cell + exit + way * (to_side + 1)
 		while cell_kind(at) == Cell.OPEN and tile(at) >= FIRST_YARD:
 			for offset: int in PATH_WIDTH:
 				var cell: Vector2i = at + across * offset
@@ -301,18 +326,43 @@ func _add_fence(fence: Dictionary, ring: Rect2i) -> void:
 		[Vector2i(last.x, ring.position.y), Vector2i.DOWN, ring.size.y],
 	]
 	for side: Array in sides:
-		var step: Vector2i = side[1]
-		var count: int = floori((side[2] as int) / float(length))
-		var gate: int = _random.randi_range(0, count - 1)
-		for index: int in count:
-			var stands: bool = _random.randf() < share and index != gate
-			var from: Vector2i = (side[0] as Vector2i) + step * index * length
-			var area: Rect2i = Rect2i(from, step * (length - 1) + Vector2i.ONE)
-			if stands and _all_open(area):
-				_mark(area, Cell.LOW)
-				_add_vaults(area, step)
-				var angle: float = 0.0 if step == Vector2i.RIGHT else 90.0
-				_add_prop(from + step * floori(length / 2.0), fence["asset"] as String, angle)
+		fence_line(
+			fence["asset"] as String,
+			side[0] as Vector2i,
+			side[1] as Vector2i,
+			side[2] as int,
+			length,
+			share
+		)
+
+
+## A straight fence of pieces, with at least one gap in it. It never runs across a drawn road.
+func fence_line(
+	asset: String, start: Vector2i, step: Vector2i, cells_long: int, length: int, share: float
+) -> void:
+	var count: int = floori(cells_long / float(length))
+	if count < 1:
+		return
+	var gate: int = _random.randi_range(0, count - 1)
+	for index: int in count:
+		var stands: bool = _random.randf() < share and index != gate
+		var from: Vector2i = start + step * index * length
+		var area: Rect2i = Rect2i(from, step * (length - 1) + Vector2i.ONE)
+		if stands and _all_open(area) and _is_off_road(area):
+			_mark(area, Cell.LOW)
+			_add_vaults(area, step)
+			var angle: float = 0.0 if step == Vector2i.RIGHT else 90.0
+			_add_prop(from + step * floori(length / 2.0), asset, angle)
+
+
+func _is_off_road(area: Rect2i) -> bool:
+	if plan.drawing == null:
+		return true
+	for y: int in range(area.position.y, area.end.y):
+		for x: int in range(area.position.x, area.end.x):
+			if plan.drawing.surface[y * size.x + x] != 0 or tile(Vector2i(x, y)) == PATH:
+				return false
+	return true
 
 
 ## Tells characters that find their way where they can vault a fence, in the format of mapc:

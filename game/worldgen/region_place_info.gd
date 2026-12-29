@@ -3,6 +3,7 @@ extends RefCounted
 ## What the generator needs to know about a location before it is placed: its size, its ways
 ## in, and which cells of its street level can be walked on. Read once from the compiled map.
 
+const NO_GROUND: int = 255
 const FOLDER: String = "res://content/locations"
 
 static var _known: Dictionary[StringName, RegionPlaceInfo] = {}
@@ -12,8 +13,12 @@ var name_key: StringName = &""
 var size: Vector2i = Vector2i.ZERO
 var exits: Array[Vector2i] = []
 var is_den: bool = false
+var tags: PackedStringArray = []
 ## One byte for each cell, row by row. 1 where somebody can walk.
 var open: PackedByteArray = []
+## The ground of the street level: for each cell an index into `ground_names`, or NO_GROUND.
+var ground: PackedByteArray = []
+var ground_names: PackedStringArray = []
 ## Walls of the street level, in cells. The map draws them.
 var walls: Array[Rect2] = []
 
@@ -59,7 +64,10 @@ func _init(location: MapLocation) -> void:
 	id = location.location_id
 	name_key = location.name_key
 	size = location.size_cells
+	tags = location.tags
 	open.resize(size.x * size.y)
+	ground.resize(size.x * size.y)
+	ground.fill(NO_GROUND)
 	for part: MapPart in location.parts:
 		for data: Dictionary in part.markers:
 			var type: StringName = data["type"]
@@ -86,16 +94,39 @@ func marker_cells(type: StringName) -> Array[Vector2i]:
 	return result
 
 
+## The side of the place that a cell is nearest to, as a direction.
+func side_of(cell: Vector2i) -> Vector2i:
+	var to_side: Dictionary[Vector2i, int] = {
+		Vector2i.DOWN: size.y - 1 - cell.y,
+		Vector2i.UP: cell.y,
+		Vector2i.LEFT: cell.x,
+		Vector2i.RIGHT: size.x - 1 - cell.x,
+	}
+	var nearest: Vector2i = Vector2i.DOWN
+	for side: Vector2i in to_side:
+		if to_side[side] < to_side[nearest]:
+			nearest = side
+	return nearest
+
+
 func is_open(cell: Vector2i) -> bool:
 	return open[cell.y * size.x + cell.x] == 1
 
 
 func _read_street(part: MapPart) -> void:
 	var corner: Vector2i = part.chunk * MapPart.CELLS
+	var names: PackedInt32Array = []
+	for tile: String in part.palette:
+		if not ground_names.has(tile):
+			ground_names.append(tile)
+		names.append(ground_names.find(tile))
 	for y: int in part.ground.size():
 		for x: int in part.ground[y].length():
-			if part.ground[y].unicode_at(x) != MapPart.NO_TILE:
-				_set_open(corner + Vector2i(x, y), 1)
+			var code: int = part.ground[y].unicode_at(x)
+			if code != MapPart.NO_TILE:
+				var cell: Vector2i = corner + Vector2i(x, y)
+				_set_open(cell, 1)
+				ground[cell.y * size.x + cell.x] = names[code - MapPart.FIRST_TILE]
 	for numbers: PackedInt32Array in [part.solid, part.low, part.gap]:
 		for rect: Rect2 in MapPart.rects(numbers, 1.0):
 			for y: int in range(int(rect.position.y), int(rect.end.y)):

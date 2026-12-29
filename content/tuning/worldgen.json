@@ -18,5 +18,29 @@
     "appear_max_m": 25,
     "vanish_m": 36,
     "most": 50
+  },
+  "ground": {
+    "rough": [
+      "tile.world.grass",
+      "tile.world.dirt",
+      "tile.world.gravel",
+      "tile.world.mud",
+      "tile.world.forest",
+      "tile.world.ballast",
+      "tile.coldwater.corn",
+      "tile.coldwater.fern",
+      "tile.coldwater.stubble",
+      "tile.buffer.scorched",
+      "tile.millrace.water",
+      "tile.brennock.water",
+      "tile.stacks.water"
+    ],
+    "built": [
+      "tile.world.asphalt",
+      "tile.world.concrete",
+      "tile.world.parking",
+      "tile.stacks.cobbles",
+      "tile.stacks.oily_concrete"
+    ]
   }
 }

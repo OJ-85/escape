@@ -19,6 +19,10 @@ func is_leaping() -> bool:
 	return _leap_to != Vector2.INF
 
 
+func is_in_the_way() -> bool:
+	return not is_leaping()
+
+
 func enter(state: Infected.State) -> void:
 	super(state)
 	if state == Infected.State.ATTACK:
