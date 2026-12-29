@@ -113,6 +113,10 @@ func _render(case: Dictionary) -> Image:
 	# Creatures made during play get a random name, and the name decides what they wear.
 	seed(1)
 	add_child(viewport)
+	# The clock stands in the corner of every scene with a display, so a change to it would
+	# renew them all. Only the cases about the display show it.
+	var settings: Node = get_node(^"/root/Settings")
+	settings.call(&"set_value", &"setting.interface.clock", case.get("clock", false))
 	var node: Node = scene.instantiate()
 	viewport.add_child(node)
 	if node.has_method(&"golden_setup"):

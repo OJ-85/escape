@@ -4,7 +4,7 @@ extends Node
 const FOLDER: String = "user://playthrough"
 const SLOT: StringName = &"slot_1"
 const DEFAULTS: Dictionary[String, String] = {
-	"seed": "1", "skill": "0.6", "out": "", "until": "6", "unhurt": "no"
+	"seed": "1", "skill": "0.6", "out": "", "until": "6", "unhurt": "no", "mode": "standard"
 }
 
 
@@ -27,6 +27,7 @@ func _ready() -> void:
 	GameFlow.force(GameFlow.State.MENU)
 	var log_book: PlaythroughLog = PlaythroughLog.new()
 	var flow: FlowService = Services.other(&"flow") as FlowService
+	RunMode.current().next_id = StringName(options["mode"])
 	await flow.new_game(SLOT, options["seed"].to_int())
 	var survivor: PlaythroughBot = PlaythroughBot.new(
 		get_tree(), log_book, options["skill"].to_float()

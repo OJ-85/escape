@@ -30,6 +30,7 @@ var _survivors: Array[StringName] = []
 var _announced: Dictionary[StringName, StringName] = {}
 var _has_ended: bool = false
 var _until_refresh: float = 0.0
+var _glow: CauterizeGlow = CauterizeGlow.new()
 var _tuning: TuningTable = Content.tuning(&"escape")
 
 
@@ -42,6 +43,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	add_child(_glow)
 	Services.save.register_section(&"escape", save_state, load_state)
 	Events.world.day_started.connect(_on_day_started)
 	Events.world.hour_passed.connect(_on_hour_passed)
@@ -84,6 +86,30 @@ func state_of(id: StringName) -> StringName:
 		func(need: RouteRequirement) -> bool: return is_met(id, need)
 	)
 	return READY if is_ready else CHOSEN
+
+
+## In-game hours that the open requirements of a route take, as a rough guess. What the player
+## already carries counts as done.
+func hours_needed(id: StringName) -> float:
+	var inventory: InventoryComponent = StoryRule.inventory()
+	var hours: float = 0.0
+	for need: RouteRequirement in RouteDef.find(id).needs:
+		var is_carried: bool = (
+			need.item != &""
+			and inventory != null
+			and inventory.count_of(need.item) >= need.count - packed(id, need)
+		)
+		if not is_met(id, need) and not is_carried:
+			hours += need.hours if need.hours > 0.0 else _tuning.number("board.hours_per_need")
+	return hours
+
+
+## Whether the state will probably burn before the route can be begun. Only once the player
+## knows the date.
+func is_too_late(id: StringName) -> bool:
+	if not clock.is_known or not clock.is_running() or state_of(id) in [UNDERWAY, DONE, CLOSED]:
+		return false
+	return hours_needed(id) > clock.hours_left()
 
 
 ## Every route on the board, in its order.
@@ -356,8 +382,22 @@ func _spend_one_life(ending: EndingDef) -> void:
 
 
 func _check_deadline() -> void:
-	if not _has_ended and _done == &"" and clock.is_due():
+	var is_due: bool = not _has_ended and _done == &"" and clock.is_due()
+	var is_held: bool = is_due and is_strike_held()
+	if is_held and not _glow.is_running:
+		var seconds: float = _tuning.number("cauterize.broadcast_seconds")
+		Events.ui.subtitle_requested.emit(
+			&"escape.cauterize.speaker", &"escape.cauterize.broadcast.held", seconds
+		)
+	_glow.is_running = is_held
+	if is_due and not is_held:
 		Events.progress.ending_reached.emit(ASH)
+
+
+## Whoever is on the last step of a route gets to finish it. The bombs fall elsewhere first, but
+## not for ever, or setting out would be a way to stop the clock.
+func is_strike_held() -> bool:
+	return _underway != &"" and clock.hours_left() > -_tuning.number("cauterize.hold_hours")
 
 
 func _on_day_started(_day: int) -> void:

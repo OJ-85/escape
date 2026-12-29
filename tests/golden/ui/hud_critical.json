@@ -1,1 +1,1 @@
-{"scene": "res://game/ui/sandbox/ui.tscn", "size": [1280, 720], "frames": 18, "params": {"commands": ["glyphs gamepad", "hurt 80", "viral 91", "subtitle ui.sandbox.speaker ui.sandbox.subtitle_long"]}}
+{"scene": "res://game/ui/sandbox/ui.tscn", "size": [1280, 720], "frames": 18, "params": {"commands": ["glyphs gamepad", "hurt 80", "viral 91", "subtitle ui.sandbox.speaker ui.sandbox.subtitle_long"]}, "clock": true}

@@ -4,7 +4,6 @@ extends Control
 ## it is worn enough to matter.
 
 const BOX: Vector2 = Vector2(230.0, 96.0)
-const MARGIN: float = 40.0
 const BAR_HEIGHT: float = 6.0
 
 var _hands: WeaponHands = null
@@ -15,8 +14,6 @@ var _note: Label = UiKit.label("", UiKit.CAPTION)
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = BOX
-	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE)
-	position -= Vector2(MARGIN, MARGIN)
 	var lines: VBoxContainer = UiKit.column(0)
 	lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	lines.offset_bottom = -BAR_HEIGHT * 2.0
@@ -30,6 +27,13 @@ func _ready() -> void:
 	visible = false
 	Events.player.spawned.connect(_follow)
 	_follow(get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D)
+
+
+func _process(_delta: float) -> void:
+	var screen: Control = get_parent_control()
+	var corner: Vector2 = UiSafeArea.inside(screen).end
+	corner.x -= screen.size.x * UiSafeArea.corner.x
+	position = corner - BOX
 
 
 func _draw() -> void:

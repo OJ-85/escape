@@ -1,9 +1,3 @@
-{
-  "entries": [
-    {
-      "id": "crafting_hud",
-      "script": "res://game/crafting/ui/crafting_hud.gd",
-      "order": 32
-    }
-  ]
-}
+{"entries": [
+  {"id": "crafting_hud", "script": "res://game/crafting/ui/crafting_hud.gd", "order": 40, "params": {"area": "bottom"}}
+]}

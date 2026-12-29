@@ -51,6 +51,7 @@
     {
       "id": "den",
       "kind": "condition",
+      "hours": 10,
       "text_key": "under.need.den",
       "hint_key": "under.need.den_hint",
       "faction": "faction.choir",

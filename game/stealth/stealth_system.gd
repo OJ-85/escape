@@ -31,6 +31,18 @@ func watchers() -> Array[StealthWatcher]:
 	return _watchers.values()
 
 
+## Whether something hunts within a distance of a place, on the same level.
+func is_hunted(at: Vector2, level: Layers.Level, within_m: float) -> bool:
+	for watcher: StealthWatcher in watchers():
+		if not is_instance_valid(watcher.body) or not watcher.is_active():
+			continue
+		var is_near: bool = watcher.body.global_position.distance_to(at) <= Units.m(within_m)
+		if is_near and LevelBody.level_of(watcher.body) == level:
+			if watcher.mood() == StealthWatcher.Mood.HUNTING:
+				return true
+	return false
+
+
 ## Null for creatures that take no part, and for those created in this very frame.
 func watcher_of(creature: Node) -> StealthWatcher:
 	return _watchers.get(creature.get_instance_id()) as StealthWatcher

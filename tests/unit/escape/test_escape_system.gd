@@ -139,6 +139,49 @@ func test_the_last_step_leads_to_the_ending() -> void:
 	assert_eq(EscapeOutcome.last.cauterize, CauterizeClock.STOPPED, "effects of the quest count")
 
 
+func _ends() -> int:
+	return get_signal_emit_count(Events.progress, "ending_reached")
+
+
+func test_the_strike_waits_for_a_finale_that_is_under_way() -> void:
+	watch_signals(Events.ui)
+	_make_ready()
+	GameClock.set_time(30, 20.0)
+	escape.begin(ROUTE)
+	GameClock.advance(3.0 * 60.0)
+	await wait_process_frames(2)
+	assert_eq(_ends(), 0)
+	assert_signal_emitted(Events.ui, "subtitle_requested", "the player hears that it has begun")
+	GameClock.advance(30.0 * 60.0)
+	assert_eq(_ends(), 0, "the night and the day after can be used")
+	GameClock.advance(5.0 * 60.0)
+	assert_eq(_ends(), 1, "but it does not wait for ever")
+
+
+func test_a_finale_that_fails_after_the_strike_began_is_the_end() -> void:
+	_make_ready()
+	GameClock.set_time(30, 20.0)
+	escape.begin(ROUTE)
+	GameClock.advance(3.0 * 60.0)
+	quests.fail(FINALE)
+	await wait_process_frames(2)
+	assert_signal_emitted_with_parameters(Events.progress, "ending_reached", [&"ash"])
+
+
+func test_the_board_knows_when_it_is_too_late() -> void:
+	_raise(&"known")
+	GameClock.set_time(30, 17.0)
+	assert_false(escape.is_too_late(ROUTE), "nobody has told the player")
+	escape.learn_cauterize()
+	assert_true(escape.is_too_late(ROUTE))
+	GameClock.set_time(20, 17.0)
+	assert_false(escape.is_too_late(ROUTE))
+	_make_ready()
+	GameClock.set_time(30, 20.5)
+	assert_eq(escape.hours_needed(ROUTE), 0.0)
+	assert_false(escape.is_too_late(ROUTE), "it can still be begun")
+
+
 func test_a_failed_escape_can_be_tried_again() -> void:
 	_make_ready()
 	escape.begin(ROUTE)
@@ -189,7 +232,7 @@ func test_story_rules() -> void:
 	assert_true(StoryRules.is_met({"if": "route", "route": String(ROUTE), "state": "known"}))
 	StoryRules.apply_all([{"do": "delay_cauterize", "action": "x", "days": 2.0}])
 	assert_true(StoryRules.is_met({"if": "cauterize", "fate": "delayed", "known": false}))
-	assert_true(StoryRules.is_met({"if": "cauterize", "min": 41.0, "max": 41.0}))
+	assert_true(StoryRules.is_met({"if": "cauterize", "min": 31.0, "max": 31.0}))
 	assert_false(StoryRules.is_met({"if": "cauterize", "max": 10.0}))
 	StoryRules.apply_all([{"do": "stop_cauterize"}])
 	assert_false(StoryRules.is_met({"if": "cauterize", "max": 100.0}), "no days left to count")

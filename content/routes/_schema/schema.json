@@ -119,6 +119,11 @@
             "type": "integer",
             "minimum": 1
           },
+          "hours": {
+            "type": "number",
+            "minimum": 1,
+            "description": "About how many in-game hours it takes, if it is far from the usual errand."
+          },
           "when": {
             "type": "array",
             "items": {

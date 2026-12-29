@@ -2,7 +2,6 @@ class_name DenPanel
 extends PanelContainer
 ## In the top left corner while the player is in a den: how restless the pack is.
 
-const MARGIN: float = 40.0
 const BAR_SIZE: Vector2 = Vector2(150.0, 10.0)
 
 var _bar: ProgressBar = null
@@ -13,7 +12,6 @@ var _fill: StyleBoxFlat = StyleBoxFlat.new()
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme_type_variation = &"HudPanel"
-	position = Vector2(MARGIN, MARGIN)
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 14)
 	add_child(row)

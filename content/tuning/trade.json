@@ -4,6 +4,7 @@
   "bid": 0.5,
   "broken_value": 0.25,
   "restock_hours": 72,
+  "restock_factor": 1,
   "stock": {
     "columns": 6,
     "rows": 4

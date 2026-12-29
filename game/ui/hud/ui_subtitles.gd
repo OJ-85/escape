@@ -5,7 +5,6 @@ extends VBoxContainer
 const ENABLED: StringName = &"setting.accessibility.subtitles"
 const TEXT_SIZE: StringName = &"setting.accessibility.subtitle_size"
 const WIDTH: float = 1000.0
-const BOTTOM_MARGIN: float = 150.0
 const GAP: int = 6
 const PADDING: float = 32.0
 
@@ -18,13 +17,6 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	alignment = BoxContainer.ALIGNMENT_END
 	add_theme_constant_override(&"separation", GAP)
-	anchor_left = 0.5
-	anchor_right = 0.5
-	anchor_top = 0.5
-	anchor_bottom = 1.0
-	offset_left = -WIDTH / 2.0
-	offset_right = WIDTH / 2.0
-	offset_bottom = -BOTTOM_MARGIN
 	Events.ui.subtitle_requested.connect(_show_line)
 
 

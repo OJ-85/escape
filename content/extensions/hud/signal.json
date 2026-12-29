@@ -1,1 +1,3 @@
-{"entries": [{"id": "signal_panel", "script": "res://game/escape/signal/signal_panel.gd", "order": 29}]}
+{"entries": [
+  {"id": "signal_panel", "script": "res://game/escape/signal/signal_panel.gd", "order": 29, "params": {"area": "centre"}}
+]}

@@ -4,7 +4,6 @@ extends PanelContainer
 ## why, how much has been sent, and how the transmitter is doing.
 
 const WIDTH: float = 420.0
-const TOP: float = 40.0
 
 var _state: Label = null
 var _reel: Label = null
@@ -15,10 +14,7 @@ var _transmitter: ProgressBar = null
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme_type_variation = &"HudPanel"
-	set_anchors_preset(Control.PRESET_CENTER_TOP)
-	offset_left = -WIDTH / 2.0
-	offset_right = WIDTH / 2.0
-	offset_top = TOP
+	custom_minimum_size.x = WIDTH
 	visible = false
 	var rows: VBoxContainer = UiKit.column(6)
 	add_child(rows)

@@ -1,1 +1,3 @@
-{"entries": [{"id": "under_panel", "script": "res://game/escape/under/under_panel.gd", "order": 27}]}
+{"entries": [
+  {"id": "under_panel", "script": "res://game/escape/under/under_panel.gd", "order": 27, "params": {"area": "left"}}
+]}
