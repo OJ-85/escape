@@ -133,6 +133,8 @@ class Story:
                 known = [stage["id"] for stage in stages]
             case "objective":
                 known = [each["id"] for stage in stages for each in stage["objectives"]]
+            case "sets_flag":
+                self.flags_set.add(value)
             case "flag" if group == "effect":
                 self.flags_set.add(value)
             case "flag":

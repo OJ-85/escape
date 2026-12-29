@@ -27,6 +27,7 @@ The rest of the teaching is done by Act 1: Wren's radio talks and the order of t
 | `actions` | the buttons to show. A gamepad shows only the first, because a stick covers four actions. |
 | `goal` | a situation that ends the lesson, instead of a button |
 | `after` | lessons that must be over first |
+| `moment` | `calm` (the default): not while hunted or besieged. `hunted`: not in a siege. `any`: always, for what keeps the player alive. |
 | `wait_seconds` | how long the situation must last |
 
 Keep a hint to one line. A unit test checks the length, the situations, the actions and the texts.

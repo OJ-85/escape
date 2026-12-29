@@ -70,3 +70,26 @@ func test_an_ignored_hint_gives_up_and_the_setting_silences_all() -> void:
 	Settings.set_value(TutorialSystem.SETTING, false)
 	await seconds(3.0)
 	assert_null(system.shown)
+
+
+func test_a_quiet_moment_is_needed_for_anything_but_the_fight() -> void:
+	await _open()
+	var situations: TutorialSituations = system.situations
+	assert_true(situations.allows(&"calm"))
+	assert_true(situations.allows(&"hunted"))
+	var hideouts: HideoutSystem = HideoutSystem.current(get_tree())
+	if hideouts == null:
+		hideouts = HideoutSystem.new()
+		sandbox.world.add_child(hideouts)
+	hideouts.is_besieged = true
+	assert_false(situations.allows(&"calm"))
+	assert_false(situations.allows(&"hunted"))
+	assert_true(situations.allows(&"any"))
+
+
+func test_the_first_bite_points_to_the_journal() -> void:
+	await _open()
+	system.finish(&"walk")
+	var player: Node2D = get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
+	MeterComponent.of(player, &"viral_load").value = 8.0
+	assert_true(await _shows(&"infected"))

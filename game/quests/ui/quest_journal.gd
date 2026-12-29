@@ -37,6 +37,8 @@ func _fill_list() -> void:
 	for id: StringName in running:
 		_add_quest(id)
 	_list.add_child(UiKit.label("quests.journal.notes", UiKit.SECTION))
+	for note: ExtensionEntry in Extensions.entries(&"journal_notes"):
+		_add_entry(note.params["title_key"] as String, _show_note.bind(note))
 	_add_entry("quests.journal.factions", _show_factions)
 	_add_entry("quests.journal.radio", _show_radio)
 	if not over.is_empty():
@@ -99,6 +101,12 @@ func _show_quest(id: StringName) -> void:
 		_add_text(Localization.text(&"quests.journal.hours_left", {"hours": hours}))
 	var hint: String = "quests.journal.tracked" if quests.tracked == id else "quests.journal.track"
 	_detail.add_child(UiKit.label(hint, UiKit.CAPTION))
+
+
+## Pages that other features add. The slot is `journal_notes`.
+func _show_note(note: ExtensionEntry) -> void:
+	_clear()
+	_detail.add_child(note.create() as Node)
 
 
 func _show_factions() -> void:

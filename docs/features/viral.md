@@ -15,6 +15,7 @@ The infection in the player: where it comes from, what it gives and what it take
 | `ViralSense` | Draws infected that the player feels but does not see |
 | `ViralScreen` | The look of each state: veins, pale colours, lighter darkness, glare |
 | `ViralChoiceLayer`, `ViralChoiceScreen` | Picking a mutation |
+| `ViralNotes` | The page in the journal: stages, costs and cures, from the tuning. In the slot `journal_notes`, which any feature can use for a page. |
 | `ViralConditions` | Wounds, den air and the last seconds, above the status tag |
 
 ## States

@@ -243,3 +243,18 @@ act1.item.courier_bag.desc,"Forty letters, some of them wet. None of them opened
 act1.use.relay,Splice the relay
 act1.use.gate,Unlock the gate
 act1.use.bag,Take the bag
+act1.wren_first.where_north,"Go north, two blocks or so. Look for wide bay doors. I'd mark it on your map."
+act1.wren_first.where_east,"Go east, two blocks or so. Look for wide bay doors. I'd mark it on your map."
+act1.wren_first.where_south,"Go south, two blocks or so. Look for wide bay doors. I'd mark it on your map."
+act1.wren_first.where_west,"Go west, two blocks or so. Look for wide bay doors. I'd mark it on your map."
+act1.bitten.a_1,"You sound wrong. Were you bitten? Sorry. I mean, sit down first. Then tell me."
+act1.bitten.a_2,"It's called Pallor. Every bite leaves more of it in you. So does the air where they sleep."
+act1.bitten.a_3,"At a quarter you start to hear them through walls. At a half, they take you for one of them."
+act1.bitten.a_4,"I don't want to know about a hundred. Suppressant pushes it back. Look in clinics and pharmacies."
+act1.fell.a_1,"There you are. I lost you around three. I'd started on the form."
+act1.fell.a_2,"They leave you when you stop moving. Mostly. Don't count on it twice."
+act1.fell.a_3,"You still owe that house one whole night. Boards first this time."
+act1.wren.hub_c6,What is this doing to me?
+act1.wren.pallor_1,"Pallor. Your tag counts it, up to a hundred. Bites add to it, and bad air, and bad meat."
+act1.wren.pallor_2,"It gives you things on the way up. That's the worst part, people start to like it."
+act1.wren.pallor_3,Suppressant takes it down. So does sleeping under a violet lamp. Write that in your journal.
