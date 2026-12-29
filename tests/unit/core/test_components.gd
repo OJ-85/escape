@@ -121,3 +121,10 @@ func test_interactor_prefers_rank_then_distance() -> void:
 	near.get_parent().free()
 	await wait_physics_frames(3)
 	assert_null(interactor.target, "a freed target is dropped")
+
+
+func test_changing_level_after_a_part_was_freed_is_safe() -> void:
+	var entity: Node2D = _with_health()
+	entity.get_child(2).free()
+	LevelBody.of(entity).level = Layers.Level.ROOF
+	assert_eq(LevelBody.level_of(entity), Layers.Level.ROOF)

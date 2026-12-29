@@ -32,7 +32,12 @@ static func follow(node: Node, apply: Callable) -> void:
 		apply.call(Layers.Level.STREET)
 		return
 	apply.call(body.level)
-	body.level_changed.connect(func(_from: Layers.Level, to: Layers.Level) -> void: apply.call(to))
+	# A weapon or panel may be freed before its entity, so check before calling back.
+	body.level_changed.connect(
+		func(_from: Layers.Level, to: Layers.Level) -> void:
+			if apply.is_valid():
+				apply.call(to)
+	)
 
 
 func _enter_tree() -> void:
