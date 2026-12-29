@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "door",
+      "scene": "res://game/world/things/map_door.tscn"
+    },
+    {
+      "id": "window",
+      "scene": "res://game/world/things/map_window.tscn"
+    },
+    {
+      "id": "container",
+      "scene": "res://game/world/things/map_container.tscn"
+    },
+    {
+      "id": "link",
+      "scene": "res://game/world/things/map_link.tscn"
+    }
+  ]
+}
