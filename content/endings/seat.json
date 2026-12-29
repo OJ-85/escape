@@ -1,0 +1,62 @@
+{
+  "id": "ending.seat",
+  "title_key": "ending.seat.title",
+  "remembered": true,
+  "slides": [
+    {
+      "text_key": "ending.seat.lift",
+      "mood": "dark",
+      "image": "sprite.story.helicopter"
+    },
+    {
+      "text_key": "ending.seat.desk",
+      "mood": "dark",
+      "image": "sprite.story.ward"
+    },
+    {
+      "text_key": "ending.seat.blood",
+      "mood": "dark",
+      "image": "sprite.story.ward",
+      "carrier": true
+    },
+    {
+      "text_key": "ending.seat.home",
+      "mood": "dark",
+      "image": "sprite.story.companions",
+      "when": [
+        {
+          "if": "companions",
+          "min": 1
+        }
+      ]
+    },
+    {
+      "text_key": "ending.seat.name",
+      "mood": "dawn",
+      "image": "sprite.story.motel"
+    },
+    {
+      "text_key": "ending.seat.lands",
+      "mood": "fire",
+      "image": "sprite.story.town_burning",
+      "cauterize": [
+        "lands",
+        "delayed"
+      ]
+    },
+    {
+      "text_key": "ending.seat.open",
+      "mood": "dark",
+      "image": "sprite.story.diner",
+      "cauterize": [
+        "open",
+        "stopped"
+      ]
+    },
+    {
+      "text_key": "ending.seat.band",
+      "mood": "dark",
+      "image": "sprite.story.radio_set"
+    }
+  ]
+}

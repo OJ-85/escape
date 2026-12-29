@@ -25,6 +25,7 @@ Add `content/quests/<folder>/<name>.json`, its text to your CSV, and run `python
 - **Starting:** the effect `start_quest`, usually in a conversation, or `"auto_start": true` as soon as `requires` is met.
 - **Stages** run in order. `next` branches: the first way whose `when` is met is taken, and `"to": "end"` finishes the quest.
 - **Objectives** of a stage are all needed, or one of them with `"need": "any"`. An `optional` one never holds the stage. Their IDs must be unique in the quest.
+- **`at`** says where an objective is done, for the paper map: a location, `home` for the player's hideouts, or `anywhere` when there is nothing to point at. Every objective the player reads needs it, unless it has a `location`. `check_worldmap.py` tells when it is missing or wrong.
 - **Effects** go in `on_start`, `on_complete`, `on_fail`, and in `on_done` of a stage or an objective.
 - **Failing:** `limit_hours`, `fail_when` or the effect `fail_quest`.
 - **Repeating:** `repeat_after_hours` makes it available again that long after it ended.

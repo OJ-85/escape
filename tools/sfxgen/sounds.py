@@ -222,7 +222,10 @@ def interior(rng: Rng) -> np.ndarray:
     hum = np.sin(2 * np.pi * 60 * t) + 0.4 * np.sin(2 * np.pi * 120 * t)
     air = noise(rng, 12.0, 40, 220)
     ticks = [(s, 0.25, filtered(knock(rng, 380, 0.01), 200)) for s in rng.uniform(0, 12, 4)]
-    return 0.25 * hum + 0.6 * air + mix_loop(12.0, *ticks)
+    # The draught through a house with broken windows, and grit that falls inside the walls.
+    draught = noise(rng, 12.0, 700, 5200) * (0.5 + 0.5 * wobble(rng, 12.0, 0.5))
+    grit = [(s, 0.12, noise(rng, 0.3, 1800, 6500) * decay(0.3, 0.05)) for s in rng.uniform(0, 12, 5)]
+    return 0.12 * hum + 0.45 * air + 0.16 * draught + mix_loop(12.0, *ticks, *grit)
 
 
 def sewer(rng: Rng) -> np.ndarray:

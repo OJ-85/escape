@@ -33,7 +33,7 @@
     "id": "dialogue.main.sayre", "npc": "npc.main.sayre", "start": [{"to": "hub"}],
     "nodes": [
       {
-        "id": "hub", "topics": true, "lines": [{"text_key": "main.sayre.hub_1"}],
+        "id": "hub", "topics": true, "lines": [{"text_key": "main.sayre.hub_1", "when": [{"if": "flag", "flag": "strand.sayre_confessed", "not": true}, {"if": "flag", "flag": "strand.sayre_turned", "not": true}, {"if": "flag", "flag": "strand.sayre_exposed", "not": true}]}, {"text_key": "aftermath.sayre.hub_wary", "when": [{"if": "any", "of": [{"if": "flag", "flag": "strand.sayre_confessed"}, {"if": "flag", "flag": "strand.sayre_turned"}, {"if": "flag", "flag": "strand.sayre_exposed"}]}]}],
         "choices": [
           {"text_key": "main.sayre.hub_c1", "to": "nine"},
           {"text_key": "main.sayre.hub_c2", "to": "end"}

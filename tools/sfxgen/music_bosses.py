@@ -14,7 +14,8 @@ from band import (
     steam, swells, tom,
 )
 from sounds_infected import bubbles
-from synth import drive, filtered, noise, resonant, space, sweep, tone, unit, wobble
+from synth import drive, filtered, noise, resonant, sweep, tone, unit, wobble
+from wide import hall
 
 SECONDS = 64.0
 
@@ -52,7 +53,7 @@ class Boss:
             score.add(bar * SECONDS / self.bars + 2 * self.step, 0.3, score.once(kick, self.beat_low - 6, 0.09))
         for index, root in enumerate(self.roots):
             self.own(rng, score, index * self.part, root, 0.09)
-        return space(rng, score.sound, 1.1, 0.4)
+        return hall(rng, score.sound, 1.1, 0.4)
 
     def chase(self, rng: Rng) -> np.ndarray:
         score = Score(SECONDS)
@@ -76,7 +77,7 @@ class Boss:
                     score.add(at, 0.13, score.once(brass, root + above + 12, 0.34, 1300))
         for index, root in enumerate(self.roots):
             self.own(rng, score, index * self.part, root, 0.16)
-        return space(rng, drive(score.sound, 1.6), 0.35, 0.16)
+        return hall(rng, drive(score.sound, 1.6), 0.35, 0.16)
 
     def fury(self, rng: Rng) -> np.ndarray:
         score = Score(SECONDS)
@@ -91,7 +92,7 @@ class Boss:
             for above, gain in zip(self.chord, (0.24, 0.2, 0.2)):
                 score.add(start, gain, crowd(rng, root + 12 + above, self.part, "a"))
             self.own(rng, score, start + self.part / 2, root, 0.2)
-        return space(rng, drive(score.sound, 1.3), 0.7, 0.25)
+        return hall(rng, drive(score.sound, 1.3), 0.7, 0.25)
 
     def suite(self) -> dict:
         return {"tension": self.tension, "chase": self.chase, "siege": self.fury}

@@ -32,9 +32,19 @@ Things to know:
 
 **Sight.** `SightField` is a 110-degree cone of 14 metres plus a 1.5 metre circle around the player. A creature shows when it is inside, nothing blocks the line, and it is lit well enough: the range shrinks to 2.5 metres for things in the dark. A lit creature is therefore visible from far away at night. From a roof the player also sees the street.
 
-**Memory.** Each tick, rays are cast against the same blockers as `SightQuery`. The shader `sight_memory.gdshader` compares every pixel with the nearest rays and draws what lies outside in dim grey.
+**Memory.** Each tick, rays are cast against the same blockers as `SightQuery`. The shader `sight_memory.gdshader` compares every pixel with the nearest rays and draws what lies outside dimmer and greyer, little by day and more at night. Fog lies over it as well.
 
-**Ambient.** `AmbientLight` blends the colour keys of the current phase. The exposure is the brightness of that colour, so the picture and the rules cannot disagree. Below ground there is a fixed, almost black colour.
+**Rooms.** A room that the player has not looked into is drawn as a roof, and black below ground. `UnseenMask` marks each cell that is in sight and lit well enough to be made out, and `SeenRooms` keeps the marks and saves them. A room is known by its marker and size, so a location can move in its region without losing anything.
+
+**Ambient.** `AmbientLight` blends the colour keys of the current phase. A key also says what it counts as `exposure`, because eyes get used to the dark and screens do not: the night is drawn lighter than it counts for hiding and seeing. Below ground there is a fixed, almost black colour.
+
+**Sun and moon.** `SkySun` takes its share out of the ambient light, so level ground is as bright as the keys say and only slopes and shadows show where the light stands. It moves with the clock. `SkyShadows` draws the shadows of walls, fences and cars from the map data, because the engine's shadows of a sun have no end.
+
+**Lamps.** A `light` marker under the open sky comes on at dusk, one lamp after the other, and goes out in the morning. Inside a `room` marker or below ground it always burns. `MapLight.has_power` is for power cuts.
+
+**Creatures** use `creature.gdshader`, which gives them more light than the ground and a bright edge, so that they stand out in a beam. `CreatureShadows` adds long shadows behind the nearest ones, from the player's torch only.
+
+**How bright it is** is checked: `tools/validate/check_senses.py` measures the golden pictures `senses/street_*` against the approved style. If it fails, look at the pictures before you touch its limits.
 
 **Exposure** is the ambient light plus every light on the same height level that reaches the place, up to 1. `LightShape` makes both the texture of a light and its value at a point. Light does not cross height levels.
 
@@ -51,7 +61,9 @@ Things to know:
 | `exposure` | how many sensors are measured per tick. The player's is measured every tick. |
 | `visibility` | the score in darkness, standing still, at full speed, and in weather |
 | `torch` | beam, brightness, and how much it lights its carrier |
-| `lights` | how many lights may cast shadows at once |
+| `lights` | how many lights may cast shadows at once, when lamps come on, and how much beams glow in fog and rain |
+| `creatures` | how much more light creatures take, and how many cast shadows |
+| `sky` | when the sun rises and sets, how high it gets, its share of the light and the moon's, and how tall things are for their shadows |
 | `ambient` | colour keys for each phase, from 0 (its start) to 1 (its end) |
 
 ## Performance

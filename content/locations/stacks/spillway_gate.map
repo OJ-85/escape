@@ -49,6 +49,7 @@ O container kind=shelf loot=loot.common.office
 P prop asset=sprite.world.oil_stain angle=310
 Q container kind=crate loot=loot.stacks.roof_cache
 R link to=street kind=pipe
+S door lock=simple
 
 @level street
 aaaaaaEaaaaabbcccccccccccccccccccccccccc
@@ -79,7 +80,7 @@ kkkkkkkkkkkkkkkknnnnnkkkkkkkkkkkkkokkkkk
 aaaaaaaaaaaabbbxbbbbbbbbbbbbbbybbbbbbbbb
 aaaaaaaaaaaabzbbbbAbbbbbbbbBbbCbbDbbbbbb
 aaaaaaaaaaaabbbijibbbbbijibFbbbijibbbbbb
-aaGGGG+GGGGabbcccccccccccccccccccccccccc
+aaGGGGSGGGGabbcccccccccccccccccccccccccc
 aaGHIIIIIIGabbcccccccccccccccccccccccccc
 aaGIIIIIIJGabbcccccccccccccccccccccccccc
 aaGIIIIIIKGabbcccccccccccccccccccccccccc

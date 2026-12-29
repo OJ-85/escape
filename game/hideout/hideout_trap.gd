@@ -19,6 +19,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
+	# Saves from before traps drew power only when they go off still hold a steady load.
+	home().power.disconnect_load(load_id())
 	if _cooldown > 0.0 or not is_ready():
 		return
 	for body: Node2D in _trigger.get_overlapping_bodies():
@@ -31,13 +33,14 @@ func _physics_process(delta: float) -> void:
 func is_ready() -> bool:
 	if def.uses > 0 and uses_left <= 0:
 		return false
-	return def.load_w <= 0.0 or home().power.feeds(load_id())
+	return def.load_w <= 0.0 or home().power.can_pulse(def.load_w)
 
 
 func go_off(victim: Node2D) -> void:
 	_cooldown = def.cooldown_s
 	if def.uses > 0:
 		uses_left -= 1
+	home().power.pulse(def.load_w, def.cooldown_s)
 	var level: Layers.Level = LevelBody.level_of(self)
 	Services.audio.play_at(def.sound, global_position, level)
 	if def.effect != &"":
@@ -95,7 +98,8 @@ func _on_interacted(actor: Node) -> void:
 
 func _harm(prey: Node2D) -> void:
 	# Without a source, so that the infected does not take the trap for an enemy.
-	var info: DamageInfo = DamageInfo.create(def.damage, def.damage_type, null, Groups.PLAYER)
+	var damage: float = def.damage * Content.tuning(&"hideout").number("trap.damage")
+	var info: DamageInfo = DamageInfo.create(damage, def.damage_type, null, Groups.PLAYER)
 	info.level = LevelBody.level_of(self)
 	info.position = prey.global_position
 	info.direction = global_position.direction_to(prey.global_position)

@@ -17,18 +17,21 @@
             "id": "house",
             "type": "meet",
             "text_key": "side.dead_letters.deliver_house",
+            "at": "location.buffer.last_house",
             "when": [{"if": "flag", "flag": "side.dead_letters.house"}]
           },
           {
             "id": "trench",
             "type": "meet",
             "text_key": "side.dead_letters.deliver_trench",
+            "at": "location.buffer.trench_line",
             "when": [{"if": "flag", "flag": "side.dead_letters.trench"}]
           },
           {
             "id": "relay",
             "type": "meet",
             "text_key": "side.dead_letters.deliver_relay",
+            "at": "location.buffer.relay_station",
             "when": [{"if": "flag", "flag": "side.dead_letters.relay"}]
           }
         ]
@@ -52,6 +55,7 @@
             "id": "record",
             "type": "meet",
             "text_key": "side.pen_six.trace_record",
+            "at": "location.buffer.field_hospital",
             "when": [{"if": "flag", "flag": "side.pen_six.record"}]
           }
         ]
@@ -64,6 +68,7 @@
             "id": "pit",
             "type": "meet",
             "text_key": "side.pen_six.ash_pit",
+            "at": "location.buffer.burn_pit",
             "when": [{"if": "flag", "flag": "side.pen_six.pit"}]
           }
         ]
@@ -76,6 +81,7 @@
             "id": "filed",
             "type": "meet",
             "text_key": "side.pen_six.page_filed",
+            "at": "location.buffer.river_boom",
             "when": [{"if": "flag", "flag": "side.pen_six.filed"}]
           }
         ]
@@ -99,6 +105,7 @@
             "id": "belt",
             "type": "meet",
             "text_key": "side.white_string.follow_belt",
+            "at": "location.buffer.mine_belt",
             "when": [{"if": "flag", "flag": "side.white_string.belt"}]
           }
         ]
@@ -111,6 +118,7 @@
             "id": "met",
             "type": "meet",
             "text_key": "side.white_string.reel_met",
+            "at": "location.buffer.razed_street",
             "when": [{"if": "flag", "flag": "side.white_string.met"}]
           }
         ]
@@ -123,6 +131,7 @@
             "id": "done",
             "type": "meet",
             "text_key": "side.white_string.cloth_done",
+            "at": "location.buffer.razed_street",
             "when": [{"if": "flag", "flag": "side.white_string.done"}]
           }
         ]

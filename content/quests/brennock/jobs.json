@@ -37,7 +37,8 @@
       "item": "item.canned_food",
       "count": 6,
       "npc": "npc.brennock.novak",
-      "text_key": "brennock.job_shelf.do_1"
+      "text_key": "brennock.job_shelf.do_1",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -84,7 +85,8 @@
         "den": "den.brennock.hotel"
        }
       ],
-      "text_key": "brennock.job_hotel.do_1"
+      "text_key": "brennock.job_hotel.do_1",
+      "at": "location.brennock.hotel"
      }
     ]
    },
@@ -95,7 +97,8 @@
       "id": "back",
       "type": "talk",
       "npc": "npc.brennock.novak",
-      "text_key": "brennock.job_hotel.back"
+      "text_key": "brennock.job_hotel.back",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -120,7 +123,8 @@
       "id": "do_1",
       "type": "interact",
       "place": "brennock.print.ledger",
-      "text_key": "brennock.job_ledger.do_1"
+      "text_key": "brennock.job_ledger.do_1",
+      "at": "location.brennock.print_works"
      }
     ]
    },
@@ -131,7 +135,8 @@
       "id": "back",
       "type": "talk",
       "npc": "npc.brennock.novak",
-      "text_key": "brennock.job_ledger.back"
+      "text_key": "brennock.job_ledger.back",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -178,7 +183,8 @@
         "den": "den.brennock.hospital"
        }
       ],
-      "text_key": "brennock.job_morgue.do_1"
+      "text_key": "brennock.job_morgue.do_1",
+      "at": "location.brennock.hospital"
      }
     ]
    },
@@ -189,7 +195,8 @@
       "id": "back",
       "type": "talk",
       "npc": "npc.brennock.raman",
-      "text_key": "brennock.job_morgue.back"
+      "text_key": "brennock.job_morgue.back",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -231,7 +238,8 @@
       "id": "do_1",
       "type": "interact",
       "place": "brennock.hospital.records",
-      "text_key": "brennock.job_records.do_1"
+      "text_key": "brennock.job_records.do_1",
+      "at": "location.brennock.hospital"
      }
     ]
    },
@@ -242,7 +250,8 @@
       "id": "back",
       "type": "talk",
       "npc": "npc.brennock.raman",
-      "text_key": "brennock.job_records.back"
+      "text_key": "brennock.job_records.back",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -286,7 +295,8 @@
       "item": "item.bandage",
       "count": 4,
       "npc": "npc.brennock.raman",
-      "text_key": "brennock.job_dressings.do_1"
+      "text_key": "brennock.job_dressings.do_1",
+      "at": "location.brennock.bus_terminal"
      },
      {
       "id": "do_2",
@@ -294,7 +304,8 @@
       "item": "item.splint",
       "count": 1,
       "npc": "npc.brennock.raman",
-      "text_key": "brennock.job_dressings.do_2"
+      "text_key": "brennock.job_dressings.do_2",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -338,7 +349,8 @@
       "item": "item.scrap",
       "count": 10,
       "npc": "npc.brennock.pike",
-      "text_key": "brennock.job_parts.do_1"
+      "text_key": "brennock.job_parts.do_1",
+      "at": "location.brennock.bus_terminal"
      },
      {
       "id": "do_2",
@@ -346,7 +358,8 @@
       "item": "item.electronics",
       "count": 4,
       "npc": "npc.brennock.pike",
-      "text_key": "brennock.job_parts.do_2"
+      "text_key": "brennock.job_parts.do_2",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -393,7 +406,8 @@
         "den": "den.brennock.subway"
        }
       ],
-      "text_key": "brennock.job_platforms.do_1"
+      "text_key": "brennock.job_platforms.do_1",
+      "at": "location.brennock.subway"
      }
     ]
    },
@@ -404,7 +418,8 @@
       "id": "back",
       "type": "talk",
       "npc": "npc.brennock.pike",
-      "text_key": "brennock.job_platforms.back"
+      "text_key": "brennock.job_platforms.back",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -446,19 +461,22 @@
       "id": "do_1",
       "type": "interact",
       "place": "brennock.mark.hotel",
-      "text_key": "brennock.job_marks.do_1"
+      "text_key": "brennock.job_marks.do_1",
+      "at": "location.brennock.hotel"
      },
      {
       "id": "do_2",
       "type": "interact",
       "place": "brennock.mark.print",
-      "text_key": "brennock.job_marks.do_2"
+      "text_key": "brennock.job_marks.do_2",
+      "at": "location.brennock.print_works"
      },
      {
       "id": "do_3",
       "type": "interact",
       "place": "brennock.mark.hospital",
-      "text_key": "brennock.job_marks.do_3"
+      "text_key": "brennock.job_marks.do_3",
+      "at": "location.brennock.hospital"
      }
     ]
    },
@@ -469,7 +487,8 @@
       "id": "back",
       "type": "talk",
       "npc": "npc.brennock.alvarado",
-      "text_key": "brennock.job_marks.back"
+      "text_key": "brennock.job_marks.back",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }
@@ -516,7 +535,8 @@
         "flag": "brennock.roost_cleared"
        }
       ],
-      "text_key": "brennock.job_roost.do_1"
+      "text_key": "brennock.job_roost.do_1",
+      "at": "location.brennock.crash_tower"
      }
     ]
    },
@@ -527,7 +547,8 @@
       "id": "back",
       "type": "talk",
       "npc": "npc.brennock.alvarado",
-      "text_key": "brennock.job_roost.back"
+      "text_key": "brennock.job_roost.back",
+      "at": "location.brennock.bus_terminal"
      }
     ]
    }

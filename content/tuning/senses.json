@@ -16,8 +16,8 @@
     "near_rays": 96
   },
   "memory": {
-    "brightness": 0.4,
-    "colour_kept": 0.1,
+    "day": {"brightness": 0.74, "colour_kept": 0.5},
+    "night": {"brightness": 0.72, "colour_kept": 0.35},
     "creature_fade_seconds": 0.15,
     "creature_radius_m": 0.35
   },
@@ -42,31 +42,61 @@
     "glow": 0.4
   },
   "lights": {
-    "max_shadows": 12
+    "max_shadows": 12,
+    "on_from_hour": 21.2,
+    "on_until_hour": 22.6,
+    "off_hour": 6.3,
+    "stutter_minutes": 4,
+    "glow_in_fog": 2.2,
+    "glow_in_rain": 0.8
+  },
+  "creatures": {
+    "lift": 1.9,
+    "rim": 1.2,
+    "shadows": 6,
+    "shadow_half_m": 0.3
+  },
+  "sky": {
+    "rises": 5.5,
+    "sets": 22.5,
+    "highest_degrees": 62,
+    "full_from_degrees": 8,
+    "least_degrees": 32,
+    "longest_shadow": 4.5,
+    "wall_m": 2.2,
+    "low_m": 0.7,
+    "post_m": 1.8,
+    "fog_scale": 0.0,
+    "rain_scale": 0.15,
+    "sun": {"share": 0.5, "colour": "#fff0cf"},
+    "moon": {"share": 0.45, "colour": "#d8e6ff"}
   },
   "ambient": {
     "below": "#0a0b0f",
     "fog_scale": 0.75,
     "rain_scale": 0.8,
     "dawn": [
-      {"at": 0.0, "colour": "#1a1f2e"},
-      {"at": 0.5, "colour": "#7d6a76"},
-      {"at": 1.0, "colour": "#ffffff"}
+      {"at": 0.0, "colour": "#434f6a", "exposure": 0.12},
+      {"at": 0.5, "colour": "#8f8088", "exposure": 0.45},
+      {"at": 1.0, "colour": "#f2ddc4", "exposure": 1.0}
     ],
     "day": [
-      {"at": 0.0, "colour": "#ffffff"},
-      {"at": 0.85, "colour": "#ffffff"},
-      {"at": 1.0, "colour": "#ffe9cc"}
+      {"at": 0.0, "colour": "#f2ddc4", "exposure": 1.0},
+      {"at": 0.2, "colour": "#ffffff", "exposure": 1.0},
+      {"at": 0.65, "colour": "#ffffff", "exposure": 1.0},
+      {"at": 0.88, "colour": "#fbe3bd", "exposure": 1.0},
+      {"at": 1.0, "colour": "#e9c69c", "exposure": 0.93}
     ],
     "dusk": [
-      {"at": 0.0, "colour": "#ffe9cc"},
-      {"at": 0.5, "colour": "#a0676a"},
-      {"at": 1.0, "colour": "#1a1f2e"}
+      {"at": 0.0, "colour": "#e9c69c", "exposure": 0.93},
+      {"at": 0.5, "colour": "#937d80", "exposure": 0.48},
+      {"at": 1.0, "colour": "#434f6a", "exposure": 0.12}
     ],
     "night": [
-      {"at": 0.0, "colour": "#1a1f2e"},
-      {"at": 0.5, "colour": "#161a28"},
-      {"at": 1.0, "colour": "#1a1f2e"}
+      {"at": 0.0, "colour": "#434f6a", "exposure": 0.12},
+      {"at": 0.3, "colour": "#3a465f", "exposure": 0.1},
+      {"at": 0.7, "colour": "#3a465f", "exposure": 0.1},
+      {"at": 1.0, "colour": "#434f6a", "exposure": 0.12}
     ]
   }
 }

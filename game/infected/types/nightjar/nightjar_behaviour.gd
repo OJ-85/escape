@@ -71,7 +71,14 @@ func _watch(delta: float) -> void:
 		var distance: float = body.global_position.distance_to(candidate.global_position)
 		var is_felt: bool = distance <= Units.m(body.def.param("feel_m"))
 		var is_above: bool = LevelBody.level_of(candidate) != LevelBody.level_of(body)
-		if is_felt and is_above and body.system.may_target(body, candidate):
+		if not is_felt or not body.system.may_target(body, candidate):
+			continue
+		# Prey on two levels would send it up and down for ever, so it stays with the one it
+		# hunts for as long as that one is near.
+		if candidate == pack.prey():
+			found = candidate
+			break
+		if is_above:
 			found = candidate
 	if found != null and pack.spot(found) and not pack.is_afraid():
 		body.play(body.def.sound_notice)
@@ -122,7 +129,12 @@ func _hunt() -> void:
 	var level: Layers.Level = LevelBody.level_of(body)
 	var prey_level: Layers.Level = LevelBody.level_of(prey)
 	var climbs: NightjarClimbMap = _climb_map()
-	if climbs != null:
+	# The map knows whole cells only. Prey at arm's length needs no way round.
+	var is_at_hand: bool = (
+		level == prey_level
+		and at.distance_to(prey.global_position) <= Units.m(body.def.attack_range_m)
+	)
+	if climbs != null and not is_at_hand:
 		_link = climbs.next_link(at, level, prey.global_position, prey_level)
 		if _link != null:
 			_go_to_link(climbs)
@@ -189,6 +201,7 @@ func _leap(delta: float) -> void:
 	if share >= 1.0:
 		_leap_to = Vector2.INF
 		_link = null
+		body.mover.step_aside(pack.prey() if pack != null else null)
 
 
 func _climb_map() -> NightjarClimbMap:

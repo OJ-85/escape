@@ -20,6 +20,7 @@
             "id": "ask",
             "type": "meet",
             "text_key": "paper.price.ask",
+            "at": "location.brennock.bus_terminal",
             "when": [{"if": "flag", "flag": "paper.agreed"}]
           }
         ]
@@ -31,6 +32,7 @@
             "id": "pay",
             "type": "meet",
             "text_key": "paper.price.pay",
+            "at": "location.brennock.bus_terminal",
             "when": [{"if": "flag", "flag": "paper.paid"}]
           }
         ]
@@ -53,6 +55,7 @@
             "id": "find",
             "type": "interact",
             "text_key": "paper.uniform.find",
+            "at": "location.buffer.motor_pool",
             "place": "buffer.motor_pool.uniform"
           }
         ]
@@ -77,6 +80,7 @@
             "id": "press",
             "type": "interact",
             "text_key": "paper.stamp.press",
+            "at": "location.buffer.checkpoint_9",
             "place": "buffer.checkpoint.office"
           }
         ]
@@ -100,6 +104,7 @@
             "id": "ask",
             "type": "meet",
             "text_key": "paper.name.ask",
+            "at": "location.buffer.field_hospital",
             "when": [{"if": "flag", "flag": "paper.named"}]
           }
         ]
@@ -124,6 +129,7 @@
             "id": "draw",
             "type": "meet",
             "text_key": "paper.blood.draw",
+            "at": "location.buffer.field_hospital",
             "when": [{"if": "flag", "flag": "paper.vial"}]
           }
         ]

@@ -1,0 +1,285 @@
+[
+  {
+    "id": "quest.main.air_solvay_taken",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "main.false_reading"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.main.road",
+        "state": "completed"
+      },
+      {
+        "if": "region",
+        "region": "region.coldwater",
+        "not": true
+      },
+      {
+        "if": "phase",
+        "phase": "night"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "set_flag",
+        "flag": "main.solvay_taken"
+      },
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.solvay_taken"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_solvay_missed",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "main.solvay_hidden"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.main.road",
+        "state": "completed"
+      },
+      {
+        "if": "phase",
+        "phase": "dusk"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.solvay_missed"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_drill",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "main.told_terminal"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.main.toll",
+        "state": "completed"
+      },
+      {
+        "if": "phase",
+        "phase": "dusk"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.drill"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_found_out",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "main.kept_quiet"
+      },
+      {
+        "if": "quest",
+        "quest": "quest.main.campus",
+        "state": "completed"
+      },
+      {
+        "if": "phase",
+        "phase": "dusk"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "set_flag",
+        "flag": "main.terminal_found_out"
+      },
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.found_out"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_list_aired",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "buffer.list_read"
+      },
+      {
+        "if": "phase",
+        "phase": "night"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "set_flag",
+        "flag": "buffer.list_aired"
+      },
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.list_aired"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.main.air_inquiry",
+    "hidden": true,
+    "auto_start": true,
+    "title_key": "main.air.title",
+    "summary_key": "main.air.summary",
+    "requires": [
+      {
+        "if": "flag",
+        "flag": "buffer.list_filed"
+      },
+      {
+        "if": "phase",
+        "phase": "dawn"
+      }
+    ],
+    "on_start": [
+      {
+        "do": "radio",
+        "dialogue": "dialogue.main.inquiry"
+      }
+    ],
+    "stages": [
+      {
+        "id": "said",
+        "objectives": [
+          {
+            "id": "said",
+            "type": "meet",
+            "text_key": "main.air.title",
+            "when": [
+              {
+                "if": "day",
+                "min": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

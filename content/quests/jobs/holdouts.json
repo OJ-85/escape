@@ -26,7 +26,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   },
@@ -57,7 +65,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   },
@@ -88,7 +104,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   },
@@ -112,13 +136,22 @@
             "text_key": "jobs.holdouts_hunt_shrieker.work",
             "type": "kill",
             "enemy": "enemy.shrieker",
-            "count": 2
+            "count": 2,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   },
@@ -142,13 +175,22 @@
             "text_key": "jobs.holdouts_hunt_sprinter.work",
             "type": "kill",
             "enemy": "enemy.sprinter",
-            "count": 4
+            "count": 4,
+            "at": "anywhere"
           }
         ]
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   },
@@ -173,7 +215,8 @@
             "type": "deliver",
             "item": "item.wood",
             "count": 6,
-            "npc": "npc.millrace.pruitt"
+            "npc": "npc.millrace.pruitt",
+            "at": "location.millrace.church"
           }
         ]
       }
@@ -200,7 +243,8 @@
             "type": "deliver",
             "item": "item.canned_food",
             "count": 3,
-            "npc": "npc.millrace.pruitt"
+            "npc": "npc.millrace.pruitt",
+            "at": "location.millrace.church"
           }
         ]
       }
@@ -227,7 +271,8 @@
             "type": "deliver",
             "item": "item.cloth",
             "count": 4,
-            "npc": "npc.millrace.pruitt"
+            "npc": "npc.millrace.pruitt",
+            "at": "location.millrace.church"
           }
         ]
       }
@@ -258,7 +303,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   },
@@ -287,7 +340,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   },
@@ -320,7 +381,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   },
@@ -353,7 +422,15 @@
       },
       {
         "id": "report",
-        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+        "objectives": [
+          {
+            "id": "report",
+            "type": "talk",
+            "npc": "npc.millrace.pruitt",
+            "text_key": "jobs.holdouts.report",
+            "at": "location.millrace.church"
+          }
+        ]
       }
     ]
   }

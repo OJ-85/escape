@@ -36,6 +36,8 @@
               {"if": "flag", "flag": "main.pressed_wren", "not": true}
             ]
           },
+          {"text_key": "aftermath.face.promised", "when": [{"if": "flag", "flag": "act1.wren_promised"}]},
+          {"text_key": "aftermath.face.refused", "when": [{"if": "flag", "flag": "act1.wren_refused"}]},
           {"text_key": "main.wren_face.why_3"}
         ],
         "choices": [
@@ -107,7 +109,7 @@
           {"text_key": "main.wren_here.hub_c3", "to": "end"}
         ]
       },
-      {"id": "like", "lines": [{"text_key": "main.wren_here.like_1"}], "next": [{"to": "hub"}]},
+      {"id": "like", "lines": [{"text_key": "main.wren_here.like_1", "when": [{"if": "flag", "flag": "main.wren_unforgiven", "not": true}]}, {"text_key": "aftermath.here.curt", "when": [{"if": "flag", "flag": "main.wren_unforgiven"}]}], "next": [{"to": "hub"}]},
       {"id": "way", "lines": [{"text_key": "main.wren_here.way_1"}], "next": [{"to": "hub"}]}
     ]
   }

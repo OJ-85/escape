@@ -28,16 +28,20 @@ t prop asset=sprite.buffer.stump physics=low angle=110
 u spawn enemy=enemy.husk state=idle
 v prop asset=sprite.world.rubble angle=200
 w prop asset=sprite.world.rubble angle=75
+K door lock=simple
+L tile asset=tile.world.concrete
+M room size=3x3 daylight=0.3
+N container kind=locker loot=loot.buffer.officer
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaa
-aaaabbbbbbbbbbbbbbbbbbbbbbbbbcbbbbbbaaaa
-aaaabbbbbbbbbbbbbdbbebbbbbfbbbbbbbbbaaaa
-aaaabbbbbbbbbbgbbhbbbbbbbbbbbbbbbbbbaaaa
-aaaabbbbbbbbbbbbbbbbbbibbbbbbbbbbbbbaaaa
-aaaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaaa
+aaaabb#####bbbbbbbbbbbbbbbbbbcbbbbbbaaaa
+aaaabb#MLd#bbbbbbdbbebbbbbfbbbbbbbbbaaaa
+aaaabb#LLL#bbbgbbhbbbbbbbbbbbbbbbbbbaaaa
+aaaabb#NLL#bbbbbbbbbbbibbbbbbbbbbbbbaaaa
+aaaabb##K##bbbbbbbbbbbbbbbbbbbbbbbbbaaaa
 aaaabbbbbbbbjbbbbbbbbbbkbbbbjbbbbbbbaaaa
 aaaabbblbbbbbbbbbbbbbbbbbbbbbbbbmbbbaaaa
 aaaabbbbabbnobbbbbbnobbbbbbnobbbbbbbaaaa

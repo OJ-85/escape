@@ -32,6 +32,15 @@ def layout(value: object, indent: int = 0) -> str:
     return f"{opening}\n" + ",\n".join(rows) + "\n" + " " * indent + closing
 
 
+def home_of(npc: str, root: Path = ROOT) -> str:
+    """The location where somebody stands, for the map."""
+    for path in sorted((root / "content/locations").glob("[!_]*/*.map")):
+        text = path.read_text(encoding="utf-8")
+        if re.search(rf"^\S spawn\b.*\bnpc={re.escape(npc)}(\s|$)", text, re.M):
+            return re.search(r"^@location (\S+)", text, re.M).group(1)
+    raise ValueError(f"{npc} stands on no map")
+
+
 def objective(template: dict, target: dict, text_key: str) -> dict:
     """What has to be done, by the kind of job."""
     kind = template["kind"]
@@ -42,9 +51,15 @@ def objective(template: dict, target: dict, text_key: str) -> dict:
             "item": target["item"],
             "count": target["count"],
             "npc": template["giver"],
+            "at": home_of(template["giver"]),
         }
     if kind == "hunt":
-        return done | {"type": "kill", "enemy": target["enemy"], "count": target["count"]}
+        return done | {
+            "type": "kill",
+            "enemy": target["enemy"],
+            "count": target["count"],
+            "at": "anywhere",
+        }
     if kind == "scout":
         return done | {"type": "reach", "location": target["location"]}
     if kind == "clear":
@@ -110,7 +125,7 @@ def expand(faction: str, templates: list[dict]) -> tuple[list, list, list]:
                 finished.append({"quest": quest, "stage": "report"})
                 stages.append({"id": "report", "objectives": [{
                     "id": "report", "type": "talk", "npc": giver,
-                    "text_key": f"jobs.{faction}.report",
+                    "text_key": f"jobs.{faction}.report", "at": home_of(giver),
                 }]})
             quests.append({
                 "id": quest,

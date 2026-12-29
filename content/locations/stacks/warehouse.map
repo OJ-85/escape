@@ -41,6 +41,7 @@ H prop asset=sprite.world.puddle angle=40
 I container kind=crate loot=loot.stacks.roof_cache
 J link to=street kind=ladder
 K prop asset=sprite.world.skylight physics=low
+L door lock=simple
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaa
@@ -66,8 +67,8 @@ aaaa#raaaaaaaaaaaaasaaaaaaaa##########aaaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaaa#eteuaaaa#aaaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaav#aaaaaaaa#aaaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaaa#aaaaaaaa#aaaa
-aaaa#aaaaaaaaaaaaaaaaaaaaaaa#aaaaaaaa+aaaE
-aaaa#aaaaaaaaaaaaaaaaaaaaaaa+aaaaaaaa#awaa
+aaaa#aaaaaaaaaaaaaaaaaaaaaaa#aaaaaaaaLaaaE
+aaaa#aaaaaaaaaaaaaaaaaaaaaaaLaaaaaaaa#awaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaax#aaaaqaaa#aaaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaay#aaaaaaaa#aaaa
 aaaa#aaaaaaaaaaaaaaazaaaaaaa#Aaaaaaaa#aaaa

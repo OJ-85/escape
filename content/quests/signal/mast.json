@@ -32,6 +32,7 @@
             "id": "look",
             "type": "interact",
             "text_key": "signal.mast.look",
+            "at": "location.brennock.tv_mast",
             "place": "brennock.mast.transmitter"
           }
         ]
@@ -43,6 +44,7 @@
             "id": "xray",
             "type": "interact",
             "text_key": "signal.mast.xray",
+            "at": "location.brennock.hospital",
             "place": "brennock.hospital.xray",
             "on_done": [
               {
@@ -56,6 +58,7 @@
             "id": "parts",
             "type": "collect",
             "text_key": "signal.mast.parts",
+            "at": "anywhere",
             "item": "item.electronics",
             "count": 4
           }
@@ -89,6 +92,7 @@
             "id": "fit",
             "type": "interact",
             "text_key": "signal.mast.fit",
+            "at": "location.brennock.tv_mast",
             "place": "brennock.mast.transmitter"
           }
         ]
@@ -100,6 +104,7 @@
             "id": "fuel",
             "type": "collect",
             "text_key": "signal.mast.fuel",
+            "at": "anywhere",
             "item": "item.fuel",
             "count": 2
           }
@@ -127,6 +132,7 @@
             "id": "power",
             "type": "interact",
             "text_key": "signal.mast.power",
+            "at": "location.brennock.tv_mast",
             "place": "brennock.mast.generator"
           }
         ]
@@ -153,6 +159,7 @@
             "id": "feed",
             "type": "interact",
             "text_key": "signal.mast.feed",
+            "at": "location.brennock.tv_mast",
             "place": "brennock.mast.top"
           }
         ]
@@ -164,12 +171,14 @@
             "id": "wren",
             "type": "talk",
             "text_key": "signal.mast.wren",
+            "at": "home",
             "npc": "npc.act1.wren"
           },
           {
             "id": "osei",
             "type": "meet",
             "text_key": "signal.mast.osei",
+            "at": "location.brennock.bus_terminal",
             "optional": true,
             "when": [
               {
@@ -182,6 +191,7 @@
             "id": "tran",
             "type": "meet",
             "text_key": "signal.mast.tran",
+            "at": "location.brennock.bus_terminal",
             "optional": true,
             "when": [
               {
