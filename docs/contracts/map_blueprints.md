@@ -1,6 +1,6 @@
 # Map blueprints
 
-A location is one text file, `content/locations/<region>/<name>.map`. It can be written, compared and reviewed without an editor. The `mapc` tool (A2) compiles it to a scene. This page fixes the format; A2 owns the compiler and may propose changes through a contract pull request.
+A location is one text file, `content/locations/<region>/<name>.map`. It can be written, compared and reviewed without an editor. Run `python3 tools/mapc/mapc.py` to check it and compile it to a scene, and commit both files.
 
 ```text
 @location location.millrace.gas_station
@@ -46,10 +46,10 @@ ____________
 | Character | Meaning | Physics |
 | --- | --- | --- |
 | `.` | floor | - |
-| `,` | nothing on this level | - on the street, `GAP` on the roof |
+| `,` | nothing on this level. Not allowed beside floor below ground. | - on the street, `GAP` on the roof |
 | `#` | wall | `SOLID` |
 | `=` | window | `LOW`, can be smashed |
-| `+` | door | `SOLID` while closed |
+| `+` | door, in a wall with a way through | `SOLID` while closed |
 | `_` | roof edge or low wall | `LOW` |
 | `%` | low obstacle | `LOW` |
 | `~` | tall growth | `VEIL` |
@@ -64,14 +64,14 @@ ____________
 | `container` | `kind`, `loot` |
 | `spawn` | `enemy` or `npc`, `state`, `chance` |
 | `light` | `colour`, `radius_m`, `uv`, `powered` |
-| `link` | `to` (level), `kind`: `ladder`, `stairs`, `hatch`, `zipline`. The same cell on the other level needs a link back, except for a zipline. |
+| `link` | `to` (level), `kind`: `ladder`, `stairs`, `hatch`, `zipline`. The same cell on the other level needs a link back, except for a zipline. One character can stand for both ends. |
 | `door` | `lock`, `key` |
 | `tile` | `asset`, `physics`: a category name in lower case |
 | `prop` | `asset`, `physics` |
 | `hideout`, `den` | markers for those features |
 | `marker` | `id`, and any other keys. For quests and scripts. |
 
-Features read markers they know and ignore the rest, so a new type does not break the compiler.
+Features read markers they know and ignore the rest, so a new type does not break the compiler. To place a scene at every marker of a type, register it in the `map_markers` slot. See [world.md](../features/world.md).
 
 ## Compiled output
 

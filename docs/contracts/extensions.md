@@ -20,6 +20,7 @@ An entry has a `scene` or a `script`. Entries are created in `order`, then by ID
 | `debug_overlays` | the `overlay` command, on first use | a `Control` |
 | `debug_commands` | the console, at start | a script that calls `Debug.register` in `_init` |
 | `event_domains` | `Events.domain(id)` | a `RefCounted` with signals |
+| `map_markers` | `MapChunk`, at each map marker whose type is the entry's ID | a `Node2D`. `map_setup(marker)` is called first. The highest order wins. |
 | `services` | `Services` | a node, see below |
 | `scenes` | whoever needs that scene | a scene, see below |
 
