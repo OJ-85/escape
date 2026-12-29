@@ -10,9 +10,24 @@ graphics.frame_limit.40,40
 graphics.frame_limit.60,60
 graphics.frame_limit.120,120
 graphics.frame_limit.144,144
+graphics.monitor,Monitor
+graphics.monitor.primary,Main monitor
+graphics.monitor.1,Monitor 1
+graphics.monitor.2,Monitor 2
+graphics.monitor.3,Monitor 3
+graphics.monitor.4,Monitor 4
+graphics.monitor.about,The screen that the game opens on.
 graphics.resolution,Resolution
 graphics.resolution.native,Same as the screen
-graphics.resolution.1080,1080p at most (faster)
+graphics.resolution.1440,1440 lines
+graphics.resolution.1080,1080 lines
+graphics.resolution.900,900 lines
+graphics.resolution.720,720 lines
+graphics.resolution.about,Fewer lines run faster. The picture is stretched to the screen.
+graphics.brightness.about,How bright the darkest places are.
+graphics.frame_limit.about,A lower limit saves battery and keeps the fans quiet.
+graphics.shadows.about,How finely shadows are drawn. Low runs faster.
+graphics.weather.about,How much rain and ash is in the air. Low runs faster.
 graphics.shadows,Shadows
 graphics.shadows.high,High
 graphics.shadows.medium,Medium

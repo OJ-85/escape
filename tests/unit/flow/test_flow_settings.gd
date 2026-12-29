@@ -70,9 +70,30 @@ func test_the_frame_rate_limit_is_applied_at_once() -> void:
 	assert_eq(Engine.max_fps, 0)
 
 
-func test_fewer_lines_are_drawn_only_when_that_saves_work() -> void:
-	var stretched: Window.ContentScaleMode = Window.CONTENT_SCALE_MODE_VIEWPORT
-	assert_ne(FlowSettings.scale_mode_for(2160), stretched)
-	Settings.set_value(FlowSettings.RESOLUTION, "1080")
-	assert_eq(FlowSettings.scale_mode_for(2160), stretched)
-	assert_ne(FlowSettings.scale_mode_for(800), stretched, "a small screen would get more work")
+func test_fewer_lines_show_as_much_of_the_world() -> void:
+	var window: Window = Window.new()
+	autofree(window)
+	window.size = Vector2i(1920, 1080)
+	FlowSettings.draw_with_lines(window, 720)
+	assert_eq(window.content_scale_mode, Window.CONTENT_SCALE_MODE_VIEWPORT)
+	assert_eq(window.content_scale_size, Vector2i(1280, 720))
+	assert_almost_eq(window.content_scale_factor * 1080.0, 720.0, 0.01)
+	for lines: int in [0, 1080, 1440]:
+		FlowSettings.draw_with_lines(window, lines)
+		assert_eq(window.content_scale_mode, Window.CONTENT_SCALE_MODE_CANVAS_ITEMS)
+		assert_eq(window.content_scale_size, Vector2i(1920, 1080), "%d lines" % lines)
+
+
+func test_a_monitor_that_is_gone_means_the_main_one() -> void:
+	var main: int = DisplayServer.get_primary_screen()
+	assert_eq(FlowSettings.screen_for(0, 3), main)
+	assert_eq(FlowSettings.screen_for(3, 3), 2)
+	assert_eq(FlowSettings.screen_for(3, 2), main)
+
+
+func test_only_monitors_that_are_there_are_offered() -> void:
+	var def: UiSettingDef = Content.registry(&"settings").get_def(FlowSettings.MONITOR)
+	assert_false(def.is_offered(1))
+	assert_true(def.is_offered(2))
+	assert_eq(def.offered_options(2, "primary"), [&"primary", &"1", &"2"] as Array[StringName])
+	assert_has(def.offered_options(2, "3"), &"3", "the choice stays readable")

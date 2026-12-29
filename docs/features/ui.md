@@ -19,13 +19,14 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 
 ## For other features
 
-- **A setting:** define it in `content/settings/<feature>.json` and it appears on the page of its category. A range is shown as a percentage. The options of a choice need the text keys `<name_key>.<option>`.
+- **A setting:** define it in `content/settings/<feature>.json` and it appears on the page of its category. A range is shown as a percentage. The options of a choice need the text keys `<name_key>.<option>`. `order` is its place on the page (lower comes first, 100 if left out), and the text `<name_key>.about` explains it below the list. With `per_screen` the options "1", "2" and so on are monitors, and only those that are plugged in are offered.
 - **A screen:** extend `UiScreen`, fill `content` in `_build()`, set `screen_id`, and open it with `push`. Everything focusable works with a gamepad, a keyboard and a mouse. Check it with a scenario that sends real gamepad events, like `tests/scenario/ui/test_ui_menus.gd`.
+- **An option of a new game:** use the `new_game_options` slot. It stands on the page after the choice of a slot. A method `start_question() -> UiConfirm` asks before the run starts, or returns null.
 - **A pause tab:** use the `pause_tabs` slot. Give the page something that can take the focus.
 - **An entry of the main menu:** use the `main_menu` slot with a `UiScreen` and `params.title_key`. With `is_available()` it can stay hidden until there is something to show.
 - **A display widget:** use the `hud` slot, and name an `area` in the entry's `params`: `left` (clock, tasks, home), `centre` (a boss, a finale), `right` (notifications) or `bottom` (lines and hints). An area stacks its widgets by `order`, moves out of the way of the others and stays inside `UiSafeArea`, so a widget with an area must not set its own position. A widget without one places itself. If that is in a lower corner, add it to the group `UiHudShell.CORNER`, and the text at the bottom goes above it.
 - The display is hidden while the game is paused. `"in_menus": true` keeps a widget in view.
-- **Pictures:** the picture runner turns the clock off. A case about the display asks for it with `"clock": true`.
+- **Pictures:** the picture runner turns the clock off. A case about the display asks for it with `"clock": true`. `"scale": 1.4` sets the interface size, on a screen laid out as a window is.
 - **A button prompt:** `UiPrompt.create(&"interact", &"my.text")`, or `UiGlyph.create(&"interact")` for the symbol alone. Both follow the device and the player's bindings.
 - **Notifications and subtitles:** emit `Events.ui.toast_requested` or `subtitle_requested`. The same notification again counts up.
 - **Colours:** `get_theme_color(&"accent", &"Palette")`. The palette has `text`, `muted`, `accent`, `danger`, `infection`, `steel`, `panel`, `line` and `backdrop`. Bone white (`infection`) is for the infection and red (`danger`) for damage, so do not use them for anything else.
@@ -36,7 +37,10 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 - **The status tag** shows itself when health, stamina or Viral Load changes, and stays while one is critical. A setting keeps it on or off.
 - **Remapping** keeps one input per action and device. Taking an input that is in use swaps the two actions. Pause, the console and the sticks cannot change, and menus always use the same buttons. While waiting for an input, Esc, Start or any input of the other device cancels.
 - **Resuming** waits until the button is released, so going back does not also dodge.
-- **A gamepad that disconnects** during play opens the pause menu.
+- **A gamepad that disconnects** during play opens the pause menu. So does leaving the window, unless `setting.gameplay.pause_unfocused` is off.
+- **Leaving a run** saves it first. If that fails, the menu says so and asks again.
+- **High contrast** (`UiContrast`) changes the colours and panels of the project theme, so whatever uses theme types follows it.
+- **One press for sprint and crouch** is `PlayerHeldButtons`: it keeps the action pressed, so the rest of the game sees a held button.
 - **Game flow and saves** are reached through `UiRun`, by method name: the service `flow` and `saves_of` and `delete_run` on the save service. Until those exist, the entries that need them are disabled.
 - **Fonts** are Barlow and Barlow Condensed, stored as Godot resources. The project theme loads before the first import, when a `.ttf` cannot be read yet. To replace one, load the new file into a `FontFile` with `data` and save it as `.res`.
 

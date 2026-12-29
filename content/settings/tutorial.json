@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.interface.tutorial",
+    "order": 20,
     "name_key": "tutorial.setting",
     "category": "interface",
     "type": "toggle",

@@ -3,6 +3,9 @@ extends PanelContainer
 ## One line of a settings page: a name on the left and controls on the right. The line lights
 ## up while one of its controls has the focus.
 
+## One of its controls got the focus.
+signal focused
+
 const GAP: int = 16
 const HEIGHT: float = 58.0
 
@@ -29,5 +32,7 @@ func _init() -> void:
 	_show_focus(false)
 
 
-func _show_focus(focused: bool) -> void:
-	theme_type_variation = &"RowPanelFocused" if focused else &"RowPanel"
+func _show_focus(has_it: bool) -> void:
+	theme_type_variation = &"RowPanelFocused" if has_it else &"RowPanel"
+	if has_it:
+		focused.emit()

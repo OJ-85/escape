@@ -14,16 +14,21 @@ static func create(def: SettingDef) -> UiRow:
 		&"range":
 			controls = _range(def)
 		&"choice":
-			controls = [_choice(def, def.options, option_keys(def))]
+			var options: Array[StringName] = def.options
+			if def is UiSettingDef:
+				options = (def as UiSettingDef).offered_options(
+					DisplayServer.get_screen_count(), str(Settings.value(def.id))
+				)
+			controls = [_choice(def, options, option_keys(def, options))]
 		_:
 			controls = [_choice(def, [false, true], [OFF, ON])]
 	return UiRow.create(def.name_key, controls)
 
 
 ## The text keys of a choice: `<name_key>.<option>`.
-static func option_keys(def: SettingDef) -> Array[StringName]:
+static func option_keys(def: SettingDef, options: Array[StringName]) -> Array[StringName]:
 	var keys: Array[StringName] = []
-	for option: StringName in def.options:
+	for option: StringName in options:
 		keys.append(StringName("%s.%s" % [def.name_key, option]))
 	return keys
 

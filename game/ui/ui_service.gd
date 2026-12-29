@@ -16,6 +16,10 @@ const NINTENDO_NAMES: Array[String] = ["nintendo", "switch", "joy-con"]
 ## A mouse that is only nudged does not take over from a gamepad.
 const MOUSE_THRESHOLD: float = 4.0
 
+## The page of the browser version draws a gamepad over the picture. A tap reaches the game as a
+## mouse, but the player holds no mouse, so it counts as that gamepad.
+static var is_touch: bool = false
+
 var device: UiBindings.Device = UiBindings.Device.KEYBOARD
 ## The gamepad used last, for vibration.
 var joy: int = 0
@@ -39,13 +43,25 @@ static func family_of(joy_name: String) -> StringName:
 	return XBOX
 
 
+## Presses and lets go of an action, for a finger on something that names it.
+static func tap(action: StringName) -> void:
+	for down: bool in [true, false]:
+		var event: InputEventAction = InputEventAction.new()
+		event.action = action
+		event.pressed = down
+		Input.parse_input_event(event)
+
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	UiBindings.load_file()
 	Events.app.setting_changed.connect(_on_setting_changed)
+	UiContrast.apply(Settings.is_on(UiContrast.SETTING))
 
 
 func _input(event: InputEvent) -> void:
+	if is_touch and event is InputEventMouse:
+		return
 	if event is InputEventJoypadButton:
 		use_gamepad(event.device)
 	elif event is InputEventJoypadMotion:
@@ -106,3 +122,5 @@ func _use(new_device: UiBindings.Device, family: StringName) -> void:
 func _on_setting_changed(id: StringName, _value: Variant) -> void:
 	if id == GLYPHS:
 		input_changed.emit()
+	elif id == UiContrast.SETTING:
+		UiContrast.apply(Settings.is_on(id))

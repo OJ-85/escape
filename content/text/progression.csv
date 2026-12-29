@@ -69,3 +69,8 @@ progression.mode.one_life.about,"Standard, but the first death ends the run and 
 progression.clock,Deadline
 progression.clock.on,Counts down
 progression.clock.open,Open clock
+progression.clock.on.about,"The Authority has set a date to burn Calder. You have to be out by then, and what you do can buy a few days."
+progression.clock.open.about,Nobody ever burns Calder. Take all the time you want.
+progression.one_life.title,Start with one life?
+progression.one_life.text,"The first death ends this run and deletes its saves. There's no way back."
+progression.one_life.start,Start with one life

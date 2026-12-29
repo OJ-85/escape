@@ -15,7 +15,10 @@ ui.menu.quit,Quit to desktop
 ui.pause.title,Paused
 ui.pause.resume,Resume
 ui.pause.menu,Quit to main menu
-ui.pause.leave_text,Anything since your last save may be lost.
+ui.pause.leave_text,Your progress will be saved.
+ui.pause.not_saved,The game could not be saved
+ui.pause.not_saved_text,"If you leave now, you lose everything since your last save. Free some disk space and try again."
+ui.pause.leave_anyway,Leave without saving
 ui.saves.slot,Run {number}
 ui.saves.empty,Empty
 ui.saves.when,"Day {day}, {time}"
@@ -88,7 +91,7 @@ ui.action.shove,Shove
 ui.action.reload,Reload
 ui.action.interact,Interact
 ui.action.use_tool,Use tool
-ui.action.torch,Torch
+ui.action.torch,Flashlight
 ui.action.quick_heal,Quick heal
 ui.action.hotbar_next,Next hotbar slot
 ui.action.hotbar_previous,Previous hotbar slot
@@ -113,3 +116,15 @@ ui.button.cross,Cross
 ui.button.circle,Circle
 ui.button.square,Square
 ui.button.triangle,Triangle
+ui.setup.title,How do you want to play?
+ui.setup.start,Start
+ui.settings.pause_unfocused,Pause when you switch windows
+ui.settings.high_contrast,High contrast
+ui.settings.scale.about,The size of all text and buttons.
+ui.settings.clock.about,"The day, the time and how much light is left."
+ui.settings.status_tag.about,The tag in the lower left.
+ui.settings.prompts.about,The button beside a thing that you can use.
+ui.settings.glyphs.about,Which gamepad the buttons on screen look like.
+ui.settings.subtitles.about,"Lines on the radio, as text."
+ui.settings.pause_unfocused.about,Opens the pause menu when the game is no longer in front.
+ui.settings.high_contrast.about,"Solid panels, brighter text and clear edges."

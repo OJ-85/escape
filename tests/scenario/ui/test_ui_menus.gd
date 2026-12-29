@@ -95,8 +95,129 @@ func test_new_game_asks_before_replacing_a_run() -> void:
 	await _button(JOY_BUTTON_A)
 	await _button(JOY_BUTTON_DPAD_UP)
 	await _button(JOY_BUTTON_A)
+	assert_eq(_screens[-1], &"run_setup")
+	assert_eq(_gallery.flow.calls.size(), 0, "how to play comes before the start")
+	await _go_to("ui.setup.start")
+	await _button(JOY_BUTTON_A)
+	assert_eq(_screens[-1], &"opening")
+	# The first line is there at once.
+	for _line: int in Content.tuning(&"opening").integer("lines") - 1:
+		await _button(JOY_BUTTON_A)
+		assert_eq(_gallery.flow.calls.size(), 0, "every line is read first")
+	await _button(JOY_BUTTON_A)
 	assert_eq(_gallery.flow.calls, [[&"new_game", &"slot_1"]] as Array[Array])
 	assert_eq(_gallery.saves.saves_of(&"slot_1").size(), 3, "the flow deletes the old run later")
+
+
+func test_one_life_is_asked_for_and_never_remembered() -> void:
+	var mode: RunMode = RunMode.current()
+	mode.next_id = &"one_life"
+	await _open_gallery()
+	_gallery.menu.screen.push(UiRunSetupScreen.create(&"slot_2"))
+	await wait_process_frames(2)
+	assert_eq(mode.next_id, RunMode.STANDARD, "every new game begins with the usual choice")
+	assert_eq(_focused_text(), "progression.mode.standard", "the difficulty comes first")
+	mode.next_id = &"one_life"
+	await _go_to("ui.setup.start")
+	await _button(JOY_BUTTON_A)
+	assert_eq(_focused_text(), "ui.cancel")
+	await _button(JOY_BUTTON_B)
+	assert_eq(_screens.count(&"opening"), 0)
+	await _button(JOY_BUTTON_A)
+	await _button(JOY_BUTTON_DPAD_UP)
+	await _button(JOY_BUTTON_A)
+	assert_eq(_screens[-1], &"opening")
+	await _button(JOY_BUTTON_B)
+	assert_eq(_gallery.flow.calls, [[&"new_game", &"slot_2"]] as Array[Array], "back skips")
+	mode.next_id = RunMode.STANDARD
+
+
+func test_leaving_warns_only_when_the_run_could_not_be_saved() -> void:
+	await _open_gallery()
+	_gallery.menu.screen.push(UiPauseScreen.new())
+	await wait_process_frames(2)
+	_gallery.flow.can_save = false
+	await _go_to("ui.pause.menu")
+	await _button(JOY_BUTTON_A)
+	await _button(JOY_BUTTON_DPAD_UP)
+	await _button(JOY_BUTTON_A)
+	assert_eq(_gallery.flow.calls.size(), 0, "nothing is lost without being told")
+	assert_eq(_focused_text(), "ui.cancel")
+	await _button(JOY_BUTTON_B)
+	_gallery.flow.can_save = true
+	await _button(JOY_BUTTON_A)
+	await _button(JOY_BUTTON_DPAD_UP)
+	await _button(JOY_BUTTON_A)
+	assert_eq(_gallery.flow.calls, [[&"open_menu"]] as Array[Array])
+
+
+func test_settings_stand_in_their_own_order_and_explain_themselves() -> void:
+	await _open_gallery()
+	var defs: Array[SettingDef] = UiSettingsScreen.defs_of(&"audio")
+	assert_eq(defs[0].id, &"setting.audio.master", "the volume of everything comes first")
+	var settings: UiSettingsScreen = UiSettingsScreen.new()
+	_gallery.menu.screen.push(settings)
+	settings.open_category(&"accessibility")
+	await wait_process_frames(2)
+	var texts: Array[String] = []
+	for node: Node in settings.find_children("*", "Label", true, false):
+		if (node as Label).is_visible_in_tree():
+			texts.append((node as Label).text)
+	assert_has(texts, Localization.text(&"ui.settings.high_contrast.about"))
+
+
+func test_high_contrast_changes_the_theme_and_back() -> void:
+	await _open_gallery()
+	var theme: Theme = ThemeDB.get_project_theme()
+	var muted: Color = theme.get_color(&"font_color", &"CaptionLabel")
+	var panel: StyleBox = theme.get_stylebox(&"panel", &"HudPanel")
+	Settings.set_value(UiContrast.SETTING, true)
+	assert_gt(theme.get_color(&"font_color", &"CaptionLabel").v, muted.v + 0.2)
+	assert_eq((theme.get_stylebox(&"panel", &"HudPanel") as StyleBoxFlat).bg_color.a, 1.0)
+	Settings.reset_to_default(UiContrast.SETTING)
+	assert_eq(theme.get_color(&"font_color", &"CaptionLabel"), muted)
+	assert_eq(theme.get_stylebox(&"panel", &"HudPanel"), panel)
+
+
+func test_the_game_pauses_when_the_window_is_left() -> void:
+	await open_sandbox("ui/ui")
+	Settings.set_value(UiPauseMenu.PAUSE_ON_LEAVING, false)
+	get_tree().root.propagate_notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	await wait_process_frames(2)
+	assert_eq(GameFlow.state, GameFlow.State.PLAYING)
+	Settings.reset_to_default(UiPauseMenu.PAUSE_ON_LEAVING)
+	get_tree().root.propagate_notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	await wait_process_frames(2)
+	assert_eq(GameFlow.state, GameFlow.State.PAUSED)
+	assert_eq(_focused_text(), "ui.pause.resume")
+
+
+func test_a_finger_is_not_a_mouse_and_taps_the_words() -> void:
+	UiService.is_touch = true
+	UiService.current().use_gamepad(0)
+	await _open_gallery()
+	_gallery.menu.screen.push(UiSlotsScreen.create(true))
+	await wait_process_frames(2)
+	var back: UiPrompt = null
+	for node: Node in _gallery.menu.screen.top().find_children("*", "UiPrompt", true, false):
+		if (node as UiPrompt).glyph.action == &"ui_cancel":
+			back = node as UiPrompt
+		else:
+			assert_false((node as UiPrompt).visible, "a finger chooses by touching")
+	assert_false(back.glyph.visible, "no button of that name is on the screen")
+	assert_false(FlowBrowserBack.is_needed(get_tree()), "this screen shows its way back")
+	var at: Vector2 = back.get_global_transform_with_canvas() * (back.size / 2.0)
+	for down: bool in [true, false]:
+		var click: InputEventMouseButton = InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = at
+		click.global_position = click.position
+		click.pressed = down
+		get_viewport().push_input(click, true)
+		await wait_process_frames(2)
+	assert_eq(_focused_text(), "ui.menu.continue", "back in the main menu")
+	assert_true(UiService.current().is_gamepad(), "a tap does not bring back the keyboard")
+	UiService.is_touch = false
 
 
 func test_load_and_delete_saves() -> void:

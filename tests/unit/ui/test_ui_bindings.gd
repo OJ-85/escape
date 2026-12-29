@@ -118,5 +118,5 @@ func test_every_setting_can_be_shown() -> void:
 		assert_true(
 			Localization.has_key(StringName("ui.category." + setting.category)), setting.category
 		)
-		for key: StringName in UiSettingRow.option_keys(setting):
+		for key: StringName in UiSettingRow.option_keys(setting, setting.options):
 			assert_true(Localization.has_key(key), key)
