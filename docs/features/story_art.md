@@ -9,7 +9,7 @@ They are 960 by 540 pixels, dark shapes against the light, and quiet in the lowe
 | `bridge_dawn`, `skyline_dark` | the bridge out of Millrace, Brennock at night | the end of Act 1 |
 | `line_gate` | a gate in the Line, open | `main_pause`; meant for the Paper route |
 | `mast_night`, `buses` | the broadcast, the gap in the Line | the Signal route, Cauterize stopped |
-| `mine_mouth` | the end of the No. 6 gallery | meant for the Under route |
+| `mine_mouth` | the end of the No. 6 gallery | the Under route |
 | `river_boat` | a boat between searchlights | meant for the River route |
 | `helicopter` | a medevac helicopter over the forest at dawn | meant for the Air route |
 | `stay` | a lit roof garden in a dark town | meant for the Stay ending |
