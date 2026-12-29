@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://content/locations/_sandbox/corner_shop.tscn" id="2"]
+
+[node name="CornerShopSandbox" instance=ExtResource("1")]
+player_position = Vector2(-32, 140)
+
+[node name="CornerShop" parent="." instance=ExtResource("2")]
+position = Vector2(-384, -256)
