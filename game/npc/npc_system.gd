@@ -177,6 +177,7 @@ func _is_unseen(at: Vector2) -> bool:
 
 ## Whether there is ground under a point. Outside of maps, as in most sandboxes, there is.
 func _is_loaded(at: Vector2, level: Layers.Level) -> bool:
+	var is_on_map: bool = false
 	for node: Node in get_tree().get_nodes_in_group(MapLocation.GROUP):
 		var location: MapLocation = node as MapLocation
 		if not location.bounds().has_point(at):
@@ -185,8 +186,8 @@ func _is_loaded(at: Vector2, level: Layers.Level) -> bool:
 			if chunk.location == location and chunk.is_built and chunk.part.level == level:
 				if location.chunk_bounds(chunk.part.chunk).has_point(at):
 					return true
-		return false
-	return true
+		is_on_map = true
+	return not is_on_map
 
 
 func _on_npc_died(npc_id: StringName) -> void:
