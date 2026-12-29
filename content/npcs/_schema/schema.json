@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "name_key"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "name_key": {
+      "type": "string",
+      "x-text": true
+    },
+    "faction": {
+      "type": "string",
+      "x-ref": "factions"
+    },
+    "rig": {
+      "type": "string",
+      "x-ref": "rigs"
+    },
+    "colour": {
+      "type": "string",
+      "pattern": "^#[0-9a-f]{6}$"
+    },
+    "health": {
+      "type": "number",
+      "minimum": 1
+    },
+    "essential": {
+      "type": "boolean",
+      "description": "Cannot be killed, only brought to one health."
+    },
+    "walk_speed_mps": {
+      "type": "number",
+      "minimum": 0
+    },
+    "barks": {
+      "type": "array",
+      "description": "Said when there is nothing to talk about.",
+      "items": {
+        "type": "string",
+        "x-text": true
+      }
+    },
+    "schedule": {
+      "type": "array",
+      "description": "Where to be from an hour on. Before the first hour, the last one still holds.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from"
+        ],
+        "properties": {
+          "from": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 24
+          },
+          "place": {
+            "type": "string",
+            "description": "A place on the map. Left out: home."
+          },
+          "away": {
+            "type": "boolean",
+            "description": "Not in the world at all."
+          },
+          "when": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "if"
+              ],
+              "properties": {
+                "if": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
