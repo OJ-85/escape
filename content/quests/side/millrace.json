@@ -1,0 +1,181 @@
+[
+  {
+    "id": "quest.side.room_12",
+    "title_key": "side.room_12.title",
+    "summary_key": "side.room_12.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 120},
+      {"do": "give_item", "item": "item.first_aid_kit"},
+      {"do": "give_item", "item": "item.battery", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "follow",
+        "text_key": "side.room_12.follow",
+        "objectives": [
+          {
+            "id": "firehouse",
+            "type": "meet",
+            "text_key": "side.room_12.follow_firehouse",
+            "when": [{"if": "flag", "flag": "side.room_12.firehouse"}]
+          }
+        ]
+      },
+      {
+        "id": "train",
+        "text_key": "side.room_12.train",
+        "objectives": [
+          {
+            "id": "station",
+            "type": "meet",
+            "text_key": "side.room_12.train_station",
+            "when": [{"if": "flag", "flag": "side.room_12.station"}]
+          }
+        ]
+      },
+      {
+        "id": "name",
+        "text_key": "side.room_12.name",
+        "objectives": [
+          {
+            "id": "done",
+            "type": "meet",
+            "text_key": "side.room_12.name_done",
+            "when": [{"if": "flag", "flag": "side.room_12.done"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.cold_box",
+    "title_key": "side.cold_box.title",
+    "summary_key": "side.cold_box.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "force", "amount": 140},
+      {"do": "give_item", "item": "item.suppressant", "count": 2},
+      {"do": "give_item", "item": "item.painkillers", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "round",
+        "text_key": "side.cold_box.round",
+        "objectives": [
+          {
+            "id": "depot",
+            "type": "meet",
+            "text_key": "side.cold_box.round_depot",
+            "when": [{"if": "flag", "flag": "side.cold_box.depot"}]
+          },
+          {
+            "id": "church",
+            "type": "meet",
+            "text_key": "side.cold_box.round_church",
+            "when": [{"if": "flag", "flag": "side.cold_box.church"}]
+          },
+          {
+            "id": "tower",
+            "type": "meet",
+            "text_key": "side.cold_box.round_tower",
+            "when": [{"if": "flag", "flag": "side.cold_box.tower"}]
+          }
+        ]
+      },
+      {
+        "id": "back",
+        "text_key": "side.cold_box.back",
+        "objectives": [
+          {
+            "id": "clinic",
+            "type": "meet",
+            "text_key": "side.cold_box.back_clinic",
+            "when": [{"if": "flag", "flag": "side.cold_box.clinic"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.locker_31",
+    "title_key": "side.locker_31.title",
+    "summary_key": "side.locker_31.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 90},
+      {"do": "give_item", "item": "item.lockpick", "count": 3},
+      {"do": "give_item", "item": "item.electronics", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "locker",
+        "text_key": "side.locker_31.locker",
+        "objectives": [
+          {
+            "id": "open",
+            "type": "meet",
+            "text_key": "side.locker_31.locker_open",
+            "when": [{"if": "flag", "flag": "side.locker_31.open"}]
+          }
+        ]
+      },
+      {
+        "id": "letter",
+        "text_key": "side.locker_31.letter",
+        "objectives": [
+          {
+            "id": "told",
+            "type": "meet",
+            "text_key": "side.locker_31.letter_told",
+            "when": [{"if": "flag", "flag": "side.locker_31.told"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.two_brothers",
+    "title_key": "side.two_brothers.title",
+    "summary_key": "side.two_brothers.summary",
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 8},
+      {"do": "experience", "tree": "wits", "amount": 110}
+    ],
+    "stages": [
+      {
+        "id": "other",
+        "text_key": "side.two_brothers.other",
+        "objectives": [
+          {
+            "id": "lorne",
+            "type": "meet",
+            "text_key": "side.two_brothers.other_lorne",
+            "when": [{"if": "flag", "flag": "side.two_brothers.lorne"}]
+          }
+        ]
+      },
+      {
+        "id": "look",
+        "text_key": "side.two_brothers.look",
+        "objectives": [
+          {
+            "id": "found",
+            "type": "meet",
+            "text_key": "side.two_brothers.look_found",
+            "when": [{"if": "flag", "flag": "side.two_brothers.found"}]
+          }
+        ]
+      },
+      {
+        "id": "tell",
+        "text_key": "side.two_brothers.tell",
+        "objectives": [
+          {
+            "id": "told",
+            "type": "meet",
+            "text_key": "side.two_brothers.tell_told",
+            "when": [{"if": "flag", "flag": "side.two_brothers.told"}]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,150 @@
+// A row of four brownstones on Garnet Street. The roofs are one long run with low walls between them.
+@location location.brennock.brownstones
+@name brennock.place.brownstones
+@size 42 42
+@tags home
+
+@legend
+a tile asset=tile.world.concrete
+b tile asset=tile.world.concrete physics=low
+c prop asset=sprite.world.car_sedan physics=low
+d prop asset=sprite.world.van physics=low
+e prop asset=sprite.world.rubble
+f room size=7x11 daylight=0.3
+g tile asset=tile.world.floor_lino
+h tile asset=tile.world.floor_lino physics=low
+i container kind=shelf loot=loot.common.kitchen
+j prop asset=sprite.world.sink physics=low
+k container kind=fridge loot=loot.common.kitchen
+l prop asset=sprite.world.counter physics=low angle=90
+m prop asset=sprite.world.table_kitchen physics=low
+n prop asset=sprite.world.sink physics=low angle=90
+o light colour=#cfe0ff radius_m=6 flicker=0.4
+p prop asset=sprite.world.sink physics=low angle=270
+q prop asset=sprite.world.chair angle=200
+r prop asset=sprite.world.chair angle=20
+s prop asset=sprite.world.counter physics=low angle=180
+t prop asset=sprite.world.lamp_post physics=low
+u link to=roof kind=pipe
+v room size=7x10 daylight=0.3
+w tile asset=tile.world.floor_wood
+x container kind=locker loot=loot.common.bedroom
+y tile asset=tile.world.floor_wood physics=low
+z prop asset=sprite.world.television physics=low
+A prop asset=sprite.world.wardrobe physics=low
+B prop asset=sprite.world.nightstand physics=low
+C prop asset=sprite.world.lamp_post physics=low angle=180
+D prop asset=sprite.world.sofa physics=low angle=90
+F light colour=#ffd9a0 radius_m=6
+G prop asset=sprite.world.television physics=low angle=270
+H prop asset=sprite.world.nightstand physics=low angle=270
+I spawn enemy=enemy.husk state=dormant
+J prop asset=sprite.world.rug angle=290
+K prop asset=sprite.world.television physics=low angle=90
+L prop asset=sprite.world.bed physics=low angle=90
+M prop asset=sprite.world.papers angle=75
+N prop asset=sprite.world.sofa physics=low angle=270
+O prop asset=sprite.world.wardrobe physics=low angle=270
+P prop asset=sprite.world.rug angle=20
+Q link to=roof kind=stairs
+R prop asset=sprite.world.rubble angle=75
+S prop asset=sprite.world.trash_bag angle=75
+T prop asset=sprite.world.puddle angle=200
+U prop asset=sprite.world.tree_leafy physics=low
+V prop asset=sprite.world.trash_bag angle=290
+W prop asset=sprite.world.oil_stain angle=75
+X roof_port
+Y tile asset=tile.world.floor_grate
+Z prop asset=sprite.world.air_conditioner physics=low
+0 tile asset=tile.world.roof_tar physics=low
+1 prop asset=sprite.world.skylight physics=low
+2 container kind=crate loot=loot.common.night_cache
+3 container kind=crate loot=loot.brennock.roof_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaabbbbbaaaaaaaaaaaaabbbbbbaaaaaaaaaaaa
+aaaaaabbcbbaaaaaaaaaaaaabbbdbbaaaaaaaaaaaa
+aaeaaabbbbbaaaaaaaaaaaaabbbbbbaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa#=##=+####=##=+####=##=+####=##=+###aaa
+aaa#fgggggg##fgggggg##fgggggh##figggjk#aaa
+aaa#ggggggg##ggggggg##ggggggl##ggggggg#aaa
+aaa#igmgggn##ggmgggg##ggmgogh##ggmgggg#aaa
+aaa#gggggoh##ggggggk##pgggggk##ggggggg#aaa
+aaa#ggggggl##ggggggg##ggggggg##ggggggg#aaa
+aaa#ggggggh##pgggggg##ggggggg##ggggggg#aaa
+aaa#ggggggg##ggggggg##ggggggg##ggggggq#aaa
+aaa#ggmgggg##ggmgggg##ggmgrgg##ggmgggg#aaa
+aaa#ggggggg##igggggg##ggggggi##ggggggg#aaa
+aaa#ggggggg##ggggggg##ggggggg##ggggggg#aaa
+aaa#ggggggk##hshgggg##ggggggg##hshgggg#aaa
+atu####+########+########+########+####aaa
+aaa#vwwwwxy##vxzwyAw##vzxwBww##vwBwwww#aCa
+aaa#wwwwwwD##wwwwFww##wwwwwww##wwwwwww#aaa
+aaa#Gwwwwww##HwwwIww##wwwwwww##wwwwIJw#aaa
+aaa#wwwwwww##wwwwwww##wwwwwww##wwwwwwK#aaa
+aaa#Hwwwwww##wwwwwwy##wwwIwwy##xwwwwww#aaa
+aaa#wwwIwwy##wwwwwwD##wwwwwwL##ywwwwww#aaa
+aaa#ywwwwwL##wwwwwww##wwMwwwy##NwwFwwy#aaa
+aaa#OwwPwwy##wwwwwwy##wwwwwwy##wwwwwwL#aaa
+aaa#wwwwwww##wwwwwwL##ywwwwwD##ywwwwwy#aaa
+aaa#wwwwwww##wwwwwwy##Owwwwww##OwwwwwQ#aaa
+aaa#=#+=#####=#+=#####=#+=#####=#+=####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaRaaaSaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaTaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaUaaaaaaaaUaaaaaaaaUaaaaaaaaUaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaVaaaaaaaaaaaa
+aaaaWaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,
+,,,_____________________YY_____________,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._....Z..._........_........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_........_........_,,,
+XYYY..Z...._........_........_........_,,,
+XYYY......._........_........_..010..._,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_........_........_,,,
+,,u........_........_........_........YYYX
+,,,_......._........_........_........YYYX
+,,,_......._........_........_........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_.....Z.._........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._...2...._...3...._........_,,,
+,,,_......._........_........_........_,,,
+,,,_......._........_........_.......Q_,,,
+,,,_____________YY_____________________,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,,,,

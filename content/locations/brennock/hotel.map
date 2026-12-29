@@ -1,0 +1,171 @@
+// Hotel Calder: a lobby, a ballroom and two floors that burnt out. The service stairs lead down to the laundry, a den.
+@location location.brennock.hotel
+@name brennock.place.hotel
+@size 42 42
+@tags landmark den
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.oil_stain angle=20
+c prop asset=sprite.world.trash_bag angle=20
+d prop asset=sprite.world.papers angle=130
+e room size=16x18 daylight=0.3
+f tile asset=tile.world.floor_carpet
+g room size=17x8 daylight=0.3
+h tile asset=tile.world.floor_wood
+i prop asset=sprite.world.nightstand physics=low
+j tile asset=tile.world.floor_wood physics=low
+k prop asset=sprite.world.bed physics=low
+l prop asset=sprite.world.sofa physics=low
+m prop asset=sprite.world.wardrobe physics=low
+n tile asset=tile.world.floor_carpet physics=low
+o prop asset=sprite.world.table physics=low
+p spawn enemy=enemy.husk state=dormant
+q spawn enemy=enemy.sprinter state=dormant
+r prop asset=sprite.world.chair angle=290
+s prop asset=sprite.world.papers
+t prop asset=sprite.world.television physics=low angle=90
+u link to=roof kind=pipe
+v container kind=locker loot=loot.common.bedroom
+w prop asset=sprite.world.chair angle=75
+x prop asset=sprite.world.rug angle=20
+y room size=17x9 daylight=0.3
+z tile asset=tile.world.floor_lino
+A prop asset=sprite.world.armchair physics=low angle=90
+B prop asset=sprite.world.table_kitchen physics=low
+C prop asset=sprite.world.papers angle=20
+D prop asset=sprite.world.papers angle=75
+F prop asset=sprite.world.chair angle=20
+G light colour=#cfe0ff radius_m=6 flicker=0.4
+H tile asset=tile.world.floor_lino physics=low
+I prop asset=sprite.world.lamp_post physics=low
+J prop asset=sprite.world.counter physics=low angle=270
+K container kind=shelf loot=loot.common.kitchen
+L prop asset=sprite.world.vending_machine physics=low angle=180
+M prop asset=sprite.world.sofa physics=low angle=180
+N prop asset=sprite.world.chair angle=200
+O container kind=fridge loot=loot.common.kitchen
+P prop asset=sprite.world.sink physics=low angle=180
+Q prop asset=sprite.world.lamp_post physics=low angle=180
+R room size=12x15 daylight=0.3
+S prop asset=sprite.world.filing_cabinets physics=low
+T container kind=locker loot=loot.common.office
+U container kind=shelf loot=loot.common.office
+V room size=11x15 daylight=0.3
+W room size=9x15 daylight=0.3
+X prop asset=sprite.world.desk physics=low
+Y prop asset=sprite.world.vending_machine physics=low angle=90
+Z prop asset=sprite.world.rug angle=130
+0 prop asset=sprite.world.wardrobe physics=low angle=90
+1 prop asset=sprite.world.vending_machine physics=low angle=270
+2 light colour=#ffd9a0 radius_m=6
+3 prop asset=sprite.world.oil_stain angle=75
+4 prop asset=sprite.world.armchair physics=low angle=270
+5 prop asset=sprite.world.office_chair angle=75
+6 den
+7 prop asset=sprite.world.office_chair angle=290
+8 prop asset=sprite.world.sofa physics=low angle=90
+9 prop asset=sprite.world.leaves angle=130
+! prop asset=sprite.world.filing_cabinets physics=low angle=270
+$ prop asset=sprite.world.bed physics=low angle=90
+& link to=roof kind=stairs
+* container kind=crate loot=loot.common.electronics
+: prop asset=sprite.world.armchair physics=low angle=180
+; prop asset=sprite.world.television physics=low angle=180
+< prop asset=sprite.world.nightstand physics=low angle=90
+> roof_port
+( tile asset=tile.world.floor_grate
+) prop asset=sprite.world.air_conditioner physics=low
+[ tile asset=tile.world.roof_tar physics=low
+] prop asset=sprite.world.skylight physics=low
+{ container kind=crate loot=loot.brennock.roof_cache
+} container kind=crate loot=loot.common.night_cache
+| prop asset=sprite.world.roof_vent physics=low
+
+@level street
+aaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaaa
+daa##=###=###=###=###=###=###=###=#####aaa
+aaa#efffffffffffffff#ghhhijkjhhjlhhhjm#aaa
+aaa=ffffffffffffffff#hhhhhhhhhhhhhhhhh=aaa
+aaa#ffnoffffnoffffff#hhhhhhhhhhhhhhhhh#aaa
+aaa#fffpffffffpfffff#hhhhhqhrhhhhhhhhh#aaa
+aaa#fffffffpffffsfff+hhhhhhhhhhhhhhhht#uaa
+aaa=ffffffffffpfffff#vhhhhhhhhhhhhhhhh=aaa
+aaa#ffnoffffnoffffff#hhhhhhhhhhhhhhhhh#aaa
+aaa#ffffffffffffffff#whhhxhhhhhhhhhhhh#aaa
+aaa+ffffffffffffffff######+############aaa
+aaa=ffffffffffffffff#yzzzzzzzzzzzzzzzz=aaa
+aaa#ffnoffffnofffffA#zzzzzzzzzzzzzzzzz#aaa
+aaa#ffffffffffffffff#zzBzzzzBzzzzBzzzz#aaa
+aaa#fffffffffCffffff#zzzDzzzzzzzzzzzzz#aaa
+aaa=fffCffffffffffff+zzFzpzzzzzzzzzzzz+aaa
+aaa#ffnoffffnoffffff#zzzzzzzzDzzzzzzzz#aaa
+aaa#ffGffffffffffffA#Hzzzzzzzzpzzzzzzz#aaa
+aIa#ffffffffffffffff#Jzzzzzzzzzzzzzzzz#aaa
+aaa=fffffffKffLfnMfN#HzzzzzzKzzzzzOzPz=aQa
+aaa#####+###############+########+#####aaa
+aaa#RnSnfTfUffff#VffffffNfff#Whhhhhhhh#aaa
+aaa#ffffffffffff#fffffffffff#vhhhhhhhj#aaa
+aaa=ffnXffnXffff#ffnoffffffY#Zhshhhhh0=aaa
+aaa#1fffffffffff#fffffffffff#hhhhhhhhh#aaa
+aaa#ffffffffffff#Kfff2ffffff#hhhhhhhhh#aaa
+a3a#ffnXffnXffff#4ffffffffff+hhhhhhhhh#aaa
+aaa=ffffffffffff#ffnofffffff#hhhhhhhhh=aaa
+aaa#ffffff5fffff+fffffffffff#hhhhhhhhh#aaa
+aaa#ffnXffnXffff#ffffffffffn#hhhh6hshh#aaa
+aaa#ff7fffffffff#ffffffffff8#hhhhhhhhh#a9a
+aaa=ffffffffffff#ffnofffffff#hhhhhhhhh=aaa
+aaa#nfnXffnXffff#fffffffffff#hhhhhhhhj#aaa
+aaa#!fffffffffff#ffffFffffff#hhhhhhhh$#aaa
+aaa#nf7fffffffff#fffffffffff#h&hhhhhhj#aaa
+aaa#ff*fffffffff#ff:ffffsfff#hhhh;jMh<#aaa
+aaa##=###=###=###=###=+##=###=###=#####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,>>,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,((,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,((,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,_________((_________________________,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_............................)....._,,,
+,,,_...................................u,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.............................[][.._,,,
+,,,_.........[][......................(((>
+,,,_..................................(((>
+,,,_.{................................_,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_........}........................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_......|..........................._,,,
+>(((.................................._,,,
+>(((.................................._,,,
+,,,_....................|............._,,,
+,,,_.................................._,,,
+,,,_...).............................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.....|............................_,,,
+,,,_..........................&......._,,,
+,,,_.................................._,,,
+,,,_________________((_________________,,,
+,,,,,,,,,,,,,,,,,,,,((,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,((,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,>>,,,,,,,,,,,,,,,,,,,,

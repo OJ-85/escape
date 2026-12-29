@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "id": "clear_out",
+      "script": "res://game/jobs/clear_out_objective.gd",
+      "params": {
+        "fields": {
+          "location": "location",
+          "enemy": "ref:enemies"
+        }
+      }
+    },
+    {
+      "id": "handle",
+      "script": "res://game/jobs/handle_objective.gd",
+      "params": {
+        "fields": {
+          "location": "location",
+          "column": "number",
+          "row": "number",
+          "use_key": "text",
+          "prop": "string"
+        }
+      }
+    }
+  ]
+}

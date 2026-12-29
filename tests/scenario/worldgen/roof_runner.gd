@@ -74,18 +74,25 @@ func _connect(from: Vector2i, to: Vector2i) -> void:
 
 
 ## The next cell, or where a vault or a jump lands. The cell itself when there is no way.
+## A gap may have a low wall on either side, as in tools/mapc/validate.py.
 func _landing(cell: Vector2i, side: Vector2i) -> Vector2i:
 	var gap: int = 0
-	var low: int = 0
-	for step: int in range(1, MAX_GAP + 3):
+	var low_before: int = 0
+	var low_after: int = 0
+	for step: int in range(1, MAX_GAP + 4):
 		var at: Vector2i = cell + side * step
 		match _cells.get(at, Ground.SOLID):
 			Ground.FLOOR:
-				return at if gap <= MAX_GAP and low <= 1 else cell
+				return at if gap <= MAX_GAP and maxi(low_before, low_after) <= 1 else cell
 			Ground.GAP:
+				if low_after > 0:
+					return cell
 				gap += 1
 			Ground.LOW:
-				low += 1
+				if gap > 0:
+					low_after += 1
+				else:
+					low_before += 1
 			_:
 				return cell
 	return cell

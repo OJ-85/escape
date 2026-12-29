@@ -1,0 +1,352 @@
+[
+  {
+    "id": "dialogue.jobs.choir_offer",
+    "npc": "npc.coldwater.wick",
+    "mode": "topic",
+    "topic_key": "jobs.choir.topic",
+    "start": [{"to": "list"}],
+    "nodes": [
+      {
+        "id": "list",
+        "lines": [{"text_key": "jobs.choir.hello"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir_quiet_company_row.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_quiet_company_row"}],
+            "to": "job_choir_quiet_company_row"
+          },
+          {
+            "text_key": "jobs.choir_quiet_orchard_farm.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_quiet_orchard_farm"}],
+            "to": "job_choir_quiet_orchard_farm"
+          },
+          {
+            "text_key": "jobs.choir_hunt_shrieker.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_hunt_shrieker"}],
+            "to": "job_choir_hunt_shrieker"
+          },
+          {
+            "text_key": "jobs.choir_hunt_spitter.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_hunt_spitter"}],
+            "to": "job_choir_hunt_spitter"
+          },
+          {
+            "text_key": "jobs.choir_bring_bandage.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_bring_bandage"}],
+            "to": "job_choir_bring_bandage"
+          },
+          {
+            "text_key": "jobs.choir_bring_water_bottle.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_bring_water_bottle"}],
+            "to": "job_choir_bring_water_bottle"
+          },
+          {
+            "text_key": "jobs.choir_bring_cloth.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_bring_cloth"}],
+            "to": "job_choir_bring_cloth"
+          },
+          {
+            "text_key": "jobs.choir_walk_beekeeper.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_walk_beekeeper"}],
+            "to": "job_choir_walk_beekeeper"
+          },
+          {
+            "text_key": "jobs.choir_walk_fire_tower.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_walk_fire_tower"}],
+            "to": "job_choir_walk_fire_tower"
+          },
+          {
+            "text_key": "jobs.choir_walk_spillway.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_walk_spillway"}],
+            "to": "job_choir_walk_spillway"
+          },
+          {
+            "text_key": "jobs.choir_lamp_old_chapel.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_lamp_old_chapel"}],
+            "to": "job_choir_lamp_old_chapel"
+          },
+          {
+            "text_key": "jobs.choir_lamp_mine.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_lamp_mine"}],
+            "to": "job_choir_lamp_mine"
+          },
+          {
+            "text_key": "jobs.choir_lamp_sawmill.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.choir_lamp_sawmill"}],
+            "to": "job_choir_lamp_sawmill"
+          },
+          {"text_key": "jobs.choir.leave", "to": "end"}
+        ]
+      },
+      {
+        "id": "job_choir_quiet_company_row",
+        "lines": [{"text_key": "jobs.choir_quiet_company_row.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_quiet_company_row"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_quiet_orchard_farm",
+        "lines": [{"text_key": "jobs.choir_quiet_orchard_farm.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_quiet_orchard_farm"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_hunt_shrieker",
+        "lines": [{"text_key": "jobs.choir_hunt_shrieker.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_hunt_shrieker"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_hunt_spitter",
+        "lines": [{"text_key": "jobs.choir_hunt_spitter.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_hunt_spitter"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_bring_bandage",
+        "lines": [{"text_key": "jobs.choir_bring_bandage.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_bring_bandage"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_bring_water_bottle",
+        "lines": [{"text_key": "jobs.choir_bring_water_bottle.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_bring_water_bottle"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_bring_cloth",
+        "lines": [{"text_key": "jobs.choir_bring_cloth.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_bring_cloth"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_walk_beekeeper",
+        "lines": [{"text_key": "jobs.choir_walk_beekeeper.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_walk_beekeeper"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_walk_fire_tower",
+        "lines": [{"text_key": "jobs.choir_walk_fire_tower.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_walk_fire_tower"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_walk_spillway",
+        "lines": [{"text_key": "jobs.choir_walk_spillway.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_walk_spillway"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_lamp_old_chapel",
+        "lines": [{"text_key": "jobs.choir_lamp_old_chapel.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_lamp_old_chapel"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_lamp_mine",
+        "lines": [{"text_key": "jobs.choir_lamp_mine.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_lamp_mine"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_choir_lamp_sawmill",
+        "lines": [{"text_key": "jobs.choir_lamp_sawmill.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.choir.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.choir_lamp_sawmill"}]
+          },
+          {"text_key": "jobs.choir.other", "to": "list"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.jobs.choir_quiet_company_row_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_quiet_company_row", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_quiet_orchard_farm_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_quiet_orchard_farm", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_hunt_shrieker_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_hunt_shrieker", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_hunt_spitter_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_hunt_spitter", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_bring_bandage_done",
+    "npc": "npc.coldwater.wick",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.choir_bring_bandage", "stage": "work"},
+      {"if": "item", "item": "item.bandage", "count": 4}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_bring_water_bottle_done",
+    "npc": "npc.coldwater.wick",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.choir_bring_water_bottle", "stage": "work"},
+      {"if": "item", "item": "item.water_bottle", "count": 3}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_bring_cloth_done",
+    "npc": "npc.coldwater.wick",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.choir_bring_cloth", "stage": "work"},
+      {"if": "item", "item": "item.cloth", "count": 5}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_walk_beekeeper_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_walk_beekeeper", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_walk_fire_tower_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_walk_fire_tower", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_walk_spillway_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_walk_spillway", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_lamp_old_chapel_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_lamp_old_chapel", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_lamp_mine_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_lamp_mine", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.choir_lamp_sawmill_done",
+    "npc": "npc.coldwater.wick",
+    "when": [{"if": "stage", "quest": "quest.jobs.choir_lamp_sawmill", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.choir.thanks"}], "next": [{"to": "end"}]}]
+  }
+]

@@ -1,0 +1,327 @@
+[
+  {
+    "id": "dialogue.jobs.holdouts_offer",
+    "npc": "npc.millrace.pruitt",
+    "mode": "topic",
+    "topic_key": "jobs.holdouts.topic",
+    "start": [{"to": "list"}],
+    "nodes": [
+      {
+        "id": "list",
+        "lines": [{"text_key": "jobs.holdouts.hello"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts_clear_school.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_clear_school"}],
+            "to": "job_holdouts_clear_school"
+          },
+          {
+            "text_key": "jobs.holdouts_clear_strip_mall.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_clear_strip_mall"}],
+            "to": "job_holdouts_clear_strip_mall"
+          },
+          {
+            "text_key": "jobs.holdouts_clear_church.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_clear_church"}],
+            "to": "job_holdouts_clear_church"
+          },
+          {
+            "text_key": "jobs.holdouts_hunt_shrieker.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_hunt_shrieker"}],
+            "to": "job_holdouts_hunt_shrieker"
+          },
+          {
+            "text_key": "jobs.holdouts_hunt_sprinter.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_hunt_sprinter"}],
+            "to": "job_holdouts_hunt_sprinter"
+          },
+          {
+            "text_key": "jobs.holdouts_bring_wood.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_bring_wood"}],
+            "to": "job_holdouts_bring_wood"
+          },
+          {
+            "text_key": "jobs.holdouts_bring_canned_food.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_bring_canned_food"}],
+            "to": "job_holdouts_bring_canned_food"
+          },
+          {
+            "text_key": "jobs.holdouts_bring_cloth.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_bring_cloth"}],
+            "to": "job_holdouts_bring_cloth"
+          },
+          {
+            "text_key": "jobs.holdouts_scout_water_tower.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_scout_water_tower"}],
+            "to": "job_holdouts_scout_water_tower"
+          },
+          {
+            "text_key": "jobs.holdouts_scout_river_bridge.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_scout_river_bridge"}],
+            "to": "job_holdouts_scout_river_bridge"
+          },
+          {
+            "text_key": "jobs.holdouts_parcel_station.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_parcel_station"}],
+            "to": "job_holdouts_parcel_station"
+          },
+          {
+            "text_key": "jobs.holdouts_parcel_firehouse.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.holdouts_parcel_firehouse"}],
+            "to": "job_holdouts_parcel_firehouse"
+          },
+          {"text_key": "jobs.holdouts.leave", "to": "end"}
+        ]
+      },
+      {
+        "id": "job_holdouts_clear_school",
+        "lines": [{"text_key": "jobs.holdouts_clear_school.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_clear_school"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_clear_strip_mall",
+        "lines": [{"text_key": "jobs.holdouts_clear_strip_mall.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_clear_strip_mall"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_clear_church",
+        "lines": [{"text_key": "jobs.holdouts_clear_church.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_clear_church"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_hunt_shrieker",
+        "lines": [{"text_key": "jobs.holdouts_hunt_shrieker.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_hunt_shrieker"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_hunt_sprinter",
+        "lines": [{"text_key": "jobs.holdouts_hunt_sprinter.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_hunt_sprinter"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_bring_wood",
+        "lines": [{"text_key": "jobs.holdouts_bring_wood.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_bring_wood"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_bring_canned_food",
+        "lines": [{"text_key": "jobs.holdouts_bring_canned_food.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_bring_canned_food"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_bring_cloth",
+        "lines": [{"text_key": "jobs.holdouts_bring_cloth.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_bring_cloth"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_scout_water_tower",
+        "lines": [{"text_key": "jobs.holdouts_scout_water_tower.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_scout_water_tower"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_scout_river_bridge",
+        "lines": [{"text_key": "jobs.holdouts_scout_river_bridge.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_scout_river_bridge"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_parcel_station",
+        "lines": [{"text_key": "jobs.holdouts_parcel_station.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_parcel_station"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_holdouts_parcel_firehouse",
+        "lines": [{"text_key": "jobs.holdouts_parcel_firehouse.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.holdouts.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.holdouts_parcel_firehouse"}]
+          },
+          {"text_key": "jobs.holdouts.other", "to": "list"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_clear_school_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_clear_school", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_clear_strip_mall_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_clear_strip_mall", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_clear_church_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_clear_church", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_hunt_shrieker_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_hunt_shrieker", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_hunt_sprinter_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_hunt_sprinter", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_bring_wood_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.holdouts_bring_wood", "stage": "work"},
+      {"if": "item", "item": "item.wood", "count": 6}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_bring_canned_food_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.holdouts_bring_canned_food", "stage": "work"},
+      {"if": "item", "item": "item.canned_food", "count": 3}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_bring_cloth_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.holdouts_bring_cloth", "stage": "work"},
+      {"if": "item", "item": "item.cloth", "count": 4}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_scout_water_tower_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_scout_water_tower", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_scout_river_bridge_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_scout_river_bridge", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_parcel_station_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_parcel_station", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.holdouts_parcel_firehouse_done",
+    "npc": "npc.millrace.pruitt",
+    "when": [{"if": "stage", "quest": "quest.jobs.holdouts_parcel_firehouse", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.holdouts.thanks"}], "next": [{"to": "end"}]}]
+  }
+]

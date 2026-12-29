@@ -1,0 +1,156 @@
+// Where the Mill Race bridge comes down in Brennock. A toll house with the first way up to the roofs:
+// a ladder outside, so that nobody has to fight their way in.
+@location location.brennock.bridgehead
+@name brennock.place.bridgehead
+@size 42 42
+@tags landmark crossing
+
+@legend
+a tile asset=tile.brennock.water physics=gap
+b tile asset=tile.world.concrete physics=low
+c tile asset=tile.world.concrete
+d room size=9x10 daylight=0.3
+e tile asset=tile.world.floor_carpet
+f container kind=shelf loot=loot.common.office
+g tile asset=tile.world.floor_carpet physics=low
+h prop asset=sprite.world.filing_cabinets physics=low
+i room size=8x10 daylight=0.3
+j tile asset=tile.world.floor_school
+k container kind=locker loot=loot.common.office
+l tile asset=tile.world.floor_school physics=low
+m prop asset=sprite.world.desk physics=low
+n light colour=#cfe0ff radius_m=6 flicker=0.4
+o prop asset=sprite.world.filing_cabinets physics=low angle=270
+p link to=roof kind=ladder
+q prop asset=sprite.world.papers angle=75
+r prop asset=sprite.world.office_chair angle=130
+s container kind=locker loot=loot.common.police
+t prop asset=sprite.world.papers angle=20
+u prop asset=sprite.world.bookcase physics=low angle=180
+v prop asset=sprite.world.locker_row physics=low angle=180
+w prop asset=sprite.world.papers
+x tile asset=tile.world.asphalt
+y tile asset=tile.world.asphalt physics=low
+z prop asset=sprite.world.barrier physics=low angle=90
+A prop asset=sprite.world.car_burnt physics=low
+B crossing id=crossing.millrace_brennock
+C start
+D spawn enemy=enemy.husk state=idle
+F prop asset=sprite.world.sandbags physics=low angle=90
+G prop asset=sprite.world.van physics=low
+H room size=11x10 daylight=0.3
+I prop asset=sprite.world.pallet_boxes physics=low
+J prop asset=sprite.world.pallet physics=low
+K container kind=crate loot=loot.common.hardware
+L room size=6x10 daylight=0.3
+M prop asset=sprite.world.sofa physics=low
+N prop asset=sprite.world.rubble angle=75
+O prop asset=sprite.world.armchair physics=low angle=90
+P prop asset=sprite.world.table physics=low
+Q light colour=#ffd9a0 radius_m=6
+R container kind=shelf loot=loot.common.workshop
+S prop asset=sprite.world.chair
+T prop asset=sprite.world.rubble angle=200
+U prop asset=sprite.world.vending_machine physics=low angle=270
+V prop asset=sprite.world.pallet_boxes physics=low angle=90
+W container kind=shelf loot=loot.common.kitchen
+X prop asset=sprite.world.puddle angle=20
+Y roof_port
+Z tile asset=tile.world.floor_grate
+0 prop asset=sprite.world.air_conditioner physics=low
+1 container kind=crate loot=loot.brennock.roof_cache
+2 anchor line=back
+3 link to=roof kind=zipline line=gate
+4 link to=roof kind=zipline line=back
+5 anchor line=gate
+6 prop asset=sprite.world.roof_vent physics=low
+7 tile asset=tile.world.roof_tar physics=low
+8 prop asset=sprite.world.skylight physics=low
+
+@level street
+aaaaaaaaaaaabcccccccEccccccccccccccccccccc
+aaaaaaaaaaaabccccccccccccccccccccccccccccE
+aaaaaaaaaaaabcccc##=###=###=###=#####ccccc
+aaaaaaaaaaaabcccc#defghgeee#ijjjjjjj#ccccc
+aaaaaaaaaaaabcccc=keeeeeeee#ljjjjjjj=ccccc
+aaaaaaaaaaaabcccc#eegmeenee#ojlmjjjj#ccccc
+aaaaaaaaaaaabcccc#eeeeeeeee#ljjjjjjj#ccccc
+aaaaaaaaaaaabcccp#eeeeeeeee#jjjjjjjq#ccccc
+aaaaaaaaaaaabcccc=eeeeeeeee+jjjjjjjj=ccccc
+aaaaaaaaaaaabcccc#regmeeeee#sjlmjjjj#ccccc
+aaaaaaaaaaaabcccc#eeeeeeeee#jjjjjjjj#ccccc
+aaaaaaaaaaaabcccc#eeeeeeeee#jjjjjjjj#ccccc
+aaaaaaaaaaaabcccc#eeeetegug#lvljjfjj#ccccc
+aaaaaaaaaaaabcccc##=##+=###=###=+####ccccc
+bbbbbbbbbbbbbcccccccccccccccccccccccccwccc
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxxxxxyxxxxxxxxxxxxxxyyyyyxxxxxxxxxxxxx
+xxxxxxxxxzxxxxxxxxxxxxxxyyAyyxxxxxxxxxxxxx
+xxxxxxxxxyxxxxxxxxxxxxxxyyyyyxxxxxxxxxxxxx
+xxBxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+xxxxxCxxxxxxxxyxxxxxxxxxxxDxxxxxxxxxxxxxxE
+xxxxxxxxxxxxxxFxxxxxxxxxxxxxxxyyyyyyxxxxxx
+xxxxxxxxxyxxxxyxxxxxxxxxxxxxDxyyyGyyxxxxxx
+xxxxxxxxxzxxxxxxxxxxxxDxxxxxxxyyyyyyxxxxxx
+xxxxxxxxxyxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+bbbbbbbbbbbbbccccccccccccccccccccccccccccc
+aaaaaaaaaaaabccccccccccccccccccccccccccccc
+aaaaaaaaaaaabcccc##=##+=###=###=#+###ccccc
+aaaaaaaaaaaabcccc#HIccccccJcK#LgMeee#ccNcc
+aaaaaaaaaaaabcccc=ccNcccccccc#eeeeeO=ccccc
+aaaaaaaaaaaabcccc#ccIccccIccc#eegPee#ccccc
+aaaaaaaaaaaabcccc#ccccccccccc#eeeQee#ccccc
+aaaaaaaaaaaabcccc#ccccccccccR#eeeSeO#ccccc
+aaaaaaaaaaaabcccc=ccccccccTcc+eeeeee=ccccc
+aaaaaaaaaaaabcccc#ccIccccIccc#eegPee#ccccc
+aaaaaaaaaaaabcccc#ccccccccccc#Ueeeee#ccccc
+aaaaaaaaaaaabcccc#ccccccccccc#eeeeee#ccccc
+aaaaaaaaaaaabcccc#ccccccccccV#eeWeee#ccccc
+aaaaaaaaaaaabcccc##=###=###=###=#####ccccc
+aaaaaaaaaaaabccccccccXcccccccccccccccccccc
+aaaaaaaaaaaabccccccccccccccccccccccccccccc
+aaaaaaaaaaaabcccccccEccccccccccccccccccccc
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,ZZ,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,___ZZ_______________,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_.......0....0...1.ZZZZZY
+,,,,,,,,,,,,,,,,p...................ZZZZZY
+,,,,,,,,,,,,,,,,,_...0.............._,,,,,
+,,,,,,,,,,,,,,,,,_........0........._,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_..2.............3._,,,,,
+,,,,,,,,,,,,,,,,,____________________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,____________________,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_..4.............5._,,,,,
+,,,,,,,,,,,,,,,,,_.......0.........._,,,,,
+,,,,,,,,,,,,,,,,,_...............6.._,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_.........787......_,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_.................._,,,,,
+,,,,,,,,,,,,,,,,,_______ZZ___________,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,ZZ,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,ZZ,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,,,,,,,

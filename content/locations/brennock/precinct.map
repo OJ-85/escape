@@ -1,0 +1,161 @@
+// Third Precinct. The armoury is locked, and the last shift never left. The yard wall is easy to get over from above.
+@location location.brennock.precinct
+@name brennock.place.precinct
+@size 42 42
+@tags police
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.leaves
+c prop asset=sprite.world.drain angle=75
+d prop asset=sprite.world.puddle
+e room size=11x9 daylight=0.3
+f tile asset=tile.world.floor_school
+g container kind=shelf loot=loot.common.office
+h room size=12x20 daylight=0.3
+i tile asset=tile.world.floor_school physics=low
+j prop asset=sprite.world.filing_cabinets physics=low
+k room size=9x8 daylight=0.3
+l container kind=locker loot=loot.brennock.armoury
+m prop asset=sprite.world.desk physics=low
+n prop asset=sprite.world.filing_cabinets physics=low angle=90
+o link to=roof kind=pipe
+p prop asset=sprite.world.papers
+q container kind=locker loot=loot.common.police
+r prop asset=sprite.world.puddle angle=200
+s spawn enemy=enemy.husk state=dormant
+t prop asset=sprite.world.papers angle=130
+u light colour=#cfe0ff radius_m=6 flicker=0.4
+v prop asset=sprite.world.locker_row physics=low angle=270
+w prop asset=sprite.world.papers angle=290
+x prop asset=sprite.world.papers angle=75
+y prop asset=sprite.world.locker_row physics=low angle=180
+z prop asset=sprite.world.papers angle=200
+A door lock=simple
+B room size=9x11 daylight=0.3
+C tile asset=tile.world.floor_carpet
+D tile asset=tile.world.floor_carpet physics=low
+F room size=11x10 daylight=0.3
+G prop asset=sprite.world.office_chair angle=75
+H prop asset=sprite.world.lamp_post physics=low
+I prop asset=sprite.world.bookcase physics=low angle=270
+J spawn enemy=enemy.sprinter state=dormant
+K prop asset=sprite.world.lamp_post physics=low angle=180
+L link to=roof kind=stairs
+M prop asset=sprite.world.filing_cabinets physics=low angle=180
+N prop asset=sprite.world.papers angle=20
+O container kind=locker loot=loot.common.office
+P tile asset=tile.world.asphalt
+Q car_alarm
+R spawn enemy=enemy.husk state=idle
+S tile asset=tile.world.asphalt physics=low
+T prop asset=sprite.world.car_sedan physics=low
+U prop asset=sprite.world.car_burnt physics=low
+V prop asset=sprite.world.van physics=low
+W room size=12x4 daylight=0.3
+X container kind=crate loot=loot.common.garage
+Y container kind=shelf loot=loot.common.workshop
+Z prop asset=sprite.world.rubble angle=20
+0 workbench
+1 prop asset=sprite.world.barrel physics=low angle=180
+2 prop asset=sprite.world.barrel_blue physics=low angle=180
+3 prop asset=sprite.world.tyre angle=290
+4 prop asset=sprite.world.trash_bag angle=75
+5 roof_port
+6 tile asset=tile.world.floor_grate
+7 tile asset=tile.world.roof_tar physics=low
+8 prop asset=sprite.world.skylight physics=low
+9 prop asset=sprite.world.air_conditioner physics=low
+! link to=roof kind=zipline line=yard
+$ anchor line=back
+& container kind=crate loot=loot.common.night_cache
+* anchor line=yard
+: link to=roof kind=zipline line=back
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabEa
+Eaaaaaaaaaaacaaaaaaadaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa##=####=####=####=####=####=####=###aaa
+aaa#effgfffffff#hfffijifffff#kfgfijifl#aaa
+aaa=ffffffffffi#ffffffffffff#fffffffff=aaa
+aaa#ffimfffimfn#ffimfffimfff#ffimfffff#aaa
+aaa#ffffffffffi#ffffffffffff#fffffffff#aaa
+aao#fffffffffff+fffpffffffff#qffffffff#aar
+aaa#ifstfffffff#ffffusffffff#fffffffff#aaa
+aaa=vfimfffimff#qfimfffimfpf#fffffffwf=aaa
+aaa#ifffffffxff#ffffsfsfffff#fffqffiyi#aaa
+aaa#ffffffffqff#fffffffffffz#####A#####aaa
+aaa######+######ffffffffffff#BCCCCDjDC#aaa
+aaa#Ffffffffffq#ffimfffimfff+CCCCCCCCC#aaa
+aaa=fuffffffffg#fffffffffffg#CCDmCCCGC=aaa
+aaa#ffimfffimff#ffffffffffff#CCCCzCCCC#aaa
+aaa#ffffxffffxf#ffffffffffff#CCCCCCCCC#aaa
+aaa+fffffffffff+ffimfffimfff#CCCCCCCCC#aaa
+aaa#fffffffffff#fffffsffffff#DCDmCCCCC#aaa
+aHa=ffimfffimff#ffffffffffff#ICCCCCCCC=aaa
+aaa#fffffJfffff#ffffffffffff#DCCCCCCCC#aKa
+aaa#fffffffffff#ffffffffffff#CCCCCCCLC#aaa
+aaa#fiyiffffiMi#fffffNfiyifw#OCCCCCgCC#aaa
+aaa##=####=####=####+####=####=####=###aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaPPPPPPPPPPPPPPPPQPPPPPPPPPPPPPPPPPaaaa
+aaaaPPPPPPPPPPPPPPPPPPPPPPPPPRPPPPPPPPaaaa
+aaaaPPSSSSSPPPSSSSSPPPPSSSSSSPPPPPPPPPaaaa
+aaaaPPSSTSSPPPSSUSSPPPPSSSVSSPPPPPPPPPaaaa
+aaaaPPSSSSSPPPSSSSSPPPPSSSSSSPPPSSSSSPaaaa
+aaaaPPPPPPPPPPPPPPPPPPPPPPPPPPPPSSTSSPaaaa
+aaaaPPPPPPPPRP##=###+###=###PPPPSSSSSPaaaa
+aaaaPPPPPPPPPP#WXaaaaaaYaaa#PPPPPPPPPPaaaa
+aaaaPPPPPPPPPP=aaaaaaaaaaaa=PPPPPPPPPPaaaa
+aZaaPPPPPPPPPP#0aaaaaaaaaaa#PPPPPPPPPPaaaa
+aaaaPPPPPPPPPP#aaaaaa1aa2a3#PPPPPPPPPPaaaa
+aaaaaaaaaaaaaa##=###=###=###aaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa4aaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,55,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,66,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,66,,,,,,,,,,,,,,,,,,,,,,,,
+,,,_____________66_____________________,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.......................787........_,,,
+,,o..................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+5666.................................._,,,
+5666...9.............................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.....787..........................6665
+,,,_..................................6665
+,,,_.................................._,,,
+,,,_...787........9..................._,,,
+,,,_................!..$.........&..L._,,,
+,,,_.................................._,,,
+,,,____________________________________,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,______________,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,_............_,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,_.....*..:..._,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,_............_,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,_............_,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,______66______,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,66,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,66,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,55,,,,,,,,,,,,,,,,,,,,

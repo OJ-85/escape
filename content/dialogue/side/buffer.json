@@ -1,0 +1,276 @@
+[
+  {
+    "id": "dialogue.side.dead_letters_sack",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.dead_letters_sack.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.dead_letters_sack.a_c1",
+            "to": "end",
+            "effects": [
+              {"do": "start_quest", "quest": "quest.side.dead_letters"},
+              {"do": "side_reveal", "location": "location.buffer.last_house"},
+              {"do": "side_reveal", "location": "location.buffer.trench_line"},
+              {"do": "side_reveal", "location": "location.buffer.relay_station"}
+            ]
+          },
+          {"text_key": "side.dead_letters_sack.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.dead_letters_to_house",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.dead_letters_to_house.a_1", "narration": true}, {"text_key": "side.dead_letters_to_house.a_2", "narration": true}],
+        "choices": [
+          {"text_key": "side.dead_letters_to_house.a_c1", "to": "end", "effects": [{"do": "set_flag", "flag": "side.dead_letters.house"}]},
+          {
+            "text_key": "side.dead_letters_to_house.a_c2",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.dead_letters.house"}, {"do": "experience", "tree": "wits", "amount": 20}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.dead_letters_to_trench",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.dead_letters_to_trench.a_1", "narration": true}, {"text_key": "side.dead_letters_to_trench.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.dead_letters_to_trench.a_c1",
+            "to": "b",
+            "effects": [{"do": "set_flag", "flag": "side.dead_letters.trench"}, {"do": "experience", "tree": "force", "amount": 30}]
+          },
+          {"text_key": "side.dead_letters_to_trench.a_c2", "to": "end", "effects": [{"do": "set_flag", "flag": "side.dead_letters.trench"}]}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.dead_letters_to_trench.b_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.dead_letters_to_relay",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.dead_letters_to_relay.a_1", "narration": true}, {"text_key": "side.dead_letters_to_relay.a_2", "narration": true}],
+        "choices": [
+          {"text_key": "side.dead_letters_to_relay.a_c1", "to": "b", "effects": [{"do": "set_flag", "flag": "side.dead_letters.relay"}]},
+          {
+            "text_key": "side.dead_letters_to_relay.a_c2",
+            "to": "c",
+            "effects": [{"do": "set_flag", "flag": "side.dead_letters.relay"}, {"do": "experience", "tree": "wits", "amount": 20}]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.dead_letters_to_relay.b_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.dead_letters_to_relay.c_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.pen_six_list",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.pen_six_list.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.pen_six_list.a_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.pen_six"}, {"do": "side_reveal", "location": "location.buffer.field_hospital"}]
+          },
+          {"text_key": "side.pen_six_list.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.pen_six_record",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.pen_six_record.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.pen_six_record.a_c1",
+            "to": "end",
+            "effects": [
+              {"do": "set_flag", "flag": "side.pen_six.record"},
+              {"do": "side_reveal", "location": "location.buffer.burn_pit"},
+              {"do": "experience", "tree": "wits", "amount": 30}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.pen_six_pit",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.pen_six_pit.a_1", "narration": true}, {"text_key": "side.pen_six_pit.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.pen_six_pit.a_c1",
+            "to": "end",
+            "effects": [
+              {"do": "set_flag", "flag": "side.pen_six.pit"},
+              {"do": "side_reveal", "location": "location.buffer.river_boom"},
+              {"do": "experience", "tree": "force", "amount": 30}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.pen_six_page",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.pen_six_page.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.pen_six_page.a_c1",
+            "to": "b",
+            "effects": [{"do": "set_flag", "flag": "side.pen_six.filed"}, {"do": "experience", "tree": "force", "amount": 60}]
+          },
+          {
+            "text_key": "side.pen_six_page.a_c2",
+            "to": "c",
+            "effects": [{"do": "set_flag", "flag": "side.pen_six.filed"}, {"do": "reputation", "faction": "faction.ferrymen", "amount": 6}]
+          },
+          {
+            "text_key": "side.pen_six_page.a_c3",
+            "to": "d",
+            "effects": [
+              {"do": "set_flag", "flag": "side.pen_six.filed"},
+              {"do": "reputation", "faction": "faction.fca", "amount": 8},
+              {"do": "give_item", "item": "item.rifle_rounds", "count": 12}
+            ]
+          }
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.pen_six_page.b_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "c", "lines": [{"text_key": "side.pen_six_page.c_1", "narration": true}], "next": [{"to": "end"}]},
+      {"id": "d", "lines": [{"text_key": "side.pen_six_page.d_1", "narration": true}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.side.white_string_peg",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.white_string_peg.a_1", "narration": true}, {"text_key": "side.white_string_peg.a_2", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.white_string_peg.a_c1",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.side.white_string"}, {"do": "side_reveal", "location": "location.buffer.mine_belt"}]
+          },
+          {"text_key": "side.white_string_peg.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.white_string_belt",
+    "npc": "npc.side.nobody",
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.white_string_belt.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "side.white_string_belt.a_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.white_string.belt"}, {"do": "side_reveal", "location": "location.buffer.razed_street"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.white_string_meet",
+    "npc": "npc.side.walker",
+    "when": [{"if": "stage", "quest": "quest.side.white_string", "stage": "reel"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.white_string_meet.a_1"}],
+        "choices": [{"text_key": "side.white_string_meet.a_c1", "to": "b"}, {"text_key": "side.white_string_meet.a_c2", "to": "c"}]
+      },
+      {
+        "id": "b",
+        "lines": [{"text_key": "side.white_string_meet.b_1"}],
+        "choices": [{"text_key": "side.white_string_meet.b_c1", "to": "end", "effects": [{"do": "set_flag", "flag": "side.white_string.met"}]}]
+      },
+      {
+        "id": "c",
+        "lines": [{"text_key": "side.white_string_meet.c_1"}],
+        "choices": [
+          {
+            "text_key": "side.white_string_meet.c_c1",
+            "to": "end",
+            "effects": [{"do": "set_flag", "flag": "side.white_string.met"}, {"do": "experience", "tree": "wits", "amount": 20}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.side.white_string_cloth",
+    "npc": "npc.side.walker",
+    "when": [{"if": "stage", "quest": "quest.side.white_string", "stage": "cloth"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "side.white_string_cloth.a_1"}],
+        "choices": [
+          {
+            "text_key": "side.white_string_cloth.a_c1",
+            "to": "b",
+            "when": [{"if": "item", "item": "item.cloth", "count": 3}],
+            "effects": [
+              {"do": "take_item", "item": "item.cloth", "count": 3},
+              {"do": "set_flag", "flag": "side.white_string.done"},
+              {"do": "side_reveal", "location": "location.buffer.river_boom"}
+            ]
+          },
+          {"text_key": "side.white_string_cloth.a_c2", "to": "end"}
+        ]
+      },
+      {"id": "b", "lines": [{"text_key": "side.white_string_cloth.b_1"}], "next": [{"to": "end"}]}
+    ]
+  }
+]

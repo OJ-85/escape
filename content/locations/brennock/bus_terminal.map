@@ -1,0 +1,190 @@
+// The Brennock bus terminal, home of the Holdouts: a hall with lights, a clinic, a kitchen and beds.
+// No infected inside. Stairs in the hall lead up to the rooftop ways.
+@location location.brennock.bus_terminal
+@name brennock.place.bus_terminal
+@size 93 42
+@tags landmark settlement
+
+@legend
+a tile asset=tile.world.concrete
+b room size=14x9 daylight=0.5
+c tile asset=tile.world.floor_clinic
+d prop asset=sprite.world.sink physics=low
+e room size=31x20 daylight=0.55
+f tile asset=tile.world.floor_school
+g room size=15x9 daylight=0.5
+h tile asset=tile.world.floor_lino
+i container kind=fridge loot=loot.common.kitchen
+j room size=17x14 daylight=0.4
+k prop asset=sprite.world.pallet_boxes physics=low
+l container kind=shelf loot=loot.common.workshop
+m escape_board
+n prop asset=sprite.world.ticket_machine physics=low
+o tile asset=tile.world.floor_school physics=low
+p prop asset=sprite.world.counter physics=low
+q marker id=brennock.terminal.radio radio=npc.act1.wren
+r tile asset=tile.world.floor_clinic physics=low
+s prop asset=sprite.world.hospital_bed physics=low
+t prop asset=sprite.world.papers
+u prop asset=sprite.world.sink physics=low angle=270
+v prop asset=sprite.world.table_kitchen physics=low
+w light colour=#ffd9a0 radius_m=6
+x prop asset=sprite.world.rubble angle=200
+y spawn npc=npc.brennock.novak
+z prop asset=sprite.world.papers angle=290
+A prop asset=sprite.world.papers angle=200
+B prop asset=sprite.world.rubble angle=75
+C spawn npc=npc.main.osei
+D prop asset=sprite.world.chair angle=200
+F prop asset=sprite.world.body_bag angle=200
+G container kind=shelf loot=loot.common.kitchen
+H spawn npc=npc.brennock.raman
+I stove
+J prop asset=sprite.world.medical_cart physics=low angle=180
+K container kind=locker loot=loot.common.pharmacy
+L spawn npc=npc.main.sayre
+M tile asset=tile.world.floor_lino physics=low
+N prop asset=sprite.world.counter physics=low angle=180
+O container kind=crate loot=loot.common.hardware
+P room size=14x10 daylight=0.4
+Q prop asset=sprite.world.barrel physics=low
+R workbench tier=2
+S room size=15x10 daylight=0.35
+T prop asset=sprite.world.papers angle=75
+U prop asset=sprite.world.bed physics=low
+V prop asset=sprite.world.rubble angle=290
+W prop asset=sprite.world.bench_metal physics=low
+X prop asset=sprite.world.pallet physics=low angle=270
+Y prop asset=sprite.world.barrel_blue physics=low angle=270
+Z prop asset=sprite.world.pallet_boxes physics=low angle=180
+0 prop asset=sprite.world.oil_stain angle=75
+1 light colour=#ffd9a0 radius_m=5
+2 rest
+3 prop asset=sprite.world.tyre angle=290
+4 room size=17x17 daylight=0.4
+5 tile asset=tile.world.floor_carpet
+6 spawn npc=npc.brennock.pike
+7 prop asset=sprite.world.phone_booth physics=low
+8 marker id=brennock.terminal.hall
+9 link to=roof kind=stairs
+! tile asset=tile.world.floor_carpet physics=low
+$ prop asset=sprite.world.table physics=low
+& workbench
+* container kind=crate loot=loot.common.garage
+: prop asset=sprite.world.leaves angle=130
+; prop asset=sprite.world.chair
+< tile asset=tile.world.asphalt
+> prop asset=sprite.world.chair angle=130
+( tile asset=tile.world.asphalt physics=low
+) prop asset=sprite.world.bench physics=low
+[ prop asset=sprite.world.leaves angle=290
+] prop asset=sprite.world.chair angle=290
+{ prop asset=sprite.world.papers angle=130
+} light colour=#ffb366 radius_m=8
+| prop asset=sprite.world.sofa physics=low angle=90
+? prop asset=sprite.brennock.bus physics=low
+/ prop asset=sprite.world.armchair physics=low angle=180
+^ prop asset=sprite.world.vending_machine physics=low angle=180
+" prop asset=sprite.world.sandbags physics=low
+' prop asset=sprite.world.puddle angle=20
+` prop asset=sprite.world.trash_bag
+- roof_port
+Α tile asset=tile.world.floor_grate
+Β prop asset=sprite.world.air_conditioner physics=low
+Γ prop asset=sprite.world.roof_vent physics=low
+Δ spawn npc=npc.main.tran
+Ε anchor line=home
+Ζ link to=roof kind=zipline line=home
+Η tile asset=tile.world.roof_tar physics=low
+Θ prop asset=sprite.world.skylight physics=low
+Ι spawn npc=npc.brennock.alvarado
+Κ link to=roof kind=zipline line=yard
+Λ anchor line=yard
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa####=####=####=####=####=####=#+##=####=####=####=####=####=####aaaa##=###=###=###=####aaa
+aaa#bcccdccccccccc#effffffffffffffffffffffffffffff#ghhhhhhhhhhhhih#aaaa#jaaaakaaaaaaalaaa#aaa
+aaa#cccccccccccccc#fmfffnfnfffffffffffffopoopofqff#hhhhhhhhhhhhhhh#aaaa=aaaaaaaaaaaaaaaaa=aaa
+aaa#ccrsrccrsrcctc#fffffffffffffffffffffffffffffff#uhvhhhhvhhhhvhh#aaaa#aakaaaakaaawkaxaa#aaa
+aaa=cccccccccccccc#fffffffffffffffffffffffyfffffff#hhhhhzhhhhhhhwh=aaaa#aAaaaaBaaaaaxaaaa#aaa
+aaa+cccccccccwcccc+ffffffffffffffCffffffffffffffff+hhhhhDhhhhhhhhh#aaaa#aaaaaaaaaaaaaaaaa#aaa
+aaa#ccrsrccrsrFccc#fffffffffffffffffffffffffffffff#zhhhhhhhhhhhhhh#aaaa=aaaaaaaaaaaaaaaaa=aaa
+aaa#cccccccccccccc#fffffffffffffffffffffffffffffff#hhhhhhhhhhhhhhG#aaaa+aakaaaakaaaakaaaa#aaa
+aaa#cccccHcccccccc#fffffffffffffffffffffffffffffff#hhhhhhhhhhhhhhI#aaaa#aaaaaaaaaaaaaaaaa#aaa
+aaa=cccccccJcccKcc#fffLfffwfffffffffffwfffffffffff#hhMNMhhhhhhhhhh=aaaa#aaaaaaaaaaaaaaaaa#aaa
+aaa#######+########fffffffffffffffffffffffffffffff########+########aaaa=aaaaaaaaaaaaaaaaO=aaa
+aaa#PaaaQaaaaaaaaR#fffffffffffffffffffffffffffffff#Sffffffffffffff#aaaa#aakaaaakaaaakaaaT#aaa
+aaa#aaaaaaaaaaaaaa#fffffffffffffffffffffffffffffff#ffoUofoUofoUoff#aaaa#aaaaaaaaaaaaaaaaa#aaa
+aaa#aaaaaaaaaVaaaa#ffoWofffoWofffffffffoWofffoWoff#fffffffffffffff#aaaa#Xaaaaaaaaaaaaaaaa#aaa
+aaa=Yaaaaaaaaaaaaa#ffffffffffffffwffffffffffffffff#fffffffffffffff=aaaa=aaaaaaaaaZaaaaaaa=aaa
+aaa#aaaaaaaa0aaaaa#ffoWofffoWofffffffffoWofffoWoff#ffff1fffffff2ff#aaaa#########+#########aaa
+aaa#aaaaaaaaaaaaa3+fffffffffffffffffffffffffffffff+fffffffffffffff+aaaa#45555555555555555#aaa
+aaa#aaaaa63aaaaaaa#fffffffffffffffffffffffffffffff#fffffffffffffff#aaaa#55555555555555555#aaa
+aaa#aaaaaaaaaaaaaa#ff7fffffffffff8fffffffffffff9ff#ffoUofoUofoUoff#aaaa=55!$5555!$5555555=aaa
+aaa=&aaaawaaaaaaaa#fffffffffffffffffffffffffffffff#fffffffffffffff=aaaa#55555555555555555#aaa
+aaa#aaaaaaaaa*aala#fffffffffffffffffffffffffffffff#fffffffffffffff#aaaa#55555555555555555#aaa
+aaa####=####=####=####=####=##++=####=++##=####=####=####=####=####aaaa#55555555555555555#aaa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaa:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa=55!$55;A!$5555555=aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa#55D55555555555555#aaa
+aaa<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aaaa#55555555>5555555G#aaa
+aaa<<<<<<<()(<<<<<<<<<()(<<<<<<<<<()(<<<<<<<<<()(<<<<<<<<<()(<<<<<<aa[a+55]55555555555555#aaa
+aaa<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aaaa=55!$5555!$5555555=aaa
+aaa<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aaaa#5555555{555555555#aaa
+aaa<<<<<<<<<<<<<<<<<}<<<<<<<<<<<<<<<<<<<<<<<<<<<<<}<<<<<<<<<<<<<<<<aaaa#555555555555555w5#aaa
+aaa<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aaaa#5555555555555555!#aaa
+aaa<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aaaa=55!$5555!$555555|=aaa
+aaa<<<(((((((((((<<<<<<<<<(((((((((((<<<<<<<<<(((((((((((<<<<<<<<<<aaaa#55555555555555555#aaa
+aaa<<<(((((?(((((<<<<<<<<<(((((?(((((<<<<<<<<<(((((?(((((<<<<<<<<<<aaaa#/5/55555555^55555#aaa
+aaa<<<(((((((((((<<<<<<<<<(((((((((((<<<<<<<<<(((((((((((<<<<<<<<<<aaaa##=###=##+=###=####aaa
+aaa<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa<<("(<<<<<<<<("(<<<<<<<<<("(<<<<<<<<<("(<<<<<<<<<("(<<<<<<<("(<<aaaaaaaaaaaaaaaaaaaaaaaaaE
+aaaaaaaaaaaa'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`aaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,--,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,--,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,ΑΑ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ΑΑ,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,ΑΑ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ΑΑ,,,,,,,,,,,,,,,
+,,,_________________ΑΑ_____________________________________________,,,,_____ΑΑ____________,,,
+,,,_.............................................................._,,,,_................._,,,
+,,,_.............................................................._,,,,_................._,,,
+,,,_................................Β............................._,,,,_................._,,,
+,,,_...Γ.........................................................._,,,,_................._,,,
+,,,_................................................Δ............Ε_,,,,_.Ζ............O.._,,,
+,,,_.............ΗΘΗ.......Γ......................................_,,,,_................._,,,
+-ΑΑΑ..................................................w..........._,,,,_................._,,,
+-ΑΑΑ.............................................................._,,,,_................._,,,
+,,,_.....Γ..............................................Ι........._,,,,_................._,,,
+,,,_.............................................................._,,,,_................._,,,
+,,,_.............................................................._,,,,_................._,,,
+,,,_.............................................................._,,,,_................._,,,
+,,,_.............................................................._,,,,_.................ΑΑΑ-
+,,,_.............................................................._,,,,_.................ΑΑΑ-
+,,,_.............................................................._,,,,_................._,,,
+,,,_.............................................................._,,,,_................._,,,
+,,,_..ΗΘΗ........Β...............................................Κ_,,,,_.ΛΓ.............._,,,
+,,,_...........................................9.................._,,,,_................._,,,
+,,,_.............................................................._,,,,_................._,,,
+,,,_.............................................................._,,,,_................._,,,
+,,,________________________________________________________________,,,,_.....Β..Γ.....Γ.._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_...........Γ....._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_................._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_______ΑΑ__________,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ΑΑ,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ΑΑ,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ΑΑ,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,ΑΑ,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,--,,,,,,,,,,,,,

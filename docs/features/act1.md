@@ -56,7 +56,6 @@ The objective `open_board` waits until the player opens an escape board.
 
 ## Known gaps
 
-- Act 1 ends the run (`ending.act1`) until `region.brennock` exists. Then the gate opens the way there by itself.
-- `route.signal` cannot be finished, because the mast stands in Brennock, which does not exist yet. Its finale and ending are stand-ins until that route is built.
+- `route.signal` cannot be finished, because the mast stands in Brennock, where the route is not built yet. Its finale and ending are stand-ins until that route is built.
 - Nothing is spoken aloud.
 - People have no portraits and wear the player's rig with a tint.

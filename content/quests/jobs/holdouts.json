@@ -1,0 +1,360 @@
+[
+  {
+    "id": "quest.jobs.holdouts_clear_school",
+    "title_key": "jobs.holdouts_clear_school.title",
+    "summary_key": "jobs.holdouts_clear_school.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.pistol_rounds", "count": 8},
+      {"do": "give_item", "item": "item.bandage", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_clear_school.work",
+            "type": "clear_out",
+            "location": "location.millrace.school",
+            "enemy": "enemy.husk",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_clear_strip_mall",
+    "title_key": "jobs.holdouts_clear_strip_mall.title",
+    "summary_key": "jobs.holdouts_clear_strip_mall.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.pistol_rounds", "count": 8},
+      {"do": "give_item", "item": "item.bandage", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_clear_strip_mall.work",
+            "type": "clear_out",
+            "location": "location.millrace.strip_mall",
+            "enemy": "enemy.husk",
+            "count": 5
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_clear_church",
+    "title_key": "jobs.holdouts_clear_church.title",
+    "summary_key": "jobs.holdouts_clear_church.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.pistol_rounds", "count": 8},
+      {"do": "give_item", "item": "item.bandage", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_clear_church.work",
+            "type": "clear_out",
+            "location": "location.millrace.church",
+            "enemy": "enemy.sprinter",
+            "count": 3
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_hunt_shrieker",
+    "title_key": "jobs.holdouts_hunt_shrieker.title",
+    "summary_key": "jobs.holdouts_hunt_shrieker.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.shells", "count": 5},
+      {"do": "give_item", "item": "item.canned_food"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_hunt_shrieker.work",
+            "type": "kill",
+            "enemy": "enemy.shrieker",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_hunt_sprinter",
+    "title_key": "jobs.holdouts_hunt_sprinter.title",
+    "summary_key": "jobs.holdouts_hunt_sprinter.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "give_item", "item": "item.shells", "count": 5},
+      {"do": "give_item", "item": "item.canned_food"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_hunt_sprinter.work",
+            "type": "kill",
+            "enemy": "enemy.sprinter",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_bring_wood",
+    "title_key": "jobs.holdouts_bring_wood.title",
+    "summary_key": "jobs.holdouts_bring_wood.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+      {"do": "give_item", "item": "item.painkillers", "count": 2},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_bring_wood.work",
+            "type": "deliver",
+            "item": "item.wood",
+            "count": 6,
+            "npc": "npc.millrace.pruitt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_bring_canned_food",
+    "title_key": "jobs.holdouts_bring_canned_food.title",
+    "summary_key": "jobs.holdouts_bring_canned_food.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+      {"do": "give_item", "item": "item.painkillers", "count": 2},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_bring_canned_food.work",
+            "type": "deliver",
+            "item": "item.canned_food",
+            "count": 3,
+            "npc": "npc.millrace.pruitt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_bring_cloth",
+    "title_key": "jobs.holdouts_bring_cloth.title",
+    "summary_key": "jobs.holdouts_bring_cloth.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 60,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+      {"do": "give_item", "item": "item.painkillers", "count": 2},
+      {"do": "give_item", "item": "item.lockpick", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_bring_cloth.work",
+            "type": "deliver",
+            "item": "item.cloth",
+            "count": 4,
+            "npc": "npc.millrace.pruitt"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_scout_water_tower",
+    "title_key": "jobs.holdouts_scout_water_tower.title",
+    "summary_key": "jobs.holdouts_scout_water_tower.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 3},
+      {"do": "give_item", "item": "item.water_bottle", "count": 2},
+      {"do": "give_item", "item": "item.battery"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_scout_water_tower.work",
+            "type": "reach",
+            "location": "location.millrace.water_tower"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_scout_river_bridge",
+    "title_key": "jobs.holdouts_scout_river_bridge.title",
+    "summary_key": "jobs.holdouts_scout_river_bridge.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 36,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 3},
+      {"do": "give_item", "item": "item.water_bottle", "count": 2},
+      {"do": "give_item", "item": "item.battery"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_scout_river_bridge.work",
+            "type": "reach",
+            "location": "location.millrace.river_bridge"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_parcel_station",
+    "title_key": "jobs.holdouts_parcel_station.title",
+    "summary_key": "jobs.holdouts_parcel_station.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.bandage"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_parcel_station.work",
+            "type": "handle",
+            "location": "location.millrace.station",
+            "column": 56,
+            "row": 24,
+            "use_key": "jobs.holdouts_parcel.use",
+            "prop": "sprite.world.suitcase"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.jobs.holdouts_parcel_firehouse",
+    "title_key": "jobs.holdouts_parcel_firehouse.title",
+    "summary_key": "jobs.holdouts_parcel_firehouse.summary",
+    "faction": "faction.holdouts",
+    "repeat_after_hours": 48,
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 4},
+      {"do": "give_item", "item": "item.hot_meal"},
+      {"do": "give_item", "item": "item.bandage"}
+    ],
+    "stages": [
+      {
+        "id": "work",
+        "objectives": [
+          {
+            "id": "work",
+            "text_key": "jobs.holdouts_parcel_firehouse.work",
+            "type": "handle",
+            "location": "location.millrace.firehouse",
+            "column": 5,
+            "row": 17,
+            "use_key": "jobs.holdouts_parcel.use",
+            "prop": "sprite.world.suitcase"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "objectives": [{"id": "report", "type": "talk", "npc": "npc.millrace.pruitt", "text_key": "jobs.holdouts.report"}]
+      }
+    ]
+  }
+]
