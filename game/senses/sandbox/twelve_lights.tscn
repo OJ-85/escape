@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/senses/sandbox/twelve_lights.gd" id="2"]
+
+[node name="TwelveLights" groups=["senses_presented"] instance=ExtResource("1")]
+script = ExtResource("2")
+start_hour = 0.0
+
+[node name="Floor" parent="."]
+color = Color(0.42, 0.42, 0.39, 1)
