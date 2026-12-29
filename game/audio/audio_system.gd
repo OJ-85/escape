@@ -5,7 +5,8 @@ extends AudioService
 
 const SETTING_PREFIX: String = "setting.audio."
 const VOLUME_BUSES: Array[StringName] = [&"Master", &"Music", &"Sfx", &"Ambience", &"Ui", &"Voice"]
-const EXIT_WAIT_MSEC: int = 60
+const EXIT_MIXES: int = 3
+const EXIT_LIMIT_MSEC: int = 600
 const DIRECT_BUSES: Dictionary[StringName, StringName] = {
 	&"ambience": &"Ambience", &"ui": &"Ui", &"voice": &"Voice"
 }
@@ -51,12 +52,19 @@ func _ready() -> void:
 
 
 ## The engine reports sounds that still play when the game closes as leaks. The audio thread
-## needs a moment to let go of them.
+## lets go of them a few mixes later.
 func _exit_tree() -> void:
 	for player: Node in find_children("*", "AudioStreamPlayer", true, false):
 		(player as AudioStreamPlayer).stop()
 	stop_world()
-	OS.delay_msec(EXIT_WAIT_MSEC)
+	var give_up: int = Time.get_ticks_msec() + EXIT_LIMIT_MSEC
+	var mixes: int = 0
+	var before: float = AudioServer.get_time_since_last_mix()
+	while mixes < EXIT_MIXES and Time.get_ticks_msec() < give_up:
+		OS.delay_msec(2)
+		var now: float = AudioServer.get_time_since_last_mix()
+		mixes += int(now < before)
+		before = now
 
 
 func _physics_process(delta: float) -> void:
