@@ -58,6 +58,26 @@ jobs:
             build/windows
           retention-days: 14
 
+  # The Windows build is made on Linux, so this is the only place where it runs before a player does.
+  windows:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: builds
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: escape-builds
+      - shell: pwsh
+        run: |
+          $game = Start-Process windows/escape.exe -PassThru -RedirectStandardOutput out.log `
+            -RedirectStandardError err.log -ArgumentList '--headless', '--', '--smoke-test'
+          $null = $game.Handle
+          if (-not $game.WaitForExit(120000)) { $game.Kill(); Write-Output 'It did not end in time.' }
+          Get-Content out.log, err.log
+          if (-not (Select-String -Path out.log -Pattern 'SMOKE TEST OK' -Quiet)) { exit 1 }
+          exit $game.ExitCode
+
   nightly:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-24.04
