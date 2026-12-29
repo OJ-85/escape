@@ -1,0 +1,160 @@
+[
+  {
+    "id": "fx.industrial.blast",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#ff8a3c",
+        "count": 34,
+        "seconds": 0.7,
+        "speed_mps": [
+          1,
+          6
+        ],
+        "size_m": 1.8,
+        "spread_degrees": 180,
+        "damping_mps2": 8,
+        "grow": 0.5,
+        "opacity": 0.7,
+        "glows": true
+      },
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#ffb45e",
+        "count": 16,
+        "seconds": 0.4,
+        "speed_mps": [
+          2,
+          8
+        ],
+        "size_m": 1.1,
+        "spread_degrees": 180,
+        "damping_mps2": 16,
+        "grow": 0.4,
+        "opacity": 0.8,
+        "glows": true
+      },
+      {
+        "sprite": "sprite.fx.particle_spark",
+        "colour": "#ffe0a8",
+        "count": 36,
+        "seconds": 0.5,
+        "speed_mps": [
+          6,
+          18
+        ],
+        "size_m": 0.3,
+        "spread_degrees": 180,
+        "damping_mps2": 24,
+        "grow": 0.2,
+        "aligned": true,
+        "glows": true
+      },
+      {
+        "sprite": "sprite.fx.particle_chip",
+        "colour": "#7a6f60",
+        "count": 24,
+        "seconds": 0.8,
+        "speed_mps": [
+          3,
+          11
+        ],
+        "size_m": 0.1,
+        "spread_degrees": 180,
+        "damping_mps2": 12,
+        "grow": 0.7
+      },
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#4a4540",
+        "count": 14,
+        "seconds": 1.8,
+        "speed_mps": [
+          0.6,
+          3
+        ],
+        "size_m": 1.0,
+        "spread_degrees": 180,
+        "damping_mps2": 2,
+        "grow": 2.2,
+        "opacity": 0.5
+      }
+    ],
+    "decal": {
+      "sprites": [
+        "sprite.fx.scorch"
+      ],
+      "scale": [
+        1.4,
+        1.8
+      ]
+    },
+    "flash": {
+      "colour": "#ffcf8a",
+      "radius_m": 14,
+      "seconds": 0.25,
+      "energy": 2.2
+    }
+  },
+  {
+    "id": "fx.industrial.landing",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_chip",
+        "colour": "#77726a",
+        "count": 26,
+        "seconds": 0.5,
+        "speed_mps": [
+          2,
+          9
+        ],
+        "size_m": 0.09,
+        "spread_degrees": 180,
+        "damping_mps2": 10,
+        "grow": 0.7
+      },
+      {
+        "sprite": "sprite.fx.particle_soft",
+        "colour": "#8a7f6c",
+        "count": 18,
+        "seconds": 0.7,
+        "speed_mps": [
+          1,
+          4
+        ],
+        "size_m": 0.9,
+        "spread_degrees": 180,
+        "damping_mps2": 1.6,
+        "grow": 2.0,
+        "opacity": 0.4
+      }
+    ]
+  },
+  {
+    "id": "fx.industrial.arc",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_spark",
+        "colour": "#cfe6ff",
+        "count": 7,
+        "seconds": 0.25,
+        "speed_mps": [
+          1,
+          5
+        ],
+        "size_m": 0.16,
+        "spread_degrees": 180,
+        "damping_mps2": 10,
+        "grow": 0.2,
+        "aligned": true,
+        "glows": true
+      }
+    ],
+    "flash": {
+      "colour": "#bcd4ff",
+      "radius_m": 3.0,
+      "seconds": 0.1,
+      "energy": 0.7
+    }
+  }
+]

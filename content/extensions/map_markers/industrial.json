@@ -1,0 +1,49 @@
+{
+  "entries": [
+    {
+      "id": "gas_valve",
+      "script": "res://game/hazards/industrial/industrial_valve.gd",
+      "order": 10
+    },
+    {
+      "id": "gas_leak",
+      "script": "res://game/hazards/industrial/industrial_leak.gd",
+      "order": 10
+    },
+    {
+      "id": "power_switch",
+      "script": "res://game/hazards/industrial/industrial_switch.gd",
+      "order": 10
+    },
+    {
+      "id": "power_lamp",
+      "script": "res://game/hazards/industrial/industrial_lamp.gd",
+      "order": 10
+    },
+    {
+      "id": "power_spark",
+      "script": "res://game/hazards/industrial/industrial_spark.gd",
+      "order": 10
+    },
+    {
+      "id": "live_floor",
+      "script": "res://game/hazards/industrial/industrial_live_floor.gd",
+      "order": 10
+    },
+    {
+      "id": "power_shutter",
+      "script": "res://game/hazards/industrial/industrial_shutter.gd",
+      "order": 10
+    },
+    {
+      "id": "crane",
+      "script": "res://game/hazards/industrial/industrial_crane.gd",
+      "order": 10
+    },
+    {
+      "id": "crane_control",
+      "script": "res://game/hazards/industrial/industrial_crane_control.gd",
+      "order": 10
+    }
+  ]
+}
