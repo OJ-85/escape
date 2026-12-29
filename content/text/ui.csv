@@ -39,6 +39,9 @@ ui.category.video,Video
 ui.category.audio,Audio
 ui.category.interface,Interface
 ui.category.accessibility,Accessibility
+ui.clock,"Day {day}, {time}"
+ui.clock.warning,{hours} hours of light left
+ui.settings.clock,Clock
 ui.settings.scale,Interface size
 ui.settings.status_tag,Health and stamina
 ui.settings.status_tag.auto,When needed

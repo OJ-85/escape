@@ -15,6 +15,7 @@ escape.board.empty,Nothing here yet but pins. Somebody out there must know a way
 escape.board.deadline,Operation Cauterize falls on day {day}. Days left: {days}
 escape.board.stopped,Operation Cauterize is off.
 escape.board.needs,What it takes: {done} of {all}
+escape.board.too_late,"Probably too late for this. What is missing takes about {hours} hours, and Calder burns in {left}."
 escape.board.help,{faction} can help
 escape.board.choose,Make this the plan
 escape.board.pack,Pack what you carry
@@ -45,6 +46,7 @@ escape.cauterize.broadcast.12,"All containment personnel, clear Calder airspace 
 escape.cauterize.broadcast.6,Cauterize is go. Six hours. Any unit still inside the Line should make its own way out.
 escape.cauterize.broadcast.2,Aircraft are on station. Two hours.
 escape.cauterize.broadcast.1,One hour. God forgive us.
+escape.cauterize.broadcast.held,Bombs away over the western counties. All aircraft will work their way east. Nobody is coming back for you.
 escape.samples.culvert.name,The culvert
 escape.samples.culvert.plan,"A storm drain runs under the fence behind the depot. The grate is rusted through. Tape the lamp, know the way, and go while someone watches the road."
 escape.samples.culvert.tape,Tape for the lamp and the knees

@@ -31,6 +31,25 @@ func test_modes_scale_the_game_and_standard_does_not() -> void:
 	assert_eq(_mode.damage_taken(), 1.0)
 
 
+func test_harsh_has_rules_of_its_own() -> void:
+	var trader: TraderDef = (
+		Content.registry(&"traders").get_def(&"trader.buffer.doyle") as TraderDef
+	)
+	var plain: float = trader.minutes_between_deliveries()
+	var waves: int = _waves()
+	_mode.set_mode(&"harsh")
+	assert_eq(Content.tuning(&"hideout").number("sleep.at_night"), 0.0)
+	assert_eq(_waves(), waves + 1)
+	assert_almost_eq(trader.minutes_between_deliveries(), plain * 1.5, 0.01)
+	var clock: CauterizeClock = CauterizeClock.new()
+	assert_eq(clock.delay(&"test", 6), 3)
+	assert_true(_mode.keeps_death())
+
+
+func _waves() -> int:
+	return Content.tuning(&"director").integer("waves.first_night")
+
+
 func test_only_one_life_is_final() -> void:
 	for id: StringName in RunMode.MODES:
 		_mode.set_mode(id)

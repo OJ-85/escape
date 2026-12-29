@@ -3,9 +3,6 @@ extends PanelContainer
 ## In the top left corner in the gallery: the lamps of this section, the clean air that is left,
 ## the charges, and how far behind the roof is once it comes down.
 
-const MARGIN: float = 40.0
-## Below the quest tracker, which names the next charge.
-const TOP: float = 130.0
 const BAR_SIZE: Vector2 = Vector2(150.0, 10.0)
 const NEAR_M: float = 8.0
 
@@ -19,7 +16,6 @@ var _rows: Dictionary[StringName, Control] = {}
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme_type_variation = &"HudPanel"
-	position = Vector2(MARGIN, TOP)
 	var column: VBoxContainer = UiKit.column(8)
 	add_child(column)
 	_lamps = _bar()

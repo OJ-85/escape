@@ -46,6 +46,7 @@ func _build() -> MapLocation:
 	location.name_key = def.name_key
 	location.size_cells = _size
 	location.position = def.corner()
+	location.ground_look = RegionGroundLook.of(_fill)
 	var parts: Dictionary[Vector2i, MapPart] = {}
 	for y: int in ceili(_size.y / float(FULL)):
 		for x: int in ceili(_size.x / float(FULL)):
@@ -63,6 +64,7 @@ func _add_things(parts: Dictionary[Vector2i, MapPart]) -> void:
 		part.prop_cells.append(cell % FULL)
 		part.prop_assets.append(prop["asset"] as String)
 		part.prop_angles.append(prop["angle"] as float)
+		part.prop_offsets.append(prop.get("offset", Vector2.ZERO) as Vector2)
 	for marker: Dictionary in _fill.markers:
 		parts[_chunk_of(marker["cell"] as Vector2i)].markers.append(marker)
 
@@ -150,6 +152,7 @@ func _part(chunk: Vector2i) -> MapPart:
 	part.solid = _rects(bodies, RegionFill.Cell.SOLID)
 	part.low = _rects(bodies, RegionFill.Cell.LOW)
 	part.veil = _rects(bodies, RegionFill.Cell.VEIL)
+	part.gap = _rects(bodies, RegionFill.Cell.WATER)
 	if is_plain and _is_rim_open(chunk):
 		_add_walkable(part, [Rect2i(0, 0, FULL * PIECES, FULL * PIECES)])
 	else:

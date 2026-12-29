@@ -11,6 +11,9 @@ const GROUP: StringName = &"world_locations"
 @export var size_cells: Vector2i = Vector2i.ZERO
 @export var parts: Array[MapPart] = []
 
+## Draws the whole ground of the location when set, instead of the tiles in `ground`.
+var ground_look: Material = null
+
 var _by_chunk: Dictionary[Vector2i, Array] = {}
 
 

@@ -5,6 +5,7 @@ A bot that plays Act 1 in the real region, from a new game across the bridge int
 ```bash
 tools/playthrough/run.sh --seed=1        # one run, about five minutes
 tools/playthrough/nightly.sh 1 2 3       # several at once, with nothing hurting the bot; the nightly check runs this
+tools/playthrough/run.sh --mode=harsh    # another difficulty
 tools/playthrough/run.sh --unhurt=yes    # nothing hurts the bot, to look for dead ends only
 ```
 
@@ -25,5 +26,5 @@ With `--unhurt=yes` seeds 1, 2 and 7 play the whole act to its ending, on day 6.
 
 - It knows the map and the story, but is a mediocre fighter: `--skill=0.6` is its chance to block a blow it sees coming. It never sneaks except in the clinic, never climbs to get away and never throws anything. A person who does these has an easier time.
 - It mends a worn weapon wherever it stands, if it carries the materials. A person has to walk to the workbench.
-- It uses the first difficulty of the menu and the deadline as it comes.
+- It plays Standard unless `--mode=harsh` or another mode is given.
 - For speed it senses with fewer rays and builds navigation in step with the game.

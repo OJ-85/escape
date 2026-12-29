@@ -4,7 +4,8 @@ extends VBoxContainer
 ## filling the screen. They wait while a whole page covers the game, or they would shine through
 ## its headings.
 
-const MARGIN: float = 40.0
+## Longer ones wrap, so that they never reach what stands in the middle.
+const WIDTH: float = 420.0
 const GAP: int = 8
 ## Pages that fill the screen.
 const PAGES: Array[StringName] = [
@@ -28,9 +29,25 @@ class Toast:
 		label = UiKit.plain_label(text)
 		add_child(label)
 
+	## Known only here, where the label has its font.
+	func _ready() -> void:
+		_fit()
+
 	func repeat() -> void:
 		count += 1
 		label.text = "%s  ×%d" % [message, count]
+		_fit()
+
+	func _fit() -> void:
+		var letters: int = label.get_theme_font_size(&"font_size")
+		var font: Font = label.get_theme_font(&"font")
+		var left_side: HorizontalAlignment = HORIZONTAL_ALIGNMENT_LEFT
+		var needed: float = font.get_string_size(label.text, left_side, -1, letters).x
+		label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		label.custom_minimum_size.x = 0.0
+		if needed > WIDTH:
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			label.custom_minimum_size.x = WIDTH
 
 
 var _tuning: TuningTable = Content.tuning(&"ui")
@@ -41,11 +58,6 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_theme_constant_override(&"separation", GAP)
-	set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	offset_left = -MARGIN
-	offset_right = -MARGIN
-	offset_top = MARGIN
 	Events.ui.toast_requested.connect(_show)
 	Events.ui.screen_opened.connect(_on_screen_opened)
 	Events.ui.screen_closed.connect(_on_screen_closed)

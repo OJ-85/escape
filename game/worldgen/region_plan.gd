@@ -10,6 +10,10 @@ var places: Array[RegionPlace] = []
 ## Pieces of road that are overgrown. x and y are the block after the piece, and z is 0 for a
 ## road that runs north to south and 1 for one that runs west to east.
 var closed: Array[Vector3i] = []
+## The ground plan of this run, or null in a region that is a grid of streets.
+var drawing: RegionDrawing = null
+## What has happened to one part of the region in this run, as {id, cell, radius}, or empty.
+var condition: Dictionary = {}
 
 
 func place(location_id: StringName) -> RegionPlace:
@@ -29,6 +33,18 @@ func place_at_block(block: Vector2i) -> RegionPlace:
 
 func is_free(group: Rect2i) -> bool:
 	return places.all(func(each: RegionPlace) -> bool: return not each.blocks.intersects(group))
+
+
+func set_condition(id: StringName, cell: Vector2i, radius: float) -> void:
+	condition = {"id": id, "cell": cell, "radius": radius}
+
+
+## The rules of what has happened to a part of this region, or empty.
+func condition_rules() -> Dictionary:
+	for rules: Dictionary in def.drawn.get("conditions", []):
+		if not condition.is_empty() and rules["id"] == String(condition["id"] as StringName):
+			return rules
+	return {}
 
 
 func cell_to_world(cell: Vector2i) -> Vector2:
@@ -70,6 +86,11 @@ func to_dict() -> Dictionary:
 	var data: Dictionary = {"version": VERSION, "places": saved_places, "closed": saved_roads}
 	if def.layout > 1:
 		data["layout"] = def.layout
+	if drawing != null:
+		data["drawing"] = drawing.key
+	if not condition.is_empty():
+		var at: Vector2i = condition["cell"]
+		data["condition"] = [String(condition["id"] as StringName), at.x, at.y, condition["radius"]]
 	return data
 
 
@@ -85,6 +106,17 @@ static func from_dict(region: RegionDef, data: Dictionary) -> RegionPlan:
 		return null
 	var plan: RegionPlan = RegionPlan.new()
 	plan.def = region
+	if not region.drawn.is_empty():
+		plan.drawing = RegionDrawing.of(region, data.get("drawing", "") as String)
+		if plan.drawing == null:
+			return null
+		if data.has("condition"):
+			var saved: Array = data["condition"]
+			plan.set_condition(
+				StringName(saved[0] as String),
+				Vector2i(int(saved[1] as float), int(saved[2] as float)),
+				saved[3] as float
+			)
 	for saved: Array in data["places"]:
 		var id: StringName = StringName(saved[0] as String)
 		if not RegionPlaceInfo.exists(id):
@@ -97,6 +129,8 @@ static func from_dict(region: RegionDef, data: Dictionary) -> RegionPlan:
 		each.size = info.size
 		var block: Vector2i = Vector2i(int(saved[4] as float), int(saved[5] as float))
 		each.blocks = Rect2i(block, region.blocks_for(info.size))
+		if plan.drawing != null:
+			each.blocks = region.blocks_under(each.area())
 		plan.places.append(each)
 	for saved: Array in data["closed"]:
 		plan.closed.append(

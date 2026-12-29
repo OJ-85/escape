@@ -4,8 +4,7 @@ extends PanelContainer
 ## about it changes, unless a setting keeps it on or off.
 
 const SETTING: StringName = &"setting.interface.quest_tracker"
-const WIDTH: float = 420.0
-const MARGIN: float = 32.0
+const WIDTH: float = 400.0
 
 var _lines: VBoxContainer = UiKit.column(4)
 var _seconds_left: float = 0.0
@@ -15,7 +14,6 @@ var _tuning: TuningTable = Content.tuning(&"quests")
 func _ready() -> void:
 	theme_type_variation = &"HudPanel"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	position = Vector2(MARGIN, MARGIN)
 	visible = false
 	_lines.custom_minimum_size.x = WIDTH
 	_lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -34,8 +32,6 @@ func _process(delta: float) -> void:
 	if is_wanted and progress != null and not visible:
 		_fill(progress)
 	visible = is_wanted and progress != null
-	# Wrapped lines know their height only after they were laid out once.
-	reset_size()
 	var fade: float = _tuning.number("tracker.fade_seconds")
 	modulate.a = 1.0 if mode == "always" else clampf(_seconds_left / fade, 0.0, 1.0)
 

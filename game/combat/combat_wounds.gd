@@ -9,6 +9,10 @@ const ALL: Array[StringName] = [BLEEDING, FRACTURE]
 
 ## Factor on the chance that a hit opens a wound. For perks and gear.
 var chance_scale: float = 1.0
+## Factor on the health lost to bleeding.
+var bleed_scale: float = 1.0
+## Who gets the credit when the bleeding kills.
+var culprit: Node = null
 
 var _active: Dictionary[StringName, bool] = {}
 var _bleed_left: float = 0.0
@@ -46,8 +50,13 @@ func _physics_process(delta: float) -> void:
 	if _until_tick <= 0.0:
 		var tick: float = _number("bleeding.tick_seconds")
 		_until_tick += tick
-		var amount: float = _number("bleeding.damage_per_second") * tick
-		_health.apply_damage(DamageInfo.create(amount, CombatDamage.BLEED))
+		var amount: float = _number("bleeding.damage_per_second") * tick * bleed_scale
+		var info: DamageInfo = DamageInfo.create(amount, CombatDamage.BLEED)
+		# Named only at the end, or every drop would tell it where the culprit is.
+		if amount >= _health.health and is_instance_valid(culprit):
+			info.source = culprit
+			info.team = &"player" if culprit.is_in_group(Groups.PLAYER) else &""
+		_health.apply_damage(info)
 	if _bleed_left <= 0.0:
 		treat(BLEEDING)
 

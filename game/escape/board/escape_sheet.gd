@@ -52,6 +52,12 @@ func show_route(escape: EscapeSystem, def: RouteDef) -> void:
 	)
 	var counts: Dictionary = {"done": met, "all": def.needs.size()}
 	_lines.add_child(_text(Localization.text(&"escape.board.needs", counts), UiKit.STRONG))
+	if escape.is_too_late(def.id):
+		var times: Dictionary = {
+			"hours": ceili(escape.hours_needed(def.id)),
+			"left": maxi(floori(escape.clock.hours_left()), 0),
+		}
+		_lines.add_child(_text(Localization.text(&"escape.board.too_late", times), UiKit.STRONG))
 	for need: RouteRequirement in def.needs:
 		_lines.add_child(_need_line(escape, def, need))
 

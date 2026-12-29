@@ -1,6 +1,6 @@
 # Regions
 
-A region is laid out at the start of a run from its rules and the seed: hand-built locations on a grid of blocks and roads. The same seed always gives the same region.
+A region is laid out at the start of a run from its rules and the seed: hand-built locations on a drawn ground plan, or on a grid of blocks and roads. The same seed always gives the same region.
 
 ## Making a region
 
@@ -30,6 +30,33 @@ A region is laid out at the start of a run from its rules and the seed: hand-bui
 - If something finds no room, the layout starts again, up to 60 times. A region that fails even once in 200 seeds has rules that are too tight.
 - **Ground:** `roads.closed_share` leaves out roads between empty blocks. `yards` are the kinds of ground inside blocks. `per_hectare` counts things on 100 by 100 metres. An odd `road_cells` puts the line in the middle of the road.
 - `origin_m` is where the region lies in the state. Regions share one coordinate system and may not overlap.
+
+## Drawn ground plans
+
+A grid makes every region look alike. With `drawn` in the region file, a region uses ground plans that somebody drew: roads that bend and end, water, woods, fences. `content/regions/_plans/<region>/<plan>.json` holds one, and `drawn.plans` lists those a run may use. Millrace is the example.
+
+All points are metres from the north-west corner of the part that can be walked on. That part is `road_cells + blocks * (block_cells + road_cells)` metres wide.
+
+| Field | Meaning |
+| --- | --- |
+| `roads` | `kind`, the points `at`, and `chance` for a road that only some runs have. The kinds, with width, ground, lamps and wrecks, are in `drawn.roads`. Corners are rounded unless `smooth` is false. |
+| `water` | the points `at` and a `width`. Nobody can cross it, except where a road does. |
+| `grounds` | a `shape` that is always one `yard`, by its `name` |
+| `fences` | a straight line `at`, and the `share` that still stands |
+| `spots` | places that may only stand here: the cell `anchor` of the place stands on one of the points `at`. Every crossing needs one, and so does a place with rails or a quay. |
+| `flips` | `"x"`, `"y"`: the plan may be mirrored that way. Leave out `x` when a crossing is in the east or west. |
+
+- All other places find room along the roads, with an exit towards the road when possible. `near` and `apart` count blocks as before, which are now only a measure of distance.
+- The region ends in a thicket of the yard `drawn.edge` instead of a wall. A road that leaves the region is closed by `road_ends`.
+- `drawn.scenes` is a pool of small places that fill the land between the houses, as far from everything else as they can be.
+- `drawn.conditions` are things that have happened to one part of the region, one per run: ground and things turn into others (`tiles`, `assets`), more lies about (`clutter`, `road_clutter`), scenes stand only there, and infected are drawn to it (`pull`). It never covers the start.
+- A saved run keeps the name of its plan, its mirroring and its roads. **Never change a plan that players have saves in, or change the number of its roads:** add another plan, or raise `layout`.
+
+Look at the whole of a region with `make golden FEATURE=<region>` or in its sandbox.
+
+## How the ground looks
+
+`RegionGroundLook` draws all open ground of a region with one material, also inside the places. Grounds meet along ragged edges, kerbs follow the road, and no patch of a texture repeats. A ground needs only one texture of 4 by 4 metres. Its ID has to be in `ground.rough` (it grew, so it may be turned) or `ground.built` (slabs, never turned) in `content/tuning/worldgen.json`. Ground that is in neither, such as floors, is drawn tile by tile.
 
 ### Changing a region that players have saves in
 
@@ -75,6 +102,10 @@ Register the play scene with a higher order than the current one, and new runs s
 | `RegionPlan` | Which location stands where. Saved with the run. |
 | `RegionFill` | The ground between them, cell by cell. Follows from the plan and the seed. |
 | `RegionGround` | Turns the ground into a `MapLocation`, with walkable area and collision |
+| `RegionDrawing` | A drawn ground plan as one run uses it: lines, and what lies on each cell |
+| `RegionSiting` | Finds room for places and scenes on a drawn ground plan |
+| `RegionDrawnGround`, `RegionDrawnThings` | Fill the cells of a drawn region, and put things on them |
+| `RegionGroundLook` | The material of the open ground |
 | `RegionRoofways` | The ways between the roofs. Follows from the plan and the seed. |
 | `RegionBuilder` | Puts the ground and the locations into the world |
 | `RegionCheck` | Lists what is wrong with a layout |
@@ -83,6 +114,7 @@ Register the play scene with a higher order than the current one, and new runs s
 | `RegionPlaceInfo` | Size, exits and walls of a location, read from its compiled map |
 
 - **Streaming** is that of the [world feature](world.md). A region is only data until `WorldStreamer` builds the chunks near the player, which includes the ground.
+- **`RegionStock`** loads the pictures, marker scenes and enemies of the region behind the loading screen and holds them until the region is left. Loading one of them during play costs 10 to 30 ms, which is a visible stop. Pictures named `sprite.<region>.*` are found by themselves.
 - **Nothing is cut off:** everything that stands in the way keeps a free cell on every side, and fences keep a gap on every side.
 - **Paths** cross the seam between the ground and a location because the engine joins sides that touch.
 
@@ -107,6 +139,7 @@ Register the play scene with a higher order than the current one, and new runs s
 ## Checks
 
 - `tools/validate/check_worldgen.py`: markers, rules, sizes, crossings that lead back, overlaps.
+- `tools/validate/check_region_plans.py`: kinds of road, yards and spots in the drawn ground plans.
 - `tests/unit/worldgen/`: 200 seeds of the test region, each with every location reachable on foot. All shipped regions with 20 seeds.
 - `tests/scenario/worldgen/`: load time, and real paths from the start to every exit, and a run that crosses to another region and back.
 

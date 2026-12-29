@@ -3,7 +3,6 @@ extends PanelContainer
 ## At the top of the screen while the player wears the uniform and somebody looks: how
 ## suspicious they are, and what to stop doing.
 
-const MARGIN: float = 40.0
 const BAR_SIZE: Vector2 = Vector2(240.0, 10.0)
 
 var _bar: ProgressBar = null
@@ -42,9 +41,6 @@ func _process(_delta: float) -> void:
 	_word.text = Localization.text(line_for(disguise))
 	var is_calm: bool = disguise.fault == &"" and not disguise.is_blown()
 	_fill.bg_color = get_theme_color(&"accent" if is_calm else &"danger", &"Palette")
-	reset_size()
-	# By hand, because the words change its width all the time.
-	position = Vector2(roundf((get_parent_area_size().x - size.x) / 2.0), MARGIN)
 
 
 ## What the panel says.

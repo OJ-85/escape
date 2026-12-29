@@ -12,6 +12,8 @@ var faction: StringName = &""
 ## Empty when it depends on `when`.
 var item: StringName = &""
 var count: int = 1
+## About how many in-game hours it takes. 0 for the usual guess.
+var hours: float = 0.0
 var when: Array[Dictionary] = []
 
 
@@ -24,5 +26,6 @@ static func from_dict(data: Dictionary) -> RouteRequirement:
 	result.faction = StringName(data.get("faction", "") as String)
 	result.item = StringName(data.get("item", "") as String)
 	result.count = int(data.get("count", 1.0) as float)
+	result.hours = data.get("hours", 0.0) as float
 	result.when.assign(data.get("when", []) as Array)
 	return result

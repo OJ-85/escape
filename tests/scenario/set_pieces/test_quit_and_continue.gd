@@ -86,7 +86,7 @@ func _check_river(course: String) -> void:
 
 func test_the_siege_of_the_mast() -> void:
 	await _open(&"region.brennock")
-	GameClock.set_time(38, NIGHT)
+	GameClock.set_time(28, NIGHT)
 	var mast: MapLocation = SignalMast.in_world(get_tree())
 	await _go_to(mast.markers(&"signal_transmitter")[0].global_position() + Vector2(0.0, 40.0))
 	await _bot.seconds(1.5)
@@ -146,7 +146,7 @@ func _begin_the_air_finale() -> void:
 		if map.location_id == &"location.coldwater.tanner_field":
 			var at: Vector2 = map.markers(&"air_helicopter")[0].global_position()
 			await _go_to(at + Vector2(0.0, Units.m(5.0)))
-	GameClock.set_time(38, NIGHT)
+	GameClock.set_time(28, NIGHT)
 	await _run_command("air begin")
 	await _bot.seconds(1.0)
 	for _stage: int in 4:

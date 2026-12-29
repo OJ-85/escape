@@ -3,13 +3,19 @@
   "carrier_load": 50,
   "cauterize": {
     "enabled": 1,
-    "day": 40,
+    "day": 30,
     "hour": 21,
-    "delay_max_days": 10,
+    "delay_max_days": 6,
+    "hold_hours": 36,
+    "before_change": {"day": 40, "delay_max_days": 10, "from_day": 21},
     "warn_days_left": [20, 10, 5, 3, 2, 1, 0],
     "reveal_days_left": 3,
     "broadcast_hours_left": [12, 6, 2, 1],
     "broadcast_seconds": 9
+  },
+  "board": {"hours_per_need": 5},
+  "strike": {
+    "every_least": 14, "every_most": 32, "rise_seconds": 0.5, "glow": 0.3, "shake": 0.25, "far_m": 40
   },
   "slides": {
     "fade_seconds": 0.8,

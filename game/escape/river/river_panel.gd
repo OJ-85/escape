@@ -3,7 +3,6 @@ extends PanelContainer
 ## In the top left corner while the player is on the water: the hull, the engine and how much
 ## of the way is left. A second bar shows how much of the engine the shore has heard.
 
-const MARGIN: float = 40.0
 const BAR_SIZE: Vector2 = Vector2(150.0, 10.0)
 const SHORE_SIZE: Vector2 = Vector2(90.0, 10.0)
 
@@ -19,7 +18,6 @@ var _shore_fill: StyleBoxFlat = StyleBoxFlat.new()
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	theme_type_variation = &"HudPanel"
-	position = Vector2(MARGIN, MARGIN)
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override(&"separation", 14)
 	add_child(row)
