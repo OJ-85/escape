@@ -125,18 +125,21 @@ func can_stand(at: Vector2, level: Layers.Level) -> bool:
 
 ## Whether a map has floor here. The street goes on where no map says anything.
 func floor_at(at: Vector2, level: Layers.Level) -> bool:
+	var is_on_a_map: bool = false
 	for node: Node in _body.get_tree().get_nodes_in_group(MapLocation.GROUP):
 		var location: MapLocation = node as MapLocation
 		if not location.bounds().has_point(at):
 			continue
+		# In a region the ground lies below every place, so the first map is not the only one.
+		is_on_a_map = true
 		var cell: Vector2i = location.world_to_cell(at)
 		var chunk: Vector2i = Vector2i((Vector2(cell) / MapPart.CELLS).floor())
 		for part: MapPart in location.parts_in(chunk):
 			if part.level == level:
 				var inside: Vector2i = cell % MapPart.CELLS
-				return part.ground[inside.y].unicode_at(inside.x) != MapPart.NO_TILE
-		return false
-	return level == Layers.Level.STREET
+				if part.ground[inside.y].unicode_at(inside.x) != MapPart.NO_TILE:
+					return true
+	return level == Layers.Level.STREET and not is_on_a_map
 
 
 ## The categories that keep a character out of a circle, one bit for each. Glass that has not

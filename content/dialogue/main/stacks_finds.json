@@ -1,0 +1,31 @@
+[
+  {
+    "id": "dialogue.main.archive", "npc": "npc.main.recorder", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.archive.a_1", "narration": true},
+          {"text_key": "main.archive.a_2", "narration": true},
+          {"text_key": "main.archive.a_3", "narration": true},
+          {"text_key": "main.archive.a_4", "narration": true}
+        ],
+        "choices": [{"text_key": "main.archive.a_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.lab", "npc": "npc.main.recorder", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.lab.a_1", "narration": true},
+          {"text_key": "main.lab.a_2", "narration": true},
+          {"text_key": "main.lab.a_3", "narration": true}
+        ],
+        "choices": [{"text_key": "main.lab.a_c1", "to": "end"}]
+      }
+    ]
+  }
+]

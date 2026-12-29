@@ -9,12 +9,16 @@ const NAME: String = "ground"
 ## body needs that much room beside a wall. In world units from the corner of the cell.
 const CLEARANCE: int = 12
 const CELL: int = 32
+## Another clearance on the roofs, because the engine joins edges that coincide on two levels.
+const CLEARANCE_ABOVE: int = 14
 const PIECES: int = 3
 
 var _fill: RegionFill = null
 var _size: Vector2i = Vector2i.ZERO
 ## 1 for every cell somebody can walk on.
 var _open: PackedByteArray = []
+## The same for the level above, where only the ways between the roofs are.
+var _open_above: PackedByteArray = []
 
 
 static func build(fill: RegionFill) -> MapLocation:
@@ -27,6 +31,10 @@ func _init(fill: RegionFill) -> void:
 	_open.resize(fill.cells.size())
 	for index: int in fill.cells.size():
 		_open[index] = 1 if RegionFill.is_walkable_kind(fill.cells[index]) else 0
+	_open_above.resize(fill.cells.size())
+	for cells: Dictionary[Vector2i, bool] in [fill.roofways.walk, fill.roofways.landings]:
+		for cell: Vector2i in cells:
+			_open_above[cell.y * _size.x + cell.x] = 1
 
 
 func _build() -> MapLocation:
@@ -44,7 +52,7 @@ func _build() -> MapLocation:
 			var chunk: Vector2i = Vector2i(x, y)
 			parts[chunk] = _part(chunk)
 	_add_things(parts)
-	location.parts.assign(parts.values())
+	location.parts.assign(parts.values() + _roof_parts())
 	return location
 
 
@@ -57,6 +65,51 @@ func _add_things(parts: Dictionary[Vector2i, MapPart]) -> void:
 		part.prop_angles.append(prop["angle"] as float)
 	for marker: Dictionary in _fill.markers:
 		parts[_chunk_of(marker["cell"] as Vector2i)].markers.append(marker)
+
+
+## The catwalks and cables between the roofs.
+func _roof_parts() -> Array[MapPart]:
+	var ways: RegionRoofways = _fill.roofways
+	var parts: Dictionary[Vector2i, MapPart] = {}
+	var gaps: Dictionary[Vector2i, PackedByteArray] = {}
+	for cell: Vector2i in ways.walk:
+		var row: int = cell.y % FULL
+		var part: MapPart = _roof_part(parts, cell)
+		part.ground[row] = _with_letter(part.ground[row], cell.x % FULL)
+	for cell: Vector2i in ways.gaps:
+		var chunk: Vector2i = _chunk_of(cell)
+		_roof_part(parts, cell)
+		if not gaps.has(chunk):
+			gaps[chunk] = PackedByteArray()
+			gaps[chunk].resize(FULL * FULL)
+		gaps[chunk][(cell.y % FULL) * FULL + cell.x % FULL] = 1
+	for cable: Dictionary in ways.cables:
+		var from: Vector2i = cable["from"]
+		var to: Vector2i = cable["to"]
+		var props: Dictionary = {"kind": "zipline", "to": "roof", "land": "%d %d" % [to.x, to.y]}
+		_roof_part(parts, from).markers.append({"type": &"link", "cell": from, "props": props})
+	for chunk: Vector2i in parts:
+		if gaps.has(chunk):
+			parts[chunk].gap = _numbers(merge(gaps[chunk], FULL))
+		_add_walkable(parts[chunk], merge(_pieces(chunk, Layers.Level.ROOF), FULL * PIECES))
+	return parts.values()
+
+
+func _roof_part(parts: Dictionary[Vector2i, MapPart], cell: Vector2i) -> MapPart:
+	var chunk: Vector2i = _chunk_of(cell)
+	if not parts.has(chunk):
+		var part: MapPart = MapPart.new()
+		part.chunk = chunk
+		part.level = Layers.Level.ROOF
+		part.palette = [_fill.plan.def.roofways["tile"] as String]
+		for _row: int in FULL:
+			part.ground.append(char(MapPart.NO_TILE).repeat(FULL))
+		parts[chunk] = part
+	return parts[chunk]
+
+
+static func _with_letter(row: String, at: int) -> String:
+	return row.left(at) + char(MapPart.FIRST_TILE) + row.substr(at + 1)
 
 
 static func _chunk_of(cell: Vector2i) -> Vector2i:
@@ -97,15 +150,21 @@ func _part(chunk: Vector2i) -> MapPart:
 	part.solid = _rects(bodies, RegionFill.Cell.SOLID)
 	part.low = _rects(bodies, RegionFill.Cell.LOW)
 	part.veil = _rects(bodies, RegionFill.Cell.VEIL)
-	_add_walkable(part, is_plain and _is_rim_open(chunk))
+	if is_plain and _is_rim_open(chunk):
+		_add_walkable(part, [Rect2i(0, 0, FULL * PIECES, FULL * PIECES)])
+	else:
+		_add_walkable(part, merge(_pieces(chunk, Layers.Level.STREET), FULL * PIECES))
 	return part
 
 
 func _rects(bodies: Dictionary[int, PackedByteArray], kind: RegionFill.Cell) -> PackedInt32Array:
+	return _numbers(merge(bodies[kind], FULL)) if bodies.has(kind) else PackedInt32Array()
+
+
+static func _numbers(rects: Array[Rect2i]) -> PackedInt32Array:
 	var numbers: PackedInt32Array = []
-	if bodies.has(kind):
-		for rect: Rect2i in merge(bodies[kind], FULL):
-			numbers.append_array([rect.position.x, rect.position.y, rect.size.x, rect.size.y])
+	for rect: Rect2i in rects:
+		numbers.append_array([rect.position.x, rect.position.y, rect.size.x, rect.size.y])
 	return numbers
 
 
@@ -147,8 +206,18 @@ static func _is_run(marks: PackedByteArray, row: int, from: int, to: int, width:
 # --- Walkable area
 
 
-func _is_open(x: int, y: int) -> bool:
-	return x >= 0 and y >= 0 and x < _size.x and y < _size.y and _open[y * _size.x + x] == 1
+func _is_open(x: int, y: int, level: Layers.Level = Layers.Level.STREET) -> bool:
+	if x < 0 or y < 0 or x >= _size.x or y >= _size.y:
+		return false
+	var open: PackedByteArray = _open if level == Layers.Level.STREET else _open_above
+	return open[y * _size.x + x] == 1
+
+
+## Whether the ground builds a cell, and not the place that stands there.
+func _is_ours(cell: Vector2i, level: Layers.Level) -> bool:
+	if level == Layers.Level.STREET:
+		return _fill.cell_kind(cell) != RegionFill.Cell.PLACE_OPEN
+	return _fill.roofways.walk.has(cell)
 
 
 func _is_rim_open(chunk: Vector2i) -> bool:
@@ -164,12 +233,7 @@ func _is_rim_open(chunk: Vector2i) -> bool:
 	return true
 
 
-func _add_walkable(part: MapPart, is_plain: bool) -> void:
-	var rects: Array[Rect2i] = []
-	if is_plain:
-		rects.append(Rect2i(0, 0, FULL * PIECES, FULL * PIECES))
-	else:
-		rects = merge(_pieces(part.chunk), FULL * PIECES)
+func _add_walkable(part: MapPart, rects: Array[Rect2i]) -> void:
 	if rects.is_empty():
 		return
 	# The engine joins two polygons of one area only along a side with the same ends, so
@@ -204,8 +268,9 @@ func _add_walkable(part: MapPart, is_plain: bool) -> void:
 				polygon.append(points[corner])
 		polygon.remove_at(polygon.size() - 1)
 		part.walk_polygons.append(polygon)
+	var clearance: int = CLEARANCE if part.level == Layers.Level.STREET else CLEARANCE_ABOVE
 	for corner: Vector2i in points:
-		part.walk_points.append(Vector2(_units(corner.x), _units(corner.y)))
+		part.walk_points.append(Vector2(_units(corner.x, clearance), _units(corner.y, clearance)))
 
 
 static func _between(values: Dictionary, low: int, high: int) -> Array[int]:
@@ -218,30 +283,28 @@ static func _between(values: Dictionary, low: int, high: int) -> Array[int]:
 
 
 ## The world units of a line between pieces, from the corner of the chunk.
-static func _units(line: int) -> int:
-	var rim: Array[int] = [0, CLEARANCE, CELL - CLEARANCE]
+static func _units(line: int, clearance: int) -> int:
+	var rim: Array[int] = [0, clearance, CELL - clearance]
 	return floori(line / float(PIECES)) * CELL + rim[line % PIECES]
 
 
 ## Marks the pieces of the chunk's own cells that are far enough from every obstacle.
-func _pieces(chunk: Vector2i) -> PackedByteArray:
+func _pieces(chunk: Vector2i, level: Layers.Level) -> PackedByteArray:
 	var width: int = FULL * PIECES
 	var marks: PackedByteArray = []
 	marks.resize(width * width)
 	for y: int in FULL:
 		for x: int in FULL:
 			var at: Vector2i = chunk * FULL + Vector2i(x, y)
-			if not _is_open(at.x, at.y):
-				continue
-			if _fill.cell_kind(at) == RegionFill.Cell.PLACE_OPEN:
+			if not _is_open(at.x, at.y, level) or not _is_ours(at, level):
 				continue
 			for piece_y: int in PIECES:
 				for piece_x: int in PIECES:
 					var side: Vector2i = Vector2i(piece_x - 1, piece_y - 1)
 					if (
-						_is_open(at.x + side.x, at.y)
-						and _is_open(at.x, at.y + side.y)
-						and _is_open(at.x + side.x, at.y + side.y)
+						_is_open(at.x + side.x, at.y, level)
+						and _is_open(at.x, at.y + side.y, level)
+						and _is_open(at.x + side.x, at.y + side.y, level)
 					):
 						marks[(y * PIECES + piece_y) * width + x * PIECES + piece_x] = 1
 	return marks

@@ -1,0 +1,254 @@
+[
+  {
+    "id": "dialogue.main.wren_date", "npc": "npc.act1.wren",
+    "when": [{"if": "stage", "quest": "quest.main.date", "stage": "play"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "effects": [{"do": "learn_cauterize"}],
+        "lines": [
+          {"text_key": "main.wren_date.a_1"},
+          {"text_key": "main.wren_date.a_2", "speaker": "npc.main.recorder"},
+          {"text_key": "main.wren_date.a_3", "speaker": "npc.main.recorder"},
+          {
+            "text_key": "main.wren_date.a_4", "speaker": "npc.main.recorder",
+            "when": [{"if": "open_clock", "not": true}]
+          },
+          {
+            "text_key": "main.wren_date.a_5", "speaker": "npc.main.recorder",
+            "when": [{"if": "open_clock"}]
+          },
+          {"text_key": "main.wren_date.a_6", "speaker": "npc.main.recorder"},
+          {"text_key": "main.wren_date.a_7", "speaker": "npc.main.recorder"}
+        ],
+        "next": [{"to": "b"}]
+      },
+      {
+        "id": "b",
+        "lines": [
+          {"text_key": "main.wren_date.b_1", "narration": true},
+          {"text_key": "main.wren_date.b_2", "when": [{"if": "open_clock", "not": true}]}
+        ],
+        "choices": [
+          {"text_key": "main.wren_date.b_c1", "to": "knew"},
+          {"text_key": "main.wren_date.b_c2", "to": "burn"}
+        ]
+      },
+      {
+        "id": "knew",
+        "lines": [{"text_key": "main.wren_date.knew_1"}, {"text_key": "main.wren_date.knew_2"}],
+        "choices": [
+          {
+            "text_key": "main.wren_date.knew_c1", "to": "after",
+            "effects": [{"do": "set_flag", "flag": "main.pressed_wren"}]
+          },
+          {"text_key": "main.wren_date.knew_c2", "to": "after"}
+        ]
+      },
+      {"id": "burn", "lines": [{"text_key": "main.wren_date.burn_1"}], "next": [{"to": "after"}]},
+      {"id": "after", "lines": [{"text_key": "main.wren_date.after_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.main.wren_count", "npc": "npc.act1.wren",
+    "when": [{"if": "stage", "quest": "quest.main.campus", "stage": "call"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "main.wren_count.a_1"}],
+        "choices": [{"text_key": "main.wren_count.a_c1", "to": "b"}]
+      },
+      {
+        "id": "b",
+        "lines": [
+          {"text_key": "main.wren_count.b_1", "narration": true},
+          {"text_key": "main.wren_count.b_2"},
+          {"text_key": "main.wren_count.b_3"}
+        ],
+        "choices": [
+          {"text_key": "main.wren_count.b_c1", "to": "ew"},
+          {"text_key": "main.wren_count.b_c2", "to": "ew"}
+        ]
+      },
+      {
+        "id": "ew",
+        "lines": [
+          {"text_key": "main.wren_count.ew_1", "narration": true},
+          {"text_key": "main.wren_count.ew_2"}
+        ],
+        "choices": [
+          {
+            "text_key": "main.wren_count.ew_c1", "to": "press",
+            "effects": [{"do": "set_flag", "flag": "main.pressed_wren"}]
+          },
+          {
+            "text_key": "main.wren_count.ew_c2", "to": "leave",
+            "effects": [{"do": "set_flag", "flag": "main.spared_wren"}]
+          }
+        ]
+      },
+      {"id": "press", "lines": [{"text_key": "main.wren_count.press_1"}], "next": [{"to": "next"}]},
+      {"id": "leave", "lines": [{"text_key": "main.wren_count.leave_1"}], "next": [{"to": "next"}]},
+      {
+        "id": "next",
+        "lines": [{"text_key": "main.wren_count.next_1"}, {"text_key": "main.wren_count.next_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.wren_road", "npc": "npc.act1.wren",
+    "when": [{"if": "stage", "quest": "quest.main.road", "stage": "call"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.wren_road.a_1"}, {"text_key": "main.wren_road.a_2"}],
+        "choices": [{"text_key": "main.wren_road.a_c1", "to": "b"}]
+      },
+      {
+        "id": "b",
+        "lines": [
+          {"text_key": "main.wren_road.b_1", "narration": true},
+          {"text_key": "main.wren_road.b_2"},
+          {"text_key": "main.wren_road.b_3"},
+          {"text_key": "main.wren_road.b_4"}
+        ],
+        "choices": [
+          {"text_key": "main.wren_road.b_c1", "to": "where"},
+          {"text_key": "main.wren_road.b_c2", "to": "end"}
+        ]
+      },
+      {
+        "id": "where", "lines": [{"text_key": "main.wren_road.where_1"}],
+        "choices": [{"text_key": "main.wren_road.where_c1", "to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.wren", "npc": "npc.act1.wren",
+    "when": [
+      {
+        "if": "any",
+        "of": [
+          {"if": "quest", "quest": "quest.main.terminal", "state": "active"},
+          {"if": "quest", "quest": "quest.main.rooftops", "state": "active"},
+          {"if": "quest", "quest": "quest.main.date", "state": "active"},
+          {"if": "quest", "quest": "quest.main.ways", "state": "active"},
+          {"if": "quest", "quest": "quest.main.tunnel", "state": "active"},
+          {"if": "quest", "quest": "quest.main.toll", "state": "active"},
+          {"if": "quest", "quest": "quest.main.campus", "state": "active"},
+          {"if": "quest", "quest": "quest.main.north", "state": "active"},
+          {"if": "quest", "quest": "quest.main.valley", "state": "active"},
+          {"if": "quest", "quest": "quest.main.choir", "state": "active"},
+          {"if": "quest", "quest": "quest.main.doctor", "state": "active"},
+          {"if": "quest", "quest": "quest.main.road", "state": "active"},
+          {"if": "quest", "quest": "quest.main.line", "state": "active"},
+          {"if": "quest", "quest": "quest.main.wren", "state": "active"},
+          {"if": "quest", "quest": "quest.main.way_out", "state": "active"},
+          {"if": "quest", "quest": "quest.main.way_out", "state": "completed"}
+        ]
+      }
+    ],
+    "priority": 5, "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true,
+        "lines": [
+          {
+            "text_key": "main.wren.hub_1",
+            "when": [{"if": "flag", "flag": "main.knows_wren", "not": true}]
+          },
+          {"text_key": "main.wren.hub_2", "when": [{"if": "flag", "flag": "main.knows_wren"}]}
+        ],
+        "choices": [
+          {"text_key": "main.wren.hub_c1", "to": "now"},
+          {"text_key": "main.wren.hub_c2", "to": "line", "once": true},
+          {"text_key": "main.wren.hub_c3", "to": "well", "once": true},
+          {
+            "text_key": "main.wren.hub_c4", "to": "long",
+            "when": [{"if": "cauterize", "known": true, "min": 0}]
+          },
+          {"text_key": "main.wren.hub_c5", "to": "end"}
+        ]
+      },
+      {
+        "id": "now",
+        "lines": [
+          {
+            "text_key": "main.wren.now_1",
+            "when": [{"if": "quest", "quest": "quest.main.terminal", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_2",
+            "when": [{"if": "quest", "quest": "quest.main.rooftops", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_3",
+            "when": [{"if": "quest", "quest": "quest.main.date", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_4",
+            "when": [{"if": "quest", "quest": "quest.main.ways", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_5",
+            "when": [{"if": "quest", "quest": "quest.main.tunnel", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_6",
+            "when": [{"if": "quest", "quest": "quest.main.toll", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_7",
+            "when": [{"if": "quest", "quest": "quest.main.campus", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_8",
+            "when": [{"if": "quest", "quest": "quest.main.north", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_9",
+            "when": [{"if": "quest", "quest": "quest.main.valley", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_10",
+            "when": [{"if": "quest", "quest": "quest.main.choir", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_11",
+            "when": [{"if": "quest", "quest": "quest.main.doctor", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_12",
+            "when": [{"if": "quest", "quest": "quest.main.road", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_13",
+            "when": [{"if": "quest", "quest": "quest.main.line", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_14",
+            "when": [{"if": "quest", "quest": "quest.main.wren", "state": "active"}]
+          },
+          {
+            "text_key": "main.wren.now_15",
+            "when": [{"if": "quest", "quest": "quest.main.way_out", "state": "active"}]
+          }
+        ],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "line", "lines": [{"text_key": "main.wren.line_1"}], "next": [{"to": "hub"}]},
+      {"id": "well", "lines": [{"text_key": "main.wren.well_1"}], "next": [{"to": "hub"}]},
+      {
+        "id": "long",
+        "lines": [
+          {"text_key": "main.wren.long_1", "when": [{"if": "cauterize", "min": 15}]},
+          {"text_key": "main.wren.long_2", "when": [{"if": "cauterize", "min": 8, "max": 14}]},
+          {"text_key": "main.wren.long_3", "when": [{"if": "cauterize", "max": 7}]}
+        ],
+        "next": [{"to": "hub"}]
+      }
+    ]
+  }
+]

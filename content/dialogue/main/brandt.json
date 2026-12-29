@@ -1,0 +1,148 @@
+[
+  {
+    "id": "dialogue.main.brandt_first", "npc": "npc.main.brandt",
+    "when": [{"if": "stage", "quest": "quest.main.toll", "stage": "brandt"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "main.brandt_first.a_1", "narration": true},
+          {"text_key": "main.brandt_first.a_2"},
+          {"text_key": "main.brandt_first.a_3"}
+        ],
+        "choices": [
+          {"text_key": "main.brandt_first.a_c1", "to": "price"},
+          {"text_key": "main.brandt_first.a_c2", "to": "mine"}
+        ]
+      },
+      {
+        "id": "mine", "lines": [{"text_key": "main.brandt_first.mine_1"}],
+        "next": [{"to": "price"}]
+      },
+      {
+        "id": "price", "lines": [{"text_key": "main.brandt_first.price_1"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.brandt_pay", "npc": "npc.main.brandt",
+    "when": [{"if": "stage", "quest": "quest.main.toll", "stage": "pay"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {
+            "text_key": "main.brandt_pay.a_1",
+            "when": [{"if": "item", "item": "item.fuel", "count": 3}]
+          },
+          {
+            "text_key": "main.brandt_pay.a_2",
+            "when": [{"if": "item", "item": "item.fuel", "count": 3, "not": true}]
+          }
+        ],
+        "choices": [
+          {
+            "text_key": "main.brandt_pay.a_c1", "to": "owe",
+            "when": [{"if": "item", "item": "item.fuel", "count": 3, "not": true}],
+            "effects": [{"do": "set_flag", "flag": "main.owes_brandt"}]
+          },
+          {"text_key": "main.brandt_pay.a_c2", "to": "end"}
+        ]
+      },
+      {
+        "id": "owe",
+        "lines": [
+          {"text_key": "main.brandt_pay.owe_1", "narration": true},
+          {"text_key": "main.brandt_pay.owe_2"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.brandt_campus", "npc": "npc.main.brandt",
+    "when": [{"if": "stage", "quest": "quest.main.toll", "stage": "hear"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "main.brandt_campus.a_1"}],
+        "choices": [
+          {"text_key": "main.brandt_campus.a_c1", "to": "campus"},
+          {"text_key": "main.brandt_campus.a_c2", "to": "river"}
+        ]
+      },
+      {
+        "id": "river", "effects": [{"do": "set_flag", "flag": "main.river_lead"}],
+        "lines": [{"text_key": "main.brandt_campus.river_1"}, {"text_key": "main.brandt_campus.river_2"}],
+        "next": [{"to": "b"}]
+      },
+      {"id": "b", "choices": [{"text_key": "main.brandt_campus.b_c1", "to": "campus"}]},
+      {
+        "id": "campus",
+        "effects": [
+          {"do": "set_flag", "flag": "main.river_lead"},
+          {"do": "set_flag", "flag": "main.toll_heard"}
+        ],
+        "lines": [
+          {"text_key": "main.brandt_campus.campus_1"},
+          {"text_key": "main.brandt_campus.campus_2"},
+          {"text_key": "main.brandt_campus.campus_3"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.brandt_wheel", "npc": "npc.main.brandt",
+    "when": [{"if": "stage", "quest": "quest.main.north", "stage": "wheel"}], "priority": 20,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "main.brandt_wheel.a_1"}, {"text_key": "main.brandt_wheel.a_2"}],
+        "choices": [
+          {"text_key": "main.brandt_wheel.a_c1", "to": "doc"},
+          {"text_key": "main.brandt_wheel.a_c2", "to": "wheel"}
+        ]
+      },
+      {"id": "doc", "lines": [{"text_key": "main.brandt_wheel.doc_1"}], "next": [{"to": "wheel"}]},
+      {
+        "id": "wheel",
+        "lines": [
+          {"text_key": "main.brandt_wheel.wheel_1", "narration": true},
+          {"text_key": "main.brandt_wheel.wheel_2"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.main.brandt", "npc": "npc.main.brandt", "start": [{"to": "hub"}],
+    "nodes": [
+      {
+        "id": "hub", "topics": true,
+        "lines": [
+          {"text_key": "main.brandt.hub_1", "when": [{"if": "flag", "flag": "main.owes_brandt"}]},
+          {
+            "text_key": "main.brandt.hub_2",
+            "when": [{"if": "flag", "flag": "main.owes_brandt", "not": true}]
+          }
+        ],
+        "choices": [
+          {"text_key": "main.brandt.hub_c1", "to": "stay", "once": true},
+          {"text_key": "main.brandt.hub_c2", "to": "river"},
+          {"text_key": "main.brandt.hub_c3", "to": "end"}
+        ]
+      },
+      {"id": "stay", "lines": [{"text_key": "main.brandt.stay_1"}], "next": [{"to": "hub"}]},
+      {
+        "id": "river", "effects": [{"do": "set_flag", "flag": "main.river_lead"}],
+        "lines": [{"text_key": "main.brandt.river_1"}, {"text_key": "main.brandt.river_2"}],
+        "next": [{"to": "hub"}]
+      }
+    ]
+  }
+]

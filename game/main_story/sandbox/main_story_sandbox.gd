@@ -20,6 +20,7 @@ func _ready() -> void:
 		for index: int in PEOPLE[row].size():
 			var at: Vector2 = Vector2(Units.m(9.0 + STEP_M * index), Units.m(ROW_M * row - 5.0))
 			people.add(PEOPLE[row][index] as StringName, StorySpot.at(at, Layers.Level.STREET))
+	people.update()
 	var radio: NpcRadioSet = (
 		(load("res://game/npc/npc_radio_set.tscn") as PackedScene).instantiate() as NpcRadioSet
 	)
