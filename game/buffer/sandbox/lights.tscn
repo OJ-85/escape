@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://game/core/sandbox/sandbox.tscn" id="1"]
+[ext_resource type="Script" path="res://game/buffer/sandbox/lights.gd" id="2"]
+[ext_resource type="PackedScene" path="res://game/core/sandbox/wall.tscn" id="3"]
+
+[node name="Lights" groups=["senses_presented"] instance=ExtResource("1")]
+script = ExtResource("2")
+player_position = Vector2(-700, 96)
+start_hour = 23.5
+
+[node name="WestWall" parent="." instance=ExtResource("3")]
+position = Vector2(-448, 40)
+size = Vector2(96, 24)
+
+[node name="MiddleWall" parent="." instance=ExtResource("3")]
+position = Vector2(0, 40)
+size = Vector2(112, 24)
+
+[node name="EastWall" parent="." instance=ExtResource("3")]
+position = Vector2(448, 40)
+size = Vector2(96, 24)

@@ -1,0 +1,41 @@
+[
+  {
+    "id": "enemy.line_searchlight",
+    "tags": [
+      "human",
+      "machine"
+    ],
+    "team": "fca",
+    "colour": "#ffffff",
+    "memory_seconds": 5,
+    "hearing_threshold": 1.0,
+    "name_key": "buffer.line_searchlight",
+    "scene": "res://game/humans/machines/searchlight.tscn",
+    "health": 60,
+    "radius_m": 0.5,
+    "turn_speed_dps": 55,
+    "sight_range_m": 25,
+    "sight_angle_deg": 26,
+    "dark_sight_share": 0.6,
+    "notice_seconds": 0.32,
+    "sound_notice": "sfx.machine.searchlight_notice",
+    "params": {
+      "hum": "sfx.machine.searchlight",
+      "call_m": 45,
+      "sweep_degrees": 90,
+      "sweep_dps": 11,
+      "needs_lamp": true,
+      "lamp": {
+        "radius_m": 24,
+        "cone_degrees": 26,
+        "brightness": 1.7
+      },
+      "drops": [
+        {
+          "item": "item.electronics",
+          "chance": 0.6
+        }
+      ]
+    }
+  }
+]
