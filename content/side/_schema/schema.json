@@ -1,0 +1,74 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "location",
+    "cell"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "location": {
+      "type": "string",
+      "pattern": "^location\\."
+    },
+    "cell": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Column and row on the street level of the location."
+    },
+    "person": {
+      "type": "string",
+      "x-ref": "npcs",
+      "description": "Somebody who lives here. Only id, location and cell go with it."
+    },
+    "prop": {
+      "type": "string",
+      "x-asset": true
+    },
+    "angle": {
+      "type": "number"
+    },
+    "use_key": {
+      "type": "string",
+      "x-text": true,
+      "description": "The prompt."
+    },
+    "hold": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Seconds to hold the button."
+    },
+    "dialogue": {
+      "type": "string",
+      "x-ref": "dialogue"
+    },
+    "when": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "if"
+        ],
+        "properties": {
+          "if": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

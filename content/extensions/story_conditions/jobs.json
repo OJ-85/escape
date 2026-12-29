@@ -1,0 +1,13 @@
+{
+  "entries": [
+    {
+      "id": "job_offered",
+      "script": "res://game/jobs/job_rules.gd",
+      "params": {
+        "fields": {
+          "quest": "ref:quests"
+        }
+      }
+    }
+  ]
+}

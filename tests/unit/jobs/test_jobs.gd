@@ -1,0 +1,53 @@
+extends GutTest
+## What is on offer on which day.
+
+const FACTIONS: Array[String] = ["holdouts", "ferrymen", "choir", "fca"]
+
+
+func test_every_job_comes_up_and_every_day_has_three() -> void:
+	for faction: String in FACTIONS:
+		var seen: Dictionary[StringName, bool] = {}
+		for day: int in range(1, 200):
+			var offers: Array[StringName] = JobBoard.offers(faction, day)
+			assert_eq(offers.size(), JobBoard.JOBS_A_DAY, "%s on day %d" % [faction, day])
+			assert_eq(offers, JobBoard.offers(faction, day), "the same when asked again")
+			for quest: StringName in offers:
+				seen[quest] = true
+		for each: ContentDef in Content.registry(JobBoard.KIND).all():
+			if String(each.id).get_slice(".", 1) == faction:
+				for quest: StringName in (each as JobDef).quests():
+					assert_true(seen.has(quest), "%s is offered some day" % quest)
+
+
+func test_every_job_is_a_quest_that_can_be_taken_again() -> void:
+	for each: ContentDef in Content.registry(JobBoard.KIND).all():
+		for quest: StringName in (each as JobDef).quests():
+			assert_true(Content.quests.has(quest), quest)
+			var def: QuestDef = Content.quests.get_def(quest) as QuestDef
+			assert_gt(def.repeat_after_hours, 0.0, quest)
+
+
+func test_places_of_jobs_are_in_every_run() -> void:
+	for each: ContentDef in Content.registry(JobBoard.KIND).all():
+		for target: Dictionary in (each as JobDef).targets:
+			if not target.has("location"):
+				continue
+			var id: StringName = StringName(target["location"] as String)
+			var region: RegionDef = RegionDef.find(
+				StringName("region." + String(id).get_slice(".", 1))
+			)
+			for run_seed: int in 12:
+				var plan: RegionPlan = RegionGenerator.generate(region, run_seed)
+				assert_not_null(plan.place(id), "%s with seed %d" % [id, run_seed])
+
+
+## Those who only live by day are few, and once they are dead the job could not be finished.
+func test_whatever_is_hunted_comes_back_with_the_nights() -> void:
+	var nightly: Dictionary[StringName, bool] = {}
+	for each: ContentDef in Content.registry(&"night_spawns").all():
+		nightly[(each as NightSpawnDef).enemy] = true
+	for each: ContentDef in Content.registry(JobBoard.KIND).all():
+		if (each as JobDef).kind == &"hunt":
+			for target: Dictionary in (each as JobDef).targets:
+				var enemy: StringName = StringName(target["enemy"] as String)
+				assert_true(nightly.has(enemy), "%s hunts %s" % [each.id, enemy])

@@ -1,0 +1,327 @@
+[
+  {
+    "id": "dialogue.jobs.fca_offer",
+    "npc": "npc.buffer.amsel",
+    "mode": "topic",
+    "topic_key": "jobs.fca.topic",
+    "start": [{"to": "list"}],
+    "nodes": [
+      {
+        "id": "list",
+        "lines": [{"text_key": "jobs.fca.hello"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca_clear_razed_street.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_clear_razed_street"}],
+            "to": "job_fca_clear_razed_street"
+          },
+          {
+            "text_key": "jobs.fca_clear_last_house.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_clear_last_house"}],
+            "to": "job_fca_clear_last_house"
+          },
+          {
+            "text_key": "jobs.fca_clear_convoy_wreck.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_clear_convoy_wreck"}],
+            "to": "job_fca_clear_convoy_wreck"
+          },
+          {
+            "text_key": "jobs.fca_hunt_brute.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_hunt_brute"}],
+            "to": "job_fca_hunt_brute"
+          },
+          {
+            "text_key": "jobs.fca_hunt_bloater.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_hunt_bloater"}],
+            "to": "job_fca_hunt_bloater"
+          },
+          {
+            "text_key": "jobs.fca_bring_painkillers.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_bring_painkillers"}],
+            "to": "job_fca_bring_painkillers"
+          },
+          {
+            "text_key": "jobs.fca_bring_bandage.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_bring_bandage"}],
+            "to": "job_fca_bring_bandage"
+          },
+          {
+            "text_key": "jobs.fca_bring_battery.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_bring_battery"}],
+            "to": "job_fca_bring_battery"
+          },
+          {
+            "text_key": "jobs.fca_inspect_relay_station.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_inspect_relay_station"}],
+            "to": "job_fca_inspect_relay_station"
+          },
+          {
+            "text_key": "jobs.fca_inspect_river_boom.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_inspect_river_boom"}],
+            "to": "job_fca_inspect_river_boom"
+          },
+          {
+            "text_key": "jobs.fca_reader_trench_line.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_reader_trench_line"}],
+            "to": "job_fca_reader_trench_line"
+          },
+          {
+            "text_key": "jobs.fca_reader_burn_pit.title",
+            "when": [{"if": "job_offered", "quest": "quest.jobs.fca_reader_burn_pit"}],
+            "to": "job_fca_reader_burn_pit"
+          },
+          {"text_key": "jobs.fca.leave", "to": "end"}
+        ]
+      },
+      {
+        "id": "job_fca_clear_razed_street",
+        "lines": [{"text_key": "jobs.fca_clear_razed_street.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_clear_razed_street"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_clear_last_house",
+        "lines": [{"text_key": "jobs.fca_clear_last_house.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_clear_last_house"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_clear_convoy_wreck",
+        "lines": [{"text_key": "jobs.fca_clear_convoy_wreck.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_clear_convoy_wreck"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_hunt_brute",
+        "lines": [{"text_key": "jobs.fca_hunt_brute.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_hunt_brute"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_hunt_bloater",
+        "lines": [{"text_key": "jobs.fca_hunt_bloater.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_hunt_bloater"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_bring_painkillers",
+        "lines": [{"text_key": "jobs.fca_bring_painkillers.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_bring_painkillers"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_bring_bandage",
+        "lines": [{"text_key": "jobs.fca_bring_bandage.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_bring_bandage"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_bring_battery",
+        "lines": [{"text_key": "jobs.fca_bring_battery.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_bring_battery"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_inspect_relay_station",
+        "lines": [{"text_key": "jobs.fca_inspect_relay_station.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_inspect_relay_station"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_inspect_river_boom",
+        "lines": [{"text_key": "jobs.fca_inspect_river_boom.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_inspect_river_boom"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_reader_trench_line",
+        "lines": [{"text_key": "jobs.fca_reader_trench_line.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_reader_trench_line"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      },
+      {
+        "id": "job_fca_reader_burn_pit",
+        "lines": [{"text_key": "jobs.fca_reader_burn_pit.offer"}],
+        "choices": [
+          {
+            "text_key": "jobs.fca.accept",
+            "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.jobs.fca_reader_burn_pit"}]
+          },
+          {"text_key": "jobs.fca.other", "to": "list"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.jobs.fca_clear_razed_street_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_clear_razed_street", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_clear_last_house_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_clear_last_house", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_clear_convoy_wreck_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_clear_convoy_wreck", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_hunt_brute_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_hunt_brute", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_hunt_bloater_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_hunt_bloater", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_bring_painkillers_done",
+    "npc": "npc.buffer.amsel",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.fca_bring_painkillers", "stage": "work"},
+      {"if": "item", "item": "item.painkillers", "count": 3}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_bring_bandage_done",
+    "npc": "npc.buffer.amsel",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.fca_bring_bandage", "stage": "work"},
+      {"if": "item", "item": "item.bandage", "count": 5}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_bring_battery_done",
+    "npc": "npc.buffer.amsel",
+    "when": [
+      {"if": "stage", "quest": "quest.jobs.fca_bring_battery", "stage": "work"},
+      {"if": "item", "item": "item.battery", "count": 2}
+    ],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_inspect_relay_station_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_inspect_relay_station", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_inspect_river_boom_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_inspect_river_boom", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_reader_trench_line_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_reader_trench_line", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  },
+  {
+    "id": "dialogue.jobs.fca_reader_burn_pit_done",
+    "npc": "npc.buffer.amsel",
+    "when": [{"if": "stage", "quest": "quest.jobs.fca_reader_burn_pit", "stage": "report"}],
+    "priority": 12,
+    "start": [{"to": "a"}],
+    "nodes": [{"id": "a", "lines": [{"text_key": "jobs.fca.thanks"}], "next": [{"to": "end"}]}]
+  }
+]

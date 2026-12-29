@@ -1,0 +1,66 @@
+[
+  {"id": "npc.side.nobody", "name_key": "side.nobody.name", "look": "survivor", "colour": "#a08c78"},
+  {
+    "id": "npc.side.voice",
+    "name_key": "side.voice.name",
+    "look": "survivor",
+    "colour": "#a08c78",
+    "barks": ["side.voice.bark_1"]
+  },
+  {
+    "id": "npc.side.ines",
+    "name_key": "side.ines.name",
+    "look": "survivor",
+    "colour": "#a08c78",
+    "barks": ["side.ines.bark_1"]
+  },
+  {
+    "id": "npc.side.garrick",
+    "name_key": "side.garrick.name",
+    "look": "survivor",
+    "colour": "#8f7d63",
+    "faction": "faction.holdouts",
+    "barks": ["side.garrick.bark_1", "side.garrick.bark_2"],
+    "essential": true
+  },
+  {
+    "id": "npc.side.lorne",
+    "name_key": "side.lorne.name",
+    "look": "survivor",
+    "colour": "#6f7f8c",
+    "faction": "faction.holdouts",
+    "barks": ["side.lorne.bark_1", "side.lorne.bark_2"],
+    "essential": true
+  },
+  {
+    "id": "npc.side.craneman",
+    "name_key": "side.craneman.name",
+    "look": "survivor",
+    "colour": "#a08c78",
+    "barks": ["side.craneman.bark_1"]
+  },
+  {
+    "id": "npc.side.lineman",
+    "name_key": "side.lineman.name",
+    "look": "ferryman",
+    "colour": "#a08a4a",
+    "faction": "faction.ferrymen",
+    "barks": ["side.lineman.bark_1", "side.lineman.bark_2"],
+    "essential": true
+  },
+  {
+    "id": "npc.side.lookout",
+    "name_key": "side.lookout.name",
+    "look": "survivor",
+    "colour": "#a08c78",
+    "barks": ["side.lookout.bark_1"]
+  },
+  {
+    "id": "npc.side.walker",
+    "name_key": "side.walker.name",
+    "look": "survivor",
+    "colour": "#7a8a70",
+    "barks": ["side.walker.bark_1", "side.walker.bark_2"],
+    "essential": true
+  }
+]

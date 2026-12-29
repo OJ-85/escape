@@ -1,0 +1,132 @@
+[
+  {
+    "id": "quest.side.dead_letters",
+    "title_key": "side.dead_letters.title",
+    "summary_key": "side.dead_letters.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "force", "amount": 150},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 10},
+      {"do": "give_item", "item": "item.first_aid_kit"}
+    ],
+    "stages": [
+      {
+        "id": "deliver",
+        "text_key": "side.dead_letters.deliver",
+        "objectives": [
+          {
+            "id": "house",
+            "type": "meet",
+            "text_key": "side.dead_letters.deliver_house",
+            "when": [{"if": "flag", "flag": "side.dead_letters.house"}]
+          },
+          {
+            "id": "trench",
+            "type": "meet",
+            "text_key": "side.dead_letters.deliver_trench",
+            "when": [{"if": "flag", "flag": "side.dead_letters.trench"}]
+          },
+          {
+            "id": "relay",
+            "type": "meet",
+            "text_key": "side.dead_letters.deliver_relay",
+            "when": [{"if": "flag", "flag": "side.dead_letters.relay"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.pen_six",
+    "title_key": "side.pen_six.title",
+    "summary_key": "side.pen_six.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "wits", "amount": 150},
+      {"do": "give_item", "item": "item.suppressant", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "trace",
+        "text_key": "side.pen_six.trace",
+        "objectives": [
+          {
+            "id": "record",
+            "type": "meet",
+            "text_key": "side.pen_six.trace_record",
+            "when": [{"if": "flag", "flag": "side.pen_six.record"}]
+          }
+        ]
+      },
+      {
+        "id": "ash",
+        "text_key": "side.pen_six.ash",
+        "objectives": [
+          {
+            "id": "pit",
+            "type": "meet",
+            "text_key": "side.pen_six.ash_pit",
+            "when": [{"if": "flag", "flag": "side.pen_six.pit"}]
+          }
+        ]
+      },
+      {
+        "id": "page",
+        "text_key": "side.pen_six.page",
+        "objectives": [
+          {
+            "id": "filed",
+            "type": "meet",
+            "text_key": "side.pen_six.page_filed",
+            "when": [{"if": "flag", "flag": "side.pen_six.filed"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.side.white_string",
+    "title_key": "side.white_string.title",
+    "summary_key": "side.white_string.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "force", "amount": 130},
+      {"do": "give_item", "item": "item.pipe_bomb", "count": 2}
+    ],
+    "stages": [
+      {
+        "id": "follow",
+        "text_key": "side.white_string.follow",
+        "objectives": [
+          {
+            "id": "belt",
+            "type": "meet",
+            "text_key": "side.white_string.follow_belt",
+            "when": [{"if": "flag", "flag": "side.white_string.belt"}]
+          }
+        ]
+      },
+      {
+        "id": "reel",
+        "text_key": "side.white_string.reel",
+        "objectives": [
+          {
+            "id": "met",
+            "type": "meet",
+            "text_key": "side.white_string.reel_met",
+            "when": [{"if": "flag", "flag": "side.white_string.met"}]
+          }
+        ]
+      },
+      {
+        "id": "cloth",
+        "text_key": "side.white_string.cloth",
+        "objectives": [
+          {
+            "id": "done",
+            "type": "meet",
+            "text_key": "side.white_string.cloth_done",
+            "when": [{"if": "flag", "flag": "side.white_string.done"}]
+          }
+        ]
+      }
+    ]
+  }
+]

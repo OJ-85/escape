@@ -1,0 +1,144 @@
+[
+  {
+    "id": "job.fca.board",
+    "kind": "board",
+    "giver": "npc.buffer.amsel",
+    "faction": "faction.fca",
+    "words": {
+      "topic": "Does the Authority have work for me?",
+      "hello": "Officially you do not exist, and so you cannot be refused. These are open.",
+      "accept": "Put me down for it.",
+      "other": "What else is open?",
+      "leave": "No.",
+      "report": "Report to Amsel at the field hospital",
+      "thanks": "Noted, under a name that is not yours. The stores will not miss this."
+    }
+  },
+  {
+    "id": "job.fca.clear",
+    "kind": "clear",
+    "words": {
+      "title": "Clear {name}",
+      "summary": "Infected have come through the wire at {name}.",
+      "offer": "Contacts inside the wire at {name}. A patrol would need three signatures. You need none.",
+      "work": "Clear {name}"
+    },
+    "targets": [
+      {
+        "key": "razed_street",
+        "name": "the razed street",
+        "location": "location.buffer.razed_street",
+        "enemy": "enemy.husk",
+        "count": 7
+      },
+      {
+        "key": "last_house",
+        "name": "the last house",
+        "location": "location.buffer.last_house",
+        "enemy": "enemy.sprinter",
+        "count": 4
+      },
+      {
+        "key": "convoy_wreck",
+        "name": "the wrecked convoy",
+        "location": "location.buffer.convoy_wreck",
+        "enemy": "enemy.husk",
+        "count": 6
+      }
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 12},
+      {"do": "give_item", "item": "item.first_aid_kit"}
+    ],
+    "reputation": 5,
+    "rest_hours": 48
+  },
+  {
+    "id": "job.fca.hunt",
+    "kind": "hunt",
+    "words": {
+      "title": "Reduce {name}",
+      "summary": "The quota is not met.",
+      "offer": "There is a quota, and it is not met. {name} would meet it. I am sorry. That is the word on the form.",
+      "work": "Put down {name}"
+    },
+    "targets": [
+      {"key": "brute", "name": "one brute", "enemy": "enemy.brute", "count": 1},
+      {"key": "bloater", "name": "three bloaters", "enemy": "enemy.bloater", "count": 3}
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.pipe_bomb", "count": 2},
+      {"do": "give_item", "item": "item.first_aid_kit"}
+    ],
+    "reputation": 6,
+    "rest_hours": 60
+  },
+  {
+    "id": "job.fca.bring",
+    "kind": "bring",
+    "words": {
+      "title": "Hand in {name}",
+      "summary": "The hospital's own order was refused.",
+      "offer": "The ward ordered {name}. The order came back with a stamp on it. If they were to appear on my desk, I would not look up.",
+      "work": "Bring Amsel {name}"
+    },
+    "targets": [
+      {"key": "painkillers", "name": "three packs of painkillers", "item": "item.painkillers", "count": 3},
+      {"key": "bandage", "name": "five bandages", "item": "item.bandage", "count": 5},
+      {"key": "battery", "name": "two batteries", "item": "item.battery", "count": 2}
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.respirator_filter", "count": 2},
+      {"do": "give_item", "item": "item.rifle_rounds", "count": 8}
+    ],
+    "reputation": 5,
+    "rest_hours": 60
+  },
+  {
+    "id": "job.fca.inspect",
+    "kind": "scout",
+    "words": {
+      "title": "Inspect {name}",
+      "summary": "Somebody has to have seen {name} this week.",
+      "offer": "The log says that {name} was inspected this week. I wrote that. I would like it to be true.",
+      "work": "Go to {name}"
+    },
+    "targets": [
+      {"key": "relay_station", "name": "the relay station", "location": "location.buffer.relay_station"},
+      {"key": "river_boom", "name": "the river boom", "location": "location.buffer.river_boom"}
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.battery", "count": 2},
+      {"do": "give_item", "item": "item.energy_drink"}
+    ],
+    "reputation": 3,
+    "rest_hours": 36
+  },
+  {
+    "id": "job.fca.reader",
+    "kind": "handle",
+    "words": {
+      "title": "Read the meter at {name}",
+      "summary": "The meter at {name} no longer reports.",
+      "offer": "The meter at {name} no longer reports. Press the button, and it will. It is a grey box and it is not armed. I asked.",
+      "work": "Reset the meter at {name}",
+      "use": "Reset the meter"
+    },
+    "targets": [
+      {
+        "key": "trench_line",
+        "name": "the trench line",
+        "location": "location.buffer.trench_line",
+        "cell": [19, 8]
+      },
+      {"key": "burn_pit", "name": "the burn pit", "location": "location.buffer.burn_pit", "cell": [27, 12]}
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.electronics", "count": 2},
+      {"do": "give_item", "item": "item.suppressant"}
+    ],
+    "reputation": 4,
+    "rest_hours": 48,
+    "prop": "sprite.buffer.desk_radio"
+  }
+]

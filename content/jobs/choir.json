@@ -1,0 +1,127 @@
+[
+  {
+    "id": "job.choir.board",
+    "kind": "board",
+    "giver": "npc.coldwater.wick",
+    "faction": "faction.choir",
+    "words": {
+      "topic": "Is there something I can do for the Choir?",
+      "hello": "You ask as if it were a shop. But yes. There is always something that wants doing.",
+      "accept": "I will.",
+      "other": "Is there anything else?",
+      "leave": "Not now.",
+      "report": "Tell Sister Wick",
+      "thanks": "It was heard. Take this. It is not payment, so do not count it."
+    }
+  },
+  {
+    "id": "job.choir.quiet",
+    "kind": "clear",
+    "words": {
+      "title": "Quiet {name}",
+      "summary": "The ones at {name} have lost the song.",
+      "offer": "There are some at {name} who have lost the song. They only shout now. It is no kindness to leave them so.",
+      "work": "Quiet the lost ones at {name}"
+    },
+    "targets": [
+      {
+        "key": "company_row",
+        "name": "Company Row",
+        "location": "location.coldwater.company_row",
+        "enemy": "enemy.husk",
+        "count": 6
+      },
+      {
+        "key": "orchard_farm",
+        "name": "the orchard",
+        "location": "location.coldwater.orchard_farm",
+        "enemy": "enemy.sprinter",
+        "count": 4
+      }
+    ],
+    "rewards": [{"do": "give_item", "item": "item.suppressant"}, {"do": "give_item", "item": "item.pine_tea"}],
+    "reputation": 5,
+    "rest_hours": 48
+  },
+  {
+    "id": "job.choir.hunt",
+    "kind": "hunt",
+    "words": {
+      "title": "Put {name} to rest",
+      "summary": "Some are in pain, even now.",
+      "offer": "{name}. They are in pain. You can hear it, if you do not run. Put them to rest, wherever they have gone.",
+      "work": "Put {name} to rest"
+    },
+    "targets": [
+      {"key": "shrieker", "name": "two shriekers", "enemy": "enemy.shrieker", "count": 2},
+      {"key": "spitter", "name": "two spitters", "enemy": "enemy.spitter", "count": 2}
+    ],
+    "rewards": [{"do": "give_item", "item": "item.suppressant"}, {"do": "give_item", "item": "item.bolts", "count": 6}],
+    "reputation": 6,
+    "rest_hours": 60
+  },
+  {
+    "id": "job.choir.bring",
+    "kind": "bring",
+    "words": {
+      "title": "Bring {name}",
+      "summary": "The hall has a use for it.",
+      "offer": "The sick in the hall need {name}. They would not ask you. So I do.",
+      "work": "Bring Sister Wick {name}"
+    },
+    "targets": [
+      {"key": "bandage", "name": "four bandages", "item": "item.bandage", "count": 4},
+      {"key": "water_bottle", "name": "three bottles of water", "item": "item.water_bottle", "count": 3},
+      {"key": "cloth", "name": "five pieces of cloth", "item": "item.cloth", "count": 5}
+    ],
+    "rewards": [
+      {"do": "give_item", "item": "item.pine_tea", "count": 2},
+      {"do": "give_item", "item": "item.chemicals", "count": 2}
+    ],
+    "reputation": 4,
+    "rest_hours": 60
+  },
+  {
+    "id": "job.choir.walk",
+    "kind": "scout",
+    "words": {
+      "title": "Walk to {name}",
+      "summary": "A walk that the Choir makes, and nobody has made it lately.",
+      "offer": "We used to walk to {name} every seventh day. Now we are few. Go for us. You need not say anything there.",
+      "work": "Walk to {name}"
+    },
+    "targets": [
+      {"key": "beekeeper", "name": "the beekeeper's house", "location": "location.coldwater.beekeeper"},
+      {"key": "fire_tower", "name": "the fire tower", "location": "location.coldwater.fire_tower"},
+      {"key": "spillway", "name": "the spillway", "location": "location.coldwater.spillway"}
+    ],
+    "rewards": [{"do": "give_item", "item": "item.hot_meal"}, {"do": "give_item", "item": "item.bloom", "count": 2}],
+    "reputation": 3,
+    "rest_hours": 36
+  },
+  {
+    "id": "job.choir.lamp",
+    "kind": "handle",
+    "words": {
+      "title": "A lamp for {name}",
+      "summary": "The lamp at {name} has gone out.",
+      "offer": "The lamp at {name} has gone out. It is only a lamp. But somebody may be on the road who thinks of it as a promise.",
+      "work": "Light the lamp at {name}",
+      "use": "Light the lamp"
+    },
+    "targets": [
+      {
+        "key": "old_chapel",
+        "name": "the old chapel",
+        "location": "location.coldwater.old_chapel",
+        "cell": [10, 15]
+      },
+      {"key": "mine", "name": "the mine", "location": "location.coldwater.mine", "cell": [8, 21]},
+      {"key": "sawmill", "name": "the sawmill", "location": "location.coldwater.sawmill", "cell": [26, 21]}
+    ],
+    "rewards": [{"do": "give_item", "item": "item.flares", "count": 2}, {"do": "give_item", "item": "item.bandage"}],
+    "reputation": 4,
+    "rest_hours": 48,
+    "prop": "sprite.world.nightstand"
+  }
+]
