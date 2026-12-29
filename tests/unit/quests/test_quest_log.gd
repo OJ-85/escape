@@ -230,9 +230,7 @@ func test_a_worn_item_counts_as_collected() -> void:
 			if grid.at(index) != null:
 				carried.equip(grid, index)
 	assert_not_null(carried.worn(&"light"), "the torch is on")
-	var goal: Dictionary = {
-		"id": "light", "type": "collect", "text_key": "x", "item": "item.torch"
-	}
+	var goal: Dictionary = {"id": "light", "type": "collect", "text_key": "x", "item": "item.torch"}
 	var id: StringName = _quest(&"quest.test.worn", [{"id": "one", "objectives": [goal]}])
 	quests.start(id)
 	quests.refresh()
