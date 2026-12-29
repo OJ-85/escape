@@ -39,7 +39,7 @@ Read input only through these actions, never through keys or buttons. The test b
 | `ui_tab_previous` | Previous tab in a menu | Page up | LB |
 | `debug_console` | Console | ` or F1 | - |
 
-Godot's built-in `ui_*` actions move focus, accept and cancel in menus.
+Godot's built-in `ui_*` actions move focus, accept and cancel in menus. The engine gives `ui_accept` and `ui_cancel` no gamepad button, so `project.godot` adds A and B.
 
 - Movement and aim are analogue. Read them with `Input.get_vector`, which also applies the dead zone.
 - Aim comes from the right stick when it is outside the dead zone, otherwise from the mouse pointer if the mouse was used last.

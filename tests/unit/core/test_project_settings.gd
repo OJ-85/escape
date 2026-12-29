@@ -15,3 +15,12 @@ func test_untyped_declarations_are_errors() -> void:
 func test_world_has_no_gravity() -> void:
 	var gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 	assert_eq(gravity, 0.0, "the game is seen from above")
+
+
+func test_menus_can_be_used_with_a_gamepad() -> void:
+	var press: InputEventJoypadButton = InputEventJoypadButton.new()
+	press.pressed = true
+	press.button_index = JOY_BUTTON_A
+	assert_true(press.is_action_pressed(&"ui_accept"))
+	press.button_index = JOY_BUTTON_B
+	assert_true(press.is_action_pressed(&"ui_cancel"))
