@@ -1,11 +1,12 @@
 class_name HideoutSystem
 extends Node
 ## One per world. Remembers every hideout, runs its generator and its Heat while the player is
-## anywhere, and puts barricades at its entrances.
+## anywhere, puts barricades at its entrances, and makes ultraviolet light hurt the infected.
 
 const GROUP: StringName = &"hideout_system"
 const SECTION: StringName = &"hideouts"
 const DIRECTOR: StringName = &"director"
+const AVOIDS_UV: StringName = &"avoids_uv"
 
 ## Between siege_started and siege_ended.
 var is_besieged: bool = false
@@ -15,6 +16,7 @@ var last_bed: Vector2 = Vector2.ZERO
 
 var _states: Dictionary[StringName, HideoutState] = {}
 var _minutes: float = -1.0
+var _until_burn: float = 0.0
 var _tuning: TuningTable = Content.tuning(&"hideout")
 
 
@@ -45,6 +47,13 @@ func _process(_delta: float) -> void:
 	if _minutes >= 0.0 and now > _minutes:
 		advance(now - _minutes)
 	_minutes = now
+
+
+func _physics_process(delta: float) -> void:
+	_until_burn -= delta
+	if _until_burn <= 0.0:
+		_until_burn = _tuning.number("uv.tick_seconds")
+		_burn(_until_burn)
 
 
 # --- Finding hideouts
@@ -108,8 +117,9 @@ func advance(minutes: float) -> void:
 	for state: HideoutState in _states.values():
 		state.power.advance(minutes)
 		if state.is_claimed and not GameClock.is_night():
-			var cooled: float = _tuning.number("heat.cooling_per_hour") * minutes / 60.0
-			state.set_heat(state.heat - cooled)
+			var per_hour: float = -_tuning.number("heat.cooling_per_hour")
+			per_hour += _tuning.number("heat.per_lamp_hour") * _lit_lamps(state)
+			state.set_heat(state.heat + per_hour * minutes / 60.0)
 
 
 ## Stops the generators around a place, for in-game events such as a power cut.
@@ -187,3 +197,45 @@ func _on_phase_changed(_from: StringName, to: StringName) -> void:
 
 func _on_siege(_id: StringName, active: bool) -> void:
 	is_besieged = active
+
+
+func _lit_lamps(state: HideoutState) -> int:
+	var lit: int = 0
+	for node: Node in get_tree().get_nodes_in_group(HideoutFitting.GROUP):
+		var lamp: HideoutLamp = node as HideoutLamp
+		if lamp != null and lamp.hideout_id == state.id and state.power.feeds(lamp.load_id()):
+			lit += 1
+	return lit
+
+
+# --- Ultraviolet light
+
+
+func _burn(seconds: float) -> void:
+	for node: Node in get_tree().get_nodes_in_group(Groups.INFECTED):
+		var infected: Infected = node as Infected
+		var sensor: LightSensor = LightSensor.of(node)
+		if infected == null or infected.def == null or sensor == null:
+			continue
+		if sensor.uv < _tuning.number("uv.least"):
+			continue
+		var amount: float = _tuning.number("uv.damage_per_second") * sensor.uv * seconds
+		HealthComponent.of(infected).apply_damage(DamageInfo.create(amount, DamageInfo.UV))
+		# One held by a trap stays and burns.
+		var is_free: bool = infected.state not in [Infected.State.DEAD, Infected.State.STAGGER]
+		if is_free and not infected.def.has_tag(AVOIDS_UV):
+			_drive_off(infected)
+
+
+## It turns away from the light and has to notice its prey again.
+func _drive_off(infected: Infected) -> void:
+	var at: Vector2 = infected.global_position
+	var away: Vector2 = Vector2.ZERO
+	for node: Node in get_tree().get_nodes_in_group(Groups.LIGHT_SOURCE):
+		var light: WorldLight = node as WorldLight
+		if light != null and light.enabled and light.uv > 0.0:
+			away += light.global_position.direction_to(at) * light.strength_at(at)
+	if away.is_zero_approx():
+		away = -Vector2.from_angle(infected.global_rotation)
+	infected.behaviour.investigate(at + away.normalized() * Units.m(_tuning.number("uv.flee_m")))
+	infected.perception.forget()

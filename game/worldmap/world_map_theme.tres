@@ -1,0 +1,19 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/licensed/worldmap/patrick_hand.ttf" id="hand"]
+[ext_resource type="FontFile" path="res://assets/licensed/ui/barlow_condensed_semibold.res" id="print"]
+
+[resource]
+MapPaper/colors/building = Color(0.62, 0.53, 0.41, 0.55)
+MapPaper/colors/ink = Color(0.16, 0.15, 0.15, 1)
+MapPaper/colors/land = Color(0.56, 0.6, 0.42, 0.42)
+MapPaper/colors/paper = Color(0.8, 0.735, 0.59, 1)
+MapPaper/colors/pencil = Color(0.67, 0.13, 0.1, 1)
+MapPaper/colors/print = Color(0.36, 0.3, 0.24, 1)
+MapPaper/colors/road = Color(0.95, 0.89, 0.72, 0.32)
+MapPaper/colors/road_seen = Color(0.97, 0.92, 0.76, 0.95)
+MapPaper/colors/stain = Color(0.42, 0.3, 0.18, 1)
+MapPaper/font_sizes/hand = 28
+MapPaper/font_sizes/print = 22
+MapPaper/fonts/hand = ExtResource("hand")
+MapPaper/fonts/print = ExtResource("print")

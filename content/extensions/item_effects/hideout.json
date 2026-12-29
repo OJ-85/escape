@@ -1,0 +1,39 @@
+{
+  "entries": [
+    {
+      "id": "place_uv_lamp",
+      "script": "res://game/hideout/hideout_place_effect.gd",
+      "params": {
+        "fitting": "fitting.uv_lamp"
+      }
+    },
+    {
+      "id": "place_trap_spikes",
+      "script": "res://game/hideout/hideout_place_effect.gd",
+      "params": {
+        "fitting": "fitting.trap_spikes"
+      }
+    },
+    {
+      "id": "place_trap_jaws",
+      "script": "res://game/hideout/hideout_place_effect.gd",
+      "params": {
+        "fitting": "fitting.trap_jaws"
+      }
+    },
+    {
+      "id": "place_trap_shock",
+      "script": "res://game/hideout/hideout_place_effect.gd",
+      "params": {
+        "fitting": "fitting.trap_shock"
+      }
+    },
+    {
+      "id": "place_trap_fire",
+      "script": "res://game/hideout/hideout_place_effect.gd",
+      "params": {
+        "fitting": "fitting.trap_fire"
+      }
+    }
+  ]
+}

@@ -7,6 +7,13 @@
 [node name="HideoutSandbox" instance=ExtResource("1")]
 script = ExtResource("2")
 kit = Dictionary[StringName, int]({
+&"item.uv_lamp": 2,
+&"item.trap_spikes": 2,
+&"item.trap_jaws": 2,
+&"item.trap_shock": 2,
+&"item.trap_fire": 2,
+&"item.fuel": 3,
+&"item.scrap": 10,
 &"item.wood": 40
 })
 player_position = Vector2(-96, -16)

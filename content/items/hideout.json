@@ -1,0 +1,77 @@
+[
+  {
+    "id": "item.uv_lamp",
+    "name_key": "hideout.item.uv_lamp.name",
+    "desc_key": "hideout.item.uv_lamp.desc",
+    "icon": "icon.hideout.uv_lamp",
+    "category": "tool",
+    "stack_max": 2,
+    "value": 25,
+    "use_effects": [
+      {
+        "effect": "place_uv_lamp",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "item.trap_spikes",
+    "name_key": "hideout.item.trap_spikes.name",
+    "desc_key": "hideout.item.trap_spikes.desc",
+    "icon": "icon.hideout.trap_spikes",
+    "category": "tool",
+    "stack_max": 4,
+    "value": 6,
+    "use_effects": [
+      {
+        "effect": "place_trap_spikes",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "item.trap_jaws",
+    "name_key": "hideout.item.trap_jaws.name",
+    "desc_key": "hideout.item.trap_jaws.desc",
+    "icon": "icon.hideout.trap_jaws",
+    "category": "tool",
+    "stack_max": 4,
+    "value": 10,
+    "use_effects": [
+      {
+        "effect": "place_trap_jaws",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "item.trap_shock",
+    "name_key": "hideout.item.trap_shock.name",
+    "desc_key": "hideout.item.trap_shock.desc",
+    "icon": "icon.hideout.trap_shock",
+    "category": "tool",
+    "stack_max": 2,
+    "value": 18,
+    "use_effects": [
+      {
+        "effect": "place_trap_shock",
+        "amount": 1
+      }
+    ]
+  },
+  {
+    "id": "item.trap_fire",
+    "name_key": "hideout.item.trap_fire.name",
+    "desc_key": "hideout.item.trap_fire.desc",
+    "icon": "icon.hideout.trap_fire",
+    "category": "tool",
+    "stack_max": 3,
+    "value": 12,
+    "use_effects": [
+      {
+        "effect": "place_trap_fire",
+        "amount": 1
+      }
+    ]
+  }
+]

@@ -1,19 +1,20 @@
 # Hideout
 
-A building the player claims, boards up and sleeps in. The generator, lamps, traps and stash follow in a second part. Try it with `make run ARGS="--sandbox=hideout"`. The kit is in the backpack.
+A building the player claims, boards up, powers and sleeps in. Try it with `make run ARGS="--sandbox=hideout"`. The kit is in the backpack.
 
 ## Parts
 
 | Part | What it is |
 | --- | --- |
-| `HideoutSystem` | One per world. Remembers every hideout, runs power and Heat wherever the player is. Saved as the section `hideouts`. |
+| `HideoutSystem` | One per world. Remembers every hideout, runs power and Heat wherever the player is, and lets ultraviolet light burn the infected. Saved as the section `hideouts`. |
 | `HideoutState` | Claimed or not, Heat, and the generator (`power`) of one hideout |
 | `HideoutPower` | Fuel, loads and power cuts, in in-game minutes |
 | `HideoutArea` | The building around a `hideout` marker |
 | `Hideout` | The board that claims it. The node stands in the middle of the building. |
 | `HideoutBarricade` | The place for boards at every door and window that leads outside |
-| `HideoutBed` | Placed by the map |
-| `HideoutCover` | On the player: strikes do not reach through boards |
+| `HideoutBed`, `HideoutGenerator`, `HideoutStash` | Placed by the map |
+| `HideoutLamp`, `HideoutTrap` | Set up by the player from items, and defined in `content/hideout/` |
+| `HideoutPanel` | Heat, load and fuel, shown at home |
 
 ## On a map
 
@@ -21,6 +22,7 @@ A building the player claims, boards up and sleeps in. The generator, lamps, tra
 | --- | --- |
 | `hideout` | `size=<width>x<height>`: the inside of the building in cells, inner walls included. `offset=<x>x<y>`: how far the marker is from its top left corner, `0x0` if left out. The marker is where the board hangs. |
 | `rest` | the bed, two cells wide with the marker in the middle. It also works in a location without a hideout, and then needs no claim. |
+| `generator`, `stash` | belong to the hideout of their location. They block the way, but the walkable area does not know it, so put them in corners. |
 
 A location has one hideout at most. Its ID is `hideout.<region>.<name>`. Doors and windows in the outer wall get a barricade by themselves.
 
@@ -28,7 +30,10 @@ A location has one hideout at most. Its ID is `hideout.<region>.<name>`. Doors a
 
 - **Claiming** needs no infected inside and every outer door shut or boarded.
 - **Boards** cost wood. They take only a share of each kind of damage, and the door behind them takes none. The action does what is useful: build, repair below 75%, or take down. Stand a little to the side of the middle of a door to reach the boards instead of the door.
-- **Heat** rises with noises louder than a walk and kills within 25 metres, and cools slowly. It stands still at night and drops at dawn.
+- **Power:** a can fills 5 litres. Fuel use is an idle rate plus the load. The generator refuses more than it can carry, and its noise draws the infected.
+- **UV lamps** burn the infected and drive them off for a moment. So does every other light with `uv`. An enemy with the tag `avoids_uv` only takes the damage, because its own behaviour keeps away.
+- **Traps** are set off only by the infected. Nail board, jaw trap and fire trap need material after use; the shock plate needs power.
+- **Heat** rises with noises louder than a walk, kills and lit lamps within 25 metres, and cools slowly. It stands still at night and drops at dawn.
 - **Sleep** runs until dusk or morning, one hour at a time, and saves at the end. It is refused during a siege, while hunted, and while an infected is awake within 6 metres. The same things wake the sleeper, without a save.
 
 ## For other features
@@ -43,19 +48,20 @@ home.power.disconnect_load(&"workbench")
 
 - **Night director:** claimed hideouts are in the group `night_home`, with `night_home_id()`, `night_home_radius_m()` and `night_entrances()`. The director emits `siege_started` and `siege_ended`; this feature only listens. A `power_cut` event of the domain `director` stops the generator.
 - **Death and respawn:** `system.last_slept` and `system.last_bed`.
+- **Crafting and loot:** the items are `item.uv_lamp`, `item.trap_spikes`, `item.trap_jaws`, `item.trap_shock` and `item.trap_fire`. No recipe or loot table gives them yet.
+- **A new trap** is an entry in `content/hideout/`, an item with the effect `place_<name>`, and that effect in the `item_effects` slot.
 
 ## Tuning
 
-`content/tuning/hideout.json`: `claim`, `barricade`, `generator`, `sleep` and `heat`. `home_margin_m` is how far the yard reaches around the building.
+`content/tuning/hideout.json`: `claim`, `barricade`, `generator`, `lamp`, `uv`, `place`, `sleep` and `heat`. `home_margin_m` is how far the yard reaches around the building. The numbers of a trap are in its definition.
 
 With the present numbers, one player who only mends boards holds three husks through night 1 for about six wood.
 
 ## Debug
 
-`hideout [claim|board|fuel <litres>|on|off]` and `heat <0-100>`. `HideoutSandbox.besiege(count)` stands in for the night director.
+`hideout [claim|board|fuel <litres>|on|off]`, `heat <0-100>` and `fit <fitting>`, such as `fit trap_jaws`. Sandboxes: `hideout` and `hideout/hideout_night`. `HideoutSandbox.besiege(count)` stands in for the night director.
 
 ## Known gaps
 
 - Hatches and ladders from the roof cannot be boarded.
 - Paths do not avoid boards. The night director chooses the entrance.
-- Outside boards, the strikes of infected still reach through walls and closed doors.

@@ -1,0 +1,17 @@
+[
+  {
+    "id": "throwable.acid_glob",
+    "range_m": 9.5,
+    "picture": "sprite.infected.acid_glob",
+    "picture_scale": 0.4,
+    "bursts_on_contact": true,
+    "hit": {
+      "type": "acid",
+      "amount": 12,
+      "stagger": 15,
+      "knockback_m": 0
+    },
+    "sound": "sfx.infected.acid_splash",
+    "effect": "fx.infected.acid"
+  }
+]

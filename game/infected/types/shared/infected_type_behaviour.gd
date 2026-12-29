@@ -132,6 +132,20 @@ func _distance_m(target: Node2D) -> float:
 	return Units.to_metres(body.global_position.distance_to(target.global_position))
 
 
+## What bars the straight way to a place, if it has health and so can be broken: a door, a
+## barricade. Null for plain walls and when it is further away than the reach.
+func barrier_towards(point: Vector2, reach_m: float) -> Node2D:
+	var from: Vector2 = body.global_position
+	var way: Vector2 = (point - from).limit_length(Units.m(reach_m))
+	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
+		from, from + way, Layers.bit(Layers.Category.SOLID, LevelBody.level_of(body))
+	)
+	var hit: Dictionary = body.get_world_2d().direct_space_state.intersect_ray(query)
+	if hit.is_empty() or HealthComponent.of(hit["collider"] as Node) == null:
+		return null
+	return Components.entity_of(hit["collider"] as Node) as Node2D
+
+
 ## Looks and sounds only, so it does not touch the seeded streams.
 func _call_pause() -> float:
 	return randf_range(body.def.param("call_min_s"), body.def.param("call_max_s"))

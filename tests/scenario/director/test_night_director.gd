@@ -75,11 +75,8 @@ func _nearest(director: NightDirector) -> float:
 	return best
 
 
-func test_a_siege_breaks_the_weakest_door() -> void:
-	var director: NightDirector = await _open()
-	GameClock.set_time(1, 23.5)
-	watch_signals(Events.hideout)
-	# The first building south of the street, with a door in its south wall.
+## Puts the player into the first building south of the street and claims it.
+func _move_into_a_house() -> Home:
 	var location: MapLocation = get_tree().get_first_node_in_group(MapLocation.GROUP) as MapLocation
 	(sandbox.player as PlayerController).place(
 		location.cell_to_world(Vector2i(43, 28)), Layers.Level.STREET
@@ -95,8 +92,16 @@ func test_a_siege_breaks_the_weakest_door() -> void:
 		if (node as Node2D).global_position.distance_to(home.position) < Units.m(12.0):
 			home.doors.append(node as Node2D)
 	sandbox.world.add_child(home)
-	assert_gt(home.doors.size(), 1, "it has several doors")
 	home.doors.sort_custom(func(a: Node2D, b: Node2D) -> bool: return a.position.y > b.position.y)
+	return home
+
+
+func test_a_siege_breaks_the_weakest_door() -> void:
+	var director: NightDirector = await _open()
+	GameClock.set_time(1, 23.5)
+	watch_signals(Events.hideout)
+	var home: Home = await _move_into_a_house()
+	assert_gt(home.doors.size(), 1, "it has several doors")
 	var weakest: MapDoor = home.doors[0] as MapDoor
 	HealthComponent.of(weakest).health = 30.0
 	assert_eq(NightSiege.entrances_of(home)[0], weakest as Node2D)
@@ -160,6 +165,67 @@ func test_a_drift_comes_out_of_the_dark() -> void:
 	)
 
 
+func _start(director: NightDirector, event: String) -> NightEvent:
+	var id: StringName = StringName("night_event." + event)
+	return director.start_event(Content.registry(&"night_events").get_def(id) as NightEventDef)
+
+
+func test_events_that_need_a_home_wait_for_one() -> void:
+	var director: NightDirector = await _open()
+	GameClock.set_time(1, 23.5)
+	director.begin_night()
+	assert_null(_start(director, "knock"))
+	await _move_into_a_house()
+	director.plan.waves.clear()
+	assert_not_null(_start(director, "heavy_at_the_door"))
+	await seconds(3.0)
+	assert_eq(director.living().size(), 3)
+	assert_eq(director.living()[0].def_id, &"enemy.sprinter")
+
+
+func test_who_knocks_decides_what_an_open_door_brings() -> void:
+	var director: NightDirector = await _open()
+	GameClock.set_time(1, 23.5)
+	await _move_into_a_house()
+	watch_signals(Events.ui)
+	for is_survivor: bool in [true, false]:
+		director.begin_night()
+		director.plan.waves.clear()
+		var knock: NightEvent = _start(director, "knock")
+		knock.set(&"is_survivor", is_survivor)
+		await seconds(1.0)
+		var line: StringName = &"director.knock.survivor_1"
+		if not is_survivor:
+			line = &"director.knock.other"
+		assert_signal_emitted_with_parameters(
+			Events.ui, "subtitle_requested", [&"director.knock.speaker", line, 4.0]
+		)
+		var gifts: int = sandbox.find_children("*", "ItemPickup", true, false).size()
+		var door: MapDoor = knock.get(&"door") as MapDoor
+		assert_true(door.open())
+		await seconds(3.0)
+		assert_eq(director.living().size(), 0 if is_survivor else 3)
+		var gifts_now: int = sandbox.find_children("*", "ItemPickup", true, false).size()
+		assert_eq(gifts_now - gifts, 1 if is_survivor else 0)
+		assert_eq(director.active_events.size(), 0)
+		door.close()
+
+
+func test_hunters_land_on_a_roof() -> void:
+	var director: NightDirector = await _open()
+	GameClock.set_time(1, 23.5)
+	director.begin_night()
+	director.plan.waves.clear()
+	assert_not_null(_start(director, "roof_hunters"))
+	assert_eq(director.living().size(), 2)
+	for hunter: Infected in director.living():
+		assert_eq(LevelBody.level_of(hunter), Layers.Level.ROOF)
+	assert_true(
+		await bot.wait_until(func() -> bool: return _nearest(director) < Units.m(3.0), 30.0),
+		"they come down to the player"
+	)
+
+
 func test_a_night_survives_saving() -> void:
 	var director: NightDirector = await _open()
 	Events.hideout.heat_changed.emit(&"hideout.test", 40.0)
@@ -187,6 +253,8 @@ func test_a_hundred_nights_send_what_was_planned() -> void:
 		Events.hideout.heat_changed.emit(&"hideout.test", night * 37.0 / 40.0)
 		GameClock.advance(10.0)
 		var plan: NightPlan = director.plan
+		# Events bring their own, which would blur the count.
+		plan.events.clear()
 		planned += plan.units()
 		if bands.has(str(night % 40 + 1)):
 			var band: Array = bands[str(night % 40 + 1)]["units"]

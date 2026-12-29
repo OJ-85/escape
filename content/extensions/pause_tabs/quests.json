@@ -3,7 +3,7 @@
     {
       "id": "journal",
       "script": "res://game/quests/ui/quest_journal.gd",
-      "order": 10,
+      "order": 20,
       "params": {
         "title_key": "quests.journal.title"
       }

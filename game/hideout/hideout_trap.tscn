@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/hideout/hideout_trap.gd" id="me"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="lvl"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="int"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="sav"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 18.0
+
+[node name="Trap" type="Node2D" groups=["entity"]]
+script = ExtResource("me")
+def_id = &"fitting.trap_spikes"
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("lvl")
+
+[node name="Visual" type="Node2D" parent="."]
+z_index = -5
+
+[node name="Trigger" type="Area2D" parent="."]
+collision_layer = 0
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Trigger"]
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("int")
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("reach")
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("sav")

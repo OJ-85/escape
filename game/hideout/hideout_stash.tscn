@@ -1,0 +1,40 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/hideout/hideout_stash.gd" id="me"]
+[ext_resource type="Script" path="res://game/core/components/level_body.gd" id="lvl"]
+[ext_resource type="Script" path="res://game/core/components/interactable.gd" id="int"]
+[ext_resource type="Script" path="res://game/items/item_storage.gd" id="sto"]
+[ext_resource type="Script" path="res://game/core/components/saveable.gd" id="sav"]
+
+[sub_resource type="CircleShape2D" id="reach"]
+radius = 20.0
+
+[sub_resource type="RectangleShape2D" id="body"]
+size = Vector2(28, 28)
+
+[node name="Stash" type="StaticBody2D" groups=["entity"]]
+script = ExtResource("me")
+
+[node name="LevelBody" type="Node" parent="."]
+script = ExtResource("lvl")
+category = 1
+collides_with = Array[int]([])
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("body")
+
+[node name="Interactable" type="Area2D" parent="."]
+script = ExtResource("int")
+prompt_key = &"hideout.stash.open"
+
+[node name="Shape" type="CollisionShape2D" parent="Interactable"]
+shape = SubResource("reach")
+
+[node name="Storage" type="Node" parent="."]
+script = ExtResource("sto")
+title_key = &"hideout.stash.title"
+columns = 8
+rows = 5
+
+[node name="Saveable" type="Node" parent="."]
+script = ExtResource("sav")
