@@ -50,4 +50,4 @@ Every save lists the migrations it already has. On loading, the missing ones run
 
 ## Tests
 
-`test_round_trip.gd` finds every scene with a `Saveable`, puts it in random states, and compares it before and after a save. New features are covered as soon as their scene exists. `fixtures/version_1.save` is a real file in the first format and must keep loading.
+`test_round_trip.gd` finds every scene with a `Saveable`, puts it in random states, and compares it before and after a save. New features are covered as soon as their scene exists. If yours needs a property set before it is placed, such as a definition ID, add it to `PLACED_WITH`. `fixtures/version_1.save` is a real file in the first format and must keep loading.

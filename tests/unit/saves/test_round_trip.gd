@@ -4,6 +4,11 @@ extends SavesFixture
 
 const ROUNDS: int = 12
 const ITEM_COUNT: int = 6
+## Scenes that mean nothing until whoever places them has set a property.
+const PLACED_WITH: Dictionary[String, Dictionary] = {
+	"res://game/items/item_pickup.tscn": {"item_id": &"item.scrap"},
+	"res://game/infected/infected.tscn": {"def_id": &"enemy.husk"},
+}
 
 var _random: RandomNumberGenerator = RandomNumberGenerator.new()
 
@@ -42,9 +47,9 @@ func _check(path: String, label: String) -> void:
 
 func _spawn(path: String) -> void:
 	var entity: Node2D = (load(path) as PackedScene).instantiate() as Node2D
-	# A pickup is nothing without the item it shows.
-	if entity is ItemPickup:
-		(entity as ItemPickup).item_id = &"item.scrap"
+	var properties: Dictionary = PLACED_WITH.get(path, {})
+	for property: String in properties:
+		entity.set(property, properties[property])
 	var number: int = 0
 	for node: Node in entity.find_children("*", "Saveable", true, false):
 		number += 1
