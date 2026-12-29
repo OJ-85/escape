@@ -206,9 +206,9 @@ SOUNDS: dict[str, Recipe] = {
     "brute_smash": masonry,
 }
 
-INFECTED: dict[str, Recipe] = {f"infected.{name}": recipe for name, recipe in SOUNDS.items()}
+ONE_SHOTS: dict[str, Recipe] = {f"infected.{name}": recipe for name, recipe in SOUNDS.items()}
 
-INFECTED_LOOPS: dict[str, Recipe] = {
+LOOPS: dict[str, Recipe] = {
     "infected.gas": lambda r: hiss(r, 4.0, 500, 3800),
     "infected.acid": lambda r: hiss(r, 4.0, 2600, 9500) + 0.8 * filtered(crackle(r, 4.0, 40, 0.002), 1500),
 }

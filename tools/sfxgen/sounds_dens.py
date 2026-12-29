@@ -100,7 +100,7 @@ DEN_MOTHER: dict[str, Recipe] = {
     "den_mother.crash": crash,
 }
 
-DENS: dict[str, Recipe] = {
+ONE_SHOTS: dict[str, Recipe] = {
     **DEN_MOTHER,
     "dens.enter": way_in,
     "dens.throw": throw,
@@ -110,4 +110,4 @@ DENS: dict[str, Recipe] = {
     "dens.cut": cut,
 }
 
-DENS_LOOPS: dict[str, Recipe] = {"dens.heart": heart}
+LOOPS: dict[str, Recipe] = {"dens.heart": heart}

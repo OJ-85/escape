@@ -5,6 +5,6 @@
   {"id": "sfx.weapon.reload_crossbow", "volume_db": -9, "reach_m": 16},
   {"id": "sfx.weapon.reload_flare_gun", "volume_db": -9, "reach_m": 16},
   {"id": "sfx.weapon.crossbow", "variants": ["sfx.weapon.crossbow", "sfx.weapon.crossbow_2"], "volume_db": -6, "reach_m": 25},
-  {"id": "sfx.weapon.uv_flare", "volume_db": -6, "reach_m": 25},
+  {"id": "sfx.weapon.uv_flare", "volume_db": -4.1, "reach_m": 25},
   {"id": "sfx.weapon.petrol_bomb", "volume_db": -1, "reach_m": 45}
 ]
