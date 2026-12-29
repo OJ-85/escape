@@ -82,7 +82,6 @@ func _giver_of(job: JobDef) -> StringName:
 	)
 
 
-
 func test_the_grapple_line_of_the_scouting_job_is_paid_once() -> void:
 	Services.save.reset()
 	var player: Node2D = ComponentFixture.entity()
