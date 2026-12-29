@@ -5,7 +5,10 @@ extends StoryRule
 
 func is_met(rule: StringName, args: Dictionary) -> bool:
 	if rule == &"region":
-		return RegionService.current().region_id == id_in(args, "region")
+		# The service remembers the region of a run that is over. Only an open one counts, so
+		# that no story starts in a sandbox.
+		var is_open: bool = RegionPlay.current(tree()) != null
+		return is_open and RegionService.current().region_id == id_in(args, "region")
 	var hideouts: HideoutSystem = HideoutSystem.current(tree())
 	if hideouts == null:
 		return false

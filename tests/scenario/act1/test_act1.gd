@@ -50,6 +50,8 @@ func after_each() -> void:
 	_empty_folder()
 	_saves.reset()
 	_saves.folder = _usual_folder
+	# Left alone, the story would start in the next test too.
+	RegionService.current().reset()
 	GameClock.reset()
 
 
