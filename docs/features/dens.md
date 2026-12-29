@@ -1,6 +1,6 @@
 # Dens
 
-Dark places below the surface where the Pale sleep by day. The player goes down to break the den, and it can be done without a fight. Try it with `make run ARGS="--sandbox=dens/clinic"`.
+Dark places below the surface where the Pale sleep by day. The player goes down to break the den, and it can be done without a fight. Try it with `make run ARGS="--sandbox=dens/clinic"`, or `dens/station` or `dens/school`.
 
 ## Rules
 
@@ -9,7 +9,7 @@ Dark places below the surface where the Pale sleep by day. The player goes down 
 - **The air** raises the Viral Load, or uses up the filter of a respirator.
 - **Breakers** bring the lamps of their circuit back for 16 seconds, then trip and rest for 14. Throwing one is loud. The light blinds whoever is awake in it and wakes whoever sleeps in it.
 - **Growths** give bloom, and more of it at night.
-- **The heart** can be heard beating. Cutting it out breaks the den: whatever is still asleep dies, whatever is awake has to be fought. In a den with a boss, the boss is the heart.
+- **The heart** can be heard beating. Cutting it out breaks the den: whatever is still asleep dies, whatever is awake has to be fought. In a den with a boss, the boss is the heart, and the first breaker wakes everybody. See [den_mother.md](den_mother.md).
 - **A cleared den** has clean air and light that stays, and may open a hideout.
 
 ## Adding a den
@@ -46,7 +46,7 @@ Leave a way to the heart that keeps more than 2.5 metres from every sleeper, or 
 - `DenEvents.bus()` has `den_entered`, `den_left`, `den_woke`, `den_cleared` and `circuit_changed`.
 - Quests and conversations have the condition `den_cleared` with `den`.
 - `DenSystem.current(tree)`: `is_open()`, `is_lit(point)`, `lit_by(point)`, `state_of(id).is_cleared`.
-- `unlocks_hideout` in a definition names a location whose hideout cannot be claimed before the den is cleared.
+- `unlocks_hideout` in a definition names a location whose hideout cannot be claimed before the den is cleared. It uses `claim_rules` of `Hideout`. The clinic does this for the radio shop.
 
 ## Tuning
 

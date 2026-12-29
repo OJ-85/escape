@@ -1,0 +1,70 @@
+// The den in the gym of the middle school. The court is one open room, and its lights are
+// the only thing that softens the Den Mother. The growths are her nests.
+@location location.millrace.den_school
+@name dens.millrace.school
+@size 34 19
+@tags den
+
+@legend
+X tile asset=tile.world.wall_block physics=solid
+s link to=below kind=stairs
+u link to=street kind=stairs
+g den_growth
+f tile asset=tile.world.floor_gym
+a breaker circuit=west
+b breaker circuit=middle
+d breaker circuit=east
+l den_lamp circuit=west radius_m=7
+m den_lamp circuit=middle radius_m=7
+n den_lamp circuit=east radius_m=7
+M spawn enemy=enemy.den_mother state=dormant
+c container kind=crate loot=loot.common.pharmacy
+S prop asset=sprite.world.container_locker physics=low
+B prop asset=sprite.world.barrier physics=low
+K prop asset=sprite.world.shelf physics=low
+t prop asset=sprite.world.den_threads
+w prop asset=sprite.world.den_threads_thin
+G prop asset=sprite.world.gym_mat angle=8
+C prop asset=sprite.world.den_cocoon physics=low angle=20
+
+@level below
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+XK...XffffSSSSfffbffffSSSSSSfffc.X
+X....XfffffffffffffffffffffffffffX
+Xc...XfffffffffffffffffffffwffCffX
+X....XfffflfffffffmffffffffnfffffX
+X....XfffffffffffffffffffffffffffX
+XX+XXXfffffffffffffffffffffffffgfX
+X....XfffffffffffffffffffffffffffX
+X....fffffffffBBfffffffBBfffffftfX
+Xu...fffffGffffffffGfffffffftMfffX
+X....fffffffffBBfffffffBBffffffffX
+X....XfffffffffffffffffffffffffffX
+XX+XXXfwffffffffffffGffffffffffgfX
+X....XfffffffffffffffffffffffffffX
+X....XfffflfffffffmffffffffnfffffX
+Xc...XffffffffffffffffffffffffffCX
+X....XfffffffffffffffffffffffffffX
+XK..gXafffSSSSffffffffSSSSSSffffdX
+XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,sE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

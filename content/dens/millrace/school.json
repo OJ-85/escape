@@ -1,0 +1,9 @@
+{
+  "id": "den.millrace.school",
+  "name_key": "dens.millrace.school",
+  "shell": "location.millrace.school",
+  "map": "den_school",
+  "enter_key": "dens.millrace.school.enter",
+  "air_points_per_second": 0.15,
+  "boss": "enemy.den_mother"
+}

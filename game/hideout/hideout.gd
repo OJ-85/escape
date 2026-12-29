@@ -10,6 +10,10 @@ const HOME_GROUP: StringName = &"night_home"
 var area: HideoutArea = null
 var state: HideoutState = null
 
+## Other features may forbid a claim. Each takes no arguments and returns the reason as a text
+## key, or empty.
+var claim_rules: Array[Callable] = []
+
 var _marker: MapMarker = null
 
 @onready var _board: Interactable = $Board
@@ -42,6 +46,10 @@ func claim_problem() -> StringName:
 	for place: HideoutBarricade in _system().barricades(area.id):
 		if place.is_way_in():
 			return &"hideout.claim.doors_open"
+	for rule: Callable in claim_rules:
+		var reason: StringName = rule.call()
+		if reason != &"":
+			return reason
 	return &""
 
 

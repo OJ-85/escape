@@ -12,6 +12,8 @@ var _def: DenDef = null
 
 func map_setup(marker: MapMarker) -> void:
 	_def = DenDef.below(marker.location.location_id)
+	if _def != null:
+		den_id = _def.id
 
 
 func _ready() -> void:
