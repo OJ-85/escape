@@ -104,4 +104,4 @@ func _is_over(deck: Deck) -> bool:
 func _apply_volume(deck: Deck) -> void:
 	for layer: StringName in deck.players:
 		var amount: float = maxf(_levels[layer] * deck.gain, 0.00001)
-		deck.players[layer].volume_db = linear_to_db(amount)
+		AudioMixLock.set_volume(deck.players[layer], linear_to_db(amount))

@@ -1,0 +1,23 @@
+[
+  {"id": "loot.sandbox.tools", "rolls": [
+    {"item": "item.scrap", "chance": 1, "min": 2, "max": 5},
+    {"item": "item.lockpick", "chance": 1, "min": 2, "max": 2},
+    {"item": "item.claw_hammer", "chance": 0.5, "condition": [0.4, 1.0]}
+  ]},
+  {"id": "loot.sandbox.shop", "rolls": [
+    {"item": "item.canned_food", "chance": 1, "min": 1, "max": 2},
+    {"item": "item.water_bottle", "chance": 0.5}
+  ]},
+  {"id": "loot.sandbox.food", "rolls": [
+    {"item": "item.canned_food", "chance": 1, "min": 1, "max": 2},
+    {"item": "item.water_bottle", "chance": 0.7, "min": 1, "max": 2}
+  ]},
+  {"id": "loot.sandbox.guns", "rolls": [
+    {"item": "item.pistol", "condition": [0.5, 0.9], "loaded": [2, 8]},
+    {"item": "item.pistol_rounds", "min": 4, "max": 10}
+  ]},
+  {"id": "loot.sandbox.night", "rolls": [
+    {"item": "item.cloth", "min": 1, "max": 2},
+    {"item": "item.bloom", "tier": "night", "min": 1, "max": 2}
+  ]}
+]

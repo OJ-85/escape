@@ -72,6 +72,8 @@ ____________
 | `door` | `lock`, `key`: the ID of the item that opens it. A `lock=simple` also gives way to a lockpick. |
 | `tile` | `asset`, `physics`: a category name in lower case |
 | `prop` | `asset`, `physics`, `angle` in degrees |
+| `workbench` | `tier`: 1 to 4, 1 if left out |
+| `stove` | a place to cook |
 | `hideout`, `den` | markers for those features |
 | `marker` | `id`, and any other keys. For quests and scripts. |
 

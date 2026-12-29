@@ -1,23 +1,80 @@
 {
   "type": "object",
-  "required": ["id", "rolls"],
+  "required": [
+    "id",
+    "rolls"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": {"type": "string"},
-    "tags": {"type": "array", "items": {"type": "string"}},
+    "id": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "rolls": {
       "type": "array",
       "description": "Each is decided on its own, so a container can hold all of them or none.",
       "minItems": 1,
       "items": {
         "type": "object",
-        "required": ["item"],
+        "required": [
+          "item"
+        ],
         "additionalProperties": false,
         "properties": {
-          "item": {"type": "string", "description": "An ID in content/items"},
-          "chance": {"type": "number", "description": "From 0 to 1. Always, when left out.", "minimum": 0, "maximum": 1},
-          "min": {"type": "integer", "minimum": 1},
-          "max": {"type": "integer", "minimum": 1}
+          "item": {
+            "type": "string",
+            "x-ref": "items"
+          },
+          "chance": {
+            "type": "number",
+            "description": "From 0 to 1, before scarcity. Always, when left out.",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "min": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "common",
+              "uncommon",
+              "rare",
+              "night"
+            ],
+            "description": "How fast it runs out toward the Line. `night` is only found at night. Common, when left out."
+          },
+          "condition": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "For weapons: least and most condition, from 0 to 1. As new, when left out."
+          },
+          "loaded": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "description": "For guns: least and most rounds in it. Empty, when left out."
+          }
         }
       }
     }
