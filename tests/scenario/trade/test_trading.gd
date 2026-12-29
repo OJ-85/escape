@@ -77,8 +77,23 @@ func test_leaving_the_table_moves_nothing() -> void:
 	assert_eq(inventory.count_of(&"item.suppressant"), 1)
 
 
+func _infect(amount: float) -> void:
+	MeterComponent.of(sandbox.player, &"viral_load").value = amount
+	await wait_physics_frames(3)
+
+
+func test_an_infected_player_pays_more() -> void:
+	var desk: TradeDesk = TradeDesk.current(get_tree())
+	await _infect(0.0)
+	var clean: TradeDeal = desk.begin(&"trader.samples.hollis", sandbox.player)
+	await _infect(60.0)
+	var infected: TradeDeal = desk.begin(&"trader.samples.hollis", sandbox.player)
+	assert_gt(infected.price(infected.stock, 0), clean.price(clean.stock, 0))
+
+
 func test_the_infected_are_turned_away() -> void:
-	MeterComponent.of(sandbox.player, &"viral_load").value = 90.0
+	await _infect(90.0)
+	assert_null(TradeDesk.current(get_tree()).begin(&"trader.samples.hollis", sandbox.player))
 	watch_signals(Events.ui)
 	stage.open(&"trader.samples.hollis")
 	assert_false(stage.is_open())
