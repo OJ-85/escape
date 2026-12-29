@@ -1,0 +1,32 @@
+[
+  {
+    "id": "sprite.hideout.board_free",
+    "type": "sprite",
+    "path": "assets/generated/hideout/board_free.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.hideout.board_claimed",
+    "type": "sprite",
+    "path": "assets/generated/hideout/board_claimed.svg",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  }
+]

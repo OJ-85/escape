@@ -172,7 +172,9 @@ func test_a_saved_room_comes_back_as_it_was_left() -> void:
 
 
 func test_the_bed_skips_the_night_and_saves() -> void:
-	await _bot.use(_things("FirstPlayableBed")[0] as Node2D)
+	await _bot.use(_things("HideoutBed")[0] as Node2D)
+	var is_day: Callable = func() -> bool: return GameClock.phase() == GameClock.DAY
+	assert_true(await _bot.wait_until(is_day, 10.0))
 	await _bot.frames(5)
 	assert_eq(GameClock.phase(), GameClock.DAY)
 	assert_eq(_saves.info(SLOT).kind, SaveInfo.MANUAL)

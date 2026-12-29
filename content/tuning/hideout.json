@@ -1,0 +1,51 @@
+{
+  "home_margin_m": 6,
+  "claim": {
+    "hold_seconds": 1.5
+  },
+  "barricade": {
+    "health": 400,
+    "cost": 4,
+    "returned": 3,
+    "repair_cost": 1,
+    "repair_health": 100,
+    "repair_below": 0.75,
+    "build_seconds": 1.5,
+    "repair_seconds": 0.8,
+    "remove_seconds": 1.2,
+    "damage_share": {
+      "other": 0.2,
+      "blunt": 0.12,
+      "slash": 0.12,
+      "bite": 0.05,
+      "fire": 0.6,
+      "acid": 1.0,
+      "uv": 0.0
+    }
+  },
+  "generator": {
+    "capacity_w": 1000,
+    "tank_l": 20,
+    "idle_l_per_hour": 0.3,
+    "l_per_kwh": 1.0
+  },
+  "sleep": {
+    "hold_seconds": 1.0,
+    "morning_hour": 7,
+    "evening_hour": 21,
+    "seconds_per_hour": 0.15,
+    "near_m": 6,
+    "hunted_m": 40,
+    "get_up_m": 2,
+    "shade": 0.92
+  },
+  "heat": {
+    "at_claim": 10,
+    "radius_m": 25,
+    "quiet_noise_m": 6,
+    "noise_factor": 0.15,
+    "per_kill": 3,
+    "cooling_per_hour": 1.0,
+    "left_after_night": 0.4
+  }
+}

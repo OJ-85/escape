@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {
+      "id": "hideout",
+      "scene": "res://game/hideout/hideout.tscn",
+      "order": 10
+    },
+    {
+      "id": "rest",
+      "scene": "res://game/hideout/hideout_bed.tscn",
+      "order": 10
+    }
+  ]
+}
