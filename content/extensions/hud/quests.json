@@ -1,0 +1,9 @@
+{
+  "entries": [
+    {
+      "id": "quest_tracker",
+      "script": "res://game/quests/ui/quest_tracker.gd",
+      "order": 25
+    }
+  ]
+}
