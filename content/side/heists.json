@@ -1,0 +1,52 @@
+[
+  {
+    "id": "side_spot.heists_satchel",
+    "location": "location.millrace.river_bridge",
+    "cell": [11, 7],
+    "prop": "sprite.world.suitcase",
+    "use_key": "heists.lead.satchel_use",
+    "dialogue": "dialogue.heists.lead_satchel",
+    "when": [{"if": "flag", "flag": "river.heard", "not": true}],
+    "hold": 0.5
+  },
+  {
+    "id": "side_spot.heists_drop",
+    "location": "location.brennock.freight_tunnel",
+    "cell": [33, 25],
+    "prop": "sprite.world.pallet_boxes",
+    "use_key": "heists.lead.drop_use",
+    "dialogue": "dialogue.heists.lead_drop",
+    "when": [{"if": "stage", "quest": "quest.heists.mark", "stage": "drop"}],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.heists_survey",
+    "location": "location.millrace.water_tower",
+    "cell": [19, 12],
+    "prop": "sprite.world.suitcase",
+    "use_key": "heists.lead.survey_use",
+    "dialogue": "dialogue.heists.lead_survey",
+    "when": [{"if": "flag", "flag": "under.heard", "not": true}],
+    "hold": 0.5
+  },
+  {
+    "id": "side_spot.heists_cabinet",
+    "location": "location.brennock.hospital",
+    "cell": [80, 30],
+    "prop": "sprite.world.breaker_box",
+    "use_key": "heists.lead.cabinet_use",
+    "dialogue": "dialogue.heists.lead_cabinet",
+    "when": [{"if": "stage", "quest": "quest.heists.rescue", "stage": "cabinet"}],
+    "hold": 2
+  },
+  {
+    "id": "side_spot.heists_log",
+    "location": "location.brennock.crash_tower",
+    "cell": [10, 8],
+    "prop": "sprite.world.papers",
+    "use_key": "heists.lead.log_use",
+    "dialogue": "dialogue.heists.lead_log",
+    "when": [{"if": "flag", "flag": "air.heard", "not": true}],
+    "hold": 0.5
+  }
+]

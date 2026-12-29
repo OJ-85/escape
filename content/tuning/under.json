@@ -28,6 +28,9 @@
     },
     "points_per_second": 0.9
   },
+  "fan": {
+    "lamps": 0.65
+  },
   "crawl": {
     "speed": 0.5
   },

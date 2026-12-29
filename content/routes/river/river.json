@@ -5,8 +5,17 @@
   "order": 40,
   "known_when": [
     {
-      "if": "flag",
-      "flag": "main.river_lead"
+      "if": "any",
+      "of": [
+        {
+          "if": "flag",
+          "flag": "main.river_lead"
+        },
+        {
+          "if": "flag",
+          "flag": "river.heard"
+        }
+      ]
     }
   ],
   "finale": "quest.river.finale",

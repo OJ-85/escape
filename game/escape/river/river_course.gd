@@ -11,6 +11,8 @@ var maps: Array[MapLocation] = []
 var gates: Array[MapMarker] = []
 var craft: Array[RiverPatrol] = []
 var flotsam: Array[Flotsam] = []
+## The map on which nobody puts out, because somebody paid for it. Null if there is none.
+var asleep: MapLocation = null
 
 var _lines: Array[MapMarker] = []
 var _buoys: Array[RiverBuoy] = []
@@ -61,10 +63,14 @@ func bounds() -> Rect2:
 ## The craft of the river come out. With the lights dark, the Authority sends more of them.
 func launch(is_blackout: bool, night: StringName) -> void:
 	_random = Rng.fixed(&"river.night", night)
-	for map: MapLocation in maps:
+	for map: MapLocation in _awake():
 		for marker: MapMarker in map.markers(&"river_patrol"):
 			if marker.text("when", "any") == "any" or is_blackout:
 				craft.append(_launch_one(map, marker))
+
+
+func _awake() -> Array[MapLocation]:
+	return maps.filter(func(map: MapLocation) -> bool: return map != asleep)
 
 
 func _launch_one(map: MapLocation, marker: MapMarker) -> RiverPatrol:
@@ -153,7 +159,7 @@ func call_craft(at: Vector2, way: Vector2, reach_m: float) -> void:
 ## least this far down the river. Returns null near the end, where there is none.
 func launch_ahead(at: Vector2, ahead_m: float) -> RiverPatrol:
 	var best: Vector2 = Vector2.INF
-	for map: MapLocation in maps:
+	for map: MapLocation in _awake():
 		for stop: MapMarker in map.markers(&"river_stop"):
 			var place: Vector2 = stop.global_position()
 			if place.x - at.x >= Units.m(ahead_m) and place.x < best.x:

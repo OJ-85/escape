@@ -42,6 +42,7 @@
     },
     "flare": {"seconds": 5, "draws_m": 130},
     "mast": {"radius_m": 2.4, "damage": 26, "grace_s": 1.2},
+    "transponder": {"drones": 0.5, "guns": 0.6},
     "guns": {"from_line_m": 420, "to_line_m": 60, "every_s": 1.15, "delay_s": 1.25, "radius_m": 13, "damage": 14, "error_m": 13},
     "view_height_m": 150
   }

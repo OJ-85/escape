@@ -4,6 +4,9 @@ extends NightConditions
 ## infected and all of them come for the mast. The mode of the run counts by itself, because it
 ## scales the numbers of the director.
 
+## A siren across the river draws part of the night away, and the Authority to it.
+const DECOY: StringName = &"signal.decoy"
+
 
 ## The night at the mast. An early escape does not get an easy one.
 static func on(usual: NightConditions) -> SignalNight:
@@ -22,6 +25,8 @@ func budget() -> float:
 	var quests: QuestLog = QuestLog.current(Services.get_tree())
 	if quests != null and quests.has_flag(&"signal.osei"):
 		points *= tuning.number("siege.ally_factor")
+	if quests != null and quests.has_flag(DECOY):
+		points *= tuning.number("decoy.budget_factor")
 	return minf(points, tuning.number("siege.maximum"))
 
 

@@ -8,6 +8,8 @@ const GROUP: StringName = &"under_system"
 const SECTION: StringName = &"under"
 const ROUTE: StringName = &"route.under"
 const FINALE: StringName = &"quest.under.finale"
+## The old fan of the mine runs: good air, but it eats the current of the lamps.
+const FAN: StringName = &"under.fan"
 const FALLS: int = 3
 const BELOW: Layers.Level = Layers.Level.BELOW
 const TINT: StringName = &"den"
@@ -136,6 +138,11 @@ func section_now() -> StringName:
 	return &""
 
 
+func has_fan() -> bool:
+	var quests: QuestLog = QuestLog.current(get_tree())
+	return quests != null and quests.has_flag(FAN)
+
+
 func is_in_bad_air() -> bool:
 	return _is_in_bad_air
 
@@ -200,6 +207,8 @@ func enter(door: Vector2) -> void:
 ## Builds the gallery so that its ladder is exactly below the hatch.
 func open(door: Vector2) -> void:
 	close()
+	# While a save is being loaded, the flags of the story may come after this system.
+	current_left.full = _lamp_seconds()
 	_door = door
 	_location = (load(MAP) as PackedScene).instantiate() as MapLocation
 	# The bit of street is only there for the map checks, which start at an exit.
@@ -319,6 +328,8 @@ func _go_dark(section: StringName) -> void:
 ## Bad air uses the packed filters first. After that it raises the Viral Load like den air.
 func _run_air(delta: float) -> void:
 	_is_in_bad_air = false
+	if has_fan():
+		return
 	for air: ViralAir in _bad_air:
 		if air.covers(player_body().global_position, BELOW):
 			_is_in_bad_air = true
@@ -332,7 +343,15 @@ func _run_air(delta: float) -> void:
 
 func _refresh_air() -> void:
 	for air: ViralAir in _bad_air:
-		air.points_per_second = (0.0 if air_left > 0.0 else _tuning.number("air.points_per_second"))
+		air.points_per_second = (
+			0.0 if air_left > 0.0 or has_fan() else _tuning.number("air.points_per_second")
+		)
+
+
+## The fan takes its share of what the dynamo gives.
+func _lamp_seconds() -> float:
+	var share: float = _tuning.number("fan.lamps") if has_fan() else 1.0
+	return UnderCollapse.mode_value("lamps.seconds") * share
 
 
 func _full_air() -> float:
@@ -354,7 +373,7 @@ func crawl_factor() -> float:
 
 
 func _reset() -> void:
-	current_left = UnderCurrent.new(UnderCollapse.mode_value("lamps.seconds"))
+	current_left = UnderCurrent.new(_lamp_seconds())
 	air_left = _full_air()
 	_has_been_down = false
 	_blown.clear()

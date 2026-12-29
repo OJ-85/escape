@@ -9,6 +9,17 @@
       "image": "sprite.story.helicopter"
     },
     {
+      "text_key": "ending.air.box",
+      "mood": "dark",
+      "when": [
+        {
+          "if": "flag",
+          "flag": "air.transponder"
+        }
+      ],
+      "image": "sprite.story.helicopter"
+    },
+    {
       "text_key": "ending.air.quiet",
       "mood": "dark",
       "image": "sprite.story.helicopter"

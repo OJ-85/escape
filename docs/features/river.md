@@ -17,6 +17,7 @@ Whoever is wrecked washes up where they set off, hurt and an hour later. Two of 
 
 - **Storm:** one night in every three days, from the seed of the run (`RiverStorms`). Waves push the boat and fog and rain cover it: the engine is heard half as far. All lights are on. It is held through `WeatherSystem`, and in The Stacks it can be seen from dusk on.
 - **Blackout:** the flag `river.blackout`. Every searchlight and turret of the course is dark, and three more patrol craft are out.
+- **Paid boom:** the flag `river.boom_paid`, from Ruiz. The last map is dark and nobody puts out there, on any night. Upriver nothing changes. See [heists.md](heists.md).
 - `RiverRun.has_cover()` is true on such a night. Both can happen together. `river.ran_storm` and `river.ran_dark` remember it for the ending.
 
 - **The shore listens:** `RiverAlarm` fills in about six seconds at full ahead, and a little with every bump. Once full, every craft is told where the boat is, comes faster than the boat can go, and more put out ahead of it. Going slow or drifting calms it. So full ahead is for breaking away. The panel shows it as "Shore".
@@ -57,7 +58,7 @@ Compile with `python3 tools/mapc/mapc.py content/routes/river/*.map`. `tools/val
 
 ## Trying it
 
-Sandboxes `river/storm`, `river/blackout`, `river/trial`. Console: `river night`, `river trial`, `river finish`, `river wreck`, `river blackout`, `river storm`.
+Sandboxes `river/storm`, `river/blackout`, `river/trial`. Console: `river night`, `river trial`, `river finish`, `river wreck`, `river blackout`, `river paid`, `river storm`.
 
 ## Balance
 
