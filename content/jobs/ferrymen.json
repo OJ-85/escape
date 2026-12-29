@@ -6,12 +6,12 @@
     "faction": "faction.ferrymen",
     "words": {
       "topic": "Do you need a hand with anything?",
-      "hello": "A hand, a back, and somebody who can keep a secret. In that order. Pick one.",
-      "accept": "I will take that one.",
+      "hello": "Well now, there was a list, I had it under the lamp, and here it is under the lamp. What are you good at?",
+      "accept": "I'll take that one.",
       "other": "And the others?",
       "leave": "No, thanks.",
-      "report": "Tell Tam that it is done",
-      "thanks": "Good. I never saw you, and you were never late. Here is your share."
+      "report": "Tell Tam that it's done",
+      "thanks": "That's done, is it? You're a good deal quicker than Pieter was, and he had a horse. Here, your share."
     }
   },
   {
@@ -19,14 +19,14 @@
     "kind": "clear",
     "words": {
       "title": "Clear {name}",
-      "summary": "The Ferrymen cannot work at {name} until it is empty.",
-      "offer": "We had a crew at {name}. Now we have a crew that will not go back to {name}. Empty it, and they will.",
+      "summary": "The Ferrymen can't work at {name} until it's empty.",
       "work": "Clear {name}"
     },
     "targets": [
       {
         "key": "rail_yard",
         "name": "the rail yard",
+        "offer": "We had a lovely crew at the rail yard, two of them could sing. They won't go back till it's empty, and I can't say I blame them, so.",
         "location": "location.stacks.rail_yard",
         "enemy": "enemy.husk",
         "count": 6
@@ -34,6 +34,7 @@
       {
         "key": "container_port",
         "name": "the container port",
+        "offer": "It's the container port. You'll remember I told you about the Greek boat? Well, that's where she's tied up, and we can't get near her.",
         "location": "location.stacks.container_port",
         "enemy": "enemy.sprinter",
         "count": 4
@@ -41,6 +42,7 @@
       {
         "key": "substation",
         "name": "the substation",
+        "offer": "The substation. I like to hear it hum of an evening, and just now what I hear is feet. Would you go and see them off?",
         "location": "location.stacks.substation",
         "enemy": "enemy.spitter",
         "count": 2
@@ -56,15 +58,22 @@
   {
     "id": "job.ferrymen.hunt",
     "kind": "hunt",
-    "words": {
-      "title": "Hunt {name}",
-      "summary": "They have learned to wait by the boats.",
-      "offer": "They wait by the boats now, where the ropes are. {name}, and my people will sleep again. I do not mind where you find them.",
-      "work": "Put down {name}"
-    },
+    "words": {"title": "Hunt {name}", "summary": "They have learned to wait by the boats.", "work": "Put down {name}"},
     "targets": [
-      {"key": "spitter", "name": "three spitters", "enemy": "enemy.spitter", "count": 3},
-      {"key": "bloater", "name": "two bloaters", "enemy": "enemy.bloater", "count": 2}
+      {
+        "key": "spitter",
+        "name": "three spitters",
+        "offer": "Three spitters, and they've taken to waiting by the ropes. It eats rope, that stuff. Hemp or nylon. Get rid of three, I don't mind which three.",
+        "enemy": "enemy.spitter",
+        "count": 3
+      },
+      {
+        "key": "bloater",
+        "name": "two bloaters",
+        "offer": "Bloaters, two of them, down by the boats. We had a whale go off like that once, back in '88. I'd rather not have it twice.",
+        "enemy": "enemy.bloater",
+        "count": 2
+      }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.pipe_bomb", "count": 2},
@@ -76,16 +85,29 @@
   {
     "id": "job.ferrymen.bring",
     "kind": "bring",
-    "words": {
-      "title": "Bring {name}",
-      "summary": "The boats need it.",
-      "offer": "A boat eats more than a horse does. Bring me {name}, and it eats for another week.",
-      "work": "Bring Tam {name}"
-    },
+    "words": {"title": "Bring {name}", "summary": "The boats need it.", "work": "Bring Tam {name}"},
     "targets": [
-      {"key": "fuel", "name": "two cans of fuel", "item": "item.fuel", "count": 2},
-      {"key": "scrap", "name": "eight pieces of scrap", "item": "item.scrap", "count": 8},
-      {"key": "tape", "name": "two rolls of tape", "item": "item.tape", "count": 2}
+      {
+        "key": "fuel",
+        "name": "two cans of fuel",
+        "offer": "Two cans of fuel, if you see any. My father rowed, you know, his whole life, and he had arms like that, and he hated every minute.",
+        "item": "item.fuel",
+        "count": 2
+      },
+      {
+        "key": "scrap",
+        "name": "eight pieces of scrap",
+        "offer": "Eight bits of scrap would do me. Magda says a boat's only a hole in the water you throw metal into. She says it nicer than that.",
+        "item": "item.scrap",
+        "count": 8
+      },
+      {
+        "key": "tape",
+        "name": "two rolls of tape",
+        "offer": "I need two rolls of tape. Don't tell the passengers. It's good tape, mind, there's boats held together with worse.",
+        "item": "item.tape",
+        "count": 2
+      }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.shells", "count": 4},
@@ -97,15 +119,20 @@
   {
     "id": "job.ferrymen.scout",
     "kind": "scout",
-    "words": {
-      "title": "See who is at {name}",
-      "summary": "Lights were seen at {name}.",
-      "offer": "One of the pilots saw a light at {name}. Ours have no light there. Walk over, look, and come back. Do not be a hero about it.",
-      "work": "Go to {name}"
-    },
+    "words": {"title": "See who is at {name}", "summary": "Lights were seen at {name}.", "work": "Go to {name}"},
     "targets": [
-      {"key": "refinery", "name": "the refinery", "location": "location.stacks.refinery"},
-      {"key": "grain_silos", "name": "the grain silos", "location": "location.stacks.grain_silos"}
+      {
+        "key": "refinery",
+        "name": "the refinery",
+        "offer": "One of the pilots saw a light in the refinery. It's not one of mine, I'd know it, I know them all. Go and have a look, and then come and tell me what color.",
+        "location": "location.stacks.refinery"
+      },
+      {
+        "key": "grain_silos",
+        "name": "the grain silos",
+        "offer": "There was a lamp up by the grain silos last night. Moving about. Now, a lamp that moves has somebody under it. Would you go and see who?",
+        "location": "location.stacks.grain_silos"
+      }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.energy_drink", "count": 2},
@@ -119,25 +146,34 @@
     "kind": "handle",
     "words": {
       "title": "The crate at {name}",
-      "summary": "A crate waits at {name}, and its owner does not know it yet.",
-      "offer": "There is a crate at {name} with our mark on it. It fell off a boat. Put a chalk cross on it so that my people know which one, and forget the number.",
+      "summary": "There's a crate at {name}, and its owner doesn't know it yet.",
       "work": "Mark the crate at {name}",
       "use": "Mark the crate"
     },
     "targets": [
-      {"key": "campus", "name": "the campus", "location": "location.stacks.campus", "cell": [78, 5]},
-      {"key": "refinery", "name": "the refinery", "location": "location.stacks.refinery", "cell": [79, 26]},
+      {
+        "key": "campus",
+        "name": "the campus",
+        "offer": "There's a crate on the campus with our mark on it, fell off a boat. How a boat got up there I couldn't tell you. Chalk a cross on it for my people, would you?",
+        "location": "location.stacks.campus",
+        "cell": [78, 5]
+      },
+      {
+        "key": "refinery",
+        "name": "the refinery",
+        "offer": "We've a crate over at the refinery. It's full of oranges, or it was in July. Put a chalk cross on it, and I'd stand upwind.",
+        "location": "location.stacks.refinery",
+        "cell": [79, 26]
+      },
       {
         "key": "cold_store",
         "name": "the cold store",
+        "offer": "A crate, in the cold store. Long story, there's a cousin in it. The story, not the crate. Just chalk a cross on the lid.",
         "location": "location.stacks.cold_store",
         "cell": [23, 6]
       }
     ],
-    "rewards": [
-      {"do": "give_item", "item": "item.fuel"},
-      {"do": "give_item", "item": "item.canned_food", "count": 3}
-    ],
+    "rewards": [{"do": "give_item", "item": "item.fuel"}, {"do": "give_item", "item": "item.canned_food", "count": 3}],
     "reputation": 5,
     "rest_hours": 48,
     "prop": "sprite.world.pallet_boxes"

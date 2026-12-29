@@ -6,12 +6,12 @@
     "faction": "faction.holdouts",
     "words": {
       "topic": "What does the terminal need?",
-      "hello": "Two hundred people, one roof, and a list that gets longer from the bottom. This is what is on top of it today.",
+      "hello": "Two hundred and six on board, and the list gets longer from the back. These are the next stops.",
       "accept": "Give me that one.",
       "other": "Read me the others.",
       "leave": "Another day.",
       "report": "Tell Osei at the bus terminal",
-      "thanks": "I will cross it off myself. I like that part. Here, before somebody else needs it."
+      "thanks": "On time, too. Let me cross that off myself, it's the best part of the job. Here."
     }
   },
   {
@@ -19,14 +19,14 @@
     "kind": "clear",
     "words": {
       "title": "Clear {name}",
-      "summary": "{name} is on the way to the water, and it is full of them.",
-      "offer": "Our water carriers go past {name}. This week they went past it running. Can you give them back the walk?",
+      "summary": "{name} is on the way to the water, and it's full of them.",
       "work": "Clear {name}"
     },
     "targets": [
       {
         "key": "bridgehead",
         "name": "the bridgehead",
+        "offer": "The water run goes by the bridgehead, and it's been cut off since Tuesday. Can you open it up again?",
         "location": "location.brennock.bridgehead",
         "enemy": "enemy.husk",
         "count": 6
@@ -34,6 +34,7 @@
       {
         "key": "hotel",
         "name": "the Hotel Calder",
+        "offer": "My water people have to pass the Hotel Calder. This week they did it at a dead run, with full buckets. I'd like it to be a walk.",
         "location": "location.brennock.hotel",
         "enemy": "enemy.sprinter",
         "count": 4
@@ -41,6 +42,7 @@
       {
         "key": "subway",
         "name": "Fourth Street station",
+        "offer": "Fourth Street station's in the way. There's a pump behind it I need two people to get to and two people to get back from. Clear it for me?",
         "location": "location.brennock.subway",
         "enemy": "enemy.husk",
         "count": 7
@@ -59,13 +61,30 @@
     "words": {
       "title": "Hunt {name}",
       "summary": "The night watch on the roof has asked for help.",
-      "offer": "The watch on the roof marks them on a wall. {name}, they say, and they can sleep in turns again. Take them where you meet them.",
       "work": "Put down {name}"
     },
     "targets": [
-      {"key": "shrieker", "name": "two shriekers", "enemy": "enemy.shrieker", "count": 2},
-      {"key": "bloater", "name": "two bloaters", "enemy": "enemy.bloater", "count": 2},
-      {"key": "sprinter", "name": "five sprinters", "enemy": "enemy.sprinter", "count": 5}
+      {
+        "key": "shrieker",
+        "name": "two shriekers",
+        "offer": "Roof watch says two shriekers. They go off, everybody's up, then nobody can drive in the morning. Take them wherever you meet them.",
+        "enemy": "enemy.shrieker",
+        "count": 2
+      },
+      {
+        "key": "bloater",
+        "name": "two bloaters",
+        "offer": "Two bloaters. If they come up against my doors I lose the doors. So get them on the road, away from here.",
+        "enemy": "enemy.bloater",
+        "count": 2
+      },
+      {
+        "key": "sprinter",
+        "name": "five sprinters",
+        "offer": "Five sprinters, the roof says. I can outrun nothing with this hip, and I've got twelve more like me. Get them before they get here.",
+        "enemy": "enemy.sprinter",
+        "count": 5
+      }
     ],
     "rewards": [
       {"do": "give_item", "item": "item.pistol_rounds", "count": 12},
@@ -78,16 +97,12 @@
   {
     "id": "job.terminal.bring",
     "kind": "bring",
-    "words": {
-      "title": "Bring {name}",
-      "summary": "The stores of the terminal are low.",
-      "offer": "I have counted it twice, and it does not get more. {name} would do. I will not say what happens without.",
-      "work": "Bring Osei {name}"
-    },
+    "words": {"title": "Bring {name}", "summary": "The stores of the terminal are low.", "work": "Bring Osei {name}"},
     "targets": [
       {
         "key": "water_bottle",
         "name": "four bottles of water",
+        "offer": "We're four bottles of water short for tomorrow. I've done the sum over and over. It's still four.",
         "item": "item.water_bottle",
         "count": 4,
         "rewards": [
@@ -95,33 +110,45 @@
           {"do": "give_item", "item": "item.lockpick", "count": 2}
         ]
       },
-      {"key": "canned_food", "name": "six cans of food", "item": "item.canned_food", "count": 6},
-      {"key": "battery", "name": "three batteries", "item": "item.battery", "count": 3}
+      {
+        "key": "canned_food",
+        "name": "six cans of food",
+        "offer": "Six cans of food. I've got two hundred and six for supper, and Del's shelf says two hundred.",
+        "item": "item.canned_food",
+        "count": 6
+      },
+      {
+        "key": "battery",
+        "name": "three batteries",
+        "offer": "Three batteries. The lamp at the back door is on its last, and that's the door the kids sleep by.",
+        "item": "item.battery",
+        "count": 3
+      }
     ],
-    "rewards": [
-      {"do": "give_item", "item": "item.suppressant"}
-    ],
+    "rewards": [{"do": "give_item", "item": "item.suppressant"}],
     "reputation": 5,
     "rest_hours": 60
   },
   {
     "id": "job.terminal.scout",
     "kind": "scout",
-    "words": {
-      "title": "Look at {name}",
-      "summary": "Smoke was seen over {name}.",
-      "offer": "There was smoke over {name} last night. Cooking smoke, or the other kind. Go and see, and stay on the roofs if you can.",
-      "work": "Go to {name}"
-    },
+    "words": {"title": "Look at {name}", "summary": "Smoke was seen over {name}.", "work": "Go to {name}"},
     "targets": [
-      {"key": "tv_mast", "name": "the TV mast", "location": "location.brennock.tv_mast"},
-      {"key": "crash_tower", "name": "Meridian Tower", "location": "location.brennock.crash_tower"}
+      {
+        "key": "tv_mast",
+        "name": "the TV mast",
+        "offer": "There was smoke up by the TV mast last night. Could be somebody's supper. Go and see, and keep to the roofs if you can.",
+        "location": "location.brennock.tv_mast"
+      },
+      {
+        "key": "crash_tower",
+        "name": "Meridian Tower",
+        "offer": "Smoke over Meridian Tower, around ten. If it's people, tell them we've got seats. If it's not, turn around.",
+        "location": "location.brennock.crash_tower"
+      }
     ],
     "first_reward": "item.grapple_line",
-    "rewards": [
-      {"do": "give_item", "item": "item.hot_meal"},
-      {"do": "give_item", "item": "item.water_bottle"}
-    ],
+    "rewards": [{"do": "give_item", "item": "item.hot_meal"}, {"do": "give_item", "item": "item.water_bottle"}],
     "reputation": 3,
     "rest_hours": 36
   },
@@ -130,8 +157,7 @@
     "kind": "handle",
     "words": {
       "title": "A sign at {name}",
-      "summary": "People who come into the city do not know where the terminal is.",
-      "offer": "People still come into the city, and they walk straight past us. Hang one of these at {name}. An arrow, and the word SOUP. It works better than SAFE.",
+      "summary": "People who come into the city don't know where the terminal is.",
       "work": "Hang the sign at {name}",
       "use": "Hang up the sign"
     },
@@ -139,16 +165,26 @@
       {
         "key": "freight_tunnel",
         "name": "the freight tunnel",
+        "offer": "People come out of the freight tunnel and walk right by us. Hang this up there, would you? It says SOUP. We tried SAFE. Nobody came.",
         "location": "location.brennock.freight_tunnel",
         "cell": [31, 37]
       },
-      {"key": "hospital", "name": "the hospital", "location": "location.brennock.hospital", "cell": [27, 29]},
-      {"key": "hotel", "name": "the Hotel Calder", "location": "location.brennock.hotel", "cell": [19, 13]}
+      {
+        "key": "hospital",
+        "name": "the hospital",
+        "offer": "This one's for the hospital. It's an arrow and it says SOUP. If somebody comes all that way, they ought to know which stop to get off at.",
+        "location": "location.brennock.hospital",
+        "cell": [27, 29]
+      },
+      {
+        "key": "hotel",
+        "name": "the Hotel Calder",
+        "offer": "Put this up by the Hotel Calder. SOUP, and the arrow goes left. Left. The last one we hung sent people to the river.",
+        "location": "location.brennock.hotel",
+        "cell": [19, 13]
+      }
     ],
-    "rewards": [
-      {"do": "give_item", "item": "item.hot_meal"},
-      {"do": "give_item", "item": "item.painkillers"}
-    ],
+    "rewards": [{"do": "give_item", "item": "item.hot_meal"}, {"do": "give_item", "item": "item.painkillers"}],
     "reputation": 4,
     "rest_hours": 48,
     "prop": "sprite.world.papers"
