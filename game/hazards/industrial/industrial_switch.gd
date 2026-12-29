@@ -56,5 +56,7 @@ func use() -> void:
 		bus.grid_tripped.emit(place)
 		return
 	_noise.emit_noise(&"noise.industrial.switch")
-	Services.audio.play_at(&"sfx.world.switch", global_position, level())
-	bus.circuit_changed.emit(place, circuit, result == IndustrialPlant.Throw.ON)
+	var is_on: bool = result == IndustrialPlant.Throw.ON
+	var sound: StringName = &"sfx.industrial.power_on" if is_on else &"sfx.industrial.power_off"
+	Services.audio.play_at(sound, global_position, level())
+	bus.circuit_changed.emit(place, circuit, is_on)

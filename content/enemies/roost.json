@@ -65,11 +65,11 @@
     "poise": 400,
     "stagger_seconds": 0.6,
     "step_m": 1.6,
-    "sound_notice": "sfx.infected.nightjar_notice",
-    "sound_attack": "sfx.infected.nightjar_attack",
-    "sound_hurt": "sfx.infected.nightjar_hurt",
-    "sound_death": "sfx.infected.nightjar_death",
-    "sound_step": "sfx.infected.nightjar_step"
+    "sound_notice": "sfx.infected.roost_alpha_notice",
+    "sound_attack": "sfx.infected.roost_alpha_attack",
+    "sound_hurt": "sfx.infected.roost_alpha_hurt",
+    "sound_death": "sfx.infected.roost_alpha_death",
+    "sound_step": "sfx.infected.roost_alpha_step"
   },
   {
     "id": "enemy.roost_young",
@@ -120,11 +120,11 @@
     "attack_knockback_m": 0.3,
     "poise": 20,
     "stagger_seconds": 0.7,
-    "sound_notice": "sfx.infected.nightjar_notice",
-    "sound_attack": "sfx.infected.nightjar_attack",
-    "sound_hurt": "sfx.infected.nightjar_hurt",
-    "sound_death": "sfx.infected.nightjar_death",
-    "sound_step": "sfx.infected.nightjar_step",
+    "sound_notice": "sfx.infected.roost_young_notice",
+    "sound_attack": "sfx.infected.roost_young_attack",
+    "sound_hurt": "sfx.infected.roost_young_hurt",
+    "sound_death": "sfx.infected.roost_young_death",
+    "sound_step": "sfx.infected.roost_young_step",
     "step_m": 1.5,
     "visual": "res://game/bosses/roost/roost_young_rig.tscn"
   }

@@ -4,6 +4,7 @@ extends Node
 ## around the player and tell of a large country. Nothing in the world makes them.
 ##
 ## `calls` in content/tuning/audio.json lists them by phase of the day, with a weight for each.
+## Every region adds some of its own, at any time.
 
 var _tuning: TuningTable = Content.tuning(&"audio")
 var _until_call: float = 0.0
@@ -28,7 +29,7 @@ func call_out() -> StringName:
 	var level: Layers.Level = LevelBody.level_of(ears)
 	if level == Layers.Level.BELOW:
 		return &""
-	var sound: StringName = pick(GameClock.phase())
+	var sound: StringName = pick(GameClock.phase(), AudioWorld.region())
 	if sound != &"":
 		var way: Vector2 = Vector2.from_angle(randf() * TAU)
 		var far: float = Units.m(_tuning.number("calls.distance_m"))
@@ -37,8 +38,10 @@ func call_out() -> StringName:
 
 
 ## Not from a random stream of the game, because it changes nothing in it.
-func pick(phase: StringName) -> StringName:
-	var weights: Dictionary = _tuning.table("calls.by_phase").get(String(phase), {})
+func pick(phase: StringName, region: StringName = &"") -> StringName:
+	var weights: Dictionary = {}
+	weights.merge(_tuning.table("calls.by_phase").get(String(phase), {}) as Dictionary)
+	weights.merge(_tuning.table("calls.by_region").get(String(region), {}) as Dictionary)
 	var total: float = 0.0
 	for weight: float in weights.values():
 		total += weight

@@ -2,6 +2,7 @@
 """Makes a web export ready for hosts that limit the size of a file.
 
 Replaces index.wasm and index.pck with gzipped parts and tells index.html about them.
+The music becomes a file of its own, which the page fetches once the game runs.
 Usage: tools/web/pack.py build/web
 """
 
@@ -10,8 +11,11 @@ import json
 import sys
 from pathlib import Path
 
+from split import split
+
+MUSIC = "music.pck"
 PART_BYTES = 15_000_000
-BIG = ("index.wasm", "index.pck")
+BIG = ("index.wasm", "index.pck", MUSIC)
 SLOT = "const FILES = {};"
 
 
@@ -39,6 +43,7 @@ def main() -> int:
     if html.count(SLOT) != 1:
         print(f"{page} does not have the line {SLOT}", file=sys.stderr)
         return 1
+    split(folder / "index.pck", folder / MUSIC)
     files = pack(folder)
     page.write_text(html.replace(SLOT, f"const FILES = {json.dumps(files)};"), encoding="utf-8")
     for name, file in files.items():

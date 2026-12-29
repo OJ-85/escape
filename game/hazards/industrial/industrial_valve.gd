@@ -39,7 +39,7 @@ func _process(delta: float) -> void:
 func turn() -> void:
 	var is_open: bool = plant.turn(line)
 	_noise.emit_noise(&"noise.industrial.valve")
-	Services.audio.play_at(&"sfx.world.creak", global_position, level())
+	Services.audio.play_at(&"sfx.industrial.valve", global_position, level())
 	IndustrialEvents.bus().valve_turned.emit(marker.location.location_id, line, is_open)
 
 

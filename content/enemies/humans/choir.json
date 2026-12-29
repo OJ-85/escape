@@ -22,6 +22,8 @@
     "hearing_threshold": 0.02,
     "poise": 55,
     "stagger_seconds": 0.7,
+    "sound_call": "sfx.humans.acolyte_call",
+    "sound_attack": "sfx.humans.acolyte_attack",
     "sound_notice": "sfx.humans.acolyte_notice",
     "sound_hurt": "sfx.humans.acolyte_hurt",
     "sound_death": "sfx.humans.acolyte_death",

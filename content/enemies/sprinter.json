@@ -36,6 +36,7 @@
     "attack_lunge_mps": 4,
     "poise": 35,
     "stagger_seconds": 1.0,
+    "sound_call": "sfx.infected.sprinter_call",
     "sound_notice": "sfx.infected.sprinter_notice",
     "sound_attack": "sfx.infected.sprinter_attack",
     "sound_hurt": "sfx.infected.sprinter_hurt",
