@@ -1,0 +1,145 @@
+// Halvorsen Insurance: open plan offices around a light well. The well is a hole in the roof, a jump wide.
+@location location.brennock.office_block
+@name brennock.place.office_block
+@size 42 42
+@tags office
+
+@legend
+a tile asset=tile.world.concrete
+b room size=12x22 daylight=0.3
+c tile asset=tile.world.floor_carpet
+d prop asset=sprite.world.papers angle=290
+e prop asset=sprite.world.vending_machine physics=low
+f container kind=shelf loot=loot.common.office
+g room size=8x16 daylight=0.3
+h prop asset=sprite.world.armchair physics=low
+i tile asset=tile.world.floor_carpet physics=low
+j prop asset=sprite.world.sofa physics=low
+k room size=12x16 daylight=0.3
+l prop asset=sprite.world.filing_cabinets physics=low
+m prop asset=sprite.world.desk physics=low
+n container kind=shelf loot=loot.common.kitchen
+o prop asset=sprite.world.table physics=low
+p prop asset=sprite.world.armchair physics=low angle=90
+q spawn enemy=enemy.husk state=dormant
+r container kind=crate loot=loot.common.electronics
+s container kind=locker loot=loot.common.office
+t prop asset=sprite.world.papers angle=130
+u prop asset=sprite.world.office_chair angle=75
+v prop asset=sprite.world.papers angle=75
+w prop asset=sprite.world.office_chair angle=200
+x prop asset=sprite.world.office_chair angle=20
+y prop asset=sprite.world.vending_machine physics=low angle=270
+z prop asset=sprite.world.papers angle=200
+A light colour=#cfe0ff radius_m=6 flicker=0.4
+B prop asset=sprite.world.filing_cabinets physics=low angle=90
+C prop asset=sprite.world.filing_cabinets physics=low angle=180
+D prop asset=sprite.world.lamp_post physics=low
+F room size=8x17 daylight=0.3
+G room size=12x17 daylight=0.3
+H prop asset=sprite.world.lamp_post physics=low angle=180
+I prop asset=sprite.world.bookcase physics=low angle=270
+J link to=roof kind=pipe
+K prop asset=sprite.world.papers
+L room size=12x11 daylight=0.3
+M spawn enemy=enemy.sprinter state=dormant
+N prop asset=sprite.world.papers angle=20
+O prop asset=sprite.world.filing_cabinets physics=low angle=270
+P prop asset=sprite.world.office_chair
+Q link to=roof kind=stairs
+R prop asset=sprite.world.leaves angle=75
+S prop asset=sprite.world.bookcase physics=low angle=180
+T roof_port
+U tile asset=tile.world.floor_grate
+V container kind=crate loot=loot.brennock.roof_cache
+W weak_roof size=5x4
+X prop asset=sprite.world.roof_vent physics=low
+Y prop asset=sprite.world.air_conditioner physics=low
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa##=###=###=###=###=###=###=###=#####aaa
+aaa#bccdeccccfcc#gcchcijc#kcfccccccili#aaa
+aaa=cccccccccccc#cccccccc#cccccccccccc=aaa
+aaa#ccimccimcccc#nciocccp#ccimccimqccr#aaa
+aaa#sccqcccccccc#cccccccc#cccccccccccc#aaa
+aaa#cccccccccccc+cccccctc#cccccccccccu#aaa
+aaa=ccimccimcccr#cccccccc#vcimccimcccc=aaa
+aaa#wccccccxcccc#cciocccc#yccccccczccc+aaa
+aaa#ccccccccccci#cccccccc#ccccccccccAc#aaa
+aaa+ccimccimcccB#cccccccc+ccimccimcccc#aaa
+aaa=ccccccccccci#cccccccz#cccccccccccc=aaa
+aaa#cccccccccccc+cciocccc#cccccccccccc#aaa
+aaa#ccimccimcccc#cccccccc#ccimqcimcccc#aaa
+aaa#cccccccccqcc#yccccccc#cccccccqcccc#aaa
+aaa=ccccccccqccc#cccccccc#cccccccccccc=aaa
+aaa#ccimccimcccc#cccccccc#cccccccccccz#aaa
+aaa#cccccccccccc#cccccccc#iCiccccccccs#aaa
+aDa#cAcccccccccc####+##########+#######aaa
+aaa=ccimccimcccc#Fccccccc#Gccucccccccc=aHa
+aaa#cccccccccccc#icccctcc#cccccccccccc#aaa
+aaa#cccccccccqci#Icimcccc#ccimcccimccc#aaa
+aaJ#cccccccccccB#iccccccc#ccccccccccct#aaa
+aaa=ccccccccccci#ccccccxK#cccccccccccc=aaa
+aaa#######+######cccccccc#cccccccccccc#aaa
+aaa#Lccccccccccc#ccimMccc#ccimcccimcci#aaa
+aaa#fctccccccccc#fccccccc+NccccccccqcB#aaa
+aaa=ycimccimcccc#ccccccci#ccccqcccccci=aaa
+aaa#scAccccccccc+cccMcccB#cccccccccccc#aaa
+aaa#ccccccccccci#ccimccci#fcimccqimccc#aaa
+aaa#icimccimcccB#cccccccc#cccccccccccs#aaa
+aaa=Occcccczccci#cccccccc#cccccccccccc=aaa
+aaa#iccccccccccc#cccccccc#cccccccccccc#aaa
+aaa#rcimccimcccc#ccimcccc#ccimcccimccc#aaa
+aaa#cccccccccccc#cccccccc#PccccccccQcc#aaR
+aaa#cccccccccccc#cccccscc#ccccccccciSi#aaa
+aaa##=##+=###=###=###+###=###=###=#####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,TT,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,UU,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,UU,,,,,,,,,,,,,,,,,,,,
+,,,_________________UU_________________,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.......................V.........._,,,
+,,,_....W............................._,,,
+,,,_...........................X......_,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_..............,,,,................_,,,
+,,,_..............,,,,................_,,,
+TUUU..............,,,,......X........._,,,
+TUUU....X.........,,,,................_,,,
+,,,_..............,,,,................_,,,
+,,,_..............,,,,................_,,,
+,,,_....X.........,,,,................_,,,
+,,,_..............,,,,................_,,,
+,,,_..............,,,,................_,,,
+,,,_..............,,,,................_,,,
+,,J...............,,,,................UUUT
+,,,_..............,,,,................UUUT
+,,,_..............,,,,................_,,,
+,,,_..............,,,,...........X...._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_..............................X..._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_........Y........................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_...............................Q.._,,,
+,,,_.................................._,,,
+,,,_______________________UU___________,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,UU,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,UU,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,TT,,,,,,,,,,,,,,

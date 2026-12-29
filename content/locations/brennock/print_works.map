@@ -1,0 +1,144 @@
+// The Brennock Courier print works, a hideout with one floor, heavy presses and two doors.
+@location location.brennock.print_works
+@name brennock.place.print_works
+@size 42 42
+@tags landmark hideout
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.trash_bag angle=20
+c room size=22x14 daylight=0.3
+d hideout size=22x34 offset=1x0
+e marker id=brennock.print.radio radio=npc.act1.wren
+f workbench tier=1
+g stove
+h escape_board
+i rest
+j room size=6x22 daylight=0.3
+k tile asset=tile.world.floor_carpet_green
+l tile asset=tile.world.floor_carpet_green physics=low
+m prop asset=sprite.world.desk physics=low
+n container kind=shelf loot=loot.common.office
+o light colour=#ffd9a0 radius_m=6
+p stash
+q prop asset=sprite.world.papers
+r prop asset=sprite.world.rubble angle=130
+s prop asset=sprite.world.leaves angle=200
+t generator
+u prop asset=sprite.world.papers angle=75
+v room size=22x19 daylight=0.3
+w prop asset=sprite.world.lamp_post physics=low
+x prop asset=sprite.world.rubble angle=20
+y prop asset=sprite.world.drain
+z prop asset=sprite.world.lamp_post physics=low angle=180
+A tile asset=tile.world.concrete physics=low
+B spawn enemy=enemy.husk state=dormant
+C prop asset=sprite.world.generator physics=low
+D prop asset=sprite.world.pallet_boxes physics=low
+F light colour=#cfe0ff radius_m=6 flicker=0.4
+G prop asset=sprite.world.puddle angle=290
+H prop asset=sprite.world.puddle
+I prop asset=sprite.world.papers angle=200
+J link to=roof kind=pipe
+K container kind=shelf loot=loot.common.workshop
+L container kind=crate loot=loot.common.hardware
+M prop asset=sprite.world.bookcase physics=low angle=180
+N spawn enemy=enemy.sprinter state=dormant
+O container kind=locker loot=loot.common.office
+P link to=roof kind=stairs
+Q prop asset=sprite.world.oil_stain angle=130
+R prop asset=sprite.world.papers angle=130
+S roof_port
+T tile asset=tile.world.floor_grate
+U tile asset=tile.world.roof_tar physics=low
+V prop asset=sprite.world.skylight physics=low
+W container kind=crate loot=loot.brennock.roof_cache
+X prop asset=sprite.world.roof_vent physics=low
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa##=#####=#####=#####=###aaaaaaaaaaaaaaa
+aaa#cdaeaafaaagaaahaaaaaaa#aaaaaaaaaaaaaaa
+aaa=aaaaaaaaaaaaaaaaaaaaaa=aaaaaaaaaaaaaaa
+aaa#aaaaaaaaaaaaaaaaaaaiaa#aaaaaaaaaaaaaaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaaaaaaaaaaaaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaa##=#####aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaa#jkklmn#aaa
+aaa+aaaaaaaaaaaaaaaaaaaaaa#aaaa=kkkkkk=aaa
+aaa=aaaaaaaaaaaaaaaaaaaaaa=aaaa#kkkkkk#aaa
+aaa#aaaaaaaaoaaaaaaaaaaaap#aaaa#kqkkkk#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaa#kkkkkk#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaa+kkkkkk=raa
+saa#aaaaaaaaaaaaaaaaaaaaaa#aaaa#kkkkkk#aaa
+aaa#taaaaaaaaaaaaaaaaaaaaa#aaaa#kkkkkk#aaa
+aaa=aaaaaaaaaaaaaaaaaaaaaa=aaaa#kkukkk#aaa
+aaa#################+######aaaa=kkkkkk=aaa
+aaa#vaaaaaaaaaaaaaaaasaaaa#aaaa#kkkkkk#aaa
+awx#aaaaaaaaaaayaaaaaaaaaa#aaaa#kkkkkk#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaa#kkkkkk#aza
+aaa#aaaaAAAAaaBaAAAAaaaaaa#aaaa=kkkkkk=aaa
+aaa=aaaaACDAaaBaACDAaaaaaa=aaaa#kkkFkk#aaa
+aaa#aaGaAAAAaaaaAAAAaaaHaa#aaaa#kkkBkk#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaa#kkkkkk#aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaa=kkkkkk+aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaa#kkkkkk#aaa
+aaI#aaaaAAAAaaaaAAAAaaaaaa#aaaJ#kkkkkk#aaa
+aaa=aaaaACDAaaaaACDAaaaaaa=aaaa#kkkkkk#aaa
+aaa#KaaaAAAAaaaaAAAAaaaaaL#aaaa#lMlkkk#aaa
+aaa#aaaaaaaaaaaaaaaaaaaNaa#aaaa##=#####aaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaaaaaaaaaaaaa
+aaa#aaaaaaaaaaFaaaaaaaaaaa#aaaaaaaaaaaaaaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaaaaaaaaaaaaa
+aaa=aaaaaaaaaaaaaaaaaaaaaa=aaaaaaaaaaaaaaa
+aaa#OaaaaaaaaaaaaaaaaaaaPa#aaaaaaaaaaaaaaa
+aaa#aaaaaaaaaaaaaaaaaaaaaa#aaaaaaaaaaaaaaa
+aaa##=#####=####+=#####=###aaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaQaaaaaaaaaaaaaaRaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,SS,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,TT,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,TT,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,___________TT___________,,,,,,,,,,,,,,,
+,,,_......................_,,,,,,,,,,,,,,,
+,,,_......................_,,,,,,,,,,,,,,,
+,,,_......................_,,,,,,,,,,,,,,,
+,,,_......................_,,,,,,,,,,,,,,,
+,,,_......................_,,,,________,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_..UVU.................TTTTTT......_,,,
+,,,_......................TTTTTT......_,,,
+,,,_......................_,,,,_......TTTS
+,,,_................W....._,,,,_......TTTS
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_.......X.............._,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+STTT......................_,,,,_......_,,,
+STTT......................_,,,,_......_,,,
+,,,_......................_,,,J......._,,,
+,,,_......................_,,,,_......_,,,
+,,,_......................_,,,,_......_,,,
+,,,_..........X..........._,,,,________,,,
+,,,_......................_,,,,,,,,,,,,,,,
+,,,_......X..............._,,,,,,,,,,,,,,,
+,,,_..X..................._,,,,,,,,,,,,,,,
+,,,_......................_,,,,,,,,,,,,,,,
+,,,_....................P._,,,,,,,,,,,,,,,
+,,,_......................_,,,,,,,,,,,,,,,
+,,,_____TT_________________,,,,,,,,,,,,,,,
+,,,,,,,,TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,TT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,SS,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,185 @@
+// Saint Anselm hospital: an emergency wing, wards and a pharmacy behind a lock. The morgue lift shaft leads to a den.
+// The wings are joined by a bridge on the roof.
+@location location.brennock.hospital
+@name brennock.place.hospital
+@size 93 42
+@tags landmark den medical
+
+@legend
+a tile asset=tile.world.concrete
+b room size=12x14 daylight=0.3
+c tile asset=tile.world.floor_clinic
+d room size=13x16 daylight=0.3
+e room size=12x16 daylight=0.3
+f tile asset=tile.world.floor_lino
+g prop asset=sprite.world.papers
+h room size=11x16 daylight=0.3
+i container kind=locker loot=loot.common.pharmacy
+j prop asset=sprite.world.papers angle=290
+k tile asset=tile.world.floor_clinic physics=low
+l prop asset=sprite.world.gondola physics=low
+m prop asset=sprite.world.medical_cart physics=low angle=270
+n prop asset=sprite.world.hospital_bed physics=low
+o spawn enemy=enemy.husk state=dormant
+p prop asset=sprite.world.table_kitchen physics=low
+q prop asset=sprite.world.papers angle=20
+r prop asset=sprite.world.papers angle=200
+s prop asset=sprite.world.chair
+t prop asset=sprite.world.trash_bag
+u prop asset=sprite.world.sink physics=low angle=90
+v prop asset=sprite.world.papers angle=130
+w prop asset=sprite.world.body_bag angle=75
+x prop asset=sprite.world.chair angle=75
+y light colour=#cfe0ff radius_m=6 flicker=0.4
+z prop asset=sprite.world.body_bag angle=130
+A spawn enemy=enemy.bloater state=dormant
+B prop asset=sprite.world.sink physics=low angle=270
+C tile asset=tile.world.concrete physics=low
+D tile asset=tile.world.floor_lino physics=low
+F prop asset=sprite.world.counter physics=low angle=270
+G container kind=shelf loot=loot.common.pharmacy
+H prop asset=sprite.world.counter physics=low angle=180
+I prop asset=sprite.world.body_bag angle=200
+J prop asset=sprite.world.medical_cart physics=low angle=180
+K door lock=simple
+L prop asset=sprite.world.ambulance physics=low angle=90
+M room size=38x3 daylight=0.3
+N tile asset=tile.world.floor_school
+O prop asset=sprite.world.rubble
+P container kind=trash loot=loot.common.trash
+Q tile asset=tile.world.floor_school physics=low
+R prop asset=sprite.world.bench physics=low
+S container kind=fridge loot=loot.common.kitchen
+T container kind=shelf loot=loot.common.kitchen
+U prop asset=sprite.world.body_bag angle=290
+V prop asset=sprite.world.rubble angle=290
+W room size=19x17 daylight=0.3
+X prop asset=sprite.world.rubble angle=20
+Y room size=18x17 daylight=0.3
+Z prop asset=sprite.world.sink physics=low
+0 prop asset=sprite.world.medical_cart physics=low
+1 prop asset=sprite.world.oil_stain angle=130
+2 room size=12x15 daylight=0.3
+3 tile asset=tile.world.floor_carpet
+4 container kind=locker loot=loot.brennock.surgery
+5 prop asset=sprite.world.office_chair angle=290
+6 tile asset=tile.world.floor_carpet physics=low
+7 prop asset=sprite.world.table physics=low
+8 container kind=shelf loot=loot.common.office
+9 prop asset=sprite.world.desk physics=low
+! container kind=locker loot=loot.common.office
+$ link to=roof kind=pipe
+& prop asset=sprite.world.rubble angle=130
+* spawn enemy=enemy.sprinter state=dormant
+: prop asset=sprite.world.sofa physics=low angle=90
+; prop asset=sprite.world.armchair physics=low angle=270
+< prop asset=sprite.world.filing_cabinets physics=low angle=90
+> den
+( prop asset=sprite.world.bookcase physics=low angle=270
+) prop asset=sprite.world.rubble angle=75
+[ prop asset=sprite.world.dumpster physics=low angle=90
+] prop asset=sprite.world.papers angle=75
+{ prop asset=sprite.world.bench physics=low angle=90
+} link to=roof kind=stairs
+| prop asset=sprite.world.armchair physics=low angle=90
+? prop asset=sprite.world.office_chair angle=75
+/ prop asset=sprite.world.sink physics=low angle=180
+^ prop asset=sprite.world.vending_machine physics=low angle=90
+" roof_port
+' tile asset=tile.world.floor_grate
+` container kind=crate loot=loot.brennock.roof_cache
+- prop asset=sprite.world.roof_vent physics=low
+Α container kind=crate loot=loot.common.night_cache
+Β tile asset=tile.world.roof_tar physics=low
+Γ prop asset=sprite.world.skylight physics=low
+Δ prop asset=sprite.world.air_conditioner physics=low
+Ε link to=roof kind=zipline line=wing
+Ζ anchor line=wing
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa##=###=###=###=###=###=###=###=###=#####aaaaaaa##=###=###=###=###=###=###=###=###=#####aaa
+aaa#bccccccccccc#bccccccccccc#bccccccccccc#aaaaaaa#dcccccccccccc#effffffffffg#hccccccccci#aaa
+aaa=cccccccccccc#cccccccccccj#ccjccccccccc=aaaaaaa=ccccccccccccc#ffffffffffff#ccccccccccc=aaa
+aaa#ccklkccccccc#mcknkccknkcc#ccknkccknkcc#aaaaaaa#ccknkocknkccc#ffpffffpffff#ccknkcccccc#aaa
+aaa#cccccccccccq#cccccccccccc#cccccccccocc#aaaaaaa#mcccccccccccc#rsffffffffff#ccccccccccc#aat
+aaa#ccccccoccccc#cccccccccccc+cccccccccccc#aaaaaaa#ccccccccccccc#ffffffffffff#cccccoccccc#aaa
+aaa=cccccccccccc#ccknkccknkcc#ccknkccknkcu=aaaaaaa=ccknkccknkccv#ffffffffffff#ccknkwccccc=aaa
+aaa#ccklkccccccc#ccccccoccccc#cccccccccccc#aaaaaaa#ccccccccccccc+fffffxffffff#ccccccccccc#aaa
+aaa#cccccccccccc#cccccccccccc#cccccccccccc#aaaaaaa#ccoccccccycci#ffpffffpfffu#ccccccccccc#aaa
+aaa#cccccycccccc+ccknkccknkcc#ccknkccknkcc#aaaaaaa#ccknkccknkccu#ffffffffffff#ccknkcccccc+aaa
+aaa=icccccoccccc#ccocczoccccc#ccocccccccci=aaaaaaa=ccccccccccccc#fffffffffAff#ccccccccccc=aaa
+aaa#ccklkccccccc#cccccccccccc#cccccccccccc#aaaaaaa#ccccccocccccc#ffffffffffff+ccccccccccc#aaa
+aaa#ccccccccgccc#Bcknkccknkcc#ccknkccknkcc#aaCCCaa#ccknkccknkccc#Dfffffffffff#ccknkcccccg#aaa
+aaa#ccccccqccccc#cccccccccccc#cccccccccccc#aaCCCaa#ccccccccccgcc#Ffpffffpffff#cccccoccccc#aaa
+aaa=GkHkcccccccc#cccccicccccc#cgcccIcJcccc=aaCCCaa=ccccccccccccc#Dfffffffffff#ccccccccccu=aaa
+aaa#####K###############+###########+######aaCLCaa#ccccccccczccc#ffffffffffff#ccccccccccc#aaa
+aaa#MNNNNNNNNNNONNNNNNNNNPNNQRQNNNNNNNNNNN#aaCCCaa#ccccccccccccc#ffSffffTffff#JccccUccccc#aaa
+aaa+NNNNNNNNNNyNNNNNNNNNNNNNNNNNNNNNNNNNNN+aaCCCaa######+#################+#########+#####aaa
+aaa=NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNVNNNN=aaaaaaa=WNNNNNNNNNNNNXNNNNN#YcccZcccccccccccc0=aaa
+aaa#########+#######+#################+####aaaaaaa#NNNNNNNNNNNNNNNNNNN#cccccccccccccccccc#aaa
+a1a#2ccccccccc0c#233333333333#233333333333#aaaaaaa#NNNNNNNNNNNNNNNNNNN#ccknkccknkccknkccc#aaa
+aaa#cccccccccc4c#33q333333333#333333g33533#aaaaaaa#NNNNNNNNNNNNNNNNNNN#cccccccccccccccccc#aaa
+aaa=ccknkrcknkcc#336733336733#83693336933!=aaaaaaa=NNNNNNNNNNNNNNNNNNN#cIccccccoccccccccc=$aa
+aaa#cccccccccccc#333333333333#333333333333#aaaaaaa#NNNNNNNN&NNNNNNNNNN#ccknkccknkccknkccc#aaa
+aaa#cccccccccccc#333333333336#333333333333#aaaaaaa#NNNNNNNNNNNNNNNNNNN#cccccccccccccccccc#aaa
+aaa#ccknkccknkcc+3333v*33333:#333333333336#aaaaaaa#NNNNNNNNNNNNNNNNNNN+cccccccccccccccccc#aaa
+aaa=cccccccocccc#;3673333673T#63693336933<=aaaaaaa=NNNNNNNNN>NNNNNNNNN#ccknkccknkccknkccc=aaa
+aaa#cccoqccccccc#333333333333#(33333333336#aaCaaaa+NNNrNNN)NNNNNNNNNNN#ccUrcccccccccccccc#aaa
+aaa#ccknkccknkcc#333333333333#633333333333#aa[aaaa#NNNNNNNNNNNNNNNNNNN#ccccccccccrcccccci#aaa
+aaa#jccccccccccc#333333333333#333333333333#aaCaaaa#NNNNNNNNNNNNNNNNXNN#ccknkccknkccknkccc#aaa
+aaa=cccccocccccc#336733336733+336933369333=aaaaaaa=NNNNNN]NNNNNNNNNNNQ#ccccccccccoccccccc=aaa
+aaa#ccknkccknkcc#3333]33333r3#333333333333#aaaaaaa#NNNNNNNNNNNNNNNNNN{#cccccccccocccccccc#aaa
+aaa#cccccccccccc#3333333333}|#?33333333333#aaaaaaa#NNNNNNNNNNNNNNNNNNQ#ccknkccknkccknkycc#aaa
+aaa#cccccccUcccc#3y3333333333#333333333333#aaaaaaa#NNNNNNNNNNNNNvNNNNN#ccccccccccqccccccc#aaa
+aaa#ccccccccc/ci#33333333333^#333333333333#aaaaaaa#NNNNNNPNNNNNNNNNNNN#cccccccccccccccccc#aaa
+aaa##=###=###=###=###=+##=###=###=###=#####aaaaaaa##=###=###=###=###=###=###=###+###=#####aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)aaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,"",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"",,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,'',,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,'',,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,'',,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,'',,,,,,,,,,,,,,,,,,,,,
+,,,_________________''_____________________,,,,,,,____________________''__________________,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+"'''......................................_,,,,,,,_..............................`......._,,,
+"'''......................................_,,,,,,,_......................................_,,,
+,,,_...............................-......'''''''''......................................_,,,
+,,,_......................................'''''''''......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_........................-............._,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_............Α........................._,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......ΒΓΒ..................Δ.........._,,,
+,,,_......................................_,,,,,,,_...................................-.._,,,
+,,,_...........-.........................._,,,,,,,_......................................_,,,
+,,,_.......................Δ.............._,,,,,,,_.......ΒΓΒ............................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_.......................................$,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_.........................Δ............_,,,
+,,,_............ΒΓΒ......................._,,,,,,,_............................Δ.........'''"
+,,,_......................................_,,,,,,,_......................................'''"
+,,,_....................................Ε._,,,,,,,_..Ζ..................................._,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_..............Δ......................._,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_...........Δ.........................._,,,,,,,_......................................_,,,
+,,,_..Δ....................}.............._,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_......................................_,,,,,,,_......................................_,,,
+,,,_________________''_____________________,,,,,,,______________________''________________,,,
+,,,,,,,,,,,,,,,,,,,,'',,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,'',,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,'',,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,'',,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,"",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,"",,,,,,,,,,,,,,,,,,,

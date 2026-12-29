@@ -1,0 +1,148 @@
+// Lindgren's department store. Four departments, a loading dock, and a long flat roof with skylights.
+@location location.brennock.department_store
+@name brennock.place.department_store
+@size 42 42
+@tags shop
+
+@legend
+a tile asset=tile.world.concrete
+b room size=16x16 daylight=0.3
+c tile asset=tile.world.floor_carpet
+d room size=17x16 daylight=0.3
+e container kind=shelf loot=loot.common.electronics
+f prop asset=sprite.world.oil_stain angle=290
+g prop asset=sprite.world.papers angle=20
+h prop asset=sprite.world.television physics=low angle=270
+i tile asset=tile.world.floor_carpet physics=low
+j prop asset=sprite.world.clothes_rack physics=low
+k prop asset=sprite.world.counter physics=low
+l light colour=#cfe0ff radius_m=6 flicker=0.4
+m spawn enemy=enemy.husk state=dormant
+n container kind=shelf loot=loot.common.bedroom
+o prop asset=sprite.world.papers angle=290
+p container kind=crate loot=loot.common.electronics
+q prop asset=sprite.world.papers angle=75
+r prop asset=sprite.world.papers angle=200
+s prop asset=sprite.world.counter physics=low angle=270
+t prop asset=sprite.world.papers
+u prop asset=sprite.world.papers angle=130
+v container kind=crate loot=loot.common.bedroom
+w prop asset=sprite.world.television physics=low angle=180
+x prop asset=sprite.world.lamp_post physics=low
+y room size=16x17 daylight=0.3
+z tile asset=tile.world.floor_lino
+A tile asset=tile.world.floor_lino physics=low
+B prop asset=sprite.world.checkout physics=low
+C container kind=shelf loot=loot.common.shop
+D room size=17x11 daylight=0.3
+F prop asset=sprite.world.lamp_post physics=low angle=180
+G prop asset=sprite.world.gondola physics=low
+H spawn enemy=enemy.shrieker state=dormant
+I link to=roof kind=pipe
+J link to=roof kind=stairs
+K prop asset=sprite.world.shopping_cart angle=130
+L room size=17x5 daylight=0.3
+M prop asset=sprite.world.pallet physics=low
+N prop asset=sprite.world.rubble angle=20
+O container kind=fridge loot=loot.common.shop
+P prop asset=sprite.world.pallet_boxes physics=low
+Q container kind=crate loot=loot.common.hardware
+R container kind=shelf loot=loot.common.workshop
+S prop asset=sprite.world.pallet_boxes physics=low angle=180
+T prop asset=sprite.world.puddle angle=75
+U roof_port
+V tile asset=tile.world.floor_grate
+W tile asset=tile.world.roof_tar physics=low
+X prop asset=sprite.world.skylight physics=low
+Y prop asset=sprite.world.roof_vent physics=low
+Z prop asset=sprite.world.air_conditioner physics=low
+0 container kind=crate loot=loot.brennock.roof_cache
+1 weak_roof size=5x5
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa##=###=###=###=###=###=###=+##=#####aaa
+aaa#bccccccccccccccc#dcecccccccccccccc#aaa
+faa=gccccccccccccccc#hcccccccccccccccc=aaa
+aaa#ccijcccijcccijcc#ccikicccikicccccc#aaa
+aaa#cclccccccmcccccn#ccccccccclccccccc#aaa
+aaa#cccccccccccccccc#ccccccccccccccccc#aaa
+aaa=cccccccccccccccc#cccccccoccccccccc=aaa
+aaa+ccijcccijcccijcc+ccikicmcikicccccp#aaa
+aaa#cccccccccqcccccc#ccccccccccccccccc#aaa
+aaa#cccccccmmcoccccc#ccccccccccccccccc#aaa
+aaa=cccccccccccccccc#ccccccccccccccccc=aaa
+aaa#ccijcccijcccijcc#ccikicccikicccccc#aaa
+aaa#iccccccccccccccc#ccrcccccmcccccccc#aaa
+aaa#sccccccccccccccc#ccccccccccccccccc#aaa
+aaa=icmcctcccccccccc#cccmcrccccccccccc=aaa
+aaa#ccrccccccccccccc#ccccccccccccccucc#aaa
+aaa#ccccccccccccvccc#cccccccccccwccccc#aaa
+axa######+####################+########aaa
+aaa=yzzzzzzzzzzzABAC#Dcccccccccccccccc=aFa
+aaa#zzzzzzzzzzzzzzzz#ccccccccccccccccc#aaa
+aaa#zzAGAzzzAGAzzmzz#ccijcccijcccijccc#aaa
+aaa#zzzzzzzzzzzzzzzz#icccccccccccccccc#aaa
+aaa=zzzzzzzzzzzzzzzz#scocccccccccccccc=aaa
+aaa#CzAGAzzzAGAzzzzz#icccccrcccccccccc#aaa
+aaa#zzzzzzzzzzzzgzzz#ccijccHijcccijccc#aaa
+aaa#zzzzzzzzzzzzzzzz+ccccccccccccccccc#aaa
+aaa=zzAGAzzzAGAzzzzz#ccccccccccccccccc=aaa
+aaI#zzzzzzzzzzzzzzzz#ccccccqccccccccJc#aaa
+aaa#zKzzzmzzzzzzlzzz#cccccccccccccnccv#aaa
+aaa#gzAGAzzzAGAmzzzz######+############aaa
+aaa=zzzzzzzzzmzzzzzz#LaaaaaaaaaaaaMaaa=aaa
+aaa#zzzzzzzzzzzzzzzz#aaaaaaaaaaaaaNaaa+aaa
+aaa#OzAGAzzzAGAzzzzz#aaPaaaaPmaaaPaaaa#aaa
+aaa#zzzzuzzzzzzzzzzz#Qaaaaaaaaaaaaaaaa#aaa
+aaa#zzzzzzzzzzzzzzzz#aaaaaaRaaaSaaaaSa#aaa
+aaa##=###=#++=###=###=###=###=###=#####aaa
+aaaaaaaaaaaaaaaaTaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,UU,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,VV,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,VV,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,___________VV_______________________,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.........WXW......................_,,,
+,,,_...Y..............Z..............._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_...........................WXW...._,,,
+UVVV...Z..............................VVVU
+UVVV.........Y........................VVVU
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.........WXW...........0.........._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_..1..............................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_...........WXW.....WXW............_,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_..........................Y......._,,,
+,,I.................................J._,,,
+,,,_.................................._,,,
+,,,_.........................Q........_,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_____________________VV_____________,,,
+,,,,,,,,,,,,,,,,,,,,,,,,VV,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,VV,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,UU,,,,,,,,,,,,,,,,

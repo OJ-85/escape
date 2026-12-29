@@ -1,0 +1,153 @@
+// Channel 9 and its mast, the highest thing in Calder. The studio is dark, the transmitter room is upstairs of nothing:
+// the mast itself stands on the roof. The Signal route ends here.
+@location location.brennock.tv_mast
+@name brennock.place.tv_mast
+@size 42 42
+@tags landmark mast
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.leaves
+c prop asset=sprite.world.oil_stain angle=200
+d room size=11x16 daylight=0.3
+e tile asset=tile.world.floor_carpet
+f room size=12x16 daylight=0.3
+g prop asset=sprite.world.vending_machine physics=low
+h room size=9x16 daylight=0.3
+i container kind=crate loot=loot.common.electronics
+j prop asset=sprite.world.television physics=low angle=90
+k tile asset=tile.world.floor_carpet physics=low
+l prop asset=sprite.world.counter physics=low
+m prop asset=sprite.world.desk physics=low
+n prop asset=sprite.world.papers angle=200
+o spawn enemy=enemy.shrieker state=dormant
+p prop asset=sprite.world.papers
+q light colour=#cfe0ff radius_m=6 flicker=0.4
+r prop asset=sprite.world.papers angle=130
+s prop asset=sprite.world.filing_cabinets physics=low angle=270
+t prop asset=sprite.world.television physics=low angle=270
+u container kind=shelf loot=loot.common.electronics
+v prop asset=sprite.world.television physics=low angle=180
+w prop asset=sprite.world.papers angle=75
+x container kind=locker loot=loot.common.office
+y container kind=shelf loot=loot.common.office
+z prop asset=sprite.world.filing_cabinets physics=low angle=180
+A prop asset=sprite.world.lamp_post physics=low
+B room size=11x17 daylight=0.3
+C room size=22x17 daylight=0.3
+D prop asset=sprite.world.armchair physics=low
+F prop asset=sprite.world.sofa physics=low
+G prop asset=sprite.world.lamp_post physics=low angle=180
+H prop asset=sprite.world.vending_machine physics=low angle=270
+I prop asset=sprite.world.table physics=low
+J spawn enemy=enemy.sprinter state=dormant
+K spawn enemy=enemy.husk state=dormant
+L prop asset=sprite.world.papers angle=290
+M prop asset=sprite.world.chair angle=130
+N link to=roof kind=stairs
+O prop asset=sprite.world.bookcase physics=low angle=270
+P container kind=safe loot=loot.brennock.studio
+Q prop asset=sprite.world.chair angle=20
+R prop asset=sprite.world.armchair physics=low angle=90
+S prop asset=sprite.world.papers angle=20
+T container kind=shelf loot=loot.common.kitchen
+U prop asset=sprite.world.rubble angle=200
+V roof_port
+W tile asset=tile.world.floor_grate
+X prop asset=sprite.world.air_conditioner physics=low
+Y prop asset=sprite.world.roof_vent physics=low
+Z tile asset=tile.world.concrete physics=solid
+0 light colour=#ff5a46 radius_m=7 flicker=0.3
+1 prop asset=sprite.brennock.mast physics=solid
+2 marker id=brennock.mast.top
+3 container kind=crate loot=loot.brennock.roof_cache
+4 tile asset=tile.world.roof_tar physics=low
+5 prop asset=sprite.world.skylight physics=low
+
+@level street
+aaaaaaaaaaaaaaabacaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa##=####=####=####=####=####=####=###aaa
+aaa#deeeeeeeeee#feeeegeeeeee#heeeieeej#aaa
+aaa=eeeeeeeeeee#eeeeeeeeeeee#eeeeeeeee=aaa
+aaa#eeklkeeeeee#eekmeekmeeee#eeklkeeee#aaa
+aaa#eeeeeeeeeee#eeeeeeeeeeee#eeeeeeeee#aaa
+aaa#eeeeeeeeeee#eeeeeeeeeeee#eeeeneeee#aaa
+aaa#eeeeeeeeeee+eekmeekmeeee#eeeeeeeee#aaa
+aaa=eoklkeeeeee#eeeeeeeeeeee#eeklkeeee=aaa
+aaa#eeeeeeeeeee#eeeeeeeeeeee#eeeeeeeee#aaa
+aaa#eeeeeeeeeee#eekmeekmeeee+eeeeeeeee#aaa
+aaa#eeeeeeeeeee#ieeeeeeeeeee#peeeeeeee#aaa
+aaa#eeklkeeeeee#keeeeeeqeeer#eeklkeeee#aaa
+aaa=eeeeeeeeeee#sekmeekmeeee#eeeeeeeee=aaa
+aaa#eeeeeeeeeep#keeeeeeeeeee#eeepeeeee#aaa
+aaa#teeeeeeeeee#eeeeeeeeeeen#eeeeeeeee#aaa
+aaa#eeeeneeeeee#eneeeeeeeeee#eeeeeeeeu#aaa
+aaa#iveeueeeeee#wxeyekzkeeee#eeeeeeeev#aaa
+aAa=#####+##########+############+####=aaa
+aaa#Beeeeeereee#CeDeeeeeeeeeekFeeeeeee#aGa
+aaa#eeeeeeeeeee#eeeeeeeeeeeeeeeeeeeeee#aaa
+aaa#eekmeeekmee#HekIeeeekIeeeekIeeeeee#aaa
+aaa#eeJeeeeeeee#eeeeeeeeeeeeKeeeeeeeee#aaa
+aaa=eLeeeeeeeee#eeeeMeeeeeeeeeeeeeeeNe=aaa
+aaa#keeeeeeeeex#Meeeeeeeeeeeeeeeeeeeee#aaa
+aaa#Oekmeeekmee#eekIeeeLkIeeeekIeeeeee#aaa
+aaa#keeeeeeeeee#eeeeeeeeeeeeeKeeeeeeee#aaa
+aaa#eeeeeeeeeee#eeeeeeeeeeeeeeeeeeeeee#aaa
+aaa+weeeeePeeee+eeeeeeeeeeeKeeeQeeeeee+aaa
+aaa#eekmeeekmee#eekIeeewkIeeeekIeeeneR#aaa
+aaa#eeeeeeeeeee#eeeeeeeeeeeeeeeeeeeeee#aaa
+aaa#eeeeeeeeeee#eeeeeeeeeeeeeeeeeeeeee#aaa
+aaa#eeeeeeeeeee#eeeeeeeeeeeeeeeeeeeeee#aaa
+aaa=eekmeeekmee#eekIeeeekIeeeekIeeeeee=aaa
+aaa#eeeeeeeeeee#eeeqeSQeeeeeeeeeeeeeee#aaa
+aaw#kzkeeeeyeee#eeeeeeeeeTeeeeeeeeeeee#aaa
+aaa##=####=####=####=+###=####=####=###aaa
+aaLaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaUaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,VV,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,WW,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,WW,,,,,,,,,,,,,,,,,,,,
+,,,_________________WW_________________,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_..........................X......._,,,
+,,,_.................................._,,,
+,,,_.......Y.........................._,,,
+,,,_..............X..................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_..........ZZZZZZZZZZZZ............_,,,
+,,,_..........ZZZZZZZZZZZZ............_,,,
+,,,_..........ZZZZZZZZZZZZ............_,,,
+,,,_..........ZZZZZZZZZZZZ............_,,,
+,,,_..........ZZZZZZZZZZZZ............_,,,
+,,,_..........ZZZZZZZZZZZZ............_,,,
+VWWW........0.ZZZZZZ1ZZZZZ.2..........WWWV
+VWWW..........ZZZZZZZZZZZZ............WWWV
+,,,_..........ZZZZZZZZZZZZ............_,,,
+,,,_..........ZZZZZZZZZZZZ............_,,,
+,,,_..........ZZZZZZZZZZZZ............_,,,
+,,,_..........ZZZZZZZZZZZZ..........N._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_........X....3...................._,,,
+,,,_.................454.............._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.............................X...._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_________WW_________________________,,,
+,,,,,,,,,,,,WW,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,WW,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,VV,,,,,,,,,,,,,,,,,,,,,,,,,,,,

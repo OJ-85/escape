@@ -1,0 +1,130 @@
+// Brennock Public Library. Quiet, and it had better stay that way.
+@location location.brennock.library
+@name brennock.place.library
+@size 42 42
+@tags culture
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.puddle angle=20
+c room size=10x28 daylight=0.3
+d tile asset=tile.world.floor_carpet_green
+e room size=12x28 daylight=0.3
+f link to=roof kind=stairs
+g tile asset=tile.world.floor_carpet_green physics=low
+h prop asset=sprite.world.bookcase physics=low
+i prop asset=sprite.world.desk physics=low
+j prop asset=sprite.world.bookcase physics=low angle=90
+k spawn enemy=enemy.husk state=dormant
+l prop asset=sprite.world.papers
+m prop asset=sprite.world.papers angle=290
+n prop asset=sprite.world.papers angle=200
+o prop asset=sprite.world.papers angle=20
+p prop asset=sprite.world.desk physics=low angle=270
+q prop asset=sprite.world.papers angle=130
+r light colour=#ffd9a0 radius_m=6
+s container kind=shelf loot=loot.common.office
+t prop asset=sprite.world.lamp_post physics=low
+u prop asset=sprite.world.desk physics=low angle=90
+v prop asset=sprite.world.lamp_post physics=low angle=180
+w light colour=#cfe0ff radius_m=6 flicker=0.4
+x spawn enemy=enemy.shrieker state=dormant
+y link to=roof kind=pipe
+z prop asset=sprite.world.puddle
+A prop asset=sprite.world.papers angle=75
+B prop asset=sprite.world.trash_bag angle=290
+C tile asset=tile.world.concrete physics=low
+D prop asset=sprite.world.bench physics=low
+F roof_port
+G tile asset=tile.world.floor_grate
+H prop asset=sprite.world.air_conditioner physics=low
+I prop asset=sprite.world.roof_vent physics=low
+J container kind=crate loot=loot.brennock.roof_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaabaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaa##=##=##=##=##=##=##=##=##=##=##=###aaa
+aaa#cddddddddd#efghgddddgid#cddddddddg#aaa
+aaa=dddddddddd#dddddddddddd#dddddddddj=aaa
+aaa#ddghgdkddd#ddghgddddddd#ddghgddddg#aaa
+aaa#ddddldkddd#dddddddddddd#mddddddddd#aaa
+aaa=dddddldddd#dddddddddndd+ddddddoddd=aaa
+aaa#ddghgddddd#ddghgddddddd#gdghgddddd#aaa
+aaa#dddddddddd#nddddddddddm#pddddddddd#aaa
+aaa=dddddddddd#dddddddddddd#ddddddkddd=aaa
+aaa#ddghgddddo+ddghgdddddqd#ddghgddddd#aaa
+aaa#ddnddddddd#dddddddddddd#qddddddddd#aaa
+aaa=dddddddddd#drdddddddddd#dddddddddd+aaa
+aaa#ddghgddddd#ddghgddddddd#ddghgdkddd#aaa
+aaa#dddddddddd#dddddddddddd#dddddddddd#aaa
+aaa=ddddddddds#dddddddddddd#dddddddddd=aaa
+aaa#ddghgddddd#ddghgddddddd#ddghgddddd#aaa
+aaa#dddddddddg#dddddddddddd#dddkdddddd#aaa
+ata+dddddddddu#dddddddddddd#dddldddddd=aaa
+aaa#ddghgdmkdd#ddghgddddddd#ddghgddddd#ava
+aaa#dddddddddd#dodddddddddd+dddddddddd#aaa
+aaa=dddwdddddd#dddddddddddd#dddddddddd=aaa
+aaa#ddghgkdddd+ddghgddddddd#ddghgddddd#aaa
+aaa#dddddddddd#dddddddddodd#ddddkddddd#aaa
+aaa=dddddddddd#ddxddddddddd#dddddddddd=aaa
+aaa#ddghgddddg#ddghgddddddd#ddghgddddd#aaa
+aaa#dddddddddj#dddddddddddd#dddddddddd#yaa
+aaa=dddddddddg#dddddddddddd#dddddddddd=aaa
+aaa#dddddddddd#dddddddddddd#dddddddddd#zaa
+aaa#dddAdddddd#dmdsdddddddd#sddddddddd#aaa
+aaa##=##=##=##=##=##+##=##=##=##=##=###aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaqaaaaaaaaa
+aaaaaBaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaCDCaaaaaaaaaaaaaaaaaaaaaCDCaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaBaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,FF,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,
+,,,_______________________GG___________,,,
+,,,_............f....................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+FGGG.................................._,,,
+FGGG.............................H...._,,,
+,,,_.......................H.........._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_...I.................H............_,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.............................I...._,,,
+,,,_.................................._,,,
+,,,_.......................I.........._,,,
+,,,_....I.............................GGGF
+,,,_..................................GGGF
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_............H......J...............y,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_______________GG___________________,,,
+,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,GG,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,FF,,,,,,,,,,,,,,,,,,,,,,

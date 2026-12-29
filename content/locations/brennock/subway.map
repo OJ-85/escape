@@ -1,0 +1,151 @@
+// Fourth Street station: a kiosk hall over the platforms, and an arcade beside it. The turnstiles lead down to a den.
+@location location.brennock.subway
+@name brennock.place.subway
+@size 42 42
+@tags landmark den rail
+
+@legend
+a tile asset=tile.world.concrete
+b tile asset=tile.world.concrete physics=low
+c prop asset=sprite.world.bus_shelter physics=low
+d room size=13x10 daylight=0.3
+e tile asset=tile.world.floor_lino
+f container kind=fridge loot=loot.common.shop
+g tile asset=tile.world.floor_lino physics=low
+h prop asset=sprite.world.gondola physics=low
+i spawn enemy=enemy.husk state=dormant
+j prop asset=sprite.world.drain angle=20
+k light colour=#cfe0ff radius_m=6 flicker=0.4
+l room size=15x11 daylight=0.3
+m tile asset=tile.world.floor_school
+n link to=roof kind=stairs
+o prop asset=sprite.world.papers angle=130
+p prop asset=sprite.world.trash_bag angle=20
+q prop asset=sprite.world.rubble angle=75
+r prop asset=sprite.world.papers angle=290
+s container kind=trash loot=loot.common.trash
+t prop asset=sprite.world.papers angle=200
+u prop asset=sprite.world.checkout physics=low angle=180
+v container kind=shelf loot=loot.common.shop
+w room size=13x11 daylight=0.3
+x tile asset=tile.world.floor_carpet
+y prop asset=sprite.world.television physics=low
+z prop asset=sprite.world.papers angle=20
+A container kind=crate loot=loot.common.electronics
+B tile asset=tile.world.floor_carpet physics=low
+C prop asset=sprite.world.counter physics=low
+D tile asset=tile.world.floor_school physics=low
+F prop asset=sprite.world.bench physics=low angle=180
+G prop asset=sprite.world.lamp_post physics=low
+H room size=15x12 daylight=0.15
+I prop asset=sprite.world.lamp_post physics=low angle=180
+J prop asset=sprite.world.ticket_machine physics=low
+K container kind=shelf loot=loot.common.electronics
+L prop asset=sprite.world.leaves angle=20
+M prop asset=sprite.world.turnstile physics=low
+N prop asset=sprite.world.papers angle=75
+O container kind=fridge loot=loot.common.kitchen
+P spawn enemy=enemy.sprinter state=dormant
+Q prop asset=sprite.world.puddle angle=20
+R den
+S prop asset=sprite.world.table_kitchen physics=low
+T prop asset=sprite.world.chair angle=200
+U link to=roof kind=pipe
+V container kind=shelf loot=loot.common.kitchen
+W prop asset=sprite.world.oil_stain
+X prop asset=sprite.world.sink physics=low angle=180
+Y prop asset=sprite.world.car_burnt physics=low
+Z prop asset=sprite.world.leaves angle=290
+0 roof_port
+1 tile asset=tile.world.floor_grate
+2 prop asset=sprite.world.air_conditioner physics=low
+3 prop asset=sprite.world.roof_vent physics=low
+4 container kind=crate loot=loot.brennock.roof_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaabcbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaa##=###=###=####aaa
+aaaaaaaaaaaaaaaaaaaaaaaa#deeeeeeeeefee#aaa
+aaaaaaaaaaaaaaaaaaaaaaaa=eeeeeeeeeeeee=aaa
+aaaaaaaaaaaaaaaaaaaaaaaa#eeghgeieghgee#aaa
+aaaaaaaaaaajaaaaaaaaaaaa#ekeeeeieeeeee#aaa
+aaa##=###=###=###=##aaaa+eeeeeeeeeeeee#aaa
+aaa#lmmmmmmmmmmmmmm#aaaa=eeghgeeeghgee=aaa
+aaa=mmmmmmmmmmmmmnm=aaaa#eeeeeeeeeeeoe#aaa
+aap#mmmmmqmmmmmmrms#aaaa#eeeeeeeeeeeee#aaa
+aaa#mmmmmmmmmmmmmmm#aata#eeeeeeeeeeeee#aaa
+aaa#mmmmmmommmmmmmm#aaaa=gugveeeeeevee=aaa
+aaa+mmmmmmmmmmmmmmm=aaaa######+########aaa
+aaa#mmimmmmmmimmmmm#aaaa#wxxyxxxyxxxzA#aaa
+aaa#mmmmmmmmmmmmmmm#aaaa#xxxxxxxrxxxxx#aaa
+aaa#mmmmmmmmmmmkmmm#aaaa=xxBCBxxxBCBxx=aaa
+aaa=mmmmmmmmmmmmmmm=aaaa#xxxxxxxxxxxxx#aaa
+aaa#mmmmmmmmDFDmmmm#aaaa#xxxxixxxxxxxx#aaa
+aGa########+########aaaa+xxxxxxxxxxxxx+aaa
+aaa#Hmmmmmmmmmmmmmm#aaaa=xxBCBxxxBCBxx=aIa
+aaa=mJmJmmmmmmmmmmm=aaaa#xxxxxxxxxixxx#aaa
+aaa#mmmmmmmmmmmmmmm#aaaa#Kxxxxxxxxxxxx#aaa
+aaL#mmMmmMmmmMmmMmm#aaaa#Nxxxxxxxxxxxx#aaa
+aaa#mmmmmmmmmmmmmmm#aaaa=xxxxxxxxxxxxx=aaa
+aaa=mmmmmmmmmmmmmmm+aaaa########+######aaa
+aaa#mmmmmmmmmmmmmmm#aaaa#wegCgeeeoreeO#aaa
+aaa#mmmmmmmmmmmmmmm#aaaa#ePeeeeeeeeeee#aaa
+aQa#mmmmmmmRmmmmmmm#aaaa=eeSeeeeSeeeee=aaa
+aaa=mmmmmmmmmmmmmmm=aaaa#eeeeeeeeeTeee#Uaa
+aaa#mmmmmmmmmmmmmmm#aaaa#eeeeeeeeeeeee#aaa
+aaa#mmmmmmmmmmmmmmm#aaaa+eeeeeeeeeeeee#aaa
+aaa##=###=#+#=###=##aaaa=ekeeeeeeeeeee=aaa
+aaaaaaaaaaaaaaaaaaaaaaaa#eeSeeeeSeeeeV#aaa
+aaaaaaaaaaaaWaaaaaaaaaaa#eeeeeeeeeeeee#aaa
+aaaaaaaaaaaaaaaaaaaaaaaa#eeeeeeeeeeeee#aaa
+aaaaaaaabbbbbaaaaaaaaaaa#eeXeeeeeeeeee#aaa
+aaaaaaaabbYbbaaaaaaaaaaa##=###=###=####aaa
+aaaaaaaabbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaZaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,00,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,11,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,11,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,______11_______,,,
+,,,,,,,,,,,,,,,,,,,,,,,,_............._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,_............._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,_............._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,_............._,,,
+,,,_________________,,,,_............._,,,
+,,,_..............._,,,,_............._,,,
+,,,_.............n._,,,,_.............1110
+,,,_..............._,,,,_.............1110
+,,,_..............._,,,,_............._,,,
+,,,_..............._,,,,_..........2.._,,,
+,,,_..............._,,,,_....2........_,,,
+,,,_..............._,,,,_............._,,,
+0111..............._,,,,_............._,,,
+0111..............._,,,,_............._,,,
+,,,_...............111111............._,,,
+,,,_...............111111............._,,,
+,,,_..............._,,,,_......3......_,,,
+,,,_............2.._,,,,_............._,,,
+,,,_..............._,,,,_....4........_,,,
+,,,_..............._,,,,_............._,,,
+,,,_..............._,,,,_............._,,,
+,,,_..............._,,,,_............._,,,
+,,,_..............._,,,,_.....2......._,,,
+,,,_..............._,,,,_............._,,,
+,,,_..............._,,,,_............._,,,
+,,,_...........2..._,,,,_............._,,,
+,,,_......2........_,,,,_..............U,,
+,,,_..............._,,,,_............._,,,
+,,,_..............._,,,,_............._,,,
+,,,_________________,,,,_............._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,_............._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,_............._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,_............._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,_............._,,,
+,,,,,,,,,,,,,,,,,,,,,,,,______11_______,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,11,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,11,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,00,,,,,,,,,,

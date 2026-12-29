@@ -245,6 +245,8 @@ func _add_walkable(part: MapPart, rects: Array[Rect2i]) -> void:
 			for y: int in [rect.position.y, rect.end.y]:
 				by_x.get_or_add(x, {})[y] = true
 				by_y.get_or_add(y, {})[x] = true
+	if part.level != Layers.Level.STREET:
+		_split_seams(by_x, by_y)
 	var points: Dictionary[Vector2i, int] = {}
 	for rect: Rect2i in rects:
 		var corners: Array[Vector2i] = []
@@ -271,6 +273,19 @@ func _add_walkable(part: MapPart, rects: Array[Rect2i]) -> void:
 	var clearance: int = CLEARANCE if part.level == Layers.Level.STREET else CLEARANCE_ABOVE
 	for corner: Vector2i in points:
 		part.walk_points.append(Vector2(_units(corner.x, clearance), _units(corner.y, clearance)))
+
+
+## Two chunks meet along a line of the grid. A stretch between two cell corners could lie exactly
+## above the same stretch of street, and four edges in one place are more than the engine can
+## join. A corner at the rim of each cell keeps the levels apart.
+static func _split_seams(
+	by_x: Dictionary[int, Dictionary], by_y: Dictionary[int, Dictionary]
+) -> void:
+	for lines: Dictionary[int, Dictionary] in [by_x, by_y]:
+		for seam: int in [0, FULL * PIECES]:
+			if lines.has(seam):
+				for cell: int in FULL:
+					lines[seam][cell * PIECES + 1] = true
 
 
 static func _between(values: Dictionary, low: int, high: int) -> Array[int]:

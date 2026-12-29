@@ -1,0 +1,157 @@
+// The freight tunnel to The Stacks, under a ventilation house. The switch for its gate stands beside the track.
+@location location.brennock.freight_tunnel
+@name brennock.place.freight_tunnel
+@size 42 42
+@tags landmark crossing
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.drain
+c room size=11x10 daylight=0.3
+d workbench
+e room size=10x10 daylight=0.3
+f tile asset=tile.world.floor_carpet physics=low
+g prop asset=sprite.world.filing_cabinets physics=low
+h tile asset=tile.world.floor_carpet
+i prop asset=sprite.world.oil_stain angle=290
+j link to=roof kind=stairs
+k prop asset=sprite.world.drain angle=200
+l prop asset=sprite.world.desk physics=low
+m prop asset=sprite.world.oil_stain angle=20
+n container kind=crate loot=loot.common.garage
+o container kind=shelf loot=loot.common.office
+p prop asset=sprite.world.papers
+q prop asset=sprite.world.tyre angle=130
+r light colour=#ffd9a0 radius_m=6
+s prop asset=sprite.world.papers angle=20
+t spawn enemy=enemy.husk state=dormant
+u container kind=locker loot=loot.common.office
+v container kind=shelf loot=loot.common.workshop
+w prop asset=sprite.world.trash_bag angle=290
+x prop asset=sprite.world.barrel physics=low angle=180
+y prop asset=sprite.world.barrel_blue physics=low angle=180
+z prop asset=sprite.world.bookcase physics=low angle=180
+A tile asset=tile.world.ballast
+B tile asset=tile.world.ballast physics=low
+C light colour=#ffb366 radius_m=8
+D prop asset=sprite.world.train_car physics=low
+F spawn enemy=enemy.husk state=idle
+G prop asset=sprite.world.rail_track
+H crossing id=crossing.brennock_stacks
+I prop asset=sprite.world.barrier physics=low
+J marker id=brennock.tunnel.switch use=main.use.switch hold=3
+K room size=14x9 daylight=0.3
+L prop asset=sprite.world.pallet_boxes physics=low
+M prop asset=sprite.world.papers angle=200
+N room size=13x9 daylight=0.3
+O prop asset=sprite.world.barrel_blue physics=low
+P prop asset=sprite.world.papers angle=75
+Q prop asset=sprite.world.rubble angle=20
+R prop asset=sprite.world.rubble angle=75
+S link to=roof kind=pipe
+T light colour=#cfe0ff radius_m=6 flicker=0.4
+U prop asset=sprite.world.pallet_boxes physics=low angle=270
+V spawn enemy=enemy.sprinter state=dormant
+W prop asset=sprite.world.oil_stain angle=130
+X prop asset=sprite.world.pallet physics=low angle=180
+Y container kind=crate loot=loot.common.hardware
+Z prop asset=sprite.world.rubble angle=200
+0 roof_port
+1 tile asset=tile.world.floor_grate
+2 container kind=crate loot=loot.brennock.roof_cache
+3 prop asset=sprite.world.air_conditioner physics=low
+4 tile asset=tile.world.roof_tar physics=low
+5 prop asset=sprite.world.skylight physics=low
+6 anchor line=north
+7 link to=roof kind=zipline line=south
+8 anchor line=south
+9 link to=roof kind=zipline line=north
+! prop asset=sprite.world.roof_vent physics=low
+
+@level street
+aaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaa
+Eaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaa##=###=###=###=###=#####aaaaaaaaaaaab
+aaaaa#cdaaaaaaaaa#efgfhhhhhh#aaaaaaaaaaaaa
+aaiaa=aaaaaaaaaja#hhhhhhhhhh=aaaaaaaaaaaaa
+akaaa#aaaaaaaaaaa#hhflhhhhhh#aaaaaaaaaaaaa
+aaaaa#aaaaaaamaan#ohhhhhhhhh#aaaaapaaaaaaa
+aaaaa#aqaaaaaaaaa#hhhhhhhhhh#aaaaaaaaaaaaa
+aaaaa=aaaraaaaaaa+hhhphhshhh=aaaaaaaaaaaaa
+aaaaa#aataaaaaaaa#uhflhhhhhh#aaaaaaaaaaaaa
+aaaaa#aaaaaaaaaav#hhhhhhhhhh#aaaaaaaaaaaaa
+aaaaa#aaaaaaaaaaa#hhhhhhhhhh#aaaaaaaaaaaaa
+aawaa#axaaaaaaaya#hhhhhhhfzf#aaaaaaaaaaaaa
+aaaaa##=##+=###=###=###+#####aaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa############
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAABBBBBBBBBBBAAAAAAAAAAAACAAAAA
+AAAAAAAAAAAAABBBBBDBBBBBAAAAAAAAAAFAAAAAAA
+AAAAAAAAAAAAABBBBBBBBBBBAAAAAAAAAAAAAAAAAA
+EAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGAAAGHAA
+AAAAAAAAAAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAFABIBAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+aawaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa############
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaa##=###=+##=###=###=###+###=###aaaaaaa
+aaaaa#KLaaavaaMaaaaa#NanaaaaadOaaa#aaaaaaa
+aaaaa=aaaaaaaaaaaaaa#aaaaaaaaaaaaa=aaaaaaa
+aaaaa#aaLaaaaLaaaaaa#aaaaPaaaaaaaa#aaaaaaa
+aaaaa#aaaaQaaaaaaaaR#aaaaaaaaaaaaa#aaaaaaa
+aaaaS#aaaaaaaaaaaaaa+aaaaaaaaaaTaa#aaaaaaa
+aaaaa=Uaaaaaaaaaaaaa#aaaaaaaaaaVaa=aaaaaaa
+aaaaa#aaLaaaaLaaaaaa#aaaaaaaaaaaaa#aaaaaaa
+aaaaa#aaaaaaaaaaaaaa#aaaaWaaaaaaaa#aaaaaaa
+aaaaa#aaaaaaaaaaaaXY#aaxaaaaaavaaa#aaaaaaa
+aaaaa##=###=###=###=###=###=###=###aaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaZaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,11,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,_______11_______________,,,,,,,,,,,,,
+,,,,,_......................_,,,,,,,,,,,,,
+,,,,,_.........j............_,,,,,,,,,,,,,
+,,,,,_..2.3................._,,,,,,,,,,,,,
+,,,,,_......................_,,,,,,,,,,,,,
+,,,,,_......................_,,,,,,,,,,,,,
+011111........454..........._,,,,,,,,,,,,,
+011111......................_,,,,,,,,,,,,,
+,,,,,_.....3................_,,,,,,,,,,,,,
+,,,,,_......................_,,,,,,,,,,,,,
+,,,,,_..6.................7._,,,,,,,,,,,,,
+,,,,,________________________,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,______________________________,,,,,,,
+,,,,,_....................8......._,,,,,,,
+,,,,,_..9........................._,,,,,,,
+,,,,,_..........!........3........_,,,,,,,
+,,,,,_............................_,,,,,,,
+,,,,S........................454.._,,,,,,,
+,,,,,_............................_,,,,,,,
+,,,,,_............................_,,,,,,,
+,,,,,_............................_,,,,,,,
+,,,,,_............................_,,,,,,,
+,,,,,___________11_________________,,,,,,,
+,,,,,,,,,,,,,,,,11,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,11,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,00,,,,,,,,,,,,,,,,,,,,,,,,

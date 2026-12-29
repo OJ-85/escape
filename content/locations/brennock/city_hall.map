@@ -1,0 +1,152 @@
+// City Hall and its clock tower. The council chamber is a triage ward that ran out of everything.
+@location location.brennock.city_hall
+@name brennock.place.city_hall
+@size 42 42
+@tags civic
+
+@legend
+a tile asset=tile.world.concrete
+b prop asset=sprite.world.papers angle=290
+c prop asset=sprite.world.leaves angle=130
+d prop asset=sprite.world.tree_dead physics=low
+e prop asset=sprite.world.papers
+f prop asset=sprite.world.papers angle=200
+g prop asset=sprite.world.trash_bag angle=75
+h room size=10x26 daylight=0.3
+i tile asset=tile.world.floor_carpet
+j room size=12x12 daylight=0.3
+k tile asset=tile.world.floor_school
+l container kind=trash loot=loot.common.trash
+m container kind=locker loot=loot.common.office
+n tile asset=tile.world.floor_carpet physics=low
+o prop asset=sprite.world.desk physics=low
+p spawn enemy=enemy.shrieker state=dormant
+q link to=roof kind=pipe
+r prop asset=sprite.world.office_chair angle=290
+s light colour=#ffd9a0 radius_m=6
+t prop asset=sprite.world.papers angle=20
+u spawn enemy=enemy.husk state=dormant
+v tile asset=tile.world.floor_school physics=low
+w prop asset=sprite.world.rubble angle=75
+x prop asset=sprite.world.filing_cabinets physics=low angle=270
+y prop asset=sprite.world.lamp_post physics=low
+z prop asset=sprite.world.bench physics=low angle=270
+A prop asset=sprite.world.papers angle=75
+B prop asset=sprite.world.lamp_post physics=low angle=180
+C light colour=#cfe0ff radius_m=6 flicker=0.4
+D room size=12x13 daylight=0.3
+F tile asset=tile.world.floor_clinic
+G prop asset=sprite.world.medical_cart physics=low angle=270
+H tile asset=tile.world.floor_clinic physics=low
+I prop asset=sprite.world.hospital_bed physics=low
+J prop asset=sprite.world.body_bag angle=75
+K prop asset=sprite.world.vending_machine physics=low angle=270
+L container kind=shelf loot=loot.common.office
+M prop asset=sprite.world.office_chair angle=130
+N prop asset=sprite.world.bookcase physics=low angle=270
+O link to=roof kind=stairs
+P prop asset=sprite.world.sink physics=low angle=180
+Q container kind=locker loot=loot.common.pharmacy
+R prop asset=sprite.world.filing_cabinets physics=low angle=180
+S container kind=crate loot=loot.common.electronics
+T prop asset=sprite.world.trash_bag angle=290
+U prop asset=sprite.world.rubble
+V tile asset=tile.world.concrete physics=low
+W prop asset=sprite.world.bench physics=low
+X roof_port
+Y tile asset=tile.world.floor_grate
+Z weak_roof size=5x4
+0 tile asset=tile.world.concrete physics=solid
+1 tile asset=tile.world.roof_tar physics=low
+2 prop asset=sprite.world.skylight physics=low
+3 prop asset=sprite.world.roof_vent physics=low
+4 prop asset=sprite.world.air_conditioner physics=low
+5 container kind=crate loot=loot.brennock.roof_cache
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
+Eaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaadaaaaaaadaaaaaaaaadaaaaeaadaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaaaa
+aaa##=####=####=####+####=####=####=###aaa
+aag#hiiiiiiiii#jkkkkkklkkkk#himiiiiiii#aaa
+aaa=iiiiiiiiie#kkkkkkkkkkkk#iiiiiiiiii=aaa
+aaa#iinoiiiiii#kkkkkkkkkkkk#iinoiinoii#aaa
+aaa#iiiiiiiiii#kkkkkkkkpkkk#iiiiiiiiii#aaa
+aaa#miiiiiiiii+kkkkkkkkkkkk+iiiiiiiiii#aaa
+aaa#iiiiiiiiii#kkkkkkkkkkkk#iinoiinoii#aaa
+aaq=iinoiiriii#kkkkkskkkktk#iiiiiiiiii=aaa
+aaa#iiiiiiiifi#kkktkkkkkkkk#iiiiiiiiii#aaa
+aaa#iiiiiiiiii#kkkkkkkkkkkk#ninouinoii+aaa
+aaa#niuiiiiiii#vkkkkkkwkkkk#xiiiiiiiii#aaa
+aya#xinoiuiiii#zkkkkkkkkkkk#niuiiiiiii#aaa
+aaa=niiiiiiiii#vkkkkkkkkkkk#iinoAinoii=aBa
+aaa+iiiiitiuii######+#######iiiiiiiiii#aaa
+aaa#iiiiiiiiCi#DFFFFFFFFFFF#iiiiiiiiii#aaa
+aaa#iinoiiiiii#GFFFFFFFFFFF#iinoiinoii#aaa
+aaa#iiiiiiiiii#FFHIHFFHIHFF#iiiiiiiiii#aaa
+aaa=iiiiiiiiii#JFFuFFFFFFFF#Kiiiiiiiii=aaa
+aaa#iiiiiiiiii#FFFFFuFFFFFF#iinoiinoiL#aaa
+aaa#iinoiiiiii#FFHIHFFHIHFF#iiiiMiiiii#aaa
+aaa#niiiiiiiii#FFFFFFFFFFFF#iiibiiiiii#aaa
+aaa#Niiiiiiiii+FFFFFCFFFFFF+iinoiinoii#aaa
+aaa=niiiiiiiii#FFHIHFFHIHFF#iiiiiiiiii=aaa
+aaa#iinoiiiiib#FFFFuFFFFFFF#iiiiiiiiii#aaa
+aaa#iiiiiiiiii#FFFFFFFFuFFF#iinoiunoii#aaa
+aaa#iiiiiiiiii#FFFFFFFFFFFF#iiiiiiiiiO#aaa
+aaa#iiiiiiiiiL#FFFFPFFQFFFF#iiinRniiiS#aaa
+aaT##=####=####=####++###=####=####=###aaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaUaaaaaaaaaaa
+aaaaaaaVWVaaaaaVWVaaaaaaaVWVaaaaaVWVaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
+aEaaaaaaaaaUaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,XX,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,YY,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,_____YY_____________________________,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.........................Z........_,,,
+,,,_.............0000000.............._,,,
+,,,_.............0000000.............._,,,
+,,q..............0000000.............._,,,
+,,,_.............0000000.............._,,,
+,,,_.............0000000.............._,,,
+,,,_.............0000000.............._,,,
+,,,_.............0000000.............._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+XYYY.................121..121........._,,,
+XYYY.................................._,,,
+,,,_.................................._,,,
+,,,_.................................._,,,
+,,,_........3.........................YYYX
+,,,_.................4................YYYX
+,,,_..............4..................._,,,
+,,,_.....5............................_,,,
+,,,_......................3..........._,,,
+,,,_.................................._,,,
+,,,_.................................O_,,,
+,,,_.................................._,,,
+,,,___________________________YY_______,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,YY,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,XX,,,,,,,,,,
