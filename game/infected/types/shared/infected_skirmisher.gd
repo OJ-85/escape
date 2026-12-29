@@ -9,10 +9,15 @@ var _is_fleeing: bool = false
 var _refuge: Vector2 = Vector2.ZERO
 
 
+## Whether it minds being near its prey now.
+func keeps_distance() -> bool:
+	return true
+
+
 func _think_chase(delta: float) -> void:
 	var sense: InfectedPerception = body.perception
 	var target: Node2D = sense.valid_target()
-	if target == null or _rest <= 0.0 or not sense.sees_target:
+	if target == null or _rest <= 0.0 or not sense.sees_target or not keeps_distance():
 		_is_fleeing = false
 		super(delta)
 		return

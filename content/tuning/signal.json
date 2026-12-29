@@ -31,7 +31,7 @@
   },
   "siege": {
     "least_day": 25,
-    "budget_factor": 0.9,
+    "budget_factor": 0.75,
     "ally_factor": 0.85,
     "maximum": 130,
     "live_limit": 26,

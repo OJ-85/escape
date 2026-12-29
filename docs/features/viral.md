@@ -23,14 +23,15 @@ The infection in the player: where it comes from, what it gives and what it take
 | --- | --- | --- | --- |
 | `clean` | 0 | | |
 | `attuned` | 25 | senses infected within 6 m, a mutation | false sounds |
-| `kin` | 50 | sees better in the dark, stamina returns faster, common infected leave the player alone | daylight glare, worse prices, phantom figures |
+| `kin` | 50 | sees better in the dark, stamina returns faster, common infected leave a quiet player alone from 3 m away | daylight glare, worse prices, phantom figures |
 | `turning` | 75 | sees fully in the dark, stronger blows | less health, the sun burns, most traders refuse |
 | `lost` | 100 | | death after 20 seconds, or the ending `stay` for allies of the Choir |
 
 - **Up:** a bite (8 points, once per grip), den air, tainted food, and anything that adds to the meter.
 - **Down:** a suppressant (25 points), and sleeping under an ultraviolet lamp (3 points for a full night).
 - **Bites:** an infected whose attack type is `bite` always bites. Blows of others may turn out to be bites, by `bite.chance_by_enemy`. A blocked hit never is one.
-- **Common infected** are those with the tag `common`. Hurting one provokes all within 8 metres for 20 seconds.
+- **Common infected** are those with the tag `common`. They leave kin alone beyond `unnoticed.arm_m`. Hurting one provokes all within 8 metres for 20 seconds, and a noise of the player with a radius of `unnoticed.loud_m` or more provokes all who hear it. Those the night director has sent are never fooled.
+- **Each night** as kin or worse adds `unnoticed.points_per_night` at dawn.
 - **Maximum health** changes in proportion, so crossing a threshold neither heals nor hurts.
 - **Sunlight** counts by how lit the player is. It leaves some health.
 
