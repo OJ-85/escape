@@ -62,3 +62,7 @@ func golden_setup(params: Dictionary) -> void:
 	if params.get("start", false):
 		SignalSystem.current(get_tree()).start()
 		SignalSystem.current(get_tree()).plan.waves.clear()
+	# Lamps flicker from a random start, which would make every picture differ.
+	for lamp: Node in find_children("*", "WorldLight", true, false):
+		(lamp as WorldLight).flicker = 0.0
+		(lamp as WorldLight).energy = (lamp as WorldLight).brightness
