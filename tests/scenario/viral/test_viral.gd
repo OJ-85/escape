@@ -29,8 +29,8 @@ func _conditions() -> Array[String]:
 func test_common_infected_ignore_their_kin_until_one_is_hurt() -> void:
 	await _open()
 	_meter.value = 60.0
-	var husk: Infected = _husk(Vector2(150, 0))
-	var other: Infected = _husk(Vector2(150, 96))
+	var husk: Infected = _husk(Vector2(102, 0))
+	var other: Infected = _husk(Vector2(102, 40))
 	await seconds(3.0)
 	assert_ne(husk.state, Infected.State.CHASE)
 	assert_eq(HealthComponent.of(sandbox.player).health, 100.0)
