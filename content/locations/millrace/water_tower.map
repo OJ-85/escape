@@ -15,7 +15,7 @@ I tile asset=tile.world.concrete physics=solid
 b prop asset=sprite.millrace.tank physics=solid
 ^ link to=roof kind=ladder
 C container kind=crate loot=loot.millrace.roof_cache
-0 marker id=millrace.tower.top
+0 marker id=millrace.tower.top use=act1.use.relay hold=3
 P link to=street kind=zipline line=tower
 Z anchor line=tower
 L light colour=#cfe0ff radius_m=6 flicker=0.4

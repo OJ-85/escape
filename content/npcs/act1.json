@@ -1,0 +1,17 @@
+[
+  {"id": "npc.act1.wren", "name_key": "act1.wren.name"},
+  {"id": "npc.act1.voice", "name_key": "act1.voice.name"},
+  {"id": "npc.act1.bulletin", "name_key": "act1.bulletin.name"},
+  {
+    "id": "npc.act1.calloway", "name_key": "act1.calloway.name", "faction": "faction.holdouts",
+    "colour": "#8f9a86", "essential": true, "barks": ["act1.calloway.bark_1"]
+  },
+  {
+    "id": "npc.act1.dunn", "name_key": "act1.dunn.name", "faction": "faction.holdouts",
+    "colour": "#b8a27c", "essential": true, "barks": ["act1.dunn.bark_1"]
+  },
+  {
+    "id": "npc.act1.haddad", "name_key": "act1.haddad.name", "faction": "faction.holdouts",
+    "colour": "#9db4bd", "essential": true, "barks": ["act1.haddad.bark_1"]
+  }
+]

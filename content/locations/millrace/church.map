@@ -43,6 +43,9 @@ U prop asset=sprite.world.leaves angle=200
 O prop asset=sprite.world.leaves angle=75
 Q prop asset=sprite.world.leaves
 D prop asset=sprite.world.leaves_small
+2 spawn npc=npc.act1.dunn
+3 spawn npc=npc.act1.haddad
+4 spawn npc=npc.act1.calloway
 
 @level street
 gggggggggggggggggggggggggggggggggggggg
@@ -56,14 +59,14 @@ gggggg#wwwwwwkwwwwww#gggggggggggggggMg
 gggygg#wwwLwwwwwLwww####=###=####gOgMg
 gggggg=wwwwwwwwwwwww#AbIblllllll#gggMg
 gggggg#wwwwwwwwwwwww#lllllllllLl#gggeg
-gggygg#wtTtwwwwwtTtw#llllllzllll#gggMg
+gggygg#wtTtwwwwwtTtw#ll2lllzllll#gggMg
 gggggg#wwwwwwwwwwwww#sllllllllll#gggMg
 gggggg=wtTtwwwwwtTtw#llllkIkIkll#gJgMg
 gggygg#wwwwwwwwwwwww+l0lllllllll#gggeg
 gggggg#wtTtwwwwwtTtw#lllllllllll#gggMg
-gUgggg#wwwwwwwwwwwww#lllllllllll+gggMg
+gUgggg#wwwwwwwwwwwww#llll3llllll+gggMg
 gggygg=wtTtwwwwwtTtw#lpoqlllllll#gggMg
-gggggg#wwwwwwwwwwwww#llllllllllr#gggeg
+gggggg#wwwwwwwwwwwww#llllllll4lr#gggeg
 gggggg#wtTtwwwwwtTtw########=####gggMg
 gggygg#wwwwwwwwwwwww#gggggggggggggNgMg
 gggggg=wtTtwwwwwtTtw#gggggggVgggggggMg

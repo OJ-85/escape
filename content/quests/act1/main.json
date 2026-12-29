@@ -1,0 +1,136 @@
+[
+  {
+    "id": "quest.act1.band", "title_key": "act1.band.title", "summary_key": "act1.band.summary",
+    "auto_start": true, "requires": [{"if": "region", "region": "region.millrace"}],
+    "on_start": [{"do": "radio", "dialogue": "dialogue.act1.static"}],
+    "on_complete": [
+      {"do": "start_quest", "quest": "quest.act1.engine_house"},
+      {"do": "experience", "tree": "wits", "amount": 20}
+    ],
+    "stages": [
+      {
+        "id": "answer",
+        "objectives": [
+          {"id": "radio", "type": "talk", "text_key": "act1.band.radio", "npc": "npc.act1.wren"}
+        ]
+      },
+      {
+        "id": "torch",
+        "objectives": [
+          {"id": "light", "type": "collect", "text_key": "act1.band.light", "item": "item.torch"}
+        ],
+        "on_done": [{"do": "radio", "dialogue": "dialogue.act1.torch"}]
+      },
+      {
+        "id": "walk",
+        "objectives": [
+          {
+            "id": "there", "type": "reach", "text_key": "act1.band.there",
+            "location": "location.millrace.firehouse"
+          }
+        ],
+        "on_done": [{"do": "radio", "dialogue": "dialogue.act1.arrived"}]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.engine_house", "title_key": "act1.engine_house.title",
+    "summary_key": "act1.engine_house.summary",
+    "on_complete": [
+      {"do": "experience", "tree": "force", "amount": 40},
+      {"do": "start_quest", "quest": "quest.act1.hall"}
+    ],
+    "stages": [
+      {
+        "id": "claim",
+        "objectives": [
+          {
+            "id": "home", "type": "meet", "text_key": "act1.engine_house.home",
+            "when": [{"if": "hideout_claimed", "hideout": "hideout.millrace.firehouse"}]
+          }
+        ],
+        "on_done": [{"do": "radio", "dialogue": "dialogue.act1.claimed"}]
+      },
+      {
+        "id": "night",
+        "objectives": [
+          {"id": "dawn", "type": "survive", "text_key": "act1.engine_house.dawn"},
+          {
+            "id": "power", "type": "meet", "text_key": "act1.engine_house.power", "optional": true,
+            "when": [{"if": "hideout_powered", "hideout": "hideout.millrace.firehouse"}]
+          },
+          {
+            "id": "boards", "type": "meet", "text_key": "act1.engine_house.boards", "optional": true,
+            "when": [{"if": "hideout_boarded", "hideout": "hideout.millrace.firehouse"}]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.hall", "title_key": "act1.hall.title", "summary_key": "act1.hall.summary",
+    "on_start": [{"do": "radio", "dialogue": "dialogue.act1.morning"}],
+    "on_complete": [
+      {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+      {"do": "start_quest", "quest": "quest.act1.tower"}
+    ],
+    "stages": [
+      {
+        "id": "go",
+        "objectives": [
+          {
+            "id": "church", "type": "reach", "text_key": "act1.hall.church",
+            "location": "location.millrace.church"
+          }
+        ]
+      },
+      {
+        "id": "meet",
+        "objectives": [
+          {
+            "id": "pruitt", "type": "talk", "text_key": "act1.hall.pruitt",
+            "npc": "npc.millrace.pruitt"
+          },
+          {
+            "id": "calloway", "type": "talk", "text_key": "act1.hall.calloway",
+            "npc": "npc.act1.calloway"
+          },
+          {"id": "dunn", "type": "talk", "text_key": "act1.hall.dunn", "npc": "npc.act1.dunn"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "quest.act1.tower", "title_key": "act1.tower.title", "summary_key": "act1.tower.summary",
+    "on_complete": [
+      {"do": "radio", "dialogue": "dialogue.act1.pinned"},
+      {"do": "experience", "tree": "wits", "amount": 40}
+    ],
+    "stages": [
+      {
+        "id": "splice",
+        "objectives": [
+          {
+            "id": "relay", "type": "interact", "text_key": "act1.tower.relay",
+            "place": "millrace.tower.top"
+          }
+        ],
+        "on_done": [
+          {"do": "radio", "dialogue": "dialogue.act1.spliced"},
+          {"do": "experience", "tree": "agility", "amount": 40}
+        ]
+      },
+      {
+        "id": "call",
+        "objectives": [
+          {"id": "talk", "type": "talk", "text_key": "act1.tower.talk", "npc": "npc.act1.wren"}
+        ],
+        "on_done": [{"do": "set_flag", "flag": "act1.signal_lead"}]
+      },
+      {
+        "id": "pin",
+        "objectives": [{"id": "board", "type": "open_board", "text_key": "act1.tower.board"}]
+      }
+    ]
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "dialogue.act1.job_food", "npc": "npc.millrace.pruitt", "mode": "topic",
+    "when": [{"if": "quest", "quest": "quest.act1.job_food", "state": "available"}], "priority": 10,
+    "topic_key": "act1.job_food.topic", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "act1.job_food.a_1"}, {"text_key": "act1.job_food.a_2"}],
+        "choices": [
+          {
+            "text_key": "act1.job_food.a_c1", "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.act1.job_food"}]
+          },
+          {"text_key": "act1.job_food.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.job_food_done", "npc": "npc.millrace.pruitt",
+    "when": [
+      {"if": "stage", "quest": "quest.act1.job_food", "stage": "bring"},
+      {"if": "item", "item": "item.canned_food", "count": 4}
+    ],
+    "priority": 15, "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "act1.job_food_done.a_1"}, {"text_key": "act1.job_food_done.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.job_clinic", "npc": "npc.act1.haddad", "mode": "topic",
+    "when": [{"if": "quest", "quest": "quest.act1.job_clinic", "state": "available"}],
+    "priority": 10, "topic_key": "act1.job_clinic.topic", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.job_clinic.a_1"},
+          {"text_key": "act1.job_clinic.a_2"},
+          {"text_key": "act1.job_clinic.a_3"}
+        ],
+        "choices": [
+          {
+            "text_key": "act1.job_clinic.a_c1", "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.act1.job_clinic"}]
+          },
+          {"text_key": "act1.job_clinic.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.job_clinic_done", "npc": "npc.act1.haddad",
+    "when": [{"if": "stage", "quest": "quest.act1.job_clinic", "stage": "tell"}], "priority": 15,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.job_clinic_done.a_1"},
+          {"text_key": "act1.job_clinic_done.a_2"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.job_shop", "npc": "npc.act1.dunn", "mode": "topic",
+    "when": [{"if": "quest", "quest": "quest.act1.job_shop", "state": "available"}], "priority": 10,
+    "topic_key": "act1.job_shop.topic", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a", "lines": [{"text_key": "act1.job_shop.a_1"}, {"text_key": "act1.job_shop.a_2"}],
+        "choices": [
+          {
+            "text_key": "act1.job_shop.a_c1", "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.act1.job_shop"}]
+          },
+          {"text_key": "act1.job_shop.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.job_shop_done", "npc": "npc.act1.dunn",
+    "when": [{"if": "stage", "quest": "quest.act1.job_shop", "stage": "tell"}], "priority": 15,
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "act1.job_shop_done.a_1"}, {"text_key": "act1.job_shop_done.a_2"}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.job_letters", "npc": "npc.act1.calloway", "mode": "topic",
+    "when": [{"if": "quest", "quest": "quest.act1.job_letters", "state": "available"}],
+    "priority": 10, "topic_key": "act1.job_letters.topic", "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "act1.job_letters.a_1"}, {"text_key": "act1.job_letters.a_2"}],
+        "choices": [
+          {
+            "text_key": "act1.job_letters.a_c1", "to": "end",
+            "effects": [{"do": "start_quest", "quest": "quest.act1.job_letters"}]
+          },
+          {"text_key": "act1.job_letters.a_c2", "to": "end"}
+        ]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.act1.job_letters_done", "npc": "npc.act1.calloway",
+    "when": [
+      {"if": "stage", "quest": "quest.act1.job_letters", "stage": "bring"},
+      {"if": "item", "item": "item.courier_bag"}
+    ],
+    "priority": 15, "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "act1.job_letters_done.a_1"},
+          {"text_key": "act1.job_letters_done.a_2"},
+          {"text_key": "act1.job_letters_done.a_3"}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  }
+]

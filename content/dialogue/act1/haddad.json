@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dialogue.act1.haddad", "npc": "npc.act1.haddad",
+    "start": [{"when": [{"if": "flag", "flag": "act1.haddad_met"}], "to": "hub"}, {"to": "first"}],
+    "nodes": [
+      {
+        "id": "first", "effects": [{"do": "set_flag", "flag": "act1.haddad_met"}],
+        "lines": [
+          {"text_key": "act1.haddad.first_1", "narration": true},
+          {"text_key": "act1.haddad.first_2"}
+        ],
+        "next": [{"to": "hub"}]
+      },
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "act1.haddad.hub_1"}],
+        "choices": [
+          {"text_key": "act1.haddad.hub_c1", "to": "spread", "once": true},
+          {"text_key": "act1.haddad.hub_c2", "to": "cure", "once": true},
+          {"text_key": "act1.haddad.hub_c3", "to": "end"}
+        ]
+      },
+      {
+        "id": "spread",
+        "lines": [{"text_key": "act1.haddad.spread_1"}, {"text_key": "act1.haddad.spread_2"}],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "cure", "lines": [{"text_key": "act1.haddad.cure_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]

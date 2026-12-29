@@ -1,0 +1,30 @@
+[
+  {
+    "id": "dialogue.act1.dunn", "npc": "npc.act1.dunn",
+    "start": [{"when": [{"if": "flag", "flag": "act1.dunn_met"}], "to": "hub"}, {"to": "first"}],
+    "nodes": [
+      {
+        "id": "first", "effects": [{"do": "set_flag", "flag": "act1.dunn_met"}],
+        "lines": [
+          {"text_key": "act1.dunn.first_1"},
+          {"text_key": "act1.dunn.first_2"},
+          {"text_key": "act1.dunn.first_3"}
+        ],
+        "next": [{"to": "hub"}]
+      },
+      {
+        "id": "hub", "topics": true, "lines": [{"text_key": "act1.dunn.hub_1"}],
+        "choices": [
+          {"text_key": "act1.dunn.hub_c1", "to": "wren", "once": true},
+          {"text_key": "act1.dunn.hub_c2", "to": "reach", "once": true},
+          {"text_key": "act1.dunn.hub_c3", "to": "end"}
+        ]
+      },
+      {
+        "id": "wren", "lines": [{"text_key": "act1.dunn.wren_1"}, {"text_key": "act1.dunn.wren_2"}],
+        "next": [{"to": "hub"}]
+      },
+      {"id": "reach", "lines": [{"text_key": "act1.dunn.reach_1"}], "next": [{"to": "hub"}]}
+    ]
+  }
+]

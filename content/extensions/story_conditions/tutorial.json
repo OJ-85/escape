@@ -1,0 +1,20 @@
+{
+  "entries": [
+    {
+      "id": "region", "script": "res://game/tutorial/story/act_rules.gd",
+      "params": {"fields": {"region": "string"}}
+    },
+    {
+      "id": "hideout_claimed", "script": "res://game/tutorial/story/act_rules.gd",
+      "params": {"fields": {"hideout": "string"}}
+    },
+    {
+      "id": "hideout_powered", "script": "res://game/tutorial/story/act_rules.gd",
+      "params": {"fields": {"hideout": "string"}}
+    },
+    {
+      "id": "hideout_boarded", "script": "res://game/tutorial/story/act_rules.gd",
+      "params": {"fields": {"hideout": "string"}}
+    }
+  ]
+}

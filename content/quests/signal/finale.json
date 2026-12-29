@@ -1,0 +1,13 @@
+[
+  {
+    "id": "quest.signal.finale", "title_key": "act1.signal.finale.title",
+    "summary_key": "act1.signal.finale.summary", "auto_start": true, "repeat_after_hours": 0,
+    "requires": [{"if": "route", "route": "route.signal", "state": "underway"}],
+    "stages": [
+      {
+        "id": "hold",
+        "objectives": [{"id": "hold", "type": "survive", "text_key": "act1.signal.hold"}]
+      }
+    ]
+  }
+]

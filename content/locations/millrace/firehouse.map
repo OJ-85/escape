@@ -37,7 +37,7 @@ e escape_board
 N container kind=shelf loot=loot.common.office
 s prop asset=sprite.world.chair angle=90
 z spawn enemy=enemy.husk state=dormant
-0 marker id=millrace.firehouse.radio
+0 marker id=millrace.firehouse.radio radio=npc.act1.wren
 Y container kind=crate loot=loot.common.hardware
 I container kind=crate loot=loot.common.night_cache
 M tile asset=tile.world.asphalt physics=low
