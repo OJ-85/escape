@@ -1,0 +1,43 @@
+[
+  {"id": "loot.coldwater.lookout", "rolls": [
+    {"item": "item.rifle", "chance": 0.35, "tier": "rare", "condition": [0.5, 0.9], "loaded": [0, 3]},
+    {"item": "item.rifle_rounds", "chance": 0.8, "min": 2, "max": 6},
+    {"item": "item.grapple_line", "chance": 0.4}
+  ]},
+  {"id": "loot.coldwater.farmhouse", "rolls": [
+    {"item": "item.shotgun", "chance": 0.35, "tier": "rare", "condition": [0.4, 0.8], "loaded": [0, 2]},
+    {"item": "item.shells", "chance": 0.8, "min": 2, "max": 5},
+    {"item": "item.canned_food", "chance": 0.7, "min": 1, "max": 2}
+  ]},
+  {"id": "loot.coldwater.miner", "rolls": [
+    {"item": "item.claw_hammer", "chance": 0.6, "condition": [0.5, 0.9]},
+    {"item": "item.pipe_bomb", "chance": 0.25, "tier": "rare"},
+    {"item": "item.painkillers", "chance": 0.5}
+  ]},
+  {"id": "loot.coldwater.fisher", "rolls": [
+    {"item": "item.grapple_line", "chance": 0.3},
+    {"item": "item.kitchen_knife", "chance": 0.7, "condition": [0.5, 0.9]},
+    {"item": "item.energy_drink", "chance": 0.5}
+  ]},
+  {"id": "loot.coldwater.trailer", "rolls": [
+    {"item": "item.energy_drink", "chance": 0.7, "min": 1, "max": 2},
+    {"item": "item.pistol_rounds", "chance": 0.5, "min": 2, "max": 6},
+    {"item": "item.electronics", "chance": 0.5}
+  ]},
+  {"id": "loot.coldwater.bar", "rolls": [
+    {"item": "item.bottle", "min": 2, "max": 4},
+    {"item": "item.petrol_bomb", "chance": 0.5, "min": 1, "max": 2},
+    {"item": "item.baseball_bat", "chance": 0.4, "condition": [0.5, 0.9]}
+  ]},
+  {"id": "loot.coldwater.logger", "rolls": [
+    {"item": "item.fire_axe", "chance": 0.5, "condition": [0.5, 0.8]},
+    {"item": "item.fuel", "chance": 0.6, "min": 1, "max": 2},
+    {"item": "item.wood", "min": 2, "max": 5}
+  ]},
+  {"id": "loot.coldwater.camper", "rolls": [
+    {"item": "item.torch", "chance": 0.5},
+    {"item": "item.uv_flare", "chance": 0.4},
+    {"item": "item.canned_food", "chance": 0.7, "min": 1, "max": 2},
+    {"item": "item.first_aid_kit", "chance": 0.4}
+  ]}
+]

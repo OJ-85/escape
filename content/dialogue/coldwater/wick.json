@@ -1,0 +1,30 @@
+[{
+  "id": "dialogue.coldwater.wick", "npc": "npc.coldwater.wick",
+  "start": [{"when": [{"if": "flag", "flag": "coldwater.wick.met"}], "to": "hub"}, {"to": "first"}],
+  "nodes": [
+    {"id": "first", "effects": [{"do": "set_flag", "flag": "coldwater.wick.met"}],
+     "lines": [
+       {"text_key": "coldwater.wick.look", "narration": true},
+       {"text_key": "coldwater.wick.hello"},
+       {"text_key": "coldwater.wick.terms"}
+     ],
+     "next": [{"to": "hub"}]},
+    {"id": "hub", "topics": true,
+     "lines": [
+       {"text_key": "coldwater.wick.infected", "when": [{"if": "can_trade", "trader": "trader.coldwater.wick", "not": true}]},
+       {"text_key": "coldwater.wick.hub", "when": [{"if": "can_trade", "trader": "trader.coldwater.wick"}]}
+     ],
+     "choices": [
+       {"text_key": "coldwater.wick.show", "to": "end",
+        "when": [{"if": "can_trade", "trader": "trader.coldwater.wick"}],
+        "effects": [{"do": "trade", "trader": "trader.coldwater.wick"}]},
+       {"text_key": "coldwater.wick.ask_quiet", "to": "quiet"},
+       {"text_key": "coldwater.wick.ask_mine", "to": "mine"},
+       {"text_key": "coldwater.wick.bye", "to": "end"}
+     ]},
+    {"id": "quiet", "lines": [{"text_key": "coldwater.wick.quiet_1"}, {"text_key": "coldwater.wick.quiet_2"}],
+     "next": [{"to": "hub"}]},
+    {"id": "mine", "lines": [{"text_key": "coldwater.wick.mine_1"}, {"text_key": "coldwater.wick.mine_2"}],
+     "next": [{"to": "hub"}]}
+  ]
+}]

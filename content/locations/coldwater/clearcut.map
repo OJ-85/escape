@@ -1,0 +1,89 @@
+// A clear-cut on the hillside. Stacks of trunks, a harvester's camp and no cover from the sky.
+@location location.coldwater.clearcut
+@name coldwater.place.clearcut
+@size 42 40
+@tags open forest
+
+@legend
+a tile asset=tile.world.mud
+b tile asset=tile.world.dirt
+c prop asset=sprite.world.tree_dead physics=low
+d tile asset=tile.coldwater.fern physics=veil
+e prop asset=sprite.world.bush physics=veil angle=110
+f prop asset=sprite.world.puddle angle=110
+g prop asset=sprite.world.bush physics=veil
+h prop asset=sprite.world.bush physics=veil angle=200
+i prop asset=sprite.world.leaves angle=200
+j prop asset=sprite.world.leaves angle=110
+k prop asset=sprite.world.tree_dead physics=low angle=200
+l prop asset=sprite.world.log physics=low
+m tile asset=tile.world.mud physics=low
+n prop asset=sprite.world.log physics=low angle=110
+o prop asset=sprite.coldwater.log_pile physics=low
+p prop asset=sprite.world.puddle angle=200
+q prop asset=sprite.world.rock physics=low angle=110
+r spawn enemy=enemy.husk state=idle
+s prop asset=sprite.world.rock_flat angle=110
+t prop asset=sprite.world.rock physics=low angle=200
+u container kind=crate loot=loot.common.garage
+v room size=7x3 daylight=0.3
+w tile asset=tile.world.floor_lino
+x prop asset=sprite.world.table_kitchen physics=low
+y container kind=shelf loot=loot.coldwater.logger
+z light colour=#cfe0ff radius_m=5 flicker=0.4
+A spawn enemy=enemy.husk state=dormant
+B container kind=locker loot=loot.common.garage
+C spawn enemy=enemy.sprinter state=dormant
+D prop asset=sprite.world.rock physics=low
+F prop asset=sprite.world.log physics=low angle=200
+G prop asset=sprite.world.rock_flat
+H prop asset=sprite.coldwater.effigy physics=low
+I prop asset=sprite.coldwater.tractor physics=low
+J prop asset=sprite.world.puddle
+K spawn enemy=enemy.brute state=dormant
+L prop asset=sprite.world.rock_flat angle=200
+M container kind=crate loot=loot.common.hunting
+N container kind=crate loot=loot.common.night_cache
+O prop asset=sprite.world.tree_dead physics=low angle=110
+
+@level street
+aaaaaaaaaaaaaaaaaabbEbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaacadefgddhbbbbaaaaaacaaaaaaaaaaaaa
+aaaaaaaaaaaiddhgdgbbbbjaaaaaaaaaaaaaaaaaaa
+aaaakaaaaaaaaaaaadbbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaalaaaaaaaaaaa
+aaaaaaaaaajacaaaaabbbbaaaalaaaaaaaaaaaaaaa
+aaaaammmmmaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaa
+aganammommdaaaaaaabbbbaaaaadmmmmmpaaaaaaaa
+ahaaammmmmdeaaaaaabbbbaacadgmmommeaaaaaafa
+agdddhdaedhaaaaaaabbbbaaaagemmmmmaaaaaaaaa
+aaedgaaaaaaaaaaaaabbbbaaaagddddaaaaaaaaaaa
+aaaaammmmmaaaaaaaabbbbaaaaadddaaaaaaakaaqa
+akaaammommaaaaaaaabbbbaaaaraaaaaaaaaaaaaaa
+aaaaammmmmdaasaaaabbbbaaaaaaaaaammmmmaaaaa
+aaaaaaddddddddddaabbbbaaaaaaaaaammommaaaaa
+aaaaaagddddddaaadabbbbaaaaaaaaaammmmmaaaaa
+aaaaaaghddrddakadabbbbaaaaaaaaaaaaaaaaaaaa
+aaatauaahdeadaaadabbbbaaaaa##=######aaaaaa
+aaaaaaaaaaaaaedaaabbbbaaaaa#vwwxwwy#aaaaaa
+aaaaaaaaaammmmmatabbbbaaaaa#wwzwwAw#aaaaaa
+aaaaaaaaaammommaaabbbbaaaaa#Bwwwwww#aaaaja
+aaaafaaaaammmmmhgdbbbbanada####+####aaaaaa
+aaaaaaCaaaaaaaeddgbbbbaaadaaaaaaaaaaaaaaaa
+aaaaaaaaaaDaaagghdbbbbbbbbbbbbbbbbbbbbbbbb
+aaaaaaaaaaaaaaadhgbbbbbbbbbbbbbbbbbbbbbbbE
+aaaaddhdaaaaataaaabbbbbbbbbbbbbbbbbbbbbbbb
+aaFadedddaaaaaaaaabbbbaaaaaaaaaaaajaddeaaa
+aaaaddeeGaaammmmmabbbbaaHaafaaanaaaaaaaaaa
+aaaaaaapaaaammImmabbbbaaaaaJaaaaadhaKaaaaa
+anaanammmmmammmmmabbbbaaaaaaaaaadhdaaaaDaa
+aaaaaammommaJaaaaabbbbaaaaaammmmmddaaaaaaa
+aaaaaammmmmaaadaaabbbbaaaaaammommaaaaaaaaa
+aaaaaaaaaaaaFaJaqabbbbaaaLaammmmmaaaaaddda
+aaaaaaaaaaaaaagaaabbbbaaaaaaaaaaaaaaaahdda
+aaaaaaaaaaaagdddrabbbbaaaiaaaaaaaaataMedda
+aaaaaaaaaaaaaehdaabbbbaaaNaaaaaaaaaaaaaaaa
+aaaaaDaaaaaFaaaaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaOabbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbbbaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaabbEbaaaaaaaaaaaaaaaaaaaa

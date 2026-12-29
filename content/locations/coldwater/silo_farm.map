@@ -1,0 +1,84 @@
+// Two grain silos over a yard. The dust in the pit has gone bad.
+@location location.coldwater.silo_farm
+@name coldwater.place.silo_farm
+@size 42 40
+@tags farm
+
+@legend
+a tile asset=tile.coldwater.stubble
+b tile asset=tile.coldwater.stubble physics=low
+c prop asset=sprite.world.fence_wood physics=low
+d prop asset=sprite.world.leaves
+e container kind=crate loot=loot.common.night_growth
+f tile asset=tile.coldwater.stubble physics=solid
+g room size=11x10 daylight=0.3
+h tile asset=tile.world.floor_wood
+i container kind=locker loot=loot.coldwater.farmhouse
+j prop asset=sprite.world.sofa physics=low
+k prop asset=sprite.world.bed physics=low
+l prop asset=sprite.coldwater.silo physics=solid
+m light colour=#ffd9a0 radius_m=6
+n prop asset=sprite.world.table_kitchen physics=low
+o spawn enemy=enemy.husk state=dormant
+p spawn enemy=enemy.bloater state=dormant
+q tile asset=tile.world.gravel
+r container kind=fridge loot=loot.common.kitchen
+s container kind=shelf loot=loot.common.bedroom
+t prop asset=sprite.world.leaves angle=110
+u spawn enemy=enemy.sprinter state=dormant
+v room size=7x6 daylight=0.15
+w tile asset=tile.world.concrete
+x container kind=shelf loot=loot.common.workshop
+y prop asset=sprite.world.tyre angle=110
+z prop asset=sprite.coldwater.tractor physics=low
+A prop asset=sprite.world.tyre
+B prop asset=sprite.world.barrel physics=low
+C light colour=#cfe0ff radius_m=5 flicker=0.5
+D spawn enemy=enemy.husk state=idle
+F prop asset=sprite.coldwater.hay_bale physics=low
+G spawn enemy=enemy.crawler state=dormant
+H container kind=crate loot=loot.common.garage
+I tile asset=tile.coldwater.corn physics=veil
+J container kind=crate loot=loot.common.hunting
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcbbbcba
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaadaaaaaaeaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaafffffffaafffffffaaa###=#########aaaa
+aaaaaafffffffaafffffffaaa#ghhhh#hihhh#aaaa
+aaaaaafffffffaafffffffaaa#hjhhh#hhhkh#aaaa
+aaaaaaffflfffaaffflfffaaa#hhhhh#hhhhh#aaaa
+aaaaaafffffffaafffffffaaa#hhhhh#hhhhh#aaaa
+aaaaadfffffffaafffffffaaa#hhmhh#hhhhh=aaaa
+aaaaaafffffffaafffffffaaa#hhhhh+hhmhh#aaaa
+aaaaaaaaaaaaaaaaaaaaaaaaa#hhhnh#hhhhh#aaaa
+aaaaaaaaaaaaaaaaaaaaaaaaa#hhhhh#hhohh#aaaa
+aaaaaaaaaaaaapqqqqqaaaaaa#hhhoh#hhhhh#aaaa
+aaaaaaaaaaaaaaqqqqqaaaaaa#rhhhh#hhhhs#aaaa
+aaaaaaaaaaaaadqqqqqaaaaaa###+#####=###aaaa
+aaaaaaaaaaaaaaqqqqqaaataaaaaaaaaaaaaaaaaaa
+aaaaaaaaaataaaqqqqqaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaqqqqqaaaaaaaaaaaaaaaaaaaaaaa
+aaaa#########aqqqqqaaaaaaaaaaaaaaaauaaaaaa
+aaaa#vwwwwwx#aqqqqqaaaaaabbbbbaaaaaaaaaaaa
+aaaa#wwwwwww#aqqqqqaaayaabbzbbaAaaaaaaaaaa
+aaaa#wwBwwww#aqqqqqaaaaaabbbbbaaaaaaaaaaaa
+aaaa#wwwwCww+aqqqqqaaDaaaaaaaaaaaaFatFaaaa
+aaaa#wwGwwww#aqqqqqaaaaaaaaaaaaaaaaaaaaaaa
+aaaa#Hwwwwww#aqqqqqaaaaaaaaaaaaaaaaaaaaaaa
+aaaa#########aqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+aaaaaaaaaaaaaaqqqqqqqqqqqqqqqqqqqqqqqqqqqE
+aaaaaaaaaaaaaaqqqqqqqqqqqqqqqqqqqqqqqqqqqq
+aaaaaaaaaaaaaaqqqqqaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaqqqqqaaaIIIIIIIIIIIIIIIIIIaa
+aataaaaaaaaaaaqqqqqaaaIIIIIIIIIIIIIIIIIIaa
+aaaaaaaaDaaaaaqqqqqaaaIIIIIIIIIIIIIIIIIIaa
+aaaaaaaaaaaaaaqqqqqaaaIIIIIIIoIIIIIJIIIIaa
+aaaaaFaaaataaaqqqqqaaaIIIIIIIIIIIIIIIIIIaa
+aaaaaaaaFaaaaaqqqqqaaaIIIIIIIIIIIIIIIIIIaa
+aaaaaaaaaaaaaaqqEqqaaaaaaaaaaaaaaaaaaaaaaa

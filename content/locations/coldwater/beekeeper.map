@@ -1,0 +1,77 @@
+// The beekeeper's cottage. Two dozen hives, and something hums that is not a bee.
+@location location.coldwater.beekeeper
+@name coldwater.place.beekeeper
+@size 34 32
+@tags home open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.leaves
+c tile asset=tile.coldwater.fern physics=veil
+d prop asset=sprite.world.bush physics=veil
+e prop asset=sprite.world.tree_dead physics=low angle=200
+f prop asset=sprite.world.tree_leafy physics=low angle=200
+g prop asset=sprite.world.rock physics=low
+h prop asset=sprite.world.tree_leafy physics=low angle=110
+i prop asset=sprite.world.bush physics=veil angle=200
+j prop asset=sprite.world.bush physics=veil angle=110
+k tile asset=tile.world.grass physics=low
+l prop asset=sprite.world.fence_picket physics=low
+m prop asset=sprite.coldwater.beehive physics=low
+n room size=10x9 daylight=0.35
+o tile asset=tile.world.floor_wood
+p container kind=locker loot=loot.common.bedroom
+q container kind=fridge loot=loot.common.kitchen
+r prop asset=sprite.world.bed physics=low
+s spawn enemy=enemy.husk state=idle
+t light colour=#ffd9a0 radius_m=6
+u spawn enemy=enemy.husk state=dormant
+v marker id=coldwater.beekeeper.hives
+w prop asset=sprite.world.sofa physics=low
+x prop asset=sprite.world.table_kitchen physics=low
+y container kind=shelf loot=loot.coldwater.beekeeper
+z spawn enemy=enemy.cantor state=dormant
+A tile asset=tile.world.dirt
+B container kind=crate loot=loot.common.garage
+C container kind=crate loot=loot.common.night_growth
+D prop asset=sprite.world.rock physics=low angle=200
+F prop asset=sprite.world.leaves_small angle=200
+G prop asset=sprite.world.log physics=low angle=110
+H prop asset=sprite.world.rock_flat
+I prop asset=sprite.world.tree_leafy physics=low
+J prop asset=sprite.world.tree_dead physics=low
+K prop asset=sprite.world.rock_flat angle=110
+
+@level street
+aaaaaaaaaaaaaaaabaaaaaaaaaacccaaaa
+aaaacdcaeaafaagaaaafaaaaahaccciaaa
+aaaacdcaaaaaaaaaaaaaaaaaaaajcccaaa
+aaaaaaaaaaaaaaaaaakklkkklkkklkkkla
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaa###=########aaaamaamaamaamaaaa
+aaaa#nooop#oqoo#aaaaaaaaaaaaaaaaaa
+aaaa#orooo#oooo#aaaaaaaaaaasaaaaaa
+aaaa#ooooo#oooo+aaaaaaaaaaaaaaaaaa
+aaaa#oooto#ooto#aaaamaamaamaamaaaa
+aaaa=ooooo#ouoo#aaaaaaaaadaaaaaaaa
+aaaa#ooooo+oooo#aaajaaaavaaaaaaaaa
+aaaa#oowoo#oooo#aaaaaaaaaaaiaaaaaa
+aaaa#ooooo#oxoy#aaaamaamaamaamaaaa
+aaaa#ooooo#oooo#aaaaaaaaaaadaaaaaa
+aaaa####+####=##aaaaaauaaaaazaaaaa
+aaaaaaaaAAaaaaaaaiaaaaaaaaaaaaaaaa
+ajciaaaaAAaaaaaaaaaamaamaamaamaaaa
+cciiiaaaAAaaaaaaaaaaaaaaaaaaaaaaaa
+accBaaaaAAaaaaaaaaiaaaaaaaaaaaCaaa
+aaaaaaDaAAaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaAAaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaAAAAAAAAAAAAAAAAAAAAAAAAAA
+aaaFaaaaAAAAAAAAAAAAAAAAAAAAAAAAAE
+aaaaaaaaAAaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaAAaaaaaaaaaaaaaaaaaaaaaGaa
+aaaaaaaaAAaaaaaaaaaaaafaaaaaaaaaaH
+ahaaaaaaAAaaaaaaaaaaaaaasaaaaaaaaa
+aaaaaaaaAAaaaIaaaaaaaaaacdiaaJaaaa
+aaaaaafaAAaaaaaaKaaaaaaacdcaaaaaea
+aaaaaaaaAEaaaaaaaaaaaaaacciaaacaaa

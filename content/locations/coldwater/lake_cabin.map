@@ -1,0 +1,90 @@
+// A cabin on Coldwater Lake with a jetty and a boat that leaks.
+@location location.coldwater.lake_cabin
+@name coldwater.place.lake_cabin
+@size 38 36
+@tags home water
+
+@legend
+a tile asset=tile.millrace.water physics=gap
+b tile asset=tile.world.floor_wood
+c marker id=coldwater.lake.jetty
+d container kind=crate loot=loot.common.night_cache
+e tile asset=tile.world.mud
+f tile asset=tile.world.grass
+g tile asset=tile.world.grass physics=low
+h prop asset=sprite.coldwater.boat physics=low
+i prop asset=sprite.world.tree_pine physics=low angle=110
+j prop asset=sprite.world.rock_flat angle=110
+k spawn enemy=enemy.crawler state=dormant
+l tile asset=tile.coldwater.fern physics=veil
+m prop asset=sprite.world.bush physics=veil angle=110
+n prop asset=sprite.world.log physics=low angle=110
+o room size=11x8 daylight=0.4
+p container kind=crate loot=loot.common.hunting
+q prop asset=sprite.world.tree_dead physics=low angle=200
+r prop asset=sprite.world.sofa physics=low
+s container kind=fridge loot=loot.common.kitchen
+t prop asset=sprite.world.bed physics=low
+u prop asset=sprite.world.tree_dead physics=low angle=110
+v prop asset=sprite.world.bush physics=veil
+w light colour=#ffd9a0 radius_m=6
+x spawn enemy=enemy.husk state=dormant
+y prop asset=sprite.world.rock_flat angle=200
+z prop asset=sprite.world.leaves_small angle=110
+A prop asset=sprite.world.rug
+B prop asset=sprite.world.rock physics=low
+C prop asset=sprite.world.bush physics=veil angle=200
+D container kind=shelf loot=loot.common.bedroom
+F container kind=locker loot=loot.coldwater.fisher
+G prop asset=sprite.world.tree_pine physics=low angle=200
+H prop asset=sprite.world.leaves_small angle=200
+I prop asset=sprite.world.rock_flat
+J prop asset=sprite.world.rock physics=low angle=110
+K tile asset=tile.world.dirt
+L spawn enemy=enemy.caller state=dormant
+M prop asset=sprite.world.tree_pine physics=low
+N prop asset=sprite.world.tree_dead physics=low
+O prop asset=sprite.world.leaves_small
+P prop asset=sprite.coldwater.campfire
+Q spawn enemy=enemy.husk state=idle
+R prop asset=sprite.world.leaves angle=110
+S prop asset=sprite.world.rock physics=low angle=200
+T prop asset=sprite.world.leaves angle=200
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaabcbaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaabdbaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaa
+eeeeeeeeeeeeeeeeeeeeeeeebbbeeeeeeeeeee
+eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee
+ffffffffffffffffffffffffffffffghgfffff
+ffifffjffkffffffffffffffffffkfffffffff
+fffffffflmff#=##+#####=##fffffffffffff
+ffffffnflllf#obbbbb#bbbb#ffffffffpffff
+fqfffffflmff#brbbbs#bbtb#fffffufffffff
+ffffvllfffff#bbbwbb#bxbb#fffyfffffffff
+ffffmfffffff#bbbbbb+bbbb#ffffffffffffz
+fffflfifffff=bbAbbb#bwbb=fffflllmfBfff
+ffffffffCmlf#bbbbbb#bbbb#fffmvlllfffff
+fffffffflllf#bxbbbb#bbbb#ffffCllllffff
+ffffffifCllf#bbbbbb#DbbF#ffffffffffGff
+fffffffffHff#####+#######ffqfffGffffff
+IffJfffffffffffffKKffffffffffffffflllf
+fffffffffffffffffKKfffffffffffffffllvf
+ffffffqfLfMffffffKKfffffffffffNfffvllf
+ffGffffflfffOyfflKKffffPfNffQfffffffff
+fffffffllmvfffflvKKffffffffzfffRffffff
+fffffffClmCfffflCKKfffffffffffffffffff
+KKKKKKKKKKKKKKKKKKKffffffqffffffffffff
+EKKKKKKKKKKKKKKKKKKfffffffffifCffMffSf
+fffffffffffffffffKKfffffffffffffffffff
+ffffIfifllCffffffKKfffnffqffffffffffff
+fffffffffffffffffKKfffffffffffffMfffff
+fffGfCllfMfffffffKKffffffffCCfffffmfGf
+fffffffmfffffTfffKEfffffffflllfffflfff

@@ -1,0 +1,71 @@
+[
+  {"id": "loot.coldwater.ranger", "rolls": [
+    {"item": "item.torch"},
+    {"item": "item.battery"},
+    {"item": "item.bandage", "min": 2, "max": 2},
+    {"item": "item.fire_axe", "condition": [0.5, 0.7]}
+  ]},
+  {"id": "loot.coldwater.dam", "rolls": [
+    {"item": "item.flares", "chance": 0.8, "min": 1, "max": 3},
+    {"item": "item.battery", "chance": 0.7, "min": 1, "max": 2},
+    {"item": "item.electronics", "chance": 0.7, "min": 1, "max": 2},
+    {"item": "item.padded_jacket", "chance": 0.4}
+  ]},
+  {"id": "loot.coldwater.hangar", "rolls": [
+    {"item": "item.electronics", "min": 1, "max": 3},
+    {"item": "item.fuel", "chance": 0.8, "min": 1, "max": 2},
+    {"item": "item.tape", "chance": 0.8, "min": 1, "max": 2},
+    {"item": "item.blueprint_electrics", "chance": 0.35, "tier": "rare"}
+  ]},
+  {"id": "loot.coldwater.tower", "rolls": [
+    {"item": "item.flare_gun", "chance": 0.5, "tier": "rare", "condition": [0.6, 0.9], "loaded": [0, 1]},
+    {"item": "item.flares", "chance": 0.8, "min": 1, "max": 2},
+    {"item": "item.battery", "chance": 0.8, "min": 1, "max": 2}
+  ]},
+  {"id": "loot.coldwater.mine", "rolls": [
+    {"item": "item.pipe_bomb", "chance": 0.6},
+    {"item": "item.respirator", "chance": 0.5, "tier": "rare"},
+    {"item": "item.respirator_filter", "chance": 0.6},
+    {"item": "item.battery", "chance": 0.7, "min": 1, "max": 2}
+  ]},
+  {"id": "loot.coldwater.mine_office", "rolls": [
+    {"item": "item.blueprint_explosives", "chance": 0.5, "tier": "rare"},
+    {"item": "item.lockpick", "chance": 0.6},
+    {"item": "item.painkillers", "chance": 0.5}
+  ]},
+  {"id": "loot.coldwater.choir", "rolls": [
+    {"item": "item.cloth", "min": 1, "max": 3},
+    {"item": "item.pine_tea", "chance": 0.7},
+    {"item": "item.bloom", "chance": 0.4, "tier": "night"}
+  ]},
+  {"id": "loot.coldwater.sawmill", "rolls": [
+    {"item": "item.blades", "min": 2, "max": 4},
+    {"item": "item.wood", "min": 3, "max": 6},
+    {"item": "item.first_aid_kit", "chance": 0.5}
+  ]},
+  {"id": "loot.coldwater.creamery", "rolls": [
+    {"item": "item.canned_food", "min": 1, "max": 3},
+    {"item": "item.chemicals", "chance": 0.7, "min": 1, "max": 3},
+    {"item": "item.suppressant", "chance": 0.3, "tier": "rare"}
+  ]},
+  {"id": "loot.coldwater.fire_tower", "rolls": [
+    {"item": "item.pine_tea"},
+    {"item": "item.rifle_rounds", "chance": 0.6, "min": 2, "max": 5},
+    {"item": "item.battery", "chance": 0.6}
+  ]},
+  {"id": "loot.coldwater.assay", "rolls": [
+    {"item": "item.chemicals", "min": 1, "max": 3},
+    {"item": "item.pistol", "chance": 0.4, "tier": "rare", "condition": [0.5, 0.9], "loaded": [0, 6]},
+    {"item": "item.pistol_rounds", "chance": 0.6, "min": 3, "max": 7}
+  ]},
+  {"id": "loot.coldwater.chapel", "rolls": [
+    {"item": "item.cloth", "chance": 0.8, "min": 1, "max": 3},
+    {"item": "item.petrol_bomb", "chance": 0.4},
+    {"item": "item.suppressant", "chance": 0.25, "tier": "rare"}
+  ]},
+  {"id": "loot.coldwater.beekeeper", "rolls": [
+    {"item": "item.pine_tea", "chance": 0.8},
+    {"item": "item.respirator", "chance": 0.4, "tier": "rare"},
+    {"item": "item.chemicals", "chance": 0.6, "min": 1, "max": 2}
+  ]}
+]

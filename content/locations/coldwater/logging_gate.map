@@ -1,0 +1,100 @@
+// The logging road to the Buffer, behind a gate of the Authority. Shut until the story opens it.
+@location location.coldwater.logging_gate
+@name coldwater.place.logging_gate
+@size 40 42
+@tags landmark crossing
+
+@legend
+a tile asset=tile.world.forest
+b prop asset=sprite.world.bush physics=veil
+c prop asset=sprite.world.bush physics=veil angle=200
+d tile asset=tile.coldwater.fern physics=veil
+e prop asset=sprite.world.leaves angle=200
+f tile asset=tile.world.concrete physics=low
+g prop asset=sprite.world.leaves
+h prop asset=sprite.world.bush physics=veil angle=110
+i prop asset=sprite.world.leaves_small
+j prop asset=sprite.world.tree_dead physics=low
+k prop asset=sprite.world.rock physics=low angle=200
+l prop asset=sprite.world.tree_dead physics=low angle=200
+m prop asset=sprite.world.tree_pine physics=low
+n prop asset=sprite.world.tree_pine physics=low angle=200
+o prop asset=sprite.world.rock_flat angle=200
+p prop asset=sprite.world.rock physics=low
+q prop asset=sprite.world.tree_dead physics=low angle=110
+r prop asset=sprite.world.rock_flat angle=110
+s prop asset=sprite.world.tree_pine physics=low angle=110
+t room size=7x5 daylight=0.3
+u tile asset=tile.world.floor_lino
+v prop asset=sprite.world.desk physics=low
+w container kind=shelf loot=loot.common.office
+x prop asset=sprite.world.rock physics=low angle=110
+y spawn enemy=enemy.husk state=dormant
+z light colour=#cfe0ff radius_m=6 flicker=0.4
+A tile asset=tile.world.forest physics=low
+B container kind=locker loot=loot.common.police
+C prop asset=sprite.coldwater.log_pile physics=low
+D prop asset=sprite.world.floodlight physics=low angle=200
+F tile asset=tile.world.dirt
+G tile asset=tile.world.dirt physics=low
+H prop asset=sprite.world.sandbags physics=low
+I prop asset=sprite.world.pickup physics=low angle=8
+J prop asset=sprite.world.barrier physics=low angle=90
+K spawn enemy=enemy.husk state=idle
+L light colour=#ff5a46 radius_m=5
+M crossing id=crossing.coldwater_buffer
+N prop asset=sprite.world.skid
+O prop asset=sprite.world.body_bag angle=10
+P marker id=coldwater.crossing.gate use=main.use.gate hold=3
+Q prop asset=sprite.coldwater.tent physics=low
+R container kind=crate loot=loot.common.police
+S spawn enemy=enemy.sprinter state=dormant
+T prop asset=sprite.coldwater.campfire
+U prop asset=sprite.world.leaves_small angle=200
+V spawn enemy=enemy.caller state=dormant
+W container kind=crate loot=loot.common.night_cache
+X prop asset=sprite.world.log physics=low angle=200
+
+@level street
+aaaaaaaaaaaaaabcdaaaaeaaaaaaaaaafghhdaaa
+aaaaaiaaaaaaadddhajaaaaaaakaaaaafcdccaaa
+aaalaaaamaamadaaaaaaaanaaaaaanaafaaaaama
+aaaaadoaaaaaahalaaadaaaaaaaaaaaafaanaaaa
+aabbbbaaaaaaaaaaaadddaaaaaaaaaaafaaaaabd
+aaadbdamaaapaaaaaaaaaaajaaaamaaafaaaaaad
+aaaaaaaaaaaaaaaamaanadaaaaaaaaaafamaaqaa
+aaamaaaadaaaaaaaaaaaadhdaaaraaaafaaaaaaa
+aaaaaalahdaqaaaahdddaaaaaaaaaaaafaaaaaaa
+aaaaaaaaaaaaaaaaaaaaa#########aafaaaaaaa
+akaaaaaaaaaraaaasaaaa#tuuvuuw#aafaaaaaxa
+aaaaamaaaaaaaaaaaaaaa#uuuuuuu#aafaaaaaaa
+hhdaaaaaaaaaaaaaaaaaa=uyuuuuu=aafaaaaaaa
+dbaaagaaaaaaaaaaaaaaa#uuuuzuu#aafaaaaaaa
+aaaaAAAAAaaaaaaaaaaaa#Buuuuuu#aafasaaaaa
+asadAACAAaaaaaaaaaaaa####+####aafaaaaaaa
+aaadAAAAAaaaaaaaaaaaaaaaaaaaaaaafaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaafaDaaaaa
+FFFFFFFFFFFFFFFGGGGGFFFFFFFFFFHFGFFFFFFF
+FFFFFFFFFFFFFFFGGIGGFFFFFFFFFFFFJFFFFFFF
+FFFFFFFFKFFFFFFGGGGGFFFFFFFFFFFFFFFFFFFF
+EFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFLFFFMFF
+FFFFFFFFFFFFFFFFFFFFFKFFFFFFNFFFGFFFFFFF
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFJFFOFFFF
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFPFFFFFFFFFF
+aaaaAAAAAaaFFFaaaaaaaaaaaaaHaaaafaaaaaaa
+aaaaAACAAaaFFFaaAAAaaaaaaaaaaaaafaaaaaaa
+aaaaAAAAAaaFFFaaAQAaaaaaaaaaaaaafhdaaaaa
+aaaaaaaaaaaFFFaaAAAaRaaaSaaaaaaafdbasaaa
+aaaaaaaaaaaFFFaaaaaaaaaaaaaaaaaafaaaaaaa
+aasaaaaaaaaFFFdakadasaaaaaaaaanafdddaaaa
+aaaaaaanaaaFFFbaaaTaaaaaaaaqaaaafddhaaaU
+aacaaaaaaaaFFFhaaaaaaaasaaaaaaaafaaaamaa
+ahcddaaaaacFFFaamaaqaaaaaaaaaamafaxaaaaa
+adaaadcaqadFFFaaaaaaaaaaaanaaaaafaaaaaaa
+acamaedaaadFFFaaaaaaVeaaaaaaWoaafaaaaaaa
+aaaaaadhhdcFFFaaaaaaaaanaaraaaaafaaasaaa
+aaaaaaaaddcFFFaaaaaaaaaaaaaasaaafaaaaaaa
+aaamaaaaadaFFFaaaaaaeagaaaaaaaaafaaaaaaa
+aaaaaaamadhFFFakaasaaaaaqaaaaaaafaanaaaa
+ahhdcdaaaddFFFaaaaaaaqaaaaaXaaqafaaaaaaa
+aaddbadhddcFEFaaaaaaaaadddaaaaaafaaaaaaa

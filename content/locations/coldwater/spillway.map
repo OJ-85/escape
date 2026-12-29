@@ -1,0 +1,101 @@
+// The spillway of the Coldwater dam, the way down to the Stacks in the west. Shut until the story opens it.
+@location location.coldwater.spillway
+@name coldwater.place.spillway
+@size 40 42
+@tags landmark crossing
+
+@legend
+a tile asset=tile.millrace.water physics=gap
+b tile asset=tile.world.concrete physics=low
+c tile asset=tile.world.grass
+d prop asset=sprite.world.bush physics=veil angle=200
+e tile asset=tile.coldwater.fern physics=veil
+f prop asset=sprite.world.bush physics=veil
+g prop asset=sprite.world.tree_dead physics=low angle=200
+h prop asset=sprite.world.rock physics=low angle=200
+i prop asset=sprite.world.bush physics=veil angle=110
+j prop asset=sprite.world.rock physics=low angle=110
+k prop asset=sprite.world.rock_flat
+l prop asset=sprite.world.tree_pine physics=low
+m prop asset=sprite.world.tree_pine physics=low angle=110
+n prop asset=sprite.world.leaves
+o prop asset=sprite.world.tree_pine physics=low angle=200
+p prop asset=sprite.world.tree_dead physics=low
+q room size=8x6 daylight=0.25
+r tile asset=tile.world.concrete
+s prop asset=sprite.world.desk physics=low
+t container kind=shelf loot=loot.coldwater.dam
+u prop asset=sprite.world.office_chair
+v spawn enemy=enemy.husk state=dormant
+w spawn enemy=enemy.spitter state=dormant
+x light colour=#cfe0ff radius_m=6 flicker=0.4
+y prop asset=sprite.world.breaker_box physics=low
+z container kind=locker loot=loot.common.police
+A container kind=crate loot=loot.common.garage
+B tile asset=tile.world.grass physics=low
+C prop asset=sprite.world.van physics=low angle=6
+D prop asset=sprite.world.barrier physics=low angle=90
+F prop asset=sprite.world.body_bag angle=10
+G prop asset=sprite.world.sandbags physics=low angle=90
+H tile asset=tile.world.gravel
+I marker id=coldwater.spillway.gate
+J tile asset=tile.world.dirt
+K crossing id=crossing.stacks_coldwater
+L light colour=#ff5a46 radius_m=5
+M prop asset=sprite.world.papers angle=75
+N prop asset=sprite.world.floodlight physics=low angle=30
+O spawn enemy=enemy.husk state=idle
+P light colour=#ffb366 radius_m=8
+Q prop asset=sprite.world.rock physics=low
+R prop asset=sprite.world.tree_dead physics=low angle=110
+S prop asset=sprite.world.lamp_post physics=low angle=180
+T prop asset=sprite.world.rock_flat angle=110
+U prop asset=sprite.coldwater.effigy physics=low
+V prop asset=sprite.world.leaves angle=110
+W prop asset=sprite.coldwater.boat physics=low angle=80
+X spawn enemy=enemy.sprinter state=dormant
+Y container kind=crate loot=loot.common.hunting
+
+@level street
+aaaaaaaaaaaaaaabccccdcccccccccccceeefccc
+aaaaaaaaaaaaaaabccgcechccccccccccieedcjc
+aaaaaaaaaaaaaaabccccecccccckclccciieeccc
+aaaaaaaaaaaaaaabcccccccccmcccccccceeeccn
+aaaaaaaaaaaaaaabcccccoccccccccccmccccccc
+aaaaaaaaaaaaaaabccccccccfffcpcecccccoccc
+aaaaaaaaaaaaaaabccccddecceiccccccccccccc
+aaaaaaaaaaaaaaabcccccccccccccccccccccccc
+aaaaaaaaaaaaaaabcccc##########cccccccccc
+aaaaaaaaaaaaaaabcccc#qrrsrrrt#cccccccccc
+aaaaaaaaaaaaaaabcccc#rrrurrrr#cccccccccc
+aaaaaaaaaaaaaaabcccc=rvrrrrwr=cccccccccc
+aaaaaaaaaaaaaaabcccc#rrrrxrrr#cccccccccc
+aaaaaaaaaaaaaaabcccc#rrrrrrry#cccccccccc
+aaaaaaaaaaaaaaabcccc#zrrrrrrr#ccccccAccc
+bbbbbbbbbbbbbbbbcccc#####+####cBBBBBcccc
+rrrrrrrrrrrrrrrrrrcccccccccccccBBCBBcccc
+rrrrrrrrrrDrrrrrrrcccccccccccccBBBBBcccc
+rrrrrrFrrrrrrGrHHHHHHHHHHHHHHHHHHHHHHHHH
+rrrrrrrrrIrrrrrHHHHHHHHHHHJJJHHHHHHHHHHH
+rrrKrrrrrrrrrrrHHHHHHHHHHHJJJHHHHHHHHHHE
+rrrrrrrrLrrrrrMHHHHHHHHHHHJJJHHHHHHHHHHH
+rrrrrrrNrrDrrrrHHHHHHHHHHHJJJHHHHHHHHHHH
+rrrrrrrrrrrrrrrrrrccccccccJJJcccOccccccc
+bbbbbbbbbbbbbbbbccccccccccJJJccccccccccc
+aaaaaaaaaaaaaaabccccccccccJJJccPcccccccc
+aaaaaaaaaaaaaaabccccccccccJJJccccccccccc
+aaaaaaaaaaaaaaabcQcccRcdecJJJceeeSecocee
+aaaaaaaaaaaaaaabccccccciecJJJcicccecccei
+aaaaaaaaaaaaaaabccccccceicJJJcecRceccccT
+aaaaaaaaaaaaaaabccccvcccccJJJcecccccUccc
+aaaaaaaaaaaaaaabcccccccgccJJJccccccccccc
+aaaaaaaaaaaaaaabccBccVccccJJJclcchcccccc
+aaaaaaaaaaaaaaabccWcccccccJJJccccccccmcc
+aaaaaaaaaaaaaaabccBcccccccJJJccccccccccc
+aaaaaaaaaaaaaaabccccccccccJJJchccccccccc
+aaaaaaaaaaaaaaabcccccccXccJJJccccccpcccc
+aaaaaaaaaaaaaaabccYcccccccJJJcVccccccccc
+aaaaaaaaaaaaaaabccccccccccJJJccccccccccc
+aaaaaaaaaaaaaaabccccccccccJJJccccRccccec
+aaaaaaaaaaaaaaabcccncclcccJJJcccccccRcee
+aaaaaaaaaaaaaaabccccccccccJEJcccccccccfc

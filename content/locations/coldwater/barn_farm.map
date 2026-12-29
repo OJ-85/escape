@@ -1,0 +1,72 @@
+// The Whitlock barn, with corn on three sides.
+@location location.coldwater.barn_farm
+@name coldwater.place.barn_farm
+@size 40 38
+@tags farm
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.coldwater.corn physics=veil
+c tile asset=tile.world.dirt
+d container kind=crate loot=loot.common.night_cache
+e room size=13x14 daylight=0.15
+f container kind=locker loot=loot.coldwater.farmhouse
+g spawn enemy=enemy.husk state=dormant
+h prop asset=sprite.coldwater.hay_bale physics=low
+i spawn enemy=enemy.sprinter state=dormant
+j tile asset=tile.world.dirt physics=low
+k prop asset=sprite.coldwater.tractor physics=low angle=90
+l spawn enemy=enemy.lurker state=dormant
+m light colour=#ffd9a0 radius_m=6 flicker=0.5
+n container kind=shelf loot=loot.common.hardware
+o container kind=crate loot=loot.common.garage
+p prop asset=sprite.world.tree_leafy angle=200
+q prop asset=sprite.world.leaves
+r spawn enemy=enemy.crawler state=dormant
+s prop asset=sprite.world.tree_leafy angle=110
+t prop asset=sprite.world.tree_leafy
+u spawn enemy=enemy.husk state=idle
+v prop asset=sprite.world.leaves angle=200
+w prop asset=sprite.world.leaves_small angle=110
+x tile asset=tile.world.grass physics=low
+y prop asset=sprite.world.fence_wood physics=low
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaabbbbbbbbbbbbbbaaaaaaaaaaaaa
+aabbbbccbbbaabbbbbbbbbbbbbbaaabbbccbbbba
+aabbbbccbbbaaaaaaaaaaaaaaaaaaabbbccbbbba
+aabbbbccbbbaaaaaaaaaaaaaaaaaaabbbdcbbbba
+aabbbbccbbbaa###############aabbbccbbbba
+aabbbbccbbbaa#ecccccccccccf#aabbbccbbbba
+aabbbbccbbbaa#cccccccccgchc#aabbbccbbbba
+aabbbbicbbbaa#chcccjjjccccc#aabbbccbbbba
+aabbbbccbbbaa#cccccjjjccchc#aabbbccbbbba
+aabbbbccbbbaa=chcccjkjccccc#aabbbgcbbbba
+aabbbbccbbbaa#cccccjjjccccc#aabbbccbbbba
+aabbbbccbbbaa#chcccjjjccccc+aabbbccbbbba
+aabbbbccbbbaa#ccccccccccccc#aabbbccbbbba
+aabbbbccbbbaa#ccccccccccccc#aabbbccbbbba
+aabbbbccbbbaa#cclcccmcccccc#aabbbccbbbba
+aabbbbccbbbaa#cccccccccgccc=aabbbccbbbba
+aabbbbccbbbaa#ccccccccccccc#aabbbccbbbba
+aabbbbccbbbaa#nccccccccccco#aabbbccbbbba
+aabbbbccbbbaa#ccccccccccccc#aabbbccbbbba
+aabbbbccbbbaa######++#######aabbbccbbbba
+aaaaaaaaaaaaaaaaaaacccaaaaaaaabbbccbbbba
+aapaaaaaaaqaaaaaaaacccaaaaaaaabbbcrbbbba
+aaaaaaaaaaaaaaaaaaacccaaaaaaaabbbccbbbba
+aaaaaaaaaaaaaaaaaaacccaaaaasaabbbccbbbba
+ccccccccccccccccccccccaaaaaaaabbbccbbbba
+Ecccccccccccccccccccccaaaaaaaabbbccbbbba
+ccccccccccccccccccccccaaaaataabbbccbbbba
+aaaaaaaaaaaaaaaaaaacccaaaaaaaabbbccbbbba
+aaaaaaaaaaaaaauaaaacccaaaaaaaabbbccbbbba
+aaaaaaaaaaahaaaaaaacccaaaauaaabbbccbbbba
+aaaaaaaahaaaaaaaaaacccavaaaaaabbbccbbbba
+aaaaaaaaaaaaaaaaaaacccaaaaaawaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaacccaaaaaaaaaaaaaaaaaa
+axxaqaxyxxxyxxxyxxxcccaapaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaacEcaaaaaaaaaaaaaaaaaa

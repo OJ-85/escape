@@ -1,0 +1,122 @@
+// The fire tower on Harker Ridge, with a cabin where somebody kept notes. The only high ground in the valley.
+@location location.coldwater.fire_tower
+@name coldwater.place.fire_tower
+@size 36 36
+@tags landmark tower
+
+@legend
+a tile asset=tile.world.forest
+b tile asset=tile.coldwater.fern physics=veil
+c prop asset=sprite.world.bush physics=veil
+d prop asset=sprite.world.bush physics=veil angle=200
+e prop asset=sprite.world.bush physics=veil angle=110
+f prop asset=sprite.world.tree_dead physics=low angle=200
+g prop asset=sprite.world.tree_pine physics=low
+h prop asset=sprite.world.tree_pine physics=low angle=200
+i prop asset=sprite.world.log physics=low angle=200
+j prop asset=sprite.world.log physics=low angle=110
+k prop asset=sprite.world.leaves_small
+l prop asset=sprite.world.tree_pine physics=low angle=110
+m prop asset=sprite.world.leaves_small angle=110
+n prop asset=sprite.world.leaves angle=200
+o prop asset=sprite.world.rock_flat angle=200
+p tile asset=tile.world.concrete
+q room size=8x6 daylight=0.35
+r prop asset=sprite.world.desk physics=low
+s tile asset=tile.world.floor_wood
+t marker id=coldwater.solvay.notes use=main.use.notes hold=3
+u container kind=shelf loot=loot.coldwater.fire_tower
+v prop asset=sprite.world.chair
+w light colour=#ffd9a0 radius_m=6
+x marker id=coldwater.fire_tower.foot
+y spawn enemy=enemy.husk state=dormant
+z container kind=locker loot=loot.common.bedroom
+A prop asset=sprite.world.bed physics=low
+B prop asset=sprite.world.rock physics=low
+C tile asset=tile.world.dirt
+D link to=roof kind=ladder
+F prop asset=sprite.world.leaves
+G tile asset=tile.world.forest physics=low
+H prop asset=sprite.world.tree_dead physics=low angle=110
+I prop asset=sprite.coldwater.log_pile physics=low
+J spawn enemy=enemy.husk state=idle
+K prop asset=sprite.world.leaves angle=110
+L spawn enemy=enemy.caller state=dormant
+M container kind=locker loot=loot.coldwater.lookout
+N marker id=coldwater.fire_tower.top
+
+@level street
+abbbaaaaaaaacdbbbbbaaaabcaaabbaaaaaa
+abbeaaaaaaaddbaaaebaafabbagaeaaaaaaa
+aaaaaaaaaaaaaeahaaaaaaadeaaaaaaaaaaa
+agaaaaaaaaahaaaaaaiaaaaaaaaaahaajaka
+aaaaaaaalaaaaaaaaaaaaaaaajaaaaaaaama
+aaaaaaaaaaaaaaabeaaaaalaaaaaaabebbda
+aaaaadaaaaaaaaaaaahaaaaanaaalaaaaaaa
+oaagabahaaaahaagaaaaaaaaaaaaaaaahaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+bcaaaaaa#ppppppp#aaa######=###aaaaaa
+bbaalaaapppppppppaaa#qrstsssu#aaagab
+aaaaaaaapppppppppaaa#svssssss#aaaaae
+ahaaaaaapppppppppaaa=sssswsss=aaaabb
+aaaaaaaappppxppppaaa#ssssssss#aalaaa
+aaaaaaaappyppppppaaa#ssssssss#aaaaaa
+ahaaaaaapppppppppaaa#zsssssAs#aaaaaa
+aaaaeaBapppppppppaaa####+#####aaagaa
+aaaaaaaa#ppppppp#aaaaaaCCaaaaaaaaaaa
+aaalabaaaaaaDaaaaaaaaCCCCaaaaaaaaFaa
+aaaaaaaaaaaaaaaaaaaaCCCCaaaaaaaaaaaa
+aaaabahaaaaaaaaaaCCCCCaaaGGGGGaaaaaa
+aaHaaaaaaaaaaaaaaCCCCaaaaGGIGGaaahaa
+aaaaaayaaaaaaaaaaCCCaaaaaGGGGGaaaaaa
+aaoaaaaaaaaaaaaaaCCCaaaaaaaaaaaaaaaF
+aaaakbbaaaaaaaJaaCCCaaiaaaFaaaaaaaaa
+aaaabdbaaaaaaaaaaCCCaaaaaaaaaaaalaaa
+aaaaaaaaaaaaaaaaaCCCaaaaKaaLaaaaaaaa
+CCCCCCCCCCCCCCCCCCCCaaaaaaaaaaaaaaad
+ECCCCCCCCCCCCCCCCCCCaalaahaahaaaajab
+aaaaaaaaaaaaaaaaaCCCaaaaaaaaaaaaaaab
+aBaaaaalaaaaaaaaaCCCaabaaaabbdaaaaab
+aaaaaaaaaaaaadbbaCCCabbbaaaaaaaaahab
+aaakaaaaabeaaaebaCCCacdebalaagaaaaaa
+aaaaaaagabbahadcaCCCabbcbaaaaaaaaaaa
+aaaahaaaabbaaaaaaCCCabcbccaaaaaahaaa
+aaaaaaabbbcbaaaaaCECaebbaaaaaaaaaaaa
+
+@level roof
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_________,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_......._,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_.M....._,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_.....N._,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_......._,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_......._,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_......._,,,,,,,,,,,,,,,,,,,
+,,,,,,,,_......._,,,,,,,,,,,,,,,,,,,
+,,,,,,,,____.____,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,D,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,105 @@
+// The settlement of the Choir: a grange hall, three cabins and a garden. Nothing infected is placed here.
+@location location.coldwater.choir_hall
+@name coldwater.place.choir_hall
+@size 42 42
+@tags landmark choir trader
+
+@legend
+a tile asset=tile.world.forest
+b prop asset=sprite.world.leaves angle=110
+c tile asset=tile.coldwater.fern physics=veil
+d prop asset=sprite.world.bush physics=veil
+e prop asset=sprite.world.bush physics=veil angle=200
+f prop asset=sprite.world.tree_dead physics=low angle=110
+g prop asset=sprite.world.tree_pine physics=low angle=110
+h prop asset=sprite.world.leaves_small angle=110
+i prop asset=sprite.world.bush physics=veil angle=110
+j prop asset=sprite.world.tree_dead physics=low angle=200
+k prop asset=sprite.world.tree_pine physics=low angle=200
+l prop asset=sprite.world.rock_flat angle=110
+m prop asset=sprite.world.rock physics=low angle=110
+n prop asset=sprite.world.tree_pine physics=low
+o prop asset=sprite.world.log physics=low angle=200
+p room size=18x15 daylight=0.4
+q container kind=shelf loot=loot.common.trash
+r tile asset=tile.world.floor_wood
+s tile asset=tile.world.floor_wood physics=low
+t prop asset=sprite.world.counter physics=low
+u prop asset=sprite.world.bookcase physics=low
+v room size=5x5 daylight=0.35
+w container kind=shelf loot=loot.common.kitchen
+x container kind=locker loot=loot.coldwater.choir
+y light colour=#ffd9a0 radius_m=6
+z prop asset=sprite.world.bed physics=low
+A marker id=coldwater.choir.aurel
+B spawn npc=npc.main.aurel
+C spawn npc=npc.coldwater.wick
+D prop asset=sprite.world.rug_blue angle=90
+F prop asset=sprite.world.mattress physics=low angle=90
+G prop asset=sprite.millrace.pew physics=low
+H marker id=coldwater.choir.hall
+I tile asset=tile.world.mud
+J spawn npc=npc.main.solvay
+K room size=6x5 daylight=0.35
+L tile asset=tile.world.floor_lino
+M prop asset=sprite.world.shelf physics=low
+N marker id=coldwater.choir.solvay
+O prop asset=sprite.world.table_kitchen physics=low
+P tile asset=tile.world.dirt
+Q container kind=fridge loot=loot.common.kitchen
+R prop asset=sprite.world.barrel_blue physics=low
+S prop asset=sprite.coldwater.effigy physics=low
+T marker id=coldwater.choir.fire
+U prop asset=sprite.world.leaves angle=200
+V light colour=#ffb366 radius_m=8
+W prop asset=sprite.world.log physics=low
+X marker id=coldwater.choir.yard
+Y prop asset=sprite.coldwater.campfire
+Z prop asset=sprite.world.bench physics=low angle=90
+0 tile asset=tile.world.forest physics=low
+1 prop asset=sprite.coldwater.log_pile physics=low
+2 prop asset=sprite.world.bench physics=low
+
+@level street
+aaaaaaaaaaaaabaaaaaaccdccaaaaeddceaaaaaaaa
+aafaaaagaaaaaaaaaaaaaccaaaehaaiaaaaaaaaacc
+aaaaaaaaaaaajaagaakaaaaajacaaaaagaaaaaaace
+aaaaaaaalaaaaaaaaaaaamaaaacanaaaaaaaanacce
+aaaaanaaaaaaaiccccaaaaaaaaaaaaaaaaaaaaaccd
+aaoaaaaafaaaaaaaaaaaaaaaaaaaaaaaaalaaacdca
+aaaaaaaaaaa####=##########=####aaaaaaaaaaa
+aaaaaaaaaaa#pqrrrrrrrrrrrrrrrr#aa#######aa
+aaa#######a#rrrrrrrstsrrrrrrur#aa#vwrrr#aa
+aaa#vrrrx#a#rrrryrrrrrrrrryrrr#aa#rrrzr#aa
+aaa#rzrrr#a#rrrrrrrrABrrrrrrrr+aa+rryrr#aa
+aaa=rrryr#a=rrrrrrrrrrrrCrrrrr#aa#rrrrr#aa
+aaa#rrrrr#a#rrrrrrrrrDrrrrrrrr#aa#rrrrF#aa
+aaa#rrrrr#a#rrsGsrrrrrrrrsGsrr#aa###=###aa
+aaa###+###a#rrrrrrrrrrrrrrrrrr#aaaaaaaaaaa
+aaaaaaaaaaa#rrrrrrrrrHrrrrrrrr#aaaaaaaaaaa
+aaaaaaaaaaa=rrsGsrrrrrrrrsGsrr=aaaaaaaaaaa
+aaaaaaaaaaa#rrrrrrrrryrrrrrrrr#aaaaaaaaaaa
+aaaIIIIIIIa#rrrrrrrrrrrrrrrrrr#a########aa
+aaaIIIIIIIa#rrsGsrrrrrrrrsGsJr#a#KLLLML#aa
+aaaIIIIIIIa#rrrrrrrrrrrrrrrrNr#a#LLLLLL#aa
+aaaaaaaaaaa#rrrrrrrrrrrrrrrrrr#a=LOLLLL#aa
+aaaIIIIIIIa###=#####++#####=###a#LLLyLL#aa
+aaaIIIIIIIaaaaaaaaPPPPaaaaaaaaaa#LLLLLQ#aa
+aaaIIIIIIIaaaaaaaaPPPPaaaaaaaaaa###+####aa
+aaaaaaaaaaaaaaaaaaPPPPaaaaaaaaaaaaaaaaaaaa
+aaaaaaRaaaaaaaaaaaPPPPaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaPPPPaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaSaPPPPaaaSaaaaaaaaaaaSaaaa
+aaaaaaaaaaaaaaaaaaPPPPaaaaaaaaaaaaaaaaaaaa
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPTPPPPPPPPPPPP
+EPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPE
+PPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP
+aaaaaaUaaaaaaaaaaaPPPPaaaVaaaaaaaaaaaaaaaa
+aWaagaaaaaaaaXaaaaPPPPaaaYaaZaaaaaacanaUaa
+aaaaaa00000aaaaaaaPPPPaaaaaaaaaaaaacaaaaaa
+aaaaaa00100ccaaaaaPPPPaaaaaaaaaanaaaacaaaa
+aaaaaa00000aaaaaaaPPPPaaa2aaaaaaaaamaaaaaa
+aanaaaaaaaaagaaaSaPPPPaaaaaaaaaaaaaaaaaana
+aaaaaaaaakaaaaaaaaPPPPaaaaaaaaanaaaaiccaaa
+aaaaaaaaaaaaaabaaaPPPPaaaaaaaaaaaaadeidcaa
+aaaaaaaaaaaaaaaaaaPPEPaaaaaaaaaaaaaaeecaaa

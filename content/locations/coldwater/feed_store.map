@@ -1,0 +1,71 @@
+// Coldwater Feed and Seed: tall racks, narrow aisles and a loading dock.
+@location location.coldwater.feed_store
+@name coldwater.place.feed_store
+@size 34 32
+@tags shop farm
+
+@legend
+a tile asset=tile.world.dirt
+b tile asset=tile.world.dirt physics=low
+c prop asset=sprite.world.fence_wood physics=low
+d prop asset=sprite.world.tree_leafy physics=low angle=200
+e prop asset=sprite.world.tree_leafy physics=low
+f prop asset=sprite.world.tree_leafy physics=low angle=110
+g room size=18x12 daylight=0.2
+h tile asset=tile.world.concrete
+i container kind=shelf loot=loot.common.hardware
+j prop asset=sprite.world.pallet_boxes physics=low
+k spawn enemy=enemy.husk state=dormant
+l light colour=#cfe0ff radius_m=6 flicker=0.4
+m spawn enemy=enemy.crawler state=dormant
+n container kind=crate loot=loot.common.workshop
+o tile asset=tile.world.concrete physics=low
+p prop asset=sprite.world.counter physics=low
+q door lock=simple
+r light colour=#ffd9a0 radius_m=4
+s container kind=locker loot=loot.coldwater.store
+t container kind=crate loot=loot.common.garage
+u tile asset=tile.world.gravel
+v prop asset=sprite.world.leaves
+w prop asset=sprite.world.puddle
+x prop asset=sprite.world.puddle angle=110
+y prop asset=sprite.coldwater.hay_bale physics=low
+z prop asset=sprite.world.pickup physics=low
+A prop asset=sprite.world.pallet
+B prop asset=sprite.world.leaves angle=110
+C spawn enemy=enemy.husk state=idle
+D prop asset=sprite.world.papers
+
+@level street
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbcaaacbbbcbbbcbbbcbadabbbaaabcba
+aaaaaeaaaaaaaaaaaaaaaaaaaaaadaaaaa
+aaaaaaaaeaaaaaaaaaaaaaaaaaaaaaafaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaa####################aaaaaaa
+aaaaaaa#ghhhhhhhhhhhhhhhih#aaaaaaa
+aaaaaaa#hhhhhhhhhhhhhhhhhh#aaaaaaa
+aaaaaaa#hhjhhjhhhhjhhhhhhh#aaaaaaa
+aaaaaaa#hhhhhhhhhhhhhhhkhh+aaaaaaa
+aaaaaaa#hhjkhjhhlhjhhhhhhh#aaaaaaa
+aaaaaaa#hhhhhhhhhhhhhhhhhh#aaaaaaa
+aaaaaaa#hhjhhjhmhhjhh######aaaaaaa
+aaaaaaa#hhhhhhhhhhhhh#hnhh#aaaaaaa
+aaaaaaa#hhhhhhhhhhhhh#hhhh#aaaaaaa
+aaaaaaa#hhhopohhhhhhhqhhrh#aaaaaaa
+aaaaaaa#ihhhhhhhhhhhh#hhhs#aaataaa
+aaaaaaa#hhhhhhhhhhhhh#hhhh#aaaaaaa
+aaaaaaa###=#####+#####=####aaaaaaa
+aaaaaaaaaaaaaauuuuuaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaauuuuuaaavaaaaaaaaaaa
+aaaaaaaaaaaaaauuuuuaaaaawaaxaaaaaa
+aaaaaaayaayaaauuuuuaaaaaaaabbbbbaa
+aaaaaaaaaaaavauuuuuaaaaaaaabbzbbaa
+aaaaaaaaaaaaaauuuuuaaaaaaaabbbbbaa
+uuuuuuuuuuuuuuuuuuuaaaaaaaaaaaaaaa
+EuuuuuuuuuuuuuuuuuuaAaaaaaaaaaaaBa
+uuuuuuuuuuuuuuuuuuuaaaaaCvaaaaaaDa
+aaaaaaaaCaaaaauuuuuaaaaaavaaaxaaaa
+aaaaaaaaaaaaaauuuuuaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaauuEuuaaaaaaaaaaaaaaa
