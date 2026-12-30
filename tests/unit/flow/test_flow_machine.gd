@@ -49,6 +49,17 @@ func test_drivers_that_draw_with_the_processor_are_known() -> void:
 	assert_false(FlowMachine.draws_in_software(""))
 
 
+func test_the_notice_waits_for_the_first_run_and_comes_once() -> void:
+	watch_signals(Events.ui)
+	if not Events.app.flow_changed.is_connected(FlowMachine.warn_in_play):
+		Events.app.flow_changed.connect(FlowMachine.warn_in_play)
+	FlowMachine.warn_in_play(&"boot", &"menu")
+	assert_signal_not_emitted(Events.ui, "toast_requested")
+	FlowMachine.warn_in_play(&"loading", &"playing")
+	assert_signal_emit_count(Events.ui, "toast_requested", 1)
+	assert_false(Events.app.flow_changed.is_connected(FlowMachine.warn_in_play))
+
+
 func test_the_smallest_letters_are_legible_on_a_steam_deck() -> void:
 	var shrunk: float = minf(DECK.x / 1920.0, DECK.y / FlowSettings.LINES)
 	var scale: float = FlowMachine.HANDHELD[FlowMachine.SCALE] as float * shrunk * CAPITAL

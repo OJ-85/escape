@@ -35,7 +35,7 @@ static func begin() -> void:
 		UiService.current().use_gamepad(0)
 	if draws_in_software(_graphics()):
 		prefer(SOFTWARE)
-		_warn.call_deferred()
+		Events.app.flow_changed.connect(warn_in_play)
 
 
 static func prefer(values: Dictionary[StringName, Variant]) -> void:
@@ -53,9 +53,11 @@ static func _graphics() -> String:
 	return RenderingServer.get_video_adapter_name()
 
 
-static func _warn() -> void:
-	# The menu that shows it is not open yet.
-	await (Engine.get_main_loop() as SceneTree).create_timer(1.5).timeout
+## Notices belong to the display of the game, which the menu hides, so it waits for the first run.
+static func warn_in_play(_from: StringName, to: StringName) -> void:
+	if to != GameFlow.STATE_NAMES[GameFlow.State.PLAYING]:
+		return
+	Events.app.flow_changed.disconnect(warn_in_play)
 	var is_web: bool = OS.has_feature("web")
 	Events.ui.toast_requested.emit(
 		&"flow.graphics.software_web" if is_web else &"flow.graphics.software", {}
