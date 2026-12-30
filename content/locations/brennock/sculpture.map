@@ -1,0 +1,25 @@
+// Untitled, steel. City art, bent like a wave. Somebody has moved in behind it.
+@location location.brennock.sculpture
+@name brennock.place.sculpture
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+c tile asset=tile.world.concrete
+1 container kind=crate loot=loot.common.night_cache
+B prop asset=sprite.world.bench_metal physics=low
+M prop asset=sprite.world.mattress angle=15
+
+@level street
+gggggEggggg
+gcccccccccg
+gccc####ccg
+gcc##cccccg
+gcc#1ccc#cg
+gcc#ccM##cg
+gcccc###ccg
+gcccccccccg
+gIBIgggIBIg
+gggggEggggg

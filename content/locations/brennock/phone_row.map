@@ -1,0 +1,27 @@
+// Please hold. Three phone booths. One receiver is off the hook.
+@location location.brennock.phone_row
+@name brennock.place.phone_row
+@size 11 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.phone_booth physics=low
+r prop asset=sprite.world.papers angle=30
+b prop asset=sprite.world.trash_bag angle=50
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.common.trash
+2 container kind=crate loot=loot.common.office
+B prop asset=sprite.world.bench_metal physics=low
+
+@level street
+gggggEggggg
+ggggggggrgg
+ggTggTggTgg
+ggggggggggg
+gggrgggzggg
+gg1ggggg2gg
+ggggggggggg
+gggIBIggbgg
+gggggEggggg

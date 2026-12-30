@@ -1,0 +1,28 @@
+// Have you seen. Hundreds of faces on a fence, all of them smiling.
+@location location.brennock.memorial_wall
+@name brennock.place.memorial_wall
+@size 14 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+z spawn enemy=enemy.husk state=dormant
+C prop asset=sprite.world.leaves_small
+F prop asset=sprite.world.fence_chain physics=low
+1 container kind=crate loot=loot.common.bedroom
+L light colour=#ffb366 radius_m=4 flicker=0.7
+
+@level street
+gggggggEgggggg
+gggggggggggggg
+gIIFIIIFIIIFIg
+grgrrgrgrrgrgg
+ggrgCrgrCgrggg
+gCggLggggLgCgg
+gggggggggggggg
+gggggggrgggggg
+gg1gggggggggzg
+gggggggggggggg
+ggggggEggggggg

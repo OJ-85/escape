@@ -1,0 +1,27 @@
+// Lock it or lose it. Every lock in the bicycle cage was picked. Every bicycle is still there.
+@location location.brennock.bike_cage
+@name brennock.place.bike_cage
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+a tile asset=tile.world.asphalt
+F prop asset=sprite.world.fence_chain physics=low
+1 container kind=crate loot=loot.common.garage
+2 container kind=shelf loot=loot.common.hardware
+J prop asset=sprite.world.tyre angle=40
+
+@level street
+gggggggEggggg
+gIFIIFIIFIIgg
+gaaaaaaaaaIgg
+gaJaJaJaJaIgg
+gaaaaaaaaaIgg
+gaaaaaaaaaggg
+gaJaJaJaJaggg
+gaaaaaaaa2Igg
+gIFIIFIIFIIgg
+ggg1ggggggggg
+gggggEggggggg

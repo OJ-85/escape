@@ -1,0 +1,28 @@
+// Take a number. Forty numbered tickets on the ground, in order, up to the shutter.
+@location location.brennock.bank_queue
+@name brennock.place.bank_queue
+@size 14 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.ticket_machine physics=low
+r prop asset=sprite.world.papers angle=30
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.common.office
+2 container kind=crate loot=loot.common.trash
+N prop asset=sprite.world.barrier physics=low
+
+@level street
+gggggggEgggggg
+gINIINIINIgggg
+grgrgrgrgrgrgg
+gggggggggggggg
+ggggINIINIINIg
+grgrgrgrgrgrgg
+ggTggggggggggg
+gINIINIINIgggg
+grgrgrgrzrg1gg
+ggggggggggg2gg
+ggggggEggggggg

@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from wake.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("00000000000.....", "00000000000.....", "00000000000.....", "00000000000.....", "00000000000.....", "00000000000.....", "00000000000.....", "00000000000.....", "00000000000.....", "00000000000.....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+walk_points = PackedVector2Array(0, 0, 0, 212, 0, 268, 0, 320, 52, 212, 52, 268, 108, 212, 108, 268, 276, 212, 276, 268, 332, 212, 332, 268, 352, 0, 352, 212, 352, 268, 352, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 12, 13, 10, 8, 6, 4, 1), PackedInt32Array(1, 4, 5, 2), PackedInt32Array(6, 8, 9, 7), PackedInt32Array(10, 13, 14, 11), PackedInt32Array(2, 5, 7, 9, 11, 14, 15, 3)])
+prop_cells = Array[Vector2i]([Vector2i(3, 2), Vector2i(5, 2), Vector2i(7, 2), Vector2i(2, 4), Vector2i(3, 4), Vector2i(5, 4), Vector2i(3, 6), Vector2i(5, 6), Vector2i(7, 6)])
+prop_assets = PackedStringArray("sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.leaves_small", "sprite.world.leaves", "sprite.world.door_wood", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair")
+prop_angles = PackedFloat32Array(0, 0, 0, 20, 75, 0, 180, 180, 180)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(6, 0), "props": {}}, {"type": &"light", "cell": Vector2i(7, 4), "props": {"colour": "#ffb366", "flicker": 0.7, "radius_m": 4.0}}, {"type": &"container", "cell": Vector2i(2, 7), "props": {"kind": "crate", "loot": "loot.common.kitchen"}}, {"type": &"container", "cell": Vector2i(9, 7), "props": {"kind": "crate", "loot": "loot.common.bedroom"}}, {"type": &"exit", "cell": Vector2i(4, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="Wake" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.brennock.wake"
+name_key = &"brennock.place.wake"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(11, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

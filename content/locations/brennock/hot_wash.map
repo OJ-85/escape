@@ -1,0 +1,30 @@
+// The car wash. Brushes, foam and one car with its wipers frozen halfway.
+@location location.brennock.hot_wash
+@name brennock.place.hot_wash
+@size 13 13
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+c tile asset=tile.world.concrete
+A prop asset=sprite.world.car_sedan physics=low angle=90
+1 container kind=shelf loot=loot.common.garage
+2 container kind=crate loot=loot.common.car
+D prop asset=sprite.world.barrel_blue physics=low
+O prop asset=sprite.world.puddle
+
+@level street
+gggggggEggggg
+ggOgggggggggg
+gg###ccc###gg
+gg#ccIIIcc#gg
+gg#OcIIIcO#gg
+gg#ccIAIcc=gg
+gg#1cIIIcc#gg
+gg#ccIIIcD#gg
+gg#OccccOc#gg
+gg#cc2cccc#gg
+gg###ccc###gg
+ggggOgggggOgg
+gggggggEggggg

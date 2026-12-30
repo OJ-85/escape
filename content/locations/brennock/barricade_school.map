@@ -1,0 +1,30 @@
+// Nobody under twelve goes out. Desks across a doorway, and a rota in crayon.
+@location location.brennock.barricade_school
+@name brennock.place.barricade_school
+@size 13 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+r prop asset=sprite.world.papers angle=30
+D prop asset=sprite.world.school_desk physics=low
+K prop asset=sprite.world.chalkboard physics=low
+1 container kind=crate loot=loot.common.kitchen
+2 container kind=crate loot=loot.common.bedroom
+M prop asset=sprite.world.mattress angle=5
+R room size=8x5 daylight=0.3
+
+@level street
+gggggggEggggg
+gggDDgDDgDggg
+gg##########g
+gg#RwwKwwww#g
+gg=wMwwwMww=g
+gg#wwwwwwww#g
+gg#1MwwMwr2#g
+gg#wwwwwwww#g
+gg####+#####g
+ggDgDgggDgDgg
+ggggggggggggg
+ggggggEgggggg

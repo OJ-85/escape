@@ -1,0 +1,139 @@
+[
+  {
+    "id": "loot.brennock.kiosk",
+    "rolls": [
+      {"item": "item.vendor_apron"},
+      {"item": "item.energy_drink", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.battery", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.brennock.taxi",
+    "rolls": [
+      {"item": "item.dispatch_cap"},
+      {"item": "item.fuel", "chance": 0.35},
+      {"item": "item.tape", "chance": 0.6, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.brennock.cleaner",
+    "rolls": [
+      {"item": "item.window_harness"},
+      {"item": "item.chemicals", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.cloth", "chance": 0.7, "min": 1, "max": 3}
+    ]
+  },
+  {
+    "id": "loot.brennock.checkpoint",
+    "rolls": [
+      {"item": "item.line_mask"},
+      {"item": "item.respirator_filter", "chance": 0.5},
+      {"item": "item.pistol_rounds", "chance": 0.6, "min": 3, "max": 7}
+    ]
+  },
+  {
+    "id": "loot.brennock.books",
+    "rolls": [
+      {"item": "item.reading_glass"},
+      {"item": "item.lockpick", "chance": 0.6, "min": 1, "max": 2},
+      {"item": "item.cloth", "chance": 0.4}
+    ]
+  },
+  {
+    "id": "loot.brennock.tour_bus",
+    "rolls": [
+      {"item": "item.tour_goggles"},
+      {"item": "item.water_bottle", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.canned_food", "chance": 0.5}
+    ]
+  },
+  {
+    "id": "loot.brennock.market",
+    "rolls": [
+      {"item": "item.honey_jar", "min": 1, "max": 2},
+      {"item": "item.canned_food", "chance": 0.6},
+      {"item": "item.kitchen_knife", "chance": 0.3, "condition": [0.4, 0.8]}
+    ]
+  },
+  {
+    "id": "loot.brennock.mats",
+    "rolls": [
+      {"item": "item.gym_wraps"},
+      {"item": "item.splint", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.bandage", "chance": 0.6, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.brennock.street_clinic",
+    "rolls": [
+      {"item": "item.ward_ampoule"},
+      {"item": "item.bandage", "min": 1, "max": 2},
+      {"item": "item.painkillers", "chance": 0.6},
+      {"item": "item.first_aid_kit", "chance": 0.3}
+    ]
+  },
+  {
+    "id": "loot.brennock.pigeons",
+    "rolls": [
+      {"item": "item.feather_coat"},
+      {"item": "item.wood", "chance": 0.7, "min": 1, "max": 3},
+      {"item": "item.cloth", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.brennock.skate",
+    "rolls": [
+      {"item": "item.skate_pads"},
+      {"item": "item.energy_drink", "chance": 0.6},
+      {"item": "item.battery", "chance": 0.5}
+    ]
+  },
+  {
+    "id": "loot.brennock.money_van",
+    "rolls": [
+      {"item": "item.cutter_lamp"},
+      {"item": "item.electronics", "chance": 0.6, "min": 1, "max": 2},
+      {"item": "item.chemicals", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.brennock.runner",
+    "rolls": [
+      {"item": "item.runner_vest"},
+      {"item": "item.grapple_line", "chance": 0.15, "tier": "rare"},
+      {"item": "item.flares", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.brennock.news_van",
+    "rolls": [
+      {"item": "item.anchor_blazer"},
+      {"item": "item.electronics", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.battery", "chance": 0.7, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.brennock.collapse",
+    "rolls": [
+      {"item": "item.dust_hood"},
+      {"item": "item.scrap", "chance": 0.9, "min": 2, "max": 5},
+      {"item": "item.water_bottle", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.brennock.riot",
+    "rolls": [
+      {"item": "item.court_shield"},
+      {"item": "item.petrol_bomb", "chance": 0.5, "min": 1, "max": 2},
+      {"item": "item.nail_bat", "chance": 0.3, "condition": [0.4, 0.8]}
+    ]
+  },
+  {
+    "id": "loot.brennock.bloom_lab",
+    "rolls": [
+      {"item": "item.sample_nine"},
+      {"item": "item.chemicals", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.suppressant", "chance": 0.35, "tier": "rare"}
+    ]
+  }
+]

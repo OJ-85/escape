@@ -1,0 +1,30 @@
+// No fares. Four cabs in a line, meters running until the batteries died.
+@location location.brennock.taxi_rank
+@name brennock.place.taxi_rank
+@size 16 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+s prop asset=sprite.world.suitcase angle=15
+z spawn enemy=enemy.husk state=dormant
+A prop asset=sprite.world.car_sedan_cream physics=low
+1 container kind=locker loot=loot.brennock.taxi
+2 container kind=crate loot=loot.common.car
+B prop asset=sprite.world.bench_metal physics=low
+
+@level street
+gggggggEgggggggg
+ggggggggggrggggg
+gIIIIIgggIIIIIgg
+gIIAIIgggIIAIIgg
+gIIIIIgggIIIIIgg
+ggggggs1gggggggg
+gIIIIIgggIIIIIgg
+gIIAIIg2gIIAIIgg
+gIIIIIgggIIIIIgg
+gggggggggggggzgg
+ggBgggggrggggggg
+ggggggggEggggggg

@@ -1,0 +1,31 @@
+// Papers, please. An Authority checkpoint, left standing. The forms go on for boxes.
+@location location.brennock.checkpoint
+@name brennock.place.checkpoint
+@size 14 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+q prop asset=sprite.world.body_bag angle=80
+S prop asset=sprite.world.sandbags physics=low
+N prop asset=sprite.world.barrier physics=low
+D prop asset=sprite.world.desk physics=low
+1 container kind=locker loot=loot.brennock.checkpoint
+2 container kind=crate loot=loot.common.police
+F prop asset=sprite.world.floodlight physics=low
+
+@level street
+ggggggEggggggg
+gISIgggggISIgg
+gggggggggggFgg
+gINIINIggINIgg
+ggrggggggggggg
+gg1ggDrggggggg
+gg2ggggggqgggg
+gggrgggggqgggg
+gINIINIggINIgg
+gggggggggggggg
+ggFgggggrggggg
+gggggggEgggggg
