@@ -193,3 +193,32 @@ func test_grass_in_a_scene_takes_on_the_ground_around_it() -> void:
 				green += 1 if fill.paint_names[fill.paint[cell]].ends_with(".grass") else 0
 	assert_gt(seen, 100)
 	assert_eq(green, 0, "no green patches where nothing grows")
+
+
+func test_the_rim_of_a_place_never_turns_water_into_land_or_land_into_water() -> void:
+	for region: String in ["millrace", "brennock", "stacks"]:
+		var def: RegionDef = RegionDef.find(StringName("region." + region))
+		var water: String = def.drawn["water"]["tile"]
+		for run_seed: int in 3:
+			var plan: RegionPlan = RegionGenerator.generate(def, run_seed)
+			var fill: RegionFill = RegionFill.new(plan, run_seed)
+			var wrong: int = 0
+			for place: RegionPlace in plan.places:
+				if place.kind != RegionPlace.SCENE:
+					wrong += _count_wrong_water(fill, place, region, water)
+			assert_eq(wrong, 0, "%s with seed %d" % [region, run_seed])
+
+
+func _count_wrong_water(fill: RegionFill, place: RegionPlace, region: String, water: String) -> int:
+	var info: RegionPlaceInfo = place.info()
+	var wrong: int = 0
+	for y: int in info.size.y:
+		for x: int in info.size.x:
+			var code: int = info.ground[y * info.size.x + x]
+			if code == RegionPlaceInfo.NO_GROUND:
+				continue
+			var own: String = String(MapTiles.of(region).asset_id(info.ground_names[code]))
+			var cell: Vector2i = place.cell + Vector2i(x, y)
+			var shown: String = fill.paint_names[fill.paint[cell.y * fill.size.x + cell.x]]
+			wrong += 1 if (own == water) != (shown == water) else 0
+	return wrong

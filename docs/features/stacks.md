@@ -21,7 +21,7 @@ The files are `content/locations/stacks/<place>.map`. The rules for where they s
 - **Hazards in scenes:** `live_yard` (current), `small_gantry` (crane) and `gas_cellar` (gas) bring the dangers of the region between the places too, each with its switch or valve.
 - **Conditions:** in every run one quarter has had a chemical `spill`, a storm `surge` from the river or a `blaze`, with its own ground, wreckage and two scenes that stand only there.
 - **Shared between two runs:** about 64 % of the places, scenes included. `test_stacks_runs.gd` allows 65 %.
-- **Packs:** 12 stand on the roads, none of them on purpose on the shortest way, because one there killed a runner by day. Over 20 seeds a sprint to the lock gate costs 22 health by day with nobody dead, and 86 at night with 13 of 20 dead. How to tune them is in [worldgen.md](worldgen.md).
+- **Packs:** 12 stand on the roads, none of them on purpose on the shortest way, because one there killed a runner by day. Over 20 seeds a sprint to the lock gate costs 22 health by day with nobody dead, and 89 at night with 16 of 20 dead. How to tune them is in [worldgen.md](worldgen.md).
 
 No quest, job or person may count on a place that is not always there.
 
