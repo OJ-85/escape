@@ -5,7 +5,7 @@ extends VBoxContainer
 
 const NOTHING: int = -1
 
-var _about: Label = UiKit.plain_label("")
+var _about: Label = null
 var _escapes: Array[ReplayRun] = []
 
 
@@ -29,6 +29,7 @@ func _ready() -> void:
 	var choice: UiChoice = UiChoice.create(values, names, NOTHING)
 	choice.chosen.connect(_on_chosen)
 	add_child(UiRow.create(&"replay.plus.title", [choice] as Array[Control]))
+	_about = UiKit.plain_label("")
 	_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(_about)
 	_show_about()

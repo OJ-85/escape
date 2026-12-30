@@ -19,7 +19,6 @@ var _about: Label = UiKit.plain_label("")
 static func create(text: String) -> ReplaySeedScreen:
 	var screen: ReplaySeedScreen = ReplaySeedScreen.new()
 	screen.words.text = text
-	screen.words.caret_column = text.length()
 	return screen
 
 
@@ -87,6 +86,7 @@ func _body() -> Control:
 	actions.add_child(UiKit.button("replay.seed.clear", _clear))
 	rows.add_child(actions)
 	_refresh()
+	words.ready.connect(func() -> void: words.caret_column = words.text.length())
 	return scroll_list(rows)
 
 
