@@ -1,0 +1,30 @@
+// Bus nineteen. It was turned back at the gate twice. The third time, nobody got off.
+@location location.buffer.bus_nineteen
+@name buffer.place.bus_nineteen
+@size 16 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b container kind=crate loot=loot.common.trash
+c tile asset=tile.world.grass physics=low
+d spawn enemy=enemy.husk state=idle
+e prop asset=sprite.world.school_bus physics=low
+f prop asset=sprite.world.skid angle=8
+g prop asset=sprite.world.suitcase angle=20
+h spawn enemy=enemy.husk state=dormant
+i prop asset=sprite.world.suitcase angle=140
+j container kind=crate loot=loot.buffer.scene_bus
+k prop asset=sprite.world.suitcase angle=80
+
+@level street
+aaaaaaaEaaaaaaaa
+aaaaaaaaaaaaaaaa
+aabaaaaaaaaaaaaa
+aaacccccccccadaa
+aaacccceccccaaaa
+aafcccccccccaaaa
+aaaaaaaaaaaaaaaa
+aaagaaaaahaaijaa
+aaaaakaaaaaaaaaa
+aaaaaaaaaEaaaaaa

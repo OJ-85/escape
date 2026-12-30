@@ -12,11 +12,14 @@ const ALWAYS: Array[String] = [
 	"pump_station",
 	"last_house",
 	"post_kestrel",
-	"post_osprey",
 	"field_hospital",
 	"river_boom",
 	"culvert_camp",
 	"burnt_post",
+	"trench_line",
+	"quarantine_pens",
+	"motor_pool",
+	"drone_shed",
 ]
 ## Marks that other parts of the game look for.
 const STORY_MARKS: Dictionary[String, Array] = {

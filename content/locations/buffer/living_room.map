@@ -1,0 +1,30 @@
+// Without the house. The bomb took the walls and left the evening.
+@location location.buffer.living_room
+@name buffer.place.living_room
+@size 13 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.rubble angle=40
+c prop asset=sprite.world.television physics=low
+d prop asset=sprite.world.lamp_post physics=low
+e prop asset=sprite.world.papers angle=20
+f prop asset=sprite.world.armchair physics=low angle=90
+g prop asset=sprite.world.rug
+h container kind=crate loot=loot.common.kitchen
+i tile asset=tile.world.grass physics=low
+j prop asset=sprite.world.sofa physics=low
+k prop asset=sprite.world.rubble angle=80
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+abaaaacaaaaaa
+aaaaaaaaaadaa
+aaaaaaaaeaaaa
+aaafaagaaaaaa
+aaaaaaaaaahaa
+aaaaaijiaaaaa
+aaaaaaaaaaaka
+aaaaaaaEaaaaa

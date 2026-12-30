@@ -1,0 +1,25 @@
+// The count at morning. A fence post hung with tags. The wind reads them out.
+@location location.buffer.dog_tags
+@name buffer.place.dog_tags
+@size 11 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.rock_flat
+c prop asset=sprite.millrace.gravestone physics=low
+d prop asset=sprite.world.lamp_post physics=low
+e container kind=crate loot=loot.buffer.scene_tags
+f tile asset=tile.world.grass physics=low
+g prop asset=sprite.world.bench physics=low
+
+@level street
+aaaaEaaaaaa
+aaaaaaaaaaa
+abaaaaaaaaa
+aaacaaacaaa
+aaaaadaaaaa
+aaaaaaaaaea
+aaacfgfcaaa
+aaaaaaaaaaa
+aaaaaaEaaaa

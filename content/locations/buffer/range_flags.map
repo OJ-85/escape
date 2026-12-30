@@ -1,0 +1,27 @@
+// The firing line. Paper targets at fifty yards. Someone drew faces on them.
+@location location.buffer.range_flags
+@name buffer.place.range_flags
+@size 15 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.sandbags physics=low angle=90
+d container kind=crate loot=loot.buffer.ammunition
+e prop asset=sprite.world.papers angle=10
+f prop asset=sprite.world.chalkboard physics=low angle=90
+g prop asset=sprite.world.table physics=low
+h prop asset=sprite.world.papers angle=170
+i prop asset=sprite.world.papers angle=90
+
+@level street
+aaaaaaEaaaaaaaa
+aabaaaaaaaaabaa
+aacadaaaaaeafaa
+aabaaaaaaaaabaa
+aaaagaaaaaahaaa
+aabaaaaaaaaabaa
+aacaaaaaaaiafaa
+aabaaaaaaaaabaa
+aaaaaaaaEaaaaaa

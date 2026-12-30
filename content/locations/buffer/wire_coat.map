@@ -1,0 +1,27 @@
+// The coat on the wire. Somebody laid a good coat over the wire and got across. Somebody was kind enough to leave it.
+@location location.buffer.wire_coat
+@name buffer.place.wire_coat
+@size 13 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.suitcase angle=30
+c prop asset=sprite.world.papers angle=70
+d mine chance=0.9
+e tile asset=tile.world.grass physics=low
+f prop asset=sprite.buffer.razor_wire physics=low
+g prop asset=sprite.world.door_wood angle=90
+h container kind=crate loot=loot.buffer.scene_coat
+i prop asset=sprite.buffer.mine_sign physics=low
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aaaabaaacaada
+aaaaaaaaaaaaa
+aeefeageefeaa
+aaaaaaaaaaaaa
+aaaaaahaaaaia
+aadaaaaaaaaaa
+aaaaaaaEaaaaa

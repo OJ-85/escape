@@ -1,0 +1,29 @@
+// The driver walked. The truck went off the road at walking pace. The seat is still pushed back.
+@location location.buffer.ditched_truck
+@name buffer.place.ditched_truck
+@size 14 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.papers angle=60
+c prop asset=sprite.world.tyre
+d prop asset=sprite.world.skid angle=30
+e tile asset=tile.world.grass physics=low
+f prop asset=sprite.buffer.army_truck physics=low angle=12
+g prop asset=sprite.world.skid angle=20
+h prop asset=sprite.world.oil_stain
+i container kind=crate loot=loot.buffer.scene_truck
+j prop asset=sprite.buffer.stump physics=low
+
+@level street
+aaaaaaEaaaaaaa
+aaaaaaaaabaaaa
+aacaaaaaaaadaa
+aaaeeeeeeeaaaa
+aaaeeefeeeaaaa
+aaaeeeeeeeaaaa
+aaaaaaaaaaaaaa
+aagaahaaaaiaaa
+aaaaaaaaaaaaja
+aaaaaaaaEaaaaa

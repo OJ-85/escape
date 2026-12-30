@@ -1,0 +1,24 @@
+// Row of beans. Someone watered this through a bombardment.
+@location location.buffer.last_garden
+@name buffer.place.last_garden
+@size 12 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.dirt
+c prop asset=sprite.world.bush physics=low
+d prop asset=sprite.world.barrel_blue physics=low
+e prop asset=sprite.world.chair angle=220
+f container kind=crate loot=loot.common.garage
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aabbbbbbbaaa
+aabcbcbcbada
+aabbbbbbbaaa
+aabcbcbcbaea
+aaaaaaaaaaaa
+aaaaaaaaafaa
+aaaaaaaEaaaa

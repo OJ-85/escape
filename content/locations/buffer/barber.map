@@ -1,0 +1,26 @@
+// Ten to a haircut. An armchair, a mirror wired to a post, and hair of every color in the mud.
+@location location.buffer.barber
+@name buffer.place.barber
+@size 11 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.table physics=low
+c prop asset=sprite.world.lamp_post physics=low
+d prop asset=sprite.world.armchair physics=low
+e container kind=crate loot=loot.buffer.scene_barber
+f tile asset=tile.world.mud
+g prop asset=sprite.world.papers angle=30
+h prop asset=sprite.buffer.stump physics=low
+
+@level street
+aaaaEaaaaaa
+aaaaaaaaaaa
+aaaaaaaaaaa
+aaabaaacaaa
+aaaaadaaaaa
+aaaaaaaaaaa
+aaaeffgaaaa
+aaaaaaaaaha
+aaaaaaEaaaa

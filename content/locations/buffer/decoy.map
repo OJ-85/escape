@@ -1,0 +1,27 @@
+// The wooden tank. Planks, a drainpipe and green paint. It has been hit nine times.
+@location location.buffer.decoy
+@name buffer.place.decoy
+@size 13 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.crater
+c prop asset=sprite.world.tyre
+d room size=4x2 daylight=0.35
+e tile asset=tile.world.floor_wood
+f tile asset=tile.world.grass physics=low
+g prop asset=sprite.world.log physics=low
+h container kind=crate loot=loot.common.workshop
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aabaaaaaacaaa
+aaa######aaaa
+aaa#deee+afgf
+aaa=ehee#aaaa
+aaa######aaaa
+aaaaaaaaaaaba
+aaaabaaaaacaa
+aaaaaaaEaaaaa

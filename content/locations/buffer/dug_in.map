@@ -1,0 +1,29 @@
+// Room for one. One man dug this alone. The shovel is worn to the handle.
+@location location.buffer.dug_in
+@name buffer.place.dug_in
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.sandbags physics=low
+d tile asset=tile.world.mud
+e container kind=crate loot=loot.buffer.scene_dugout
+f prop asset=sprite.world.mattress angle=90
+g prop asset=sprite.world.sandbags physics=low angle=90
+h prop asset=sprite.world.pallet
+i prop asset=sprite.world.puddle
+j prop asset=sprite.world.log physics=low angle=20
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aaaabcbaaaaa
+aaaddddedaaa
+aabdfddddaaa
+aagddhdidaaa
+aabddddddaaa
+aaaaaaaaaaaa
+aaaaaaaabjba
+aaaaaaaEaaaa

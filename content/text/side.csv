@@ -431,8 +431,8 @@ side.white_string.title,White string
 side.white_string.summary,"White string runs through the mines, from peg to peg. Whoever laid it knew where to step."
 side.white_string.follow,The string leads on from the tree line. There must be more of it where the mines are thickest.
 side.white_string.follow_belt,Find the next peg in the mine belt
-side.white_string.reel,"The string ends at an empty reel. A name is scratched into it, and 'razed street, cellar'."
-side.white_string.reel_met,Find the string man in the razed street
+side.white_string.reel,"The string ends at an empty reel. A name is scratched into it, and 'trench line, dugout'."
+side.white_string.reel_met,Find the string man in the trench line
 side.white_string.cloth,He needs more white. Three pieces of cloth would make two hundred feet.
 side.white_string.cloth_done,Bring the string man three pieces of cloth
 side.white_string_peg.a_1,"A tent peg, and white string tied to it, knee high. It runs out into the field in short straight lines, with a knot at every turn."
@@ -440,7 +440,7 @@ side.white_string_peg.a_2,A card hangs on it: 'Safe on my left. Mind the third k
 side.white_string_peg.a_c1,Follow the string.
 side.white_string_peg.a_c2,Stay on the road.
 side.white_string.peg_use,Look at the string
-side.white_string_belt.a_1,"Here it stops, at a wooden reel with nothing left on it. Scratched into the wood: 'OREN. RAZED STREET, CELLAR. BRING WHITE.'"
+side.white_string_belt.a_1,"Here it stops, at a wooden reel with nothing left on it. Scratched into the wood: 'OREN. TRENCH LINE, DUGOUT. BRING WHITE.'"
 side.white_string_belt.a_c1,Take the reel.
 side.white_string.belt_use,Pick up the reel
 side.white_string_meet.a_1,That's my reel. You walked it? The whole string? What'd you do at the third knot?

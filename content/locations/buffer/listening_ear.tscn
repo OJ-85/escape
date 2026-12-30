@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from listening_ear.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("000000000000....", "000000000000....", "000000000000....", "000000000000....", "000001000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(10, 1, 1, 1, 4, 3, 3, 3, 9, 3, 1, 1, 9, 6, 1, 1, 4, 7, 3, 1)
+walk_points = PackedVector2Array(0, 0, 0, 20, 0, 76, 0, 84, 0, 204, 0, 212, 0, 268, 0, 320, 52, 212, 52, 268, 108, 212, 108, 268, 116, 84, 116, 204, 116, 212, 116, 268, 236, 84, 236, 140, 236, 180, 236, 204, 236, 212, 236, 236, 236, 268, 276, 84, 276, 140, 276, 180, 276, 204, 276, 212, 276, 236, 308, 20, 308, 76, 332, 84, 332, 140, 332, 180, 332, 236, 364, 20, 364, 76, 384, 0, 384, 20, 384, 76, 384, 84, 384, 140, 384, 180, 384, 236, 384, 268, 384, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 37, 38, 35, 29, 1), PackedInt32Array(1, 29, 30, 2), PackedInt32Array(35, 38, 39, 36), PackedInt32Array(2, 30, 36, 39, 40, 31, 23, 16, 12, 3), PackedInt32Array(3, 12, 13, 4), PackedInt32Array(16, 23, 24, 17), PackedInt32Array(31, 40, 41, 32), PackedInt32Array(17, 24, 32, 41, 42, 33, 25, 18), PackedInt32Array(18, 25, 26, 19), PackedInt32Array(33, 42, 43, 34), PackedInt32Array(4, 13, 19, 26, 27, 20, 14, 10, 8, 5), PackedInt32Array(5, 8, 9, 6), PackedInt32Array(10, 14, 15, 11), PackedInt32Array(20, 27, 28, 21), PackedInt32Array(21, 28, 34, 43, 44, 22), PackedInt32Array(6, 9, 11, 15, 22, 44, 45, 7)])
+prop_cells = Array[Vector2i]([Vector2i(10, 1), Vector2i(9, 3), Vector2i(5, 4), Vector2i(9, 6), Vector2i(5, 7), Vector2i(7, 8)])
+prop_assets = PackedStringArray("sprite.buffer.stump", "sprite.world.generator", "sprite.buffer.antenna", "sprite.stacks.cable_drum", "sprite.buffer.desk_radio", "sprite.world.papers")
+prop_angles = PackedFloat32Array(0, 0, 0, 0, 0, 30)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"container", "cell": Vector2i(2, 7), "props": {"kind": "shelf", "loot": "loot.common.electronics"}}, {"type": &"exit", "cell": Vector2i(7, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 1), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 1), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 6), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(4, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}])
+
+[node name="ListeningEar" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.listening_ear"
+name_key = &"buffer.place.listening_ear"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

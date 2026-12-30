@@ -1,0 +1,28 @@
+// Ages three to six. A rug, a box of blocks, and a wall of sandbags just high enough.
+@location location.buffer.toy_corner
+@name buffer.place.toy_corner
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.sandbags physics=low
+d prop asset=sprite.world.sandbags physics=low angle=90
+e container kind=crate loot=loot.buffer.scene_toys
+f prop asset=sprite.world.rug
+g prop asset=sprite.world.chair angle=200
+h prop asset=sprite.world.leaves_small
+i prop asset=sprite.world.swing_set physics=low
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aaaabcbaaaaa
+aabaaaaaabaa
+aadaaaaeadaa
+aabaafaaabaa
+aaaaaaaaaaaa
+aaaagaaabbba
+aahaaaaabiba
+aaaaaaaEbbba

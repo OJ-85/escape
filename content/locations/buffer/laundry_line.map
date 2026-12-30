@@ -1,0 +1,25 @@
+// White sheets. Washing on three lines. It was meant to be seen from the air.
+@location location.buffer.laundry_line
+@name buffer.place.laundry_line
+@size 14 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.coldwater.clothes_line physics=low
+c prop asset=sprite.world.barrel_blue physics=low
+d prop asset=sprite.world.bathtub physics=low
+e container kind=crate loot=loot.buffer.scene_laundry
+f prop asset=sprite.world.puddle
+
+@level street
+aaaaaaEaaaaaaa
+aaaaaaaaaaaaaa
+aaaabaaaaabaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaaa
+aaaabaaaaabaaa
+aaaaaaaaaaaaaa
+aaaaacadaaaeaa
+aaaaaaaafaaaaa
+aaaaaaaaEaaaaa

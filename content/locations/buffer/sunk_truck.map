@@ -1,0 +1,29 @@
+// To the axles. They drove in at noon. By four they were taking the radio out through the roof.
+@location location.buffer.sunk_truck
+@name buffer.place.sunk_truck
+@size 14 10
+@tags scene washout
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.mud
+c tile asset=tile.world.mud physics=low
+d prop asset=sprite.world.puddle
+e prop asset=sprite.buffer.army_truck physics=low
+f prop asset=sprite.world.pallet
+g prop asset=sprite.world.pallet angle=20
+h container kind=crate loot=loot.buffer.scene_sunk
+i tile asset=tile.world.grass physics=low
+j prop asset=sprite.world.log physics=low
+
+@level street
+aaaaaaEaaaaaaa
+aaaaaaaaaaaaaa
+aabbbbbbbbbbaa
+aabcccccccdbaa
+aabcccecccbbaa
+aabcccccccfbaa
+aabbbbbbbbbgaa
+aabdbbbbbbbbaa
+aaaahaaaaaijia
+aaaaaaaaEaaaaa
