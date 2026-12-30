@@ -95,6 +95,7 @@ func _place() -> void:
 	bottom.position = Vector2(
 		(root.size.x - bottom.size.x) / 2.0, edge.end.y + MARGIN - BOTTOM - bottom.size.y
 	)
+	bottom = UiSafeArea.clear_of_corners(bottom, root.size)
 	bottom.position.y = _above_corners(bottom)
 	for each: Array in [["centre", centre], ["left", left], ["right", right], ["bottom", bottom]]:
 		var area: VBoxContainer = areas[each[0]]

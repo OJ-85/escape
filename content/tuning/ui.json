@@ -13,6 +13,7 @@
   "subtitles": {"max_lines": 3, "size": {"small": 24, "medium": 30, "large": 40}},
   "clock": {"warn_hours": 2},
   "prompt": {"fight_m": 6},
+  "transition": {"seconds": 0.12},
   "tooltip": {"delay_seconds": 0.55},
   "toasts": {"max": 4, "seconds": 4.0, "fade_per_second": 4.0}
 }

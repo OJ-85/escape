@@ -35,6 +35,7 @@ func _ready() -> void:
 		content.add_to_group(UiPrompt.WAY_BACK)
 	Events.ui.screen_opened.emit(screen_id)
 	focus_something()
+	_fade_in()
 
 
 func _process(delta: float) -> void:
@@ -96,6 +97,13 @@ func close() -> void:
 	queue_free()
 
 
+## Short, and the screen can be used from the first moment.
+func _fade_in() -> void:
+	content.modulate.a = 0.0
+	var fade: Tween = create_tween()
+	fade.tween_property(content, ^"modulate:a", 1.0, _tuning.number("transition.seconds"))
+
+
 ## Fills `content`. Runs once, before the screen gets the focus.
 func _build() -> void:
 	pass
@@ -119,6 +127,7 @@ func _on_child_closed() -> void:
 	content.visible = true
 	_resumed()
 	focus_something()
+	_fade_in()
 
 
 ## The engine repeats keys, but not gamepad directions, which makes long lists slow.
