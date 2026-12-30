@@ -66,12 +66,14 @@ func _find_target() -> Interactable:
 
 
 func _is_better(a: Interactable, b: Interactable) -> bool:
-	if a.rank != b.rank:
-		return a.rank > b.rank
-	return (
+	var is_nearer: bool = (
 		global_position.distance_squared_to(a.global_position)
 		< global_position.distance_squared_to(b.global_position)
 	)
+	var nearer: Interactable = a if is_nearer else b
+	if a.rank == b.rank or nearer.blocks_way:
+		return is_nearer
+	return a.rank > b.rank
 
 
 func _set_target(new_target: Interactable) -> void:
