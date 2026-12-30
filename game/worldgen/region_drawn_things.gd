@@ -211,9 +211,10 @@ func _grow_edge(growth: Array, wild: Array[PackedInt32Array]) -> void:
 	for entry: Dictionary in growth:
 		for _one: int in _count(entry, all.size()):
 			var index: int = all[_random.randi_range(0, all.size() - 1)]
-			var at: Vector2 = Vector2(index % _size.x, floori(index / float(_size.x)))
-			at += Vector2(_random.randf(), _random.randf())
-			_add_at(at, _asset_in(Vector2i(at), entry["asset"] as String), _random.randf() * 360.0)
+			var cell: Vector2i = Vector2i(index % _size.x, floori(index / float(_size.x)))
+			# Close to the end of a cell the sum can round up to the next one, even outside the map.
+			var at: Vector2 = Vector2(cell) + Vector2(_random.randf(), _random.randf())
+			_add_at(at, _asset_in(cell, entry["asset"] as String), _random.randf() * 360.0)
 
 
 func _fence_plot(place: RegionPlace, plots: Dictionary) -> void:
