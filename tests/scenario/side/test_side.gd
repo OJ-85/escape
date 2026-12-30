@@ -6,6 +6,8 @@ const MOST_TALKS: int = 40
 const ITEMS: Array[StringName] = [
 	&"item.electronics", &"item.tape", &"item.cloth", &"item.fuel", &"item.canned_food"
 ]
+## Runs in which every place that the stories and jobs of a region use stands.
+const SEEDS: Dictionary[String, int] = {"buffer": 260}
 
 var _empty_bag: Dictionary = {}
 var _empty_story: Dictionary = {}
@@ -15,6 +17,7 @@ var _taken: Dictionary[String, bool] = {}
 func _open(region: String) -> void:
 	sandbox = Bot.load_sandbox("side")
 	sandbox.set(&"region_id", StringName("region." + region))
+	sandbox.run_seed = SEEDS.get(region, sandbox.run_seed)
 	add_child_autofree(sandbox)
 	bot = Bot.new(get_tree())
 	HealthComponent.of(sandbox.player).invulnerable = true

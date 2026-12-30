@@ -8,6 +8,8 @@ const GIVERS: Dictionary[String, String] = {
 	"coldwater": "choir",
 	"buffer": "fca"
 }
+## Runs in which every place that the stories and jobs of a region use stands.
+const SEEDS: Dictionary[String, int] = {"buffer": 260}
 
 var _quests: QuestLog = null
 
@@ -15,6 +17,7 @@ var _quests: QuestLog = null
 func _open(region: String) -> void:
 	sandbox = Bot.load_sandbox("side")
 	sandbox.set(&"region_id", StringName("region." + region))
+	sandbox.run_seed = SEEDS.get(region, sandbox.run_seed)
 	add_child_autofree(sandbox)
 	bot = Bot.new(get_tree())
 	HealthComponent.of(sandbox.player).invulnerable = true
