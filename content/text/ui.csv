@@ -65,6 +65,7 @@ ui.controls.keyboard,Keyboard and mouse
 ui.controls.gamepad,Gamepad
 ui.controls.movement,Movement
 ui.controls.combat,Combat
+ui.controls.aim,Aim
 ui.controls.items,Items and tools
 ui.controls.screens,Screens
 ui.controls.press_key,Press a key
@@ -87,6 +88,10 @@ ui.action.dodge,Dodge
 ui.action.attack_light,Light attack
 ui.action.attack_heavy,Heavy attack
 ui.action.block,Block and aim
+ui.action.aim_up,Aim up
+ui.action.aim_down,Aim down
+ui.action.aim_left,Aim left
+ui.action.aim_right,Aim right
 ui.action.shove,Shove
 ui.action.reload,Reload
 ui.action.interact,Interact
