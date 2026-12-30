@@ -143,3 +143,28 @@ func test_scenes_keep_their_distance() -> void:
 				if other != scene:
 					var wide: Rect2i = scene.area().grow(RegionSiting.SCENE_GAP)
 					assert_false(other.area().intersects(wide), other.location_id)
+
+
+## Millrace has grass of its own, which must count as grass here too.
+func test_grass_in_a_scene_takes_on_the_ground_around_it() -> void:
+	var def: RegionDef = _changed(
+		func(data: Dictionary) -> void:
+			for yard: Dictionary in data["yards"]:
+				yard["tile"] = "tile.world.gravel"
+	)
+	var fill: RegionFill = RegionFill.new(RegionGenerator.generate(def, 1), 1)
+	var seen: int = 0
+	var green: int = 0
+	for scene: RegionPlace in fill.plan.places.filter(
+		func(place: RegionPlace) -> bool: return place.kind == RegionPlace.SCENE
+	):
+		var info: RegionPlaceInfo = scene.info()
+		var grass: int = Array(info.ground_names).find(RegionFill.SCENE_GROUND)
+		for index: int in info.ground.size():
+			if info.ground[index] == grass:
+				var row: int = scene.cell.y + floori(index / float(info.size.x))
+				var cell: int = row * fill.size.x + scene.cell.x + index % info.size.x
+				seen += 1
+				green += 1 if fill.paint_names[fill.paint[cell]].ends_with(".grass") else 0
+	assert_gt(seen, 100)
+	assert_eq(green, 0, "no green patches where nothing grows")
