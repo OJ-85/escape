@@ -67,7 +67,7 @@ func _add_quest(id: StringName) -> void:
 func _add_entry(text_key: String, shown: Callable, pressed: Callable = Callable()) -> void:
 	var button: Button = UiKit.button(text_key, pressed if pressed.is_valid() else shown)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UiKit.let_wrap(button)
 	button.focus_entered.connect(shown)
 	_list.add_child(button)
 

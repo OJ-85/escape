@@ -6,23 +6,25 @@ extends VBoxContainer
 signal page_changed(index: int)
 
 const GAP: int = 24
+const BUTTON_GAP: int = 4
+const GLYPH_GAP: int = 8
 
 var current: int = -1
 
 var _pages: Array[Control] = []
 var _buttons: Array[Button] = []
-var _header: HBoxContainer = null
-var _tabs: HBoxContainer = null
+## Goes on in a second line where the names of the pages are long.
+var _header: HFlowContainer = null
 var _body: MarginContainer = null
 
 
 func _init() -> void:
 	add_theme_constant_override(&"separation", GAP)
-	_header = UiKit.row(12)
-	_tabs = UiKit.row(4)
-	_header.add_child(UiGlyph.create(&"ui_tab_previous"))
-	_header.add_child(_tabs)
-	_header.add_child(UiGlyph.create(&"ui_tab_next"))
+	_header = HFlowContainer.new()
+	_header.add_theme_constant_override(&"h_separation", BUTTON_GAP)
+	_header.add_theme_constant_override(&"v_separation", BUTTON_GAP)
+	_header.add_child(_glyph(&"ui_tab_previous", &"margin_right"))
+	_header.add_child(_glyph(&"ui_tab_next", &"margin_left"))
 	_header.visible = false
 	_body = MarginContainer.new()
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -35,7 +37,8 @@ func add_page(title_key: StringName, page: Control) -> void:
 	var button: Button = UiKit.button(title_key, open.bind(index), &"TabButton")
 	button.toggle_mode = true
 	button.focus_mode = Control.FOCUS_NONE
-	_tabs.add_child(button)
+	_header.add_child(button)
+	_header.move_child(button, -2)
 	_buttons.append(button)
 	_pages.append(page)
 	page.visible = false
@@ -43,6 +46,13 @@ func add_page(title_key: StringName, page: Control) -> void:
 	_header.visible = _pages.size() > 1
 	if current < 0:
 		open(0)
+
+
+func _glyph(action: StringName, side: StringName) -> MarginContainer:
+	var margin: MarginContainer = MarginContainer.new()
+	margin.add_theme_constant_override(side, GLYPH_GAP)
+	margin.add_child(UiGlyph.create(action))
+	return margin
 
 
 func page_count() -> int:

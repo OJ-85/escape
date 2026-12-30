@@ -45,7 +45,7 @@ func refresh() -> void:
 func _fill(column: VBoxContainer, tree: StringName) -> void:
 	var level: int = _system.level_of(tree)
 	var progress: Vector2 = _system.progress_in(tree)
-	column.add_child(UiKit.label("progression.tree." + tree, UiKit.HEADING))
+	column.add_child(UiColumnHeading.create(tr("progression.tree." + tree)))
 	column.add_child(_wrapped(UiKit.label("progression.tree.%s.from" % tree, UiKit.CAPTION)))
 	column.add_child(_text(&"progression.level", {"level": level}, UiKit.STRONG))
 	var bar: ProgressBar = ProgressBar.new()
@@ -58,7 +58,7 @@ func _fill(column: VBoxContainer, tree: StringName) -> void:
 		var values: Dictionary = {"have": floori(progress.x), "need": roundi(progress.y)}
 		column.add_child(_text(&"progression.level.next", values, UiKit.CAPTION))
 	else:
-		column.add_child(UiKit.label("progression.level.last", UiKit.CAPTION))
+		column.add_child(_wrapped(UiKit.label("progression.level.last", UiKit.CAPTION)))
 	for at_level: int in range(1, ProgressionSystem.level_costs().size() + 1):
 		var perks: Array[PerkDef] = PerkDef.at(tree, at_level)
 		if perks.is_empty():
@@ -86,7 +86,7 @@ func _card(perk: PerkDef) -> Button:
 	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	lines.alignment = BoxContainer.ALIGNMENT_CENTER
 	margins.add_child(lines)
-	var title: Label = UiKit.label(perk.name_key, UiKit.STRONG)
+	var title: Label = _wrapped(UiKit.label(perk.name_key, UiKit.STRONG))
 	if _system.has_perk(perk.id):
 		title.add_theme_color_override(&"font_color", get_theme_color(&"accent", &"Palette"))
 	elif _system.problem_with(perk) != &"":
@@ -128,7 +128,7 @@ func _screen() -> UiScreen:
 
 
 func _text(key: StringName, values: Dictionary, variation: StringName) -> Label:
-	return UiKit.plain_label(Localization.text(key, values), variation)
+	return _wrapped(UiKit.plain_label(Localization.text(key, values), variation))
 
 
 func _wrapped(label: Label) -> Label:

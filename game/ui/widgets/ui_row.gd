@@ -8,6 +8,7 @@ signal focused
 
 const GAP: int = 16
 const HEIGHT: float = 58.0
+const LABEL_WIDTH: float = 150.0
 
 var line: HBoxContainer = null
 
@@ -16,7 +17,8 @@ static func create(name_key: StringName, controls: Array[Control]) -> UiRow:
 	var row: UiRow = UiRow.new()
 	var label: Label = UiKit.label(name_key)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.clip_text = true
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.x = LABEL_WIDTH
 	row.line.add_child(label)
 	for control: Control in controls:
 		control.focus_entered.connect(row._show_focus.bind(true))

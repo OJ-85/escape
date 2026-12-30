@@ -39,6 +39,7 @@ func _init() -> void:
 	_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_place(_icon, ICON_MARGIN)
 	_hint.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	_hint.autowrap_mode = TextServer.AUTOWRAP_ARBITRARY
 	_place(_hint, ICON_MARGIN)
 	_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_count.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM

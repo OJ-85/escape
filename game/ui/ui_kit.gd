@@ -39,6 +39,12 @@ static func button(text_key: String, action: Callable, variation: StringName = &
 	return node
 
 
+## For a button in a list of a fixed width: a long text goes on in a second line.
+static func let_wrap(node: Button) -> Button:
+	node.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	return node
+
+
 ## One highlight for mouse and gamepad: pointing at a control focuses it.
 static func focus_on_hover(control: Control) -> void:
 	control.mouse_entered.connect(

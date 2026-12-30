@@ -1,0 +1,17 @@
+{
+  "scene": "res://game/ui/sandbox/gallery.tscn",
+  "size": [
+    1280,
+    800
+  ],
+  "frames": 10,
+  "params": {
+    "screen": "settings",
+    "category": "controls",
+    "glyphs": "nintendo",
+    "scale": 1.4
+  },
+  "longer": true,
+  "longest": false,
+  "scale": 1.0
+}
