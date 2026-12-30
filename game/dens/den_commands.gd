@@ -1,7 +1,7 @@
 extends RefCounted
 ## Console command of the dens.
 
-const USAGE: String = "den [enter <name> | leave | wake | light | break]"
+const USAGE: String = "den [enter <name> [<spot of the heart>] | leave | wake | light | break]"
 
 
 func _init() -> void:
@@ -14,7 +14,7 @@ func _run(words: PackedStringArray) -> String:
 		return "No world is open"
 	var what: String = words[0] if not words.is_empty() else ""
 	if what == "enter" and words.size() > 1:
-		return _enter(system, words[1])
+		return _enter(system, words[1], words[2] if words.size() > 2 else "")
 	if not system.is_open():
 		return "Not in a den. %s" % USAGE
 	return _act(system, what)
@@ -45,10 +45,10 @@ func _act(system: DenSystem, what: String) -> String:
 
 
 ## A den in the place where the player stands, whatever is above it.
-func _enter(system: DenSystem, den_name: String) -> String:
+func _enter(system: DenSystem, den_name: String, spot: String) -> String:
 	for def: ContentDef in Content.registry(&"dens").all():
 		if String(def.id).trim_prefix("den.") == den_name:
-			system.enter(def as DenDef, _player().global_position)
+			system.enter(def as DenDef, _player().global_position, &"", spot)
 			return "Down you go"
 	return "There is no den called %s" % den_name
 

@@ -102,6 +102,8 @@ v prop asset=sprite.world.van physics=low angle=90
 Ξ tile asset=tile.world.roof_tar physics=low
 Ο prop asset=sprite.world.skylight physics=low
 ! spawn npc=npc.act1.marsh
+Π den_way way=skylight
+Ρ den_way way=fire_door
 
 @level street
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
@@ -126,7 +128,7 @@ ggggg#ddddddddddd#ddddddddddd#ddddzdddddK#dddddddddF#YYYYYYYYYYYYYYYYYYYYYYYYYYY
 ggggg######+###########+###########+##########+###########YYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg#BdJddddddKddddJddddddKdddKddddddJddddKdddddKdd#Qnww#YYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg+ddddddddddddddddddddddddddddddddzddddddddddddd+wwww#YYYYYYYYYYYYYYYYYYYYYYY#g}gg
-ggggg+ddddddddddddddddddzddddddddddddddddddddddddddd+wwXw#YYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg+ddddddddddddddddddzddddddddddddddddddddddddddd+wwXw#YYYYYYYYYYYYYYYYYYYYYYY#gΡgg
 ggggg#d34343dddd3434343dddd3434343ddddd34343dddddddd#wwww#YYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg#########+#########+###########+#########+###########YYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg#Dll5l5lllllllllllllllllll#IVllll7lN#MOuuuuuuuW#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
@@ -198,7 +200,7 @@ ggggggggggggggggggggggggggggggcEccggggggggggggggggggggggggggggggggcEcggggggggggg
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_..................S........................._,,,_.......ΞΟΞΞΟΞΞΟΞ.........._,,,,
 ,,,,,_.......................................!...._,,,_.........................._,,,,
-,,,,,_............................................_,,,_.........................._,,,,
+,,,,,_............................................_,,,_.............Π............_,,,,
 ,,,,,_............................................_,,,_.........................._,,,,
 ,,,,,_..........................................0._,,,_.........................._,,,,
 ,,,,,_............................................_,,,_.........................._,,,,

@@ -1,0 +1,106 @@
+// The den under the urgent care: one corridor that goes all the way round the old boiler room.
+// Which arm of it is grown shut, and where the heart lies, differs from run to run.
+@location location.millrace.den_clinic_ring
+@name dens.millrace.clinic
+@size 36 26
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.concrete
+c breaker circuit=west
+d tile asset=tile.world.floor_clinic
+e spawn enemy=enemy.husk state=dormant
+f container kind=crate loot=loot.common.pharmacy
+g link to=street kind=stairs
+h prop asset=sprite.world.hospital_bed physics=low
+i spawn enemy=enemy.husk state=dormant only=east
+j prop asset=sprite.world.shelf physics=low angle=90
+k prop asset=sprite.world.medical_cart physics=low
+l den_lamp circuit=west radius_m=6
+m den_heart spot=east
+n den_plug size=1x3 only=east
+o prop asset=sprite.traces.body_curled
+p den_lamp circuit=east radius_m=6
+q prop asset=sprite.world.den_threads_thin
+r tile asset=tile.world.floor_grate
+s spawn enemy=enemy.husk state=dormant only=boiler,west
+t tile asset=tile.world.floor_grate physics=low
+u prop asset=sprite.dens.boiler physics=low
+v prop asset=sprite.world.pallet_boxes physics=low
+w den_heart spot=boiler
+x spawn enemy=enemy.husk state=dormant only=boiler
+y spawn enemy=enemy.husk state=dormant only=east,west
+z den_growth
+A prop asset=sprite.world.barrel physics=low
+B prop asset=sprite.traces.pool_dry_small
+C den_way way=hatch
+D spawn enemy=enemy.husk state=dormant only=west
+F prop asset=sprite.traces.drag
+G prop asset=sprite.world.den_threads
+H den_plug size=1x3 only=boiler,west
+I prop asset=sprite.world.den_cocoon physics=low angle=15
+J spawn enemy=enemy.lurker state=dormant
+K den_heart spot=west
+L breaker circuit=east
+M prop asset=sprite.world.bed physics=low
+N spawn enemy=enemy.husk state=dormant only=boiler,east
+O prop asset=sprite.world.filing_cabinets physics=low
+P prop asset=sprite.world.shelf physics=low
+Q link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbbcbaaaadedddddaadddddfdedaaaaaaaa
+abgbbbaaaaddhddedaadedhdddddaaadidda
+abbbjbaaaadddddddaaddddddkddaaadddda
+abblbbbaaaaaa+aaaaaaaaa+aaaaaaaddmda
+abbbbbbbbbbbbbbbbbnbbbbbbbbaaaadddda
+abbbbbabbbbblbbbbbbbobbbpbbbaaadddda
+aaaaaaabbbbbbbbbbbbbbbbbbbbbbaadddda
+aaaaaabbbbaaaaaaa+aaaaaaabbqbbbbddda
+afdddabbbbbaaaaarrrraaaaaabbbbaddsda
+addddabbbbeaarrtutrrrrvaaaabbbadddda
+adddbbblbbbarrrrrrrrrrrraaabbbaaaaaa
+aedddabbbaarrrrtutrrrrrrraabbbaaaaaa
+addkdabbbaarrrrrrrrrrwrrraabpbabbbfa
+aaaaaabbbaaarxryrrrrzrrraaabbbabbbba
+aaaaaabbbaaarrrrrArrrrraaaabBbabbCba
+abbbbbbbbbaa+aaarrrraaaaaabbbbbbbbba
+aDbbbbbbbbaaraaaaaaaaaaaabbbbbabbbba
+abbbFbabbGbbbbbHbbbbbbbbbbbbbaabbbba
+abbbbbabbbbbbbbbbbbpbbbbbbbbaaabbbba
+abbbbbaabbbbbbbbbbbbbbbbbbbaaaaIbbJa
+abbKbbaaaaaaaa+aaaaaaaaa+aaaaaabbbba
+abbbbbaaaaaaddddddaadddddddddaabbLza
+abbbbbaaaaaaddddMdaadedddddddaabbbba
+abNbObaaaaaadfddedaaddPddedfdaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,QE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

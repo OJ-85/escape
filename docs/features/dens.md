@@ -10,7 +10,21 @@ Dark places below the surface where the Pale sleep by day. The player goes down 
 - **Breakers** bring the lamps of their circuit back for 16 seconds, then trip and rest for 14. Throwing one is loud. The light blinds whoever is awake in it and wakes whoever sleeps in it.
 - **Growths** give bloom, and more of it at night.
 - **The heart** can be heard beating. Cutting it out breaks the den: whatever is still asleep dies, whatever is awake has to be fought. It lies among roots that light up with each beat. In a den with a boss, the boss is the heart, and the first breaker wakes everybody. See [den_mother.md](den_mother.md).
+- **Where the heart lies** differs from run to run: each den has two or three places for it, and the seed picks one. Bloom grows in the others.
+- **Other ways in and out.** Most dens have more than their stairs. Some ways are open, some are barred until the player has taken the bar off from inside, and some only lead in, such as a skylight. Whoever falls through one is heard, unless something soft lies below.
+- **Growth across a passage** parts for the infected. The player can cut it, which takes 4 seconds and is loud.
+- **Water** is slow, and loud unless the player goes slowly. A pump runs it off for good, and every sleeper near it hears that.
 - **A cleared den** has clean air and light that stays, and may open a hideout.
+
+## The dens
+
+Each has one idea of its own, so that a player can tell them apart in the dark.
+
+| Den | Its idea |
+| --- | --- |
+| Millrace, clinic | A corridor in a ring round the boiler room. One arm of the ring is grown shut, and which one follows from the heart. A coal hatch leads out at the far end. |
+| Millrace, station | A flooded passage with a dry ledge round it and a causeway to an island. The second stairs are on the other platform. Once pumped dry, a storm drain leads to the car park. |
+| Millrace, school | The gym of the Den Mother: one open room. Also entered through a skylight from the roof, and left by the fire door. |
 
 ## Adding a den
 
@@ -24,10 +38,22 @@ Dark places below the surface where the Pale sleep by day. The player goes down 
 | --- | --- |
 | `breaker` | `circuit`: a word that names what it feeds |
 | `den_lamp` | `circuit`, `radius_m`, `colour` |
-| `den_growth`, `den_heart` | |
+| `den_growth` | |
+| `den_heart` | `spot`: a name of its own for each of the two or three |
+| `den_way` | `way`: a name. Once on the map of the shell, on the street or a roof, and once inside. `under=water`: only when pumped dry |
+| `den_plug` | `size`, such as `1x3`: growth over these cells, to the right and down |
+| `den_water` | `size`: water on every cell of that area whose ground is `tile.world.tunnel` |
+| `den_pump` | |
+| `den_drop`, `den_landing` | `line`: a hole inside the den, and where it ends |
 | `spawn` | as everywhere, usually `state=dormant`. No `chance`, because the pack has to be counted. |
 
-Leave a way to the heart that keeps more than 2.5 metres from every sleeper, or a stealth clear is not possible.
+Every marker inside may have `only=<spot>`, or several with commas: then it is there only when the heart lies in one of those spots. Use it for sleepers near a heart and for `den_plug`, so that the way there differs as well.
+
+For each spot leave a dry way from the stairs, and from every way that leads in, that keeps more than 2.5 metres from every sleeper and needs no cutting. The check looks for it.
+
+The definition names the ways under `ways`, with their `kind`: `open`, `barred` or `drop`. Every den needs an `open` or a `barred` one.
+
+**Drawing a den again:** give the map a new name. Then nobody is looked for where they stood in the old one: a player who saved inside stands at the stairs, and a den whose heart was cut counts as cleared.
 
 ## How it works
 
@@ -38,6 +64,8 @@ Leave a way to the heart that keeps more than 2.5 metres from every sleeper, or 
 | `DenSystem` | Opening, closing, waking, breaking, saving |
 | `DenDef`, `DenState` | What a den is, and what the run remembers of it |
 | `DenUnrest`, `DenPower` | The two meters: noise and wiring |
+| `DenLayout` | What differs from run to run: which heart, and `only` |
+| `DenWay`, `DenDrop`, `DenPlug`, `DenWater`, `DenPump` | What makes one den unlike another. All are a `DenPart` |
 | `DenEntrance`, `DenBreaker`, `DenLamp`, `DenGrowth` | The things on the maps |
 | `DenPanel` | The state of the pack, top left |
 
@@ -50,11 +78,15 @@ Leave a way to the heart that keeps more than 2.5 metres from every sleeper, or 
 
 ## Tuning
 
-`content/tuning/dens.json`: `unrest`, `breaker`, `growth`, `heart` and `look`. The length of the sound `sfx.dens.heart` is twice `heart.beat_seconds`. All numbers are first guesses.
+`content/tuning/dens.json`: `unrest`, `breaker`, `growth`, `heart`, `drop`, `plug`, `water` and `look`. The length of the sound `sfx.dens.heart` is twice `heart.beat_seconds`. All numbers are first guesses.
 
 ## Debug
 
-`den` describes the open den. `den enter millrace.clinic` opens one below the player, and `den leave`, `wake`, `light` and `break` do what they say.
+`den` describes the open den. `den enter millrace.clinic` opens one below the player, `den enter millrace.clinic east` with the heart in that spot, and `den leave`, `wake`, `light` and `break` do what they say.
+
+## Tests
+
+`tests/scenario/dens/den_test.gd` is the base for tests of dens. `check_quiet_ways(id)` clears a den for every spot of its heart without waking anybody, and finds the way by itself.
 
 ## Known gaps
 

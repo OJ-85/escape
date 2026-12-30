@@ -6,5 +6,25 @@
   {
     "id": "noise.dens.cut",
     "radius_m": 4
+  },
+  {
+    "id": "noise.dens.landing",
+    "radius_m": 7
+  },
+  {
+    "id": "noise.dens.soft_landing",
+    "radius_m": 3
+  },
+  {
+    "id": "noise.dens.plug",
+    "radius_m": 9
+  },
+  {
+    "id": "noise.dens.pump",
+    "radius_m": 14
+  },
+  {
+    "id": "noise.dens.wade",
+    "radius_m": 7
   }
 ]
