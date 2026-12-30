@@ -39,6 +39,7 @@ func _process(_delta: float) -> void:
 		return
 	_bar.value = _boss.health.health / _boss.health.max_health
 	_fill.bg_color = get_theme_color(&"accent" if _boss.is_open() else &"danger", &"Palette")
+	AccessStripes.mark(_bar, not _boss.is_open())
 	_hint.visible = not _boss.is_open() and _vain_blows >= VAIN_BLOWS
 
 

@@ -255,5 +255,6 @@ func _tilt(stick: String, direction: Vector2) -> void:
 	push(StringName(stick + "_down"), StringName(stick + "_up"), direction.y)
 
 
+## Seconds of play. With a slower game speed each of them takes more frames.
 func _to_frames(amount: float) -> int:
-	return maxi(roundi(amount * Engine.physics_ticks_per_second), 1)
+	return maxi(roundi(amount * Engine.physics_ticks_per_second / AccessSpeed.share()), 1)

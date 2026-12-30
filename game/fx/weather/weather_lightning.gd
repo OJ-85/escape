@@ -4,7 +4,7 @@ extends DirectionalLight2D
 ## It casts no shadows, because the engine draws those of the sky endlessly long.
 
 const THUNDER: StringName = &"sfx.world.thunder"
-const FLASHES: StringName = &"setting.accessibility.flashes"
+const FLASHES: StringName = AccessFlash.SETTING
 
 ## How far into the flash, in seconds. Negative when there is none.
 var _since: float = -1.0
@@ -64,7 +64,7 @@ func _show() -> void:
 	if _since > 0.2 and share < 0.01:
 		_since = -1.0
 		share = 0.0
-	energy = share * _tuning.number("storm.flash") * Settings.number(FLASHES) * _indoors()
+	energy = share * _tuning.number("storm.flash") * AccessFlash.amount() * _indoors()
 	enabled = energy > 0.0
 
 

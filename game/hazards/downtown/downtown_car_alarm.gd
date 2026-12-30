@@ -73,7 +73,7 @@ func _physics_process(delta: float) -> void:
 	elif state == State.RINGING:
 		_left -= delta
 		_until_honk -= delta
-		_light.visible = fmod(_time, 0.6) < 0.3
+		_light.visible = AccessFlash.is_calm() or fmod(_time, 0.6) < 0.3
 		if _until_honk <= 0.0:
 			_until_honk = _tuning.number("car_alarm.every_seconds")
 			_noise.emit_noise(&"noise.brennock.car_alarm")

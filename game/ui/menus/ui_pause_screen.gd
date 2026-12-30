@@ -9,15 +9,16 @@ const SLOT: StringName = &"pause_menu"
 
 var tabs: UiTabs = null
 
+var _dim: ColorRect = ColorRect.new()
+
 
 func _init() -> void:
 	super._init()
 	screen_id = &"pause"
-	var dim: ColorRect = ColorRect.new()
-	dim.color = Color(0.02, 0.022, 0.025, DIM)
-	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(dim)
-	move_child(dim, 0)
+	_dim.color = Color(0.02, 0.022, 0.025, DIM)
+	_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_dim)
+	move_child(_dim, 0)
 
 
 func _build() -> void:
@@ -47,6 +48,7 @@ func _menu_page() -> Control:
 	page.add_child(UiKit.plain_label(UiClock.text(), UiKit.CAPTION))
 	_add(page, "ui.pause.resume", close)
 	_add(page, "ui.menu.settings", func() -> void: push(UiSettingsScreen.new()))
+	_add(page, "photo.title", _open_photo)
 	for entry: ExtensionEntry in Extensions.entries(SLOT):
 		if UiMainMenuScreen.is_offered(entry):
 			_add(
@@ -69,6 +71,16 @@ func _add(page: VBoxContainer, key: String, action: Callable) -> Button:
 	button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	page.add_child(button)
 	return button
+
+
+## The photo mode shows the game itself, so nothing may lie over it.
+func _open_photo() -> void:
+	_dim.visible = false
+	push(PhotoScreen.new())
+
+
+func _resumed() -> void:
+	_dim.visible = true
 
 
 func _ask(action_key: StringName, action: Callable) -> void:

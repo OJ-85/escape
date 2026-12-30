@@ -413,7 +413,7 @@ func _note_pack() -> void:
 
 ## Slowly, unless somebody has already noticed.
 func _sneak(goal: Vector2) -> bool:
-	for _frame: int in 40 * 60:
+	for _frame: int in roundi(40 * 60 / AccessSpeed.share()):
 		var here: Vector2 = _me.here_now()
 		if here.distance_to(goal) <= 14.0:
 			_me.bot.steer(Vector2.ZERO)
@@ -485,7 +485,9 @@ func _fight_mother() -> bool:
 	if not await _me.cope():
 		return false
 	await _me.bot.seconds(1.0)
-	return _den_state(SCHOOL).is_cleared and await _leave_den()
+	# Out in any case: from below no way leads home, and the next try starts at the stairs.
+	var has_won: bool = _den_state(SCHOOL).is_cleared
+	return await _leave_den() and has_won
 
 
 # --- People and quests

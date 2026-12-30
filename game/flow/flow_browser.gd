@@ -43,8 +43,8 @@ static func _ask_for_covers() -> void:
 
 
 ## `covers` holds shares of the screen: the height of the row along the top, then the width and
-## the height of the buttons in the lower right.
+## the height of the buttons in the lower right, and the same for the lower left.
 static func keep_clear(covers: String) -> void:
 	var shares: PackedFloat64Array = covers.split_floats(" ", false)
-	if shares.size() == 3:
-		UiSafeArea.cover(shares[0], Vector2(shares[1], shares[2]))
+	if shares.size() == 5:
+		UiSafeArea.cover(shares[0], Vector2(shares[1], shares[2]), Vector2(shares[3], shares[4]))
