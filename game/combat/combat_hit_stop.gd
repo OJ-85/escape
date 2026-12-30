@@ -4,7 +4,6 @@ extends Node
 
 var _left: float = 0.0
 var _is_slowed: bool = false
-var _scale_before: float = 1.0
 
 
 func _init() -> void:
@@ -38,8 +37,7 @@ func _on_requested(seconds: float) -> void:
 	var tuning: TuningTable = CombatDamage.tuning()
 	if not _is_slowed:
 		_is_slowed = true
-		_scale_before = Engine.time_scale
-		Engine.time_scale = _scale_before * tuning.number("hit_stop.time_scale")
+		AccessSpeed.moment = tuning.number("hit_stop.time_scale")
 	# Several hits in one swing do not add up.
 	_left = maxf(_left, minf(seconds, tuning.number("hit_stop.limit_seconds")))
 
@@ -47,5 +45,5 @@ func _on_requested(seconds: float) -> void:
 func _finish() -> void:
 	if _is_slowed:
 		_is_slowed = false
-		Engine.time_scale = _scale_before
+		AccessSpeed.moment = 1.0
 	_left = 0.0

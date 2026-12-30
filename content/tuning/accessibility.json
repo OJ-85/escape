@@ -1,0 +1,7 @@
+{
+  "aim_assist": {
+    "fight_seconds": 0.8,
+    "light": {"cone_degrees": 14, "pull": 0.6, "reach_m": 9, "near_m": 2.2},
+    "strong": {"cone_degrees": 38, "pull": 1.0, "reach_m": 14, "near_m": 4}
+  }
+}

@@ -7,6 +7,7 @@ extends Node
 signal input_changed
 
 const GLYPHS: StringName = &"setting.interface.glyphs"
+const SWAP_STICKS: StringName = &"setting.controls.swap_sticks"
 const AUTO: StringName = &"auto"
 const XBOX: StringName = &"xbox"
 const PLAYSTATION: StringName = &"playstation"
@@ -55,6 +56,7 @@ static func tap(action: StringName) -> void:
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	UiBindings.load_file()
+	UiBindings.swap_sticks(Settings.is_on(SWAP_STICKS))
 	Events.app.setting_changed.connect(_on_setting_changed)
 	UiContrast.apply(Settings.is_on(UiContrast.SETTING))
 
@@ -102,6 +104,7 @@ func rebind(action: StringName, event: InputEvent) -> StringName:
 
 func reset_bindings() -> void:
 	UiBindings.reset()
+	UiBindings.swap_sticks(Settings.is_on(SWAP_STICKS))
 	_store()
 
 
@@ -121,6 +124,9 @@ func _use(new_device: UiBindings.Device, family: StringName) -> void:
 
 func _on_setting_changed(id: StringName, _value: Variant) -> void:
 	if id == GLYPHS:
+		input_changed.emit()
+	elif id == SWAP_STICKS:
+		UiBindings.swap_sticks(Settings.is_on(id))
 		input_changed.emit()
 	elif id == UiContrast.SETTING:
 		UiContrast.apply(Settings.is_on(id))

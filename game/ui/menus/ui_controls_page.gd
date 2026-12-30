@@ -7,9 +7,12 @@ const GAP: int = 12
 var _message: Label = null
 
 
-## `rows` may already hold ordinary settings of the category, which stay on top.
-static func create(rows: VBoxContainer) -> UiControlsPage:
+## `rows` already holds the ordinary settings of the category, `defs`, which stay on top.
+static func create(rows: VBoxContainer, defs: Array[SettingDef] = []) -> UiControlsPage:
 	var page: UiControlsPage = UiControlsPage.new()
+	for index: int in defs.size():
+		var about: StringName = (defs[index] as UiSettingDef).about_key()
+		(rows.get_child(index) as UiRow).focused.connect(func() -> void: page._say(about))
 	page._fill(rows)
 	return page
 
@@ -22,7 +25,9 @@ func _fill(rows: VBoxContainer) -> void:
 			var buttons: Array[Control] = []
 			for device: UiBindings.Device in UiBindings.FILE_SECTIONS:
 				buttons.append(_rebind_button(action, device))
-			rows.add_child(UiRow.create(StringName("ui.action." + action), buttons))
+			var row: UiRow = UiRow.create(StringName("ui.action." + action), buttons)
+			row.focused.connect(func() -> void: _say(&"ui.controls.hint"))
+			rows.add_child(row)
 	var reset: Button = UiKit.button("ui.controls.reset", _reset)
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	rows.add_child(reset)

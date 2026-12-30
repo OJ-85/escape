@@ -9,6 +9,8 @@ const STICK_WAKES_AT: float = 0.4
 const POINTER_DEAD_ZONE: float = 6.0
 
 var mouse_used_last: bool = false
+## Takes the direction and returns a better one. For aim assistance.
+var assist: Callable = Callable()
 
 var _pointer: Vector2 = Vector2.ZERO
 
@@ -26,6 +28,11 @@ func _input(event: InputEvent) -> void:
 
 ## The direction to aim from a point in the world, or zero when nothing is aiming.
 func direction_from(origin: Vector2) -> Vector2:
+	var direction: Vector2 = _own_direction(origin)
+	return assist.call(direction) as Vector2 if assist.is_valid() else direction
+
+
+func _own_direction(origin: Vector2) -> Vector2:
 	var stick: Vector2 = _stick()
 	if stick != Vector2.ZERO:
 		return stick.normalized()
