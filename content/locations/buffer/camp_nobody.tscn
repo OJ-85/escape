@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from camp_nobody.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("000000000000000.", "000000000000000.", "000000000000000.", "000100000001000.", "000000000000000.", "000000000000000.", "000000000000000.", "000100000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(2, 2, 3, 3, 10, 2, 3, 3, 2, 6, 3, 3, 11, 7, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 172, 0, 180, 0, 300, 0, 352, 52, 52, 52, 172, 52, 180, 52, 300, 172, 52, 172, 172, 172, 180, 172, 212, 172, 244, 172, 300, 180, 244, 180, 300, 236, 244, 236, 300, 276, 244, 276, 300, 308, 52, 308, 172, 332, 244, 332, 268, 332, 300, 340, 212, 340, 244, 340, 268, 396, 212, 396, 268, 428, 52, 428, 172, 480, 0, 480, 52, 480, 172, 480, 180, 480, 212, 480, 268, 480, 300, 480, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 34, 35, 32, 22, 10, 6, 1), PackedInt32Array(1, 6, 7, 2), PackedInt32Array(10, 22, 23, 11), PackedInt32Array(32, 35, 36, 33), PackedInt32Array(2, 7, 11, 23, 33, 36, 37, 12, 8, 3), PackedInt32Array(3, 8, 9, 4), PackedInt32Array(12, 37, 38, 30, 27, 13), PackedInt32Array(13, 27, 28, 24, 20, 18, 16, 14), PackedInt32Array(30, 38, 39, 31), PackedInt32Array(14, 16, 17, 15), PackedInt32Array(18, 20, 21, 19), PackedInt32Array(24, 28, 29, 25), PackedInt32Array(25, 29, 31, 39, 40, 26), PackedInt32Array(4, 9, 15, 17, 19, 21, 26, 40, 41, 5)])
+prop_cells = Array[Vector2i]([Vector2i(3, 3), Vector2i(11, 3), Vector2i(7, 5), Vector2i(3, 7), Vector2i(11, 7), Vector2i(13, 8)])
+prop_assets = PackedStringArray("sprite.coldwater.tent", "sprite.coldwater.tent", "sprite.coldwater.campfire", "sprite.coldwater.tent", "sprite.coldwater.clothes_line", "sprite.world.trash_bag")
+prop_angles = PackedFloat32Array(0, 0, 0, 0, 0, 20)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(6, 0), "props": {}}, {"type": &"light", "cell": Vector2i(8, 5), "props": {"colour": "#ffb366", "flicker": 0.5, "radius_m": 5.0}}, {"type": &"container", "cell": Vector2i(6, 8), "props": {"kind": "crate", "loot": "loot.common.bedroom"}}, {"type": &"container", "cell": Vector2i(9, 8), "props": {"kind": "crate", "loot": "loot.common.kitchen"}}, {"type": &"spawn", "cell": Vector2i(12, 9), "props": {"enemy": "enemy.crawler", "state": "dormant"}}, {"type": &"exit", "cell": Vector2i(8, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(6, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(11, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(11, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(6, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="CampNobody" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.camp_nobody"
+name_key = &"buffer.place.camp_nobody"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(15, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

@@ -1,0 +1,25 @@
+// End of the wire. A cable was laid for two miles by hand. Here the drum ran out.
+@location location.buffer.signal_wire
+@name buffer.place.signal_wire
+@size 12 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.traffic_cone
+c prop asset=sprite.world.papers angle=50
+d prop asset=sprite.stacks.cable_drum physics=low
+e prop asset=sprite.world.phone_booth physics=low
+f prop asset=sprite.world.pallet
+g container kind=crate loot=loot.common.electronics
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aabaaaaaaaca
+aaaaaaadaaaa
+aaaadaaaaaaa
+aaaaaaaaaeaa
+aabafaagaaaa
+aaaaaaaaaaaa
+aaaaaaaEaaaa

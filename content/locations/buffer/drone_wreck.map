@@ -1,0 +1,30 @@
+// It came down singing. A hunter drone, belly up. Something has been carried off, a piece at a time.
+@location location.buffer.drone_wreck
+@name buffer.place.drone_wreck
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.skid angle=40
+c prop asset=sprite.world.traffic_cone
+d prop asset=sprite.world.tree_dead physics=low
+e prop asset=sprite.world.rubble angle=30
+f prop asset=sprite.world.generator physics=low
+g prop asset=sprite.buffer.crater
+h prop asset=sprite.world.rubble angle=200
+i prop asset=sprite.world.rubble angle=100
+j prop asset=sprite.world.oil_stain
+k container kind=crate loot=loot.buffer.scene_drone
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaabaaa
+aacaaaaaaada
+aaaeaaafaaaa
+aaaaagaaaaaa
+aaaaaaaaaaaa
+aaaahaaiaaaa
+aajaaaaakaaa
+aaaaaaaaaaaa
+aaaaaaaEaaaa

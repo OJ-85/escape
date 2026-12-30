@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from last_garden.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "tile.world.dirt")
+ground = PackedStringArray("000000000000....", "000000000000....", "001111111000....", "001111111000....", "001111111000....", "001111111000....", "000000000000....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(3, 3, 1, 1, 5, 3, 1, 1, 7, 3, 1, 1, 10, 3, 1, 1, 3, 5, 1, 1, 5, 5, 1, 1, 7, 5, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 140, 0, 148, 0, 204, 0, 212, 0, 268, 0, 288, 84, 84, 84, 140, 84, 148, 84, 204, 140, 84, 140, 140, 140, 148, 140, 204, 148, 84, 148, 140, 148, 148, 148, 204, 204, 84, 204, 140, 204, 148, 204, 204, 212, 84, 212, 140, 212, 148, 212, 204, 268, 84, 268, 140, 268, 148, 268, 204, 276, 212, 276, 268, 308, 84, 308, 140, 332, 212, 332, 268, 364, 84, 364, 140, 384, 0, 384, 84, 384, 140, 384, 148, 384, 204, 384, 212, 384, 268, 384, 288)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 40, 41, 38, 34, 28, 24, 20, 16, 12, 8, 1), PackedInt32Array(1, 8, 9, 2), PackedInt32Array(12, 16, 17, 13), PackedInt32Array(20, 24, 25, 21), PackedInt32Array(28, 34, 35, 29), PackedInt32Array(38, 41, 42, 39), PackedInt32Array(2, 9, 13, 17, 21, 25, 29, 35, 39, 42, 43, 30, 26, 22, 18, 14, 10, 3), PackedInt32Array(3, 10, 11, 4), PackedInt32Array(14, 18, 19, 15), PackedInt32Array(22, 26, 27, 23), PackedInt32Array(30, 43, 44, 31), PackedInt32Array(4, 11, 15, 19, 23, 27, 31, 44, 45, 36, 32, 5), PackedInt32Array(5, 32, 33, 6), PackedInt32Array(36, 45, 46, 37), PackedInt32Array(6, 33, 37, 46, 47, 7)])
+prop_cells = Array[Vector2i]([Vector2i(3, 3), Vector2i(5, 3), Vector2i(7, 3), Vector2i(10, 3), Vector2i(3, 5), Vector2i(5, 5), Vector2i(7, 5), Vector2i(10, 5)])
+prop_assets = PackedStringArray("sprite.world.bush", "sprite.world.bush", "sprite.world.bush", "sprite.world.barrel_blue", "sprite.world.bush", "sprite.world.bush", "sprite.world.bush", "sprite.world.chair")
+prop_angles = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 220)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"container", "cell": Vector2i(9, 7), "props": {"kind": "crate", "loot": "loot.common.garage"}}, {"type": &"exit", "cell": Vector2i(7, 8), "props": {}}, {"type": &"vault", "cell": Vector2i(3, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(3, 5), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(5, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(5, 5), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 5), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(3, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(5, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(7, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(10, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(3, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(5, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(7, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="LastGarden" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.last_garden"
+name_key = &"buffer.place.last_garden"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 9)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

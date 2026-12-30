@@ -219,7 +219,7 @@
           {
             "text_key": "side.white_string_belt.a_c1",
             "to": "end",
-            "effects": [{"do": "set_flag", "flag": "side.white_string.belt"}, {"do": "side_reveal", "location": "location.buffer.razed_street"}]
+            "effects": [{"do": "set_flag", "flag": "side.white_string.belt"}, {"do": "side_reveal", "location": "location.buffer.trench_line"}]
           }
         ]
       }

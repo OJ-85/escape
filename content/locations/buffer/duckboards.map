@@ -1,0 +1,29 @@
+// The dry spot. Every pallet for half a mile, piled into an island.
+@location location.buffer.duckboards
+@name buffer.place.duckboards
+@size 12 10
+@tags scene washout
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.mud
+c prop asset=sprite.world.puddle
+d prop asset=sprite.world.barrel physics=low
+e prop asset=sprite.world.pallet
+f prop asset=sprite.world.pallet angle=10
+g prop asset=sprite.world.pallet angle=20
+h prop asset=sprite.world.mattress
+i container kind=crate loot=loot.buffer.supplies
+j spawn enemy=enemy.crawler state=dormant
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aabbbbbbbbaa
+aacbbbbbbdaa
+aabbebfbgbaa
+aabbbhbibbaa
+aabbebfbgbaa
+aabbbbbbbcaa
+aaajaaaaaaaa
+aaaaaaaEaaaa

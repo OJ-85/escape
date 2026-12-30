@@ -1,0 +1,27 @@
+// Lesson four. A chalkboard on two crates. HOW TO BE QUIET, in a teacher's hand.
+@location location.buffer.little_school
+@name buffer.place.little_school
+@size 13 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.leaves_small
+c tile asset=tile.world.grass physics=low
+d prop asset=sprite.world.chalkboard physics=low
+e container kind=crate loot=loot.common.office
+f prop asset=sprite.world.chair
+g prop asset=sprite.world.papers angle=40
+h prop asset=sprite.buffer.stump physics=low
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aabaacdcaaaaa
+aaaaaaaaaaeaa
+aaaafafafaaaa
+aaaaaaaaaaaaa
+aaagafafaaaaa
+aaaaaaaaaaaha
+aaaaaaaaaaaaa
+aaaaaaaEaaaaa

@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from toy_corner.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000100....", "000000000000....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(4, 2, 3, 1, 2, 3, 1, 3, 9, 3, 1, 3, 8, 7, 3, 3)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 84, 0, 204, 0, 212, 0, 320, 52, 84, 52, 204, 108, 84, 108, 108, 108, 116, 108, 172, 108, 204, 116, 52, 116, 84, 116, 108, 212, 116, 212, 172, 236, 52, 236, 84, 236, 108, 244, 212, 244, 320, 268, 116, 268, 172, 276, 84, 276, 108, 276, 116, 276, 172, 276, 204, 332, 84, 332, 204, 364, 212, 364, 320, 384, 0, 384, 52, 384, 84, 384, 204, 384, 212, 384, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 34, 35, 18, 13, 1), PackedInt32Array(1, 13, 14, 8, 6, 2), PackedInt32Array(18, 35, 36, 30, 25, 19), PackedInt32Array(2, 6, 7, 3), PackedInt32Array(8, 14, 15, 9), PackedInt32Array(19, 25, 26, 20), PackedInt32Array(30, 36, 37, 31), PackedInt32Array(9, 15, 20, 26, 27, 23, 16, 10), PackedInt32Array(10, 16, 17, 11), PackedInt32Array(23, 27, 28, 24), PackedInt32Array(11, 17, 24, 28, 29, 12), PackedInt32Array(3, 7, 12, 29, 31, 37, 38, 32, 21, 4), PackedInt32Array(4, 21, 22, 5), PackedInt32Array(32, 38, 39, 33)])
+prop_cells = Array[Vector2i]([Vector2i(5, 2), Vector2i(2, 4), Vector2i(9, 4), Vector2i(5, 5), Vector2i(4, 7), Vector2i(2, 8), Vector2i(9, 8)])
+prop_assets = PackedStringArray("sprite.world.sandbags", "sprite.world.sandbags", "sprite.world.sandbags", "sprite.world.rug", "sprite.world.chair", "sprite.world.leaves_small", "sprite.world.swing_set")
+prop_angles = PackedFloat32Array(0, 90, 90, 0, 200, 0, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"container", "cell": Vector2i(7, 4), "props": {"kind": "crate", "loot": "loot.buffer.scene_toys"}}, {"type": &"exit", "cell": Vector2i(7, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 83, -12, 83, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 83, -12, 83, -12, 13)}, {"type": &"vault", "cell": Vector2i(4, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(7, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="ToyCorner" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.toy_corner"
+name_key = &"buffer.place.toy_corner"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

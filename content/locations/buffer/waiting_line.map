@@ -1,0 +1,31 @@
+// The waiting line. Suitcases in a row, each a step behind the last.
+@location location.buffer.waiting_line
+@name buffer.place.waiting_line
+@size 16 8
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.buffer.barrier physics=low
+d prop asset=sprite.world.suitcase
+e prop asset=sprite.world.suitcase angle=34
+f prop asset=sprite.world.suitcase angle=68
+g prop asset=sprite.world.suitcase angle=102
+h prop asset=sprite.world.suitcase angle=17
+i prop asset=sprite.world.suitcase angle=51
+j prop asset=sprite.world.suitcase angle=85
+k prop asset=sprite.world.papers angle=30
+l container kind=crate loot=loot.buffer.scene_line
+m spawn enemy=enemy.husk state=dormant
+n container kind=crate loot=loot.common.bedroom
+
+@level street
+aaaaaaaEaaaaaaaa
+aaaabcbaaabcbaaa
+aaaaaaaaaaaaaaaa
+adaaaeaaafaaagaa
+aaahaaaiaaajaaaa
+aaaaaaaaaaaaaaka
+aaaalaaaamaanaaa
+aaaaaaaaaEaaaaaa

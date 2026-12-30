@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from drone_wreck.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(10, 2, 1, 1, 7, 3, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 84, 0, 140, 0, 212, 0, 268, 0, 320, 212, 84, 212, 140, 244, 212, 244, 268, 268, 84, 268, 108, 268, 140, 300, 212, 300, 268, 308, 52, 308, 84, 308, 108, 364, 52, 364, 108, 384, 0, 384, 52, 384, 108, 384, 140, 384, 212, 384, 268, 384, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 21, 22, 19, 16, 1), PackedInt32Array(1, 16, 17, 11, 7, 2), PackedInt32Array(19, 22, 23, 20), PackedInt32Array(2, 7, 8, 3), PackedInt32Array(11, 17, 18, 12), PackedInt32Array(12, 18, 20, 23, 24, 13), PackedInt32Array(3, 8, 13, 24, 25, 14, 9, 4), PackedInt32Array(4, 9, 10, 5), PackedInt32Array(14, 25, 26, 15), PackedInt32Array(5, 10, 15, 26, 27, 6)])
+prop_cells = Array[Vector2i]([Vector2i(8, 1), Vector2i(2, 2), Vector2i(10, 2), Vector2i(3, 3), Vector2i(7, 3), Vector2i(5, 4), Vector2i(4, 6), Vector2i(7, 6), Vector2i(2, 7)])
+prop_assets = PackedStringArray("sprite.world.skid", "sprite.world.traffic_cone", "sprite.world.tree_dead", "sprite.world.rubble", "sprite.world.generator", "sprite.buffer.crater", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.oil_stain")
+prop_angles = PackedFloat32Array(40, 0, 0, 30, 0, 0, 200, 100, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"container", "cell": Vector2i(8, 7), "props": {"kind": "crate", "loot": "loot.buffer.scene_drone"}}, {"type": &"exit", "cell": Vector2i(7, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(7, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(8, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 2), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(7, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(8, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="DroneWreck" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.drone_wreck"
+name_key = &"buffer.place.drone_wreck"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

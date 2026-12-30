@@ -1,0 +1,32 @@
+// Kit inspection. Ten packs in two straight rows. Only the soldiers are missing.
+@location location.buffer.kit_inspection
+@name buffer.place.kit_inspection
+@size 14 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.floodlight physics=low
+c prop asset=sprite.world.suitcase
+d prop asset=sprite.world.suitcase angle=5
+e prop asset=sprite.world.suitcase angle=10
+f prop asset=sprite.world.suitcase angle=15
+g prop asset=sprite.world.suitcase angle=20
+h prop asset=sprite.world.suitcase angle=170
+i prop asset=sprite.world.suitcase angle=175
+j prop asset=sprite.world.suitcase angle=180
+k prop asset=sprite.world.suitcase angle=185
+l prop asset=sprite.world.suitcase angle=190
+m container kind=locker loot=loot.buffer.soldier
+n container kind=crate loot=loot.common.bedroom
+
+@level street
+aaaaaaEaaaaaaa
+aaaaaaaaaaaaaa
+aaaaaaaaaaaaba
+aacadaeafagaaa
+aaaaaaaaaaaaaa
+aahaiajakalama
+aaaaaaaaaaaaaa
+anaaaaaaaaaaaa
+aaaaaaaaEaaaaa

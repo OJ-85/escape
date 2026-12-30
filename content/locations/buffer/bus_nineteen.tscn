@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from bus_nineteen.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000100000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(3, 3, 9, 3)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 108, 0, 204, 0, 212, 0, 268, 0, 320, 52, 52, 52, 108, 84, 108, 84, 204, 108, 52, 108, 84, 396, 84, 396, 204, 404, 212, 404, 268, 460, 212, 460, 268, 512, 0, 512, 52, 512, 84, 512, 204, 512, 212, 512, 268, 512, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 19, 20, 11, 7, 1), PackedInt32Array(1, 7, 8, 2), PackedInt32Array(11, 20, 21, 13, 12), PackedInt32Array(13, 21, 22, 14), PackedInt32Array(2, 8, 9, 10, 3), PackedInt32Array(3, 10, 14, 22, 23, 17, 15, 4), PackedInt32Array(4, 15, 16, 5), PackedInt32Array(17, 23, 24, 18), PackedInt32Array(5, 16, 18, 24, 25, 6)])
+prop_cells = Array[Vector2i]([Vector2i(7, 4), Vector2i(2, 5), Vector2i(3, 7), Vector2i(12, 7), Vector2i(5, 8)])
+prop_assets = PackedStringArray("sprite.world.school_bus", "sprite.world.skid", "sprite.world.suitcase", "sprite.world.suitcase", "sprite.world.suitcase")
+prop_angles = PackedFloat32Array(0, 8, 20, 140, 80)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"container", "cell": Vector2i(2, 2), "props": {"kind": "crate", "loot": "loot.common.trash"}}, {"type": &"spawn", "cell": Vector2i(13, 3), "props": {"enemy": "enemy.husk", "state": "idle"}}, {"type": &"spawn", "cell": Vector2i(9, 7), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"container", "cell": Vector2i(13, 7), "props": {"kind": "crate", "loot": "loot.buffer.scene_bus"}}, {"type": &"exit", "cell": Vector2i(9, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 2), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(13, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(13, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="BusNineteen" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.bus_nineteen"
+name_key = &"buffer.place.bus_nineteen"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(16, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

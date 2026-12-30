@@ -1,0 +1,25 @@
+// Somebody else's path. Pegs and string through a field of signs. It ends in the middle.
+@location location.buffer.white_pegs
+@name buffer.place.white_pegs
+@size 14 11
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.mine_sign physics=low
+c prop asset=sprite.world.traffic_cone
+d mine chance=0.9
+e container kind=crate loot=loot.buffer.scene_pegs
+
+@level street
+aaaaaaEaaaaaaa
+aaaaaaaaaaaaaa
+aabaaacaaaabaa
+aaaadaaaadaaaa
+aaaaaaacaaaaaa
+aadaaaaeaaaada
+aaaaaaaaaaaaaa
+aaaadaacadaaaa
+aabaaaaaaaabaa
+aaaaaaaaaaaaaa
+aaaaaaaaEaaaaa

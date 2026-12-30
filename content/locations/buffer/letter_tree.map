@@ -1,0 +1,29 @@
+// The letter tree. A dead tree, and a letter nailed to every branch.
+@location location.buffer.letter_tree
+@name buffer.place.letter_tree
+@size 11 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.stump physics=low
+c prop asset=sprite.world.papers angle=20
+d prop asset=sprite.world.papers angle=80
+e prop asset=sprite.world.tree_dead physics=low
+f prop asset=sprite.world.papers angle=260
+g prop asset=sprite.world.papers angle=140
+h prop asset=sprite.world.papers angle=200
+i prop asset=sprite.world.chair angle=210
+j container kind=crate loot=loot.buffer.scene_letters
+
+@level street
+aaaaEaaaaaa
+aaaaaaaaaba
+abaaaaaaaaa
+aaaaaaaaaaa
+aaaacadaaaa
+aaaaaeafaaa
+aaaagahaaaa
+aaaiaaaajaa
+aaaaaaaaaaa
+aaaaaaEaaaa

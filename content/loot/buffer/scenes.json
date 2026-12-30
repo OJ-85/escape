@@ -1,0 +1,184 @@
+[
+  {
+    "id": "loot.buffer.scene_mess",
+    "rolls": [
+      {"item": "item.canned_food", "min": 1, "max": 3},
+      {"item": "item.water_bottle", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.energy_drink", "chance": 0.4}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_lookout",
+    "rolls": [
+      {"item": "item.ring_binoculars"},
+      {"item": "item.energy_drink", "chance": 0.5},
+      {"item": "item.battery", "chance": 0.5}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_stand",
+    "rolls": [
+      {"item": "item.dented_helmet"},
+      {"item": "item.rifle_rounds", "chance": 0.8, "min": 3, "max": 7},
+      {"item": "item.pistol_rounds", "chance": 0.6, "min": 2, "max": 6}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_letters",
+    "rolls": [
+      {"item": "item.cloth", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.tape", "chance": 0.6},
+      {"item": "item.painkillers", "chance": 0.4}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_dugout",
+    "rolls": [
+      {"item": "item.dugout_liner"},
+      {"item": "item.jerky", "chance": 0.6},
+      {"item": "item.pistol_rounds", "chance": 0.5, "min": 2, "max": 5}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_truck",
+    "rolls": [
+      {"item": "item.driver_gloves"},
+      {"item": "item.scrap", "chance": 0.8, "min": 2, "max": 4},
+      {"item": "item.electronics", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_drone",
+    "rolls": [
+      {"item": "item.drone_eye"},
+      {"item": "item.electronics", "min": 1, "max": 3},
+      {"item": "item.battery", "chance": 0.7}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_tent",
+    "rolls": [
+      {"item": "item.camp_lantern"},
+      {"item": "item.cloth", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.canned_food", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_shelter",
+    "rolls": [
+      {"item": "item.bandage", "min": 1, "max": 2},
+      {"item": "item.water_bottle", "chance": 0.6},
+      {"item": "item.flares", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_tags",
+    "rolls": [
+      {"item": "item.tag_string"},
+      {"item": "item.scrap", "chance": 0.7, "min": 1, "max": 3}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_line",
+    "rolls": [
+      {"item": "item.line_coffee"},
+      {"item": "item.canned_food", "chance": 0.5},
+      {"item": "item.bandage", "chance": 0.4}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_toys",
+    "rolls": [
+      {"item": "item.toy_cape"},
+      {"item": "item.cloth", "chance": 0.8, "min": 1, "max": 2},
+      {"item": "item.water_bottle", "chance": 0.5}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_coat",
+    "rolls": [{"item": "item.good_coat"}, {"item": "item.jerky", "chance": 0.5}]
+  },
+  {
+    "id": "loot.buffer.scene_barber",
+    "rolls": [
+      {"item": "item.barber_roll"},
+      {"item": "item.bandage", "chance": 0.6},
+      {"item": "item.bottle", "chance": 0.6, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_laundry",
+    "rolls": [{"item": "item.sheet_cape"}, {"item": "item.cloth", "min": 1, "max": 3}]
+  },
+  {
+    "id": "loot.buffer.scene_bus",
+    "rolls": [
+      {"item": "item.first_aid_kit", "chance": 0.4},
+      {"item": "item.canned_food", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.cloth", "chance": 0.8, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_water",
+    "rolls": [
+      {"item": "item.water_bottle", "min": 1, "max": 3},
+      {"item": "item.respirator_filter", "chance": 0.3}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_orchard",
+    "rolls": [
+      {"item": "item.orchard_apples", "min": 1, "max": 2},
+      {"item": "item.wood", "chance": 0.8, "min": 1, "max": 3}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_pegs",
+    "rolls": [
+      {"item": "item.mine_smock"},
+      {"item": "item.chemicals", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.flares", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_survey",
+    "rolls": [
+      {"item": "item.map_case"},
+      {"item": "item.battery", "chance": 0.6},
+      {"item": "item.electronics", "chance": 0.5}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_halden",
+    "rolls": [
+      {"item": "item.halden_hood"},
+      {"item": "item.respirator_filter", "chance": 0.6, "min": 1, "max": 2},
+      {"item": "item.chemicals", "chance": 0.7, "min": 1, "max": 3}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_spotter",
+    "rolls": [
+      {"item": "item.spotter_net"},
+      {"item": "item.battery", "chance": 0.7},
+      {"item": "item.flares", "chance": 0.6, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_fallback",
+    "rolls": [
+      {"item": "item.last_vest"},
+      {"item": "item.pistol_rounds", "chance": 0.8, "min": 3, "max": 8},
+      {"item": "item.bandage", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.buffer.scene_sunk",
+    "rolls": [
+      {"item": "item.electronics", "min": 1, "max": 3},
+      {"item": "item.scrap", "chance": 0.9, "min": 2, "max": 5},
+      {"item": "item.battery", "chance": 0.7},
+      {"item": "item.energy_drink", "chance": 0.5}
+    ]
+  }
+]

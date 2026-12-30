@@ -1,0 +1,29 @@
+// The blind eye. A searchlight on its side, its lens still warm on sunny days.
+@location location.buffer.searchlight_pit
+@name buffer.place.searchlight_pit
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.sandbags physics=low
+d tile asset=tile.world.dirt
+e prop asset=sprite.stacks.cable_drum physics=low
+f prop asset=sprite.world.rubble angle=40
+g container kind=crate loot=loot.common.electronics
+h prop asset=sprite.world.sandbags physics=low angle=90
+i prop asset=sprite.world.floodlight physics=low angle=120
+j prop asset=sprite.world.generator physics=low
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aaaabcbaaaaa
+aaaddddddaea
+aabdfddgdaaa
+aahddidddaaa
+aabddddddjaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aaaaaaaEaaaa

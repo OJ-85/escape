@@ -1,0 +1,26 @@
+// One bucket each. A tank, long dry, and buckets still in line.
+@location location.buffer.water_queue
+@name buffer.place.water_queue
+@size 13 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.mine_sign physics=low
+c tile asset=tile.world.grass physics=low
+d prop asset=sprite.buffer.fuel_bladder physics=low
+e prop asset=sprite.world.barrel_blue physics=low
+f prop asset=sprite.world.puddle
+g container kind=crate loot=loot.buffer.scene_water
+h spawn enemy=enemy.husk state=dormant
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaba
+aaaaaaaaaaaaa
+aacccccaaaaaa
+aaccdcceaeaea
+aacccccaaaaaa
+aaaaaaafaaaaa
+aagafaaaahaaa
+aaaaaaaEaaaaa
