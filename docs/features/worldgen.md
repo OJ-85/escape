@@ -88,6 +88,7 @@ Register the play scene with a higher order than the current one, and new runs s
 
 - `RegionPlay.current(tree)` has the `plan`, the `fill` and the `crowd` of the open region. It is null in sandboxes and other maps.
 - `RegionService.current()` remembers the regions of the run. `open_crossing(id)` is for story gates: the crossing stays open from both sides. `travel(id)` takes the player across.
+- `RegionService.current().has_place(id)` says whether a location is part of this run, also in regions that nobody has been to. Quests ask with the condition `place_stands`, and a running quest whose place is gone after a new layout is forgotten, so that it can be taken again.
 - Travelling writes the autosave and opens it again on the other side. Things dropped in a region stay there.
 - `Events.domain(&"regions") as RegionEvents` has `region_entered` and `crossing_opened`.
 
