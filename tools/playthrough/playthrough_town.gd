@@ -413,7 +413,7 @@ func _note_pack() -> void:
 
 ## Slowly, unless somebody has already noticed.
 func _sneak(goal: Vector2) -> bool:
-	for _frame: int in 40 * 60:
+	for _frame: int in roundi(40 * 60 / AccessSpeed.share()):
 		var here: Vector2 = _me.here_now()
 		if here.distance_to(goal) <= 14.0:
 			_me.bot.steer(Vector2.ZERO)

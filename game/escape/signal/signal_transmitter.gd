@@ -12,7 +12,7 @@ var health: HealthComponent = null
 
 var _tuning: TuningTable = Content.tuning(&"signal")
 var _until_hum: float = 0.0
-var _sign: AccessPowerSign = AccessPowerSign.new()
+var _sign: AccessPowerSign = null
 
 @onready var _interactable: Interactable = $Interactable
 @onready var _hurtbox: Hurtbox = $Hurtbox
@@ -39,6 +39,7 @@ func _ready() -> void:
 		$Visual.add_child(rack)
 	_interactable.condition = func(_actor: Node) -> bool: return task() != Task.NONE
 	_interactable.interacted.connect(_on_interacted)
+	_sign = AccessPowerSign.new()
 	_sign.position = _pilot.position
 	add_child(_sign)
 	_process(0.0)

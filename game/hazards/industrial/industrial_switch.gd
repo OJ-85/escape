@@ -11,7 +11,7 @@ var circuit: StringName = &""
 var _interactable: Interactable = null
 var _noise: NoiseEmitter = NoiseEmitter.new()
 var _pilot: WorldLight = WorldLight.new()
-var _sign: AccessPowerSign = AccessPowerSign.new()
+var _sign: AccessPowerSign = null
 
 
 func _init() -> void:
@@ -23,6 +23,7 @@ func _init() -> void:
 	_pilot.brightness = 0.5
 	_pilot.casts_shadow = false
 	add_child(_pilot)
+	_sign = AccessPowerSign.new()
 	add_child(_sign)
 
 
