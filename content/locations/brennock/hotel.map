@@ -82,6 +82,8 @@ $ prop asset=sprite.world.bed physics=low angle=90
 } container kind=crate loot=loot.common.night_cache
 | prop asset=sprite.world.roof_vent physics=low
 Λ marker id=brennock.mark.hotel use=brennock.use.mark hold=2
+Α den_way way=chute
+Β den_way way=ramp
 
 @level street
 aaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -109,7 +111,7 @@ aaa=fffffffKffLfnMfN#HzzzzzzKzzzzzOzPz=aQa
 aaa#####+###############+########+#####aaa
 aaa#RnSnfTfUffff#VffffffNfff#Whhhhhhhh#aaa
 aaa#ffffffffffff#fffffffffff#vhhhhhhhj#aaa
-aaa=ffnXffnXffff#ffnoffffffY#Zhshhhhh0=aaa
+aaa=ffnXffnXffff#ffnoffffffY#Zhshhhhh0=aΒa
 aaa#1fffffffffff#fffffffffff#hhhhhhhhh#aaa
 aaa#ffffffffffff#Kfff2ffffff#hhhhhhhhh#aaa
 a3a#ffnXffnXffff#4ffffffffff+hhhhhhhhh#aaa
@@ -144,7 +146,7 @@ aEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 ,,,_..................................(((>
 ,,,_.{................................_,,,
 ,,,_.................................._,,,
-,,,_.................................._,,,
+,,,_....................Α............._,,,
 ,,,_.................................._,,,
 ,,,_................Λ................._,,,
 ,,,_.................................._,,,

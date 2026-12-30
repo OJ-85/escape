@@ -2,7 +2,19 @@
   "id": "den.coldwater.sawmill",
   "name_key": "dens.coldwater.sawmill",
   "shell": "location.coldwater.sawmill",
-  "map": "den_sawmill",
+  "map": "den_sawmill_burrow",
   "enter_key": "dens.coldwater.sawmill.enter",
-  "air_points_per_second": 0.18
+  "air_points_per_second": 0.18,
+  "ways": {
+    "chute": {
+      "kind": "drop",
+      "soft": true,
+      "enter_key": "dens.coldwater.sawmill.chute"
+    },
+    "pit": {
+      "kind": "barred",
+      "enter_key": "dens.coldwater.sawmill.pit",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

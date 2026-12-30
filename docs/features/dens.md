@@ -25,6 +25,12 @@ Each has one idea of its own, so that a player can tell them apart in the dark.
 | Millrace, clinic | A corridor in a ring round the boiler room. One arm of the ring is grown shut, and which one follows from the heart. A coal hatch leads out at the far end. |
 | Millrace, station | A flooded passage with a dry ledge round it and a causeway to an island. The second stairs are on the other platform. Once pumped dry, a storm drain leads to the car park. |
 | Millrace, school | The gym of the Den Mother: one open room. Also entered through a skylight from the roof, and left by the fire door. |
+| Brennock, hotel | A laundry where sheets hang in rows, so nobody sees past the next one. Laundry, boilers, dryers and wine cellar lie in a circle. In by the laundry chute, softly; out by the delivery hatch. |
+| Brennock, subway | A train fills the whole track, and the way to the other platform leads through its cars. Each platform has its own stairs. The pump room holds what is left of Otis. |
+| Brennock, hospital | Two levels. The stairs between them are grown shut, and the lift shaft only leads down. Out by the hearse ramp. |
+| Coldwater, creamery | A star. The Cantor stands in the round hall in the middle, and the quiet way goes round the outside, from room to room. Out by the cold store hatch. |
+| Coldwater, sawmill | A burrow with no straight wall, and more than one way from each hollow to the next. In by a sawdust chute, softly; out by the pit hatch. |
+| Coldwater, mine | The gallery of the Deep Choir. Also entered by an air shaft, and left by the old adit. |
 
 ## Adding a den
 
@@ -49,7 +55,7 @@ Each has one idea of its own, so that a player can tell them apart in the dark.
 
 Every marker inside may have `only=<spot>`, or several with commas: then it is there only when the heart lies in one of those spots. Use it for sleepers near a heart and for `den_plug`, so that the way there differs as well.
 
-For each spot leave a dry way from the stairs, and from every way that leads in, that keeps more than 2.5 metres from every sleeper and needs no cutting. The check looks for it.
+For each spot leave a dry way from the stairs, and from every way that leads in, that keeps more than 2.5 metres from every sleeper, 4 from a caller, and needs no cutting. The check looks for it. It also wants nobody asleep within 7 metres of a hard landing.
 
 The definition names the ways under `ways`, with their `kind`: `open`, `barred` or `drop`. Every den needs an `open` or a `barred` one.
 

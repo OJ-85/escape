@@ -98,6 +98,7 @@ $ link to=roof kind=pipe
 Ξ marker id=brennock.hospital.xray use=signal.use.xray hold=3
 Η marker id=brennock.hospital.records use=brennock.use.records hold=1
 Θ marker id=brennock.mark.hospital use=brennock.use.mark hold=2
+Ι den_way way=ramp
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -126,7 +127,7 @@ aaa#########+#######+#################+####aaaaaaa#NNNNNNNNNNNNNNNNNNN#ccccccccc
 a1a#2ccccccccc0c#233333333333#233333333333#aaaaaaa#NNNNNNNNNNNNNNNNNNN#ccknkccknkccknkccc#aaa
 aaa#cccccccccc4c#33q333333333#333333g33533#aaaaaaa#NNNNNNNNNNNNNNNNNNN#cccccccccccccccccc#aaa
 aaa=ccknkrcknkcc#336733336733#83693336933!=aaaaaaa=NNNNNNNNNNNNNNNNNNN#cIccccccoccccccccc=$aa
-aaa#cccccccccccc#333333333333#333333333333#aaaaaaa#NNNNNNNN&NNNNNNNNNN#ccknkccknkccknkccc#aaa
+aaa#cccccccccccc#333333333333#333333333333#aaaaΙaa#NNNNNNNN&NNNNNNNNNN#ccknkccknkccknkccc#aaa
 aaa#cccccccccccc#333333333336#333333333333#aaaaaaa#NNNNNNNNNNNNNNNNNNN#cccccccccccccccccc#aaa
 aaa#ccknkccknkcc+3333v*33333:#333333333336#aaaaaaa#NNNNNNNNNNNNNNNNNNN+cccccccccccccccccc#aaa
 aaa=cccccccocccc#;3673333673T#63693336933<=aaaaaaa=NNNNNNNNN>NNNNNNNNN#ccknkccknkccknkccc=aaa

@@ -55,6 +55,7 @@ V spawn enemy=enemy.husk state=idle
 W prop asset=sprite.world.papers angle=200
 X prop asset=sprite.world.trash_bag angle=110
 Y prop asset=sprite.world.papers angle=110
+0 den_way way=dock
 
 @level street
 aaaaaaaaaaaaaaaaaaabaacccaaaaaaaaaaaaaaa
@@ -74,7 +75,7 @@ fccaaaa#ppppppppppppp#pppppppp#aaaaBcaaa
 ccccaaa#######+################aaaaacama
 cBcBaaa#pppppppppppppppppppppp#aaaaaaaaa
 caaaaaa#pppppppppppppppppppCpp#aaaaaaaaa
-caraaaa#ppDFDppDFDpppppppppppp#aaaaaaaaa
+caraaaa#ppDFDppDFDpppppppppppp#aaa0aaaaa
 aaaaaaa=pppppppppppppppppCpppp+aaaaaaaaa
 aaaaaaa#ppppppGppppppppppppppp#aaaaaaaaa
 aaaaaaa#ppppApppppppppHppppppp#aaaIaaaaa

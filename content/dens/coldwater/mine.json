@@ -5,5 +5,16 @@
   "map": "den_mine",
   "enter_key": "dens.coldwater.mine.enter",
   "air_points_per_second": 0.18,
-  "boss": "enemy.deep_choir"
+  "boss": "enemy.deep_choir",
+  "ways": {
+    "air_shaft": {
+      "kind": "drop",
+      "enter_key": "dens.coldwater.mine.air_shaft"
+    },
+    "adit": {
+      "kind": "barred",
+      "enter_key": "dens.coldwater.mine.adit",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

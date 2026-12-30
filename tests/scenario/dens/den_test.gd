@@ -6,6 +6,8 @@ extends ScenarioTest
 const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 ## No closer to a sleeper than this.
 const CLEAR_M: float = 2.5
+## A caller has better ears.
+const CLEAR_OF_CALLER_M: float = 4.0
 
 
 func after_each() -> void:
@@ -31,8 +33,11 @@ func open_den(id: StringName, spot: String = "") -> void:
 func _open_sandbox_of(id: StringName) -> void:
 	Content.tuning(&"world").override("stream.load_radius_m", 100.0)
 	var own: String = id.get_slice(".", 2)
-	var has_own: bool = ResourceLoader.exists("res://game/dens/sandbox/%s.tscn" % own)
-	await open_sandbox("dens/" + (own if has_own else "clinic"))
+	var region: String = id.get_slice(".", 1)
+	for title: String in ["dens/" + own, region + "/" + own, region + "/den_" + own]:
+		if SandboxIndex.find(title) != "":
+			await open_sandbox(title)
+			return
 
 
 func enter(id: StringName, by: StringName = &"", spot: String = "") -> void:
@@ -63,11 +68,16 @@ func pack() -> Array[Infected]:
 
 
 func awake() -> int:
-	return (
-		pack()
-		. filter(func(infected: Infected) -> bool: return infected.state != Infected.State.DORMANT)
-		. size()
-	)
+	return awake_at().size()
+
+
+## The cells of those that are awake.
+func awake_at() -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for infected: Infected in pack():
+		if infected.state != Infected.State.DORMANT:
+			result.append(inside().world_to_cell(infected.global_position))
+	return result
 
 
 ## Everything of one kind that is in the den now.
@@ -108,16 +118,28 @@ func quiet_way(to: Vector2) -> Array[Vector2i]:
 			while came_from[way_there[0]] != way_there[0]:
 				way_there.push_front(came_from[way_there[0]])
 			return way_there
-		for side: Vector2i in SIDES:
-			if not came_from.has(cell + side) and _is_free(place.cell_to_world(cell + side)):
-				came_from[cell + side] = cell
-				queue.append(cell + side)
+		for next: Vector2i in _next_to(cell):
+			if not came_from.has(next) and _is_free(place.cell_to_world(next)):
+				came_from[next] = cell
+				queue.append(next)
 	return []
+
+
+func _next_to(cell: Vector2i) -> Array[Vector2i]:
+	var result: Array[Vector2i] = []
+	for side: Vector2i in SIDES:
+		result.append(cell + side)
+	for hole: MapMarker in inside().markers(&"den_drop"):
+		if hole.cell == cell:
+			var line: String = hole.text("line")
+			result.append(DenLayout.find(inside(), &"den_landing", "line", line).cell)
+	return result
 
 
 func _is_free(at: Vector2) -> bool:
 	for infected: Infected in pack():
-		if infected.global_position.distance_to(at) <= Units.m(CLEAR_M):
+		var clear_m: float = CLEAR_OF_CALLER_M if infected.def_id == &"enemy.caller" else CLEAR_M
+		if infected.global_position.distance_to(at) <= Units.m(clear_m):
 			return false
 	for water: Node2D in things(DenWater):
 		if (water as DenWater).covers(at):
@@ -141,10 +163,27 @@ func sneak_to(goal: Vector2) -> bool:
 	if cells.is_empty():
 		return false
 	for cell: Vector2i in cells:
+		if not awake_at().is_empty():
+			gut.p("Awake at %s, on the way to %s" % [awake_at(), cell])
+			return false
 		await _open_doors(inside().cell_to_world(cell))
+		if inside().cell_to_world(cell).distance_to(player().global_position) > Units.m(3.0):
+			await _fall()
 		if not await _creep(inside().cell_to_world(cell)):
 			return false
 	return true
+
+
+## The next cell is far away, so the way leads down a hole.
+func _fall() -> void:
+	var holes: Array[Node2D] = things(DenDrop)
+	var here: Vector2 = player().global_position
+	holes.sort_custom(
+		func(a: Node2D, b: Node2D) -> bool:
+			return a.global_position.distance_to(here) < b.global_position.distance_to(here)
+	)
+	await bot.use(holes[0], 3.0)
+	await seconds(0.3)
 
 
 func _creep(goal: Vector2) -> bool:
@@ -183,7 +222,7 @@ func check_quiet_ways(id: StringName) -> void:
 		var viral: MeterComponent = MeterComponent.of(player(), MeterComponent.VIRAL_LOAD)
 		viral.value = 0.0
 		assert_true(await sneak_to(heart().global_position), "%s: gets to %s" % [id, spot])
-		assert_eq(awake(), 0, "%s: unheard on the way to %s" % [id, spot])
+		assert_eq(awake_at(), [] as Array[Vector2i], "%s: unheard on the way to %s" % [id, spot])
 		assert_true(await bot.use(heart()), spot)
 		await seconds(0.5)
 		assert_true(den().state_of(id).is_cleared, "%s: cleared in %s" % [id, spot])
