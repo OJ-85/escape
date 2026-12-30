@@ -45,6 +45,16 @@ func test_a_door_opens_and_closes() -> void:
 	assert_true(_is_solid(door))
 
 
+func test_only_a_shut_door_blocks_the_way() -> void:
+	var door: MapDoor = _thing("door", {"axis": "x"}) as MapDoor
+	assert_true(door.interactable.blocks_way)
+	door.open()
+	assert_false(door.interactable.blocks_way)
+	door.close()
+	door.break_down()
+	assert_false(door.interactable.blocks_way)
+
+
 func test_a_locked_door_opens_only_for_someone_with_the_key() -> void:
 	watch_signals(Events.ui)
 	var door: MapDoor = _thing("door", {"lock": "simple", "key": "item.key"}) as MapDoor

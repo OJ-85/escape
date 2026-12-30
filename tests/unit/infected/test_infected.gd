@@ -256,3 +256,14 @@ func test_the_sprinter_tires() -> void:
 	assert_lt(infected.behaviour.chase_speed(), fresh)
 	infected.behaviour.act(infected.def.param("rest_seconds"))
 	assert_eq(infected.behaviour.chase_speed(), fresh)
+
+
+func test_prey_that_is_gone_is_no_target() -> void:
+	var prey: Node2D = Node2D.new()
+	prey.add_to_group(Groups.HUMAN)
+	prey.add_to_group(Groups.ENTITY)
+	_world.add_child(prey)
+	_system._physics_process(0.0)
+	assert_eq(_system.targets(), [prey] as Array[Node2D])
+	prey.free()
+	assert_true(_system.targets().is_empty())

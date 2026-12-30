@@ -37,7 +37,6 @@ func _ready() -> void:
 	_health.died.connect(_on_died)
 	_hurtbox.team = team()
 	_interactable.interacted.connect(_on_interacted)
-	_interactable.condition = _is_free_to_talk
 	LevelBody.follow(self, _apply_level)
 	_rig = ArtRig.new()
 	_rig.rig_id = def.rig
@@ -104,23 +103,6 @@ func talk() -> void:
 		_say(def.barks[_next_bark % def.barks.size()])
 		_next_bark += 1
 	StoryEvents.bus().npc_talked.emit(npc_id)
-
-
-## People rank above things. Without this, whoever stands beside a shut door keeps the player
-## from opening it.
-func _is_free_to_talk(actor: Node) -> bool:
-	var interactor: Interactor = Interactor.of(actor)
-	if interactor == null:
-		return true
-	var here: Vector2 = interactor.global_position
-	var distance: float = here.distance_to(global_position)
-	for area: Area2D in interactor.get_overlapping_areas():
-		var door: MapDoor = area.get_parent() as MapDoor
-		if door == null or door.is_open or not door.interactable.can_interact(actor):
-			continue
-		if here.distance_to(door.global_position) < distance:
-			return false
-	return true
 
 
 func _on_interacted(actor: Node) -> void:

@@ -130,6 +130,7 @@ func _refresh() -> void:
 	_hurt_shape.set_deferred("disabled", is_broken)
 	_shadow.visible = is_shut
 	interactable.enabled = not is_broken
+	interactable.blocks_way = is_shut
 	if is_locked:
 		interactable.prompt_key = &"world.door.locked"
 	else:

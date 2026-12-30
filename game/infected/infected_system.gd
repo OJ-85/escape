@@ -77,8 +77,12 @@ func spawn(
 	return infected
 
 
-## Everything they hunt, refreshed every physics frame.
+## Everything they hunt, refreshed every physics frame. Whoever asks earlier in a frame than that
+## must not get somebody who has left since.
 func targets() -> Array[Node2D]:
+	for index: int in range(_targets.size() - 1, -1, -1):
+		if not is_instance_valid(_targets[index]):
+			_targets.remove_at(index)
 	return _targets
 
 
