@@ -485,7 +485,9 @@ func _fight_mother() -> bool:
 	if not await _me.cope():
 		return false
 	await _me.bot.seconds(1.0)
-	return _den_state(SCHOOL).is_cleared and await _leave_den()
+	# Out in any case: from below no way leads home, and the next try starts at the stairs.
+	var has_won: bool = _den_state(SCHOOL).is_cleared
+	return await _leave_den() and has_won
 
 
 # --- People and quests
