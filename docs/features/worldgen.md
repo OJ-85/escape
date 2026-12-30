@@ -44,6 +44,7 @@ All points are metres from the north-west corner of the part that can be walked 
 | `grounds` | a `shape` that is always one `yard`, by its `name` |
 | `fences` | a straight line `at`, and the `share` that still stands |
 | `spots` | places that may only stand here: the cell `anchor` of the place stands on one of the points `at`. Every crossing needs one, and so does a place with rails or a quay. |
+| `lots` | the middles of building lots, for a dense town. Places without a spot then stand only there, in any order. Leave 5 m between two lots, and some lots more than a run needs. |
 | `flips` | `"x"`, `"y"`: the plan may be mirrored that way. Leave out `x` when a crossing is in the east or west. |
 
 - All other places find room along the roads, with an exit towards the road when possible. `near` and `apart` count blocks as before, which are now only a measure of distance.
@@ -75,6 +76,7 @@ With `roofways` in the region file, neighbours are joined from roof to roof acro
 - A place takes part when its roof has ports: `<letter> roof_port`, on two cells side by side at the edge of the map. It is the only floor that `mapc` allows at the edge of a roof. Give a place a port on each side, or it can only be joined on some.
 - Every step from port to port has to be possible: no floor of the roof may be cut off, except by a jump, a vault or a zipline.
 - Catwalks run over the road between two facing places, from port to port. Ports at the same height give a straight one.
+- On a drawn ground plan two places are joined when a catwalk of at most `reach_m` can run between them without passing over a third one. They need at least 4 m between them. Scenes keep clear of every possible catwalk.
 - A place without ports is left out and can cut others off, so a region like this needs few of those and few empty blocks. The generator tries again until all are joined.
 - `RoofRunner` in `tests/scenario/worldgen/` takes the bot over the roofs. Try it by hand in the sandbox `worldgen/roofs`.
 
