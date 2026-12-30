@@ -173,9 +173,13 @@ func _build(places: Array[HideoutBarricade], what: String) -> void:
 		if not place.is_built:
 			if _me.spare_wood() < 4:
 				continue
+			# In a large building the next door is a longer walk than a step.
+			if not await _me.go(place.global_position, 3.0):
+				continue
 			# From the middle of the door, the door itself would be used.
-			await _step_inside(place, 0.8, 0.45)
-			await _me.bot.use(place, 6.0)
+			place._choose_side()
+			await _step_inside(place, 0.8, 0.45 * signf(place._interactable.position.x))
+			await _me.bot.use(place._interactable, 6.0)
 		if place.is_built:
 			built += 1
 	_log.say("%d of %d %s are boarded up" % [built, places.size(), what], _me.player())

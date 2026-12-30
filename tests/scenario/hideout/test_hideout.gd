@@ -85,6 +85,24 @@ func test_claiming_needs_an_empty_building_with_shut_doors() -> void:
 	assert_signal_emitted_with_parameters(Events.hideout, "claimed", [_home.area.id])
 
 
+## As in the firehouse, where a wall runs beside the door, and at the mast, where a chair stands.
+func test_boards_go_up_from_the_other_side_when_one_side_is_blocked() -> void:
+	var place: HideoutBarricade = _barricade_near(DOOR)
+	var chair: StaticBody2D = StaticBody2D.new()
+	chair.collision_layer = Layers.bit(Layers.Category.LOW, Layers.Level.STREET)
+	var shape: CollisionShape2D = CollisionShape2D.new()
+	shape.shape = RectangleShape2D.new()
+	(shape.shape as RectangleShape2D).size = Vector2(32, 32)
+	chair.add_child(shape)
+	chair.position = place.global_position + Vector2(32, -32)
+	_box.add_child(chair)
+	await bot.go_to(DOOR + Vector2(-10, -26), 4.0)
+	await bot.frames(2)
+	var work_time: float = Content.tuning(&"hideout").number("barricade.build_seconds")
+	await bot.hold(&"interact", work_time + 0.1)
+	assert_true(place.is_built)
+
+
 func test_boards_are_built_repaired_and_taken_down_by_hand() -> void:
 	var place: HideoutBarricade = _barricade_near(DOOR)
 	var tuning: TuningTable = Content.tuning(&"hideout")
