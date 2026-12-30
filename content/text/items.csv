@@ -94,3 +94,7 @@ items.screen.put,Put here
 items.screen.store_materials,Store materials
 items.fact.heal,Health +{amount}
 items.fact.protection,Protection {share}%
+items.tip.held,In your hand: {item}
+items.tip.ready,On the hotbar: {item}
+items.tip.worn,You wear: {item}
+items.tip.carried,You carry {count} of these.
