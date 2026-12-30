@@ -16,7 +16,7 @@ flow.advice.2,Be behind a good door by 21:00. That is when the light goes and th
 flow.advice.3,By day the Pale hide in the dark. Think twice before you enter an unlit building.
 flow.advice.4,Ultraviolet light burns the Pale. It also tells them where you are.
 flow.advice.5,Sleeping saves your run.
-flow.advice.6,Your torch shows you the way. It shows others the way to you.
+flow.advice.6,Your flashlight shows you the way. It shows others the way to you.
 flow.load.missing,That save no longer exists.
 flow.load.damaged,"That save is damaged, and so is its backup."
 flow.load.newer,That save was made by a newer version of the game.
@@ -33,3 +33,5 @@ flow.setting.window_mode.windowed,Windowed
 flow.setting.window_mode.fullscreen,Borderless full screen
 flow.setting.window_mode.exclusive,Exclusive full screen
 flow.setting.vsync,Vertical sync
+flow.setting.window_mode.about,Borderless switches between windows the fastest.
+flow.setting.vsync.about,Stops the picture from tearing. Off can feel quicker.

@@ -3,11 +3,12 @@ extends Node
 ## Repairs settings at start, writes changes to disk, and applies the window settings.
 
 const WINDOW_MODE: StringName = &"setting.video.window_mode"
+const MONITOR: StringName = &"setting.video.monitor"
 const VSYNC: StringName = &"setting.video.vsync"
 const FRAME_LIMIT: StringName = &"setting.video.frame_limit"
 const RESOLUTION: StringName = &"setting.video.resolution"
-## More lines than this are left out when the player wants it.
-const FEWER_LINES: int = 1080
+## The world is laid out for this many lines, whatever the screen has.
+const LINES: int = 1080
 const WINDOW_MODES: Dictionary[StringName, DisplayServer.WindowMode] = {
 	&"windowed": DisplayServer.WINDOW_MODE_WINDOWED,
 	&"fullscreen": DisplayServer.WINDOW_MODE_FULLSCREEN,
@@ -28,6 +29,9 @@ func begin() -> void:
 	if OS.has_feature("web"):
 		FlowBrowser.begin()
 	repair()
+	# Without a choice the system decides where the window opens.
+	if monitor() > 0:
+		_apply(MONITOR)
 	_apply(WINDOW_MODE)
 	_apply(VSYNC)
 	_apply(FRAME_LIMIT)
@@ -78,6 +82,10 @@ func _apply(id: StringName) -> void:
 			)]
 			if DisplayServer.window_get_mode() != mode:
 				DisplayServer.window_set_mode(mode)
+		MONITOR:
+			var screen: int = screen_for(monitor(), DisplayServer.get_screen_count())
+			if DisplayServer.window_get_current_screen() != screen:
+				DisplayServer.window_set_current_screen(screen)
 		VSYNC:
 			var vsync: DisplayServer.VSyncMode = (
 				DisplayServer.VSYNC_ENABLED if Settings.is_on(id) else DisplayServer.VSYNC_DISABLED
@@ -87,7 +95,19 @@ func _apply(id: StringName) -> void:
 		FRAME_LIMIT:
 			Engine.max_fps = frame_limit()
 		RESOLUTION:
-			get_window().content_scale_mode = scale_mode_for(get_window().size.y)
+			draw_with_lines(get_window(), (Settings.value(id) as String).to_int())
+
+
+## The number of the chosen monitor, from 1. 0 means the main one.
+static func monitor() -> int:
+	return (Settings.value(MONITOR) as String).to_int()
+
+
+## A monitor that is no longer plugged in must not take the window with it.
+static func screen_for(number: int, screens: int) -> int:
+	if number < 1 or number > screens:
+		return DisplayServer.get_primary_screen()
+	return number - 1
 
 
 ## 0 means no limit.
@@ -95,8 +115,15 @@ static func frame_limit() -> int:
 	return (Settings.value(FRAME_LIMIT) as String).to_int()
 
 
-## Draws the picture at its own size and stretches it, if that is fewer lines than the window has.
-static func scale_mode_for(lines: int) -> Window.ContentScaleMode:
-	if Settings.value(RESOLUTION) as String != "native" and lines > FEWER_LINES:
-		return Window.CONTENT_SCALE_MODE_VIEWPORT
-	return Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+## Draws the picture with fewer lines than the window has and stretches it. The game shows as
+## much of the world as before. 0 means as many lines as the window has.
+static func draw_with_lines(window: Window, lines: int) -> void:
+	var is_smaller: bool = lines > 0 and lines < window.size.y
+	var mode: Window.ContentScaleMode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	var height: int = LINES
+	if is_smaller:
+		mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+		height = lines
+	window.content_scale_mode = mode
+	window.content_scale_size = Vector2i(roundi(height * 16.0 / 9.0), height)
+	window.content_scale_factor = float(height) / LINES

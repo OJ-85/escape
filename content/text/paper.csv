@@ -1,15 +1,15 @@
 keys,en
 paper.item.uniform.name,Contractor's uniform
 paper.item.uniform.desc,"Blue overalls of Halden Sanitation. While you wear them and behave, the Authority sees one of its own."
-paper.toast.blown,They know you are no contractor
-paper.toast.holds_again,Nobody is looking for a contractor any more
+paper.toast.blown,They know you're no contractor
+paper.toast.holds_again,Nobody's looking for a contractor anymore
 paper.panel.blown,Your disguise is blown
 paper.panel.weapon,Put the weapon away
-paper.panel.sprint,Do not run
-paper.panel.sneak,Do not creep
+paper.panel.sprint,Don't run
+paper.panel.sneak,Don't creep
 paper.panel.face,The lieutenant knew this face. Turn away.
 paper.panel.line,Keep your place in the line
-paper.panel.trespass,You have no business here
+paper.panel.trespass,You've got no business here
 paper.panel.veins,Your veins show. Keep your distance.
 paper.panel.close,Not so close
 paper.panel.watched,They see a contractor
@@ -17,83 +17,83 @@ paper.panel.unwatched,Nobody is looking
 paper.item.orders.name,Transfer order
 paper.item.orders.desc,"Robin Aldous, Halden Sanitation. Entered on day 23. Released through Checkpoint 9."
 paper.item.sample.name,Vial of clean blood
-paper.item.sample.desc,"Somebody else's, and warm from your pocket. It will do for one test."
+paper.item.sample.desc,"Somebody else's, and warm from your pocket. It'll do for one test."
 paper.hand.name,Contractor
 paper.mott.name,Sergeant Mott
-paper.mott.bark_1,Keep the road clear.
+paper.mott.bark_1,Road clear. Keep the road clear.
 paper.ilves.name,Corporal Ilves
-paper.ilves.bark_1,Wait until you are called.
+paper.ilves.bark_1,"Wait till you're called, please."
 paper.drost.name,Lieutenant Drost
 paper.drost.bark_1,As you were.
 paper.nell.name,Nell
-paper.nell.bark_1,Eyes front. That is what they like.
-paper.hand_1.bark_1,Six weeks in here. Six.
-paper.hand_2.bark_1,Do not talk in the line.
+paper.nell.bark_1,Eyes front. They like eyes front.
+paper.hand_1.bark_1,Six weeks in here. Six. For truck washing.
+paper.hand_2.bark_1,Shh. Not in the line.
 paper.route.name,Paper
-paper.route.plan,"Walk out through Checkpoint 9 as a contractor of the Authority. A uniform, a transfer order, and blood that does not show."
+paper.route.plan,"Walk out through Checkpoint 9 as a contractor of the Authority. A uniform, a transfer order, and blood that doesn't show."
 paper.need.uniform,A contractor's uniform
 paper.need.uniform_hint,The contractors of the Buffer kept theirs in the motor pool. Take it off to pack it.
 paper.need.orders,A transfer order with a stamp and a name
 paper.need.orders_hint,Emmett Sayre in the Brennock terminal draws the sheet.
-paper.need.blood,"Blood that passes: a Viral Load below 20, or a clean vial and eyes that have not turned"
+paper.need.blood,"Blood that passes: a Viral Load below 20, or a clean vial and eyes that haven't turned"
 paper.need.blood_hint,Dr. Okafor at the field hospital can draw a vial. Carry it with you.
 paper.finale.title,Robin Aldous
-paper.finale.summary,"Walk through Checkpoint 9 by day. Put on the uniform, keep your hands empty, do not run, and know what your papers say."
+paper.finale.summary,"Walk through Checkpoint 9 by day. Put on the uniform, keep your hands empty, don't run, and know what your papers say."
 paper.toast.failed,You tear off the uniform. There are copies of everything at the board.
 paper.finale.dress,Put on the uniform
 paper.finale.gate,"Show your papers to the sergeant on the road at Checkpoint 9, by day"
-paper.finale.line,Stand at the end of the line in the yard until you are called
+paper.finale.line,Stand at the end of the line in the yard until you're called
 paper.finale.blood,Take the blood test in the tent
-paper.finale.out,Walk to the inner gate. Do not run.
-paper.mott.shut,The line opens at seven and closes at nine in the evening. Come back by daylight.
-paper.mott.who,"Contractors only, in uniform. Step away from the barrier."
+paper.finale.out,Walk to the inner gate. Don't run.
+paper.mott.shut,"Line's seven to nine. Seven in the morning, nine at night. Come back when there's a line."
+paper.mott.who,"Contractors only. In uniform. Off the barrier, please, thank you, off."
 paper.mott.look,"The sergeant holds your sheet up to the light, and then looks at you the same way."
-paper.mott.name_ask,Name?
+paper.mott.name_ask,Name.
 paper.mott.name_1,Robin Aldiss.
 paper.mott.name_2,Robin Aldous.
-paper.mott.name_3,It is on the sheet.
-paper.mott.name_bad,"It says Aldous. I would know my own name before breakfast, but that is me."
-paper.mott.firm_ask,And you work for?
+paper.mott.name_3,It's on the sheet.
+paper.mott.name_bad,Says Aldous. Most people get that one.
+paper.mott.firm_ask,Firm.
 paper.mott.firm_1,Halden Sanitation.
 paper.mott.firm_2,Ostrander.
 paper.mott.firm_3,The motor pool.
-paper.mott.firm_bad,"Not according to this, you do not."
-paper.mott.day_ask,Which day did you come in?
+paper.mott.firm_bad,Not what it says here.
+paper.mott.day_ask,Day you came in.
 paper.mott.day_1,Day 16.
-paper.mott.day_2,I have lost count.
+paper.mott.day_2,I've lost count.
 paper.mott.day_3,Day 23.
-paper.mott.day_bad,"Long shift, was it?"
-paper.mott.caught,Stay exactly where you are.
-paper.mott.pass_1,"Fine. Through the gap into the yard, end of the line. Hands where we can see them."
-paper.mott.pass_drost,"Lieutenant Drost walks the line today. You two shared a hut, so you will have things to talk about."
-paper.mott.pass_free,Nobody walks the line today. Captain Reyes wanted the lieutenant for something.
-paper.ilves.ask,Left sleeve up. It takes a second.
+paper.mott.day_bad,"Long shift, huh."
+paper.mott.caught,"Yeah, no. Stay right there."
+paper.mott.pass_1,"Fine. Through the gap, into the yard, end of the line. Hands where we can et cetera."
+paper.mott.pass_drost,Lieutenant Drost's walking the line today. Says here you two shared a hut. So that'll be nice.
+paper.mott.pass_free,Nobody walking the line today. Captain wanted the lieutenant for something. Don't ask me.
+paper.ilves.ask,"Left sleeve up, please. It takes a second. Most people look at the wall."
 paper.ilves.watched,The guard at the door has not taken their eyes off your hands.
 paper.ilves.arm,(Hold out your own arm.)
 paper.ilves.swap,(Palm the vial and let Ilves draw from that.)
 paper.ilves.wait,Give me a moment.
 paper.ilves.needle,The needle goes in. The strip lies on the tray between you.
 paper.ilves.swapping,"You cough, and turn, and the vial is where your arm should be."
-paper.ilves.clean_own,"White. You would be surprised how rarely I see that. Go on, out to the road and through."
-paper.ilves.swapped,"White. Cold hands, though. Go on, out to the road and through."
+paper.ilves.clean_own,"White. Oh, that's nice. I don't get many of those. Out to the road, and straight on through."
+paper.ilves.swapped,"White. Your hands are freezing, though. Have some tea after. Out to the road, and straight on."
 paper.ilves.positive,The strip goes dark from one end to the other. Ilves takes one step back.
 paper.ilves.guard,Guard. Guard!
-paper.ilves.eyes,I do not need the strip. Look at me. Look at me. Guard!
-paper.ilves.noticed,What is that in your hand? Guard!
+paper.ilves.eyes,"I don't, I don't need the strip. Look at me. Oh, no. Guard!"
+paper.ilves.noticed,"Sorry, what's that in your hand? No, the other one. Guard!"
 paper.nell.look,The woman ahead of you keeps her sleeve pulled down over her wrist.
-paper.nell.a_1,My bunkmate bit me on Tuesday. She did not mean to. It hardly shows.
-paper.nell.a_2,My boy is on the other side of that gate. So I am going to the test. What else can I do?
+paper.nell.a_1,"My bunkmate bit me Tuesday. She was asleep, she didn't mean it. You can hardly see, can you? Can you see it?"
+paper.nell.a_2,My boy's at the bus stop on the other side. I told him today. So I'm going in there and I'm holding out my arm.
 paper.nell.give_clean,(Give her your vial. Your own blood will do.)
-paper.nell.give_need,(Give her your vial. Without it you will not pass.)
-paper.nell.keep,I am sorry.
+paper.nell.give_need,(Give her your vial. Without it you won't pass.)
+paper.nell.keep,I'm sorry.
 paper.nell.gave_1,She closes her hand around it without looking down.
 paper.nell.gave_2,"His name's Eli. I'll tell him yours, whatever it is."
-paper.drost.a_1,You are not Aldous. Are you? Turn to the light.
-paper.ilves.next,Next.
-paper.ilves.clean,White. Go on through.
-paper.ilves.nell_held,"Dark. I am sorry. Over there, please, and sit down."
-paper.mott.you,You! Aldous!
-paper.mott.luck,You forgot to sign out. Never mind. Good luck out there.
+paper.drost.a_1,Aldous owes me twenty dollars. You don't walk like Aldous. Turn to the light.
+paper.ilves.next,"Next, please."
+paper.ilves.clean,White. Straight on through.
+paper.ilves.nell_held,"Dark. I'm so sorry. Over there, please, and sit down."
+paper.mott.you,Hey! Aldous!
+paper.mott.luck,You didn't sign out. Whatever. Good luck out there.
 ending.paper.title,Paper
 ending.paper.gate,"The inner gate rolls shut behind Robin Aldous, who came in on day 23 to wash trucks and went home. You keep walking at the same pace until the road bends."
 ending.paper.nell_out,"At the bus shelter a woman is on her knees in the gravel, holding a boy too big to be held like that. She sees you over his shoulder. She does not say your name. She never learned it."
@@ -115,42 +115,42 @@ paper.stamp.title,The stamp
 paper.stamp.summary,"Every sheet that leaves needs the stamp of Checkpoint 9, and the stamp never leaves the office there. In uniform, with empty hands and no hurry, you may get to it."
 paper.name.ask,Ask Amsel at the field hospital for a name
 paper.name.title,Somebody else
-paper.name.summary,A stamp without a name in the register is only ink. Amsel at the field hospital keeps the register.
+paper.name.summary,"Without a name in the register, a stamp is only ink. Amsel at the field hospital keeps the register."
 paper.blood.draw,Get a vial of clean blood from Dr. Okafor
 paper.blood.title,Clean blood
-paper.blood.summary,"The test at the gate shows Pallor from a Viral Load of 20. Dr. Okafor at the field hospital can draw blood that does not show it. If yours stays below 20, you do not need it."
-paper.price_ask.a_1,Everybody wants to. You have at least thought about how.
-paper.price_ask.a_2,"I draw the sheet. For that I need two rolls of tape and electronics for my lamp, two of those."
-paper.price_ask.a_3,"The rest you fetch yourself. A uniform, a stamp, a name, and blood that behaves."
+paper.blood.summary,"The test at the gate shows Pallor from a Viral Load of 20. Dr. Okafor can draw blood that doesn't show it. If yours stays below 20, you don't need it."
+paper.price_ask.a_1,A great many people say that to me. You're the first this week to say it without crying.
+paper.price_ask.a_2,"I draw the sheet, and I draw it beautifully. For that I'd need two rolls of tape, and electronics for my poor lamp. Two of those."
+paper.price_ask.a_3,"The rest you'd have to fetch yourself. A uniform, a stamp, a name, and blood with good manners."
 paper.price_ask.yes,Tape and electronics.
 paper.not_now,Not now.
 paper.price_ask.topic,I want to go out through Checkpoint 9.
-paper.price_pay.a_1,"Then I have light, and you have this. Do not fold it."
+paper.price_pay.a_1,"How very prompt. Let there be light. And this is for you. I beg you, don't fold it."
 paper.price_pay.a_2,The contractors kept their overalls in the motor pool. The stamp is in the office at the checkpoint itself.
-paper.price_pay.a_3,Put the overalls on before you go near the stamp. Nobody looks at the one who washes the trucks.
-paper.price_pay.a_4,"Then find Amsel at the field hospital. Amsel keeps the register, and dislikes it."
-paper.price_pay.topic,I have the tape and the electronics.
-paper.crew.a_1,"One sheet, one person. That is what I said, and it is still true."
-paper.crew.a_2,"But a contractor may bring a crew. It is a longer sheet. Three more rolls of tape, and they go ahead of you with the early shift."
+paper.price_pay.a_3,"Do put the overalls on before you go near it. Nobody ever looks at whoever washes the trucks. It's a scandal, really."
+paper.price_pay.a_4,"Then find Amsel, at the field hospital. A charming person. Keeps the register, and hates every page."
+paper.price_pay.topic,I've got the tape and the electronics.
+paper.crew.a_1,"One sheet, one person. I did say so, and I hate to go back on a thing I said."
+paper.crew.a_2,"A contractor may bring a crew, mind you. It's a longer sheet. Three more rolls of tape, and they'd go ahead with the early shift."
 paper.crew.yes,(Give Sayre three rolls of tape.)
-paper.crew.done_1,Good. Tell them to look bored. It is the only thing I cannot draw.
-paper.crew.topic,I will not be alone.
+paper.crew.done_1,"You're generous, and it suits you. Do tell them to look bored. I can't draw bored."
+paper.crew.topic,I won't be alone.
 paper.name_ask.look,"Amsel looks at the stamp for a long time, and then at the door."
-paper.name_ask.a_1,"Robin Aldous. Halden Sanitation, came in on day 23. Never signed out, because nobody signs out from a burn pit."
-paper.name_ask.a_2,"Learn it. Name, company, day. Mott at the barrier asks all three."
-paper.name_ask.a_3,"And mind Lieutenant Drost. They shared a hut for a month. Drost knows that face, so do not show yours."
+paper.name_ask.a_1,"Aldous, Robin. Halden Sanitation. Entered, day 23. Released, blank. One does not sign out from a burn pit."
+paper.name_ask.a_2,"Please learn it in this order. Name, company, day. Sergeant Mott will ask all three."
+paper.name_ask.a_3,"Further. Lieutenant Drost. Shared a hut with Aldous for a month, and will know the face. Kindly do not show yours."
 paper.name_ask.yes,Robin Aldous. Day 23.
-paper.name_ask.why,Why do you help me?
-paper.name_ask.why_1,"Because then one line in this book will say released, and be true."
+paper.name_ask.why,Why are you helping me?
+paper.name_ask.why_1,"There is a column for released. I would like to write in it once. I am sorry, that is not a proper reason."
 paper.name_ask.topic,I need a name for this sheet.
-paper.blood_ask.a_1,For the gate. You are not the first who asks. Let me see your arm.
-paper.blood_ask.a_own,"Yours is still clean. I can draw it now, and then it stays clean whatever happens to you."
-paper.blood_ask.a_other,"Not yours, no. Amsel's would do. Amsel is frightened of getting ill, so it costs one suppressant."
+paper.blood_ask.a_1,For the gate. Sit. You're the third this month. Make a fist.
+paper.blood_ask.a_own,"Still clean. I can draw it now, and then, let go, then it stays clean whatever you catch later."
+paper.blood_ask.a_other,"Not yours, no. Amsel's would do. Amsel's scared stiff of getting ill, so that's one suppressant. You can let go."
 paper.blood_ask.own,Draw mine.
 paper.blood_ask.pay,(Give Okafor a suppressant.)
-paper.blood_ask.done_1,"Keep it warm and keep it hidden. If your eyes turn, throw it away, because then it will not help you."
+paper.blood_ask.done_1,"Keep it warm. Keep it out of sight. Look up. If your eyes turn, throw it away, it's no use to you then."
 paper.blood_ask.topic,I need blood that passes the test.
-paper.spare.a_1,"You lost one? I have another, with a hole in it. Two pieces of cloth, and the hole is your business."
+paper.spare.a_1,"Lost your unit? I can do you another, lightly ventilated. Two pieces of cloth, friend, and I never saw the hole."
 paper.spare.yes,(Give Doyle two pieces of cloth.)
 paper.spare.topic,Do you have a contractor's uniform?
 paper.use.uniform,Take a uniform

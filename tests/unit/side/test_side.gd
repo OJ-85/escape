@@ -16,8 +16,9 @@ func test_there_are_fifteen_and_each_has_a_choice_of_ends_or_steps() -> void:
 		assert_gte((story as QuestDef).stages.size(), 1, story.id)
 
 
-## Landmarks are in every run. Other places are drawn, and a story must not depend on luck.
-func test_every_spot_is_in_a_place_that_every_run_has() -> void:
+## Landmarks are in every run. A story that needs another place must only be offered in runs that
+## have it, or somebody would look for it in vain.
+func test_every_spot_is_in_a_place_that_stands_when_its_story_is_offered() -> void:
 	var always: Dictionary[StringName, bool] = {}
 	for each: ContentDef in Content.registry(&"regions").all():
 		for run_seed: int in 12:
@@ -31,8 +32,27 @@ func test_every_spot_is_in_a_place_that_every_run_has() -> void:
 						always.erase(id)
 	for each: ContentDef in Content.registry(SideSystem.KIND).all():
 		var spot: SideSpotDef = each as SideSpotDef
-		assert_true(always.has(spot.location), "%s in %s" % [spot.id, spot.location])
+		assert_true(
+			always.has(spot.location) or _asks_for(spot), "%s in %s" % [spot.id, spot.location]
+		)
 		assert_ne(spot.person == &"", spot.dialogue == &"", "%s is one of the two" % spot.id)
+
+
+## Whether every story that uses a spot asks for its place. A person may stand there anyway.
+func _asks_for(spot: SideSpotDef) -> bool:
+	var stories: Array[StringName] = []
+	for condition: Dictionary in spot.when:
+		if condition.has("quest"):
+			stories.append(StringName(condition["quest"] as String))
+	if spot.person != &"":
+		for story: ContentDef in _stories():
+			if '"at":"%s"' % spot.location in JSON.stringify((story as QuestDef).stages):
+				stories.append(story.id)
+	for id: StringName in stories:
+		var wanted: Dictionary = {"if": "place_stands", "location": String(spot.location)}
+		if not (Content.quests.get_def(id) as QuestDef).requires.has(wanted):
+			return false
+	return not stories.is_empty()
 
 
 ## Hideouts are the player's homes, and nobody else may be living there. The first depot is where

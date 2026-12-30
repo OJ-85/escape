@@ -16,12 +16,17 @@ func _init() -> void:
 	title_key = &"ui.settings.title"
 
 
-## The settings of a category, in the order of their IDs.
+## The settings of a category, in the order that they ask for.
 static func defs_of(category: StringName) -> Array[SettingDef]:
 	var result: Array[SettingDef] = []
 	for def: ContentDef in Content.registry(&"settings").all():
-		if (def as SettingDef).category == category:
-			result.append(def as SettingDef)
+		var setting: UiSettingDef = def as UiSettingDef
+		if setting.category == category and setting.is_offered(DisplayServer.get_screen_count()):
+			result.append(setting)
+	result.sort_custom(
+		func(a: UiSettingDef, b: UiSettingDef) -> bool:
+			return a.order < b.order if a.order != b.order else String(a.id) < String(b.id)
+	)
 	return result
 
 
@@ -63,7 +68,22 @@ func _page(category: StringName) -> Control:
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	rows.add_child(_spacer())
 	rows.add_child(reset)
-	return scroll_list(rows)
+	var page: VBoxContainer = UiKit.column(UiControlsPage.GAP)
+	var list: ScrollContainer = scroll_list(rows)
+	list.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(list)
+	page.add_child(_about_line(defs, rows))
+	return page
+
+
+## Says what the setting with the focus does. Below the list, where the eye can find it.
+func _about_line(defs: Array[SettingDef], rows: VBoxContainer) -> Label:
+	var about: Label = UiKit.plain_label("")
+	for index: int in defs.size():
+		var def: UiSettingDef = defs[index] as UiSettingDef
+		var text: String = Localization.text(def.about_key()) if def.has_about() else ""
+		(rows.get_child(index) as UiRow).focused.connect(func() -> void: about.text = text)
+	return about
 
 
 func _spacer() -> Control:

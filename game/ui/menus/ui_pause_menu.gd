@@ -4,6 +4,7 @@ extends UiLayer
 ## there is something to pause.
 
 const LAYER: int = 50
+const PAUSE_ON_LEAVING: StringName = &"setting.gameplay.pause_unfocused"
 
 var screen: UiPauseScreen = null
 
@@ -27,6 +28,12 @@ func _process(_delta: float) -> void:
 			_resuming = false
 			GameFlow.change_to(GameFlow.State.PLAYING)
 	elif Input.is_action_just_pressed(&"pause"):
+		open()
+
+
+## Somebody who switches to another window must not die there unseen.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and Settings.is_on(PAUSE_ON_LEAVING):
 		open()
 
 

@@ -23,5 +23,7 @@ static func offers(faction: String, day: int) -> Array[StringName]:
 	var result: Array[StringName] = []
 	while result.size() < JOBS_A_DAY and not templates.is_empty():
 		var def: JobDef = templates.pop_at(random.randi_range(0, templates.size() - 1))
-		result.append(def.quests()[random.randi_range(0, def.targets.size() - 1)])
+		var quests: Array[StringName] = def.quests_here()
+		if not quests.is_empty():
+			result.append(quests[random.randi_range(0, quests.size() - 1)])
 	return result

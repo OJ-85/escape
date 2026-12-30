@@ -41,3 +41,12 @@ func test_the_keys_of_the_browser_do_not_clash() -> void:
 			used.append(UiBindings.encode(event))
 	for action: StringName in UiBindings.WEB_KEYS:
 		assert_does_not_have(used, "key:%d" % UiBindings.WEB_KEYS[action], action)
+
+
+func test_the_display_keeps_clear_of_the_buttons_of_the_page() -> void:
+	FlowBrowser.keep_clear("0.1 0.3 0.5")
+	assert_almost_eq(UiSafeArea.top, 0.1, 0.001)
+	assert_almost_eq(UiSafeArea.corner, Vector2(0.3, 0.5), Vector2(0.001, 0.001))
+	FlowBrowser.keep_clear("")
+	assert_almost_eq(UiSafeArea.top, 0.1, 0.001, "an old page says nothing")
+	UiSafeArea.cover(0.0, Vector2.ZERO)

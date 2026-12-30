@@ -201,6 +201,8 @@ func load_state(state: Dictionary) -> void:
 			continue
 		var def: QuestDef = Content.quests.get_def(id) as QuestDef
 		var progress: QuestProgress = QuestProgress.from_dict(def, entry)
+		if progress.state == ACTIVE and _has_lost_its_place(progress):
+			continue
 		_progress[id] = progress
 		if progress.state == ACTIVE:
 			_start_objectives(progress)
@@ -208,6 +210,20 @@ func load_state(state: Dictionary) -> void:
 
 
 # --- Inside
+
+
+## After an update a run can have a new layout, without a place that a quest still leads to. Such
+## a quest is forgotten, so that it can be taken again if it is offered.
+func _has_lost_its_place(progress: QuestProgress) -> bool:
+	for data: Dictionary in progress.def.objectives(progress.stage):
+		var place: String = data.get("location", data.get("at", "")) as String
+		if (
+			place.begins_with("location.")
+			and not progress.is_objective_done(StringName(data["id"] as String))
+			and not StoryRules.is_met({"if": "place_stands", "location": place})
+		):
+			return true
+	return false
 
 
 func _with_state(states: Array[StringName]) -> Array[StringName]:

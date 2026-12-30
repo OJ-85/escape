@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.combat.hit_stop",
+    "order": 55,
     "name_key": "combat.settings.hit_stop",
     "category": "accessibility",
     "type": "toggle",
@@ -8,6 +9,7 @@
   },
   {
     "id": "setting.combat.close_camera",
+    "order": 47,
     "name_key": "combat.settings.close_camera",
     "category": "interface",
     "type": "toggle",
