@@ -6,6 +6,12 @@ func _init() -> void:
 	Debug.register(
 		&"quest", "quest [start|finish|fail|track] [quest]", "List or change quests", _quest
 	)
+	Debug.register(
+		&"quest_place",
+		"quest_place [number|run]",
+		"Put what can be in several places into this one, or where the run has it",
+		_place
+	)
 	Debug.register(&"flag", "flag [flag] [off]", "Set or clear a story flag", _flag)
 
 
@@ -30,6 +36,13 @@ func _quest(words: PackedStringArray) -> String:
 		"track":
 			quests.tracked = id
 	return "%s is %s %s" % [id, quests.state_of(id), quests.stage_of(id)]
+
+
+func _place(words: PackedStringArray) -> String:
+	if words.size() != 1 or not (words[0].is_valid_int() or words[0] == "run"):
+		return "Usage: quest_place <number>, from 0, or quest_place run"
+	QuestDef.fixed_place = -1 if words[0] == "run" else words[0].to_int()
+	return "Applies to stages that begin from now on"
 
 
 func _list(quests: QuestLog) -> String:

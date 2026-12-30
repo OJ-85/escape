@@ -58,7 +58,7 @@ A first name and a family name belong to one person, unless two people are relat
 | Magda Kowal | boat mechanic | Stacks |
 | Carmen Ruiz | dispatch | Stacks |
 | Odile Mercer | trader | Stacks |
-| Old Tam | kept the harbour lights | Stacks |
+| Old Tam | kept the harbor lights | Stacks |
 | Emil Voss | owes Brandt | Stacks |
 | Dell Harrow | the Foreman | Stacks |
 | Hanne | lit the lamp for the man in the crane | mentioned |
@@ -119,7 +119,7 @@ Families: Alvarado, Bell.
 
 - American English: gray, neighbor, flashlight, truck, apartment, "Mom".
 - Contractions by default. Only Strand, Solvay, Aurel, Amsel at his desk and the Authority on the air leave them out, and it should be heard as a choice.
-- Do not reach for eleven or forty. When a number is needed, pick one that nobody else has said. Two hundred and six belongs to Osei, four thousand three hundred and six to the head count.
+- Do not reach for eleven or forty. When a number is needed, pick one that nobody else has said. Nineteen belongs to the people at Saint Brendan's, two hundred and six to Osei, four thousand three hundred and six to the head count.
 - Do not end every speech on a neat reversal ("It is not X. It is Y."). One in a conversation is plenty. Let people stop in the middle, answer a different question, or say something practical.
 - No line is longer than two lines on the screen, and no answer longer than one.
 - If two answers lead to the same reply, the reply has to fit both. Otherwise write two.

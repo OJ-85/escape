@@ -10,6 +10,21 @@ In the middle of every escape route the player takes something that somebody wan
 | `heist.air.instruments` | the instruments, drone shed in The Buffer | drones, then a patrol |
 | `heist.paper.uniform` | the uniform, motor pool in The Buffer | an inspection, which a worn uniform fools |
 
+## Two places for each key item
+
+A run has each key item in one of two places, see `places` in `quests.md`. `quest_place 1` in the console puts everything in the second one.
+
+| Item | First place | Second place, cell |
+| --- | --- | --- |
+| Gearbox | the container port, The Stacks | the rail yard, The Stacks (50, 16) |
+| Valve | Saint Anselm, Brennock | the clinic, Millrace (20, 8) |
+| Survey sheet | Company Row, Coldwater Valley | Harker Chapel, Coldwater Valley (28, 15) |
+| Rotor blade | the roof of Meridian Tower, Brennock | Fourth Street Parking, Brennock (32, 12) |
+| Instruments | the drone shed, The Buffer | the relay station, The Buffer (7, 14) |
+| Uniform | the motor pool, The Buffer | the field hospital, The Buffer (12, 26) |
+
+The first places are markers of the maps, the second ones cells in the quest files. Whoever redraws one of these maps moves the cell along: it has to be free, on the street level and reachable from an exit. `tests/scenario/heists/test_other_places.gd` tells when it is not.
+
 ## Adding one
 
 1. An entry in `content/heists/<feature>.json`. `away_m` and `least_seconds` say when it is won, `carry_speed` slows the player for something heavy, and each of the `waves` names an enemy, a count, the second it comes and a message.
@@ -41,6 +56,6 @@ Side spots in `content/side/heists.json` put a way out on the board before the p
 | --- | --- | --- |
 | River | the satchel at the river bridge, Millrace | the marked box at the freight tunnel, Brennock: fuel, and the Ferrymen think better of the player |
 | Under | the surveyor's case at the water tower, Millrace | the mine rescue cabinet in the hospital, Brennock: a respirator and a filter |
-| Air | the crew's log in Meridian Tower, Brennock | the rotor blade on the roof above |
+| Air | the crew's log in Meridian Tower, Brennock | the rotor blade, on the roof above or at Fourth Street Parking |
 | Signal | the main story of Millrace | the whole route is in Brennock |
 | Paper | Emmett Sayre, Brennock | Sayre's price |

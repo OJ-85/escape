@@ -19,6 +19,7 @@ func setup(infected: Infected) -> void:
 	HealthComponent.of(body).modifiers.append(_take_hit)
 	var agent: NavigationAgent2D = body.get_node("Agent")
 	agent.max_speed = maxf(agent.max_speed, Units.m(body.def.param("charge_speed_mps")))
+	ChargeMark.put_on(body)
 
 
 func wants_special(target: Node2D) -> bool:

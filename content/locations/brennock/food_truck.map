@@ -1,0 +1,30 @@
+// Tacos until ten. A food truck with its hatch open. The till is full. The fridge is not.
+@location location.brennock.food_truck
+@name brennock.place.food_truck
+@size 13 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+V prop asset=sprite.world.van physics=low
+T prop asset=sprite.world.picnic_table physics=low
+r prop asset=sprite.world.papers angle=30
+b prop asset=sprite.world.trash_bag angle=50
+1 container kind=fridge loot=loot.common.kitchen
+2 container kind=crate loot=loot.common.kitchen
+L light colour=#ffb366 radius_m=5 flicker=0.5
+
+@level street
+ggggggEgggggg
+gggggggggggbg
+ggIIIIIIggggg
+ggIIVIIIggggg
+ggIIIIII1gggg
+gggLgggg2gggg
+gggggggggggrg
+ggggggggggggg
+gITIgggITIggg
+gggggbggggggg
+gggggrggggggg
+ggggggEgggggg

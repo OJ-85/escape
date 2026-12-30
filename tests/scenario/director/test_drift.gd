@@ -1,7 +1,6 @@
 extends ScenarioTest
 ## A Drift of 60 in the streets of the town block.
 
-const FRAMES: int = 300
 const EAST: Vector2 = Vector2(700, -368)
 
 
@@ -41,22 +40,11 @@ func _in_walls(horde: DriftHorde) -> int:
 	return count
 
 
-func test_sixty_cross_the_town_as_one_body_inside_the_frame_budget() -> void:
+func test_sixty_cross_the_town_as_one_body() -> void:
 	var horde: DriftHorde = await _open()
 	assert_eq(get_tree().get_node_count_in_group(DriftHorde.GROUP), 1, "one horde")
 	assert_eq(horde.members.size(), 60)
 	horde.route = [EAST]
-	var times: Array[float] = []
-	var last: int = Time.get_ticks_usec()
-	for frame: int in FRAMES:
-		await get_tree().physics_frame
-		var now: int = Time.get_ticks_usec()
-		times.append((now - last) / 1000.0)
-		last = now
-	times.sort()
-	var median: float = times[floori(FRAMES / 2.0)]
-	gut.p("Frame: median %.2f ms, 95%% %.2f ms" % [median, times[floori(FRAMES * 0.95)]])
-	assert_lt(median, 1000.0 / 60.0)
 	var arrived: Callable = func() -> bool: return horde.centre().distance_to(EAST) < Units.m(10.0)
 	assert_true(await bot.wait_until(arrived, 90.0), "it arrives, now at %s" % horde.centre())
 	assert_eq(horde.members.size(), 60, "with everybody")

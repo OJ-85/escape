@@ -52,10 +52,10 @@
         "objectives": [
           {
             "id": "find",
-            "type": "interact",
-            "text_key": "paper.uniform.find",
-            "at": "location.buffer.motor_pool",
-            "place": "buffer.motor_pool.uniform",
+            "places": [
+          {"type": "interact", "text_key": "paper.uniform.find", "at": "location.buffer.motor_pool", "place": "buffer.motor_pool.uniform"},
+          {"type": "handle", "text_key": "places.paper.laundry", "at": "location.buffer.field_hospital", "location": "location.buffer.field_hospital", "column": 12, "row": 26, "prop": "sprite.world.trash_bag", "use_key": "paper.use.uniform"}
+        ],
             "on_done": [{"do": "give_item", "item": "item.contractor_uniform"}, {"do": "heist_begin", "heist": "heist.paper.uniform"}]
           }
         ]

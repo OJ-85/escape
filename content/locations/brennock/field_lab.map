@@ -1,0 +1,31 @@
+// Sample nine. A white tent, eight sealed jars and one broken one.
+@location location.brennock.field_lab
+@name brennock.place.field_lab
+@size 12 11
+@tags scene bloom
+
+@legend
+g tile asset=tile.world.grass
+C tile asset=tile.world.floor_clinic
+M prop asset=sprite.world.medical_cart physics=low
+D prop asset=sprite.world.table physics=low
+1 container kind=locker loot=loot.brennock.bloom_lab
+2 container kind=crate loot=loot.common.pharmacy
+L light colour=#cfe0ff radius_m=6 flicker=0.3
+K prop asset=sprite.world.den_cocoon physics=low
+H prop asset=sprite.world.den_threads angle=10
+U tile asset=tile.world.growth
+F prop asset=sprite.world.floodlight physics=low
+
+@level street
+ggggggEggggg
+gFgggggggFgg
+ggCCCCCCCggg
+ggCMC1CDCggg
+ggCCCLCCCUgg
+ggCDCCCUUUgg
+ggCCC2UHUUgg
+ggCCCCUUKUgg
+gFggggUUUggg
+gggggggggggg
+gggggEgggggg

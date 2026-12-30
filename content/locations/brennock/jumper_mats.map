@@ -1,0 +1,28 @@
+// They told them to jump. Gym mats and mattresses, stacked where the fire ladder could not reach.
+@location location.brennock.jumper_mats
+@name brennock.place.jumper_mats
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+q prop asset=sprite.world.body_bag angle=80
+s prop asset=sprite.world.suitcase angle=15
+G prop asset=sprite.world.gym_mat
+M prop asset=sprite.world.mattress angle=10
+N prop asset=sprite.world.mattress angle=95
+1 container kind=locker loot=loot.brennock.mats
+2 container kind=crate loot=loot.common.pharmacy
+
+@level street
+gggggggEggggg
+ggggggggggggg
+gggMNMgGggggg
+gggNMNggGgggg
+gggMMNgGggsgg
+gggNMMggggggg
+ggqgggggggqgg
+ggggg1ggggggg
+gsgggggg2gggg
+ggggggggggggg
+gggggEggggggg

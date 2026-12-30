@@ -58,6 +58,10 @@ func number(move: StringName, key: String) -> float:
 	return value * (shape.get(key, 1.0) as float) * (extra.get(key, 1.0) as float)
 
 
+func seconds_after_blow(move: StringName) -> float:
+	return number(move, "active_seconds") + number(move, "recovery_seconds")
+
+
 func damage_info(move: StringName, attacker: Node, team: StringName) -> DamageInfo:
 	var is_shove: bool = move == SHOVE
 	var info: DamageInfo = DamageInfo.create(

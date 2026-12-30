@@ -1,0 +1,30 @@
+// The small park. A fence, two swings and a slide, between buildings that never let the sun in.
+@location location.brennock.playground
+@name brennock.place.playground
+@size 14 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+z spawn enemy=enemy.husk state=dormant
+W prop asset=sprite.world.swing_set physics=low
+S prop asset=sprite.world.playground_slide physics=low
+B prop asset=sprite.world.bench physics=low
+1 container kind=crate loot=loot.common.trash
+F prop asset=sprite.world.fence_chain physics=low
+
+@level street
+gggggggEgggggg
+gIFIIFIggIFIIg
+gggggggggggggg
+ggIIIgggIIgggg
+ggIWIgggISgggg
+ggIIIgggIIgggg
+gggggggggggTgg
+gggggzgggggggg
+gIBIgggggg1ggg
+gggggggggggggg
+gIFIIFIggIFIIg
+gggggggEgggggg

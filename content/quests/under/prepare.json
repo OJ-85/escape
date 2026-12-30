@@ -34,16 +34,30 @@
         "objectives": [
           {
             "id": "sheet",
-            "type": "interact",
-            "place": "under.sheet",
+            "places": [
+              {
+                "type": "interact",
+                "place": "under.sheet",
+                "text_key": "under.survey.sheet",
+                "at": "location.coldwater.company_row"
+              },
+              {
+                "type": "handle",
+                "at": "location.coldwater.old_chapel",
+                "location": "location.coldwater.old_chapel",
+                "column": 28,
+                "row": 15,
+                "prop": "sprite.world.rubble",
+                "use_key": "under.use.sheet",
+                "text_key": "places.under.old_chapel"
+              }
+            ],
             "on_done": [
               {
                 "do": "heist_begin",
                 "heist": "heist.under.sheet"
               }
-            ],
-            "text_key": "under.survey.sheet",
-            "at": "location.coldwater.company_row"
+            ]
           }
         ]
       },

@@ -19,6 +19,7 @@ var _quests: QuestLog = null
 
 
 func before_each() -> void:
+	QuestDef.fixed_place = 0
 	for key: String in ["broadcast.reel_minutes", "broadcast.spare_minutes"]:
 		Content.tuning(&"signal").override(key, 12.0)
 	Content.tuning(&"signal").override("siege.maximum", 0.0)
@@ -36,6 +37,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	QuestDef.fixed_place = -1
 	Content.tuning(&"signal").clear_overrides()
 	Bot.let_go()
 	_flow.autosave.stop()

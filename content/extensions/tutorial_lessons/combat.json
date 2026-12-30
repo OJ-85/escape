@@ -1,0 +1,29 @@
+{
+  "entries": [
+    {
+      "id": "parry",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 17,
+      "params": {
+        "text_key": "combat.lesson.parry",
+        "situation": "is_in_reach",
+        "actions": ["block"],
+        "after": ["shove"],
+        "wait_seconds": 0.5
+      }
+    },
+    {
+      "id": "cripple",
+      "script": "res://game/tutorial/tutorial_lesson.gd",
+      "order": 18,
+      "params": {
+        "text_key": "combat.lesson.cripple",
+        "situation": "is_outnumbered",
+        "goal": "has_crippled",
+        "actions": ["crouch", "attack_heavy"],
+        "after": ["shove"],
+        "wait_seconds": 0.5
+      }
+    }
+  ]
+}

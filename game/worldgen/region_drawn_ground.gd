@@ -73,15 +73,15 @@ func lay() -> void:
 		if drawing.surface[index] == 1 or drawing.surface[index] == 2:
 			fill.under_roads[index] = _struck_tile(index, RegionFill.FIRST_YARD + yards[index])
 	for place: RegionPlace in fill.plan.places:
-		if place.kind == RegionPlace.SCENE:
-			_lay_under(place)
+		_lay_under(place)
 	RegionDrawnThings.new(self, _random).dress()
 
 
-## A scene lies in whatever grows there. See RegionFill.SCENE_GROUND.
-func _lay_under(scene: RegionPlace) -> void:
-	for y: int in range(scene.area().position.y, scene.area().end.y):
-		for x: int in range(scene.area().position.x, scene.area().end.x):
+## What would grow where a place stands. Scenes lie in it, see RegionFill.SCENE_GROUND, and it
+## reaches into the rim of all others.
+func _lay_under(place: RegionPlace) -> void:
+	for y: int in range(place.area().position.y, place.area().end.y):
+		for x: int in range(place.area().position.x, place.area().end.x):
 			var index: int = y * _size.x + x
 			fill.under_roads[index] = _struck_tile(index, RegionFill.FIRST_YARD + yards[index])
 

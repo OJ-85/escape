@@ -1,0 +1,26 @@
+// The dust line. Handprints in the dust, all going one way.
+@location location.brennock.dust_line
+@name brennock.place.dust_line
+@size 13 10
+@tags scene collapse
+
+@legend
+g tile asset=tile.world.grass
+q prop asset=sprite.world.body_bag angle=80
+u prop asset=sprite.world.rubble angle=40
+1 container kind=locker loot=loot.brennock.collapse
+A prop asset=sprite.world.air_conditioner physics=low
+W prop asset=sprite.world.window_smashed angle=70
+F prop asset=sprite.world.filing_cabinets physics=low
+
+@level street
+gggggggEggggg
+gugugggggugWg
+ggAggggugggug
+ugggWggggggFg
+gggugqgggugug
+gugggggqggggg
+ggFggugggAggu
+gugg1gggguggg
+ggWgggugggWgg
+gggggEggggggg

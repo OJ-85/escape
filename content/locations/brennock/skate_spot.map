@@ -1,0 +1,26 @@
+// Ten steps. Rails, ramps and a camera on a tripod. It ran until the tape ended.
+@location location.brennock.skate_spot
+@name brennock.place.skate_spot
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+a tile asset=tile.world.asphalt
+P prop asset=sprite.world.bench_metal physics=low
+Q prop asset=sprite.world.pallet physics=low
+1 container kind=crate loot=loot.brennock.skate
+2 container kind=crate loot=loot.common.trash
+K prop asset=sprite.world.skid angle=20
+
+@level street
+ggggggEggggg
+gaaaaaaaaaag
+gaaaKaaaQaag
+gaPPaaaaQaag
+gaaaaaaaaaag
+gaaaaKaaaaag
+gaQaaaaPPaag
+gaaaaaaaaaag
+gg1gggggg2gg
+gggggEgggggg

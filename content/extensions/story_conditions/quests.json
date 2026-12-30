@@ -4,6 +4,7 @@
   {"id": "quest", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"quest": "ref:quests", "state": "one_of:locked|available|active|completed|failed"}}},
   {"id": "stage", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"quest": "ref:quests", "stage": "stage"}}},
   {"id": "objective", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"quest": "ref:quests", "objective": "objective"}}},
+  {"id": "placed", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"quest": "ref:quests", "objective": "objective", "at": "location"}}},
   {"id": "reputation", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"faction": "ref:factions", "min": "number?", "max": "number?"}}},
   {"id": "standing", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"faction": "ref:factions", "at_least": "one_of:hostile|cold|neutral|trusted|allied"}}},
   {"id": "item", "script": "res://game/quests/rules/core_conditions.gd", "params": {"fields": {"item": "ref:items", "count": "number?"}}},

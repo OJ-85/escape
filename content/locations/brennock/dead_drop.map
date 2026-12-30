@@ -1,0 +1,26 @@
+// The locked locker. One row of station lockers, dragged a long way to stand here.
+@location location.brennock.dead_drop
+@name brennock.place.dead_drop
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+R prop asset=sprite.world.locker_row physics=low
+1 container kind=locker loot=loot.common.police
+2 container kind=crate loot=loot.common.night_cache
+S prop asset=sprite.world.skid angle=90
+
+@level street
+gggggEggggg
+ggggggggggg
+gggIIIIIggg
+gggIRIRIggg
+gggSggSg1gg
+gggSggSgggg
+gggSggSgggg
+gg2gggggrgg
+ggggggggggg
+gggggEggggg

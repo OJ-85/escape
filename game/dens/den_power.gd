@@ -5,6 +5,7 @@ extends RefCounted
 
 var is_steady: bool = false
 
+var _is_cut: bool = false
 ## Seconds of light left, by circuit.
 var _live: Dictionary[StringName, float] = {}
 ## Seconds until a breaker can be thrown again.
@@ -17,7 +18,7 @@ func is_live(circuit: StringName) -> bool:
 
 
 func is_ready(circuit: StringName) -> bool:
-	return not _live.has(circuit) and not _resting.has(circuit)
+	return not _is_cut and not _live.has(circuit) and not _resting.has(circuit)
 
 
 ## Returns false while it is lit or still too hot.
@@ -34,6 +35,13 @@ func trip(circuit: StringName) -> void:
 	if _live.erase(circuit):
 		_resting[circuit] = _tuning.number("breaker.rest_seconds")
 		DenEvents.bus().circuit_changed.emit(circuit, false)
+
+
+## Every circuit, also those whose breaker is not loaded. Lasts until the den is entered anew.
+func cut_off() -> void:
+	_is_cut = true
+	for circuit: StringName in _live.keys():
+		trip(circuit)
 
 
 func advance(delta: float) -> void:

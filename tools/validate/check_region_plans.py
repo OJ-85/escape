@@ -33,7 +33,7 @@ def is_line(points: object, least: int) -> bool:
 
 
 def check_plan(region: dict, plan: dict, locations: dict) -> list[str]:
-    problems = [f"unknown field {key}" for key in plan if key not in {"flips", "spots", *FIELDS}]
+    problems = [f"unknown field {key}" for key in plan if key not in {"flips", "spots", "lots", *FIELDS}]
     drawn = region["drawn"]
     yards = {yard.get("name") for yard in region["yards"]}
     for key, fields in FIELDS.items():
@@ -69,6 +69,11 @@ def check_plan(region: dict, plan: dict, locations: dict) -> list[str]:
             corner = [int(at[axis] + MARGIN) - MARGIN - spot["anchor"][axis] for axis in (0, 1)]
             if any(corner[a] < 0 or corner[a] + size[a] > room[a] for a in (0, 1)):
                 problems.append(f"{place} would stand outside the region at {at}")
+    lots = plan.get("lots", [])
+    if lots and not is_line(lots, 1):
+        problems.append("lots needs a list of points")
+    elif any(not 0 < at[axis] < room[axis] for at in lots for axis in (0, 1)):
+        problems.append("a lot is outside the region")
     for crossing in region.get("crossings", []):
         if crossing["location"] not in plan.get("spots", {}):
             problems.append(f"{crossing['location']} is a crossing and needs a spot")

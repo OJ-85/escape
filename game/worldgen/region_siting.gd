@@ -19,6 +19,8 @@ const LONELY_M: float = 60.0
 var _plan: RegionPlan = null
 var _drawing: RegionDrawing = null
 var _random: RandomNumberGenerator = null
+## Ground that scenes must leave free, because something passes over it.
+var _kept: Array[Rect2i] = []
 ## Asks whether a place may stand on a group of blocks: (ID, blocks, zone) -> bool.
 var _allows: Callable = Callable()
 
@@ -34,6 +36,8 @@ func _init(plan: RegionPlan, random: RandomNumberGenerator, allows: Callable) ->
 func find(info: RegionPlaceInfo, zone: String) -> Rect2i:
 	if _drawing.spots.has(info.id):
 		return _on_a_spot(info, zone)
+	if not _drawing.lots.is_empty():
+		return _on_a_lot(info, zone)
 	for index: int in TRIES:
 		# Rather with the back to the road than not at all. The path then leads around.
 		var area: Rect2i = _by_the_road(info, index < TRIES * FACING_SHARE)
@@ -53,6 +57,47 @@ func _on_a_spot(info: RegionPlaceInfo, zone: String) -> Rect2i:
 		):
 			free.append(area)
 	return Rect2i() if free.is_empty() else free[_random.randi_range(0, free.size() - 1)]
+
+
+func _on_a_lot(info: RegionPlaceInfo, zone: String) -> Rect2i:
+	var free: Array[Rect2i] = []
+	for middle: Vector2 in _drawing.lots:
+		var area: Rect2i = Rect2i(Vector2i(middle) - Vector2i(info.size / 2.0), info.size)
+		if (
+			(
+				_drawing.is_land(area.grow(1))
+				and _is_clear(area, GAP)
+				and _allows.call(info.id, _plan.def.blocks_under(area), zone)
+			)
+			as bool
+		):
+			free.append(area)
+	if free.is_empty():
+		return Rect2i()
+	if not _plan.def.roofways.is_empty():
+		free = _joining_most(info, free)
+	return free[_random.randi_range(0, free.size() - 1)]
+
+
+## The lots where a place leaves the fewest roofs on their own. Without this, most layouts of a
+## town with roofways would have to be thrown away.
+func _joining_most(info: RegionPlaceInfo, free: Array[Rect2i]) -> Array[Rect2i]:
+	var place: RegionPlace = RegionPlace.new()
+	place.location_id = info.id
+	place.size = info.size
+	var result: Array[Rect2i] = []
+	var fewest: int = _plan.places.size() + 1
+	_plan.places.append(place)
+	for area: Rect2i in free:
+		place.cell = area.position
+		var alone: int = RegionRoofways.cut_off(_plan).size()
+		if alone < fewest:
+			fewest = alone
+			result.clear()
+		if alone == fewest:
+			result.append(area)
+	_plan.places.pop_back()
+	return result
 
 
 func _by_the_road(info: RegionPlaceInfo, must_face: bool) -> Rect2i:
@@ -81,6 +126,10 @@ func _by_the_road(info: RegionPlaceInfo, must_face: bool) -> Rect2i:
 	return Rect2i()
 
 
+func keep_free(areas: Array[Rect2i]) -> void:
+	_kept = areas
+
+
 ## For something small beside or far from the roads. Prefers to be away from everything else.
 func find_scene(info: RegionPlaceInfo, within: Callable = Callable()) -> Rect2i:
 	var land: Rect2i = _plan.def.inner().grow(-SCENE_GAP * 2)
@@ -95,6 +144,8 @@ func find_scene(info: RegionPlaceInfo, within: Callable = Callable()) -> Rect2i:
 		if within.is_valid() and not within.call(area) as bool:
 			continue
 		if not _drawing.is_land(area.grow(2)) or not _is_clear(area, SCENE_GAP):
+			continue
+		if _kept.any(func(kept: Rect2i) -> bool: return kept.intersects(area)):
 			continue
 		var distance: float = LONELY_M
 		for place: RegionPlace in _plan.places:

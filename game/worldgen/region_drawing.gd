@@ -29,6 +29,9 @@ var grounds: Array[Dictionary] = []
 var fences: Array[Dictionary] = []
 ## By location ID: {anchor, at}. The cell `anchor` of the place stands on one of the points.
 var spots: Dictionary[StringName, Dictionary] = {}
+## Middles of the building lots of a dense town. Where there are none, places without a spot stand
+## anywhere along the roads.
+var lots: PackedVector2Array = []
 
 var size: Vector2i = Vector2i.ZERO
 ## For each cell: the index of its road, or NO_ROAD.
@@ -148,6 +151,7 @@ func _init(def: RegionDef, data: Dictionary, own_key: String, flip: String, open
 			"anchor": Vector2i(anchor[0] as int, anchor[1] as int),
 			"at": line.call(spot["at"] as Array),
 		}
+	lots = line.call(data.get("lots", []) as Array)
 	_paint_surface()
 	_sum_up(def)
 

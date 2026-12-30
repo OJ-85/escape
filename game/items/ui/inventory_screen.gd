@@ -10,6 +10,8 @@ const SCREEN: StringName = &"inventory"
 const GAP: int = 8
 const SECTION_GAP: int = 28
 const DETAIL_HEIGHT: float = 76.0
+## Left free above and below the panel.
+const EDGE: float = 8.0
 const BACKDROP: Color = Color(0.0, 0.0, 0.0, 0.6)
 const MUTED: Color = Color(0.62, 0.6, 0.55)
 
@@ -30,13 +32,22 @@ var _lifted_count: int = 0
 ## The press that opened a container must not also act on its first slot.
 var _interact_ready: bool = false
 
+var _panel: PanelContainer = PanelContainer.new()
+var _rows: VBoxContainer = VBoxContainer.new()
+var _scroll: ScrollContainer = ScrollContainer.new()
+## Leaves room for the bar while the slots scroll.
+var _inset: MarginContainer = MarginContainer.new()
 var _sections: HBoxContainer = HBoxContainer.new()
 var _name: Label = UiKit.label("", UiKit.STRONG)
+var _facts: Label = UiKit.plain_label("", UiKit.STRONG)
 var _description: Label = Label.new()
+var _lift_label: Label = UiKit.label("items.screen.lift")
 var _primary: Button = null
 var _split: Button = null
 var _drop: Button = null
 var _take_all: Button = null
+var _store: Button = null
+var _glyphs: Array[UiGlyph] = []
 
 
 func _ready() -> void:
@@ -47,6 +58,7 @@ func _ready() -> void:
 	_build()
 	Events.items.container_opened.connect(_on_container_opened)
 	Events.app.flow_changed.connect(_on_flow_changed)
+	resized.connect(_fit_height)
 
 
 func _process(_delta: float) -> void:
@@ -93,6 +105,7 @@ func open(container: ItemStorage = null) -> void:
 	Events.ui.screen_opened.emit(SCREEN)
 	_slots[0].grab_focus()
 	_refresh()
+	_fit_height()
 
 
 func close() -> void:
@@ -113,7 +126,10 @@ func slot_of(grid: ItemGrid, index: int) -> ItemSlot:
 ## The most likely action for a slot: use, equip, put away, or move to or from a container.
 func quick_use(slot: ItemSlot) -> void:
 	if slot != null and slot.stack() != null:
-		_act(slot, TRANSFER if storage != null else _primary_action(slot))
+		var id: StringName = slot.stack().item_id
+		var action: StringName = TRANSFER if storage != null else _primary_action(slot)
+		_act(slot, action)
+		_follow(slot, id, action)
 
 
 func _act(slot: ItemSlot, action: StringName) -> void:
@@ -127,6 +143,43 @@ func _act(slot: ItemSlot, action: StringName) -> void:
 			inventory.equip(slot.grid, slot.index)
 		STOW:
 			inventory.stow(slot.grid, slot.index)
+
+
+## An empty slot is no use to anybody: the selection goes along with what was put on or put
+## away, and otherwise to the next thing.
+func _follow(slot: ItemSlot, id: StringName, action: StringName) -> void:
+	if inventory == null or slot.stack() != null:
+		return
+	var target: ItemSlot = null
+	if action in [EQUIP, STOW]:
+		target = _find(func(other: ItemSlot) -> bool: return other.stack().item_id == id)
+	if target == null:
+		target = _find(
+			func(other: ItemSlot) -> bool:
+				return other.grid == slot.grid and other.index > slot.index
+		)
+	if target == null:
+		target = _find(func(other: ItemSlot) -> bool: return other.grid == slot.grid)
+	if target != null:
+		target.grab_focus()
+
+
+## The first slot that holds something and passes the check.
+func _find(passes: Callable) -> ItemSlot:
+	for slot: ItemSlot in _slots:
+		if slot.stack() != null and passes.call(slot) as bool:
+			return slot
+	return null
+
+
+## Everything that is only good for making things goes into the stash.
+func store_materials() -> void:
+	_put_down()
+	for grid: ItemGrid in [inventory.backpack, inventory.hotbar]:
+		for index: int in grid.size():
+			var def: ItemDef = ItemDef.of(grid.at(index))
+			if def != null and def.category == &"material":
+				grid.transfer(index, storage.grid)
 
 
 func take_all() -> void:
@@ -265,6 +318,8 @@ func _refresh() -> void:
 	var stack: ItemStack = _current.stack()
 	var def: ItemDef = ItemDef.of(stack)
 	_name.text = def.name_key if def != null else &""
+	_facts.text = ItemFacts.line_of(stack)
+	_lift_label.text = &"items.screen.put" if _lifted != null else &"items.screen.lift"
 	_description.text = def.desc_key if def != null else &"items.screen.empty"
 	var action: StringName = _primary_action(_current)
 	var can_act: bool = def != null and (action != USE or def.is_usable())
@@ -274,6 +329,26 @@ func _refresh() -> void:
 	_drop.disabled = def == null or not def.can_drop()
 	_take_all.visible = storage != null
 	_take_all.disabled = storage != null and storage.grid.is_empty()
+	_store.visible = storage != null and storage.takes_materials
+	for glyph: UiGlyph in _glyphs:
+		glyph.visible = not UiService.is_touch
+	_lift_label.visible = not UiService.is_touch
+
+
+## With many rows or large text the slots scroll, so that the buttons below stay in view.
+func _fit_height() -> void:
+	if not visible:
+		return
+	var wanted: Vector2 = _sections.get_combined_minimum_size()
+	_rows.add_theme_constant_override(&"separation", SECTION_GAP)
+	_scroll.custom_minimum_size.y = 0.0
+	if _panel.get_combined_minimum_size().y + wanted.y > size.y - EDGE * 2.0:
+		# Moving everything together may be enough.
+		_rows.add_theme_constant_override(&"separation", GAP)
+	var others: float = _panel.get_combined_minimum_size().y - _scroll.get_combined_minimum_size().y
+	var room: float = size.y - others - EDGE * 2.0
+	_scroll.custom_minimum_size.y = minf(wanted.y, room)
+	_inset.add_theme_constant_override(&"margin_right", SECTION_GAP if wanted.y > room else 0)
 
 
 func _build() -> void:
@@ -284,32 +359,41 @@ func _build() -> void:
 	var centre: CenterContainer = CenterContainer.new()
 	centre.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(centre)
-	var panel: PanelContainer = PanelContainer.new()
-	panel.theme_type_variation = &"DialogPanel"
-	centre.add_child(panel)
-	var rows: VBoxContainer = VBoxContainer.new()
-	rows.add_theme_constant_override(&"separation", SECTION_GAP)
-	panel.add_child(rows)
+	_panel.theme_type_variation = &"DialogPanel"
+	centre.add_child(_panel)
+	_panel.add_child(_rows)
 	_sections.add_theme_constant_override(&"separation", SECTION_GAP)
-	_sections.alignment = BoxContainer.ALIGNMENT_CENTER
-	rows.add_child(_sections)
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true
+	_inset.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_inset.add_child(_sections)
+	_scroll.add_child(_inset)
+	_rows.add_child(_scroll)
 
 	var detail: VBoxContainer = VBoxContainer.new()
 	detail.custom_minimum_size.y = DETAIL_HEIGHT
-	rows.add_child(detail)
-	detail.add_child(_name)
+	_rows.add_child(detail)
+	var title: HBoxContainer = UiKit.row(SECTION_GAP)
+	title.add_child(_name)
+	title.add_child(_facts)
+	detail.add_child(title)
 	_description.add_theme_color_override(&"font_color", MUTED)
 	detail.add_child(_description)
 
 	var actions: HBoxContainer = HBoxContainer.new()
 	actions.add_theme_constant_override(&"separation", GAP)
-	rows.add_child(actions)
+	_rows.add_child(actions)
+	_add_glyph(actions, &"interact")
 	_primary = _add_action(actions, USE, _on_primary)
+	_add_glyph(actions, &"ui_accept")
+	actions.add_child(_lift_label)
 	_split = _add_action(actions, &"items.screen.split", _on_split)
 	_drop = _add_action(actions, &"items.screen.drop", _on_drop)
 	_take_all = _add_action(actions, &"items.screen.take_all", take_all)
+	_store = _add_action(actions, &"items.screen.store_materials", store_materials)
 	_add_action(actions, &"items.screen.sort", _on_sort)
-	_add_action(actions, &"items.screen.close", close)
+	_add_glyph(actions, &"ui_cancel")
+	_add_action(actions, &"items.screen.close", close).add_to_group(UiPrompt.WAY_BACK)
 
 
 func _add_action(row: HBoxContainer, key: StringName, action: Callable) -> Button:
@@ -318,6 +402,12 @@ func _add_action(row: HBoxContainer, key: StringName, action: Callable) -> Butto
 	button.pressed.connect(action)
 	row.add_child(button)
 	return button
+
+
+func _add_glyph(row: HBoxContainer, action: StringName) -> void:
+	var glyph: UiGlyph = UiGlyph.create(action)
+	_glyphs.append(glyph)
+	row.add_child(glyph)
 
 
 func _fill_sections() -> void:

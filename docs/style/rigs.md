@@ -9,6 +9,7 @@ Put a scene from `game/art/rig/` under an entity that turns to face its aim. The
 | Call | Effect |
 | --- | --- |
 | `play(&"attack_light", seconds)` | an action once, stretched to fit the time of the move |
+| `swing(&"attack", windup, after)` | a blow whose picture lands when the damage does. With `after` 0 it stays at the strike until `finish_swing(seconds)`; `delay_swing(seconds)` puts it off |
 | `play(&"dead")` | a hold: plays once and stays, until `release()` |
 | `set_stance(&"aim")` | a posture on top of walking. Empty for none. |
 | `show_state(index)` | plays entry `index` of `state_animations`, set in the scene |
@@ -33,6 +34,8 @@ The infected scenes list their animations in the order dormant, idle, investigat
 | `stance` | in a loop, on top of the gait | aiming, hunting, sleeping |
 | `action` | once | attacks, staggering |
 | `hold` | once, then keeps the last pose | death |
+
+A blow also has `strike`: the share of the clip at which it lands. It has to be a key at which the first hand reaches furthest, and `tools/validate/check_swings.py` fails when the two are more than 0.05 seconds apart for any enemy or weapon. The clip `special` is the pose for an enemy's special attack; without one it uses `attack`.
 
 - **looks** make every creature of a kind somebody else. `sets` lists pictures that change together: with the look `coat`, `husk_torso` becomes `husk_torso_coat`. `builds` says how far size, shade, tempo and posture may differ. The choice comes from the creature's save ID, so it stays the same after loading. Draw new looks in `rigs_wardrobe.py`, close to the first outline.
 

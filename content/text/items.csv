@@ -89,3 +89,8 @@ items.shop_key.desc,"A brass key on a paper tag: Hobart Market, front."
 items.gate_key.name,Gate key
 items.gate_key.desc,Heavy and new. Stamped with the seal of the containment authority.
 items.key_used,Unlocked with: {item}
+items.screen.lift,Pick up
+items.screen.put,Put here
+items.screen.store_materials,Store materials
+items.fact.heal,Health +{amount}
+items.fact.protection,Protection {share}%

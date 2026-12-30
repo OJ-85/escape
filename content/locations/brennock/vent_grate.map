@@ -1,0 +1,27 @@
+// Warm air. A subway grate with cardboard all around it. Something breathes down there.
+@location location.brennock.vent_grate
+@name brennock.place.vent_grate
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+b prop asset=sprite.world.trash_bag angle=50
+C spawn enemy=enemy.crawler state=dormant
+O tile asset=tile.world.floor_grate
+M prop asset=sprite.world.mattress angle=80
+N prop asset=sprite.world.mattress angle=10
+1 container kind=crate loot=loot.common.bedroom
+2 container kind=crate loot=loot.common.trash
+
+@level street
+gggggEggggg
+gggggggggbg
+gMgOOOOgggg
+gggOOOOgNgg
+gggOOOOgggg
+gNgOOOOgg1g
+gggggggMggg
+gg2gggggggg
+gggbggggCgg
+gggggEggggg

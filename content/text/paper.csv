@@ -32,7 +32,7 @@ paper.hand_2.bark_1,Shh. Not in the line.
 paper.route.name,Paper
 paper.route.plan,"Walk out through Checkpoint 9 as a contractor of the Authority. A uniform, a transfer order, and blood that doesn't show."
 paper.need.uniform,A contractor's uniform
-paper.need.uniform_hint,The contractors of the Buffer kept theirs in the motor pool. Take it off to pack it.
+paper.need.uniform_hint,The contractors of the Buffer left theirs behind. Take it off to pack it.
 paper.need.orders,A transfer order with a stamp and a name
 paper.need.orders_hint,Emmett Sayre in the Brennock terminal draws the sheet.
 paper.need.blood,"Blood that passes: a Viral Load below 20, or a clean vial and eyes that haven't turned"
@@ -88,7 +88,7 @@ paper.nell.give_need,(Give her your vial. Without it you won't pass.)
 paper.nell.keep,I'm sorry.
 paper.nell.gave_1,She closes her hand around it without looking down.
 paper.nell.gave_2,"His name's Eli. I'll tell him yours, whatever it is."
-paper.drost.a_1,Aldous owes me twenty dollars. You don't walk like Aldous. Turn to the light.
+paper.drost.a_1,Aldous owes me fifteen dollars. You don't walk like Aldous. Turn to the light.
 paper.ilves.next,"Next, please."
 paper.ilves.clean,White. Straight on through.
 paper.ilves.nell_held,"Dark. I'm so sorry. Over there, please, and sit down."
@@ -109,7 +109,7 @@ paper.price.title,A clean collar
 paper.price.summary,Emmett Sayre draws papers for people who want to leave as somebody else.
 paper.uniform.find,Take a uniform from the workshop of the motor pool
 paper.uniform.title,Overalls
-paper.uniform.summary,The contractors of Halden Sanitation washed the Authority's trucks. Their lockers are in the motor pool of the Buffer.
+paper.uniform.summary,The contractors of Halden Sanitation cleaned up after the Authority in the Buffer. Not all of their overalls went home.
 paper.stamp.press,Stamp the blank sheet in the office of Checkpoint 9
 paper.stamp.title,The stamp
 paper.stamp.summary,"Every sheet that leaves needs the stamp of Checkpoint 9, and the stamp never leaves the office there. In uniform, with empty hands and no hurry, you may get to it."
@@ -126,7 +126,7 @@ paper.price_ask.yes,Tape and electronics.
 paper.not_now,Not now.
 paper.price_ask.topic,I want to go out through Checkpoint 9.
 paper.price_pay.a_1,"How very prompt. Let there be light. And this is for you. I beg you, don't fold it."
-paper.price_pay.a_2,The contractors kept their overalls in the motor pool. The stamp is in the office at the checkpoint itself.
+paper.price_pay.a_2,"The contractors kept their overalls in the motor pool. The stamp lives in the office, at the checkpoint itself."
 paper.price_pay.a_3,"Do put the overalls on before you go near it. Nobody ever looks at whoever washes the trucks. It's a scandal, really."
 paper.price_pay.a_4,"Then find Amsel, at the field hospital. A charming person. Keeps the register, and hates every page."
 paper.price_pay.topic,I've got the tape and the electronics.
@@ -145,7 +145,7 @@ paper.name_ask.why_1,"There is a column for released. I would like to write in i
 paper.name_ask.topic,I need a name for this sheet.
 paper.blood_ask.a_1,For the gate. Sit. You're the third this month. Make a fist.
 paper.blood_ask.a_own,"Still clean. I can draw it now, and then, let go, then it stays clean whatever you catch later."
-paper.blood_ask.a_other,"Not yours, no. Amsel's would do. Amsel's scared stiff of getting ill, so that's one suppressant. You can let go."
+paper.blood_ask.a_other,"Not yours, no. Amsel's would do. Amsel's scared stiff of getting sick, so that's one suppressant. You can let go."
 paper.blood_ask.own,Draw mine.
 paper.blood_ask.pay,(Give Okafor a suppressant.)
 paper.blood_ask.done_1,"Keep it warm. Keep it out of sight. Look up. If your eyes turn, throw it away, it's no use to you then."
@@ -155,4 +155,4 @@ paper.spare.yes,(Give Doyle two pieces of cloth.)
 paper.spare.topic,Do you have a contractor's uniform?
 paper.use.uniform,Take a uniform
 paper.use.stamp,Stamp the sheet
-ending.paper.crew,"Three rows further back, nobody on the bus looks at anybody else. It takes an hour until one of your crew starts to laugh."
+ending.paper.crew,"Three rows farther back, nobody on the bus looks at anybody else. It takes an hour until one of your crew starts to laugh."

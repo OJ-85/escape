@@ -120,6 +120,34 @@ func test_the_slam_reaches_all_around_him() -> void:
 	assert_lt(health.health, before)
 
 
+func test_without_his_plate_he_runs_until_he_is_out_of_breath() -> void:
+	var boss: Infected = await _open()
+	var health: HealthComponent = HealthComponent.of(boss)
+	HealthComponent.of(_player()).invulnerable = true
+	NoiseEmitter.of(_player()).emit_noise(&"noise.gunshot")
+	boss.perception.alert_to(_player())
+	boss.set_state(Infected.State.CHASE)
+	var pace: float = boss.behaviour.chase_speed()
+	health.apply_damage(DamageInfo.create(health.max_health * 0.7, DamageInfo.FALL))
+	await seconds(0.2)
+	assert_true(_mind(boss).is_bare())
+	assert_gt(boss.behaviour.chase_speed(), pace * 1.3)
+	for line: StringName in [&"north", &"south"]:
+		var valve: IndustrialValve = _valve(line)
+		assert_true(valve.plant.is_open(line), "he opens every valve")
+		assert_true(valve.plant.is_live(StringName("arc_" + line)), "and the cables spit")
+	var before: float = _hit(boss, 10.0)
+	var is_spent: Callable = func() -> bool:
+		# Always out of his reach, so that he has to run.
+		if boss.global_position.distance_to(_player().global_position) < Units.m(4.5):
+			var is_west: bool = _player().global_position.x < _cell(Vector2i(17, 14)).x
+			_player().place(_cell(Vector2i(24 if is_west else 10, 14)), BELOW)
+		return boss.state == Infected.State.STAGGER
+	assert_true(await bot.wait_until(is_spent, 30.0), "he has to breathe")
+	assert_gt(_hit(boss, 10.0), before * 2.0)
+	assert_true(_valve(&"north").plant.is_open(&"north"), "he no longer minds the valves")
+
+
 func test_a_bot_that_uses_the_machines_wins() -> void:
 	var boss: Infected = await _open()
 	Debug.execute("give bandage 3")

@@ -1,0 +1,40 @@
+[
+  {
+    "id": "fx.combat.ready",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_spark",
+        "colour": "#fff3d0",
+        "count": 6,
+        "seconds": 0.22,
+        "speed_mps": [1, 3],
+        "size_m": 0.2,
+        "spread_degrees": 180,
+        "damping_mps2": 10,
+        "grow": 0.2,
+        "aligned": true,
+        "glows": true
+      }
+    ],
+    "flash": {"colour": "#fff0c4", "radius_m": 1.0, "seconds": 0.12, "energy": 0.7}
+  },
+  {
+    "id": "fx.combat.parry",
+    "bursts": [
+      {
+        "sprite": "sprite.fx.particle_spark",
+        "colour": "#e8f4ff",
+        "count": 22,
+        "seconds": 0.3,
+        "speed_mps": [4, 11],
+        "size_m": 0.2,
+        "spread_degrees": 180,
+        "damping_mps2": 22,
+        "grow": 0.2,
+        "aligned": true,
+        "glows": true
+      }
+    ],
+    "flash": {"colour": "#dcecff", "radius_m": 3.0, "seconds": 0.12, "energy": 1.0}
+  }
+]

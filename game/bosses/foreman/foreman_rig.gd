@@ -20,7 +20,7 @@ func _process(delta: float) -> void:
 	# Asked every frame, because loading a save gives the body a new behaviour.
 	var boss: Infected = get_parent() as Infected
 	var mind: ForemanBehaviour = boss.behaviour as ForemanBehaviour if boss != null else null
-	show_plate(mind != null and mind.is_cracked())
+	show_plate(mind != null and (mind.is_cracked() or mind.is_bare()))
 
 
 func show_plate(is_open: bool) -> void:

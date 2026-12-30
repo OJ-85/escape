@@ -1,0 +1,25 @@
+// Going down. An elevator car, standing in the street like a wardrobe. The light inside still works.
+@location location.brennock.elevator_down
+@name brennock.place.elevator_down
+@size 10 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+c tile asset=tile.world.concrete
+u prop asset=sprite.world.rubble angle=40
+L light colour=#cfe0ff radius_m=3 flicker=0.6
+1 container kind=crate loot=loot.common.office
+2 container kind=crate loot=loot.common.hardware
+
+@level street
+gggggEgggg
+gguggggugg
+gggg##gggg
+ggu#cc#ggg
+ggg#Lc=ggg
+ggg#1ccggg
+ggg####ugg
+guggggg2gg
+gggugggggg
+ggggEggggg

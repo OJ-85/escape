@@ -1,0 +1,29 @@
+// The drying yard. A courtyard with every line full. The sheets make it a maze.
+@location location.brennock.laundry_yard
+@name brennock.place.laundry_yard
+@size 13 14
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+c tile asset=tile.world.concrete
+L prop asset=sprite.world.clothes_rack physics=veil
+1 container kind=crate loot=loot.common.bedroom
+2 container kind=crate loot=loot.common.bathroom
+M prop asset=sprite.world.washing_machine physics=low
+
+@level street
+gggggggEggggg
+g###########g
+g#ccccccccc#g
+g#cLcLcLcLcgg
+g#ccccccccccg
+g#cLcLcLcLcgg
+g#1cccccccc#g
+g#cLcLcLcLc#g
+ggcccccccc2#g
+ggcLcLcLcLc#g
+g#ccccccccc#g
+g#cMcMcccMc#g
+g###########g
+ggggEgggggggg

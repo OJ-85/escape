@@ -8,6 +8,7 @@ signal stagger_ended
 signal limb_broken(limb: StringName)
 
 const KEY: StringName = &"combat_body"
+const HEAVY_MOVES: Array[StringName] = [MeleeMoveset.HEAVY, MeleeMoveset.CHARGED]
 ## Below this speed, in world units per second, a push has ended.
 const PUSH_MINIMUM: float = 4.0
 
@@ -202,7 +203,10 @@ func _hit_limb(info: DamageInfo) -> void:
 		return
 	var was_broken: bool = is_broken(info.limb)
 	# The limb takes the whole hit. The share that reaches the body depends on the limb.
-	_limb_damage[info.limb] = (_limb_damage.get(info.limb, 0.0) as float) + info.amount
+	var harm: float = info.amount
+	if info.meta.get(CombatDamage.META_MOVE, &"") in HEAVY_MOVES:
+		harm *= CombatDamage.tuning().number("limbs.heavy_blow_factor")
+	_limb_damage[info.limb] = (_limb_damage.get(info.limb, 0.0) as float) + harm
 	info.amount *= (limbs[String(info.limb)] as Dictionary)["damage"] as float
 	if not was_broken and is_broken(info.limb):
 		limb_broken.emit(info.limb)
