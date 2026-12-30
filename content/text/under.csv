@@ -25,7 +25,7 @@ under.charges.pike,Ask Pike in the Buffer about blasting charges
 under.charges.parts,Bring Pike 2 electronics and a battery
 under.charges.pack,Make three blasting charges at a workbench and pack them at the escape board
 under.air.title,Good air
-under.air.summary,The air is bad behind the second fall. Nobody has moved it in twenty years.
+under.air.summary,The air's bad behind the second fall. Nobody has moved it in twenty years.
 under.air.mask,Pack a respirator at the escape board
 under.air.filters,Pack three filters at the escape board
 under.den.title,Quiet in Number 6
@@ -36,7 +36,7 @@ under.lamps.summary,The dynamo at the pithead still turns. It needs fuel.
 under.lamps.fuel,Find two cans of fuel
 under.lamps.dynamo,Fuel the dynamo at the pithead of Number 6
 under.finale.title,Under the Line
-under.finale.summary,"Down at Number 6, up on the other side. There is no way back once the third charge goes."
+under.finale.summary,"Down at Number 6, up on the other side. There's no way back once the third charge goes."
 under.finale.gate,Go to the pithead of Number 6
 under.finale.down,Climb down the drift hatch
 under.finale.first,Blow open the first fall
@@ -53,48 +53,48 @@ under.panel.lamps,Lamps
 under.panel.air,Clean air
 under.panel.charges,Charges
 under.panel.roof,The roof
-under.panel.metres,{metres} m behind
-under.toast.down,The lamps run on what the dynamo left. It will not last.
+under.panel.metres,{metres} ft behind
+under.toast.down,The lamps run on what the dynamo left. It won't last.
 under.toast.dark,The lamps go out. Something in the dark turns over.
 under.toast.air,The last filter is spent.
 under.toast.fuse,Six seconds. Get back.
 under.toast.collapse,The roof is coming down. Run east!
 under.item.cap.name,Blasting cap
-under.item.cap.desc,Pike made it. Do not sit on it.
+under.item.cap.desc,Pike made it. Don't sit on it.
 under.item.charge.name,Blasting charge
 under.item.charge.desc,Enough to move a roof fall. Or a roof.
 under.ruth_ask.topic,I want to walk under the wall.
-under.ruth_ask.1,"Then you want the whole roll, and I only have most of it. The last sheet shows the stretch nobody propped."
-under.ruth_ask.2,"Eleven men went in to prop it. The company told us to forget the sheet, so I buried it with them."
+under.ruth_ask.1,"Do you. Then you want the whole roll, and I've only got most of it. The last sheet's the stretch nobody propped."
+under.ruth_ask.2,"Eleven men went in to prop it. The company told us to forget the sheet. So I buried it with them, where I'd remember."
 under.ruth_ask.3,"Company Row, by the names. It is in a biscuit tin. I am too old to dig there again."
-under.ruth_ask.yes,I will bring it back.
-under.ruth_back.topic,I have the sheet.
+under.ruth_ask.yes,I'll bring it back.
+under.ruth_back.topic,I've got the sheet.
 under.ruth_back.1,She lays it at the end of the roll and smooths it with both hands.
-under.ruth_back.2,"Three falls, here, here and here. Shoot them from the west side, and stand well back."
-under.ruth_back.3,"The third one holds up everything behind it. When it goes, she all goes. You do not walk that stretch. You run it."
-under.ruth_back.4,"The dynamo at the pithead lights the lamps, if you feed it. Not for long. She was always a poor starter."
+under.ruth_back.2,"Three falls. Here, here and here. Shoot them from the west side, and stand farther back than you'd like."
+under.ruth_back.3,"The third one's holding up everything behind it. When it goes, she all goes. Don't you walk that stretch."
+under.ruth_back.4,"The dynamo at the pithead lights the lamps, if you feed her. Not for long. She was always a poor starter."
 under.ruth_back.yes,"Come with me, Ruth."
 under.ruth_back.no_1,No. Somebody has to be on this porch when he comes to the pump. He's there every evening.
-under.ruth_back.no_2,"You go. And bring her down behind you, all the way. I'd like to hear it from here."
+under.ruth_back.no_2,"You go. And bring her down behind you, all the way. I'd like to hear it from here. Take some bread."
 under.ruth_back.go,I'll bring her down.
 under.pike_ask.topic,I need to open three roof falls.
-under.pike_ask.1,Underground? With people in it? You are the first person this year to ask me something interesting.
-under.pike_ask.2,"The powder you can mix yourself. The caps you cannot, so I will do the caps."
-under.pike_ask.3,Two bits of electronics and a battery that still holds. Then you get three. Not four.
-under.pike_ask.yes,I will find them.
+under.pike_ask.1,"Underground? With people in it? Oh, you're my favorite. You're my favorite all year."
+under.pike_ask.2,"Powder, you can mix. That's just stirring. The little, the cap, that's me. That's where the fingers go."
+under.pike_ask.3,"Two bits of electronics and a battery that's still got some, you know. Then you get three. Not four. I counted my hand."
+under.pike_ask.yes,I'll find them.
 under.pike_parts.topic,About those blasting caps.
-under.pike_parts.1,"Two electronics, one battery. Did you bring them?"
+under.pike_parts.1,"Two electronics, one battery. Go on, put them there. Not there! There."
 under.pike_parts.give,"Here. (2 electronics, 1 battery)"
 under.pike_parts.later,Not yet.
 under.pike_parts.2,"Pike works for a while without breathing much, then puts three small tubes in your palm."
-under.pike_parts.3,"Each one goes in a charge: chemicals, tape, and a proper bench. Six seconds from the click. Count them out loud."
+under.pike_parts.3,"One of these goes in one of those. Chemicals, tape, a proper bench. It clicks, you've got six seconds. Count out loud, it helps."
 under.pike_parts.thanks,"One, two, three."
 under.pike_more.topic,I need another blasting cap.
-under.pike_more.1,"Did you sit on one? No, do not tell me. One bit of electronics for one cap."
+under.pike_more.1,"Did you sit on one? No, don't tell me. Turn around. No, don't. One bit of electronics, one cap."
 under.pike_more.give,Here. (1 electronics)
 under.pike_more.later,Never mind.
 ending.under.title,Under
 ending.under.dust,"Above the last ladder the old rails run out into daylight. You follow them, white with dust. Behind you the ground settles, sighs, and is only ground again."
-ending.under.field,"There is a field, a road, and a car that does not stop. The wall is a grey line in the wrong direction. You walk away from it."
+ending.under.field,"There is a field, a road, and a car that does not stop. The wall is a gray line in the wrong direction. You walk away from it."
 ending.under.ruth,"In Coldwater, Ruth Lindqvist feels it come up through the porch boards. She takes her pencil and writes on the last sheet: Closed."
 ending.under.wren,"A work radio on the last prop hisses. ""I felt that from here,"" says Wren. ""Keep walking. I never saw you."""
