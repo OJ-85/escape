@@ -6,6 +6,9 @@ extends StaticBody2D
 const GROUP: StringName = &"hideout_barricade"
 const SCENE: String = "res://game/hideout/hideout_barricade.tscn"
 const MATERIAL_ITEM: StringName = &"item.wood"
+## The space a person takes, and how far from the wall they stand, to find the free side of a door.
+const ELBOW_ROOM: float = 10.0
+const STANDING_OFF: float = 28.0
 
 ## The MapDoor or MapWindow behind it.
 var host: MapThing = null
@@ -14,6 +17,7 @@ var is_built: bool = false
 
 ## Whether whoever stands here can pay for a repair.
 var _has_wood: bool = false
+var _has_side: bool = false
 
 ## The building it belongs to.
 var _area: HideoutArea = null
@@ -159,8 +163,36 @@ func _can_be_worked_on(actor: Node) -> bool:
 		return true
 	if _area != null and not _area.world_rect().has_point((actor as Node2D).global_position):
 		return false
+	_choose_side()
 	var door: MapDoor = host as MapDoor
 	return door == null or not door.is_open or door.is_broken
+
+
+## The boards are worked on from beside the middle of the door, because the middle opens it. If
+## a wall or furniture stands on that side, nobody could get there, so it is the other one.
+func _choose_side() -> void:
+	if _has_side or _area == null:
+		return
+	_has_side = true
+	if _is_side_blocked(1.0) and not _is_side_blocked(-1.0):
+		_interactable.position.x = -_interactable.position.x
+
+
+func _is_side_blocked(side: float) -> bool:
+	var inside: Rect2 = _area.world_rect()
+	var inwards: Vector2 = global_position.direction_to(
+		global_position.clamp(inside.position, inside.end)
+	)
+	var circle: CircleShape2D = CircleShape2D.new()
+	circle.radius = ELBOW_ROOM
+	var handle: Vector2 = to_global(Vector2(absf(_interactable.position.x) * side, 0.0))
+	var query: PhysicsShapeQueryParameters2D = PhysicsShapeQueryParameters2D.new()
+	query.shape = circle
+	query.transform = Transform2D(0.0, handle + inwards * STANDING_OFF)
+	query.collision_mask = Layers.mask(
+		[Layers.Category.SOLID, Layers.Category.LOW], LevelBody.level_of(self)
+	)
+	return not get_world_2d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
 func _note_wood(actor: Node) -> void:
