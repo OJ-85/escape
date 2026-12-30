@@ -11,6 +11,22 @@
     "enter_key": {"type": "string", "description": "What the way in says, if not the usual", "x-text": true},
     "air_points_per_second": {"type": "number", "description": "Viral Load gained by breathing here", "minimum": 0},
     "boss": {"type": "string", "description": "Its death breaks the den, so there is no heart to cut", "x-ref": "enemies"},
-    "unlocks_hideout": {"type": "string", "description": "A location whose hideout can only be claimed once this den is cleared", "pattern": "^location\\."}
+    "unlocks_hideout": {"type": "string", "description": "A location whose hideout can only be claimed once this den is cleared", "pattern": "^location\\."},
+    "ways": {
+      "type": "object",
+      "description": "Ways besides the stairs, by the name that their `den_way` markers have on the map of the shell and inside",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["kind", "enter_key"],
+        "additionalProperties": false,
+        "properties": {
+          "kind": {"type": "string", "description": "open: both ways. barred: opened from inside, then both ways. drop: only in.", "enum": ["open", "barred", "drop"]},
+          "enter_key": {"type": "string", "description": "What the outer end says", "x-text": true},
+          "leave_key": {"type": "string", "description": "What the inner end says, if not the usual", "x-text": true},
+          "look": {"type": "string", "description": "The picture, if not that of its kind", "x-asset": true},
+          "soft": {"type": "boolean", "description": "Whoever drops in lands on something soft, and is hardly heard"}
+        }
+      }
+    }
   }
 }

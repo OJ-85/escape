@@ -95,6 +95,8 @@ w tile asset=tile.world.floor_carpet physics=low
 Ρ prop asset=sprite.world.van physics=low
 Σ prop asset=sprite.world.pallet_boxes physics=low
 Τ prop asset=sprite.world.pallet physics=low
+Υ den_way way=north
+Φ den_way way=drain
 
 @level street
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg
@@ -108,7 +110,7 @@ vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvqvvvqvvvvvvvvvv444444464444444vvvvvvvvvvvvvv
 vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv444444444444444vvvvvvvvvvvvvvvvvv
 cccccccccccccccccccccQ7QcccccccccccccccQ7QcccccccccccccccccccccccQ7Qcccccccccccccccc
 ccccccccccccpcccccccccccccccccccccccccccccccccccccc&ccccccccccccccccccccicpccccccccc
-cccccccccccccccccccc&cccZccccccccΙccccccccccccccccccccccccccccccc&cccccccccccccccccc
+cccccccccccccccccccc&cccZccccccccΙcccccccccΥccccccccccccccccccccc&cccccccccccccccccc
 ccccccccccccccccccccccccccccccccccccc)cccccccccccccccccccΜcccccccccccccccccccccbcccc
 cccccccccccccccccccccccccccccccccccccccccccccccccccc###=##=##+##=##=##cccccccccccccc
 vvvvvvvv###=##=##+##=##=####v###=##=##=##=##=####vvv#Alllllllllllllll#vvvvvvvvvvvvvv
@@ -133,7 +135,7 @@ cccccccccccccccccccc#uuuuuuuuuuuu#00000000000000000#llllT3TlllW#cccccccccccccccc
 ccccccccccccccccccmc####=##+#########=###++###=###########=#####ccyccccccccccccccccc
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaYYYYYaaajaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaYYYYYaa>aaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaYYrYYaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaaaaaaaYYnYYaaaaaaaYYYYYaaaaaaaaaaaaa
+aaaaaaaaaaYYrYYaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaΦaaaaaYYnYYaaaaaaaYYYYYaaaaaaaaaaaaa
 aaaaaaaaaaYYYYYaxaaaaaaaaaaaaaYYsYYaaaZaaaaaaaaaaaaaaaYYYYYaaaa<aaYYΡYYaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaYYYYYaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<YYYYYaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa

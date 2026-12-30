@@ -51,7 +51,7 @@ walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 9, 10, 2, 1), Packe
 prop_cells = Array[Vector2i]([Vector2i(1, 4), Vector2i(1, 15)])
 prop_assets = PackedStringArray("sprite.world.leaves", "sprite.world.tree_dead")
 prop_angles = PackedFloat32Array(200, 0)
-markers = Array[Dictionary]([{"type": &"vault", "cell": Vector2i(33, 15), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(33, 15), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+markers = Array[Dictionary]([{"type": &"den_way", "cell": Vector2i(33, 8), "props": {"way": "hatch"}}, {"type": &"vault", "cell": Vector2i(33, 15), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(33, 15), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
 
 [sub_resource type="Resource" id="street_0_1"]
 script = ExtResource("2")

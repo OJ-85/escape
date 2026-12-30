@@ -79,6 +79,11 @@ def reachable(blueprint: Blueprint) -> set[Cell]:
     Doors count as open and links as usable. Moves that need an unlock do not count.
     """
     exits = [(level, x, y) for level, x, y, kind in blueprint.markers() if kind.type == "exit"]
+    landings = {
+        kind.props["line"]: [(level, x, y)]
+        for level, x, y, kind in blueprint.markers()
+        if kind.type == "den_landing"
+    }
     seen: set[Cell] = set(exits)
     queue = deque(exits)
     while queue:
@@ -91,6 +96,8 @@ def reachable(blueprint: Blueprint) -> set[Cell]:
         elif kind.type == "link":
             if target := blueprint.link_target(level, x, y):
                 steps.append((target, x, y))
+        elif kind.type == "den_drop":
+            steps += landings.get(kind.props["line"], [])
         for step in steps:
             if step not in seen and blueprint.kind(*step).walkable:
                 seen.add(step)

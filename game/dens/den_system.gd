@@ -65,33 +65,59 @@ func state_of(id: StringName) -> DenState:
 	return _states[id]
 
 
-## Takes the player from the way in at `door` to the bottom of the stairs.
-func enter(den: DenDef, door: Vector2) -> void:
-	var player: Node2D = _player()
-	open(den, door)
-	# The inside comes first, or its stairs would be drawn over whoever stands on them.
-	WorldStreamer.current(get_tree()).load_now(door)
-	player.global_position = door
-	WorldRoot.current(get_tree()).change_level(player, BELOW)
-	_fade.color.a = 1.0
-	Services.audio.play_at(&"sfx.dens.enter", door, BELOW)
+## Takes the player into a den, whose stairs are at `door`. Without a `way` that is where they
+## arrive, otherwise at the inner end of that way.
+func enter(den: DenDef, door: Vector2, way: StringName = &"", spot: String = "") -> void:
+	open(den, door, spot)
+	var at: Vector2 = door
+	if way != &"":
+		at = DenLayout.find(_location, &"den_way", "way", String(way)).global_position()
+	_carry(at, BELOW)
 	if not state_of(den.id).is_cleared:
 		Events.ui.toast_requested.emit(den.name_key, {})
 	DenEvents.bus().den_entered.emit(den.id)
+	if way != &"" and den.kind_of(way) == DenDef.DROP:
+		_land(den.way(way).get("soft", false) as bool)
 
 
-## Builds the inside, so that its stairs are exactly below the way in.
-func open(den: DenDef, door: Vector2) -> void:
+## Takes the player out by another way than the stairs. A bar that was across it stays off.
+func leave_by(way: StringName) -> void:
+	var state: DenState = state_of(def.id)
+	if def.kind_of(way) == DenDef.BARRED and not way in state.opened:
+		state.opened.append(way)
+		Events.ui.toast_requested.emit(&"dens.unbarred", {})
+	for node: Node in get_tree().get_nodes_in_group(MapLocation.GROUP):
+		var place: MapLocation = node as MapLocation
+		if place.location_id == def.shell:
+			var end: MapMarker = DenLayout.find(place, &"den_way", "way", String(way))
+			_carry(end.global_position(), end.level)
+			return
+	# Opened by a command or in a sandbox, where nothing stands above.
+	_carry(_door, Layers.Level.STREET)
+
+
+## Down the hole of a `den_drop`.
+func fall(line: String) -> void:
+	var landing: MapMarker = DenLayout.find(_location, &"den_landing", "line", line)
+	_carry(landing.global_position(), BELOW)
+	_land(false)
+
+
+## Builds the inside, so that its stairs are exactly below the way in. The seed decides where the
+## heart lies, unless a test asks for one `spot`.
+func open(den: DenDef, door: Vector2, spot: String = "") -> void:
 	close()
 	def = den
 	_door = door
 	unrest = DenUnrest.new()
 	power = DenPower.new()
 	var state: DenState = state_of(den.id)
-	state.is_visited = true
+	state.visit(den)
 	power.is_steady = state.is_cleared
 	_location = den.load_map().instantiate() as MapLocation
-	_location.parts = _underground(_location.parts)
+	if spot == "":
+		spot = DenLayout.spot_in_run(den.id, _location)
+	_location.parts = DenLayout.below(_location, spot)
 	# The last location at a place is the one the player counts as being in.
 	get_parent().get_parent().add_child(_location)
 	_location.global_position = door - (Vector2(_stairs()) + Vector2.ONE * 0.5) * Units.PER_METRE
@@ -218,20 +244,30 @@ func load_state(data: Dictionary) -> void:
 	var dens: Dictionary = data["dens"]
 	for id: String in dens:
 		state_of(StringName(id)).load_state(dens[id] as Dictionary)
+		if not (dens[id] as Dictionary).has("map"):
+			# Saved before dens had more than one layout, when every map was named after its den.
+			state_of(StringName(id)).map = "den_" + id.get_slice(".", 2)
 	var inside: StringName = StringName(data["inside"] as String)
 	if Content.registry(&"dens").has(inside):
 		var door: Array = data["door"]
+		var den: DenDef = Content.registry(&"dens").get_def(inside) as DenDef
+		var is_rebuilt: bool = state_of(inside).map != den.map
 		# The scene is still being put together when this is called.
-		_reopen.call_deferred(inside, Vector2(door[0] as float, door[1] as float), was_open)
+		_reopen.call_deferred(
+			inside, Vector2(door[0] as float, door[1] as float), was_open, is_rebuilt
+		)
 
 
-func _reopen(id: StringName, door: Vector2, after_another: bool) -> void:
+func _reopen(id: StringName, door: Vector2, after_another: bool, is_rebuilt: bool) -> void:
 	if after_another:
 		# The old pack has to be gone, or the new one takes itself for already there.
 		await get_tree().process_frame
 	open(Content.registry(&"dens").get_def(id) as DenDef, door)
 	var player: Node2D = _player()
 	if player != null:
+		if is_rebuilt:
+			# There may be a wall now where they stood.
+			player.global_position = door
 		WorldStreamer.current(get_tree()).load_now(player.global_position)
 		player.get_parent().move_child(player, -1)
 
@@ -253,9 +289,20 @@ func _player() -> Node2D:
 	return get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
 
 
-## The map also has a bit of street, because the map checks start at an exit. It is not built.
-static func _underground(parts: Array[MapPart]) -> Array[MapPart]:
-	return parts.filter(func(part: MapPart) -> bool: return part.level == BELOW)
+## Puts the player somewhere at once, behind a moment of darkness.
+func _carry(at: Vector2, level: Layers.Level) -> void:
+	# The place comes first, or its stairs would be drawn over whoever stands on them.
+	WorldStreamer.current(get_tree()).load_now(at)
+	var player: Node2D = _player()
+	player.global_position = at
+	WorldRoot.current(get_tree()).change_level(player, level)
+	_fade.color.a = 1.0
+	Services.audio.play_at(&"sfx.dens.enter", at, level)
+
+
+func _land(is_soft: bool) -> void:
+	var noise: NoiseEmitter = NoiseEmitter.of(_player())
+	noise.emit_noise(&"noise.dens.soft_landing" if is_soft else &"noise.dens.landing")
 
 
 ## The cell of the stairs that lead out.

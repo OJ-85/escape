@@ -29,5 +29,18 @@
   "look": {
     "tint": 0.8,
     "fade_seconds": 0.9
+  },
+  "drop": {
+    "hold_seconds": 0.6
+  },
+  "plug": {
+    "hold_seconds": 4
+  },
+  "water": {
+    "speed": 0.6,
+    "step_m": 0.9,
+    "loud_at_mps": 2.0,
+    "pump_hold_seconds": 2.5,
+    "drain_seconds": 6
   }
 }
