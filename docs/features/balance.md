@@ -15,7 +15,7 @@ What each difficulty should do to a whole run is written down as numbers. Three 
 | --- | --- | --- |
 | Story | careful | everybody gets out, nearly without a death |
 | Standard | careful | almost everybody gets out before the strike, after three to eight deaths |
-| Harsh | veteran | six to eleven deaths, and up to half of the runs end with the strike |
+| Harsh | veteran | six to twelve deaths, and up to half of the runs end with the strike |
 | One Life | veteran | one run in five to twenty-five gets out without a death |
 
 The numbers of the modes are in `modes` of `content/tuning/progression.json`, see [progression.md](progression.md). One Life takes less damage than Standard, because nothing that Standard does for somebody who has died ever helps there.

@@ -26,8 +26,8 @@
   "stages": [
     {"region": "millrace", "days": 5, "heat": 20, "day_damage": 65, "night": {"holds": 22, "damage": 44}},
     {"region": "brennock", "days": 3.5, "heat": 25, "day_damage": 60, "night": {"holds": 70, "damage": 23}},
-    {"region": "stacks", "days": 4, "heat": 30, "day_damage": 46, "night": {"holds": 50, "damage": 57}},
-    {"region": "coldwater", "days": 3, "heat": 30, "day_damage": 42, "night": {"holds": 61, "damage": 99}},
-    {"region": "buffer", "days": 4.5, "heat": 35, "day_damage": 49, "night": {"holds": 110, "damage": 126}}
+    {"region": "stacks", "days": 4, "heat": 30, "day_damage": 46, "night": {"holds": 53, "damage": 74}},
+    {"region": "coldwater", "days": 3, "heat": 30, "day_damage": 42, "night": {"holds": 53, "damage": 98}},
+    {"region": "buffer", "days": 4.5, "heat": 35, "day_damage": 49, "night": {"holds": 111, "damage": 145}}
   ]
 }
