@@ -27,6 +27,7 @@ var _asked: Label = UiKit.plain_label("", UiKit.HEADING)
 var _offered: Label = UiKit.plain_label("", UiKit.HEADING)
 var _verdict: Label = UiKit.plain_label("")
 var _name: Label = UiKit.label("", UiKit.STRONG)
+var _facts: Label = UiKit.plain_label("", UiKit.STRONG)
 var _price: Label = UiKit.plain_label("", UiKit.CAPTION)
 var _description: Label = UiKit.label("")
 var _agree: Button = null
@@ -60,6 +61,7 @@ func _build() -> void:
 	detail.custom_minimum_size.y = DETAIL_HEIGHT
 	var heading: HBoxContainer = UiKit.row(ROW_GAP)
 	heading.add_child(_name)
+	heading.add_child(_facts)
 	heading.add_child(_price)
 	detail.add_child(heading)
 	detail.add_child(_description)
@@ -217,19 +219,26 @@ func _add_grid(side: VBoxContainer, grid: ItemGrid) -> void:
 		slot.quick_used.connect(func(_slot: ItemSlot) -> void: toggle(slot))
 		slot.focus_entered.connect(_on_slot_focused.bind(slot))
 		UiKit.focus_on_hover(slot)
+		UiTooltip.attach(slot, _tips_of.bind(slot))
 		cells.add_child(slot)
 		_slots.append(slot)
+
+
+func _tips_of(slot: TradeSlot) -> PackedStringArray:
+	return ItemTips.lines_of(slot.stack(), deal.inventory)
 
 
 func _show_detail() -> void:
 	var stack: ItemStack = _current.stack() if _current != null else null
 	_name.text = ""
+	_facts.text = ""
 	_price.text = ""
 	_description.text = ""
 	if stack == null:
 		return
 	var def: ItemDef = ItemDef.of(stack)
 	_name.text = def.name_key
+	_facts.text = ItemFacts.line_of(stack)
 	_description.text = def.desc_key
 	var points: int = deal.price(_current.grid, _current.index)
 	if points > 0:
