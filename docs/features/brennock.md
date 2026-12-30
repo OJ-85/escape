@@ -1,6 +1,6 @@
 # Brennock
 
-The second region: the downtown of a river city, 6 by 5 blocks, where the roofs are the safer streets. The player arrives over the bridge from Millrace in the west. The way on to The Stacks is the freight tunnel in the east. Every seed deals the city anew.
+The second region: the downtown of a river city, dense blocks with alleys between them, where the roofs are the safer streets. The player arrives over the bridge from Millrace in the west. The way on to The Stacks is the freight tunnel in the east. It has three ground plans, and every seed deals the city anew on one of them: `broadway`, where a wide avenue cuts across the blocks, `circle`, where the bus terminal stands on an island in the middle, and `canal`, where two bridges join the halves of the city.
 
 ![One dealing of the city](brennock/region.jpg)
 
@@ -9,9 +9,22 @@ The second region: the downtown of a river city, 6 by 5 blocks, where the roofs 
 | Kind | Places |
 | --- | --- |
 | Landmarks, always there | `bridgehead` (start, crossing), `bus_terminal` (settlement of the Holdouts), `tv_mast`, `crash_tower`, `parking` (the Roost), `hotel`, `subway` and `hospital` (dens), `cannery_loft` and `print_works` (hideouts), `freight_tunnel` (crossing) |
-| 13 or 14 of these 14 | `tenement_ash`, `tenement_elm`, `brownstones`, `office_block`, `bank`, `department_store`, `theatre`, `library`, `precinct`, `market_hall`, `boxing_gym`, `arcade_row`, `city_hall`, `garnet_square` |
+| 7 or 8 of these 14 | `tenement_ash`, `tenement_elm`, `brownstones`, `office_block`, `bank`, `department_store`, `theatre`, `library`, `precinct`, `market_hall`, `boxing_gym`, `arcade_row`, `city_hall`, `garnet_square` |
 
 The files are `content/locations/brennock/<place>.map`. The rules for where they may stand are in `content/regions/brennock.json`, described in [worldgen.md](worldgen.md).
+
+## Scenes and what has happened
+
+- **Scenes:** 14 to 16 small ones from a pool of 40 stand on the open ground, such as a newsstand, a tour bus or a queue of numbered tickets. More than a third hold something that exists nowhere else (`content/items/brennock_finds.json`, found through `content/loot/brennock/scenes.json`).
+- **Conditions:** in every run one quarter lies under the dust of a collapse, burnt in a riot, or is overgrown by the infection, with two scenes that stand only there.
+- **Shared between two runs:** about 60 % of the places, scenes included. `test_brennock_runs.gd` allows 65 %.
+- **Packs:** a sprint from the bridge to the tunnel costs 31 health by day. At night it costs 93, and 16 of 20 runners die. `tests/scenario/run_brennock/` keeps watch.
+
+No quest, job or person may count on a place that is not always there.
+
+## The ground plans
+
+Places stand on building lots (`lots`), 42 by 42 cells each with 5 m between them for an alley. A new plan needs more lots than a run fills, about 20 besides the two large spots, and no gap of more than 60 m between the parts of the city, or the roofs cannot be joined.
 
 ## The roofs
 

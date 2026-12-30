@@ -1,0 +1,187 @@
+[
+  {
+    "id": "item.vendor_apron",
+    "name_key": "brennock.item.vendor_apron.name",
+    "desc_key": "brennock.item.vendor_apron.desc",
+    "icon": "icon.arsenal.kevlar_vest",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 42,
+    "equip_slot": "body",
+    "worn_tuning": {"loot.search.pace": 0.7}
+  },
+  {
+    "id": "item.dispatch_cap",
+    "name_key": "brennock.item.dispatch_cap.name",
+    "desc_key": "brennock.item.dispatch_cap.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 38,
+    "equip_slot": "head",
+    "worn_effects": {"stamina_cost": 0.92}
+  },
+  {
+    "id": "item.window_harness",
+    "name_key": "brennock.item.window_harness.name",
+    "desc_key": "brennock.item.window_harness.desc",
+    "icon": "icon.arsenal.kevlar_vest",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 55,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.88, "stamina_cost": 0.95}
+  },
+  {
+    "id": "item.line_mask",
+    "name_key": "brennock.item.line_mask.name",
+    "desc_key": "brennock.item.line_mask.desc",
+    "icon": "icon.items.respirator",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 48,
+    "equip_slot": "head",
+    "worn_effects": {"viral_gain": 0.65}
+  },
+  {
+    "id": "item.reading_glass",
+    "name_key": "brennock.item.reading_glass.name",
+    "desc_key": "brennock.item.reading_glass.desc",
+    "icon": "icon.arsenal.binoculars",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 36,
+    "equip_slot": "tool",
+    "worn_tuning": {"loot.lock.zone": 1.4}
+  },
+  {
+    "id": "item.tour_goggles",
+    "name_key": "brennock.item.tour_goggles.name",
+    "desc_key": "brennock.item.tour_goggles.desc",
+    "icon": "icon.arsenal.binoculars",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 44,
+    "equip_slot": "tool",
+    "worn_tuning": {"senses.sight.range_m": 1.25}
+  },
+  {
+    "id": "item.honey_jar",
+    "name_key": "brennock.item.honey_jar.name",
+    "desc_key": "brennock.item.honey_jar.desc",
+    "icon": "icon.crafting.pine_tea",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 20,
+    "use_effects": [{"effect": "heal", "amount": 45}, {"effect": "stamina", "amount": 40}],
+    "tags": ["healing"]
+  },
+  {
+    "id": "item.gym_wraps",
+    "name_key": "brennock.item.gym_wraps.name",
+    "desc_key": "brennock.item.gym_wraps.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 44,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.9, "noise": 0.88}
+  },
+  {
+    "id": "item.ward_ampoule",
+    "name_key": "brennock.item.ward_ampoule.name",
+    "desc_key": "brennock.item.ward_ampoule.desc",
+    "icon": "icon.items.suppressant",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 55,
+    "use_effects": [{"effect": "viral_load", "amount": -35}, {"effect": "heal", "amount": 20}]
+  },
+  {
+    "id": "item.feather_coat",
+    "name_key": "brennock.item.feather_coat.name",
+    "desc_key": "brennock.item.feather_coat.desc",
+    "icon": "icon.arsenal.ghillie_cloak",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 46,
+    "equip_slot": "body",
+    "worn_effects": {"visibility": 0.78, "noise": 0.85}
+  },
+  {
+    "id": "item.skate_pads",
+    "name_key": "brennock.item.skate_pads.name",
+    "desc_key": "brennock.item.skate_pads.desc",
+    "icon": "icon.arsenal.riot_helmet",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 40,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.86}
+  },
+  {
+    "id": "item.cutter_lamp",
+    "name_key": "brennock.item.cutter_lamp.name",
+    "desc_key": "brennock.item.cutter_lamp.desc",
+    "icon": "icon.arsenal.headlamp",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 50,
+    "equip_slot": "light",
+    "lamp": {"radius": 1.0, "cone": 2.0, "carrier_exposure": 0.5}
+  },
+  {
+    "id": "item.runner_vest",
+    "name_key": "brennock.item.runner_vest.name",
+    "desc_key": "brennock.item.runner_vest.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 58,
+    "equip_slot": "body",
+    "worn_effects": {"stamina_cost": 0.82}
+  },
+  {
+    "id": "item.anchor_blazer",
+    "name_key": "brennock.item.anchor_blazer.name",
+    "desc_key": "brennock.item.anchor_blazer.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 30,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.97, "visibility": 0.9}
+  },
+  {
+    "id": "item.dust_hood",
+    "name_key": "brennock.item.dust_hood.name",
+    "desc_key": "brennock.item.dust_hood.desc",
+    "icon": "icon.arsenal.ghillie_cloak",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 52,
+    "equip_slot": "head",
+    "worn_effects": {"viral_gain": 0.75, "visibility": 0.85}
+  },
+  {
+    "id": "item.court_shield",
+    "name_key": "brennock.item.court_shield.name",
+    "desc_key": "brennock.item.court_shield.desc",
+    "icon": "icon.arsenal.kevlar_vest",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 72,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.74, "stamina_cost": 1.1}
+  },
+  {
+    "id": "item.sample_nine",
+    "name_key": "brennock.item.sample_nine.name",
+    "desc_key": "brennock.item.sample_nine.desc",
+    "icon": "icon.arsenal.bloom_extract",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 60,
+    "use_effects": [{"effect": "viral_load", "amount": -60}, {"effect": "stamina", "amount": 60}]
+  }
+]

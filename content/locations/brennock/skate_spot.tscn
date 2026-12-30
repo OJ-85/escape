@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from skate_spot.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "tile.world.asphalt")
+ground = PackedStringArray("000000000000....", "011111111110....", "011111111110....", "011111111110....", "011111111110....", "011111111110....", "011111111110....", "011111111110....", "001000000100....", "000000000000....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(8, 2, 1, 2, 2, 3, 2, 1, 2, 6, 1, 1, 7, 6, 2, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 84, 0, 140, 0, 180, 0, 236, 0, 244, 0, 300, 0, 320, 52, 84, 52, 140, 52, 180, 52, 236, 52, 244, 52, 300, 108, 180, 108, 236, 108, 244, 108, 300, 140, 84, 140, 140, 212, 180, 212, 236, 244, 52, 244, 84, 244, 140, 276, 244, 276, 300, 300, 52, 300, 140, 300, 180, 300, 236, 332, 244, 332, 300, 384, 0, 384, 52, 384, 140, 384, 180, 384, 236, 384, 244, 384, 300, 384, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 34, 35, 28, 23, 1), PackedInt32Array(1, 23, 24, 19, 9, 2), PackedInt32Array(28, 35, 36, 29), PackedInt32Array(2, 9, 10, 3), PackedInt32Array(19, 24, 25, 20), PackedInt32Array(3, 10, 20, 25, 29, 36, 37, 30, 21, 15, 11, 4), PackedInt32Array(4, 11, 12, 5), PackedInt32Array(15, 21, 22, 16), PackedInt32Array(30, 37, 38, 31), PackedInt32Array(5, 12, 16, 22, 31, 38, 39, 32, 26, 17, 13, 6), PackedInt32Array(6, 13, 14, 7), PackedInt32Array(17, 26, 27, 18), PackedInt32Array(32, 39, 40, 33), PackedInt32Array(7, 14, 18, 27, 33, 40, 41, 8)])
+prop_cells = Array[Vector2i]([Vector2i(4, 2), Vector2i(8, 2), Vector2i(2, 3), Vector2i(3, 3), Vector2i(8, 3), Vector2i(5, 5), Vector2i(2, 6), Vector2i(7, 6), Vector2i(8, 6)])
+prop_assets = PackedStringArray("sprite.world.skid", "sprite.world.pallet", "sprite.world.bench_metal", "sprite.world.bench_metal", "sprite.world.pallet", "sprite.world.skid", "sprite.world.pallet", "sprite.world.bench_metal", "sprite.world.bench_metal")
+prop_angles = PackedFloat32Array(20, 0, 0, 0, 0, 20, 0, 0, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(6, 0), "props": {}}, {"type": &"container", "cell": Vector2i(2, 8), "props": {"kind": "crate", "loot": "loot.brennock.skate"}}, {"type": &"container", "cell": Vector2i(9, 8), "props": {"kind": "crate", "loot": "loot.common.trash"}}, {"type": &"exit", "cell": Vector2i(5, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(8, 2), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 51, -12, 51, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 51, -12, 51, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 6), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(7, 6), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 51, -12, 51, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="SkateSpot" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.brennock.skate_spot"
+name_key = &"brennock.place.skate_spot"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

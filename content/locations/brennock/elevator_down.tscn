@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from elevator_down.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "wall", "tile.world.concrete")
+ground = PackedStringArray("0000000000......", "0000000000......", "0000110000......", "0001331000......", "0001330000......", "0001333000......", "0001111000......", "0000000000......", "0000000000......", "0000000000......", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "....22..........", "...2..2.........", "...2............", "...2............", "...2222.........", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(4, 2, 2, 1, 3, 3, 1, 3, 6, 3, 1, 1, 3, 6, 4, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 84, 0, 236, 0, 268, 0, 320, 84, 84, 84, 236, 116, 52, 116, 84, 140, 108, 140, 148, 172, 148, 172, 172, 172, 180, 180, 108, 180, 148, 180, 172, 204, 52, 204, 84, 212, 236, 212, 268, 236, 84, 236, 172, 236, 180, 236, 212, 268, 212, 268, 268, 320, 0, 320, 52, 320, 84, 320, 172, 320, 180, 320, 212, 320, 268, 320, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 28, 29, 18, 8, 1), PackedInt32Array(1, 8, 9, 6, 2), PackedInt32Array(18, 29, 30, 22, 19), PackedInt32Array(2, 6, 7, 3), PackedInt32Array(22, 30, 31, 23), PackedInt32Array(10, 15, 16, 12, 11), PackedInt32Array(12, 16, 17, 13), PackedInt32Array(13, 17, 23, 31, 32, 24, 14), PackedInt32Array(24, 32, 33, 26, 25), PackedInt32Array(26, 33, 34, 27), PackedInt32Array(3, 7, 20, 21, 4), PackedInt32Array(4, 21, 27, 34, 35, 5)])
+prop_cells = Array[Vector2i]([Vector2i(2, 1), Vector2i(7, 1), Vector2i(2, 3), Vector2i(7, 6), Vector2i(1, 7), Vector2i(3, 8)])
+prop_assets = PackedStringArray("sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble")
+prop_angles = PackedFloat32Array(40, 40, 40, 40, 40, 40)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"light", "cell": Vector2i(4, 4), "props": {"colour": "#cfe0ff", "flicker": 0.6, "radius_m": 3.0}}, {"type": &"window", "cell": Vector2i(6, 4), "props": {}}, {"type": &"container", "cell": Vector2i(4, 5), "props": {"kind": "crate", "loot": "loot.common.office"}}, {"type": &"container", "cell": Vector2i(7, 7), "props": {"kind": "crate", "loot": "loot.common.hardware"}}, {"type": &"exit", "cell": Vector2i(4, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(7, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="ElevatorDown" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.brennock.elevator_down"
+name_key = &"brennock.place.elevator_down"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(10, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

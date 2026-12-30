@@ -1,0 +1,28 @@
+// Fresh today. Buckets of dead roses. Somebody took one from each.
+@location location.brennock.florist
+@name brennock.place.florist
+@size 12 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+l prop asset=sprite.world.leaves angle=75
+k prop asset=sprite.world.leaves_small angle=20
+B prop asset=sprite.world.barrel_blue physics=low
+1 container kind=shelf loot=loot.common.shop
+2 container kind=crate loot=loot.common.trash
+R room size=6x3 daylight=0.4
+
+@level street
+gggggEgggggg
+glgggggggklg
+gg########gg
+gg#R1wwww#gg
+gg#wwwwww=gg
+gg=wwwww2#gg
+gg###+####gg
+ggBgggBgBggg
+glgkggggglgg
+ggBggBggBggg
+gggggEgggggg
