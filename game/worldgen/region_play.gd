@@ -42,6 +42,7 @@ func prepare(report: Callable) -> void:
 	var locations: Array[MapLocation] = []
 	locations.assign(find_children("*", "MapLocation", true, false))
 	await stock.fill(get_tree(), plan.def, locations)
+	await ShaderWarmup.run(get_tree())
 	await _next(report, 0.8)
 	var arrival: Vector2i = -Vector2i.ONE
 	if service.arriving_by != &"":

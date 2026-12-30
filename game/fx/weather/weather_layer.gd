@@ -5,6 +5,9 @@ extends Node2D
 
 const AIR: Shader = preload("res://game/fx/weather/weather_air.gdshader")
 const GROUND: Shader = preload("res://game/fx/weather/weather_ground.gdshader")
+const GROUND_DRY: Shader = preload("res://game/fx/weather/weather_ground_dry.gdshader")
+## Less water or ash than this cannot be seen on the ground.
+const DRY: float = 0.002
 const NOISE: StringName = &"sprite.fx.weather_noise"
 ## Relative to the level that is seen. The ground of a map is at -49 and its walls are at -30.
 const AIR_Z: int = 49
@@ -43,5 +46,10 @@ func show_over(view: Rect2, level: Layers.Level, values: Dictionary[StringName, 
 	global_transform = Transform2D(0.0, area.size, 0.0, area.position)
 	z_index = Layers.z_for(level) + _z
 	light_mask = Layers.light_bit(level)
+	if _material.shader != AIR:
+		var lying: float = maxf(values[&"wetness"] as float, values[&"ash_cover"] as float)
+		var wanted: Shader = GROUND_DRY if lying < DRY else GROUND
+		if _material.shader != wanted:
+			_material.shader = wanted
 	for value: StringName in values:
 		_material.set_shader_parameter(value, values[value])
