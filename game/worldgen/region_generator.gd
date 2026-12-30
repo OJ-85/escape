@@ -6,7 +6,9 @@ extends RefCounted
 ## Crossings are placed first, then landmarks from large to small, then sites. When something
 ## finds no room, the whole layout starts again with other numbers.
 
-const ATTEMPTS: int = 60
+const ATTEMPTS: int = 200
+## How often one place looks for free blocks before the layout starts again.
+const ROUNDS: int = 60
 const DRAWING_TRIES: float = 20.0
 ## Nothing special happens this near the start, in metres.
 const CALM_M: float = 45.0
@@ -218,7 +220,7 @@ func _add_condition() -> void:
 	var radius: float = chosen["radius_m"]
 	var home: Vector2 = _plan.start_cell()
 	var land: Rect2i = _def.inner().grow(-int(radius / 2.0))
-	for _round: int in ATTEMPTS:
+	for _round: int in ROUNDS:
 		var at: Vector2i = Vector2i(
 			_random.randi_range(land.position.x, land.end.x),
 			_random.randi_range(land.position.y, land.end.y)
