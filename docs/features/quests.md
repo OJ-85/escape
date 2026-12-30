@@ -59,6 +59,7 @@ Add `content/quests/<folder>/<name>.json`, its text to your CSV, and run `python
 | `item` | `item`, `count` |
 | `day`, `viral_load` | `min`, `max` |
 | `phase` | `phase`: `dawn`, `day`, `dusk`, `night` |
+| `place_stands` | `location`: whether it is part of this run. A run shows only some places of a region, so a quest that needs one of those asks for it in `requires`. |
 | `any` | `of`: a list of conditions, one of which must be true |
 
 ### Effects
