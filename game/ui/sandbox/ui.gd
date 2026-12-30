@@ -16,8 +16,12 @@ func _ready() -> void:
 func golden_setup(params: Dictionary) -> void:
 	UiGallery.stretch(get_viewport())
 	Settings.set_value(UiLayer.SCALE, params.get("scale", 1.0))
+	# As the page of the browser version says it on a phone.
+	if params.has("covers"):
+		FlowBrowser.keep_clear(params["covers"] as String)
 	super.golden_setup(params)
 
 
 func _exit_tree() -> void:
 	Settings.reset_to_default(UiLayer.SCALE)
+	UiSafeArea.cover(0.0, Vector2.ZERO)

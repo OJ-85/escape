@@ -44,9 +44,10 @@ func test_the_keys_of_the_browser_do_not_clash() -> void:
 
 
 func test_the_display_keeps_clear_of_the_buttons_of_the_page() -> void:
-	FlowBrowser.keep_clear("0.1 0.3 0.5")
+	FlowBrowser.keep_clear("0.1 0.3 0.5 0.2 0.15")
 	assert_almost_eq(UiSafeArea.top, 0.1, 0.001)
 	assert_almost_eq(UiSafeArea.corner, Vector2(0.3, 0.5), Vector2(0.001, 0.001))
+	assert_almost_eq(UiSafeArea.left_corner, Vector2(0.2, 0.15), Vector2(0.001, 0.001))
 	FlowBrowser.keep_clear("")
 	assert_almost_eq(UiSafeArea.top, 0.1, 0.001, "an old page says nothing")
 	UiSafeArea.cover(0.0, Vector2.ZERO)

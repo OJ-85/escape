@@ -57,3 +57,19 @@ Localization.text(&"items.full", {"item": "Rope"})
 ```
 
 `Label` and `Button` translate a key by themselves when it is set as their text. Run `make import` after changing a CSV.
+
+A text depends on nothing but its key and its values: never build a sentence from pieces, because other languages order them differently. Where a text has a distance, pass it in feet and in metres, so a translation can use either.
+
+### Translations
+
+English is the source. A translation is a folder `content/text/<locale>/` with the same file names, the header `keys,<locale>,_source`, and a `language.json`:
+
+```json
+{"name": "Suomi", "fonts": {"font.ui.body": ["font.loc.body"]}}
+```
+
+`name` is what the player picks from, and `fonts` says which fonts stand in for letters that ours do not have. A text without a translation stays English. `Localization.use(locale)` shows the game in a language, `Localization.languages()` lists them.
+
+A text can choose a word by a number: `{days} {days|day|days}`. The forms come in the order that gettext uses for the language, so Russian and Polish take three.
+
+Never edit these folders by hand. `tools/loc/` writes them, see [the localisation page](../features/loc.md).

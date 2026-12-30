@@ -12,6 +12,7 @@ const SHADERS: Array[Shader] = [
 	preload("res://game/fx/weather/weather_air.gdshader"),
 	preload("res://game/fx/weather/weather_ground.gdshader"),
 	preload("res://game/fx/weather/weather_ground_dry.gdshader"),
+	preload("res://game/photo/photo.gdshader"),
 	preload("res://game/viral/ui/viral_screen.gdshader"),
 	preload("res://game/worldgen/region_ground.gdshader"),
 	preload("res://game/worldmap/world_map_paper.gdshader"),
