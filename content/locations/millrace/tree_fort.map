@@ -1,0 +1,28 @@
+// No grown-ups. A fort with a password painted on the door.
+@location location.millrace.tree_fort
+@name millrace.place.tree_fort
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+w tile asset=tile.world.floor_wood
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+l prop asset=sprite.world.leaves angle=75
+k prop asset=sprite.world.leaves_small angle=20
+1 container kind=crate loot=loot.common.trash
+2 container kind=crate loot=loot.common.hardware
+W prop asset=sprite.world.swing_set physics=low
+
+@level street
+gggggggEgggg
+gTgggggggggg
+ggg####ggggg
+ggg#1w#ggTgg
+ggg=ww+ggggg
+ggg#w2#ggggg
+ggg#=##gkggg
+ggggggggIIIg
+glggggggIWIg
+gggggEggIIIg

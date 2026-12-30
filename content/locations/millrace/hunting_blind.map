@@ -1,0 +1,27 @@
+// The hunting blind. A hide of cut branches. Whoever sat here kept count of what walked by.
+@location location.millrace.hunting_blind
+@name millrace.place.hunting_blind
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+n prop asset=sprite.world.rock_flat
+1 container kind=crate loot=loot.millrace.blind
+S prop asset=sprite.world.chair angle=90
+
+@level street
+thggghgEgggt
+gghggggggggh
+gggggggggggg
+gtgg#===#ggg
+gggg#w1w#ghg
+gkgg#wSw#ggg
+gggg##+##ggg
+ghggggggggtg
+ggggnggggggg
+tggggEggghgt

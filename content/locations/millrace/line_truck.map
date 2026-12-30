@@ -1,0 +1,27 @@
+// The line truck. Two linemen went out to bring the lights back. One of the harnesses is still up there.
+@location location.millrace.line_truck
+@name millrace.place.line_truck
+@size 14 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+V prop asset=sprite.world.van physics=low
+k prop asset=sprite.world.leaves_small angle=20
+q prop asset=sprite.world.body_bag angle=80
+L prop asset=sprite.world.lamp_post physics=low angle=90
+1 container kind=locker loot=loot.millrace.line_truck
+N prop asset=sprite.world.traffic_cone
+Q prop asset=sprite.world.breaker_box physics=low
+
+@level street
+ggggggggEggggg
+ggNggggggggNgg
+ggIIIIIIgggggg
+ggIIVIIIgggLgg
+ggIIIIIIgggggg
+gg1ggggggqgggg
+gNggggggggggQg
+gggggkggNggggg
+gggggEgggggggg

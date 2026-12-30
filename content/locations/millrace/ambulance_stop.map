@@ -1,0 +1,29 @@
+// Unit 14. An ambulance with its doors open and its engine long out of fuel.
+@location location.millrace.ambulance_stop
+@name millrace.place.ambulance_stop
+@size 14 9
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+h prop asset=sprite.world.bush physics=veil angle=40
+k prop asset=sprite.world.leaves_small angle=20
+r prop asset=sprite.world.papers angle=30
+q prop asset=sprite.world.body_bag angle=80
+z spawn enemy=enemy.husk state=dormant
+A prop asset=sprite.world.ambulance physics=low
+B prop asset=sprite.world.hospital_bed physics=low angle=20
+M prop asset=sprite.world.medical_cart physics=low
+1 container kind=crate loot=loot.millrace.ambulance
+
+@level street
+gggggEgggggggg
+gkgggggggggggg
+ggIIIIIIIggggg
+ggIIIAIIIgBggg
+ggIIIIIIIggggg
+ggggggggggM1gg
+ggqggrgggggggg
+ggggggggzggggh
+ggggggggEggggg

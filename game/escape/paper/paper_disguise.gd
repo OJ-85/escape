@@ -7,6 +7,8 @@ extends Node
 
 signal blown
 
+## Amsel had the lieutenant moved, and the tent was told to look at hands.
+const TRANSFERRED: StringName = &"paper.drost_moved"
 const GROUP: StringName = &"paper_disguise"
 const SECTION: StringName = &"paper_disguise"
 ## Items with this tag, worn on the body, are a disguise.
@@ -68,7 +70,9 @@ func _physics_process(delta: float) -> void:
 
 ## Whether somebody stares too hard for sleight of hand.
 func is_suspected() -> bool:
-	return suspicion >= _tuning.number("blood.watched_from")
+	var quests: QuestLog = QuestLog.current(get_tree())
+	var is_warned: bool = quests != null and quests.has_flag(TRANSFERRED)
+	return suspicion >= _tuning.number("blood.warned_from" if is_warned else "blood.watched_from")
 
 
 ## Whether the player wears the uniform, blown or not.

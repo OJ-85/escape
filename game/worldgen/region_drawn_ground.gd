@@ -72,7 +72,18 @@ func lay() -> void:
 	for index: int in fill.tiles.size():
 		if drawing.surface[index] == 1 or drawing.surface[index] == 2:
 			fill.under_roads[index] = _struck_tile(index, RegionFill.FIRST_YARD + yards[index])
+	for place: RegionPlace in fill.plan.places:
+		if place.kind == RegionPlace.SCENE:
+			_lay_under(place)
 	RegionDrawnThings.new(self, _random).dress()
+
+
+## A scene lies in whatever grows there. See RegionFill.SCENE_GROUND.
+func _lay_under(scene: RegionPlace) -> void:
+	for y: int in range(scene.area().position.y, scene.area().end.y):
+		for x: int in range(scene.area().position.x, scene.area().end.x):
+			var index: int = y * _size.x + x
+			fill.under_roads[index] = _struck_tile(index, RegionFill.FIRST_YARD + yards[index])
 
 
 func _index(cell: Vector2i) -> int:

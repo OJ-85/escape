@@ -2,7 +2,9 @@ extends ScenarioTest
 ## What the night on the river costs a careful helmsman, and one who only opens the throttle.
 ## `tools/river/nightly.sh` runs it over more nights through the variables RIVER_*.
 
-const SANDBOXES: Dictionary[String, String] = {"storm": "river/storm", "blackout": "river/blackout"}
+const SANDBOXES: Dictionary[String, String] = {
+	"storm": "river/storm", "blackout": "river/blackout", "paid": "river/blackout"
+}
 
 
 func _trip(night: String, style: RiverPilot.Style, run_seed: int) -> float:
@@ -18,6 +20,9 @@ func _trip(night: String, style: RiverPilot.Style, run_seed: int) -> float:
 		GameClock.set_time(GameClock.day() + 1, GameClock.hour())
 	var run: RiverRun = RiverRun.current(get_tree())
 	run.close()
+	if night == "paid":
+		QuestLog.current(get_tree()).set_flag(RiverRun.BLACKOUT, false)
+		Debug.execute("river paid")
 	# Two courses in the same place would confuse the navigation for a moment.
 	await wait_physics_frames(3)
 	run.start(&"night", Vector2.ZERO)

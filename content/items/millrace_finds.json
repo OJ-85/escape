@@ -1,0 +1,155 @@
+[
+  {
+    "id": "item.peach_preserves",
+    "name_key": "millrace.item.peach_preserves.name",
+    "desc_key": "millrace.item.peach_preserves.desc",
+    "icon": "icon.crafting.pine_tea",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 16,
+    "use_effects": [{"effect": "heal", "amount": 25}, {"effect": "stamina", "amount": 60}],
+    "tags": ["healing"]
+  },
+  {
+    "id": "item.blind_poncho",
+    "name_key": "millrace.item.blind_poncho.name",
+    "desc_key": "millrace.item.blind_poncho.desc",
+    "icon": "icon.arsenal.ghillie_cloak",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 45,
+    "equip_slot": "body",
+    "worn_effects": {"visibility": 0.7, "damage_taken": 0.96}
+  },
+  {
+    "id": "item.coach_jacket",
+    "name_key": "millrace.item.coach_jacket.name",
+    "desc_key": "millrace.item.coach_jacket.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 40,
+    "equip_slot": "body",
+    "worn_effects": {"stamina_cost": 0.88, "damage_taken": 0.95}
+  },
+  {
+    "id": "item.bee_veil",
+    "name_key": "millrace.item.bee_veil.name",
+    "desc_key": "millrace.item.bee_veil.desc",
+    "icon": "icon.items.respirator",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 40,
+    "equip_slot": "head",
+    "worn_effects": {"viral_gain": 0.7},
+    "worn_tuning": {"senses.sight.range_m": 0.95}
+  },
+  {
+    "id": "item.lineman_helmet",
+    "name_key": "millrace.item.lineman_helmet.name",
+    "desc_key": "millrace.item.lineman_helmet.desc",
+    "icon": "icon.arsenal.riot_helmet",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 42,
+    "equip_slot": "head",
+    "worn_effects": {"damage_taken": 0.88}
+  },
+  {
+    "id": "item.trial_vial",
+    "name_key": "millrace.item.trial_vial.name",
+    "desc_key": "millrace.item.trial_vial.desc",
+    "icon": "icon.items.suppressant",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 60,
+    "use_effects": [{"effect": "viral_load", "amount": -45}]
+  },
+  {
+    "id": "item.peach_brandy",
+    "name_key": "millrace.item.peach_brandy.name",
+    "desc_key": "millrace.item.peach_brandy.desc",
+    "icon": "icon.arsenal.moonshine",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 18,
+    "use_effects": [{"effect": "heal", "amount": 15}, {"effect": "stamina", "amount": 100}]
+  },
+  {
+    "id": "item.brass_lantern",
+    "name_key": "millrace.item.brass_lantern.name",
+    "desc_key": "millrace.item.brass_lantern.desc",
+    "icon": "icon.arsenal.headlamp",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 45,
+    "equip_slot": "light",
+    "lamp": {"radius": 1.15, "cone": 3.0, "carrier_exposure": 1.0}
+  },
+  {
+    "id": "item.survey_scope",
+    "name_key": "millrace.item.survey_scope.name",
+    "desc_key": "millrace.item.survey_scope.desc",
+    "icon": "icon.arsenal.binoculars",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 50,
+    "equip_slot": "tool",
+    "worn_tuning": {"senses.sight.range_m": 1.3}
+  },
+  {
+    "id": "item.tinker_roll",
+    "name_key": "millrace.item.tinker_roll.name",
+    "desc_key": "millrace.item.tinker_roll.desc",
+    "icon": "icon.arsenal.multitool",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 48,
+    "equip_slot": "tool",
+    "worn_tuning": {"weapons.wear.per_use": 0.7, "loot.search.pace": 0.8}
+  },
+  {
+    "id": "item.smoked_trout",
+    "name_key": "millrace.item.smoked_trout.name",
+    "desc_key": "millrace.item.smoked_trout.desc",
+    "icon": "icon.arsenal.jerky",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 15,
+    "use_effects": [{"effect": "heal", "amount": 35}, {"effect": "stamina", "amount": 30}],
+    "tags": ["healing"]
+  },
+  {
+    "id": "item.river_waders",
+    "name_key": "millrace.item.river_waders.name",
+    "desc_key": "millrace.item.river_waders.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 38,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.92, "viral_gain": 0.75}
+  },
+  {
+    "id": "item.turnout_coat",
+    "name_key": "millrace.item.turnout_coat.name",
+    "desc_key": "millrace.item.turnout_coat.desc",
+    "icon": "icon.arsenal.handler_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 70,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.78, "stamina_cost": 1.08}
+  },
+  {
+    "id": "item.sweep_filter",
+    "name_key": "millrace.item.sweep_filter.name",
+    "desc_key": "millrace.item.sweep_filter.desc",
+    "icon": "icon.items.respirator",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 60,
+    "equip_slot": "head",
+    "worn_effects": {"viral_gain": 0.55}
+  }
+]

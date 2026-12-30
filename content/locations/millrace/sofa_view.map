@@ -1,0 +1,28 @@
+// The best seat. A sofa carried a long way, to look at nothing but sky.
+@location location.millrace.sofa_view
+@name millrace.place.sofa_view
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.television physics=low angle=180
+k prop asset=sprite.world.leaves_small angle=20
+b prop asset=sprite.world.trash_bag angle=50
+S prop asset=sprite.world.sofa physics=low
+A prop asset=sprite.world.armchair physics=low angle=150
+1 container kind=crate loot=loot.common.kitchen
+R prop asset=sprite.world.rug
+
+@level street
+gggggEggggg
+ggggggggggg
+gggTggggkgg
+ggggggggggg
+gggRggAgggg
+ggIIIgggggg
+ggISIg1gggg
+ggggggggbgg
+gkggggggggg
+ggggEgggggg

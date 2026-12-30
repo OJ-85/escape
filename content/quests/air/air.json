@@ -147,8 +147,17 @@
         ]
       },
       {
-        "if": "flag",
-        "flag": "air.looked"
+        "if": "any",
+        "of": [
+          {
+            "if": "flag",
+            "flag": "air.looked"
+          },
+          {
+            "if": "flag",
+            "flag": "air.heard"
+          }
+        ]
       }
     ],
     "stages": [

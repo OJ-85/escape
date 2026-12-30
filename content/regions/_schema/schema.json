@@ -291,6 +291,56 @@
             "properties": {"enemy": {"type": "string", "x-ref": "enemies"}, "count": {"type": "integer", "minimum": 0}}
           }
         },
+        "packs": {
+          "type": "object",
+          "description": "Groups that stand on the roads, awake also by day",
+          "required": ["count", "apart_m", "members"],
+          "additionalProperties": false,
+          "properties": {
+            "count": {"type": "integer", "minimum": 0},
+            "on_the_way": {
+              "type": "integer",
+              "description": "How many of them stand on the shortest ways from the start to the crossings",
+              "minimum": 0
+            },
+            "night_speed": {
+              "type": "number",
+              "description": "Factor on the speed of a pack in the dark",
+              "minimum": 0.5,
+              "maximum": 1.5
+            },
+            "more_at_night": {
+              "type": "integer",
+              "description": "Packs on the shortest ways that only come out in the dark",
+              "minimum": 0
+            },
+            "at_night": {
+              "type": "object",
+              "description": "How many more of each enemy a pack has at night",
+              "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 8}
+            },
+            "hear_runner_m": {
+              "type": "object",
+              "description": "How far away a pack hears somebody sprint",
+              "additionalProperties": false,
+              "properties": {
+                "day": {"type": "number", "minimum": 0},
+                "night": {"type": "number", "minimum": 0}
+              }
+            },
+            "apart_m": {"type": "number", "description": "Least distance between two packs", "minimum": 0},
+            "members": {
+              "type": "object",
+              "description": "The fewest and the most of each enemy in one pack",
+              "additionalProperties": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {"type": "integer", "minimum": 0, "maximum": 8}
+              }
+            }
+          }
+        },
         "den_pull": {
           "type": "number",
           "description": "How much more they are drawn to a block with a den",

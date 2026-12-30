@@ -1,0 +1,26 @@
+// The scarecrow patch. Four rows of beans, and somebody standing very still.
+@location location.millrace.scarecrow
+@name millrace.place.scarecrow
+@size 12 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+d tile asset=tile.world.dirt
+k prop asset=sprite.world.leaves_small angle=20
+z spawn enemy=enemy.husk state=dormant
+D tile asset=tile.millrace.hedge physics=veil
+1 container kind=crate loot=loot.common.hunting
+
+@level street
+gggggEgggggg
+gggggggggggg
+gDDDDggDDDDg
+gddddggddddg
+gDDDDggDDDDg
+ggggggzggggg
+gDDDDggDDDDg
+gddddggddddg
+gDDDDggDDDDg
+gg1ggggggggk
+ggggggEggggg

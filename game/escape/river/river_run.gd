@@ -9,6 +9,8 @@ const SOURCE: StringName = &"river"
 const ROUTE: StringName = &"route.river"
 const DOCK_REGION: StringName = &"region.stacks"
 const BLACKOUT: StringName = &"river.blackout"
+## The crew of the boom has been paid to look the other way.
+const PAID: StringName = &"river.boom_paid"
 ## Remembered for the endings: what the night of the escape was like.
 const RAN_STORM: StringName = &"river.ran_storm"
 const RAN_DARK: StringName = &"river.ran_dark"
@@ -72,7 +74,9 @@ func is_open() -> bool:
 
 ## Whether the river can be run tonight. Once out there, morning does not turn a boat back.
 func has_cover() -> bool:
-	return is_open() or RiverStorms.is_storm(GameClock.day()) or _has_flag(BLACKOUT)
+	if is_open() or RiverStorms.is_storm(GameClock.day()):
+		return true
+	return _has_flag(BLACKOUT) or _has_flag(PAID)
 
 
 ## Sets off. The player comes back to `shore`, which is where they stand unless told otherwise.
@@ -94,6 +98,9 @@ func start(new_course: StringName, shore: Vector2 = Vector2.INF) -> void:
 	if is_blackout:
 		for map: MapLocation in course.maps:
 			MilitarySystem.current(get_tree()).cut(map.location_id)
+	if _has_flag(PAID) and not is_harmless():
+		course.asleep = course.maps.back() as MapLocation
+		MilitarySystem.current(get_tree()).cut(course.asleep.location_id)
 	_launch_boat(player)
 	WorldStreamer.current(get_tree()).load_now(boat.global_position)
 	alarm = RiverAlarm.new(_tuning.table("alarm"))

@@ -127,6 +127,9 @@ func step(delta: float, speed_scale: float) -> void:
 		if full:
 			_agent.velocity = Vector2.ZERO
 	elif full:
+		if _body.cuts_off_runners:
+			# The limit is for its usual speed, and would undo what makes it faster.
+			_agent.max_speed = maxf(_agent.max_speed, velocity.length())
 		_awaiting_avoidance = true
 		_agent.velocity = velocity
 	elif _body.detail == InfectedSystem.Detail.REDUCED:

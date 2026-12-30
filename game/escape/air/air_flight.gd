@@ -52,6 +52,9 @@ var is_lit: bool = false
 var is_hidden: bool = false
 var seconds: float = 0.0
 var is_over: bool = false
+## The box of a drone still answers for the helicopter. Drones take it for one of theirs, and
+## the guns of the Line know exactly where it is.
+var has_transponder: bool = false
 var drones: Array[Drone] = []
 var shots: Array[Shot] = []
 var flares: Array[Mark] = []
@@ -188,7 +191,7 @@ func _look(delta: float) -> void:
 		change = -_number("seen.smoke_per_s")
 	elif is_lit:
 		change = _number("seen.lit_per_s")
-	elif _is_drone_near():
+	elif not has_transponder and _is_drone_near():
 		change = _number("seen.near_drone_per_s")
 	exposure = clampf(exposure + change * delta, 0.0, 1.0)
 	if is_certain() and not _was_seen:
@@ -210,7 +213,10 @@ func _is_drone_near() -> bool:
 func _send_drones() -> void:
 	if _waves_sent >= course.drone_waves.size() or at.x < course.drone_waves[_waves_sent].x:
 		return
-	for index: int in course.drone_waves[_waves_sent].y:
+	var count: int = course.drone_waves[_waves_sent].y
+	if has_transponder:
+		count = floori(count * _number("transponder.drones"))
+	for index: int in count:
 		var drone: Drone = Drone.new()
 		drone.side = 1.0 if index % 2 == 0 else -1.0
 		drone.at = Vector2(
@@ -223,7 +229,8 @@ func _send_drones() -> void:
 		drone.until_shot = _random.randf_range(0.6, _number("drone.rest_s"))
 		drones.append(drone)
 	_waves_sent += 1
-	drones_came.emit()
+	if count > 0:
+		drones_came.emit()
 
 
 func _fly_drone(drone: Drone, delta: float) -> void:
@@ -312,10 +319,11 @@ func _shell(delta: float) -> void:
 			line_ahead.emit()
 		_until_shell -= delta
 		if _until_shell <= 0.0:
-			_until_shell = _number("guns.every_s")
+			var aim: float = _number("transponder.guns") if has_transponder else 1.0
+			_until_shell = _number("guns.every_s") * aim
 			var shell: Mark = Mark.new()
 			shell.life = _number("guns.delay_s")
-			var error: float = _number("guns.error_m") * (1.0 if is_hidden else 0.6)
+			var error: float = _number("guns.error_m") * (1.0 if is_hidden else 0.6) * aim
 			shell.at = at + velocity * shell.life
 			shell.at += Vector2.from_angle(_random.randf() * TAU) * _random.randf() * error
 			shells.append(shell)

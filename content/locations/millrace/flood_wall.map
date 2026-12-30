@@ -1,0 +1,27 @@
+// The sandbag wall. They held it for two days.
+@location location.millrace.flood_wall
+@name millrace.place.flood_wall
+@size 13 9
+@tags scene flood
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.sandbags physics=low angle=90
+q prop asset=sprite.world.body_bag angle=80
+e prop asset=sprite.world.puddle
+S prop asset=sprite.world.sandbags physics=low
+1 container kind=crate loot=loot.common.pharmacy
+2 container kind=crate loot=loot.common.kitchen
+G prop asset=sprite.world.generator physics=low
+
+@level street
+ggggeggEggggg
+geggggggggegg
+ggISIISIISIgg
+ggTggggggggeg
+ggIg1gggG2Tgg
+ggTgggqggggge
+ggISIIgggSIgg
+ggggggggggggg
+geggggEgggggg
