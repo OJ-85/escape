@@ -187,6 +187,12 @@ func has_quests() -> bool:
 	return quests != null and quests.tracked != &"" and not is_hunted()
 
 
+## The field guide has a page about one of the Pale that nobody has opened yet.
+func has_met_somebody_new() -> bool:
+	var guide: GuideLog = GuideLog.current(player.get_tree())
+	return guide != null and guide.has_unread(&"infected") and not is_hunted()
+
+
 # --- Home
 
 

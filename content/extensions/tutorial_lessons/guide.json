@@ -1,0 +1,2 @@
+{"entries": [{"id": "guide", "script": "res://game/tutorial/tutorial_lesson.gd", "order": 78,
+  "params": {"text_key": "guide.lesson", "situation": "has_met_somebody_new", "actions": ["pause"], "wait_seconds": 6}}]}

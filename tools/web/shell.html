@@ -21,6 +21,9 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 #refused { position: fixed; left: 0; right: 0; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: center; padding: 8px 16px; background: #14100af2; font-size: 14px; }
 #refused button { background: #c79a4b; color: #14100a; border: 0; padding: 6px 12px; font-weight: 600; cursor: pointer; }
 #refused button.plain { background: none; color: inherit; font-weight: 400; }
+#picture { position: fixed; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 12px; background: #050507f2; font-size: 14px; }
+#picture img { max-width: 90vw; max-height: 75vh; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+#picture button { background: #c79a4b; color: #14100a; border: 0; padding: 8px 20px; font-weight: 600; cursor: pointer; }
 [hidden] { display: none !important; }
 
 #touch { position: fixed; inset: 0; z-index: 2; touch-action: none; }
@@ -48,6 +51,7 @@ $GODOT_HEAD_INCLUDE
 	<button id="download">Download save</button>
 	<button id="later" class="plain">Hide</button>
 </div>
+<div id="picture" hidden></div>
 <div id="start">
 	<h1>ESCAPE</h1>
 	<p id="hint"></p>
@@ -120,10 +124,10 @@ const hostFiles = Promise.resolve(window.claude?.use?.('downloads')).catch(() =>
 let hostReady = !window.claude, host = null;
 hostFiles.then((found) => { host = found; hostReady = true; });
 const tell = (text) => { $('told').textContent = text; };
-function downloadHere(text) {
+function downloadHere(data, name = SAVE_NAME) {
 	const link = document.createElement('a');
-	link.href = URL.createObjectURL(new Blob([text]));
-	link.download = SAVE_NAME;
+	link.href = URL.createObjectURL(new Blob([data]));
+	link.download = name;
 	link.click();
 	setTimeout(() => URL.revokeObjectURL(link.href), 60000);
 }
@@ -158,6 +162,25 @@ $('download').addEventListener('click', async () => {
 	}
 	$('canvas').focus();
 });
+// --- Pictures from the photo mode. game/photo/photo_album.gd is the other side.
+function showPicture(blob) {
+	const picture = Object.assign(new Image(), { src: URL.createObjectURL(blob), alt: 'Your picture' });
+	const close = () => { URL.revokeObjectURL(picture.src); $('picture').hidden = true; $('canvas').focus(); };
+	$('picture').replaceChildren(picture, 'Hold or right-click the picture to save it. ',
+		Object.assign(document.createElement('button'), { textContent: 'Close', onclick: close }));
+	$('picture').hidden = false;
+}
+window.escapePicture = async (name, base64) => {
+	const blob = new Blob([Uint8Array.from(atob(base64), (letter) => letter.charCodeAt(0))], { type: 'image/png' });
+	if (!window.claude && window === window.top) return downloadHere(blob, name);
+	try {
+		const files = await hostFiles;
+		if (!files) return showPicture(blob);
+		await files.save({ filename: name, data: blob });
+	} catch (error) {
+		if (error?.code !== 'declined') showPicture(blob);
+	}
+};
 $('file').addEventListener('click', () => $('chooser').click());
 $('chooser').addEventListener('change', async () => {
 	const file = $('chooser').files[0];
@@ -320,8 +343,11 @@ if (isTouch) {
 		['Light', 12, 'left', 10], ['Heal', 13, 'left', 72], ['◀ item', 14, 'left', 134], ['item ▶', 15, 'left', 196],
 	];
 	const layer = $('touch');
-	// Shares of the screen that the buttons cover: the row at the top, and the lower right corner.
-	window.escapeCovers = () => [44 / innerHeight, 288 / innerWidth, 204 / innerHeight].join(' ');
+	// Shares of the screen that the buttons cover: the row at the top, the lower right corner,
+	// and the lower left one.
+	window.escapeCovers = () => [
+		44 / innerHeight, 288 / innerWidth, 204 / innerHeight, 280 / innerWidth, 74 / innerHeight,
+	].join(' ');
 	// Called by the game. In menus the picture gets the touches itself, so lists and sliders work.
 	window.escapePlaying = (playing) => {
 		layer.classList.toggle('menu', !playing);
