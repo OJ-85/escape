@@ -27,6 +27,7 @@ func after_each() -> void:
 	_service.set_plus(0)
 	_service.stats.start(false)
 	RunMode.current().next_id = RunMode.STANDARD
+	RunMode.current().next_open_clock = false
 	RunMode.current().set_mode(RunMode.STANDARD)
 	UiRun.next_seed = UiRun.ANY_SEED
 
