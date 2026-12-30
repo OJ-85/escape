@@ -16,5 +16,8 @@
     "bandages": 6, "kits": 1, "wood": 16, "windows": 0.8},
   "act3_buffer": {"region": "buffer", "home": "last_house", "day": 26, "heat": 35, "viral": 30,
     "wear": ["kevlar_vest", "riot_helmet"], "melee": "halligan_bar", "gun": "shotgun", "rounds": 24,
-    "bandages": 6, "kits": 2, "wood": 20, "windows": 0.9}
+    "bandages": 6, "kits": 2, "wood": 20, "windows": 0.9},
+  "act2_orchard": {"region": "coldwater", "home": "orchard_farm", "day": 20, "heat": 30, "viral": 25,
+    "wear": ["kevlar_vest", "riot_helmet"], "melee": "machete", "gun": "shotgun", "rounds": 18,
+    "bandages": 6, "kits": 1, "wood": 16, "windows": 0.8}
 }
