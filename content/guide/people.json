@@ -1,0 +1,10 @@
+[
+  {"id": "guide.scavenger", "chapter": "people", "order": 10, "title_key": "humans.scavenger", "text_key": "guide.scavenger.text", "tip_key": "guide.scavenger.tip", "enemies": ["enemy.scavenger", "enemy.scavenger_gunman"]},
+  {"id": "guide.trooper", "chapter": "people", "order": 20, "title_key": "humans.fca_trooper", "text_key": "guide.trooper.text", "tip_key": "guide.trooper.tip", "enemies": ["enemy.fca_trooper"]},
+  {"id": "guide.acolyte", "chapter": "people", "order": 30, "title_key": "humans.choir_acolyte", "text_key": "guide.acolyte.text", "tip_key": "guide.acolyte.tip", "enemies": ["enemy.choir_acolyte"]},
+  {"id": "guide.drone", "chapter": "people", "order": 40, "title_key": "humans.fca_drone", "text_key": "guide.drone.text", "tip_key": "guide.drone.tip", "enemies": ["enemy.fca_drone"]},
+  {"id": "guide.turret", "chapter": "people", "order": 50, "title_key": "humans.fca_turret", "text_key": "guide.turret.text", "tip_key": "guide.turret.tip", "enemies": ["enemy.fca_turret"], "stands": true},
+  {"id": "guide.searchlight", "chapter": "people", "order": 60, "title_key": "humans.fca_searchlight", "text_key": "guide.searchlight.text", "tip_key": "guide.searchlight.tip", "enemies": ["enemy.fca_searchlight", "enemy.line_searchlight"], "stands": true},
+  {"id": "guide.river_patrol", "chapter": "people", "order": 70, "title_key": "river.patrol_craft", "text_key": "guide.river_patrol.text", "tip_key": "guide.river_patrol.tip", "enemies": ["enemy.river_patrol"]},
+  {"id": "guide.gavel", "chapter": "people", "order": 80, "title_key": "gavel.name", "text_key": "guide.gavel.text", "tip_key": "guide.gavel.tip", "enemies": ["enemy.gavel"]}
+]

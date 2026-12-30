@@ -1,0 +1,118 @@
+keys,en
+guide.title,Field guide
+guide.chapter.basics,Staying alive
+guide.chapter.infected,The Pale
+guide.chapter.people,People and machines
+guide.chapter.weapons,Weapons
+guide.chapter.mods,Weapon mods
+guide.chapter.supplies,Supplies
+guide.chapter.materials,Materials
+guide.chapter.gear,Gear and tools
+guide.chapter.papers,Papers and keys
+guide.count,{title}   {have}
+guide.count_of,{title}   {have} of {all}
+guide.empty,Nothing yet. This fills in as you go.
+guide.unread,{title}   New
+guide.tip,What to do
+guide.buttons,Buttons
+guide.measure,Measured
+guide.measure.more,Bring down {count} more to learn its strength.
+guide.health,Health {value}
+guide.damage,A blow takes {value}
+guide.sight,Sees {feet} feet in good light
+guide.speed.walk,You can walk away from it.
+guide.speed.jog,A jog is fast enough to get away.
+guide.speed.sprint,Only a sprint gets you away.
+guide.speed.none,You can't outrun it.
+guide.killed,Brought down: {count}
+guide.used_for,Used for
+guide.made_from,Made from
+guide.amount,{item} ×{count}
+guide.toast,New in the field guide: {name}
+guide.fighting.title,Fighting
+guide.fighting.text,"Every blow costs stamina, and somebody out of breath can't lift an arm. Step in, strike, step back. A heavy blow is worth the wait when the other one is off balance."
+guide.fighting.tip,Raise your guard just before a blow lands and it costs you nothing. Crouch and swing to go for the legs: what can't stand can't chase you.
+guide.sneaking.title,Staying unseen
+guide.sneaking.text,"They notice movement, light and noise. Crouching makes you slow, quiet and small. Behind a car or a fence, somebody who crouches is hard to see at all."
+guide.sneaking.tip,One that doesn't know you're there can be killed from behind with hardly a sound. One that sleeps can be reached from any side.
+guide.light.title,Light
+guide.light.text,Without a light you see little at night and in deep rooms. With one you can be seen from far away. Batteries run down.
+guide.light.tip,"Violet light burns the Pale. Lamps, flares and a violet flashlight all keep them off for a while."
+guide.noise.title,Noise
+guide.noise.text,"Rings on the ground show where a sound comes from and how far it carries. Running, breaking glass and gunfire travel a long way, and whoever hears them comes to look."
+guide.noise.tip,Use it. A bottle thrown the other way empties a street.
+guide.moving.title,Getting around
+guide.moving.text,"Low walls, fences and cars are steps. Most of the Pale have to go around. Roofs are safer than streets, though some things climb."
+guide.moving.tip,"Climb down when you can. If you have to drop, keep moving and you roll as you land."
+guide.wounds.title,Wounds
+guide.wounds.text,"Bleeding stops by itself, but it may take more blood than you have. A bandage stops it at once. A broken bone never mends without a splint, and a good bed heals the rest."
+guide.wounds.tip,"Keep two bandages. Cloth makes more of them, by hand and anywhere."
+guide.viral.title,Viral Load
+guide.viral.text,"Bites, den air, gas and spoiled food put Pallor into you. Some of it gives you something, and all of it takes something away. At the top you have seconds left."
+guide.viral.tip,A blocked bite doesn't break the skin. A respirator keeps out bad air. Suppressants and a night under a violet lamp bring the number down.
+guide.home.title,A home
+guide.home.text,"A building with a board by the door can be yours. Clear it, shut the outer doors and claim it. Then board up doors and windows, and fuel the generator."
+guide.home.tip,"Noise, light and killing near home draw attention, which the house shows as Heat. The more Heat by evening, the more of them come."
+guide.night.title,The night
+guide.night.text,"By day most of the Pale sleep. After dark they walk, and there are more of them every night. They try the weakest door first."
+guide.night.tip,"Be home before dusk, or be ready to run. What you find and learn at night is worth more."
+guide.sleep.title,Sleep and saving
+guide.sleep.text,"Sleeping in a bed heals you, passes the time and saves the game. If you die, you wake where you last lay down, and your backpack stays where you fell."
+guide.sleep.tip,Go back for the backpack before anything else. Dying again loses it for good.
+guide.making.title,Making things
+guide.making.text,"Bandages, lockpicks and simple weapons can be made by hand while you walk. A workbench makes the rest, and gets better when you add to it."
+guide.making.tip,"Work takes time, and a fight interrupts your hands. Queue it before you sleep. At home, what lies in the stash counts too."
+guide.trade.title,Trade
+guide.trade.text,Nobody takes money. Put things on the table until the other side agrees. People who like you ask for less.
+guide.trade.tip,"Your Viral Load shows. The sicker you look, the worse the price."
+guide.leaving.title,Ways out
+guide.leaving.text,"There's more than one way out of Calder, and none is open yet. Whatever you learn about them is pinned to the board at home."
+guide.leaving.tip,Listen to the radio and to people who have tried. You can follow several leads at once.
+guide.husk.text,"The first thing Pallor makes of somebody, and the most common. It sleeps standing up by day. At night it wanders, moaning, until it hears or sees something."
+guide.husk.tip,"One is slow and easy to walk away from. Three are a crowd. A shut door holds one for a while, and a shove buys you a breath."
+guide.sprinter.text,"Freshly turned, and it still knows how to run. It jumps fences and climbs low roofs."
+guide.sprinter.tip,"It runs in bursts and then has to rest, so make your move when it slows. A shut door stops it, and so does a broken leg."
+guide.crawler.text,"It lies under cars and in grates, and waits for a foot. You may hear it scratch before you see it."
+guide.crawler.tip,"Light the ground ahead and walk around what looks like a good hiding place. If it has hold of you, dodge to break its grip."
+guide.lurker.text,It hangs from the ceiling of dark rooms and drops on whoever walks below.
+guide.lurker.tip,"Sweep the ceiling with your light. Hold the beam on it and it falls, and lies stunned for a moment."
+guide.shrieker.text,"Thin, quick and shy of a fight. It draws a long breath, then screams, and everything within a block comes."
+guide.shrieker.tip,"Hit it during the breath and there's no scream. If it has screamed already, leave."
+guide.bloater.text,"Swollen with gas. It bursts however it dies, and when it's badly hurt it runs at you to do it on purpose. The gas raises your Viral Load."
+guide.bloater.tip,"Kill it from a distance, or wear a respirator. If it swells and starts to throb, get away from it."
+guide.spitter.text,"It spits acid in an arc and aims ahead of people who run. The acid eats boards and doors, and the weapon in your hand."
+guide.spitter.tip,Put a wall between you. Up close it can only bite.
+guide.brute.text,"More muscle than bone, and hard to hurt. It lowers its head and charges straight through doors, boards and thin walls."
+guide.brute.tip,"The strip on the ground shows where it will run, and once it's red it can't turn. Let it hit a solid wall, then strike while it's stunned. Fire gets through its hide."
+guide.nightjar.text,"It hunts at night, from the roofs, and rarely alone. It climbs any wall and leaps from house to house."
+guide.nightjar.tip,"It can't stand violet light. Without any, get indoors and shut the door. You won't outrun it."
+guide.drift.text,"Dozens of them moving as one body in the dark. If one of them is sure of you, all of them are."
+guide.drift.tip,"Don't fight it. Stay out of its way, or throw something loud and let it follow that."
+guide.caller.text,It stands in the dark and calls for help in a voice it took from somebody. Sometimes it knocks.
+guide.caller.tip,"Each one knows a single sentence. A person says something new. Listen at the door before you open it, and don't walk toward a voice you can't see."
+guide.cantor.text,"It stays behind the others and hums. While it does, they're faster and harder to hurt, and the hum gets into you too."
+guide.cantor.tip,"The sound doesn't go through walls or shut doors. Get to it first. It's weak, and any hard blow stops the hum."
+guide.den_mother.text,"She lives in the school gym in Millrace. She barely sees, and hears everything. The brood comes out of the growths on the walls."
+guide.den_mother.tip,"Her hide turns blows in the dark, so throw the breakers and fight her in the light. When the lights are gone, make her charge into a wall. Cut the growths before you wake her."
+guide.roost.text,The leader of the Nightjars in Brennock. It circles in the dark above the parking deck and comes down where you stand.
+guide.roost.tip,"Step off the mark when it turns red. Violet light opens it to blows. Use one floodlight at a time, and tear down the nests first."
+guide.foreman.text,He still runs his shift under the refinery. The steel plate on his chest stops nearly everything.
+guide.foreman.tip,"He walks to any valve that's open. Let the gas burn while he's there, or drop the crane's load on him. When the plate is off, run until he has to catch his breath."
+guide.deep_choir.text,"Eleven singers grown into one, at the bottom of the mine. Its song turns blows and gets into your blood."
+guide.deep_choir.tip,"Give a horn power, wait until it comes close, and sound it. When it draws breath from far away, stand behind a pillar."
+guide.scavenger.text,"People who decided that what's left belongs to them. They shout to each other, and one of them usually has a gun."
+guide.scavenger.tip,"Listen: they say when they go around you and when they reload. Some give up when they're losing, and you can let them go."
+guide.trooper.text,"Soldiers of the Containment Authority. They wear armor, fight from cover and work as a squad."
+guide.trooper.tip,"Don't face them in the open. Break their line of sight and move, because they'll come around to where they saw you last."
+guide.acolyte.text,"They believe the Pale are waiting for us. The Pale leave them alone. When it comes to a fight, they chant, and every one that hears it comes."
+guide.acolyte.tip,Stop the chant first. They leave you in peace as long as you do them no harm.
+guide.drone.text,"It flies its round with a spotlight, follows whoever it finds and calls the others. It has no weapon."
+guide.drone.tip,It can't see under a roof. It breaks easily.
+guide.turret.text,It sweeps from side to side and fires at what it finds. The eye turns amber when it suspects something and red when it's sure.
+guide.turret.tip,"Cross behind its sweep, from wall to wall. Every post has a fuse box, and without power the gun is scrap until dawn."
+guide.searchlight.text,"It has no weapon, but everybody at the post sees what it sees. It only finds what its beam touches."
+guide.searchlight.tip,Walk behind the beam and wait behind a wall when it comes back. The fuse box of the post puts it out.
+guide.river_patrol.text,Gray boats that go up and down the river with a lamp and a gun. They come to look at the sound of an engine.
+guide.river_patrol.tip,Cut the engine and drift. Reeds and barges hide a small boat.
+guide.gavel.text,A hunter drone as big as a car. It guards the old impact range and drops on whoever stands still.
+guide.gavel.tip,"In the air its armor holds. Stand beside a mine, and when the ring shows, run. It's open to blows while it's on the ground."
