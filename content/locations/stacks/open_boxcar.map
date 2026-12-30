@@ -19,6 +19,8 @@ L prop asset=sprite.world.chair angle=180
 M container kind=crate loot=loot.common.kitchen
 N prop asset=sprite.world.tyre angle=160
 O prop asset=sprite.world.leaves angle=250
+X spawn enemy=enemy.scavenger state=idle
+Y spawn enemy=enemy.scavenger_gunman state=idle
 
 @level street
 AAAAEAAAAAAAAAAAA
@@ -26,8 +28,8 @@ AAAAAAAAAABAAAAAA
 AAAAAAAAACAAAAAAA
 AA###=#####=###AA
 AA#DFFGFFFHFFI#AA
-AA#FJFFFKFLFFF#AA
+AA#FJFFFKFLFXF#AA
 AA#FFFFFFFFFMF#NA
 AA######+######AA
-AAAOAAAAAAAAABAAA
+AAAOAAYAAAAAABAAA
 AAAAAAAAEAAAAAAAA
