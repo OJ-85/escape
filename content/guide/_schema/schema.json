@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "required": ["id", "chapter", "order", "title_key", "text_key"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "description": "guide.<name>"},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "chapter": {"type": "string", "enum": ["basics", "infected", "people"]},
+    "order": {"type": "integer", "description": "Place in the chapter, lower comes first"},
+    "title_key": {"type": "string", "x-text": true},
+    "text_key": {"type": "string", "x-text": true, "description": "What it is and how to tell it is near"},
+    "tip_key": {"type": "string", "x-text": true, "description": "What to do about it"},
+    "enemies": {
+      "type": "array",
+      "description": "The enemies it is about. Meeting any of them opens the entry, and the first gives the picture and the numbers. An entry without any is open from the start.",
+      "items": {"type": "string", "x-ref": "enemies"}
+    },
+    "stands": {"type": "boolean", "description": "It never leaves its place, so its speed is not shown"},
+    "actions": {
+      "type": "array",
+      "description": "Input actions that are shown with their buttons",
+      "items": {"type": "string"}
+    }
+  }
+}

@@ -1,0 +1,15 @@
+[
+  {"id": "guide.fighting", "chapter": "basics", "order": 10, "title_key": "guide.fighting.title", "text_key": "guide.fighting.text", "tip_key": "guide.fighting.tip", "actions": ["attack_light", "attack_heavy", "block", "shove", "dodge"]},
+  {"id": "guide.sneaking", "chapter": "basics", "order": 20, "title_key": "guide.sneaking.title", "text_key": "guide.sneaking.text", "tip_key": "guide.sneaking.tip", "actions": ["crouch", "interact"]},
+  {"id": "guide.light", "chapter": "basics", "order": 30, "title_key": "guide.light.title", "text_key": "guide.light.text", "tip_key": "guide.light.tip", "actions": ["torch"]},
+  {"id": "guide.noise", "chapter": "basics", "order": 40, "title_key": "guide.noise.title", "text_key": "guide.noise.text", "tip_key": "guide.noise.tip"},
+  {"id": "guide.moving", "chapter": "basics", "order": 50, "title_key": "guide.moving.title", "text_key": "guide.moving.text", "tip_key": "guide.moving.tip", "actions": ["sprint", "traverse", "use_tool"]},
+  {"id": "guide.wounds", "chapter": "basics", "order": 60, "title_key": "guide.wounds.title", "text_key": "guide.wounds.text", "tip_key": "guide.wounds.tip", "actions": ["quick_heal"]},
+  {"id": "guide.viral", "chapter": "basics", "order": 70, "title_key": "guide.viral.title", "text_key": "guide.viral.text", "tip_key": "guide.viral.tip", "actions": ["journal"]},
+  {"id": "guide.home", "chapter": "basics", "order": 80, "title_key": "guide.home.title", "text_key": "guide.home.text", "tip_key": "guide.home.tip", "actions": ["interact"]},
+  {"id": "guide.night", "chapter": "basics", "order": 90, "title_key": "guide.night.title", "text_key": "guide.night.text", "tip_key": "guide.night.tip"},
+  {"id": "guide.sleep", "chapter": "basics", "order": 100, "title_key": "guide.sleep.title", "text_key": "guide.sleep.text", "tip_key": "guide.sleep.tip", "actions": ["interact"]},
+  {"id": "guide.making", "chapter": "basics", "order": 110, "title_key": "guide.making.title", "text_key": "guide.making.text", "tip_key": "guide.making.tip", "actions": ["craft", "inventory"]},
+  {"id": "guide.trade", "chapter": "basics", "order": 120, "title_key": "guide.trade.title", "text_key": "guide.trade.text", "tip_key": "guide.trade.tip", "actions": ["interact"]},
+  {"id": "guide.leaving", "chapter": "basics", "order": 130, "title_key": "guide.leaving.title", "text_key": "guide.leaving.text", "tip_key": "guide.leaving.tip", "actions": ["map", "journal"]}
+]

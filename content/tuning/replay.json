@@ -1,0 +1,22 @@
+{
+  "plus": {
+    "last": 3,
+    "1": {
+      "director.budget.first_night": 1.35,
+      "director.budget.per_day": 1.35,
+      "director.waves.first_night": 1.34
+    },
+    "2": {
+      "director.budget.first_night": 1.6,
+      "director.budget.per_day": 1.6,
+      "director.waves.first_night": 1.34
+    },
+    "3": {
+      "director.budget.first_night": 1.85,
+      "director.budget.per_day": 1.85,
+      "director.waves.first_night": 1.67
+    }
+  },
+  "archive": {"runs": 30, "offered": 5},
+  "distance": {"every_seconds": 0.5, "most_mps": 14}
+}

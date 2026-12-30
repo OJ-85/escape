@@ -1,9 +1,11 @@
 class_name UiPauseScreen
 extends UiScreen
-## The pause menu: its own page, and a page for each entry of the `pause_tabs` slot.
+## The pause menu: its own page, and a page for each entry of the `pause_tabs` slot. An entry of
+## the slot `pause_menu` is a screen of its own, opened from the first page.
 
 const DIM: float = 0.82
 const MENU_WIDTH: float = 420.0
+const SLOT: StringName = &"pause_menu"
 
 var tabs: UiTabs = null
 
@@ -45,6 +47,13 @@ func _menu_page() -> Control:
 	page.add_child(UiKit.plain_label(UiClock.text(), UiKit.CAPTION))
 	_add(page, "ui.pause.resume", close)
 	_add(page, "ui.menu.settings", func() -> void: push(UiSettingsScreen.new()))
+	for entry: ExtensionEntry in Extensions.entries(SLOT):
+		if UiMainMenuScreen.is_offered(entry):
+			_add(
+				page,
+				entry.params["title_key"] as String,
+				func() -> void: push(entry.create() as UiScreen)
+			)
 	var leave: Button = _add(page, "ui.pause.menu", _ask.bind(&"ui.pause.menu", UiRun.open_menu))
 	leave.disabled = UiRun.flow() == null
 	leave.focus_mode = Control.FOCUS_NONE if leave.disabled else Control.FOCUS_ALL

@@ -90,3 +90,21 @@ func test_other_sandboxes_keep_their_plain_look() -> void:
 	await open_sandbox("example_feature")
 	assert_false(LightingSystem.current(get_tree()).presented)
 	assert_lt(LightSensor.of(sandbox.player).exposure, 0.5, "but light is measured")
+
+
+func test_a_crowd_shows_only_in_sight_too() -> void:
+	await _open(12.0)
+	var ahead: Array[SensesDummy] = []
+	var behind: Array[SensesDummy] = []
+	for index: int in SensesSystem.CROWD * 2:
+		var dummy: SensesDummy = SensesDummy.new()
+		var place: String = "InSight" if index % 3 == 0 else "BehindPlayer"
+		sandbox.world.spawn(dummy, _dummy(place).position, Layers.Level.STREET)
+		(ahead if index % 3 == 0 else behind).append(dummy)
+	await seconds(SETTLE)
+	assert_true(ahead.all(func(each: SensesDummy) -> bool: return each.modulate.a == 1.0))
+	assert_true(behind.all(func(each: SensesDummy) -> bool: return each.modulate.a == 0.0))
+	sandbox.player.rotation = PI
+	await seconds(SETTLE)
+	assert_true(ahead.all(func(each: SensesDummy) -> bool: return each.modulate.a == 0.0))
+	assert_true(behind.all(func(each: SensesDummy) -> bool: return each.modulate.a == 1.0))

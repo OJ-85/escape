@@ -423,6 +423,10 @@ func _fill_sections() -> void:
 	_add_grid(_add_section(), &"items.screen.equipment", inventory.equipment)
 
 
+func _tips_of(slot: ItemSlot) -> PackedStringArray:
+	return ItemTips.lines_of(slot.stack(), inventory)
+
+
 func _add_section() -> VBoxContainer:
 	var section: VBoxContainer = VBoxContainer.new()
 	section.add_theme_constant_override(&"separation", GAP)
@@ -450,5 +454,6 @@ func _add_grid(section: VBoxContainer, title_key: StringName, grid: ItemGrid) ->
 		slot.focus_entered.connect(_on_slot_focused.bind(slot))
 		slot.dropped_on.connect(_on_slot_dropped)
 		slot.quick_used.connect(quick_use)
+		UiTooltip.attach(slot, _tips_of.bind(slot))
 		cells.add_child(slot)
 		_slots.append(slot)
