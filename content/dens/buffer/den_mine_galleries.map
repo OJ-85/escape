@@ -1,0 +1,120 @@
+// Two tunnels under the trench line, dug toward each other. Sappers from both sides laid mines in
+// them, and nobody came back for those. What sleeps here has not trodden on one yet.
+@location location.buffer.den_mine_galleries
+@name dens.buffer.mine_galleries
+@size 52 34
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.dirt
+c spawn enemy=enemy.husk state=dormant
+d spawn enemy=enemy.sprinter state=dormant
+e spawn enemy=enemy.husk state=dormant only=listening,rest
+f mine
+g spawn enemy=enemy.husk state=dormant only=listening
+h spawn enemy=enemy.lurker state=dormant only=rest,powder
+i den_heart spot=listening
+j den_lamp circuit=ours radius_m=6
+k prop asset=sprite.traces.body_curled
+l prop asset=sprite.world.den_threads_thin
+m container kind=crate loot=loot.buffer.den
+n den_growth
+o prop asset=sprite.traces.drag
+p breaker circuit=ours
+q prop asset=sprite.world.table physics=low
+r prop asset=sprite.world.mattress physics=low
+s prop asset=sprite.world.rubble
+t spawn enemy=enemy.husk state=dormant only=rest
+u prop asset=sprite.world.barrel physics=low
+v spawn enemy=enemy.husk state=dormant only=powder
+w den_lamp circuit=theirs radius_m=6
+x link to=street kind=stairs
+y prop asset=sprite.world.papers
+z spawn enemy=enemy.husk state=dormant only=rest,listening
+A den_heart spot=powder
+B container kind=locker loot=loot.buffer.soldier
+C container kind=crate loot=loot.buffer.sapper
+D spawn enemy=enemy.crawler state=dormant
+F spawn enemy=enemy.lurker state=dormant
+G prop asset=sprite.world.den_threads
+H breaker circuit=theirs
+I container kind=crate loot=loot.buffer.soldier
+J den_way way=sap
+K spawn enemy=enemy.husk state=dormant only=rest,powder
+L den_heart spot=rest
+M prop asset=sprite.traces.belongings
+N spawn enemy=enemy.husk state=dormant only=powder,listening
+O link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaabaaaaaaaabaaaaaaacaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaabcbaaaaaabdbaaaaabbbaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaabbbaaaaaaebbaaaaabbbaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaabfbaaaaaabbbaabbbbbbaaaaghbaaaa
+aaaaaaaaaaaaaaaaaaabfbbbaaaaaabbbbbbbbbbbbaabbbbbaaa
+aaaaaaaaaaaaaaaaaabbbbbbbbbbfbbbbbbbbbbbbfbbbbbbibaa
+aaaaaaaaaaaaaaaabbbbbbbbbbbbjbbbbbbbbbjbbkbbbbbbbbaa
+aaaaaaaaaaaaaabbbbbbbbbbbblbbbbbbfbbbbbbbbbbbbjbbbaa
+aaaaaaaaaaaabbfbjbbbbbbbbbfbbbbbbbabbbbbbbbbbbbbmaaa
+aaaaaaaaaaabbbbbbfbbbbbaaabbbbaaaaabbbbaaaabnbbbbaaa
+aaaaaaaaaabbbbbbbbabbbbaaaaaaaaaaaabbbfaaaaaabbbbaaa
+aaaaaaaaabbbbbobaaabbbbaaaaaaaaaaaabbbbaaaaaabbbbaaa
+apbbbbqbbbbfbbbaaaaafbbaaaabbbaaaaaabbbaaaaaabbfbaaa
+abrbbbbbbbbbbaaaaaaasbbbabbtbbuvaaaabbbaaaaaabbbbaaa
+abbbbbbbbbbbaaaaaaabbbbbbbbbwbbbbbfbbbbaaaaaaabbbaaa
+abbxbjbbbbbaaaaaaaabbbbfbbbbbbbbbbbbsbbaaaaaaabbbaaa
+abbbbbbbbbbaaaaaaaabbbaabbbbbbbbnbbbbbbaaaaaaablbaaa
+abrbbybbbbfbaaaaaabbbfaabzbbbAbbbabbbbaaaaaaabbbbaaa
+aBbbbbbCbbbbbaaaaabbbbaaabCbbbbbaabbbbaabaaaafbbbaaa
+aaaaaaaabbbbbaaaaabbbaaabDbbbuaaaabfbbabFbaaabbbbaaa
+aaaaaaaabbbbbbaaaabbbaaabbbaaaaaaabbbaagbbaaabbsbaaa
+aaaaaaaaabbbbbbaaabbbaaabbbaaaaaaabbbaabbbaaabbbbaaa
+aaaaaaaaaabbbbfbbabbbaaabbbbbaaaaabbbaabbbaabbbbbaaa
+aaaaaaaaaabbbbbbbbbbbabbbbbbbfbaaabbGaabbbabbbbbHbaa
+aaaaaaaaaaabbbwbbbbbbbbbbbbbbbbbbbbbnabbbbfbbbwbbbaa
+aaaaaaaaaaabbbbbbbbbbbkbbbbbwbbbbbbbbbbbbbbbbbbbbbaa
+aaaaaaaabbbbbbbbfbbbbbbbbbbbbbbbbbbbbbwbbbbbbbbbbbaa
+aaaaaaabnbbbbmbbbbbbbbfbbbbaabbbbbbbbbbbbbbIbbbJbKaa
+aaaaaaabbLbbbbbbbabbbaaabbbaaaabbbbbbfbbbbaabbbbbaaa
+aaaaaaabbbbbMbbbbaaaaaaabfbaaaabbbbbbaaaaaaaabbbaaaa
+aaaaaaaaNbbbbtbbbaaaaaaabcbaaaabfbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaabaaabaaaaaaaaabaaaaabcbaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,OE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

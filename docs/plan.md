@@ -214,7 +214,7 @@ Version 1.0 targets the content budget below. Every item is a data file, so cont
 | Regions | 5 | Each with its own tiles, palette, music suite and hazards |
 | Locations | 125 | 25 per region: 8 landmarks and 17 smaller sites |
 | Hideouts | 10 | 2 per region |
-| Dens | 15 | 3 per region, one of them the boss den |
+| Dens | 15 | 3 per region, one of them the boss den, except in The Buffer, whose boss stands in the open |
 | Infected types | 12 | Listed below |
 | Human enemy types | 6 | Scavenger with a club, scavenger with a gun, Choir acolyte, FCA trooper, FCA drone, FCA turret |
 | Bosses | 5 | One per region |

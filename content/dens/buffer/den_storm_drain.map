@@ -1,0 +1,127 @@
+// The storm drain that runs out under the boom. It falls in steps, and nobody climbs back up a step.
+// The only way out from the bottom is the grate at the river.
+@location location.buffer.den_storm_drain
+@name dens.buffer.storm_drain
+@size 52 34
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.concrete
+c den_growth
+d spawn enemy=enemy.sprinter state=dormant
+e spawn enemy=enemy.husk state=dormant
+f spawn enemy=enemy.husk state=dormant only=basin
+g breaker circuit=high
+h den_lamp circuit=high radius_m=6
+i container kind=crate loot=loot.buffer.den
+j prop asset=sprite.world.trash_bag physics=low
+k link to=street kind=stairs
+l den_landing line=basin
+m den_water size=9x7
+n tile asset=tile.world.tunnel
+o spawn enemy=enemy.crawler state=dormant
+p prop asset=sprite.world.drain
+q den_drop line=basin
+r container kind=crate loot=loot.common.night_growth
+s container kind=crate loot=loot.buffer.soldier
+t prop asset=sprite.world.rubble
+u den_drop line=main
+v prop asset=sprite.world.den_threads
+w prop asset=sprite.traces.body_curled
+x breaker circuit=low
+y prop asset=sprite.traces.drag
+z den_heart spot=basin
+A den_drop line=overflow
+B den_landing line=main
+C container kind=crate loot=loot.buffer.sapper
+D den_landing line=overflow
+F spawn enemy=enemy.husk state=dormant only=basin,grate
+G prop asset=sprite.world.pallet_boxes physics=low
+H den_lamp circuit=low radius_m=6
+I prop asset=sprite.traces.belongings
+J den_water size=46x4
+K tile asset=tile.world.floor_grate
+L spawn enemy=enemy.lurker state=dormant
+M prop asset=sprite.world.suitcase
+N prop asset=sprite.world.den_cocoon physics=low angle=40
+O spawn enemy=enemy.husk state=dormant only=silt
+P spawn enemy=enemy.husk state=dormant only=basin,silt
+Q den_way way=outfall
+R prop asset=sprite.world.den_threads_thin
+S den_heart spot=silt
+T den_heart spot=grate
+U spawn enemy=enemy.husk state=dormant only=grate
+V link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaabbbaaaaaaaaaaaaaaaaaaaabbbbbaaaaaaaa
+aaaaabbcbbaaaaaabdbaaaaaaaaaaaaaaaaabbbbbbebfbbaaaaa
+aaaabbbbbgbaaaaabbbaaaaaaaaaaaaaaaabbbbbbbbbhibbaaaa
+aaajbbbbbbbbaaaabbbaaaaaaaaaaaaaaabbbbbbbbbbbbcbbaaa
+aabbkbbbbbbbbaaabbbaaaaaabbbbaaaaalbbmbnnnnnbbbobaaa
+aabbbbbbbbbbbbbbbbbbbbbbbbbbbaaaabbbbbnnnnnnnbbbbbaa
+aabbbbbbpbbbbbbpbbbbhbbbbbbqbaaaabbbbnnnnnnnnnbbebaa
+aarbbbbbbbbbbbbbbbbbbbbbbbbbbaaaabbhbnnnnnnnnnbbbbaa
+aabbbbbbbhbebaaaaaaaabbbabbbbaaaabbbbnnnnnnnnnbbbbaa
+aaabbbbbbbbbaaaaaaaaabbbaaaaaaaaasbbbbnnnnnnnbbbbbaa
+aaaabebbbbtaaaaaaaaaabbbaaaaaaaaaabbbbbnnnnnbbbubaaa
+aaaaabbbbbaaaaaaaaaaabebaaaaaaaaaabbbbbbbbbbvbbbbaaa
+aaaaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaabbbbbwbbbbbxbaaaa
+aaaaaaabbyaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbzbbbaaaaa
+aaaaaaabbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbaaaaaaaa
+aaaaaabbbbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbaaa
+aaaaaabbAbbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbBbbbaa
+aaaaaabbbbCaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbaa
+aaarbDbbbbbbbbbbbFbdbebbbbbbGcbbbbbbbbbbbbbbbbbGbaaa
+aaabbbbbbHbbIbbbbbbbbHbbbbbbbbbbHbbbbbbbbbbHbbbbbaaa
+aaaJnnnnnnnnnKKnnnnnnnnnnKKnnnnnnnnnnKKnnnnnnnnnnaaa
+aaannnnnnnnnnKKnnnnnnnnnnKKnnnnnnnnnnKKnnnnnnnnnnaaa
+aaannnnnnnnnnKKnnnnnnnnnnKKnnnnnnnnnnKKnnnnnnnnnnaaa
+aaannnnnnnnnnKKnnnnnnnnnnKKnnnnnnnnnnKKnnnnnnnnnnaaa
+aaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbaaa
+aaaxbbbbGbebbbbbbbbbbbbbtbbbbbLbebbMNbbbbbObbPbbQaaa
+aaaaaaaaaaaaaaaaaaabbbaaaaaaaaaaaaaaaabbbaaaaaaaaaaa
+aaaaaaaaaaaaaaabbbbRbbbbbbaaaaaaaabbibbbvbbbbaaaaaaa
+aaaaaaaaaaaaaabbSbbbbbbbFbbaaaaaabbbbbbbbbbTbbaaaaaa
+aaaaaaaaaaaaaaabbbcbbbObibaaaaaaaabbbUbbbcbbbaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,VE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

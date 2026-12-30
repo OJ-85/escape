@@ -31,6 +31,9 @@ Each has one idea of its own, so that a player can tell them apart in the dark.
 | Coldwater, creamery | A star. The Cantor stands in the round hall in the middle, and the quiet way goes round the outside, from room to room. Out by the cold store hatch. |
 | Coldwater, sawmill | A burrow with no straight wall, and more than one way from each hollow to the next. In by a sawdust chute, softly; out by the pit hatch. |
 | Coldwater, mine | The gallery of the Deep Choir. Also entered by an air shaft, and left by the old adit. |
+| The Buffer, isolation ward | Two corridors of cells. Everybody sleeps behind a door, and nobody in the corridors, so the danger is in what the player opens. One patient dug through to the other corridor. Out by the airlock. |
+| The Buffer, mine galleries | Tunnels that sappers of both sides mined. The mines hurt whoever treads on them, the pack as well. The sleepers lie in dugouts at the side. Out by the forward sap. |
+| The Buffer, storm drain | It falls in steps that nobody climbs back: a basin, then the main drain with water between two ledges. Out only at the bottom, by the grate at the river. |
 
 ## Adding a den
 
@@ -55,7 +58,7 @@ Each has one idea of its own, so that a player can tell them apart in the dark.
 
 Every marker inside may have `only=<spot>`, or several with commas: then it is there only when the heart lies in one of those spots. Use it for sleepers near a heart and for `den_plug`, so that the way there differs as well.
 
-For each spot leave a dry way from the stairs, and from every way that leads in, that keeps more than 2.5 metres from every sleeper, 4 from a caller, and needs no cutting. The check looks for it. It also wants nobody asleep within 7 metres of a hard landing.
+For each spot leave a dry way from the stairs, and from every way that leads in, that keeps more than 2.5 metres from every sleeper, 4 from a caller, more than 1 from every mine, and needs no cutting. The check looks for it. It also wants nobody asleep within 7 metres of a hard landing.
 
 The definition names the ways under `ways`, with their `kind`: `open`, `barred` or `drop`. Every den needs an `open` or a `barred` one.
 
