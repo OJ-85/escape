@@ -24,7 +24,7 @@ func golden_setup(params: Dictionary) -> void:
 		ProgressionSystem.current(get_tree()).add_experience(tree, amount)
 	if not params.get("page", false) as bool:
 		return
-	Debug.execute("glyphs keyboard")
+	Debug.execute("glyphs %s" % params.get("glyphs", "keyboard"))
 	var menu: UiPauseMenu = world.find_children("*", "UiPauseMenu", true, false)[0]
 	menu.open()
 	for tab: int in menu.screen.tabs.page_count():

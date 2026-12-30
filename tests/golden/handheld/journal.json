@@ -1,0 +1,1 @@
+{"scene": "res://game/quests/sandbox/quests.tscn", "size": [1280, 800], "frames": 30, "params": {"commands": ["quest start samples.reach", "quest start samples.survive", "quest start samples.meet", "quest start samples.collect", "quest track samples.collect", "give tape 1", "reputation holdouts 20", "glyphs gamepad"], "journal": true}, "scale": 1.3}

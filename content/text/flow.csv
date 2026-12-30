@@ -35,3 +35,5 @@ flow.setting.window_mode.exclusive,Exclusive full screen
 flow.setting.vsync,Vertical sync
 flow.setting.window_mode.about,Borderless switches between windows the fastest.
 flow.setting.vsync.about,Stops the picture from tearing. Off can feel quicker.
+flow.graphics.software,"No graphics driver found, so the game will be slow. Installing one helps the most."
+flow.graphics.software_web,"This browser draws without your graphics card, so the game will be slow. Turn on hardware acceleration in its settings."

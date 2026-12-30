@@ -28,6 +28,7 @@ func _ready() -> void:
 func begin() -> void:
 	if OS.has_feature("web"):
 		FlowBrowser.begin()
+	FlowMachine.begin()
 	repair()
 	# Without a choice the system decides where the window opens.
 	if monitor() > 0:
