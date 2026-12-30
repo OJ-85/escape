@@ -5,10 +5,13 @@ extends UiScreen
 const SIDE_MARGIN: int = 160
 const EDGE_MARGIN: int = 72
 const MENU_WIDTH: float = 420.0
+const COLUMN_GAP: int = 24
 ## Screens of other features, between the settings and the end.
 const SLOT: StringName = &"main_menu"
 
 var _menu: VBoxContainer = null
+## Beside the menu and not below it, because all entries in one column do not fit a Steam Deck.
+var _more: VBoxContainer = null
 
 
 func _init() -> void:
@@ -27,10 +30,10 @@ func _build() -> void:
 	var space: Control = Control.new()
 	space.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(space)
-	_menu = UiKit.column(2)
-	_menu.custom_minimum_size.x = MENU_WIDTH
-	_menu.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	column.add_child(_menu)
+	var columns: HBoxContainer = UiKit.row(COLUMN_GAP)
+	column.add_child(columns)
+	_menu = _add_column(columns)
+	_more = _add_column(columns)
 	var gap: Control = Control.new()
 	gap.custom_minimum_size.y = 40.0
 	column.add_child(gap)
@@ -43,9 +46,9 @@ func _resumed() -> void:
 
 
 func _fill() -> void:
-	var focused: int = _focused_index()
-	for old: Node in _menu.get_children():
-		_menu.remove_child(old)
+	var used: String = (_last_focus as Button).text if is_instance_valid(_last_focus) else ""
+	for old: Node in _menu.get_children() + _more.get_children():
+		old.get_parent().remove_child(old)
 		old.queue_free()
 	var ready_to_play: bool = UiRun.flow() != null
 	_add("ui.menu.continue", UiRun.continue_game, UiRun.can_continue())
@@ -56,27 +59,30 @@ func _fill() -> void:
 		_add_entry(entry)
 	if UiRun.can_quit():
 		_add("ui.menu.quit", UiRun.quit_game)
-	var again: Button = _menu.get_child(focused) as Button if focused >= 0 else null
-	if again != null and not again.disabled:
-		again.grab_focus.call_deferred()
+	# The entry that was used last, so that closing a screen returns to it.
+	for button: Button in _menu.get_children() + _more.get_children():
+		if button.text == used and not button.disabled:
+			button.grab_focus.call_deferred()
 
 
-## The entry that was used last, so that closing a screen returns to it.
-func _focused_index() -> int:
-	return _last_focus.get_index() if is_instance_valid(_last_focus) else -1
+func _add_column(to: HBoxContainer) -> VBoxContainer:
+	var entries: VBoxContainer = UiKit.column(2)
+	entries.custom_minimum_size.x = MENU_WIDTH
+	to.add_child(entries)
+	return entries
 
 
-func _add(key: String, action: Callable, enabled: bool = true) -> void:
+func _add(key: String, action: Callable, enabled: bool = true, to: VBoxContainer = _menu) -> void:
 	var button: Button = UiKit.button(key, action, UiKit.LIST_BUTTON)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.disabled = not enabled
 	button.focus_mode = Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
-	_menu.add_child(button)
+	to.add_child(button)
 
 
 func _add_entry(entry: ExtensionEntry) -> void:
 	if is_offered(entry):
-		_add(entry.params["title_key"] as String, _open_entry.bind(entry))
+		_add(entry.params["title_key"] as String, _open_entry.bind(entry), true, _more)
 
 
 ## A screen may have nothing to show yet, and says so with `is_available()`.
