@@ -75,6 +75,7 @@ func _mix_paint() -> void:
 	paint = tiles.duplicate() if under_roads.is_empty() else under_roads
 	paint_names = palette.duplicate()
 	var region: String = String(_def.id).get_slice(".", 1)
+	var scene_ground: String = String(MapTiles.of(region).asset_id(SCENE_GROUND))
 	for place: RegionPlace in plan.places:
 		var info: RegionPlaceInfo = place.info()
 		var numbers: PackedInt32Array = []
@@ -90,7 +91,7 @@ func _mix_paint() -> void:
 				if ground == RegionPlaceInfo.NO_GROUND:
 					paint[index] = NO_TILE
 				elif (
-					place.kind != RegionPlace.SCENE or paint_names[numbers[ground]] != SCENE_GROUND
+					place.kind != RegionPlace.SCENE or paint_names[numbers[ground]] != scene_ground
 				):
 					paint[index] = numbers[ground]
 
