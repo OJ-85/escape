@@ -15,6 +15,8 @@ declare -A groups=(
 )
 [[ $# -gt 0 ]] || set -- picture words hands slow
 status=0
+# At half speed the same act takes twice as many frames.
+export GODOT_TIMEOUT="${GODOT_TIMEOUT:-3000}"
 # Two at a time: more would slow each other down on small machines.
 while [[ $# -gt 0 ]]; do
 	runs=()
