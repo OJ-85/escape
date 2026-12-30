@@ -63,7 +63,7 @@ A type has the sounds `sfx.infected.<type>_` with `call`, `notice`, `special`, `
 
 ## Performance
 
-`test_types_performance.gd` holds a mixed crowd of 60, all hunting and using their specials, to a frame of 60 per second. In a cloud container without rendering, the median was about 3.5 ms.
+`timed_types.gd` holds a mixed crowd of 60, all hunting and using their specials, to a frame of 60 per second. In a cloud container without rendering, the median was about 3.5 ms.
 
 ## Known gaps
 
