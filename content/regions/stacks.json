@@ -211,14 +211,14 @@
     ],
     "den_pull": 4,
     "packs": {
-      "count": 12,
+      "count": 14,
       "more_at_night": 0,
-      "night_speed": 1.15,
+      "night_speed": 1.2,
       "on_the_way": 0,
       "apart_m": 32,
       "members": {"enemy.husk": [1, 2], "enemy.sprinter": [1, 1]},
       "at_night": {"enemy.sprinter": 1, "enemy.husk": 1},
-      "hear_runner_m": {"day": 12, "night": 34}
+      "hear_runner_m": {"day": 14, "night": 38}
     }
   },
   "drawn": {

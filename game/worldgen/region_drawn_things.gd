@@ -58,8 +58,10 @@ func _dress_roads() -> void:
 	_block_ends()
 	# After all lamps and lines, so that the wrecks find their room last.
 	var by_kind: Dictionary[StringName, PackedInt32Array] = {}
-	for index: int in fill.cells.size():
-		if fill.cells[index] == RegionFill.Cell.OPEN and drawing.surface[index] == 2:
+	var cells: PackedByteArray = fill.cells
+	var surface: PackedByteArray = drawing.surface
+	for index: int in cells.size():
+		if surface[index] == 2 and cells[index] == RegionFill.Cell.OPEN:
 			var kind: StringName = drawing.roads[drawing.road_of[index]]["kind"]
 			if not by_kind.has(kind):
 				by_kind[kind] = PackedInt32Array()
@@ -181,15 +183,18 @@ func _dress_land() -> void:
 	for _yard_kind: Dictionary in _def.yards:
 		open.append(PackedInt32Array())
 		wild.append(PackedInt32Array())
-	for index: int in fill.cells.size():
-		if drawing.surface[index] != 0 or fill.tiles[index] == RegionFill.PATH:
+	var cells: PackedByteArray = fill.cells
+	var tiles: PackedByteArray = fill.tiles
+	var surface: PackedByteArray = drawing.surface
+	var yards: PackedByteArray = ground.yards
+	for index: int in cells.size():
+		if surface[index] != 0 or tiles[index] == RegionFill.PATH:
 			continue
-		if fill.cells[index] == RegionFill.Cell.OPEN:
-			open[ground.yards[index]].append(index)
-		elif (
-			fill.cells[index] == RegionFill.Cell.LOW or fill.cells[index] == RegionFill.Cell.OUTSIDE
-		):
-			wild[ground.yards[index]].append(index)
+		var kind: int = cells[index]
+		if kind == RegionFill.Cell.OPEN:
+			open[yards[index]].append(index)
+		elif kind == RegionFill.Cell.LOW or kind == RegionFill.Cell.OUTSIDE:
+			wild[yards[index]].append(index)
 	for yard: int in _def.yards.size():
 		var clutter: Array = _def.yards[yard].get("clutter", [])
 		_scatter(clutter, open[yard])
