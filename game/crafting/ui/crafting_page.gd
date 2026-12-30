@@ -28,7 +28,9 @@ func _ready() -> void:
 	add_theme_constant_override(&"separation", GAP)
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var list: ScrollContainer = _add_column(_list, LIST_WIDTH)
-	_add_column(_detail, 0.0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var middle: ScrollContainer = _add_column(_detail, 0.0)
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	middle.add_child(UiStickScroll.new())
 	var queue: ScrollContainer = _add_column(_queue, QUEUE_WIDTH)
 	# With large text on a small screen the outer columns make room for the one in the middle.
 	resized.connect(

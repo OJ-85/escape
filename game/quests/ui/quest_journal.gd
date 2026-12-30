@@ -18,6 +18,7 @@ func _ready() -> void:
 	add_child(left)
 	var right: ScrollContainer = UiPageScreen.scroll_list(_detail)
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	right.add_child(UiStickScroll.new())
 	add_child(right)
 	_fill_list()
 
