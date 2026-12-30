@@ -214,7 +214,7 @@ func _night() -> void:
 
 ## Somebody badly hurt and out of medicine sleeps it off.
 func _recover() -> void:
-	if _me.health_share() >= 0.75 or _is_late() or not await _go_home():
+	if _me.health_share() >= 0.8 or _is_late() or not await _go_home():
 		return
 	var bed: HideoutBed = _me.nearest("HideoutBed", 6.0) as HideoutBed
 	if bed == null or bed.problem() != &"":

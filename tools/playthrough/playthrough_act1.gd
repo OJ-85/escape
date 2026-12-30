@@ -55,7 +55,7 @@ func _do(what: String, step: Callable) -> bool:
 		await _me.fetch_backpack()
 		if _me.has_died:
 			continue
-		if _me.health_share() < 0.6 and GameClock.day() > 1:
+		if _me.health_share() < 0.8 and GameClock.day() > 1:
 			await _recover()
 			if _is_late():
 				await _night()

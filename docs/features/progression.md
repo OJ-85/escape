@@ -50,11 +50,11 @@ A level can hold two perks, and the player learns one of them, for good and when
 
 1. The player dies. Nothing is saved while they are dead.
 2. *Wake up* moves the clock to the next dawn. The night ends as it would have, with all that hangs on it.
-3. They wake where they last lay down, or where the run began if they never did, with three quarters of their health (half on Harsh). If that is in another region, the run is saved and opened again there. If the save cannot be written, it is opened from memory.
+3. They wake where they last lay down, or where the run began if they never did, with three quarters of their health. If that is in another region, the run is saved and opened again there. If the save cannot be written, it is opened from memory.
 4. Everything in the backpack that can be dropped stays where they last had firm ground. The hotbar, what is worn and story items are kept, but weapons on the hotbar lose 15% of their condition, though never below 40% (`weapon_floor`). A note on the paper map marks the place.
 5. Using the backpack takes back what fits. A second death removes the first backpack, even if nothing new is left behind.
 
-**The night after** a death has half the budget (`night_relief`), because somebody without a backpack and with worn weapons would lose it too, and the next one. A Viral Load above 60 falls to 60. Harsh gives no such relief for the night.
+**The night after** a death has half the budget (`night_relief`), because somebody without a backpack and with worn weapons would lose it too, and the next one. A Viral Load above 60 falls to 60.
 
 **A home that falls** costs more. If the player dies at home at night, or while an attack goes on, `DeathPrice` takes 25 to 40% of the food, medicine and fuel in the stash, breaks one lamp or springs one trap, and adds 8 Viral Load, though never as far as Turning. Broken boards stay broken. The screen says so before the player wakes.
 
@@ -68,7 +68,7 @@ Infected sent by the night are removed near the bed, and all others forget the p
 | --- | --- |
 | Story | less damage, more loot, smaller nights, and a death costs only the backpack |
 | Standard | 15% less damage than the enemy files say, which are the numbers for a fight without any help |
-| Harsh | rules of its own: no sleep from dusk to dawn, no lighter night after a death, one more wave each night, most traders restock every 72 hours instead of 48, the strike can be delayed by 3 days at most, and a death cannot be undone. Also more damage, less loot and larger nights. |
+| Harsh | rules of its own: no sleep from dusk to dawn, one more wave each night, most traders restock every 72 hours instead of 48, the strike can be delayed by 3 days at most, and a death cannot be undone. Also more damage (what the enemy files say), less loot and larger nights. Waking up after a death is as on Standard: with half the health and no lighter night, one death led to the next. |
 | One Life | as Standard, but the first death deletes the save, at once and not when the screen closes |
 
 With the **open clock** the state is never burned: it switches off `cauterize.enabled` of the escape feature. Texts that speak of the deadline can ask with the condition `open_clock`.
