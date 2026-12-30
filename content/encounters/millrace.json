@@ -42,5 +42,86 @@
       {"item": "item.canned_food", "at": [0, -2], "count": 2},
       {"item": "item.fuel", "at": [2, -2]}
     ]
+  },
+  {
+    "id": "encounter.biscuit",
+    "regions": ["millrace"],
+    "once": true,
+    "weight": 4,
+    "when": [{"if": "encounter_met", "encounter": "encounter.late_bus", "days": 1}],
+    "hint_key": "encounters.biscuit.hint",
+    "pieces": [
+      {"prop": "sprite.world.bus_shelter", "at": [0, 0]},
+      {"prop": "sprite.world.suitcase", "at": [1, 1]},
+      {"prop": "sprite.world.papers", "at": [-1, 1], "angle": 40},
+      {
+        "dialogue": "dialogue.encounters.biscuit",
+        "at": [0, 1],
+        "use_key": "encounters.biscuit.use",
+        "hold": 1.5
+      }
+    ]
+  },
+  {
+    "id": "encounter.second_lamp",
+    "regions": ["millrace"],
+    "once": true,
+    "weight": 4,
+    "when": [{"if": "encounter_met", "encounter": "encounter.crew_four", "days": 1}],
+    "hint_key": "encounters.second_lamp.hint",
+    "speaker_key": "encounters.lineman.name",
+    "pieces": [
+      {"prop": "sprite.world.lamp_post", "at": [0, 0], "light_m": 8},
+      {"prop": "sprite.stacks.cable_drum", "at": [2, 1]},
+      {"person": "npc.encounters.lineman", "at": [0, 1]},
+      {"enemy": "enemy.husk", "at": [3, 3]},
+      {"enemy": "enemy.husk", "at": [-3, 2]},
+      {"enemy": "enemy.husk", "at": [1, 4]}
+    ]
+  },
+  {
+    "id": "encounter.tire_fire",
+    "regions": ["millrace"],
+    "min_day": 2,
+    "hint_key": "encounters.tire_fire.hint",
+    "speaker_key": "encounters.signaler.name",
+    "smoke": {"colour": "#1d1b19", "seen_key": "encounters.tire_fire.seen"},
+    "pieces": [
+      {"prop": "sprite.world.tyre", "at": [0, 0], "light_m": 7, "light_colour": "#ff8a3d"},
+      {"prop": "sprite.world.tyre", "at": [1, 0], "angle": 40},
+      {"prop": "sprite.world.tyre", "at": [0, -1], "angle": 80},
+      {"prop": "sprite.world.mattress", "at": [-3, 1], "angle": 15},
+      {"prop": "sprite.world.pallet_boxes", "at": [3, 1]},
+      {"person": "npc.encounters.signaler", "at": [0, 2]},
+      {"enemy": "enemy.husk", "at": [0, 0], "count": 4, "group": "drawn", "arrives": true}
+    ]
+  },
+  {
+    "id": "encounter.road_patrol",
+    "regions": ["millrace"],
+    "min_day": 5,
+    "hint_key": "encounters.road_patrol.hint",
+    "pieces": [
+      {"prop": "sprite.buffer.ammo_crate", "at": [0, 0]},
+      {"prop": "sprite.world.traffic_cone", "at": [2, 0]},
+      {"item": "item.rifle_rounds", "at": [0, 1], "count": 4},
+      {"item": "item.bandage", "at": [1, 1], "count": 2},
+      {"enemy": "enemy.fca_trooper", "at": [-3, 0], "calm": true, "walks": [[-6, 0], [5, 0]]},
+      {"enemy": "enemy.fca_trooper", "at": [4, 1], "calm": true, "walks": [[6, 1], [-5, 1]]},
+      {"enemy": "enemy.husk", "at": [0, 0], "count": 3, "arrives": true}
+    ]
+  },
+  {
+    "id": "encounter.lemonade",
+    "regions": ["millrace"],
+    "min_day": 2,
+    "hint_key": "encounters.lemonade.hint",
+    "speaker_key": "encounters.lemonade.name",
+    "pieces": [
+      {"prop": "sprite.world.table", "at": [0, 0], "size": [1.6, 0.8]},
+      {"prop": "sprite.world.chair", "at": [0, -1], "angle": 90},
+      {"person": "npc.encounters.lemonade", "at": [1, -1]},
+      {"prop": "sprite.world.barrel_blue", "at": [3, 0]}
+    ]
   }
 ]

@@ -35,5 +35,104 @@
         "hold": 1
       }
     ]
+  },
+  {
+    "id": "encounter.gap_goes",
+    "regions": ["brennock"],
+    "min_day": 6,
+    "once": true,
+    "weight": 4,
+    "when": [{"if": "encounter_met", "encounter": "encounter.rope_bet", "days": 2}],
+    "hint_key": "encounters.gap_goes.hint",
+    "speaker_key": "encounters.jumper.name",
+    "pieces": [
+      {"person": "npc.encounters.jumper", "at": [0, 0]},
+      {"prop": "sprite.world.barrel", "at": [2, 0]},
+      {"prop": "sprite.world.pallet", "at": [-1, 1], "angle": 20}
+    ]
+  },
+  {
+    "id": "encounter.luggage",
+    "regions": ["brennock"],
+    "min_day": 6,
+    "once": true,
+    "weight": 4,
+    "when": [
+      {"if": "encounter_met", "encounter": "encounter.concierge", "days": 1},
+      {"if": "flag", "flag": "encounters.concierge_comes"}
+    ],
+    "hint_key": "encounters.luggage.hint",
+    "speaker_key": "encounters.concierge.name",
+    "pieces": [
+      {"prop": "sprite.world.shopping_cart", "at": [0, 0]},
+      {"prop": "sprite.world.suitcase", "at": [1, 0], "angle": 20},
+      {"prop": "sprite.world.suitcase", "at": [-1, 0], "angle": 70},
+      {"prop": "sprite.world.suitcase", "at": [1, 1], "angle": 110},
+      {"person": "npc.encounters.concierge", "at": [0, -1]},
+      {"enemy": "enemy.husk", "at": [3, 2]},
+      {"enemy": "enemy.husk", "at": [-3, 2]},
+      {"enemy": "enemy.sprinter", "at": [0, 4]}
+    ]
+  },
+  {
+    "id": "encounter.marked_drop",
+    "regions": ["brennock"],
+    "min_day": 8,
+    "hint_key": "encounters.marked_drop.hint",
+    "smoke": {"colour": "#c27a42", "seen_key": "encounters.marked_drop.seen"},
+    "pieces": [
+      {"prop": "sprite.buffer.ammo_crate", "at": [0, 0]},
+      {"prop": "sprite.world.papers", "at": [2, 1], "angle": 30},
+      {"item": "item.first_aid_kit", "at": [0, 1]},
+      {"item": "item.rifle_rounds", "at": [1, 0], "count": 6},
+      {"item": "item.canned_food", "at": [-1, 0], "count": 2},
+      {"enemy": "enemy.fca_trooper", "at": [-3, 1], "calm": true, "walks": [[-4, 1], [4, 1]]},
+      {"enemy": "enemy.fca_trooper", "at": [3, -1], "calm": true},
+      {"enemy": "enemy.scavenger", "at": [0, 0], "count": 2, "arrives": true},
+      {"enemy": "enemy.scavenger_gunman", "at": [0, 0], "arrives": true}
+    ]
+  },
+  {
+    "id": "encounter.barrel_fire",
+    "regions": ["brennock"],
+    "min_day": 6,
+    "hint_key": "encounters.barrel_fire.hint",
+    "smoke": {"colour": "#8c8881", "seen_key": "encounters.barrel_fire.seen"},
+    "pieces": [
+      {"prop": "sprite.world.barrel", "at": [0, 0], "light_m": 7, "light_colour": "#ff9a4a"},
+      {"prop": "sprite.world.sofa", "at": [0, -2]},
+      {"prop": "sprite.world.armchair", "at": [-2, 0], "angle": 90},
+      {"prop": "sprite.world.shopping_cart", "at": [3, -1], "angle": 30},
+      {"item": "item.shells", "at": [3, 0], "count": 3},
+      {"item": "item.canned_food", "at": [-2, -2], "count": 2},
+      {"item": "item.lockpick", "at": [2, -2], "count": 2},
+      {"enemy": "enemy.scavenger", "at": [2, 0]},
+      {"enemy": "enemy.scavenger", "at": [-1, 2]},
+      {"enemy": "enemy.scavenger_gunman", "at": [0, -1]}
+    ]
+  },
+  {
+    "id": "encounter.phone_booth",
+    "regions": ["brennock"],
+    "min_day": 7,
+    "hint_key": "encounters.phone_booth.hint",
+    "pieces": [
+      {"prop": "sprite.world.phone_booth", "at": [0, 0], "size": [1, 1]},
+      {"prop": "sprite.world.papers", "at": [2, 1]},
+      {
+        "dialogue": "dialogue.encounters.phone_booth",
+        "at": [0, 1],
+        "use_key": "encounters.phone_booth.use",
+        "hold": 0.5
+      },
+      {
+        "enemy": "enemy.fca_trooper",
+        "at": [0, 0],
+        "count": 2,
+        "group": "visit",
+        "arrives": true,
+        "calm": true
+      }
+    ]
   }
 ]

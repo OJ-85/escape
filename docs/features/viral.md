@@ -70,7 +70,7 @@ viral.effect(&"sense_m")             # any effect. ViralLoad.EFFECTS lists them.
 
 - `Events.progress` announces `viral_load_changed` and `viral_state_changed`.
 - **Dens:** add a `ViralAir` node with `size_m` to the entity of the den.
-- **Respawning:** `Events.player.respawned` lowers a full load to `lost.load_after_respawn`.
+- **Respawning:** `Events.player.respawned` lowers a load above `lost.load_after_respawn` (60) to that, so that nobody wakes from a death as somebody turning.
 - A new source only has to change the meter. The state follows in the next physics frame.
 - `SensesSystem.sight_scale` and `field.night_vision` may be changed by others too. This feature adds and removes only its own share.
 

@@ -205,16 +205,28 @@ func test_sleep_is_refused_while_enemies_are_near() -> void:
 	assert_eq(GameClock.hour(), hour, "no time has passed")
 	husk.free()
 	watch_signals(Events.hideout)
-	var health: HealthComponent = HealthComponent.of(bot.player)
-	health.apply_damage(DamageInfo.create(40.0, DamageInfo.BLUNT))
 	assert_true(await bot.use(bed))
 	assert_true(await bot.wait_until(func() -> bool: return not bed.is_sleeping, 10.0))
-	assert_eq(health.health, health.max_health, "nine hours of sleep heal")
 	assert_almost_eq(
 		GameClock.hour(), Content.tuning(&"hideout").number("sleep.evening_hour"), 0.01
 	)
 	assert_signal_emitted_with_parameters(Events.hideout, "slept", [_home.area.id, 9.0])
 	assert_eq(_system().last_slept, _home.area.id)
+
+
+func test_a_rest_by_day_ends_when_the_player_is_well() -> void:
+	var bed: HideoutBed = _find("HideoutBed") as HideoutBed
+	Debug.execute("hideout claim")
+	var health: HealthComponent = HealthComponent.of(bot.player)
+	health.apply_damage(DamageInfo.create(40.0, DamageInfo.BLUNT))
+	var began: float = GameClock.total_minutes()
+	watch_signals(Events.hideout)
+	assert_true(await bot.go_to_node(bed, 30.0))
+	assert_true(await bot.use(bed))
+	assert_true(await bot.wait_until(func() -> bool: return not bed.is_sleeping, 10.0))
+	assert_eq(health.health, health.max_health)
+	assert_between(GameClock.total_minutes() - began, 180.0, 300.0, "not the whole day")
+	assert_signal_emitted(Events.hideout, "slept", "the run is saved")
 
 
 func test_a_siege_wakes_the_sleeper() -> void:
@@ -318,7 +330,7 @@ func test_a_home_that_falls_at_night_pays_for_it() -> void:
 	var weapon: WeaponStack = WeaponStack.of(_inventory().hotbar.at(0))
 	assert_almost_eq(weapon.condition(), 0.85, 0.001)
 	var health: HealthComponent = HealthComponent.of(bot.player)
-	assert_almost_eq(health.health, health.max_health * 0.5, 0.5)
+	assert_almost_eq(health.health, health.max_health * 0.75, 0.5)
 
 
 func test_dying_by_day_leaves_the_home_alone() -> void:
@@ -341,7 +353,7 @@ func test_story_keeps_the_mild_rules_of_death() -> void:
 	Debug.execute("die")
 	Debug.execute("wake")
 	var health: HealthComponent = HealthComponent.of(bot.player)
-	assert_almost_eq(health.health, health.max_health * 0.75, 0.5)
+	assert_almost_eq(health.health, health.max_health * 1.0, 0.5)
 	assert_eq(_stash().count_of(&"item.canned_food"), 20)
 	RunMode.current().set_mode(RunMode.STANDARD)
 

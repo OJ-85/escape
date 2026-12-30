@@ -248,7 +248,8 @@ func test_a_drop_hurts_without_a_roll() -> void:
 	assert_eq(_level(), STREET)
 	assert_eq(_done, [TraversalMove.DROP] as Array[StringName])
 	var health: HealthComponent = HealthComponent.of(_player)
-	assert_eq(health.max_health - health.health, _tuning.number("drop.damage"))
+	var expected: float = _tuning.number("drop.damage") * RunMode.current().damage_taken()
+	assert_almost_eq(health.max_health - health.health, expected, 0.001)
 
 
 func test_no_drop_in_the_middle_of_a_roof() -> void:

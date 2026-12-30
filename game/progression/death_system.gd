@@ -8,6 +8,9 @@ const GROUP: StringName = &"death_system"
 const SECTION: StringName = &"death"
 const NOWHERE: Vector2 = Vector2.INF
 const STAMP: StringName = &"loot"
+## The source of the factors in RunRules that make the night after a death a smaller one.
+const RELIEF: StringName = &"death_relief"
+const NIGHT_BUDGET: Array[String] = ["director.budget.first_night", "director.budget.per_day"]
 
 ## Where the player wakes: beside the bed slept in last, or before that in the home claimed
 ## last, or where the run began.
@@ -28,6 +31,8 @@ var _until_footing: float = 0.0
 var _owes_waking: bool = false
 ## Such a save has just been opened.
 var _was_loaded_dead: bool = false
+## The player died in the night or day before, so the next night is a smaller one.
+var _has_relief: bool = false
 
 
 static func current(tree: SceneTree) -> DeathSystem:
@@ -43,7 +48,15 @@ func _ready() -> void:
 	Events.player.died.connect(_on_died)
 	Events.hideout.slept.connect(_on_slept)
 	Events.hideout.claimed.connect(_on_claimed)
+	Events.world.day_started.connect(func(_day: int) -> void: _set_relief(false))
+	_set_relief(false)
 	Services.save.register_section(SECTION, save_state, load_state)
+
+
+func _exit_tree() -> void:
+	# The next region may be there already, with a relief of its own.
+	if get_tree().get_nodes_in_group(GROUP).all(func(other: Node) -> bool: return other == self):
+		RunRules.current().set_factors(RELIEF, {})
 
 
 func _physics_process(delta: float) -> void:
@@ -75,6 +88,7 @@ func wake() -> void:
 	DeathPrice.pay(_player())
 	_leave_backpack()
 	GameClock.advance_to_hour(Content.tuning(&"clock").number("phase_start.dawn"))
+	_set_relief(true)
 	var player: PlayerController = _player()
 	var is_elsewhere: bool = wake_region != RegionService.current().region_id
 	if not is_elsewhere:
@@ -110,6 +124,7 @@ func save_state() -> Dictionary:
 		"pack_at": _pair(_pack_at),
 		"pack_region": String(_pack_region),
 		"owes_waking": _owes_waking,
+		"has_relief": _has_relief,
 	}
 
 
@@ -123,6 +138,18 @@ func load_state(state: Dictionary) -> void:
 	# Older saves do not have it.
 	_owes_waking = state.get("owes_waking", false) as bool
 	_was_loaded_dead = _owes_waking
+	_set_relief(state.get("has_relief", false) as bool)
+
+
+## Somebody who wakes hurt, without a backpack and with worn weapons would lose the next night
+## too, and the one after. A smaller one lets them get up again.
+func _set_relief(is_due: bool) -> void:
+	_has_relief = is_due
+	var factors: Dictionary = {}
+	if is_due:
+		for path: String in NIGHT_BUDGET:
+			factors[path] = 1.0 - _number("night_relief")
+	RunRules.current().set_factors(RELIEF, factors)
 
 
 # --- Where to wake

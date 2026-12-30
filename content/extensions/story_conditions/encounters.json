@@ -25,6 +25,16 @@
           "max": "number?"
         }
       }
+    },
+    {
+      "id": "encounter_met",
+      "script": "res://game/encounters/encounter_rules.gd",
+      "params": {
+        "fields": {
+          "encounter": "ref:encounters",
+          "days": "number?"
+        }
+      }
     }
   ]
 }
