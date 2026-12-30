@@ -18,6 +18,8 @@ var backpack: ItemGrid = null
 var hotbar: ItemGrid = null
 var equipment: ItemGrid = null
 var selected: int = 0
+## The stash beside a workbench, while the player works there. What it holds pays for work too.
+var reach: ItemGrid = null
 
 ## The stacks last announced with Events.items.equipped, by slot.
 var _announced: Dictionary[StringName, ItemStack] = {}
@@ -101,12 +103,20 @@ func count_of(id: StringName) -> int:
 	return backpack.count_of(id) + hotbar.count_of(id)
 
 
+## What can pay for work: everything carried, and what is within reach.
+func at_hand(id: StringName) -> int:
+	return count_of(id) + (reach.count_of(id) if reach != null else 0)
+
+
 ## Removes items for a cost, such as crafting: all of them, or none if there are too few.
+## What the player carries goes first.
 func spend(id: StringName, count: int) -> bool:
-	if count_of(id) < count:
+	if at_hand(id) < count:
 		return false
 	var left: int = count - backpack.remove(id, count)
-	hotbar.remove(id, left)
+	left -= hotbar.remove(id, left)
+	if left > 0:
+		reach.remove(id, left)
 	return true
 
 

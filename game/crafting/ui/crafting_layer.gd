@@ -8,6 +8,7 @@ const LAYER: int = 46
 
 var screen: CraftingScreen = null
 
+var _inventory: InventoryComponent = null
 ## Waits for the buttons to be let go, so that closing does nothing in the game.
 var _resuming: bool = false
 
@@ -46,6 +47,9 @@ func open(station: CraftingStation) -> void:
 	if is_open() or GameFlow.state != GameFlow.State.PLAYING:
 		return
 	GameFlow.change_to(GameFlow.State.PAUSED)
+	_inventory = InventoryComponent.of(get_tree().get_first_node_in_group(Groups.PLAYER))
+	if _inventory != null:
+		_inventory.reach = CraftingSystem.current(get_tree()).stash_of(station)
 	screen = CraftingScreen.create(station)
 	screen.closed.connect(_on_closed)
 	root.add_child(screen)
@@ -53,6 +57,7 @@ func open(station: CraftingStation) -> void:
 
 func _on_closed() -> void:
 	screen = null
+	_step_back()
 	_resuming = true
 
 
@@ -65,3 +70,11 @@ func _on_flow_changed(_from: StringName, _to: StringName) -> void:
 		screen.closed.disconnect(_on_closed)
 		screen.close()
 		screen = null
+		_step_back()
+
+
+## Away from the bench nothing is within reach.
+func _step_back() -> void:
+	if is_instance_valid(_inventory):
+		_inventory.reach = null
+	_inventory = null

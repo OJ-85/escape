@@ -52,3 +52,7 @@ weapons.bench.remove,Take off {item}
 weapons.bench.carried,Fit from the backpack
 weapons.bench.fit,Fit {item}
 weapons.bench.no_mods,Nothing you carry fits here
+weapons.fact.damage,Damage {damage}
+weapons.fact.pellets,Damage {damage} × {pellets}
+weapons.fact.condition,Condition {condition}%
+weapons.fact.rounds,Rounds {loaded}/{size}

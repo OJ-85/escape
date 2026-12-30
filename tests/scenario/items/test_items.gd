@@ -136,3 +136,35 @@ func test_cancel_puts_a_lifted_stack_back_before_closing() -> void:
 	assert_eq(_inventory().backpack.at(0).count, 9)
 	await press(&"ui_cancel")
 	assert_false(_screen().visible)
+
+
+func test_the_selection_goes_along_and_materials_are_stored_at_once() -> void:
+	await open_sandbox("items")
+	_inventory().give(ItemStack.create(&"item.pipe_wrench"))
+	_inventory().give(ItemStack.create(&"item.scrap", 3))
+	_inventory().give(ItemStack.create(&"item.bandage", 2))
+	await press(&"inventory")
+	await press(&"interact")
+	var focused: ItemSlot = get_viewport().gui_get_focus_owner() as ItemSlot
+	assert_eq(focused.grid, _inventory().hotbar, "with the wrench to the hand")
+	await press(&"inventory")
+
+	ItemStorage.of(_entity("Crate")).takes_materials = true
+	var crate: ItemGrid = await _open_crate()
+	_screen().store_materials()
+	assert_eq(_inventory().count_of(&"item.scrap"), 0)
+	assert_gte(crate.count_of(&"item.scrap"), 3)
+	assert_eq(_inventory().count_of(&"item.bandage"), 2, "only what is for making things")
+
+
+func test_a_tall_backpack_scrolls_and_keeps_its_buttons_in_view() -> void:
+	await open_sandbox("items")
+	_inventory().backpack.resize(6, 14)
+	await press(&"inventory")
+	await wait_process_frames(3)
+	var view: Rect2 = _screen().get_global_rect()
+	assert_true(view.encloses(_screen()._panel.get_global_rect()))
+	_screen().slot_of(_inventory().backpack, 80).grab_focus()
+	await wait_process_frames(3)
+	var slot: ItemSlot = _screen().slot_of(_inventory().backpack, 80)
+	assert_true(_screen()._scroll.get_global_rect().encloses(slot.get_global_rect()))
