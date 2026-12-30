@@ -67,6 +67,8 @@ In a drawn region the land reaches into the rim of every place (`RegionFill`, 1 
 
 `RegionTraces` lays the dead, dried blood, broken barricades and nests on a finished region: in the open, at doors, along walls and under windows. The scenes and how many a region gets are in `content/tuning/traces.json`. There are more around dens, and in the part of a region that a condition has struck. Traces lie flat, block nothing, and follow from the seed, so they are not saved. Places with a tag of `quiet.tags` get none, because people live there.
 
+**Cost:** the ground covers the whole picture, and without a graphics card, as in some browsers, every texture the shader names is read for every pixel, also in a branch that is not taken. It names four pictures of ground and seven lookups of cells. With eight and thirteen, a frame in a browser took half as long again. Measure in a web build before adding one.
+
 ### Changing a region that players have saves in
 
 Raise `layout` in the region file. A run with another number gets the new ground plan when it is opened, and `RegionMove` takes everything along: what was inside a place moves with it, the player and dropped things from a street go to the nearest place that still exists, notes on the paper map move with their place, and explored squares and roaming infected are forgotten. Keep `origin_m`, the IDs of locations and the cells of doors, crates and spawns, because the save finds them that way.
