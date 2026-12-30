@@ -64,6 +64,10 @@ func sound(id: StringName) -> AudioStream:
 	return _load(id) as AudioStream
 
 
+func font(id: StringName) -> Font:
+	return _load(id) as Font
+
+
 func _load(id: StringName) -> Resource:
 	if not has(id):
 		missing[id] = true
