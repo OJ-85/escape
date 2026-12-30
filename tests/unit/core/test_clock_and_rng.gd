@@ -94,3 +94,19 @@ func test_stream_positions_survive_json() -> void:
 	Rng.seed_run(1)
 	Rng.load_state(data)
 	assert_eq(Rng.stream(&"loot").randi(), expected)
+
+
+func test_going_to_an_hour_always_reaches_it() -> void:
+	var dawns: Array[int] = []
+	var note: Callable = func(day: int) -> void: dawns.append(day)
+	Events.world.day_started.connect(note)
+	for index: int in 200:
+		dawns.clear()
+		GameClock.set_time(1 + index % 40, 7.0)
+		GameClock.advance(index * 4.37 + 0.0123)
+		GameClock.advance_to_hour(6.0)
+		if dawns.size() != 1 or GameClock.phase() != GameClock.DAWN:
+			fail_test("no dawn after %d steps" % index)
+			break
+	Events.world.day_started.disconnect(note)
+	assert_eq(dawns.size(), 1)
