@@ -1,0 +1,28 @@
+// No smoking. A bladder that burst, and a circle of ground where nothing grows.
+@location location.buffer.fuel_leak
+@name buffer.place.fuel_leak
+@size 12 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.mine_sign physics=low
+c tile asset=tile.world.mud
+d prop asset=sprite.world.barrel physics=low
+e tile asset=tile.world.mud physics=low
+f prop asset=sprite.world.oil_stain angle=200
+g prop asset=sprite.buffer.fuel_bladder physics=low
+h prop asset=sprite.world.oil_stain
+i prop asset=sprite.world.oil_stain angle=60
+j container kind=crate loot=loot.buffer.fuel
+
+@level street
+aaaaaEaaaaaa
+abaaaaaaaaaa
+aaccccccccda
+aaceeeeecfaa
+aaceegeehcaa
+aaceeeeeccaa
+aacicccccjaa
+aaaaaaaaaaaa
+aaaaaaaEaaaa

@@ -1,0 +1,25 @@
+// What is left of the orchard. Eight stumps in three rows, and one shoot of green.
+@location location.buffer.orchard_row
+@name buffer.place.orchard_row
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.stump physics=low
+c container kind=crate loot=loot.buffer.scene_orchard
+d prop asset=sprite.world.leaves_small
+e tile asset=tile.world.grass physics=low
+f prop asset=sprite.world.log physics=low
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aabaabaabaaa
+aaaaaaaaaaaa
+aaaaaaaaaaca
+aabaadaabaaa
+aaaaaaaaaaaa
+aaaaaaaaaaaa
+aabaabaabefe
+aaaaaaaEaaaa

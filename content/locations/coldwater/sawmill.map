@@ -56,6 +56,8 @@ W container kind=crate loot=loot.common.night_growth
 X prop asset=sprite.world.puddle
 Y container kind=crate loot=loot.common.garage
 Z spawn enemy=enemy.sprinter state=dormant
+0 den_way way=chute
+1 den_way way=pit
 
 @level street
 aaaaaaaaabaaacddccaaaaaaaaaeaaaccccfaaaaaa
@@ -82,7 +84,7 @@ aaaaajaa#Cpppppppppppppp#pDpppppF#aaaaaaaa
 aaafaaaa#ppppppppppppppp#pppppppp#aaaaaaaa
 aaaaacca#############+#######=####aaaaajaa
 aaajaccaaaaaaaaaaaaaGGGaaaaaaaaaaaaaaaaaaa
-aaaaaHaaaaaaaaaaaaaaGGGaaaaaaaaaaaaaaaaaaa
+aaaaaHaaaaaaaaaaaaaaGGGaaa1aaaaaaaaaa0aaaa
 aaaaaIaaaaaaaaaaaaaaGGGaaaaaaaaaJaKaLaaaaa
 aaaaMMMMMaaaaaaaaaaaGGGaaaNaaaaaaaaaaaaaaa
 aaaaMMOMMaaMMMMMbaaaGGGaPaaQaaaaaaaaaaaaaa

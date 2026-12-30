@@ -210,6 +210,12 @@ func _clear_the_way(direction: Vector2) -> void:
 	var target: Interactable = _interact_target()
 	if target != null:
 		var towards: Vector2 = player.global_position.direction_to(target.global_position)
+		var door: MapDoor = Components.entity_of(target) as MapDoor
+		if door != null and door.is_open:
+			# One half of a double door is open already, and the bot leans on the post between them.
+			steer(towards)
+			await seconds(0.25)
+			return
 		if towards.dot(direction) > 0.5:
 			steer(Vector2.ZERO)
 			await _interact()

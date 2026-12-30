@@ -5,5 +5,17 @@
   "map": "den_school",
   "enter_key": "dens.millrace.school.enter",
   "air_points_per_second": 0.15,
-  "boss": "enemy.den_mother"
+  "boss": "enemy.den_mother",
+  "ways": {
+    "skylight": {
+      "kind": "drop",
+      "enter_key": "dens.millrace.school.skylight",
+      "look": "sprite.world.skylight"
+    },
+    "fire_door": {
+      "kind": "barred",
+      "enter_key": "dens.millrace.school.fire_door",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

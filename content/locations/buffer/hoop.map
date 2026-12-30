@@ -1,0 +1,27 @@
+// Shirts against skins. A hoop on a truck bed, and the score in chalk. Nobody lost.
+@location location.buffer.hoop
+@name buffer.place.hoop
+@size 13 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.basketball_hoop physics=low
+c tile asset=tile.world.grass physics=low
+d prop asset=sprite.buffer.barrier physics=low angle=90
+e prop asset=sprite.world.chair angle=20
+f container kind=crate loot=loot.common.garage
+g prop asset=sprite.world.chair angle=340
+h prop asset=sprite.world.trash_bag angle=30
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aaaaaabaaaaaa
+aaaaaaaaaaaaa
+aaacaaaaacaaa
+aaadaaaaadaaa
+aaacaaaaacaaa
+aaaaeafagaaaa
+aahaaaaaaaaaa
+aaaaaaaEaaaaa

@@ -15,6 +15,7 @@ O prop asset=sprite.coldwater.campfire
 B prop asset=sprite.world.school_bus physics=low
 1 container kind=crate loot=loot.coldwater.pilgrim
 2 container kind=crate loot=loot.common.bedroom
+X spawn enemy=enemy.choir_acolyte state=idle
 
 @level street
 gggggggEgggggggg
@@ -25,7 +26,7 @@ ggIIIIIIIIIIIggg
 ggg1gggggggggggg
 ggggggMgggMgJggg
 gkgsgggggggggggg
-ggggggMgOgMggsgg
+ggggggMgOXMggsgg
 ggJggggggggg2ggg
-gggggggggggggggg
+gggggXgggggggggg
 ggggggggEggggggg

@@ -27,7 +27,7 @@ BASE = {
 # Keys of the types the contract names: (required, optional). Other types take any keys.
 KEYS = {
     "container": ({"kind", "loot"}, set()),
-    "spawn": (set(), {"enemy", "npc", "state", "chance", "unless"}),
+    "spawn": (set(), {"enemy", "npc", "state", "chance", "unless", "only"}),
     "light": (set(), {"colour", "radius_m", "uv", "powered", "flicker"}),
     "link": ({"to", "kind"}, {"line"}),
     "anchor": ({"line"}, set()),
@@ -35,6 +35,8 @@ KEYS = {
     "tile": ({"asset"}, {"physics"}),
     "prop": ({"asset"}, {"physics", "angle"}),
     "room": ({"size"}, {"daylight", "sound"}),
+    "den_drop": ({"line"}, set()),
+    "den_landing": ({"line"}, set()),
 }
 LINK_KINDS = ("ladder", "pipe", "ledge", "stairs", "hatch", "zipline")
 NUMBERS = ("radius_m", "chance", "flicker", "daylight", "angle")

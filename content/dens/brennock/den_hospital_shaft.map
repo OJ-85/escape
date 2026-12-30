@@ -1,0 +1,124 @@
+// Under Saint Anselm, on two levels: the theatre in the west, the morgue and the chapel below it in the
+// east. The stairs between them are grown shut. The lift shaft is open, and nobody climbs it.
+@location location.brennock.den_hospital_shaft
+@name dens.brennock.hospital
+@size 46 31
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.floor_clinic
+c breaker circuit=theatre
+d spawn enemy=enemy.husk state=dormant
+e container kind=crate loot=loot.common.pharmacy
+f spawn enemy=enemy.husk state=dormant only=theatre,chapel
+g prop asset=sprite.world.filing_cabinets physics=low
+h link to=street kind=stairs
+i prop asset=sprite.world.hospital_bed physics=low
+j spawn enemy=enemy.husk state=dormant only=cold
+k tile asset=tile.world.concrete
+l den_lamp circuit=cold radius_m=6
+m spawn enemy=enemy.lurker state=dormant only=theatre,chapel
+n den_heart spot=cold
+o den_lamp circuit=theatre radius_m=6
+p prop asset=sprite.world.body_bag angle=90
+q prop asset=sprite.world.body_bag angle=80
+r den_growth
+s den_drop line=lift
+t den_landing line=lift
+u den_plug size=1x1 only=cold,chapel
+v prop asset=sprite.traces.body_curled
+w tile asset=tile.world.floor_carpet
+x breaker circuit=cold
+y prop asset=sprite.millrace.pew physics=low angle=90
+z spawn enemy=enemy.husk state=dormant only=chapel
+A prop asset=sprite.traces.drag
+B prop asset=sprite.world.den_threads
+C den_lamp circuit=chapel radius_m=6
+D spawn enemy=enemy.husk state=dormant only=theatre,cold
+F den_heart spot=chapel
+G prop asset=sprite.world.medical_cart physics=low
+H spawn enemy=enemy.husk state=dormant only=cold,chapel
+I prop asset=sprite.brennock.gurney physics=low
+J spawn enemy=enemy.spitter state=dormant only=theatre
+K prop asset=sprite.world.den_threads_thin
+L prop asset=sprite.world.den_cocoon physics=low angle=20
+M den_heart spot=theatre
+N spawn enemy=enemy.spitter state=dormant only=chapel
+O container kind=crate loot=loot.brennock.den
+P spawn enemy=enemy.husk state=dormant only=theatre
+Q spawn enemy=enemy.lurker state=dormant
+R breaker circuit=chapel
+S den_plug size=1x3
+T tile asset=tile.world.concrete physics=low
+U den_way way=ramp
+V prop asset=sprite.world.rubble
+W prop asset=sprite.world.ambulance physics=low
+X spawn enemy=enemy.brute state=dormant
+Y link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbbbbbcbaaaaaabdbbbbeaaaaaaaaabbfbgbbbgbbbbea
+abhbbbbbbaaaaaabbibbibaaaaaaaaabbbbbbjbbbbbbba
+abbbbbbbbbbbbaabbbbbbbaaaaakkkabbbblbbbbbmbnba
+abbbobbbbbbbbb+bbbbbbbaaaakkkk+bbbbbbbbbbbbbba
+abbbbbbbbbbbbbabbbbbdbaaaakkkkabbpbqbpbqbbbbba
+abbbbbbbbaabbbabbbbbbbaaaaklkaabbbbbbbbbbbbbba
+aaaaaaaaaaabbbaaaaaaaaaaaakkkaabbdbbbbbbbbjbba
+aaaaaaaaaaabbbaabbbbbbaakkkkkkarbbbbbbkbbbbbba
+aaaaaaaaaaabbbbbbbobbbaakkkkkkaaaaaaaakaaaaaaa
+aaaaaaaaaaabbbbbbbbsbbaakktkkkaaaaaaaauaaaaaaa
+aaaaaaaaaaabbbbbbbbbbbaakkkkkkaaaaaaaakaaaaaaa
+aaaaabbbbbbbbbaabbbbbeaakkkkkvaawwwwwwkwwwwwwa
+aaaabbbbbbbbbbaaaaaaaaaaxkkkkkaawdwywwywwwwzwa
+aaaabAbaaaabbbaaaaaaaaaaaakkkaaawwwwwwwwwwwwwa
+aaaabbbaaaabbbaaaaaaaaaaaakkkaaawwwywwywBwwwwa
+aaaabbbabbbbbbbbbaaaaaaaaakCkaaawwwwwwwwwwwwwa
+aaaabbbbbbbbobbbbbaaaaaaaakkkk+wwwwwwCwDwwFwwa
+aaaabbbbbGbbbbbHbbbaaaaaaakkkaaawwwwwwwwwwwwwa
+aaaabbbbbbbbbbbbbbbaaaaaaakkkaaawwwywwywwwwwwa
+aaaababbbbbbIbbbJbbaaaaaaakkKaaawwwwwwwwwwwwLa
+aaaababbbMbbbbbGbbbaaaaaaakkkaaawdwywwywNwwwwa
+aaaababbbbbbbbbbbbbaaaaaaakkkaaarwwwwwwwwwwwOa
+aaaabaabbbbbkbbbbbaaaaaaaakkkaaaaaaaaaaaaaaaaa
+aebbbbbbbbbkPkbbbaaaaaaaaakkkaaaaaaaaaaaaaaaaa
+abbbbbbbQaakkkaaaaaaaaaaakkkkkkkkkkkkkkkkkkkka
+abbbobbbbaakkkaaaaaaaaaaakkkkRkkkkkkkkCkkkkkka
+abdbbbbbbaakkkkkkkkkkkSkkkkkkkkTTTTTkdkkkkkUka
+abbbbbbbbaakkkkkkkkkVkkkkkkkkkkTTWTTkkkXkkkkka
+abgbbbgbraaakkkkkkkkkkkkkrkkkkkTTTTTkkkkkkkkea
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,YE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

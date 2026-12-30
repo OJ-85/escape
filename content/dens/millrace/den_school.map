@@ -26,14 +26,16 @@ t prop asset=sprite.world.den_threads
 w prop asset=sprite.world.den_threads_thin
 G prop asset=sprite.world.gym_mat angle=8
 C prop asset=sprite.world.den_cocoon physics=low angle=20
+0 den_way way=skylight
+1 den_way way=fire_door
 
 @level below
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 XK...XffffSSSSfffbffffSSSSSSfffc.X
 X....XfffffffffffffffffffffffffffX
-Xc...XfffffffffffffffffffffwffCffX
+Xc...XfffffffffffffffffffffwffC1fX
 X....XfffflfffffffmffffffffnfffffX
-X....XfffffffffffffffffffffffffffX
+X....Xfffffffffff0fffffffffffffffX
 XX+XXXfffffffffffffffffffffffffgfX
 X....XfffffffffffffffffffffffffffX
 X....fffffffffBBfffffffBBfffffftfX

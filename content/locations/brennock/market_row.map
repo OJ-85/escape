@@ -13,16 +13,17 @@ M prop asset=sprite.brennock.market_stall physics=low
 1 container kind=crate loot=loot.brennock.market
 2 container kind=crate loot=loot.common.kitchen
 3 container kind=crate loot=loot.common.trash
+X spawn enemy=enemy.scavenger state=idle
 
 @level street
 gggggggEgggggg
 gbgggggggggggg
 gggggggggggggg
 gIMIgggIMIgggg
-gggggggggggggg
+gggXgggggggggg
 ggggggggggggbg
 gg1ggugggg2ggg
-gggggggggggggg
+ggggggggXggggg
 gIMIgggIMIgggg
 gggggggggggggg
 ggggbggggg3ggg

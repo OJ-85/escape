@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from spotter.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "tile.world.mud")
+ground = PackedStringArray("000000000000....", "000000000000....", "000000000000....", "000111110000....", "000111110000....", "000111110000....", "000111110000....", "000000000000....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(4, 2, 3, 1, 9, 4, 1, 3, 4, 5, 3, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 140, 0, 148, 0, 204, 0, 236, 0, 320, 116, 52, 116, 140, 116, 148, 116, 204, 172, 108, 172, 116, 172, 140, 236, 52, 236, 108, 236, 148, 236, 204, 276, 116, 276, 140, 276, 148, 276, 204, 276, 236, 332, 116, 332, 236, 384, 0, 384, 52, 384, 108, 384, 116, 384, 236, 384, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 25, 26, 14, 7, 1), PackedInt32Array(1, 7, 8, 2), PackedInt32Array(14, 26, 27, 15), PackedInt32Array(11, 15, 27, 28, 23, 18, 12), PackedInt32Array(12, 18, 19, 13), PackedInt32Array(23, 28, 29, 24), PackedInt32Array(2, 8, 13, 19, 20, 16, 9, 3), PackedInt32Array(3, 9, 10, 4), PackedInt32Array(16, 20, 21, 17), PackedInt32Array(4, 10, 17, 21, 22, 5), PackedInt32Array(5, 22, 24, 29, 30, 6)])
+prop_cells = Array[Vector2i]([Vector2i(5, 2), Vector2i(5, 5), Vector2i(9, 5), Vector2i(1, 8), Vector2i(7, 8), Vector2i(10, 8)])
+prop_assets = PackedStringArray("sprite.world.sandbags", "sprite.buffer.desk_radio", "sprite.world.sandbags", "sprite.buffer.crater", "sprite.world.body_bag", "sprite.buffer.crater")
+prop_angles = PackedFloat32Array(0, 0, 90, 0, 50, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"container", "cell": Vector2i(4, 3), "props": {"kind": "locker", "loot": "loot.buffer.scene_spotter"}}, {"type": &"exit", "cell": Vector2i(7, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(4, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 83, -12, 83, -12, 13)}, {"type": &"vault", "cell": Vector2i(5, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 51, -12, 51, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(4, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}])
+
+[node name="Spotter" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.spotter"
+name_key = &"buffer.place.spotter"
+tags = PackedStringArray("scene", "barrage")
+size_cells = Vector2i(12, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

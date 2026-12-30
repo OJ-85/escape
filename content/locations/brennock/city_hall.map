@@ -62,6 +62,11 @@ Z weak_roof size=5x4
 3 prop asset=sprite.world.roof_vent physics=low
 4 prop asset=sprite.world.air_conditioner physics=low
 5 container kind=crate loot=loot.brennock.roof_cache
+6 spawn enemy=enemy.fca_trooper state=idle
+7 marker id=brennock.city_hall.search_1 patrol=search step=1
+8 marker id=brennock.city_hall.search_2 patrol=search step=2
+9 marker id=brennock.city_hall.search_3 patrol=search step=3
+$ marker id=brennock.city_hall.search_4 patrol=search step=4
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -75,13 +80,13 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaafaaaaaaaaaaaaaaaaaaaa
 aaa##=####=####=####+####=####=####=###aaa
 aag#hiiiiiiiii#jkkkkkklkkkk#himiiiiiii#aaa
-aaa=iiiiiiiiie#kkkkkkkkkkkk#iiiiiiiiii=aaa
+aaa=iiiiiiiiie#kkkkkkkkkkkk#iiiiii7iii=aaa
 aaa#iinoiiiiii#kkkkkkkkkkkk#iinoiinoii#aaa
 aaa#iiiiiiiiii#kkkkkkkkpkkk#iiiiiiiiii#aaa
-aaa#miiiiiiiii+kkkkkkkkkkkk+iiiiiiiiii#aaa
+aaa#miiiiiiiii+kkkkkkkkkkkk+iii6iiiiii#aaa
 aaa#iiiiiiiiii#kkkkkkkkkkkk#iinoiinoii#aaa
 aaq=iinoiiriii#kkkkkskkkktk#iiiiiiiiii=aaa
-aaa#iiiiiiiifi#kkktkkkkkkkk#iiiiiiiiii#aaa
+aaa#iiiiiiiifi#kkktkkkkkkkk#ii8iiiiiii#aaa
 aaa#iiiiiiiiii#kkkkkkkkkkkk#ninouinoii+aaa
 aaa#niuiiiiiii#vkkkkkkwkkkk#xiiiiiiiii#aaa
 aya#xinoiuiiii#zkkkkkkkkkkk#niuiiiiiii#aaa
@@ -89,15 +94,15 @@ aaa=niiiiiiiii#vkkkkkkkkkkk#iinoAinoii=aBa
 aaa+iiiiitiuii######+#######iiiiiiiiii#aaa
 aaa#iiiiiiiiCi#DFFFFFFFFFFF#iiiiiiiiii#aaa
 aaa#iinoiiiiii#GFFFFFFFFFFF#iinoiinoii#aaa
-aaa#iiiiiiiiii#FFHIHFFHIHFF#iiiiiiiiii#aaa
+aaa#iiiiiiiiii#FFHIHFFHIHFF#iiiiiii9ii#aaa
 aaa=iiiiiiiiii#JFFuFFFFFFFF#Kiiiiiiiii=aaa
 aaa#iiiiiiiiii#FFFFFuFFFFFF#iinoiinoiL#aaa
 aaa#iinoiiiiii#FFHIHFFHIHFF#iiiiMiiiii#aaa
 aaa#niiiiiiiii#FFFFFFFFFFFF#iiibiiiiii#aaa
-aaa#Niiiiiiiii+FFFFFCFFFFFF+iinoiinoii#aaa
+aaa#Niiiiiiiii+FFFFFCFFFFFF+iinoi6noii#aaa
 aaa=niiiiiiiii#FFHIHFFHIHFF#iiiiiiiiii=aaa
 aaa#iinoiiiiib#FFFFuFFFFFFF#iiiiiiiiii#aaa
-aaa#iiiiiiiiii#FFFFFFFFuFFF#iinoiunoii#aaa
+aaa#iiiiiiiiii#FFFFFFFFuFFF#i$noiunoii#aaa
 aaa#iiiiiiiiii#FFFFFFFFFFFF#iiiiiiiiiO#aaa
 aaa#iiiiiiiiiL#FFFFPFFQFFFF#iiinRniiiS#aaa
 aaT##=####=####=####++###=####=####=###aaa

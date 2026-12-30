@@ -1,0 +1,26 @@
+// The all-clear. A siren on a pole. The switch is worn on one side only.
+@location location.buffer.siren_post
+@name buffer.place.siren_post
+@size 10 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.traffic_cone
+c prop asset=sprite.world.papers angle=20
+d tile asset=tile.world.grass physics=low
+e prop asset=sprite.world.lamp_post physics=low
+f prop asset=sprite.buffer.barrier physics=low angle=90
+g prop asset=sprite.buffer.guard_booth physics=low
+h container kind=crate loot=loot.common.office
+
+@level street
+aaaaEaaaaa
+aaaaaaaaaa
+abaaaaaaca
+aadaeaaaaa
+aafaadddaa
+aadaadgdaa
+aaahadddaa
+aaaaaaaaaa
+aaaaaaEaaa

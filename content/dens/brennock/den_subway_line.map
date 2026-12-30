@@ -1,0 +1,122 @@
+// Fourth Street, down on the platforms. A train that never left fills the whole track. The only way to
+// the other side leads through its cars.
+@location location.brennock.den_subway_line
+@name dens.brennock.subway
+@size 50 32
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.floor_clinic
+c breaker circuit=hall
+d container kind=crate loot=loot.common.garage
+e tile asset=tile.world.floor_grate
+f spawn enemy=enemy.husk state=dormant only=pumps
+g link to=street kind=stairs
+h spawn enemy=enemy.husk state=dormant
+i prop asset=sprite.millrace.pump physics=low
+j den_heart spot=pumps
+k den_lamp circuit=hall radius_m=6
+l spawn enemy=enemy.bloater state=dormant
+m prop asset=sprite.world.puddle
+n prop asset=sprite.world.ticket_machine physics=low
+o container kind=locker loot=loot.common.bedroom
+p prop asset=sprite.traces.body_curled
+q prop asset=sprite.dens.yellow_hat
+r prop asset=sprite.world.vending_machine physics=low
+s den_plug size=1x7 only=train,depot
+t den_growth
+u prop asset=sprite.world.bench_metal physics=low
+v prop asset=sprite.world.den_threads_thin
+w prop asset=sprite.world.suitcase angle=20
+x spawn enemy=enemy.husk state=dormant only=train,depot
+y tile asset=tile.world.ballast
+z prop asset=sprite.world.rail_track
+A spawn enemy=enemy.crawler state=dormant
+B tile asset=tile.world.wall_metal physics=solid
+C tile asset=tile.world.floor_lino
+D den_heart spot=train
+F prop asset=sprite.world.papers
+G spawn enemy=enemy.husk state=dormant only=train
+H spawn enemy=enemy.sprinter state=dormant
+I den_plug size=1x7 only=pumps,train
+J prop asset=sprite.traces.pool_dry_small
+K den_lamp circuit=arcade radius_m=6
+L prop asset=sprite.world.suitcase angle=70
+M spawn enemy=enemy.sprinter state=dormant only=depot
+N den_heart spot=depot
+O prop asset=sprite.world.den_threads
+P den_way way=arcade
+Q spawn enemy=enemy.husk state=dormant only=depot
+R prop asset=sprite.world.den_cocoon physics=low angle=20
+S container kind=crate loot=loot.brennock.den
+T breaker circuit=arcade
+U link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbbbbbbbbcbaaaaaabbbbbbbbdbaaaaaaaaaeefeeeeeeeeea
+abbgbbbbbbbbaaaaaabbhbbbbbbbaaaaaaaaaeeeieeeieejea
+abbbbkbbbbbbaaaaaabbbbbbbblbaaaaaaaaaemeeeekeeeeea
+abbbbbbbbnbbaaaaaaobbbbbbbbbaaaaaaaaadeeeeeeepqeea
+aaaaabbbaaaaaaaaaaaaaa+aaaaaaaaaaaaaaaaaaa+aaaaaaa
+abbbbbbbbbbbbbbbbbbbbbbrbrbbbbbbbsbbbbbbbbbbbbbbta
+abbubbbbbbbbbubbbbbbbbbbbbbbbubbbubbbbbbbbbbbbbbba
+abbbbbbbbbkbbbbbbbbbbvbbbkbbbbbbbbbbbbbbkbbbbbbbba
+abbbbbbbbbbbbbwbbbbbbbbbbbbbhbbbbbbbbbbbbxbbbbbbba
+abbbbbbbbbbbbbbbbbhbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba
+ayyyzyyyyyyyzyyyyyyyzyyAyyyyzyyyyyyyzyyyyyyyzyyyya
+ayyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyAyyyyyyyya
+aBBBBBBBBBBBBBBCCBBBBBBBBBBBBBBBBBCCBBBBBBBBBBBBBa
+aCuCCCCCCCBCfCCCCCuCBCuCCCChCCBCCCCCChuCBCuCCCCuCa
+aCCDCCCCCC+CCCCCFCCCCCCCCCCCCC+CCCCCFCCC+CCCCCCCCa
+aGCCCCCCuCBCuCCCCCCCBCCCCCCCuCBCuCCCCCCCBCCCCCCHCa
+aBBBBCCBBBBBBBBBBBBBBBBBBCCBBBBBBBBBBBBBBBBBBCCBBa
+ayyyyyyyAyyyyyyyyIyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyya
+ayyyyyzyyyyyyyzyyyyyyyzyyyyyyyzyyyyyyyzyyyyyyyzyya
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbta
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbhbbbbbbbbbbbbbbbbbba
+abbhbbbJbbKbbbbbbbbbbbbLbKbbbbbbbbbbvbbbbKbbFbbbba
+abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbba
+atbbbbbbbbbubbbrbbbbubbbbbbbbbbbubhbbbbbbbbbbbbbba
+aaaaaaa+aaaaaaaaaaaaaaaa+aaaaaaaaaaaaaaaabbbaaaaaa
+aeeeeeeeeeeeeeaaaatbbbbbbbbbbbaaaaaabbbbbbbbbbbbba
+aeeeeeeeeeeeMeaaaabbbbbbbbbbbbaaaaaabhbbbbbbbbbbba
+aeeNeeeKeeeeeeaaaabbbbbbObbbhbaaaaaabbbbbbbKbbPbba
+aeeeeeeeeeeeeeaaaabbbbbbbbbbbbaaaaaabbbbbbbbbbbbba
+aeeeeeeeeQeeRdaaaabbhbbbbbbbbSaaaaaabbTbbbbbbbbboa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,UE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,27 @@
+// The last of the herd. Bells on a post. The farmer came back for them, and kept coming.
+@location location.buffer.cow_crater
+@name buffer.place.cow_crater
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.mine_sign physics=low
+c prop asset=sprite.world.lamp_post physics=low
+d mine chance=0.9
+e prop asset=sprite.buffer.crater
+f container kind=crate loot=loot.common.hunting
+g prop asset=sprite.world.body_bag angle=20
+h spawn enemy=enemy.crawler state=dormant
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aaaaaaaaaaba
+aaaaaacaadaa
+aaaaeaaaaaaa
+aaaaaaaaaaaa
+aaaaaafaeaaa
+aadaaaaaaaaa
+aaagaaaaaaha
+aaaaaaaEaaaa

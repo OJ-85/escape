@@ -1,0 +1,26 @@
+// Two chairs and a bottle. They had a permit. It was stamped the day the gate closed.
+@location location.buffer.field_wedding
+@name buffer.place.field_wedding
+@size 11 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.leaves_small
+c prop asset=sprite.world.table physics=low
+d prop asset=sprite.world.chair angle=20
+e prop asset=sprite.world.chair angle=340
+f container kind=crate loot=loot.common.kitchen
+g prop asset=sprite.world.papers angle=30
+h prop asset=sprite.coldwater.effigy physics=low
+
+@level street
+aaaaEaaaaaa
+aaaaaaaaaaa
+aabaaaaaaaa
+aaaaacaaaaa
+aaaadaeaaaa
+aaaaaaaafaa
+aaagahaaaaa
+aaaaaaaabaa
+aaaaaaEaaaa

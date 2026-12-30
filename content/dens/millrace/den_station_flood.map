@@ -1,0 +1,105 @@
+// The den under the station. The passage between the two platforms has stood under water since the
+// pumps failed. A ledge along its walls is dry. The pump in the east runs it off, for all to hear.
+@location location.millrace.den_station_flood
+@name dens.millrace.station
+@size 46 28
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.floor_grate
+c prop asset=sprite.world.den_cocoon physics=low angle=70
+d prop asset=sprite.world.workbench physics=low
+e container kind=crate loot=loot.common.pharmacy
+f tile asset=tile.world.concrete
+g spawn enemy=enemy.husk state=dormant
+h den_heart spot=workshop
+i den_lamp circuit=works radius_m=6
+j den_way way=north
+k prop asset=sprite.world.locker_row physics=low
+l prop asset=sprite.world.shelf physics=low
+m den_growth
+n den_plug size=1x3 only=signals
+o den_lamp circuit=passage radius_m=6
+p prop asset=sprite.world.den_threads_thin
+q tile asset=tile.world.tunnel
+r den_water size=36x10
+s prop asset=sprite.world.rubble
+t den_heart spot=island
+u den_way way=drain under=water
+v prop asset=sprite.traces.drag
+w prop asset=sprite.world.drain
+x den_plug size=1x3 only=island,workshop
+y prop asset=sprite.traces.belongings
+z breaker circuit=passage
+A prop asset=sprite.world.filing_cabinets physics=low
+B prop asset=sprite.world.desk physics=low
+C spawn enemy=enemy.husk state=dormant only=signals
+D breaker circuit=works
+F spawn enemy=enemy.husk state=dormant only=island,workshop
+G link to=street kind=stairs
+H den_heart spot=signals
+I den_pump
+J prop asset=sprite.world.den_cocoon physics=low angle=10
+K prop asset=sprite.world.barrel physics=low
+L link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aabbbbbcbbdbbbaaebbbbbbbbaabbbbbebaaffffffffea
+aabbbbbbbbbbgbaabgbbbbbgbaabgbbbbbaaffgffffffa
+aabbhbibbbbbbbaabbbbbbbbbaabbbbbbbaaffffffjffa
+aabbbbbbbbbbbbaabbbbfbkbbaablbbbgbaafffffffffa
+aambbbbbfbbbbeaaaaaa+aaaaaabbbfbbbaafffffffffa
+aaaaaaaa+aaaaaaaaaffffaaaaaaaa+aaaaaaaaafaaaaa
+aaaaaaaafaffffnfffffffffffaaaafaaaaafffafaaaaa
+aaaaaffffffffoffffffffffffffffffffffpffffaaaaa
+aaaafffffffffffqqqqqqqqffffffffffffffffffaaaaa
+aaaaffffqqqqqqqqqqqqqqqfqqqqffofqqqqqqqfffaaaa
+aaaaffrqqqqqqqqqqqqqqqqfqqqqqqqqqqqqqqqqfffaaa
+aaaaffqqqqqqgqqqqqqqqqfffqqqqqqqqqqqqqqqqfffaa
+aaafffqqqqqqqqqqqqqqsfffffmqqqqqqqqqqqqqqfffaa
+aaafffqqqqqqqqqqqgqqffftfffqqqqqqgqqqqqqqffaaa
+aaafffqqqqqquqqqqqqqqqfffqqqqqqqqqqqqqqqqvfaaa
+aaaafwfqqqqqqqqqqqqqqqqoqqqqgqqqqqqqqqqqqffaaa
+aaaafffqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqfffaaa
+aaaaaffffxfffffaaqqqqqqqqqqqqqqqqqqqqffffffaaa
+aaaaafffffffffffaaqqqqqqqqqqaaaaaaffffffffaaaa
+aaaaaffffffffffaaaaaaaaaaaaaaaaaaffffffaafaaaa
+aaffyfffffaaaffaaaaaaaaaaaaaaaaaffffabbbbfbbba
+aaffffffzfaaaffabbbbAbBCbbbCbbbfffaaabDbbbbgba
+aaffffffffaaaffabbbbbbbbbbbbbFfffaaaabbbbbbbba
+aafGffffffaaaafffbbbbbbibbbbbbffaaaaabbbibbbba
+aaffffffffaaaaaabbFbbbbbHbbbbbbaaaaaabbbbbbIba
+aafffflffeaaaaaambbbbbbbbbbJbbeaaaaaabbKbbbbba
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,LE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

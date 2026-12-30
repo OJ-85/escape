@@ -15,7 +15,8 @@ var quests: QuestLog = null
 func before_each() -> void:
 	Content.tuning(&"npc").override("unseen_m", 0.0)
 	sandbox = Bot.load_sandbox("buffer/region")
-	sandbox.run_seed = 1
+	# A run in which the burn pit and the lost convoy both stand.
+	sandbox.run_seed = 20
 	add_child_autofree(sandbox)
 	bot = Bot.new(get_tree())
 	await wait_physics_frames(3)

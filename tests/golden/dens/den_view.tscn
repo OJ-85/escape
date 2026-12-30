@@ -5,3 +5,4 @@
 
 [node name="DenView" groups=["senses_presented"] instance=ExtResource("1")]
 script = ExtResource("2")
+spot = "boiler"

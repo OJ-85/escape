@@ -99,7 +99,7 @@ walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 18, 19, 16, 12, 3, 
 prop_cells = Array[Vector2i]([Vector2i(1, 12)])
 prop_assets = PackedStringArray("sprite.world.lamp_post")
 prop_angles = PackedFloat32Array(180)
-markers = Array[Dictionary]([{"type": &"container", "cell": Vector2i(34, 20), "props": {"kind": "crate", "loot": "loot.common.garage"}}, {"type": &"vault", "cell": Vector2i(33, 28), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(34, 20), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(34, 20), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(33, 28), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+markers = Array[Dictionary]([{"type": &"den_way", "cell": Vector2i(34, 17), "props": {"way": "dock"}}, {"type": &"container", "cell": Vector2i(34, 20), "props": {"kind": "crate", "loot": "loot.common.garage"}}, {"type": &"vault", "cell": Vector2i(33, 28), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(34, 20), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(34, 20), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(33, 28), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
 
 [sub_resource type="Resource" id="street_0_2"]
 script = ExtResource("2")

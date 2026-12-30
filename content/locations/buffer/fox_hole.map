@@ -1,0 +1,27 @@
+// The fox knew. Tracks between the mines, clean as stitching. There is a den at the end.
+@location location.buffer.fox_hole
+@name buffer.place.fox_hole
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.mine_sign physics=low
+c prop asset=sprite.buffer.stump physics=low
+d mine chance=0.9
+e tile asset=tile.world.grass physics=low
+f prop asset=sprite.world.log physics=low
+g prop asset=sprite.world.leaves_small
+h container kind=crate loot=loot.common.night_cache
+
+@level street
+aaaaaEaaaaaa
+abaaaaaaaaaa
+aacaaaaaaaaa
+aaaaaaaadaaa
+aaadaaaaaaaa
+aaaaaefeaaaa
+aaaaagaaadaa
+aaadaahaaaaa
+aaaaaaaaaaba
+aaaaaaaEaaaa

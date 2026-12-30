@@ -1,0 +1,31 @@
+// Three hundred and one casings. They stood in a ring. It was a good ring.
+@location location.buffer.last_stand
+@name buffer.place.last_stand
+@size 13 11
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.sandbags physics=low
+d prop asset=sprite.buffer.crater
+e prop asset=sprite.world.body_bag angle=20
+f container kind=crate loot=loot.buffer.scene_stand
+g prop asset=sprite.world.sandbags physics=low angle=90
+h prop asset=sprite.world.body_bag angle=200
+i prop asset=sprite.world.body_bag angle=110
+j prop asset=sprite.world.rubble
+k spawn enemy=enemy.husk state=dormant
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aaaaabcbaaada
+aaaaaaaaaaaaa
+aabaaeafaabaa
+aagaaaaaaagaa
+aabaahaiaabaa
+aaaaaaaaaaaaa
+aaaaabcbaaaaa
+ajaaaaaaaaaka
+aaaaaaaEaaaaa

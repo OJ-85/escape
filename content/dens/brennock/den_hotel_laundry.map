@@ -1,0 +1,119 @@
+// The laundry under the Hotel Calder. Sheets still hang on the lines, so nobody sees further than the
+// next row. The rooms lie in a circle: laundry, boilers, dryers, wine cellar.
+@location location.brennock.den_hotel_laundry
+@name dens.brennock.hotel
+@size 42 30
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.floor_lino
+c breaker circuit=service
+d link to=street kind=stairs
+e tile asset=tile.world.floor_grate
+f spawn enemy=enemy.husk state=dormant only=boilers
+g den_lamp circuit=service radius_m=6
+h prop asset=sprite.world.washing_machine physics=low
+i container kind=crate loot=loot.common.kitchen
+j spawn enemy=enemy.husk state=dormant
+k den_growth
+l tile asset=tile.world.floor_grate physics=low
+m prop asset=sprite.dens.boiler physics=low
+n container kind=locker loot=loot.common.bedroom
+o prop asset=sprite.dens.sheet physics=veil
+p den_heart spot=boilers
+q tile asset=tile.world.floor_lino physics=low
+r prop asset=sprite.dens.linen physics=low
+s spawn enemy=enemy.sprinter state=dormant
+t prop asset=sprite.world.den_threads_thin
+u den_lamp circuit=laundry radius_m=6
+v den_way way=chute
+w prop asset=sprite.world.puddle
+x prop asset=sprite.traces.body_curled
+y tile asset=tile.world.concrete
+z den_plug size=3x1 only=cellar,dryers
+A breaker circuit=laundry
+B container kind=crate loot=loot.brennock.den
+C prop asset=sprite.traces.drag
+D spawn enemy=enemy.husk state=dormant only=boilers,dryers
+F spawn enemy=enemy.husk state=dormant only=cellar
+G prop asset=sprite.world.barrel physics=low
+H spawn enemy=enemy.sprinter state=dormant only=dryers
+I den_heart spot=dryers
+J tile asset=tile.world.concrete physics=low
+K prop asset=sprite.world.shelf physics=low
+L prop asset=sprite.world.table physics=low
+M prop asset=sprite.world.den_threads
+N spawn enemy=enemy.husk state=dormant only=dryers
+O spawn enemy=enemy.lurker state=dormant
+P spawn enemy=enemy.husk state=dormant only=boilers,cellar
+Q den_way way=ramp
+R prop asset=sprite.traces.belongings
+S den_heart spot=cellar
+T prop asset=sprite.world.locker_row physics=low
+U prop asset=sprite.world.den_cocoon physics=low angle=20
+V link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abbbbbcbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+abdbbbbbaaaaaaaaaaaaaaaaaaaaaaaaaefeaaaaaa
+abbbbbbbaaaaaaaaaaaaaaaaaaaaaaaeeeeeeeaaaa
+abbbbgbbaabhbhbhbbbhbhbhbhbbaaeeeeeeeeiaaa
+abbbbbbbaabbbbbbbbbbbbbbbbjbaaeklmleeeeaaa
+anbbbbbbaabobooooooobooooobbaeeeeeeeepeeaa
+aaaabbbaaabbbbbbbbbbbbbbbbbbaeeeeeeeeeeeaa
+aaaabbbaaabbbbbbbqrqbbbsbbbbaeeteeueeeeeaa
+aaaabbbaaabbbbbbbbbbbbbbbbbb+eeeeeeeeeeeaa
+aaaabbbb+bbbbbbubbvbbbbuwbbbaeeeeeeeeeeeaa
+aaaabxbaaabbbbbbbbbbbbbbbbbbaaeeeeelmleaaa
+aaaabbbaaabooooooboooooobobbaaefeeyeeeeaaa
+aaaabbbaaabbbbbbbbbbbbbbbbbbaaaeeyyyeeaaaa
+aaaabbbaaabbjbbwbbbbbbbbbjbbaaaaayyyaaaaaa
+aaaabbbaaabbooooooooobbooobbaaaaazyyaaaaaa
+aaaabgbaaabbbbbbbbbbbbbbbbbbaaaaayyyaaaaaa
+aaaabbbaaaAbbbbbbbbbjbbbbbbnaaaaayyyaaaaaa
+aaaabbbaaaaaaa+aaaaaaaaaaaaaaaabhyyyhbhbBa
+aaaabbbaaaaaaayaaaaaaaaaaaaaaaabbbybbbbbba
+aaaaCbbaaaDyyyyyyyyFyyyyyyGGaaabbHbbbbIbba
+aaaabbbaaayyyyyyyyyyyyyyyyyyaaabbbbbbbbbba
+aaaabbbaaayJKyyJKyyyJKyyJKyyaaabbbbbbLbbba
+aaaabbbaaayyyyyyyygyyyyFyyyyy+bbbMbbbbbbba
+abbbbbbaaayyyyyyyyyyyyyyyyyyaaabbbbubbbNba
+abbbbbby+yyJKyyJKyyyJKyyJKyyaaabbbbbbbbbba
+aObbbbbaaayyyyyyyyyyyyyyyyyyaaabbbbbPbbQba
+abbbbbbaaayyyyyyyRyyyyyyySyyaaabbbbbbbbbba
+abTbbbkaaaGGyyyyyyyGyykyyyyiaaakbbhbbbbbUa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,VE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

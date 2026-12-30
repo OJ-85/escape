@@ -45,5 +45,92 @@
       {"prop": "sprite.buffer.mine_sign", "at": [2, -2]},
       {"person": "npc.encounters.sweeper", "at": [0, 0]}
     ]
+  },
+  {
+    "id": "encounter.off_duty",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "once": true,
+    "weight": 4,
+    "when": [{"if": "encounter_met", "encounter": "encounter.deserter", "days": 1}],
+    "hint_key": "encounters.off_duty.hint",
+    "speaker_key": "encounters.deserter.name",
+    "pieces": [
+      {"prop": "sprite.buffer.stump", "at": [0, -1]},
+      {"person": "npc.encounters.deserter", "at": [0, 0]},
+      {"enemy": "enemy.fca_trooper", "at": [7, 2], "calm": true, "walks": [[8, 2], [8, -3]]}
+    ]
+  },
+  {
+    "id": "encounter.last_flag",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "once": true,
+    "weight": 4,
+    "when": [{"if": "encounter_met", "encounter": "encounter.sweeper", "days": 1}],
+    "hint_key": "encounters.last_flag.hint",
+    "pieces": [
+      {"prop": "sprite.buffer.mine_sign", "at": [-2, -2]},
+      {"prop": "sprite.buffer.mine_sign", "at": [2, -2]},
+      {"prop": "sprite.world.leaves_small", "at": [1, 1]},
+      {
+        "dialogue": "dialogue.encounters.last_flag",
+        "at": [0, 0],
+        "use_key": "encounters.last_flag.use",
+        "hold": 1.5
+      }
+    ]
+  },
+  {
+    "id": "encounter.back_to_back",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "hint_key": "encounters.back_to_back.hint",
+    "smoke": {"colour": "#c27a42", "seen_key": "encounters.back_to_back.seen"},
+    "pieces": [
+      {"prop": "sprite.buffer.crater", "at": [0, -3]},
+      {"prop": "sprite.buffer.ammo_crate", "at": [0, 0]},
+      {"item": "item.rifle_rounds", "at": [1, 0], "count": 6},
+      {"item": "item.trauma_kit", "at": [-1, 0]},
+      {"enemy": "enemy.fca_trooper", "at": [0, 1], "calm": true},
+      {"enemy": "enemy.fca_trooper", "at": [1, -1], "calm": true},
+      {"enemy": "enemy.husk", "at": [0, 0], "count": 5, "arrives": true},
+      {"enemy": "enemy.sprinter", "at": [0, 0], "count": 2, "arrives": true}
+    ]
+  },
+  {
+    "id": "encounter.loudspeaker",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "hint_key": "encounters.loudspeaker.hint",
+    "speaker_key": "encounters.loudspeaker.name",
+    "pieces": [
+      {"prop": "sprite.buffer.antenna", "at": [0, 0]},
+      {"prop": "sprite.world.breaker_box", "at": [1, 0]},
+      {
+        "dialogue": "dialogue.encounters.loudspeaker",
+        "at": [0, 1],
+        "use_key": "encounters.loudspeaker.use",
+        "hold": 1.5
+      },
+      {"enemy": "enemy.husk", "at": [0, 0], "count": 3, "group": "heard", "arrives": true}
+    ]
+  },
+  {
+    "id": "encounter.wire_cutters",
+    "regions": ["buffer"],
+    "min_day": 24,
+    "hint_key": "encounters.wire_cutters.hint",
+    "pieces": [
+      {"prop": "sprite.buffer.razor_wire", "at": [0, -1]},
+      {"prop": "sprite.world.shopping_cart", "at": [3, 0], "angle": 40},
+      {"prop": "sprite.world.pallet_boxes", "at": [-3, 1]},
+      {"item": "item.electronics", "at": [3, 1], "count": 2},
+      {"item": "item.rifle_rounds", "at": [-3, 0], "count": 4},
+      {"enemy": "enemy.scavenger", "at": [-1, 0]},
+      {"enemy": "enemy.scavenger", "at": [1, 1]},
+      {"enemy": "enemy.scavenger_gunman", "at": [-3, 2]},
+      {"enemy": "enemy.fca_drone", "at": [0, 0], "arrives": true}
+    ]
   }
 ]

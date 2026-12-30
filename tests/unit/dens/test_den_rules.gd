@@ -76,6 +76,25 @@ func test_a_den_is_remembered() -> void:
 	assert_false(again.is_cleared)
 
 
+func test_a_rebuilt_den_does_not_ask_for_its_heart_twice() -> void:
+	var den: DenDef = Content.registry(&"dens").get_def(&"den.millrace.clinic") as DenDef
+	var state: DenState = DenState.new()
+	state.is_broken = true
+	state.is_drained = true
+	state.opened.append(&"hatch")
+	state.visit(den)
+	assert_false(state.is_cleared, "the same map as before: somebody is still awake")
+	assert_true(state.is_drained)
+	state.map = "den_clinic"
+	state.visit(den)
+	assert_true(state.is_cleared)
+	assert_false(state.is_drained)
+	assert_eq(state.map, den.map)
+	var again: DenState = DenState.new()
+	again.load_state(state.save_state())
+	assert_eq(again.opened, [&"hatch"] as Array[StringName])
+
+
 func test_every_den_has_a_map_and_a_way_out() -> void:
 	for def: DenDef in Content.registry(&"dens").all():
 		var location: MapLocation = def.load_map().instantiate() as MapLocation

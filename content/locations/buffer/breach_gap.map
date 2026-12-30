@@ -1,0 +1,29 @@
+// Where the wire came down. It was pushed from the inside, by a great many hands.
+@location location.buffer.breach_gap
+@name buffer.place.breach_gap
+@size 15 10
+@tags scene breach
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.body_bag angle=20
+c spawn enemy=enemy.husk state=dormant
+d prop asset=sprite.world.body_bag angle=100
+e tile asset=tile.world.grass physics=low
+f prop asset=sprite.buffer.razor_wire physics=low
+g prop asset=sprite.buffer.razor_wire physics=low angle=20
+h prop asset=sprite.world.floodlight physics=low
+i prop asset=sprite.world.body_bag angle=60
+j container kind=locker loot=loot.buffer.soldier
+
+@level street
+aaaaaaEaaaaaaaa
+aaaaaaaaaaaaaaa
+aaaaabaaaaacaaa
+aaaaaaaadaaaaaa
+aeefeaaaaaeefea
+aaaaaaaaaaaaaaa
+aaaaaeegeaaaaaa
+ahaacaaaaaiaaja
+aaaaaaaaaaaaaaa
+aaaaaaaaEaaaaaa

@@ -42,16 +42,21 @@ I spawn enemy=enemy.husk state=dormant
 J light colour=#cfe0ff radius_m=5 flicker=0.5
 K container kind=locker loot=loot.coldwater.quarry
 L prop asset=sprite.world.rubble physics=low
+5 spawn enemy=enemy.fca_trooper state=idle
+1 marker id=coldwater.quarry.round_1 patrol=round step=1
+2 marker id=coldwater.quarry.round_2 patrol=round step=2
+3 marker id=coldwater.quarry.round_3 patrol=round step=3
+4 marker id=coldwater.quarry.round_4 patrol=round step=4
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aabaaaacaaaaaaaaaaaaaaaaadaaeaaaaaaaaafaaa
 aaaaaaaaaaaaaaaaeaaaaaaaaaaaaaaaafaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaa1aaa5aaaaaaaaaaaaaaaaaaa2aaaaaaa
 aaaaaaaagaaaaaaaaaaahaaiaaajaaaaaaaaaaaaja
 aaiaaaaaaaaabaaajaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaakaa
-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa5aaaaaaaakaa
+aaaaaaaaaaaaaa4aaaaaaaaaaaaaaaaaa3aaaaaaaa
 aaaaaalaaaammmmmmmmmmmmmmmmmmmaaaaaaaaaiaa
 aaaaaaaaaaaannnnnnnnnnnnnnnnnafaaaaaaaaaaa
 aaaaaaaaaaaannnnnnnnnnnnnnnnnaaaaaoaaaaaaa

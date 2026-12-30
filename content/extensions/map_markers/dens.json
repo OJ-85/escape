@@ -24,6 +24,31 @@
       "id": "den_heart",
       "scene": "res://game/dens/den_heart.tscn",
       "order": 10
+    },
+    {
+      "id": "den_way",
+      "script": "res://game/dens/den_way.gd",
+      "order": 10
+    },
+    {
+      "id": "den_drop",
+      "script": "res://game/dens/den_drop.gd",
+      "order": 10
+    },
+    {
+      "id": "den_pump",
+      "script": "res://game/dens/den_pump.gd",
+      "order": 10
+    },
+    {
+      "id": "den_water",
+      "script": "res://game/dens/den_water.gd",
+      "order": 10
+    },
+    {
+      "id": "den_plug",
+      "script": "res://game/dens/den_plug.gd",
+      "order": 10
     }
   ]
 }

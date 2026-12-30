@@ -67,5 +67,86 @@
       {"prop": "sprite.stacks.container_blue", "at": [0, -2], "size": [7, 2.6]},
       {"person": "npc.encounters.stowaway", "at": [0, 1]}
     ]
+  },
+  {
+    "id": "encounter.partner",
+    "regions": ["stacks"],
+    "min_day": 10,
+    "once": true,
+    "weight": 4,
+    "when": [
+      {"if": "encounter_met", "encounter": "encounter.broken_wheel", "days": 1},
+      {"if": "flag", "flag": "encounters.bram_pushed"}
+    ],
+    "hint_key": "encounters.partner.hint",
+    "speaker_key": "encounters.hauler.name",
+    "pieces": [
+      {"prop": "sprite.stacks.net_pile", "at": [3, 0]},
+      {"prop": "sprite.world.pallet_boxes", "at": [0, -1]},
+      {"person": "npc.encounters.hauler", "at": [0, 0]},
+      {"enemy": "enemy.scavenger", "at": [-2, 2]},
+      {"enemy": "enemy.scavenger", "at": [2, 2]}
+    ]
+  },
+  {
+    "id": "encounter.laps",
+    "regions": ["stacks"],
+    "min_day": 10,
+    "once": true,
+    "weight": 4,
+    "when": [{"if": "encounter_met", "encounter": "encounter.stowaway", "days": 2}],
+    "hint_key": "encounters.laps.hint",
+    "speaker_key": "encounters.stowaway.name",
+    "pieces": [
+      {"prop": "sprite.world.pallet", "at": [0, -1], "angle": 10},
+      {"person": "npc.encounters.stowaway", "at": [0, 0]},
+      {"prop": "sprite.world.barrel_blue", "at": [2, 0]}
+    ]
+  },
+  {
+    "id": "encounter.burning_goods",
+    "regions": ["stacks"],
+    "min_day": 11,
+    "hint_key": "encounters.burning_goods.hint",
+    "smoke": {"colour": "#2c2a2b", "seen_key": "encounters.burning_goods.seen"},
+    "pieces": [
+      {"prop": "sprite.world.pallet_boxes", "at": [0, 0], "light_m": 8, "light_colour": "#ff8a3d"},
+      {"prop": "sprite.world.pallet", "at": [1, 0], "angle": 30},
+      {"prop": "sprite.world.pallet", "at": [-1, 1], "angle": 70},
+      {"prop": "sprite.buffer.ammo_crate", "at": [-3, 0]},
+      {"item": "item.electronics", "at": [-3, 1], "count": 2},
+      {"item": "item.chemicals", "at": [2, 1], "count": 2},
+      {"item": "item.first_aid_kit", "at": [-2, 1]},
+      {"enemy": "enemy.fca_trooper", "at": [-2, -1], "calm": true},
+      {"enemy": "enemy.fca_trooper", "at": [3, 0], "calm": true, "walks": [[4, 1], [-4, 2]]}
+    ]
+  },
+  {
+    "id": "encounter.crane_gang",
+    "regions": ["stacks"],
+    "min_day": 10,
+    "hint_key": "encounters.crane_gang.hint",
+    "pieces": [
+      {"prop": "sprite.stacks.forklift", "at": [0, 0], "size": [3, 1.6]},
+      {"prop": "sprite.stacks.crane_load", "at": [3, -1], "angle": 20},
+      {"item": "item.scrap", "at": [3, 1], "count": 4},
+      {"item": "item.tape", "at": [-2, 0], "count": 2},
+      {"item": "item.shells", "at": [0, -2], "count": 2},
+      {"enemy": "enemy.scavenger", "at": [-2, 1]},
+      {"enemy": "enemy.scavenger", "at": [2, 2]},
+      {"enemy": "enemy.scavenger_gunman", "at": [0, -2]},
+      {"enemy": "enemy.husk", "at": [0, 0], "count": 4, "arrives": true}
+    ]
+  },
+  {
+    "id": "encounter.storm_drain",
+    "regions": ["stacks"],
+    "min_day": 10,
+    "pieces": [
+      {"prop": "sprite.world.drain", "at": [0, 0]},
+      {"prop": "sprite.world.barrel_blue", "at": [-2, 0]},
+      {"prop": "sprite.stacks.fish_crate", "at": [1, 1], "angle": 15},
+      {"person": "npc.encounters.angler", "at": [0, -1]}
+    ]
   }
 ]

@@ -1,0 +1,28 @@
+// Any faith, any hour. A cross made of tent poles, rows of crates, and a box for questions.
+@location location.buffer.chapel_tent
+@name buffer.place.chapel_tent
+@size 13 11
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b room size=7x4 daylight=0.35
+c tile asset=tile.world.concrete
+d prop asset=sprite.world.pallet_boxes physics=low
+e prop asset=sprite.world.chair
+f container kind=crate loot=loot.common.night_cache
+g prop asset=sprite.world.leaves_small
+h prop asset=sprite.world.rock_flat
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aa####=####aa
+aa#bccdccc#aa
+aa=cecccec=aa
+aa#cecccec#aa
+aa#ccccccf#aa
+aa####+####aa
+aaaaaaaaaaaaa
+aaagaaaaahaaa
+aaaaaaaEaaaaa

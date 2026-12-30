@@ -1,0 +1,29 @@
+// The quiet tent. Beds made, boots under them, a lamp that somebody still fills.
+@location location.buffer.night_tent
+@name buffer.place.night_tent
+@size 15 11
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.buffer.tent physics=low
+d prop asset=sprite.coldwater.campfire
+e light colour=#ffb366 radius_m=5 flicker=0.5
+f container kind=crate loot=loot.buffer.scene_tent
+g prop asset=sprite.world.hospital_bed physics=low
+h container kind=crate loot=loot.common.bedroom
+i prop asset=sprite.world.log physics=low
+
+@level street
+aaaaaaEaaaaaaaa
+aaaaaaaaaaaaaaa
+abbbbbbbbbbbbbb
+abbbbbbbbbbbbbb
+abbbcbbbbbbcbbb
+abbbbbbbbbbbbbb
+abbbbbbbbbbbbbb
+aaaaaaadeaaaaaa
+aafagaaaaaagaha
+aaaaaabibaaaaaa
+aaaaaaaaEaaaaaa

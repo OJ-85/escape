@@ -1,0 +1,28 @@
+// The listening ear. A dish turned to the ground. The headphones are taped down.
+@location location.buffer.listening_ear
+@name buffer.place.listening_ear
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.stump physics=low
+c tile asset=tile.world.grass physics=low
+d prop asset=sprite.world.generator physics=low
+e prop asset=sprite.buffer.antenna physics=low
+f prop asset=sprite.stacks.cable_drum physics=low
+g container kind=shelf loot=loot.common.electronics
+h prop asset=sprite.buffer.desk_radio physics=low
+i prop asset=sprite.world.papers angle=30
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaba
+aaaaaaaaaaaa
+aaaacccaadaa
+aaaacecaaaaa
+aaaacccaaaaa
+aaaaaaaaafaa
+aagachcaaaaa
+aaaaaaaiaaaa
+aaaaaaaEaaaa

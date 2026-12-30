@@ -2,7 +2,20 @@
   "id": "den.brennock.hotel",
   "name_key": "dens.brennock.hotel",
   "shell": "location.brennock.hotel",
-  "map": "den_hotel",
+  "map": "den_hotel_laundry",
   "enter_key": "dens.brennock.hotel.enter",
-  "air_points_per_second": 0.15
+  "air_points_per_second": 0.15,
+  "ways": {
+    "chute": {
+      "kind": "drop",
+      "soft": true,
+      "enter_key": "dens.brennock.hotel.chute",
+      "look": "sprite.world.link_hatch"
+    },
+    "ramp": {
+      "kind": "barred",
+      "enter_key": "dens.brennock.hotel.ramp",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

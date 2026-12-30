@@ -1,0 +1,118 @@
+// Under the creamery. The Cantor stands in a round hall in the middle, and everything else lies round
+// it like a star. Whoever wants to pass unheard goes round the outside, from room to room.
+@location location.coldwater.den_creamery_star
+@name dens.coldwater.creamery
+@size 40 34
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b spawn enemy=enemy.husk state=dormant only=east,south
+c tile asset=tile.world.floor_clinic
+d den_growth
+e den_heart spot=north
+f spawn enemy=enemy.husk state=dormant
+g prop asset=sprite.world.pallet_boxes physics=low
+h prop asset=sprite.traces.body_curled
+i tile asset=tile.world.concrete
+j den_lamp circuit=ripening radius_m=6
+k prop asset=sprite.world.den_threads_thin
+l container kind=crate loot=loot.coldwater.den
+m spawn enemy=enemy.husk state=dormant only=north
+n den_lamp circuit=freezer radius_m=6
+o den_plug size=1x1 only=south
+p den_plug size=1x1 only=north
+q tile asset=tile.world.floor_grate
+r prop asset=sprite.world.puddle
+s spawn enemy=enemy.husk state=dormant only=north,south
+t breaker circuit=ripening
+u prop asset=sprite.world.sink physics=low
+v prop asset=sprite.coldwater.vat physics=low
+w prop asset=sprite.world.shelf physics=low angle=90
+x link to=street kind=stairs
+y spawn enemy=enemy.cantor state=dormant
+z den_heart spot=east
+A prop asset=sprite.traces.drag
+B prop asset=sprite.world.den_threads
+C spawn enemy=enemy.husk state=dormant only=east
+D den_plug size=1x1 only=east,north
+F breaker circuit=freezer
+G spawn enemy=enemy.husk state=dormant only=east,north
+H den_way way=dock
+I prop asset=sprite.world.den_cocoon physics=low angle=20
+J prop asset=sprite.world.shelf physics=low
+K den_heart spot=south
+L spawn enemy=enemy.husk state=dormant only=south
+M link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaabccccccccccbcaaaaaaaaaaaaa
+aadcccccccaaaacccccceccccccaaaacccccccfa
+aaccgcccccaaaacccccccccccccaaaacccccccca
+aaccccchccii+iccccccjckcccciiiiccgccccla
+aaccccccccaaaaccgcccccccgccaaaacccccgcca
+aacccccgccaaaalcccccccccccmaaaacccncccca
+aaccccccccaaaaaaaaaaiaaaaaaaaaacccccccca
+aacccccccfaaaaaaaaaa+aaaaaaaaaacccccccca
+aaaaaiaaaaaaaaaaaaaaiaaaaaaaaaaaaaaiaaaa
+aaaaaoaaaaaaaaaaaaaaiaaaaaaaaaaaaaapaaaa
+aaaaaiaaaaaaaaaaaaaqqqaaaaaaaaaaaaaiaaaa
+aaaaaiaaaaaaaaaaqqqqqqrqqaaaaaaaccccccsa
+actcccuccaaaaaaqqqqqqqqqqqaaaaaaccccccca
+accccccccaaaaaqqvqqqqqqqvqqaaaaacccccwca
+accccccccaaaaaqqqqqqqqqqqqqaaaaaccccccca
+accccjcccaaaaqqqqqqqqqqqfqqqaaaaccccccca
+acxcccccci+iiqqfqjqqyqqnqqqqii+icccnzcca
+accccAcccaaaaqrqqqqqqqqqqqqqaaaackccccca
+accccccucaaaaaqqqqBqqqqqqqqaaaaaccccccca
+alcccccccaaaaaqqvqqqqqqqvqqaaaaacsccccca
+aaaaaiaaaaaaaaaqqqqqfqqqqqaaaaaadccccCca
+aaaaaDaaaaaaaaaaqqqqqqqqqaaaaaaaaaaiaaaa
+aaaaaiaaaaaaaaaaaaaqqqaaaaaaaaaaaaaoaaaa
+aaaaaiaaaaaaaaaaaaaaiaaaaaaaaaaaaaaiaaaa
+aaccccccccaaaaaaaaaaiaaaaaaaaaaaaaaiaaaa
+aaccccccccaaaaaaaaaa+aaaaaaaaaacFcccccca
+aaccgcccccaaaaaaaaaaiaaaaaaaaaacccccccca
+aaccccjcccaaacccccccccccccGcaaacccgccHca
+aacccccgcciiicccccccccccccccaaacccccccca
+aacIccccccaaaccJccccnccccccc+iicccccgcca
+aafcccccclaaacccccccKcccccccaaacccccccca
+aaaaaaaaaaaaacGcccccccccJccLaaadccccccfa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,ME,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,29 @@
+// The kitchen floor. Two shells, one table. The table won.
+@location location.buffer.shell_hole_house
+@name buffer.place.shell_hole_house
+@size 13 11
+@tags scene barrage
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.crater
+c room size=6x4 daylight=0.35
+d tile asset=tile.buffer.scorched
+e prop asset=sprite.world.rubble angle=50
+f prop asset=sprite.world.chair angle=90
+g prop asset=sprite.world.table physics=low
+h prop asset=sprite.world.rubble
+i container kind=crate loot=loot.common.kitchen
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aa#####=##aba
+aa#cddded#aaa
+aa#dfgddd=aaa
+aa=hddddd#aaa
+aa#dddddi#aaa
+aa###+####aaa
+aaaaaaaaaaaaa
+aaaaaaaaaabaa
+aaaaaaaEaaaaa
