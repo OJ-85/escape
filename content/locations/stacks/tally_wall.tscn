@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from tally_wall.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "wall")
+ground = PackedStringArray("0000000000000...", "0000000000000...", "0001111111000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "...2222222......", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(3, 2, 7, 1)
+low = PackedInt32Array(10, 3, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 108, 0, 140, 0, 148, 0, 204, 0, 288, 52, 148, 52, 204, 84, 52, 84, 108, 108, 148, 108, 204, 276, 148, 276, 204, 308, 108, 308, 140, 332, 52, 332, 84, 332, 148, 332, 204, 364, 84, 364, 140, 416, 0, 416, 52, 416, 84, 416, 140, 416, 148, 416, 204, 416, 288)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 23, 24, 17, 9, 1), PackedInt32Array(1, 9, 10, 2), PackedInt32Array(17, 24, 25, 21, 18), PackedInt32Array(21, 25, 26, 22), PackedInt32Array(2, 10, 15, 16, 3), PackedInt32Array(3, 16, 22, 26, 27, 19, 13, 11, 7, 4), PackedInt32Array(4, 7, 8, 5), PackedInt32Array(11, 13, 14, 12), PackedInt32Array(19, 27, 28, 20), PackedInt32Array(5, 8, 12, 14, 20, 28, 29, 6)])
+prop_cells = Array[Vector2i]([Vector2i(5, 0), Vector2i(6, 1), Vector2i(6, 3), Vector2i(10, 3), Vector2i(4, 4), Vector2i(6, 4), Vector2i(12, 4)])
+prop_assets = PackedStringArray("sprite.world.trash_bag", "sprite.world.trash_bag", "sprite.world.papers", "sprite.world.barrel", "sprite.world.mattress", "sprite.world.chair", "sprite.world.papers")
+prop_angles = PackedFloat32Array(200, 160, 160, 0, 90, 0, 160)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(11, 0), "props": {}}, {"type": &"container", "cell": Vector2i(2, 5), "props": {"kind": "crate", "loot": "loot.common.trash"}}, {"type": &"light", "cell": Vector2i(7, 5), "props": {"colour": "#ffb366", "flicker": 0.5, "radius_m": 3.0}}, {"type": &"container", "cell": Vector2i(9, 5), "props": {"kind": "crate", "loot": "loot.common.night_cache"}}, {"type": &"exit", "cell": Vector2i(6, 8), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 5), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 5), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="TallyWall" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.stacks.tally_wall"
+name_key = &"stacks.place.tally_wall"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(13, 9)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

@@ -1,0 +1,32 @@
+// The driver's view. The cab came down in one piece. The driver had a very good pair of glasses.
+@location location.stacks.crane_cab
+@name stacks.place.crane_cab
+@size 13 11
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.rubble angle=310
+C tile asset=tile.world.grass physics=low
+D prop asset=sprite.world.oil_stain angle=70
+F container kind=crate loot=loot.stacks.driver
+G prop asset=sprite.stacks.crane_cab physics=low angle=20
+H prop asset=sprite.world.rubble angle=160
+I spawn enemy=enemy.husk state=dormant
+J prop asset=sprite.world.window_smashed angle=30
+K prop asset=sprite.stacks.girder physics=low angle=10
+L prop asset=sprite.world.rubble angle=110
+M prop asset=sprite.world.oil_stain angle=200
+
+@level street
+AAAAAAEAAAAAA
+AAAAAAAAAAAAA
+AAAAAAAAAAAAA
+AABACCCCCAAAA
+AADACCCCCAFAA
+AAABCCGCCAAAA
+AAAACCCCCAAAE
+AAAACCCCCHIAA
+ACCCCCAAAJAAA
+ACCKCCAALAAAA
+MAAAAAAAEAAAA

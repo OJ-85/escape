@@ -1,0 +1,37 @@
+// The last picket. Signs, folding chairs and a banner. They were asking for masks.
+@location location.stacks.union_picket
+@name stacks.place.union_picket
+@size 14 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.papers angle=310
+C prop asset=sprite.world.barricade physics=low
+D prop asset=sprite.world.papers angle=250
+F prop asset=sprite.world.barrel physics=low
+G prop asset=sprite.world.papers angle=160
+H light colour=#ff8a4a radius_m=4 flicker=0.6
+I spawn enemy=enemy.husk state=idle
+J prop asset=sprite.world.chair angle=10
+K prop asset=sprite.world.chair angle=350
+L prop asset=sprite.world.chair angle=5
+M prop asset=sprite.world.chair angle=340
+N container kind=crate loot=loot.common.kitchen
+O prop asset=sprite.world.table physics=low
+P prop asset=sprite.world.trash_bag angle=160
+Q container kind=crate loot=loot.common.pharmacy
+R prop asset=sprite.world.papers angle=110
+S prop asset=sprite.world.trash_bag angle=310
+
+@level street
+AAAAAAEAAAAAAA
+AAAAAAAAAAAAAA
+AABCAAAAAACAAA
+ADAAAAAFAAAAAA
+AAGAAAAHAAAIAA
+AAAJAKAALAMAAA
+AGAAAAAAAAAAAA
+AANAAOAAAPAAQA
+AAAAAAAAAARSAA
+AAAAAAAEAAAAAA

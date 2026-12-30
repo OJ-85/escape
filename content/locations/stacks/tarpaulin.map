@@ -1,0 +1,33 @@
+// Under the awning. A stall with prices in cigarettes, then in batteries, then in bullets.
+@location location.stacks.tarpaulin
+@name stacks.place.tarpaulin
+@size 13 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B tile asset=tile.world.grass physics=low
+C prop asset=sprite.world.trash_bag angle=20
+D prop asset=sprite.world.shopping_cart physics=low angle=60
+F prop asset=sprite.stacks.market_awning physics=low
+G prop asset=sprite.world.pallet_boxes physics=low
+H prop asset=sprite.world.papers angle=250
+I prop asset=sprite.world.trash_bag angle=110
+J container kind=crate loot=loot.common.shop
+K prop asset=sprite.world.counter physics=low
+L container kind=crate loot=loot.common.police
+M prop asset=sprite.world.chair
+N prop asset=sprite.world.papers angle=200
+O prop asset=sprite.world.papers angle=110
+
+@level street
+AAAAAAAAAAAEA
+AAAAAAAAAAAAA
+AAAABBBBBAAAC
+AADABBFBBAGAA
+AHAIBBBBBAAAA
+AAAAAAAAAAAAA
+AAAJAAKAALAAA
+AAAAAAMAAAANA
+AAAAAAAAAAAAA
+AAAAAAEAOAAAA

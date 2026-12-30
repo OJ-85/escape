@@ -1,0 +1,33 @@
+// The washdown. Four tubs in a row. The suits at the end were hung up to dry.
+@location location.stacks.decon_line
+@name stacks.place.decon_line
+@size 16 10
+@tags scene spill
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.puddle angle=200
+C prop asset=sprite.world.puddle angle=310
+D prop asset=sprite.world.papers angle=160
+F prop asset=sprite.world.barrel physics=low
+G tile asset=tile.world.grass physics=low
+H prop asset=sprite.world.clothes_rack physics=low
+I prop asset=sprite.world.bathtub physics=low
+J container kind=locker loot=loot.stacks.decon
+K prop asset=sprite.world.traffic_cone
+L prop asset=sprite.world.barrel_blue physics=low
+M prop asset=sprite.world.body_bag angle=90
+N spawn enemy=enemy.husk state=dormant
+O prop asset=sprite.world.puddle angle=70
+
+@level street
+AABAACDEAAAAAAAA
+AAAAAAAAAAAAAAAA
+AADAAAAAAAFAAAAA
+AAGGAGGAGGAAHAAA
+AAGIAGIAGIAAAAAA
+ACAAAAAAABAAAJAA
+AKAAAAAAAAALAAAA
+AAAAMANAABAAAAKA
+AAAAAAAAAAAAAAAA
+AAAAAAAAEOAAAAAA

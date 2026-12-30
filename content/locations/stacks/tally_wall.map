@@ -1,0 +1,28 @@
+// The count of ships. A mark for each ship that did not stop. The last marks are very small.
+@location location.stacks.tally_wall
+@name stacks.place.tally_wall
+@size 13 9
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.trash_bag angle=200
+C prop asset=sprite.world.trash_bag angle=160
+D prop asset=sprite.world.papers angle=160
+F prop asset=sprite.world.barrel physics=low
+G prop asset=sprite.world.mattress angle=90
+H prop asset=sprite.world.chair
+I container kind=crate loot=loot.common.trash
+J light colour=#ffb366 radius_m=3 flicker=0.5
+K container kind=crate loot=loot.common.night_cache
+
+@level street
+AAAAABAAAAAEA
+AAAAAACAAAAAA
+AAA#######AAA
+AAAAAADAAAFAA
+AAAAGAHAAAAAD
+AAIAAAAJAKAAA
+AAAAAAAAAAAAA
+AAAAAAAAAAAAA
+AAAAAAEAAAAAA

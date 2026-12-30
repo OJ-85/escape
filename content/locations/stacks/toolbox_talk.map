@@ -1,0 +1,32 @@
+// Safety first. A sign counts the days without an accident. It stopped at four.
+@location location.stacks.toolbox_talk
+@name stacks.place.toolbox_talk
+@size 14 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.oil_stain angle=250
+C prop asset=sprite.world.papers angle=310
+D prop asset=sprite.world.chalkboard physics=low
+F prop asset=sprite.world.traffic_cone
+G prop asset=sprite.world.oil_stain angle=160
+H tile asset=tile.world.grass physics=low
+I prop asset=sprite.world.body_bag angle=100
+J prop asset=sprite.stacks.forklift physics=low angle=12
+K prop asset=sprite.stacks.girder physics=low
+L container kind=crate loot=loot.common.hardware
+M spawn enemy=enemy.husk state=dormant
+N container kind=crate loot=loot.common.workshop
+
+@level street
+AAAEAABAAACAAA
+AAAAAAAAAADAAA
+AFAAAAAFAAGAAA
+AAHHHHHAIAAAFA
+AAHHJHHAAAAAAA
+AAHHHHHAHHHHHA
+AAAAAAAAHHKHHA
+AACLAMAAHHHHHA
+AAAAAAFAAAAANA
+AAAAAAAEAAAAAA

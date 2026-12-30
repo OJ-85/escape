@@ -1,0 +1,31 @@
+// The yardmaster's keys. A key board with every hook labelled, in a hut nobody thought to rob.
+@location location.stacks.yardmaster
+@name stacks.place.yardmaster
+@size 12 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.papers angle=160
+C room size=6x3 daylight=0.25
+D prop asset=sprite.world.filing_cabinets physics=low
+F tile asset=tile.world.floor_lino
+G prop asset=sprite.world.desk physics=low
+H prop asset=sprite.world.office_chair angle=180
+I container kind=locker loot=loot.stacks.yardmaster
+J container kind=shelf loot=loot.common.office
+K door lock=simple
+L prop asset=sprite.world.rubble angle=310
+M prop asset=sprite.world.papers angle=110
+
+@level street
+AAAAAAAAABAA
+AAAABAAAAAAA
+AA########AA
+AA#CDFFGF#AA
+AA#FFFFHF=AA
+AA#IFFFFJ#AA
+AA###K####AA
+EAAAAAAAAAAA
+AAAALMAAAAAA
+AAAAAEAAAAAA

@@ -1,0 +1,33 @@
+// The diver's bench. A hood, two weights and a tally of things brought up.
+@location location.stacks.divers_bench
+@name stacks.place.divers_bench
+@size 12 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.leaves_small angle=310
+C prop asset=sprite.world.sink physics=low
+D prop asset=sprite.world.rubble angle=310
+F prop asset=sprite.world.bench physics=low
+G container kind=locker loot=loot.stacks.diver
+H prop asset=sprite.world.barrel_blue physics=low
+I prop asset=sprite.world.puddle
+J container kind=crate loot=loot.common.hunting
+K prop asset=sprite.world.table physics=low
+L prop asset=sprite.stacks.net_pile physics=low
+M prop asset=sprite.world.puddle angle=90
+N prop asset=sprite.world.leaves_small angle=250
+O prop asset=sprite.world.rubble angle=200
+
+@level street
+AAABAAAAEAAA
+AAAAAAAAAAAA
+AACAAADAAAAA
+AAAAFAGAAHAA
+AAAAAAAAAAAA
+AAAAAAIAAAAA
+AAJAKAAAALAA
+AAAAAAAMAAAA
+AAAAAAANAAAO
+AAAAAAEAAAAA

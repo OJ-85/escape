@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+; Compiled from spill_wagon.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000010000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "0000000000000000", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(3, 3, 11, 4, 4, 8, 1, 1, 5, 9, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 236, 0, 244, 0, 276, 0, 332, 0, 384, 52, 276, 52, 332, 84, 84, 84, 236, 108, 276, 108, 300, 108, 332, 116, 244, 116, 276, 116, 300, 148, 300, 148, 332, 172, 244, 172, 276, 204, 276, 204, 300, 204, 332, 372, 244, 372, 276, 372, 300, 428, 244, 428, 300, 460, 84, 460, 236, 512, 0, 512, 84, 512, 236, 512, 244, 512, 300, 512, 332, 512, 384)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 31, 32, 29, 9, 1), PackedInt32Array(1, 9, 10, 2), PackedInt32Array(29, 32, 33, 30), PackedInt32Array(2, 10, 30, 33, 34, 27, 24, 19, 14, 3), PackedInt32Array(3, 14, 15, 11, 7, 4), PackedInt32Array(19, 24, 25, 21, 20), PackedInt32Array(27, 34, 35, 28), PackedInt32Array(4, 7, 8, 5), PackedInt32Array(11, 15, 16, 12), PackedInt32Array(21, 25, 26, 22), PackedInt32Array(12, 16, 17, 18, 13), PackedInt32Array(22, 26, 28, 35, 36, 23), PackedInt32Array(5, 8, 13, 18, 23, 36, 37, 6)])
+prop_cells = Array[Vector2i]([Vector2i(1, 1), Vector2i(14, 1), Vector2i(8, 5), Vector2i(6, 7), Vector2i(9, 7), Vector2i(12, 7), Vector2i(4, 8), Vector2i(5, 9), Vector2i(9, 9), Vector2i(3, 10), Vector2i(12, 10)])
+prop_assets = PackedStringArray("sprite.world.oil_stain", "sprite.world.oil_stain", "sprite.stacks.tank_wagon", "sprite.world.oil_stain", "sprite.stacks.leak", "sprite.world.oil_stain", "sprite.world.barrel_blue", "sprite.world.barrel_blue", "sprite.world.oil_stain", "sprite.world.oil_stain", "sprite.world.oil_stain")
+prop_angles = PackedFloat32Array(20, 310, 3, 20, 0, 160, 0, 0, 20, 110, 160)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(1, 0), "props": {}}, {"type": &"gas_leak", "cell": Vector2i(8, 8), "props": {"line": "spill", "radius_m": 4.0}}, {"type": &"container", "cell": Vector2i(12, 8), "props": {"kind": "crate", "loot": "loot.stacks.spill"}}, {"type": &"gas_valve", "cell": Vector2i(15, 8), "props": {"line": "spill", "open": "yes"}}, {"type": &"container", "cell": Vector2i(2, 9), "props": {"kind": "crate", "loot": "loot.common.garage"}}, {"type": &"spawn", "cell": Vector2i(6, 9), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"spawn", "cell": Vector2i(11, 9), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"exit", "cell": Vector2i(8, 11), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 9), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(4, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(5, 9), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(12, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(4, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(12, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 9), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(5, 9), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[sub_resource type="Resource" id="street_1_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(1, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("0...............", "0...............", "0...............", "0...............", "0...............", "0...............", "0...............", "0...............", "0...............", "0...............", "0...............", "0...............", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 236, 0, 244, 0, 300, 0, 332, 0, 384, 32, 0, 32, 384)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 7, 8, 6, 5, 4, 3, 2, 1)])
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(16, 5), "props": {}}])
+
+[node name="SpillWagon" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.stacks.spill_wagon"
+name_key = &"stacks.place.spill_wagon"
+tags = PackedStringArray("scene", "spill")
+size_cells = Vector2i(17, 12)
+parts = Array[ExtResource("2")]([SubResource("street_0_0"), SubResource("street_1_0")])

@@ -112,12 +112,15 @@ func _mix_paint() -> void:
 func _fray(place: RegionPlace, grown: PackedByteArray) -> void:
 	var area: Rect2i = place.area()
 	var last: Vector2i = area.end - Vector2i.ONE
+	# Soil on the water would look like a way across, and water on the land like none.
+	var water: int = paint_names.find(_water_name())
 	var rim: Dictionary[int, int] = {}
 	for y: int in range(area.position.y, area.end.y):
 		var is_end: bool = y == area.position.y or y == last.y
 		for x: int in range(area.position.x, area.end.x, 1 if is_end else area.size.x - 1):
 			var ground: int = paint[y * size.x + x]
-			rim[ground] = rim.get(ground, 0) + 1
+			if ground != water:
+				rim[ground] = rim.get(ground, 0) + 1
 	var most: int = NO_TILE
 	for ground: int in rim:
 		if most == NO_TILE or rim[ground] > rim[most]:
@@ -128,8 +131,15 @@ func _fray(place: RegionPlace, grown: PackedByteArray) -> void:
 		for x: int in range(area.position.x, area.end.x):
 			var inside: Vector2i = (Vector2i(x, y) - area.position).min(last - Vector2i(x, y))
 			var index: int = y * size.x + x
-			if paint[index] == most and mini(inside.x, inside.y) < _fray_depth(x, y):
+			if paint[index] != most or grown[index] == water:
+				continue
+			if mini(inside.x, inside.y) < _fray_depth(x, y):
 				paint[index] = grown[index]
+
+
+func _water_name() -> String:
+	var water: Dictionary = _def.drawn.get("water", {})
+	return water.get("tile", "")
 
 
 func _fray_depth(x: int, y: int) -> float:

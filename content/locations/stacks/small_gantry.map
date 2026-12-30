@@ -1,0 +1,36 @@
+// The small crane. A yard crane that still travels. The lever is on a post, well out of the way. For once.
+@location location.stacks.small_gantry
+@name stacks.place.small_gantry
+@size 17 12
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.pallet angle=200
+C prop asset=sprite.world.pallet_boxes physics=low
+D tile asset=tile.world.grass physics=low
+F spawn enemy=enemy.husk state=dormant
+G prop asset=sprite.stacks.crane_leg physics=low
+H crane line=gantry circuit=hoist way=8x0
+I container kind=crate loot=loot.common.hardware
+J prop asset=sprite.world.oil_stain angle=200
+K spawn enemy=enemy.husk state=idle
+L container kind=crate loot=loot.common.workshop
+M prop asset=sprite.world.oil_stain angle=20
+N prop asset=sprite.stacks.cable_drum physics=low
+O power_switch circuit=hoist on=yes
+P crane_control line=gantry
+
+@level street
+AAAAAAAAEAAAAAAAA
+AAAAAAAAAAAAAAAAB
+AAAAAAAAAACAAAAAA
+AAAAAAAAAAAAAAAAA
+AADDAAAAAFAAADDAA
+AADGHAAAIAAAADGAJ
+AAAAAAAFAAAAAAAAA
+EAAAAAAAKAAAAAAAJ
+AAALAAMAAAAAAAAAA
+AAAAANAAAAAAOAPAA
+AAAAAAAAAAAAAAAAA
+AAAAAAAAEAAAAAAAA

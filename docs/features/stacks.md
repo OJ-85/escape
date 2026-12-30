@@ -1,6 +1,8 @@
 # The Stacks
 
-The third region: port, rail yards, refinery and the Ostrander campus, 6 by 6 blocks. The player comes from Brennock through the freight tunnel in the west and leaves by the lock gate in the east. Try it with `make run ARGS="--sandbox=stacks/stacks"`.
+The third region: port, rail yards, refinery and the Ostrander campus around a harbor basin. The player comes from Brennock through the freight tunnel in the west and leaves by the lock gate in the east. It has three ground plans, `long_quay`, `two_bridges` and `old_harbour`, and every seed deals the region anew on one of them. Try it with `make run ARGS="--sandbox=stacks/stacks"`.
+
+![One dealing of the region](stacks/region.jpg)
 
 ## Places
 
@@ -9,9 +11,19 @@ The third region: port, rail yards, refinery and the Ostrander campus, 6 by 6 bl
 | Crossings | `rail_tunnel` (start, to Brennock), `spillway_gate` (to Coldwater) |
 | Always there | `ferry_dock` (people and trade, nothing hostile), `rail_yard`, `refinery` (den), `campus`, `container_port`, `substation`, `cold_store` (den), `grain_silos` (den) |
 | Hideouts | `pilot_house` near the dock, `signal_box` near the rail yard |
-| 10 to 12 of these 13 | `warehouse`, `truck_stop`, `weigh_station`, `customs_house`, `union_hall`, `scrapyard` (scavengers), `tank_farm`, `pump_station`, `machine_shop`, `boat_yard`, `fish_market`, `workers_row`, `canteen` |
+| 5 or 6 of these 13 | `warehouse`, `truck_stop`, `weigh_station`, `customs_house`, `union_hall`, `scrapyard` (scavengers), `tank_farm`, `pump_station`, `machine_shop`, `boat_yard`, `fish_market`, `workers_row`, `canteen` |
 
 The files are `content/locations/stacks/<place>.map`. The rules for where they stand are in `content/regions/stacks.json`, described in [worldgen.md](worldgen.md). To add a place, follow [millrace.md](millrace.md).
+
+## Scenes and what has happened
+
+- **Scenes:** 14 to 16 small ones from a pool of 31 stand between the places, such as a boxcar somebody lived in, a picket line that never went home or a row of bathtubs that were tested as boats. Nearly half hold something that exists nowhere else (`content/items/stacks_finds.json`, found through `content/loot/stacks/scenes.json`).
+- **Hazards in scenes:** `live_yard` (current), `small_gantry` (crane) and `gas_cellar` (gas) bring the dangers of the region between the places too, each with its switch or valve.
+- **Conditions:** in every run one quarter has had a chemical `spill`, a storm `surge` from the river or a `blaze`, with its own ground, wreckage and two scenes that stand only there.
+- **Shared between two runs:** about 64 % of the places, scenes included. `test_stacks_runs.gd` allows 65 %.
+- **Packs:** 14 stand on the roads, none of them on purpose on the shortest way, because one there killed a runner by day. Over 20 seeds a sprint to the lock gate costs 22 health by day with nobody dead, and 95 at night with 17 of 20 dead. How to tune them is in [worldgen.md](worldgen.md).
+
+No quest, job or person may count on a place that is not always there.
 
 ## What makes it different
 

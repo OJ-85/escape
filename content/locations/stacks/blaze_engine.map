@@ -1,0 +1,35 @@
+// Tender nine. A fire engine's crew of one. The hose is still stretched toward the tanks.
+@location location.stacks.blaze_engine
+@name stacks.place.blaze_engine
+@size 15 11
+@tags scene blaze
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.puddle angle=250
+C prop asset=sprite.world.rubble angle=310
+D prop asset=sprite.world.puddle angle=200
+F tile asset=tile.world.grass physics=low
+G prop asset=sprite.world.hydrant physics=low
+H prop asset=sprite.world.ambulance physics=low angle=5
+I prop asset=sprite.stacks.fuel_hose physics=low
+J prop asset=sprite.world.rubble angle=160
+K container kind=locker loot=loot.stacks.blaze
+L prop asset=sprite.world.rubble angle=200
+M spawn enemy=enemy.husk state=dormant
+N prop asset=sprite.world.body_bag angle=30
+O container kind=crate loot=loot.common.pharmacy
+P prop asset=sprite.world.rubble angle=70
+
+@level street
+AAAAAAABAAAAEAA
+AAACAAAAADAAAAA
+AAAFFFFFFFAAAAA
+AAAFFFFFFFAAAGA
+AAAFFFHFFFAAAAA
+AAAFFFFFFFAAAAA
+AAAAAAAAAAFIFAA
+AAJAKAAAAAAAALA
+ACMAAAAANAAAOAA
+AAPAAAAAAAAAAAA
+AAAAAAAEAAAAAAA

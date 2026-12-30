@@ -1,0 +1,33 @@
+// Parts only. A van on blocks, taken apart by somebody who numbered every piece.
+@location location.stacks.parts_van
+@name stacks.place.parts_van
+@size 14 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.oil_stain angle=200
+C prop asset=sprite.world.oil_stain angle=70
+D tile asset=tile.world.grass physics=low
+F prop asset=sprite.world.tyre
+G prop asset=sprite.world.tyre angle=20
+H prop asset=sprite.world.tyre angle=90
+I prop asset=sprite.world.van physics=low
+J prop asset=sprite.world.barrel physics=low
+K prop asset=sprite.world.papers angle=160
+L container kind=crate loot=loot.stacks.parts
+M prop asset=sprite.world.workbench physics=low
+N container kind=crate loot=loot.common.garage
+O prop asset=sprite.world.papers angle=20
+
+@level street
+AAAEAAAAAAAAAA
+AAAAABAAACAAAA
+AAAADDDDDDDAAA
+AAFADDDDDDDAGA
+AAHADDDIDDDAAA
+AAAADDDDDDDAJA
+AAAAKAAAAAAACA
+AAALAAAMAAANAA
+AAAAAAAAAAAAAA
+AAAAAAAEOAAAAA

@@ -1,0 +1,33 @@
+// High and dry. A workboat forty paces from the water. The anchor is still down.
+@location location.stacks.beached_boat
+@name stacks.place.beached_boat
+@size 15 11
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.puddle angle=250
+C prop asset=sprite.world.puddle angle=110
+D spawn enemy=enemy.husk state=dormant
+F tile asset=tile.world.grass physics=low
+G prop asset=sprite.stacks.boat physics=low angle=8
+H prop asset=sprite.world.puddle angle=200
+I prop asset=sprite.world.rubble angle=310
+J prop asset=sprite.world.barrel_blue physics=low
+K container kind=crate loot=loot.stacks.boat
+L prop asset=sprite.stacks.net_pile physics=low angle=30
+M prop asset=sprite.stacks.bollard physics=low
+N prop asset=sprite.world.rubble angle=70
+
+@level street
+AAAEAAAAAAAAAAA
+AAAAABAAAAAAACA
+AAAAAAAAAAAADAA
+AAFFFFFFFFFFFAA
+AAFFFFFFFFFFFAA
+AAFFFFFGFFFFFAA
+AAFFFFFFFFFFFAA
+AAAHAAAAAAAAAAA
+AIAJAAKAAAALAAA
+AMAAAAAAANAAAAA
+AAAAAAAEAAAAAAA

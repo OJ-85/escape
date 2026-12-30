@@ -1,0 +1,145 @@
+[
+  {
+    "id": "loot.stacks.sleeper",
+    "rolls": [
+      {"item": "item.canned_food", "min": 1, "max": 2},
+      {"item": "item.cloth", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.battery", "chance": 0.5},
+      {"item": "item.hunting_knife", "chance": 0.3, "condition": [0.4, 0.8]}
+    ]
+  },
+  {
+    "id": "loot.stacks.boat",
+    "rolls": [
+      {"item": "item.flares", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.tape", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.fuel", "chance": 0.6},
+      {"item": "item.grapple_line", "chance": 0.25, "tier": "rare"}
+    ]
+  },
+  {
+    "id": "loot.stacks.rigger",
+    "rolls": [
+      {"item": "item.rigger_harness"},
+      {"item": "item.tape", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.scrap", "chance": 0.7, "min": 2, "max": 4}
+    ]
+  },
+  {
+    "id": "loot.stacks.eel",
+    "rolls": [
+      {"item": "item.smoked_eel", "min": 1, "max": 2},
+      {"item": "item.water_bottle", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.stacks.customs",
+    "rolls": [
+      {"item": "item.bonded_whiskey", "min": 1, "max": 2},
+      {"item": "item.shells", "chance": 0.5, "min": 2, "max": 4},
+      {"item": "item.electronics", "chance": 0.6, "min": 1, "max": 3}
+    ]
+  },
+  {
+    "id": "loot.stacks.driver",
+    "rolls": [
+      {"item": "item.driver_glasses"},
+      {"item": "item.energy_drink", "chance": 0.6},
+      {"item": "item.battery", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.stacks.live",
+    "rolls": [
+      {"item": "item.linemans_gloves"},
+      {"item": "item.electronics", "min": 2, "max": 4},
+      {"item": "item.shock_coil", "chance": 0.25, "tier": "rare"}
+    ]
+  },
+  {
+    "id": "loot.stacks.hut",
+    "rolls": [
+      {"item": "item.gas_hood"},
+      {"item": "item.respirator_filter", "chance": 0.8, "min": 1, "max": 2},
+      {"item": "item.petrol_bomb", "chance": 0.5}
+    ]
+  },
+  {
+    "id": "loot.stacks.signal",
+    "rolls": [
+      {"item": "item.signal_lantern"},
+      {"item": "item.battery", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.flares", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.stacks.parts",
+    "rolls": [
+      {"item": "item.long_haul_coffee", "min": 1, "max": 2},
+      {"item": "item.scrap", "min": 3, "max": 6},
+      {"item": "item.blades", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.stacks.welder",
+    "rolls": [
+      {"item": "item.welder_mask"},
+      {"item": "item.scrap", "chance": 0.8, "min": 2, "max": 5},
+      {"item": "item.chemicals", "chance": 0.6, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.stacks.diver",
+    "rolls": [
+      {"item": "item.diver_hood"},
+      {"item": "item.tape", "chance": 0.6, "min": 1, "max": 2},
+      {"item": "item.bolts", "chance": 0.5, "min": 2, "max": 4}
+    ]
+  },
+  {
+    "id": "loot.stacks.yardmaster",
+    "rolls": [
+      {"item": "item.yardmaster_keys"},
+      {"item": "item.lockpick", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.torch", "chance": 0.4}
+    ]
+  },
+  {
+    "id": "loot.stacks.cooler",
+    "rolls": [
+      {"item": "item.campus_ampoule"},
+      {"item": "item.bandage", "chance": 0.7, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.stacks.spill",
+    "rolls": [
+      {"item": "item.chemicals", "min": 2, "max": 4},
+      {"item": "item.fuel", "chance": 0.8, "min": 1, "max": 2},
+      {"item": "item.respirator_filter", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.stacks.decon",
+    "rolls": [
+      {"item": "item.spill_suit"},
+      {"item": "item.respirator_filter", "chance": 0.8, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.stacks.surge",
+    "rolls": [
+      {"item": "item.float_coat"},
+      {"item": "item.flares", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.canned_food", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.stacks.blaze",
+    "rolls": [
+      {"item": "item.proximity_coat"},
+      {"item": "item.burn_wrap", "chance": 0.7},
+      {"item": "item.halligan_bar", "chance": 0.35, "tier": "rare", "condition": [0.4, 0.7]}
+    ]
+  }
+]

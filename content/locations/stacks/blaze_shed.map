@@ -1,0 +1,30 @@
+// What burned first. Four walls, no roof, and a row of cans that someone set out neatly.
+@location location.stacks.blaze_shed
+@name stacks.place.blaze_shed
+@size 14 10
+@tags scene blaze
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.rubble angle=200
+C tile asset=tile.buffer.scorched
+D prop asset=sprite.world.barrel physics=low
+F prop asset=sprite.world.rubble angle=160
+G spawn enemy=enemy.husk state=dormant
+H spawn enemy=enemy.husk state=idle
+I prop asset=sprite.world.rubble
+J prop asset=sprite.world.rubble angle=20
+K prop asset=sprite.world.rubble angle=60
+L container kind=crate loot=loot.common.workshop
+
+@level street
+AAAAAAAAAAAAEA
+AAAAAAAAAAAAAB
+AA##########AA
+AA#CDDDDCCCCAA
+AF#CCCCCCGC#AA
+EACCCHCCICC#AJ
+AA#CKCCCCCL#AA
+AA####CC####AA
+AAAAAABAAAAAAA
+AAAAAAEAAAJAAA

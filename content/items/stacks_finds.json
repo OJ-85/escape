@@ -1,0 +1,165 @@
+[
+  {
+    "id": "item.smoked_eel",
+    "name_key": "stacks.item.smoked_eel.name",
+    "desc_key": "stacks.item.smoked_eel.desc",
+    "icon": "icon.arsenal.jerky",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 18,
+    "use_effects": [{"effect": "heal", "amount": 40}, {"effect": "stamina", "amount": 30}],
+    "tags": ["healing"]
+  },
+  {
+    "id": "item.long_haul_coffee",
+    "name_key": "stacks.item.long_haul_coffee.name",
+    "desc_key": "stacks.item.long_haul_coffee.desc",
+    "icon": "icon.arsenal.caffeine_pills",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 20,
+    "use_effects": [{"effect": "stamina", "amount": 140}]
+  },
+  {
+    "id": "item.rigger_harness",
+    "name_key": "stacks.item.rigger_harness.name",
+    "desc_key": "stacks.item.rigger_harness.desc",
+    "icon": "icon.arsenal.kevlar_vest",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 55,
+    "equip_slot": "body",
+    "worn_effects": {"stamina_cost": 0.84, "damage_taken": 0.92}
+  },
+  {
+    "id": "item.bonded_whiskey",
+    "name_key": "stacks.item.bonded_whiskey.name",
+    "desc_key": "stacks.item.bonded_whiskey.desc",
+    "icon": "icon.arsenal.moonshine",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 24,
+    "use_effects": [{"effect": "heal", "amount": 20}, {"effect": "stamina", "amount": 110}]
+  },
+  {
+    "id": "item.driver_glasses",
+    "name_key": "stacks.item.driver_glasses.name",
+    "desc_key": "stacks.item.driver_glasses.desc",
+    "icon": "icon.arsenal.binoculars",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 55,
+    "equip_slot": "tool",
+    "worn_tuning": {"senses.sight.range_m": 1.25, "weapons.wear.per_use": 0.9}
+  },
+  {
+    "id": "item.linemans_gloves",
+    "name_key": "stacks.item.linemans_gloves.name",
+    "desc_key": "stacks.item.linemans_gloves.desc",
+    "icon": "icon.arsenal.multitool",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 52,
+    "equip_slot": "tool",
+    "worn_tuning": {"weapons.wear.per_use": 0.72, "loot.search.pace": 0.9}
+  },
+  {
+    "id": "item.gas_hood",
+    "name_key": "stacks.item.gas_hood.name",
+    "desc_key": "stacks.item.gas_hood.desc",
+    "icon": "icon.items.respirator",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 62,
+    "equip_slot": "head",
+    "worn_effects": {"viral_gain": 0.6, "damage_taken": 0.95}
+  },
+  {
+    "id": "item.signal_lantern",
+    "name_key": "stacks.item.signal_lantern.name",
+    "desc_key": "stacks.item.signal_lantern.desc",
+    "icon": "icon.arsenal.headlamp",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 50,
+    "equip_slot": "light",
+    "lamp": {"radius": 1.25, "cone": 2.4, "carrier_exposure": 1.0}
+  },
+  {
+    "id": "item.welder_mask",
+    "name_key": "stacks.item.welder_mask.name",
+    "desc_key": "stacks.item.welder_mask.desc",
+    "icon": "icon.arsenal.riot_helmet",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 55,
+    "equip_slot": "head",
+    "worn_effects": {"damage_taken": 0.82},
+    "worn_tuning": {"senses.sight.range_m": 0.9}
+  },
+  {
+    "id": "item.diver_hood",
+    "name_key": "stacks.item.diver_hood.name",
+    "desc_key": "stacks.item.diver_hood.desc",
+    "icon": "icon.arsenal.ghillie_cloak",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 48,
+    "equip_slot": "head",
+    "worn_effects": {"visibility": 0.88, "viral_gain": 0.75}
+  },
+  {
+    "id": "item.yardmaster_keys",
+    "name_key": "stacks.item.yardmaster_keys.name",
+    "desc_key": "stacks.item.yardmaster_keys.desc",
+    "icon": "icon.items.gate_key",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 58,
+    "equip_slot": "tool",
+    "worn_tuning": {"loot.lock.zone": 1.2, "loot.search.pace": 0.8}
+  },
+  {
+    "id": "item.campus_ampoule",
+    "name_key": "stacks.item.campus_ampoule.name",
+    "desc_key": "stacks.item.campus_ampoule.desc",
+    "icon": "icon.items.suppressant",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 70,
+    "use_effects": [{"effect": "viral_load", "amount": -50}]
+  },
+  {
+    "id": "item.spill_suit",
+    "name_key": "stacks.item.spill_suit.name",
+    "desc_key": "stacks.item.spill_suit.desc",
+    "icon": "icon.arsenal.handler_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 66,
+    "equip_slot": "body",
+    "worn_effects": {"viral_gain": 0.55, "stamina_cost": 1.06}
+  },
+  {
+    "id": "item.float_coat",
+    "name_key": "stacks.item.float_coat.name",
+    "desc_key": "stacks.item.float_coat.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 60,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.84, "visibility": 1.1}
+  },
+  {
+    "id": "item.proximity_coat",
+    "name_key": "stacks.item.proximity_coat.name",
+    "desc_key": "stacks.item.proximity_coat.desc",
+    "icon": "icon.arsenal.handler_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 80,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.76, "stamina_cost": 1.1}
+  }
+]

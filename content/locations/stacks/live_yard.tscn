@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from live_yard.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "tile.world.concrete")
+ground = PackedStringArray("000000000000000.", "000000000000000.", "000000010000000.", "000001111110000.", "000011111110000.", "000011111110000.", "000011111110000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(6, 1, 3, 2, 2, 2, 1, 1, 12, 2, 1, 1, 1, 8, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 20, 0, 52, 0, 108, 0, 148, 0, 204, 0, 244, 0, 300, 0, 352, 20, 244, 20, 300, 52, 52, 52, 108, 76, 244, 76, 300, 108, 52, 108, 108, 180, 20, 180, 52, 180, 108, 212, 148, 212, 204, 268, 148, 268, 204, 300, 20, 300, 52, 300, 108, 372, 52, 372, 108, 428, 52, 428, 108, 480, 0, 480, 20, 480, 52, 480, 108, 480, 148, 480, 204, 480, 244, 480, 300, 480, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 31, 32, 24, 17, 1), PackedInt32Array(1, 17, 18, 15, 11, 2), PackedInt32Array(24, 32, 33, 29, 27, 25), PackedInt32Array(2, 11, 12, 3), PackedInt32Array(15, 18, 19, 16), PackedInt32Array(25, 27, 28, 26), PackedInt32Array(29, 33, 34, 30), PackedInt32Array(3, 12, 16, 19, 26, 28, 30, 34, 35, 22, 20, 4), PackedInt32Array(4, 20, 21, 5), PackedInt32Array(22, 35, 36, 23), PackedInt32Array(5, 21, 23, 36, 37, 13, 9, 6), PackedInt32Array(6, 9, 10, 7), PackedInt32Array(13, 37, 38, 14), PackedInt32Array(7, 10, 14, 38, 39, 8)])
+prop_cells = Array[Vector2i]([Vector2i(2, 2), Vector2i(7, 2), Vector2i(12, 2), Vector2i(0, 4), Vector2i(12, 5), Vector2i(1, 8), Vector2i(5, 8), Vector2i(4, 10), Vector2i(12, 10)])
+prop_assets = PackedStringArray("sprite.world.fence_chain", "sprite.stacks.transformer", "sprite.world.fence_chain", "sprite.world.puddle", "sprite.world.puddle", "sprite.stacks.cable_drum", "sprite.world.body_bag", "sprite.world.puddle", "sprite.world.rubble")
+prop_angles = PackedFloat32Array(90, 0, 90, 160, 250, 0, 20, 70, 250)
+markers = Array[Dictionary]([{"type": &"power_lamp", "cell": Vector2i(10, 2), "props": {"circuit": "yard", "colour": "#cfe8ff", "radius_m": 6.0}}, {"type": &"live_floor", "cell": Vector2i(4, 3), "props": {"circuit": "yard", "size": "7x4"}}, {"type": &"exit", "cell": Vector2i(0, 5), "props": {}}, {"type": &"container", "cell": Vector2i(7, 5), "props": {"kind": "crate", "loot": "loot.stacks.live"}}, {"type": &"exit", "cell": Vector2i(14, 5), "props": {}}, {"type": &"spawn", "cell": Vector2i(3, 8), "props": {"enemy": "enemy.husk", "state": "idle"}}, {"type": &"power_switch", "cell": Vector2i(12, 8), "props": {"circuit": "yard", "on": "yes"}}, {"type": &"exit", "cell": Vector2i(7, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(1, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 2), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 5), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(12, 2), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(12, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(7, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(1, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="LiveYard" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.stacks.live_yard"
+name_key = &"stacks.place.live_yard"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(15, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

@@ -1,0 +1,34 @@
+// The wrong track. A wagon off the rails, and a lever thrown the wrong way.
+@location location.stacks.switchman
+@name stacks.place.switchman
+@size 17 11
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.rubble angle=200
+C prop asset=sprite.world.rubble angle=20
+D prop asset=sprite.world.pallet angle=160
+F prop asset=sprite.world.rubble angle=160
+G tile asset=tile.world.grass physics=low
+H prop asset=sprite.stacks.boxcar physics=low angle=7
+I prop asset=sprite.world.pallet angle=200
+J prop asset=sprite.world.skid angle=20
+K container kind=crate loot=loot.common.hardware
+L container kind=crate loot=loot.common.shop
+M spawn enemy=enemy.husk state=dormant
+N prop asset=sprite.stacks.rail_switch physics=low angle=20
+O spawn enemy=enemy.crawler state=dormant
+
+@level street
+AABAAAACEDAAAAAAA
+AAAAAAAAAAAFAAAAA
+AAAAAAAAAAAAACAAA
+AAGGGGGGGGGGGGGAA
+AAGGGGGGGGGGGGGAA
+AAGGGGGGHGGGGGGAE
+AAGGGGGGGGGGGGGAA
+IAAAAAAAAAAAAAAAA
+AJAAKAAAALAAMANAA
+AAAAABOAAAAAAAAAA
+AAAAAAAAEAAAAAAAA

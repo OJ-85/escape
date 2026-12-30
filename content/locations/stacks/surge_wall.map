@@ -1,0 +1,37 @@
+// The box dam. Containers pushed end to end against the river. One gave.
+@location location.stacks.surge_wall
+@name stacks.place.surge_wall
+@size 17 11
+@tags scene surge
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.puddle angle=70
+C prop asset=sprite.world.pallet angle=70
+D prop asset=sprite.world.puddle angle=20
+F tile asset=tile.world.grass physics=solid
+G prop asset=sprite.world.sandbags physics=low angle=60
+H prop asset=sprite.world.puddle angle=160
+I prop asset=sprite.stacks.container_blue physics=solid angle=3
+J prop asset=sprite.world.puddle angle=200
+K prop asset=sprite.stacks.container_red physics=solid angle=24
+L container kind=crate loot=loot.common.kitchen
+M prop asset=sprite.world.sandbags physics=low angle=100
+N prop asset=sprite.world.puddle angle=110
+O spawn enemy=enemy.husk state=dormant
+P container kind=crate loot=loot.common.hardware
+Q prop asset=sprite.world.pallet angle=250
+R spawn enemy=enemy.crawler state=dormant
+
+@level street
+AAAAAAAAEAAABAAAC
+AADAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAA
+AFFFFFFFAGAAHAAAA
+AFFFIFFFAAFFFFFFJ
+AFFFFFFFAAFFFKFFA
+AAAAAAHAAAFFFFFFA
+AAALAAAAMANAAAAAA
+AAAAAAOAAAAAAAPAA
+AAAQAAAAAAAARAAAA
+AAAANAAAEAAAAAAAA

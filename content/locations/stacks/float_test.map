@@ -1,0 +1,30 @@
+// The float test. A tank of water, a row of life vests and a list of which ones held.
+@location location.stacks.float_test
+@name stacks.place.float_test
+@size 13 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.papers angle=310
+C prop asset=sprite.world.chalkboard physics=low angle=350
+D tile asset=tile.world.grass physics=low
+F prop asset=sprite.world.puddle angle=200
+G prop asset=sprite.world.bathtub physics=low
+H prop asset=sprite.world.puddle angle=310
+I prop asset=sprite.world.clothes_rack physics=low
+J container kind=crate loot=loot.common.bedroom
+K container kind=crate loot=loot.common.hunting
+L prop asset=sprite.world.puddle angle=160
+
+@level street
+AAAAAAAAAAAEA
+BAAAAAAAAAAAA
+AACAAAAAAAAAA
+AAAADDDADDDAA
+AAAFDGDADGDAA
+AAAAAAAAAAAAA
+HAAAIAAIAAJAA
+AAKAAAAAAAAAA
+AAAAAAAAAAAAA
+AAAALAEAAAAAA

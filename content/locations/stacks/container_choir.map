@@ -1,0 +1,31 @@
+// The box that knocks. It is chained from the outside. The knocking keeps time.
+@location location.stacks.container_choir
+@name stacks.place.container_choir
+@size 15 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B tile asset=tile.world.grass physics=solid
+C spawn enemy=enemy.husk state=idle
+D prop asset=sprite.stacks.container_green physics=solid
+F prop asset=sprite.world.barricade physics=low angle=90
+G prop asset=sprite.world.rubble angle=200
+H prop asset=sprite.world.papers angle=200
+I prop asset=sprite.world.body_bag angle=40
+J prop asset=sprite.world.barrier physics=low
+K prop asset=sprite.world.papers angle=310
+L container kind=crate loot=loot.common.police
+M prop asset=sprite.world.body_bag angle=120
+
+@level street
+AEAAAAAAAAAAAAA
+AAAAAAAAAAAAAAA
+AAAABBBBBBBAAAA
+AACABBBDBBBFACA
+AAAABBBBBBBAAAA
+AAAAAAAAAAAAGAA
+AAHIAAAAJAKALAA
+AAAAAMGAAAAAAAA
+AAAAAAAAAAAAAAA
+AAAAAAAEAAAAAAA

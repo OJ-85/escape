@@ -1,0 +1,36 @@
+// Nobody let him in. Three drivers, one gap.
+@location location.stacks.truck_jam
+@name stacks.place.truck_jam
+@size 17 12
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B tile asset=tile.world.grass physics=low
+C prop asset=sprite.world.van physics=low angle=4
+D prop asset=sprite.world.pickup physics=low angle=170
+F prop asset=sprite.world.rubble angle=310
+G spawn enemy=enemy.husk state=dormant
+H prop asset=sprite.world.rubble angle=200
+I container kind=crate loot=loot.common.car
+J prop asset=sprite.world.papers angle=200
+K prop asset=sprite.world.rubble angle=110
+L prop asset=sprite.world.skid angle=20
+M spawn enemy=enemy.husk state=idle
+N prop asset=sprite.world.car_burnt physics=low angle=8
+O container kind=crate loot=loot.common.garage
+P prop asset=sprite.world.papers angle=20
+
+@level street
+AAAAAAAAEAAAAAAAA
+AAAAAAAAAAAAAAAAA
+ABBBBBBBABBBBBBAA
+ABBBCBBBABBBDBBAA
+ABBBBBBBABBBBBBAA
+AAAAAFAAGAAAAAAAH
+AAAIAAJAAKAAAIAAA
+AAAAABBBBBBALAAAA
+AAAMABBBNBBAAAAAE
+AAAAABBBBBBAOAAAA
+AAAAAAAAAAAAAAAAA
+AAAAAAAPEAAAAAAAA

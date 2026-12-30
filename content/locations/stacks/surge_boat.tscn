@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from surge_boat.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000010000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(13, 2, 1, 1, 2, 3, 11, 4, 2, 8, 1, 1, 10, 8, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 84, 0, 236, 0, 244, 0, 300, 0, 352, 52, 84, 52, 236, 52, 244, 52, 300, 108, 244, 108, 300, 148, 244, 148, 300, 204, 244, 204, 300, 308, 244, 308, 300, 364, 244, 364, 300, 404, 52, 404, 84, 428, 108, 428, 236, 460, 52, 460, 108, 480, 0, 480, 52, 480, 108, 480, 236, 480, 244, 480, 300, 480, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 27, 28, 25, 21, 1), PackedInt32Array(1, 21, 22, 7, 2), PackedInt32Array(25, 28, 29, 26), PackedInt32Array(2, 7, 8, 3), PackedInt32Array(23, 26, 29, 30, 24), PackedInt32Array(3, 8, 24, 30, 31, 19, 17, 15, 13, 11, 9, 4), PackedInt32Array(4, 9, 10, 5), PackedInt32Array(11, 13, 14, 12), PackedInt32Array(15, 17, 18, 16), PackedInt32Array(19, 31, 32, 20), PackedInt32Array(5, 10, 12, 14, 16, 18, 20, 32, 33, 6)])
+prop_cells = Array[Vector2i]([Vector2i(6, 0), Vector2i(10, 0), Vector2i(12, 0), Vector2i(13, 0), Vector2i(7, 2), Vector2i(13, 2), Vector2i(13, 4), Vector2i(7, 5), Vector2i(0, 6), Vector2i(9, 7), Vector2i(2, 8), Vector2i(10, 8), Vector2i(8, 10)])
+prop_assets = PackedStringArray("sprite.world.puddle", "sprite.world.leaves", "sprite.world.puddle", "sprite.world.puddle", "sprite.world.puddle", "sprite.world.lamp_post", "sprite.world.leaves", "sprite.stacks.boat", "sprite.world.puddle", "sprite.world.puddle", "sprite.world.log", "sprite.stacks.net_pile", "sprite.world.puddle")
+prop_angles = PackedFloat32Array(160, 70, 70, 310, 70, 200, 310, 352, 250, 110, 20, 0, 250)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(3, 0), "props": {}}, {"type": &"container", "cell": Vector2i(5, 8), "props": {"kind": "crate", "loot": "loot.stacks.surge"}}, {"type": &"spawn", "cell": Vector2i(12, 8), "props": {"enemy": "enemy.lurker", "state": "dormant"}}, {"type": &"exit", "cell": Vector2i(7, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(5, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(13, 2), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(13, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(5, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(10, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="SurgeBoat" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.stacks.surge_boat"
+name_key = &"stacks.place.surge_boat"
+tags = PackedStringArray("scene", "surge")
+size_cells = Vector2i(15, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

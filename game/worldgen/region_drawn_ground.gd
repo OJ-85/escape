@@ -25,7 +25,6 @@ const AROUND: Array[Vector2i] = [
 	Vector2i(1, 2),
 	Vector2i(2, 2)
 ]
-const SIDES: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
 var fill: RegionFill = null
 var drawing: RegionDrawing = null
@@ -43,6 +42,8 @@ var _noise: FastNoiseLite = FastNoiseLite.new()
 var _road_tiles: Dictionary[StringName, Vector2i] = {}
 ## Which tiles have turned into which.
 var _swaps: Dictionary[int, int] = {}
+## Where the search for a path came from, for each cell. Below 0 where it has not been.
+var _came_from: PackedInt32Array = []
 
 
 func _init(target: RegionFill, random: RandomNumberGenerator) -> void:
@@ -65,12 +66,15 @@ func lay() -> void:
 		fill.stamp(place)
 	_lay_edge()
 	_note_road_pieces()
+	_came_from.resize(fill.cells.size())
+	_came_from.fill(-1)
 	for place: RegionPlace in fill.plan.places:
 		_lay_paths(place)
 	_strike_ground()
 	fill.under_roads = fill.tiles.duplicate()
-	for index: int in fill.tiles.size():
-		if drawing.surface[index] == 1 or drawing.surface[index] == 2:
+	var surface: PackedByteArray = drawing.surface
+	for index: int in surface.size():
+		if surface[index] == 1 or surface[index] == 2:
 			fill.under_roads[index] = _struck_tile(index, RegionFill.FIRST_YARD + yards[index])
 	for place: RegionPlace in fill.plan.places:
 		_lay_under(place)
@@ -132,8 +136,12 @@ func _lay_yards() -> void:
 			_set_yard(x, y, kind)
 	for ground: Dictionary in drawing.grounds:
 		_lay_drawn_yard(ground)
+	# Arrays of other objects are slow to reach one by one, so the big loops work on their own.
+	var tiles: PackedByteArray = fill.tiles
+	fill.tiles = PackedByteArray()
 	for index: int in yards.size():
-		fill.tiles[index] = RegionFill.FIRST_YARD + yards[index]
+		tiles[index] = RegionFill.FIRST_YARD + yards[index]
+	fill.tiles = tiles
 
 
 func _lay_drawn_yard(ground: Dictionary) -> void:
@@ -197,25 +205,31 @@ func _lay_surface() -> void:
 		water = _tile_index(_def.drawn["water"]["tile"] as String)
 		bank = _tile_index(_def.drawn["water"]["bank"] as String)
 	var land: Rect2i = _def.inner()
+	var cells: PackedByteArray = fill.cells
+	var tiles: PackedByteArray = fill.tiles
+	var surface: PackedByteArray = drawing.surface
+	var road_of: PackedByteArray = drawing.road_of
 	for y: int in range(land.position.y, land.end.y):
 		for index: int in range(y * _size.x + land.position.x, y * _size.x + land.end.x):
-			fill.cells[index] = RegionFill.Cell.OPEN
-	for index: int in drawing.surface.size():
-		match drawing.surface[index]:
-			0:
-				pass
-			1:
-				fill.tiles[index] = of_verge[drawing.road_of[index]]
-			2:
-				fill.tiles[index] = of_road[drawing.road_of[index]]
-			3:
-				fill.tiles[index] = water
-				if fill.cells[index] == RegionFill.Cell.OPEN:
-					fill.cells[index] = RegionFill.Cell.WATER
-				for step: int in [-2, 2, -2 * _size.x, 2 * _size.x]:
-					var next: int = index + step
-					if next >= 0 and next < fill.tiles.size() and drawing.surface[next] == 0:
-						fill.tiles[next] = bank
+			cells[index] = RegionFill.Cell.OPEN
+	for index: int in surface.size():
+		var kind: int = surface[index]
+		if kind == 0:
+			continue
+		if kind == 1:
+			tiles[index] = of_verge[road_of[index]]
+		elif kind == 2:
+			tiles[index] = of_road[road_of[index]]
+		else:
+			tiles[index] = water
+			if cells[index] == RegionFill.Cell.OPEN:
+				cells[index] = RegionFill.Cell.WATER
+			for step: int in [-2, 2, -2 * _size.x, 2 * _size.x]:
+				var next: int = index + step
+				if next >= 0 and next < tiles.size() and surface[next] == 0:
+					tiles[next] = bank
+	fill.cells = cells
+	fill.tiles = tiles
 
 
 ## Stretches of street outside the places, as in a grid.
@@ -243,8 +257,14 @@ func _lay_edge() -> void:
 	for place: RegionPlace in fill.plan.places:
 		kept.append(place.area().grow(EDGE_GAP))
 	var wild: int = RegionFill.FIRST_YARD + _yard(_def.drawn["edge"] as String)
+	# Further in than this the thicket never reaches, and that is most of the region.
+	var middle: Rect2i = land.grow(-ceili(EDGE_LEAST + EDGE_MOST))
 	for y: int in _size.y:
-		for x: int in _size.x:
+		var is_across: bool = y >= middle.position.y and y < middle.end.y
+		for step: int in _size.x - (middle.size.x if is_across else 0):
+			var x: int = step
+			if is_across and step >= middle.position.x:
+				x += middle.size.x
 			var cell: Vector2i = Vector2i(x, y)
 			var index: int = y * _size.x + x
 			var kind: int = fill.cells[index]
@@ -281,36 +301,43 @@ func _is_kept(cell: Vector2i, kept: Array[Rect2i]) -> bool:
 func _lay_paths(place: RegionPlace) -> void:
 	if place.kind == RegionPlace.SCENE:
 		return
+	var area: Rect2i = place.area()
+	var steps: PackedInt32Array = [-1, 1, -_size.x, _size.x]
 	for exit: Vector2i in place.info().exits:
-		var start: Vector2i = place.cell + exit
-		var from: Dictionary[Vector2i, Vector2i] = {start: start}
-		var queue: Array[Vector2i] = [start]
+		var start: int = _index(place.cell + exit)
+		var queue: PackedInt32Array = [start]
+		_came_from[start] = start
 		var at: int = 0
 		while at < queue.size() and at < PATH_REACH:
-			var here: Vector2i = queue[at]
+			var here: int = queue[at]
 			at += 1
-			var surface: int = drawing.surface[_index(here)]
-			if (surface == 1 or surface == 2) and fill.cell_kind(here) == RegionFill.Cell.OPEN:
-				_tread(here, from)
+			var surface: int = drawing.surface[here]
+			if (surface == 1 or surface == 2) and fill.cells[here] == RegionFill.Cell.OPEN:
+				_tread(here)
 				break
-			for step: Vector2i in SIDES:
-				var next: Vector2i = here + step
-				var kind: int = fill.cell_kind(next)
-				var is_own: bool = (
-					place.area().has_point(next) and kind == RegionFill.Cell.PLACE_OPEN
-				)
-				if not from.has(next) and (kind == RegionFill.Cell.OPEN or is_own):
-					from[next] = here
-					queue.append(next)
+			for step: int in steps:
+				var next: int = here + step
+				if _came_from[next] >= 0:
+					continue
+				var kind: int = fill.cells[next]
+				if kind == RegionFill.Cell.PLACE_OPEN:
+					var cell: Vector2i = Vector2i(next % _size.x, floori(next / float(_size.x)))
+					if not area.has_point(cell):
+						continue
+				elif kind != RegionFill.Cell.OPEN:
+					continue
+				_came_from[next] = here
+				queue.append(next)
+		for index: int in queue:
+			_came_from[index] = -1
 
 
-func _tread(last: Vector2i, from: Dictionary[Vector2i, Vector2i]) -> void:
-	var at: Vector2i = last
-	while from[at] != at:
-		at = from[at]
-		for offset: Vector2i in [Vector2i.ZERO, Vector2i.RIGHT, Vector2i.DOWN]:
-			var cell: Vector2i = at + offset
-			var index: int = _index(cell)
+func _tread(last: int) -> void:
+	var at: int = last
+	while _came_from[at] != at:
+		at = _came_from[at]
+		for offset: int in [0, 1, _size.x]:
+			var index: int = at + offset
 			if fill.cells[index] == RegionFill.Cell.OPEN and drawing.surface[index] == 0:
 				fill.tiles[index] = RegionFill.PATH
 
@@ -325,8 +352,10 @@ func _find_struck() -> void:
 		return
 	var middle: Vector2 = fill.plan.condition["cell"] as Vector2i
 	var radius: float = fill.plan.condition["radius"]
-	for y: int in _size.y:
-		for x: int in _size.x:
+	var around: Rect2 = Rect2(middle, Vector2.ZERO).grow(radius * 1.35 + 1.0)
+	var near: Rect2i = Rect2i(around).intersection(Rect2i(Vector2i.ZERO, _size))
+	for y: int in range(near.position.y, near.end.y):
+		for x: int in range(near.position.x, near.end.x):
 			var reach: float = radius * (1.0 + 0.35 * _noise.get_noise_2d(x * 0.7, y * 0.7))
 			if Vector2(x, y).distance_to(middle) < reach:
 				struck[y * _size.x + x] = 1
@@ -338,8 +367,9 @@ func _strike_ground() -> void:
 		if fill.palette.has(asset):
 			_swaps[fill.palette.find(asset)] = _tile_index(tiles[asset] as String)
 	if not _swaps.is_empty():
-		for index: int in fill.tiles.size():
-			fill.tiles[index] = _struck_tile(index, fill.tiles[index])
+		for index: int in struck.size():
+			if struck[index] == 1:
+				fill.tiles[index] = _struck_tile(index, fill.tiles[index])
 
 
 func _struck_tile(index: int, tile: int) -> int:

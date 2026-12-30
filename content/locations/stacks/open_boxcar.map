@@ -1,0 +1,33 @@
+// The sleeping car. Someone fitted a boxcar with a bed, a stove pipe and curtains.
+@location location.stacks.open_boxcar
+@name stacks.place.open_boxcar
+@size 17 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.trash_bag angle=310
+C prop asset=sprite.world.leaves angle=310
+D room size=11x3 daylight=0.25
+F tile asset=tile.world.floor_wood
+G prop asset=sprite.world.nightstand physics=low
+H prop asset=sprite.world.table physics=low
+I container kind=crate loot=loot.stacks.sleeper
+J prop asset=sprite.world.mattress angle=90
+K light colour=#ffb366 radius_m=4 flicker=0.3
+L prop asset=sprite.world.chair angle=180
+M container kind=crate loot=loot.common.kitchen
+N prop asset=sprite.world.tyre angle=160
+O prop asset=sprite.world.leaves angle=250
+
+@level street
+AAAAEAAAAAAAAAAAA
+AAAAAAAAAABAAAAAA
+AAAAAAAAACAAAAAAA
+AA###=#####=###AA
+AA#DFFGFFFHFFI#AA
+AA#FJFFFKFLFFF#AA
+AA#FFFFFFFFFMF#NA
+AA######+######AA
+AAAOAAAAAAAAABAAA
+AAAAAAAAEAAAAAAAA

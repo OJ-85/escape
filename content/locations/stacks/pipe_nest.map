@@ -1,0 +1,31 @@
+// The pipe bed. Pipes stacked as a windbreak, a blanket, and a ring of cans on a string.
+@location location.stacks.pipe_nest
+@name stacks.place.pipe_nest
+@size 13 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B tile asset=tile.world.grass physics=low
+C prop asset=sprite.stacks.pipe_run physics=low
+D container kind=crate loot=loot.common.trash
+F prop asset=sprite.world.leaves angle=160
+G prop asset=sprite.world.barrel physics=low
+H prop asset=sprite.world.trash_bag angle=40
+I prop asset=sprite.world.mattress angle=90
+J prop asset=sprite.world.suitcase angle=200
+K prop asset=sprite.world.trash_bag angle=110
+L container kind=crate loot=loot.common.bedroom
+M spawn enemy=enemy.husk state=dormant
+
+@level street
+AAAAAAAAEAAAA
+AAAAAAAAAAAAA
+AAABBCBAAAAAA
+AAABBCBADAAAA
+FAAAAAAAAAGAA
+AAHAAIAJAKAAA
+AAABBCBAALAAA
+AAAAAAAAAAAAA
+AAAAAAAAAAAMA
+AAAAAAEAAAAAA

@@ -1,0 +1,35 @@
+// The leaking wagon. It has been leaking since the first week. The valve is stiff but it turns.
+@location location.stacks.spill_wagon
+@name stacks.place.spill_wagon
+@size 17 12
+@tags scene spill
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.oil_stain angle=20
+C prop asset=sprite.world.oil_stain angle=310
+D tile asset=tile.world.grass physics=low
+F prop asset=sprite.stacks.tank_wagon physics=low angle=3
+G prop asset=sprite.stacks.leak
+H prop asset=sprite.world.oil_stain angle=160
+I prop asset=sprite.world.barrel_blue physics=low
+J gas_leak line=spill radius_m=4
+K container kind=crate loot=loot.stacks.spill
+L gas_valve line=spill open=yes
+M container kind=crate loot=loot.common.garage
+N spawn enemy=enemy.husk state=dormant
+O prop asset=sprite.world.oil_stain angle=110
+
+@level street
+AEAAAAAAAAAAAAAAA
+ABAAAAAAAAAAAACAA
+AAAAAAAAAAAAAAAAA
+AAADDDDDDDDDDDAAA
+AAADDDDDDDDDDDAAA
+AAADDDDDFDDDDDAAE
+AAADDDDDDDDDDDAAA
+AAAAAABAAGAAHAAAA
+AAAAIAAAJAAAKAALA
+AAMAAINAABANAAAAA
+AAAOAAAAAAAAHAAAA
+AAAAAAAAEAAAAAAAA

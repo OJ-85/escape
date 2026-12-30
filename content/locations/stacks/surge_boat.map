@@ -1,0 +1,35 @@
+// The street boat. The water left it here, tied to a lamp post by somebody hopeful.
+@location location.stacks.surge_boat
+@name stacks.place.surge_boat
+@size 15 11
+@tags scene surge
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.puddle angle=160
+C prop asset=sprite.world.leaves angle=70
+D prop asset=sprite.world.puddle angle=70
+F prop asset=sprite.world.puddle angle=310
+G prop asset=sprite.world.lamp_post physics=low angle=200
+H tile asset=tile.world.grass physics=low
+I prop asset=sprite.world.leaves angle=310
+J prop asset=sprite.stacks.boat physics=low angle=352
+K prop asset=sprite.world.puddle angle=250
+L prop asset=sprite.world.puddle angle=110
+M prop asset=sprite.world.log physics=low angle=20
+N container kind=crate loot=loot.stacks.surge
+O prop asset=sprite.stacks.net_pile physics=low
+P spawn enemy=enemy.lurker state=dormant
+
+@level street
+AAAEAABAAACADFA
+AAAAAAAAAAAAAAA
+AAAAAAADAAAAAGA
+AAHHHHHHHHHHHAA
+AAHHHHHHHHHHHIA
+AAHHHHHJHHHHHAA
+KAHHHHHHHHHHHAA
+AAAAAAAAALAAAAA
+AAMAANAAAAOAPAA
+AAAAAAAAAAAAAAA
+AAAAAAAEKAAAAAA

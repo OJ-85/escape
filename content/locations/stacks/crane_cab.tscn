@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from crane_cab.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000001000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(4, 3, 5, 5, 1, 8, 5, 2)
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 244, 0, 332, 0, 352, 20, 244, 20, 332, 116, 84, 116, 244, 204, 268, 204, 332, 300, 84, 300, 116, 300, 172, 300, 268, 308, 116, 308, 172, 364, 116, 364, 172, 416, 0, 416, 84, 416, 116, 416, 172, 416, 268, 416, 332, 416, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 19, 20, 11, 7, 1), PackedInt32Array(1, 7, 8, 5, 2), PackedInt32Array(11, 20, 21, 17, 15, 12), PackedInt32Array(12, 15, 16, 13), PackedInt32Array(17, 21, 22, 18), PackedInt32Array(13, 16, 18, 22, 23, 14), PackedInt32Array(2, 5, 6, 3), PackedInt32Array(9, 14, 23, 24, 10), PackedInt32Array(3, 6, 10, 24, 25, 4)])
+prop_cells = Array[Vector2i]([Vector2i(2, 3), Vector2i(2, 4), Vector2i(3, 5), Vector2i(6, 5), Vector2i(9, 7), Vector2i(9, 8), Vector2i(3, 9), Vector2i(8, 9), Vector2i(0, 10)])
+prop_assets = PackedStringArray("sprite.world.rubble", "sprite.world.oil_stain", "sprite.world.rubble", "sprite.stacks.crane_cab", "sprite.world.rubble", "sprite.world.window_smashed", "sprite.stacks.girder", "sprite.world.rubble", "sprite.world.oil_stain")
+prop_angles = PackedFloat32Array(310, 70, 310, 20, 160, 30, 10, 110, 200)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(6, 0), "props": {}}, {"type": &"container", "cell": Vector2i(10, 4), "props": {"kind": "crate", "loot": "loot.stacks.driver"}}, {"type": &"exit", "cell": Vector2i(12, 6), "props": {}}, {"type": &"spawn", "cell": Vector2i(10, 7), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"exit", "cell": Vector2i(8, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(10, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="CraneCab" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.stacks.crane_cab"
+name_key = &"stacks.place.crane_cab"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(13, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])
