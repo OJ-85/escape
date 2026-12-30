@@ -44,6 +44,7 @@ func _process(_delta: float) -> void:
 	_word.text = Localization.text(StringName("dens.panel.%s" % word))
 	var is_calm: bool = word == &"asleep"
 	_fill.bg_color = get_theme_color(&"accent" if is_calm else &"danger", &"Palette")
+	AccessStripes.mark(_bar, not is_calm)
 
 
 ## asleep, stirring or awake. At night nobody sleeps.

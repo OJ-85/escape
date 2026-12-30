@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 	_bar.value = health.health / health.max_health
 	var is_soft: bool = not (_boss.behaviour as DeepChoirBehaviour).is_singing()
 	_fill.bg_color = get_theme_color(&"accent" if is_soft else &"danger", &"Palette")
+	AccessStripes.mark(_bar, not is_soft)
 	_hint.visible = not is_soft and _vain_blows >= VAIN_BLOWS
 
 

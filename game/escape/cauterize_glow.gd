@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 		_strike()
 	var rise: float = _tuning.number("strike.rise_seconds")
 	var share: float = minf(_since / rise, 1.0) * exp(-maxf(_since - rise, 0.0))
-	var strength: float = _tuning.number("strike.glow") * Settings.number(WeatherLightning.FLASHES)
+	var strength: float = _tuning.number("strike.glow") * AccessFlash.amount()
 	_glow.color.a = share * strength
 
 

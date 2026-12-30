@@ -152,7 +152,7 @@ func _add_flash(data: Dictionary, host: Node2D, at: Vector2, level: Layers.Level
 	light.texture = Assets.texture(&"sprite.fx.light_round")
 	light.texture_scale = Units.m(data["radius_m"] as float) * 2.0 / light.texture.get_width()
 	light.color = Color.html(data["colour"] as String)
-	light.energy = data["energy"] as float
+	light.energy = data["energy"] as float * AccessFlash.amount()
 	light.range_item_cull_mask = Layers.light_bit(level)
 	light.range_z_min = -4096
 	light.range_z_max = 4096
@@ -160,7 +160,6 @@ func _add_flash(data: Dictionary, host: Node2D, at: Vector2, level: Layers.Level
 	# At 0 it would graze flat ground and light nothing.
 	light.height = WorldLight.HEIGHT
 	if data.get("casts_shadow", false) as bool:
-		light.energy *= Settings.number(WeatherLightning.FLASHES)
 		light.shadow_enabled = true
 		# Whatever it lights can be seen, for as long as it lasts.
 		light.add_to_group(Groups.LIGHT_SOURCE)

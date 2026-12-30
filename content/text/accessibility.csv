@@ -4,6 +4,8 @@ accessibility.aim_assist.about,Turns your blows and shots toward an enemy you ca
 accessibility.aim_assist.off,Off
 accessibility.aim_assist.light,Light
 accessibility.aim_assist.strong,Strong
+accessibility.infection_effects,Infection on the screen
+accessibility.infection_effects.about,"How strongly veins, pale colors and glare cover the picture as the infection grows."
 accessibility.game_speed,Game speed
 accessibility.game_speed.about,Slows the whole game down. Menus keep their speed.
 accessibility.game_speed.100,100%
@@ -20,3 +22,241 @@ accessibility.toggle_interact,Long actions with one press
 accessibility.toggle_interact.about,Press once instead of holding the button. Press again to stop.
 accessibility.swap_sticks,Swap the sticks
 accessibility.swap_sticks.about,Move with the right stick of a gamepad and aim with the left.
+accessibility.captions,Sound captions
+accessibility.captions.about,Describes what you hear and shows where it comes from.
+accessibility.caption.far,"{text}, far off"
+accessibility.caption.above,"{text}, above you"
+accessibility.caption.below,"{text}, below you"
+caption.who.husk,Husk
+caption.who.sprinter,Sprinter
+caption.who.crawler,Crawler
+caption.who.lurker,Lurker
+caption.who.shrieker,Shrieker
+caption.who.bloater,Bloater
+caption.who.spitter,Spitter
+caption.who.brute,Brute
+caption.who.caller,Caller
+caption.who.cantor,Cantor
+caption.who.nightjar,Nightjar
+caption.who.drift,Drift
+caption.who.den_mother,The Den Mother
+caption.who.den_brood,Brood
+caption.who.foreman,The Foreman
+caption.who.roost_alpha,The Alpha
+caption.who.roost_young,Yearling
+caption.who.deep_choir,The Deep Choir
+caption.who.deep_choir_voice,Loose voice
+caption.who.trooper,Soldier
+caption.who.scavenger,Scavenger
+caption.who.acolyte,Choir member
+caption.do.notice,{who} is alerted
+caption.do.attack,{who} attacks
+caption.do.hurt,{who} cries out in pain
+caption.do.death,{who} dies
+caption.do.call,{who} makes a low sound
+caption.do.step,{who}: footsteps
+caption.do.special,{who} prepares to strike
+caption.do.daze,{who} reels
+caption.infected.husk_call,Husk moans
+caption.infected.sprinter_call,Sprinter pants
+caption.infected.crawler_call,Crawler rasps
+caption.infected.crawler_step,Crawler drags itself along
+caption.infected.crawler_special,Crawler lunges
+caption.infected.lurker_call,Something breathes in the dark
+caption.infected.lurker_step,Something creeps
+caption.infected.lurker_special,Lurker pounces
+caption.infected.lurker_land,Lurker lands
+caption.infected.shrieker_call,Shrieker whimpers
+caption.infected.shrieker_special,Shrieker draws breath
+caption.infected.shrieker_scream,Shrieker screams
+caption.infected.bloater_call,Bloater gurgles
+caption.infected.bloater_special,Bloater swells
+caption.infected.gas,Gas hisses
+caption.infected.spitter_call,Spitter retches
+caption.infected.spitter_special,Spitter gathers acid
+caption.infected.spitter_spit,Spitter spits
+caption.infected.acid,Acid sizzles
+caption.infected.acid_splash,Acid splashes
+caption.infected.brute_call,Brute grunts
+caption.infected.brute_step,Heavy footsteps
+caption.infected.brute_special,Brute roars and charges
+caption.infected.brute_smash,A wall is smashed
+caption.infected.caller_call,A voice pleads
+caption.infected.caller_step,Footsteps
+caption.infected.caller_special,Caller springs
+caption.infected.cantor_call,Cantor sings a low note
+caption.infected.cantor_special,Cantor draws breath
+caption.infected.cantor_hum,Cantor hums
+caption.infected.nightjar_call,"A trill, far away in the dark"
+caption.infected.nightjar_notice,Nightjar trills: it has found you
+caption.infected.nightjar_step,Nightjar: quick steps
+caption.infected.drift_call,Drift murmurs
+caption.infected.den_mother_call,The Den Mother groans
+caption.infected.den_mother_brood,The Den Mother calls her brood
+caption.infected.den_mother_step,Very heavy footsteps
+caption.infected.den_brood_call,Brood chirps
+caption.den_mother.crash,The Den Mother crashes into something
+caption.infected.foreman_call,Metal scrapes and something groans
+caption.infected.foreman_step,Heavy steps in plate
+caption.foreman.crack,The Foreman's plate cracks
+caption.foreman.slam,The Foreman slams the ground
+caption.infected.roost_alpha_call,The Alpha growls
+caption.infected.roost_alpha_howl,The Alpha howls
+caption.infected.roost_alpha_land,The Alpha lands
+caption.infected.roost_alpha_special,The Alpha gets ready to leap
+caption.infected.deep_choir_call,Many voices hum
+caption.infected.deep_choir_song,The Deep Choir sings
+caption.infected.deep_choir_broken,The song breaks
+caption.infected.deep_choir_voices,Voices tear loose
+caption.infected.deep_choir_special,The Deep Choir swells
+caption.infected.deep_choir_step,Many feet shuffle
+caption.infected.deep_choir_voice_call,A loose voice sings
+caption.humans.step,Footsteps
+caption.humans.trooper_step,Boots
+caption.humans.trooper_call,Soldier talks on the radio
+caption.humans.scavenger_call,Scavenger mutters
+caption.humans.acolyte_call,Choir member hums
+caption.humans.chant,Chanting
+caption.humans.flee,Someone runs away
+caption.humans.surrender,Someone gives up
+caption.machine.drone,Drone hums
+caption.machine.drone_notice,Drone alarm
+caption.machine.turret_notice,Turret beeps: it has a target
+caption.machine.turret_shot,Turret fires
+caption.machine.searchlight,Searchlight motor
+caption.machine.searchlight_notice,Searchlight alarm
+caption.machine.switch_off,A machine powers down
+caption.machine.broken,A machine breaks
+caption.gavel.notice,Gavel locks on
+caption.gavel.rotors,Heavy rotors
+caption.gavel.mark,Gavel marks the ground
+caption.gavel.dive,Gavel dives
+caption.gavel.rise,Gavel climbs
+caption.gavel.slam,Gavel hits the ground
+caption.gavel.hurt,Gavel grinds
+caption.gavel.death,Gavel breaks apart
+caption.boat.bump,The hull scrapes
+caption.boat.gate,Gate passed
+caption.boat.hit,The boat is hit
+caption.boat.wreck,The boat breaks up
+caption.boat.patrol,A patrol boat's engine
+caption.boat.patrol_notice,Patrol boat siren
+caption.brennock.car_alarm,Car alarm
+caption.brennock.far_alarm,"An alarm, far away"
+caption.brennock.far_glass,"Glass breaks, far away"
+caption.brennock.far_sheet,"Sheet metal rattles, far away"
+caption.brennock.far_shouts,"Shouts, far away"
+caption.brennock.far_subway,A rumble below the street
+caption.brennock.roof_falls,A roof caves in
+caption.brennock.roof_groan,The roof groans
+caption.brennock.uv_on,UV lamps switch on
+caption.buffer.far_convoy,"A convoy, far away"
+caption.buffer.far_jets,"Jets, far away"
+caption.buffer.far_mine,"A mine goes off, far away"
+caption.buffer.far_shelling,"Shelling, far away"
+caption.buffer.far_siren,"A siren, far away"
+caption.buffer.far_speaker,"A loudspeaker, far away"
+caption.coldwater.far_chant,"Chanting, far away"
+caption.coldwater.far_chapel,"A chapel bell, far away"
+caption.coldwater.far_cowbell,"A cowbell, far away"
+caption.coldwater.far_coyote,"A coyote, far away"
+caption.coldwater.far_hymn,"A hymn, far away"
+caption.coldwater.far_pump,"A pump, far away"
+caption.coldwater.mine_horn,The mine horn
+caption.dens.cleared,The den falls silent
+caption.dens.cut,Growth tears
+caption.dens.enter,You drop into the dark
+caption.dens.heart,"A slow, wet heartbeat"
+caption.dens.landing,Something lands in the den
+caption.dens.pump,A pump starts
+caption.dens.splash,A splash
+caption.dens.throw,Something is thrown
+caption.dens.trip,A fuse blows
+caption.dens.wake,The den wakes
+caption.hideout.board_hit,Blows against the boards
+caption.hideout.generator_start,The generator starts
+caption.hideout.generator_stop,The generator stops
+caption.industrial.crane,The crane moves
+caption.industrial.crane_drop,The crane drops its load
+caption.industrial.ignite,Gas catches fire
+caption.industrial.leak,Gas leaks
+caption.industrial.power_off,Power goes off
+caption.industrial.power_on,Power comes on
+caption.industrial.shutter,A shutter rolls
+caption.industrial.valve,A valve turns
+caption.military.mine_click,A mine clicks
+caption.military.mine_disarmed,Mine disarmed
+caption.military.mine_tick,The mine detector ticks
+caption.millrace.far_mill,"The mill creaks, far away"
+caption.millrace.far_shutter,"A shutter bangs, far away"
+caption.night.dawn,Morning breaks
+caption.night.dusk,Night is coming
+caption.night.power_cut,The power fails
+caption.night.power_on,The power is back
+caption.night.siege_start,They are coming
+caption.night.siege_end,The attack is over
+caption.night.wave,More are coming
+caption.progress.noticed,Something has found you
+caption.radio.static,Radio static
+caption.signal.breaker,A breaker closes
+caption.signal.hum,The transmitter hums
+caption.signal.on_air,On the air
+caption.signal.reel,The tape runs
+caption.signal.reel_out,The tape has run out
+caption.signal.struck,The transmitter is hit
+caption.signal.trip,The transmitter cuts out
+caption.stacks.far_buoy,"A buoy bell, far away"
+caption.stacks.far_gulls,"Gulls, far away"
+caption.stacks.far_hammer,"Hammering, far away"
+caption.stacks.far_hull,"A hull groans, far away"
+caption.stacks.far_ship,"A ship's horn, far away"
+caption.stacks.far_steam,"Steam, far away"
+caption.trap.fire,A fire trap goes off
+caption.trap.jaws,A jaw trap snaps shut
+caption.trap.rearm,A trap is set
+caption.trap.shock,A shock trap goes off
+caption.trap.spikes,A spike trap goes off
+caption.under.charge_set,The charge is set
+caption.under.collapse,The tunnel collapses
+caption.under.crack,The ceiling cracks
+caption.under.crank,A crank turns
+caption.under.lamps_out,The lamps go out
+caption.under.rock,Rock falls
+caption.under.rumble,The tunnel rumbles
+caption.viral.cough,You cough
+caption.viral.whisper,Whispers
+caption.weapon.crossbow,A crossbow
+caption.weapon.explosion,Explosion
+caption.weapon.firecrackers,Firecrackers
+caption.weapon.flare,A flare burns
+caption.weapon.muffled,A muffled shot
+caption.weapon.petrol_bomb,Glass and flames
+caption.weapon.pistol,Gunshot
+caption.weapon.rifle,Rifle shot
+caption.weapon.shotgun,Shotgun blast
+caption.weapon.uv_flare,A UV flare burns
+caption.world.bottle,A bottle breaks
+caption.world.creak,Something creaks
+caption.world.distant_bell,"A bell, far away"
+caption.world.distant_crows,"Crows, far away"
+caption.world.distant_dog,"A dog barks, far away"
+caption.world.distant_helicopter,"A helicopter, far away"
+caption.world.distant_metal,"Metal clangs, far away"
+caption.world.distant_owl,"An owl, far away"
+caption.world.distant_scream,"A scream, far away"
+caption.world.distant_shots,"Gunshots, far away"
+caption.world.distant_siren,"A siren, far away"
+caption.world.distant_train,"A train, far away"
+caption.world.door,A door opens
+caption.world.door_break,A door is broken down
+caption.world.door_close,A door closes
+caption.world.fire,Fire crackles
+caption.world.generator,A generator runs
+caption.world.glass,Glass breaks
+caption.world.knock,Knocking
+caption.world.locked,The door is locked
+caption.world.metal_groan,Metal groans
+caption.world.pound,Pounding
+caption.world.stairs,Steps on stairs
+caption.world.switch,A switch clicks
+caption.world.thunder,Thunder

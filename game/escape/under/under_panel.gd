@@ -59,6 +59,7 @@ func _show(bar: ProgressBar, share: float) -> void:
 	var low: float = Content.tuning(&"under").number("lamps.flicker_below")
 	var fill: StyleBoxFlat = bar.get_theme_stylebox(&"fill") as StyleBoxFlat
 	fill.bg_color = get_theme_color(&"danger" if share < low else &"accent", &"Palette")
+	AccessStripes.mark(bar, share < low)
 
 
 func _add_row(column: VBoxContainer, id: StringName, value: Control) -> void:
