@@ -67,13 +67,13 @@ Infected sent by the night are removed near the bed, and all others forget the p
 | Mode | What it changes |
 | --- | --- |
 | Story | less damage, more loot, smaller nights, and a death costs only the backpack |
-| Standard | 15% less damage than the enemy files say, which are the numbers for a fight without any help |
+| Standard | 20% less damage than the enemy files say, which are the numbers for a fight without any help, and nights that grow by a fifth less from day to day |
 | Harsh | rules of its own: no sleep from dusk to dawn, one more wave each night, most traders restock every 72 hours instead of 48, the strike can be delayed by 3 days at most, and a death cannot be undone. Also more damage (what the enemy files say), less loot and larger nights. Waking up after a death is as on Standard: with half the health and no lighter night, one death led to the next. |
-| One Life | as Standard, but the first death deletes the save, at once and not when the screen closes |
+| One Life | as Standard with less damage still, but the first death deletes the save, at once and not when the screen closes |
 
 With the **open clock** the state is never burned: it switches off `cauterize.enabled` of the escape feature. Texts that speak of the deadline can ask with the condition `open_clock`.
 
-A mode is an entry in `modes` of the tuning file. `tuning` holds factors for any tuning value, as perks have them. All numbers are first guesses.
+A mode is an entry in `modes` of the tuning file. `tuning` holds factors for any tuning value, as perks have them. The numbers are held to bands for a whole run, see [balance.md](balance.md).
 
 Anything else to choose before a new game goes in the slot `new_game_options`, a control below the slots.
 

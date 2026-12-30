@@ -1,0 +1,33 @@
+{
+  "story": {
+    "player": "careful",
+    "escaped": [0.97, 1.0],
+    "day_of_escape": [21, 26],
+    "deaths": [0, 1],
+    "bare_days": [0.0, 0.1],
+    "supply": [1.1, 1.8]
+  },
+  "standard": {
+    "player": "careful",
+    "escaped": [0.85, 1.0],
+    "day_of_escape": [24, 30],
+    "deaths": [3, 8],
+    "bare_days": [0.1, 0.28],
+    "supply": [0.9, 1.3]
+  },
+  "harsh": {
+    "player": "veteran",
+    "escaped": [0.55, 0.9],
+    "day_of_escape": [27, 32],
+    "deaths": [6, 12],
+    "bare_days": [0.2, 0.4],
+    "supply": [0.9, 1.3]
+  },
+  "one_life": {
+    "player": "veteran",
+    "escaped": [0.04, 0.2],
+    "first_death_day": [9, 20],
+    "bare_days": [0.0, 0.15],
+    "supply": [0.9, 1.6]
+  }
+}

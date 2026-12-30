@@ -87,7 +87,9 @@ func test_a_plain_new_game_starts_from_nothing() -> void:
 	await _flow.new_game(SLOT, 6)
 	assert_eq(_service.plus, 0)
 	assert_false(_skills().has_perk(PERK))
-	assert_eq(RunRules.current().factor_of("director.budget.per_day"), 1.0)
+	# Two that New Game Plus raises and that Standard itself leaves alone.
+	for path: String in ["director.budget.first_night", "director.waves.first_night"]:
+		assert_eq(RunRules.current().factor_of(path), 1.0, path)
 
 
 func test_the_numbers_of_a_run_go_with_its_save() -> void:
