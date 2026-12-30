@@ -143,3 +143,28 @@ func test_scenes_keep_their_distance() -> void:
 				if other != scene:
 					var wide: Rect2i = scene.area().grow(RegionSiting.SCENE_GAP)
 					assert_false(other.area().intersects(wide), other.location_id)
+
+
+func test_the_land_reaches_into_the_rim_of_a_place_but_not_into_its_middle() -> void:
+	var plan: RegionPlan = RegionGenerator.generate(RegionDef.find(&"region.millrace"), 4)
+	var fill: RegionFill = RegionFill.new(plan, 4)
+	var frayed: int = 0
+	for place: RegionPlace in plan.places:
+		if place.kind == RegionPlace.SCENE:
+			continue
+		var info: RegionPlaceInfo = place.info()
+		var middle: Rect2i = place.area().grow(-ceili(RegionFill.FRAY_LEAST + RegionFill.FRAY_MOST))
+		for y: int in info.size.y:
+			for x: int in info.size.x:
+				var code: int = info.ground[y * info.size.x + x]
+				var cell: Vector2i = place.cell + Vector2i(x, y)
+				var paint: int = fill.paint[cell.y * fill.size.x + cell.x]
+				if code == RegionPlaceInfo.NO_GROUND:
+					assert_eq(paint, RegionFill.NO_TILE, "nothing covers a floor")
+					continue
+				var tiles: MapTiles = MapTiles.of("millrace")
+				var own: String = String(tiles.asset_id(info.ground_names[code]))
+				if fill.paint_names[paint] != own:
+					frayed += 1
+					assert_false(middle.has_point(cell), "%s in %s" % [cell, place.location_id])
+	assert_gt(frayed, 200)
