@@ -33,4 +33,6 @@ func golden_setup(params: Dictionary) -> void:
 	var page: GuidePage = open_guide()
 	var chapter: StringName = StringName(params["chapter"] as String)
 	page.open_chapter(chapter)
+	# After the page has given it to the first entry.
+	await get_tree().process_frame
 	(page.entries_of(chapter)[int(params.get("entry", 0.0) as float)] as Button).grab_focus()

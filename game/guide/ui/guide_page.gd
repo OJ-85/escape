@@ -120,7 +120,13 @@ func _show_open() -> void:
 	if first == null:
 		_add_text(Localization.text(&"guide.empty"))
 	elif is_visible_in_tree():
-		first.grab_focus.call_deferred()
+		_focus_first.call_deferred()
+
+
+## Deferred, and by then the list may have been filled again.
+func _focus_first() -> void:
+	if is_visible_in_tree() and _open != &"" and _rows[_open].get_child_count() > 0:
+		(_rows[_open].get_child(0) as Button).grab_focus()
 
 
 func _fill_written(chapter: StringName, rows: VBoxContainer) -> void:
