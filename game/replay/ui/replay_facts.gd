@@ -49,8 +49,10 @@ func _ready() -> void:
 	grid.add_theme_constant_override(&"v_separation", GAP)
 	add_child(grid)
 	_add(grid, &"playtime", playtime_of(run))
-	var miles: Dictionary = {"miles": "%.1f" % (run.metres / METRES_PER_MILE)}
-	_add(grid, &"distance", Localization.text(&"replay.fact.miles", miles))
+	var way: Dictionary = {
+		"miles": "%.1f" % (run.metres / METRES_PER_MILE), "km": "%.1f" % (run.metres / 1000.0)
+	}
+	_add(grid, &"distance", Localization.text(&"replay.fact.miles", way))
 	for what: StringName in COUNTED:
 		_add(grid, what, str(run.count(what)))
 	_add(grid, &"perks", str(run.perks.size()))

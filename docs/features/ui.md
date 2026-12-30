@@ -19,7 +19,7 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 
 ## For other features
 
-- **A setting:** define it in `content/settings/<feature>.json` and it appears on the page of its category. A range is shown as a percentage. The options of a choice need the text keys `<name_key>.<option>`. `order` is its place on the page (lower comes first, 100 if left out), and the text `<name_key>.about` explains it below the list. With `per_screen` the options "1", "2" and so on are monitors, and only those that are plugged in are offered.
+- **A setting:** define it in `content/settings/<feature>.json` and it appears on the page of its category. A range is shown as a percentage. The options of a choice need the text keys `<name_key>.<option>`. `order` is its place on the page (lower comes first, 100 if left out), and the text `<name_key>.about` explains it below the list. With `per_screen` the options "1", "2" and so on are monitors, and only those that are plugged in are offered. With `per_language` the languages of the game are added to the options, and it is only offered in the main menu.
 - **A screen:** extend `UiScreen`, fill `content` in `_build()`, set `screen_id`, and open it with `push`. Everything focusable works with a gamepad, a keyboard and a mouse. Check it with a scenario that sends real gamepad events, like `tests/scenario/ui/test_ui_menus.gd`.
 - **An option of a new game:** use the `new_game_options` slot. It stands on the page after the choice of a slot. A method `start_question() -> UiConfirm` asks before the run starts, or returns null.
 - **Every new screen** gets a case in `tests/scenario/ui/test_ui_gamepad.gd`, which checks that a gamepad alone reaches every button and gets back out. Screens fade in by themselves (`transition.seconds`).
@@ -46,7 +46,8 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 - **High contrast** (`UiContrast`) changes the colours and panels of the project theme, so whatever uses theme types follows it.
 - **One press for sprint, crouch and block, and two for a heavy attack,** is `PlayerHeldButtons`: it keeps the action pressed, so the rest of the game sees a held button.
 - **Game flow and saves** are reached through `UiRun`, by method name: the service `flow` and `saves_of` and `delete_run` on the save service. Until those exist, the entries that need them are disabled.
-- **Fonts** are Barlow and Barlow Condensed, stored as Godot resources. The project theme loads before the first import, when a `.ttf` cannot be read yet. To replace one, load the new file into a `FontFile` with `data` and save it as `.res`.
+- **Long texts:** every screen has to hold a longer language, and [a test](loc.md) checks it. `UiKit.let_wrap(button)` lets a button take two lines, `UiColumnHeading` shrinks a heading to a narrow column.
+- **Fonts** are Barlow and Barlow Condensed, stored as Godot resources. The project theme loads before the first import, when a `.ttf` cannot be read yet. To replace one, load the new file into a `FontFile` with `data` and save it as `.res`. Letters that they lack come from the fonts of a translation, see [localisation](loc.md).
 
 ## Tuning
 
