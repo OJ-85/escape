@@ -289,10 +289,10 @@ func _erase_note() -> void:
 	if def == null:
 		return
 	var record: WorldMapRecord = WorldMapService.current().record_of(def)
-	var text: String = Localization.text(&"progression.backpack.note")
 	for index: int in range(record.notes.size() - 1, -1, -1):
 		var is_near: bool = _cell_of_pack(def).distance_to(record.notes[index]["cell"]) < 1.0
-		if is_near and record.notes[index]["text"] == text:
+		# Not by its text, which stays in the language that it was written in.
+		if is_near and record.notes[index]["stamp"] == STAMP:
 			record.remove_note(index)
 
 

@@ -1,0 +1,38 @@
+{
+  "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/",
+  "roles": {
+    "body": "font.ui.body",
+    "strong": "font.ui.strong",
+    "heading": "font.ui.heading",
+    "hand": "font.worldmap.hand"
+  },
+  "sets": [
+    {
+      "languages": ["ru", "uk", "be", "bg", "mk", "sr", "el"],
+      "body": {"file": "sofiasans/SofiaSans[wght].ttf", "weight": 400},
+      "strong": {"file": "sofiasans/SofiaSans[wght].ttf", "weight": 600},
+      "heading": {"file": "sofiasanscondensed/SofiaSansCondensed[wght].ttf", "weight": 600},
+      "hand": {"file": "neucha/Neucha.ttf"}
+    },
+    {
+      "languages": ["zh_CN"],
+      "body": {"file": "notosanssc/NotoSansSC[wght].ttf", "weight": 400},
+      "strong": {"file": "notosanssc/NotoSansSC[wght].ttf", "weight": 600}
+    },
+    {
+      "languages": ["zh_TW"],
+      "body": {"file": "notosanstc/NotoSansTC[wght].ttf", "weight": 400},
+      "strong": {"file": "notosanstc/NotoSansTC[wght].ttf", "weight": 600}
+    },
+    {
+      "languages": ["ja"],
+      "body": {"file": "notosansjp/NotoSansJP[wght].ttf", "weight": 400},
+      "strong": {"file": "notosansjp/NotoSansJP[wght].ttf", "weight": 600}
+    },
+    {
+      "languages": ["ko"],
+      "body": {"file": "notosanskr/NotoSansKR[wght].ttf", "weight": 400},
+      "strong": {"file": "notosanskr/NotoSansKR[wght].ttf", "weight": 600}
+    }
+  ]
+}

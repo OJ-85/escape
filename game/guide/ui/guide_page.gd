@@ -160,7 +160,7 @@ func _fill_things(chapter: StringName, rows: VBoxContainer) -> void:
 		return
 	things.sort_custom(
 		func(a: ItemDef, b: ItemDef) -> bool:
-			return Localization.text(a.name_key) < Localization.text(b.name_key)
+			return tr(a.name_key).naturalnocasecmp_to(tr(b.name_key)) < 0
 	)
 	for item: ItemDef in things:
 		var button: Button = _button(Localization.text(item.name_key), _show_item.bind(item))
@@ -233,7 +233,8 @@ static func measure_of(entry: GuideEntryDef) -> PackedStringArray:
 	if enemy.team == &"infected":
 		lines.append(Localization.text(&"guide.damage", {"value": roundi(enemy.attack_damage)}))
 	var feet: int = roundi(enemy.sight_range_m * FEET / 5.0) * 5
-	lines.append(Localization.text(&"guide.sight", {"feet": feet}))
+	var sight: Dictionary = {"feet": feet, "metres": roundi(enemy.sight_range_m)}
+	lines.append(Localization.text(&"guide.sight", sight))
 	if not entry.stands:
 		lines.append(Localization.text(_speed_key(enemy.chase_speed_mps)))
 	return lines

@@ -4,7 +4,7 @@
 
 | File | Does |
 | --- | --- |
-| `tools/web/shell.html` | the page: start button, loading bar, picture size and touch controls |
+| `tools/web/shell.html` | the page: start button, loading bar, picture size and touch controls. Its texts are in `content/text/web.csv`, and `pack.py` writes them into the page in every language. The page follows the language of the browser |
 | `tools/web/pack.py` | gzips the engine and the game pack and cuts them into parts, because hosts limit the size of a file |
 | `tools/web/split.py` | moves the music into a pack of its own |
 | `game/audio/audio_late_music.gd` | adds that pack to the running game |

@@ -45,18 +45,18 @@ $GODOT_HEAD_INCLUDE
 <body>
 <canvas id="canvas" tabindex="0"></canvas>
 <div id="touch" class="menu" hidden></div>
-<div id="turn" hidden>Turn the phone sideways to play.</div>
+<div id="turn" data-text="turn" hidden></div>
 <div id="refused" role="alert" hidden>
-	<span id="told">This browser does not keep your saves. Download the newest one before you close the page.</span>
-	<button id="download">Download save</button>
-	<button id="later" class="plain">Hide</button>
+	<span id="told" data-text="refused"></span>
+	<button id="download" data-text="download"></button>
+	<button id="later" class="plain" data-text="hide"></button>
 </div>
 <div id="picture" hidden></div>
 <div id="start">
 	<h1>ESCAPE</h1>
 	<p id="hint"></p>
-	<button id="play">Play</button>
-	<button id="file">Load a save file</button>
+	<button id="play" data-text="play"></button>
+	<button id="file" data-text="load"></button>
 	<input id="chooser" type="file" accept=".txt,.save" hidden>
 	<div id="bar" hidden><i></i></div>
 	<p id="problem" role="alert" hidden></p>
@@ -67,7 +67,22 @@ $GODOT_HEAD_INCLUDE
 const CONFIG = $GODOT_CONFIG;
 // Filled in by tools/web/pack.py: for each file its unpacked size and its gzipped parts.
 const FILES = {};
+// Also from there: the texts of content/text/web.csv in every language of the game.
+const TEXTS = {};
 const $ = (id) => document.getElementById(id);
+const language = (() => {
+	const same = (a, b) => a.toLowerCase().replace('-', '_') === b.toLowerCase();
+	for (const wanted of navigator.languages || [navigator.language]) {
+		const found = Object.keys(TEXTS).find((locale) => same(wanted, locale))
+			|| Object.keys(TEXTS).find((locale) => same(wanted.split('-')[0], locale.split('_')[0]));
+		if (found) return found;
+	}
+	return 'en';
+})();
+const say = (key, values = {}) => (TEXTS[language][key] || TEXTS.en[key])
+	.replace(/\{(\w+)\}/g, (all, name) => values[name] ?? all);
+document.documentElement.lang = language.replace('_', '-');
+for (const node of document.querySelectorAll('[data-text]')) node.textContent = say(node.dataset.text);
 const isTouch = matchMedia('(pointer: coarse)').matches;
 // The music follows when the game runs, so nobody waits for it.
 const MUSIC = 'music.pck';
@@ -78,7 +93,7 @@ function fail(error) {
 	console.error(error);
 	$('bar').hidden = true;
 	$('problem').hidden = false;
-	$('problem').textContent = 'The game could not start: ' + (error && error.message || error);
+	$('problem').textContent = say('failed', { reason: error && error.message || error });
 }
 
 // --- Picture size. The game is lit per pixel, so a phone's full resolution would be too slow.
@@ -134,29 +149,29 @@ function downloadHere(data, name = SAVE_NAME) {
 async function copySave(text) {
 	try {
 		await navigator.clipboard.writeText(text);
-		tell('This page may not save files, so your save was copied. Paste it into an empty text file and keep that. "Load a save file" on the start page opens it.');
+		tell(say('copied'));
 	} catch (error) {
 		console.warn('The save could not be copied:', error);
-		tell('This page may neither save nor copy your save. Open the game in another browser to keep your progress.');
+		tell(say('not_copied'));
 	}
 }
 $('download').addEventListener('click', async () => {
-	if (!newest) return tell('There is nothing to save yet.');
+	if (!newest) return tell(say('nothing'));
 	const text = newest.text;
 	if (!window.claude && window === window.top) {
 		downloadHere(text);
 	} else if (hostReady && !host) {
 		await copySave(text);
 	} else {
-		if (!hostReady) tell('One moment.');
+		if (!hostReady) tell(say('moment'));
 		try {
 			const files = await hostFiles;
 			if (!files) return await copySave(text);
 			await files.save({ filename: SAVE_NAME, data: text });
-			tell('Your save is a file now. "Load a save file" on the start page opens it.');
+			tell(say('saved'));
 		} catch (error) {
-			if (error?.code === 'declined') tell('The save was not downloaded. Download it before you close the page.');
-			else if (error?.code === 'rate_limited') tell('Wait a moment, then press the button again.');
+			if (error?.code === 'declined') tell(say('declined'));
+			else if (error?.code === 'rate_limited') tell(say('wait'));
 			else await copySave(text);
 		}
 	}
@@ -164,10 +179,10 @@ $('download').addEventListener('click', async () => {
 });
 // --- Pictures from the photo mode. game/photo/photo_album.gd is the other side.
 function showPicture(blob) {
-	const picture = Object.assign(new Image(), { src: URL.createObjectURL(blob), alt: 'Your picture' });
+	const picture = Object.assign(new Image(), { src: URL.createObjectURL(blob) });
 	const close = () => { URL.revokeObjectURL(picture.src); $('picture').hidden = true; $('canvas').focus(); };
-	$('picture').replaceChildren(picture, 'Hold or right-click the picture to save it. ',
-		Object.assign(document.createElement('button'), { textContent: 'Close', onclick: close }));
+	$('picture').replaceChildren(picture, `${say('picture')} `,
+		Object.assign(document.createElement('button'), { textContent: say('close'), onclick: close }));
 	$('picture').hidden = false;
 }
 window.escapePicture = async (name, base64) => {
@@ -187,7 +202,7 @@ $('chooser').addEventListener('change', async () => {
 	if (!file) return;
 	// Text that went through an editor may have other line ends, and the last one missing.
 	chosen = (await file.text()).replace(/\r\n?/g, '\n').trim() + '\n';
-	$('file').textContent = `${file.name} is loaded when you press Play`;
+	$('file').textContent = say('chosen', { file: file.name });
 });
 // Closing a tab hides it first. Phones often send only the first of the two.
 document.addEventListener('visibilitychange', () => { if (document.hidden) window.escapeLeaving?.(); });
@@ -277,8 +292,8 @@ async function addMusic(engine) {
 	window.escapeMusicArrived?.();
 }
 $('hint').textContent = isTouch
-	? `Left thumb moves, right thumb aims, and a tap strikes there. Best with sound. About ${Math.round(first.reduce((sum, file) => sum + file.packed, 0) / 1e6)} MB to load.`
-	: 'WASD and mouse, or a gamepad. Best with sound. Your progress is kept in this browser.';
+	? say('hint_touch', { size: Math.round(first.reduce((sum, file) => sum + file.packed, 0) / 1e6) })
+	: say('hint');
 $('play').addEventListener('click', () => {
 	if (isTouch) enterFullscreen();
 	start().catch(fail);
@@ -330,17 +345,17 @@ if (isTouch) {
 	const REACH = 48;
 	// Label, caption, button, distance from the right or left edge, and from the bottom.
 	const ROUND = [
-		['RT', 'Hit', 7, 'right', 176, 44, 64],
-		['X', 'Use', 2, 'right', 196, 118],
-		['A', 'Climb', 0, 'right', 128, 160],
-		['B', 'Dodge', 1, 'right', 52, 172],
-		['LT', 'Block', 6, 'right', 246, 52],
-		['Y', 'Tool', 3, 'right', 262, 112, 44],
-		['R3', 'Crouch', 11, 'left', 250, 44],
+		['RT', say('touch.hit'), 7, 'right', 176, 44, 64],
+		['X', say('touch.use'), 2, 'right', 196, 118],
+		['A', say('touch.climb'), 0, 'right', 128, 160],
+		['B', say('touch.dodge'), 1, 'right', 52, 172],
+		['LT', say('touch.block'), 6, 'right', 246, 52],
+		['Y', say('touch.tool'), 3, 'right', 262, 112, 44],
+		['R3', say('touch.crouch'), 11, 'left', 250, 44],
 	];
 	const WIDE = [
-		['Bag', 8, 'right', 72], ['Pause', 9, 'right', 10], ['RB heavy', 5, 'right', 134], ['LB shove', 4, 'right', 196],
-		['Light', 12, 'left', 10], ['Heal', 13, 'left', 72], ['◀ item', 14, 'left', 134], ['item ▶', 15, 'left', 196],
+		[say('touch.bag'), 8, 'right', 72], [say('touch.pause'), 9, 'right', 10], [`RB ${say('touch.heavy')}`, 5, 'right', 134], [`LB ${say('touch.shove')}`, 4, 'right', 196],
+		[say('touch.light'), 12, 'left', 10], [say('touch.heal'), 13, 'left', 72], [`◀ ${say('touch.item')}`, 14, 'left', 134], [`${say('touch.item')} ▶`, 15, 'left', 196],
 	];
 	const layer = $('touch');
 	// Shares of the screen that the buttons cover: the row at the top, the lower right corner,
@@ -375,7 +390,7 @@ if (isTouch) {
 		node.style.cssText = `${side}:${x}px;bottom:${y}px;${d ? `--d:${d}px;` : ''}${side === 'left' ? 'transform:translate(-50%,50%)' : ''}`;
 	}
 	// Menus are touched directly. Only a way back is left, for a screen that shows none.
-	const back = add('Back', '', 1);
+	const back = add(say('touch.back'), '', 1);
 	back.classList.add('wide', 'back');
 	back.style.cssText = 'right:10px;top:8px';
 	back.hidden = true;

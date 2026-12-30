@@ -6,6 +6,7 @@ The music becomes a file of its own, which the page fetches once the game runs.
 Usage: tools/web/pack.py build/web
 """
 
+import csv
 import gzip
 import json
 import sys
@@ -17,6 +18,8 @@ MUSIC = "music.pck"
 PART_BYTES = 15_000_000
 BIG = ("index.wasm", "index.pck", MUSIC)
 SLOT = "const FILES = {};"
+TEXT_SLOT = "const TEXTS = {};"
+TEXT = Path(__file__).resolve().parents[2] / "content/text"
 
 
 def pack(folder: Path) -> dict[str, dict[str, object]]:
@@ -36,13 +39,30 @@ def pack(folder: Path) -> dict[str, dict[str, object]]:
     return files
 
 
+def texts() -> dict[str, dict[str, str]]:
+    """What the page itself says, for each language. The keys come without their `web.`."""
+    result = {}
+    folders = {"en": TEXT} | {file.parent.name: file.parent for file in TEXT.glob("*/language.json")}
+    for locale, folder in folders.items():
+        path = folder / "web.csv"
+        if path.exists():
+            with path.open(newline="", encoding="utf-8") as handle:
+                rows = [row for row in csv.reader(handle) if row][1:]
+            result[locale] = {row[0].removeprefix("web."): row[1] for row in rows if row[1]}
+    return result
+
+
 def main() -> int:
     folder = Path(sys.argv[1])
     page = folder / "index.html"
     html = page.read_text(encoding="utf-8")
-    if html.count(SLOT) != 1:
-        print(f"{page} does not have the line {SLOT}", file=sys.stderr)
-        return 1
+    for slot in (SLOT, TEXT_SLOT):
+        if html.count(slot) != 1:
+            print(f"{page} does not have the line {slot}", file=sys.stderr)
+            return 1
+    # "<" could end the script that the texts are in.
+    said = json.dumps(texts(), ensure_ascii=False).replace("<", "\\u003c")
+    html = html.replace(TEXT_SLOT, f"const TEXTS = {said};")
     split(folder / "index.pck", folder / MUSIC)
     files = pack(folder)
     page.write_text(html.replace(SLOT, f"const FILES = {json.dumps(files)};"), encoding="utf-8")
