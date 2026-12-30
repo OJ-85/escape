@@ -90,7 +90,7 @@ func use_keyboard() -> void:
 
 func use_gamepad(from_joy: int) -> void:
 	joy = from_joy
-	_use(UiBindings.Device.GAMEPAD, family_of(Input.get_joy_name(joy)))
+	_use(UiBindings.Device.GAMEPAD, family_of(Services.platform.gamepad_name(joy)))
 
 
 ## Binds and stores. Returns the action that lost this input, as UiBindings.bind does.

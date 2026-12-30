@@ -64,3 +64,9 @@ func test_item_stacks_round_trip() -> void:
 	assert_eq(copy.count, 3)
 	assert_true(copy.can_merge(stack))
 	assert_false(copy.can_merge(ItemStack.create(&"item.x")))
+
+
+func test_without_a_store_its_services_have_safe_answers() -> void:
+	assert_eq(Services.platform.user_id(), "")
+	assert_eq(Services.platform.gamepad_name(0), Input.get_joy_name(0))
+	assert_false(Services.platform.open_keyboard(Rect2(0, 0, 100, 40)))
