@@ -59,6 +59,8 @@ Look at the whole of a region with `make golden FEATURE=<region>` or in its sand
 
 `RegionGroundLook` draws all open ground of a region with one material, also inside the places. Grounds meet along ragged edges, kerbs follow the road, and no patch of a texture repeats. A ground needs only one texture of 4 by 4 metres. Its ID has to be in `ground.rough` (it grew, so it may be turned) or `ground.built` (slabs, never turned) in `content/tuning/worldgen.json`. Ground that is in neither, such as floors, is drawn tile by tile.
 
+In a drawn region the land reaches into the rim of every place (`RegionFill`, 1 to 10 m), so none looks like a square cut out of it. That holds for the ground that makes up most of the rim, if it is `rough`. It is only a picture: nothing moves, and nobody walks differently.
+
 **Each region has ground of its own.** Region files and maps name the shared kinds, such as `tile.world.grass`. Where `tile.<region>.grass` exists, that is drawn instead, so adding a texture is all it takes. The textures are drawn in `tools/artgen/artgen/generators/ground_own.py`. The mild color tone of a region is under `post.regions` in `content/tuning/art.json`.
 
 ## What is left of what happened
