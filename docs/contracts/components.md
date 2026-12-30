@@ -18,7 +18,7 @@ Look components up in `_ready` or later. A component without an entity above it 
 | `Hitbox` | Area2D | A dangerous volume | `team`, `activate(info)`, `deactivate()`, `landed` |
 | `NoiseEmitter` | Node2D | Noises that characters hear | `emit_noise(&"noise.walk")`, `radius_scale` |
 | `LightSensor` | Node2D | How lit the entity is. Written only by the senses feature. | `exposure`, `uv`, `exposure_changed` |
-| `Interactable` | Area2D | Something to use | `prompt_key`, `hold_seconds`, `rank`, `enabled`, `condition`, `interacted` |
+| `Interactable` | Area2D | Something to use | `prompt_key`, `hold_seconds`, `rank`, `blocks_way`, `enabled`, `condition`, `interacted` |
 | `Interactor` | Area2D | Picks and uses the best interactable | `target`, `hold_progress`, `use()`, `player_controlled` |
 | `Saveable` | Node | Makes its parent part of the save | [saves.md](saves.md) |
 

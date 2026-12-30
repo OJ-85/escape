@@ -12,6 +12,9 @@ signal focus_changed(focused: bool)
 ## The highest rank in reach wins; distance decides between equals.
 @export var rank: int = 0
 @export var enabled: bool = true
+## Something shut that stops whoever walks, such as a door. Rank does not count against it for
+## things that are farther away, or a switch beside a door would keep the door shut.
+@export var blocks_way: bool = false
 
 ## Optional `func(actor: Node) -> bool` for conditions such as "the door is locked".
 var condition: Callable = Callable()

@@ -112,6 +112,16 @@ func test_interactor_prefers_rank_then_distance() -> void:
 	far.rank = 1
 	await wait_physics_frames(2)
 	assert_eq(interactor.target, far)
+	near.blocks_way = true
+	await wait_physics_frames(2)
+	assert_eq(interactor.target, near, "rank does not reach over a shut door")
+	near.position = Vector2(45, 0)
+	await wait_physics_frames(2)
+	assert_eq(interactor.target, far, "which has to be nearer for that")
+	near.position = Vector2(10, 0)
+	near.blocks_way = false
+	await wait_physics_frames(2)
+	assert_eq(interactor.target, far)
 	far.condition = func(_actor: Node) -> bool: return false
 	await wait_physics_frames(2)
 	assert_eq(interactor.target, near)
