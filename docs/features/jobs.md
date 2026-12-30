@@ -30,7 +30,7 @@ The objective types `clear_out` and `handle` and the condition `job_offered` can
 
 ## Why a job cannot get stuck
 
-- Places are landmarks, which every run has. A unit test draws twelve regions of each kind to make sure.
+- A target whose place is not part of the run is never offered. Give each kind of job at least one target in a place that every run has, so that there are always three on offer. A unit test checks both with twelve seeds.
 - The pack of a `clear` job comes when the player is there. Whoever is lost on the way is replaced.
 - No job names a place that can be a hideout, which is the player's own home, or the place where the giver stands. A unit test checks both.
 - What is hunted must be among the night spawns, so that more of them come.

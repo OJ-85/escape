@@ -168,3 +168,28 @@ func test_the_land_reaches_into_the_rim_of_a_place_but_not_into_its_middle() -> 
 					frayed += 1
 					assert_false(middle.has_point(cell), "%s in %s" % [cell, place.location_id])
 	assert_gt(frayed, 200)
+
+
+## Millrace has grass of its own, which must count as grass here too.
+func test_grass_in_a_scene_takes_on_the_ground_around_it() -> void:
+	var def: RegionDef = _changed(
+		func(data: Dictionary) -> void:
+			for yard: Dictionary in data["yards"]:
+				yard["tile"] = "tile.world.gravel"
+	)
+	var fill: RegionFill = RegionFill.new(RegionGenerator.generate(def, 1), 1)
+	var seen: int = 0
+	var green: int = 0
+	for scene: RegionPlace in fill.plan.places.filter(
+		func(place: RegionPlace) -> bool: return place.kind == RegionPlace.SCENE
+	):
+		var info: RegionPlaceInfo = scene.info()
+		var grass: int = Array(info.ground_names).find(RegionFill.SCENE_GROUND)
+		for index: int in info.ground.size():
+			if info.ground[index] == grass:
+				var row: int = scene.cell.y + floori(index / float(info.size.x))
+				var cell: int = row * fill.size.x + scene.cell.x + index % info.size.x
+				seen += 1
+				green += 1 if fill.paint_names[fill.paint[cell]].ends_with(".grass") else 0
+	assert_gt(seen, 100)
+	assert_eq(green, 0, "no green patches where nothing grows")

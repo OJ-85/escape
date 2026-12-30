@@ -231,6 +231,7 @@ func _add_condition() -> void:
 func _add_scenes() -> bool:
 	if not _def.drawn.has("scenes"):
 		return true
+	_siting.keep_free(RegionRoofways.corridors(_plan))
 	var inside: Callable = func(area: Rect2i) -> bool:
 		var off: Vector2 = Vector2(area.get_center() - (_plan.condition["cell"] as Vector2i))
 		return off.length() < (_plan.condition["radius"] as float) * 0.8

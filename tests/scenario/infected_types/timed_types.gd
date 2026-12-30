@@ -46,7 +46,7 @@ func test_a_mixed_crowd_of_60_holds_the_frame_budget() -> void:
 					kinds[infected.def_id] = true
 		last = Time.get_ticks_usec()
 	times.sort()
-	# The median, because other checks run on the same machine at the same time.
+	# The median, because other programs can slow down any single frame.
 	var median: float = times[floori(FRAMES / 2.0)]
 	gut.p("Frame: median %.2f ms, 95%% %.2f ms" % [median, times[floori(FRAMES * 0.95)]])
 	assert_lt(median, 1000.0 / 60.0)

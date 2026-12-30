@@ -14,6 +14,10 @@ const SIDES: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vect
 const WIDTH: int = 2
 ## Firm steps on both sides of a missing piece, enough to turn a corner and to land on.
 const FIRM: int = 2
+## On a drawn ground plan: the fewest cells between two roofs that are joined, so that a catwalk
+## in the middle keeps a railing on both sides, and the longest way when the rules give none.
+const LEAST_GAP: int = 4
+const REACH: float = 48.0
 
 ## Cells of the catwalks, all outside the places.
 var walk: Dictionary[Vector2i, bool] = {}
@@ -92,8 +96,21 @@ static func side_of(cell: Vector2i, size: Vector2i) -> Vector2i:
 # --- Which roofs are joined
 
 
+## The ground that a way between two roofs may need, whichever of them a run has.
+static func corridors(plan: RegionPlan) -> Array[Rect2i]:
+	var result: Array[Rect2i] = []
+	if not plan.def.roofways.is_empty():
+		for pair: Dictionary in _pairs(plan):
+			var from: Array = pair["from"]
+			var to: Array = pair["to"]
+			result.append_array(_stretches(from, to, pair["side"] as Vector2i))
+	return result
+
+
 ## Every two places that face each other across one road, with their closest ports.
 static func _pairs(plan: RegionPlan) -> Array[Dictionary]:
+	if plan.drawing != null:
+		return _pairs_in_reach(plan)
 	var ports: Array[Array] = []
 	for place: RegionPlace in plan.places:
 		ports.append(ports_of(place))
@@ -107,6 +124,62 @@ static func _pairs(plan: RegionPlan) -> Array[Dictionary]:
 				if not best.is_empty():
 					best.merge({"a": a, "b": b, "side": side})
 					result.append(best)
+	return result
+
+
+## On a drawn ground plan there are no blocks to compare. Two places are neighbours when a catwalk
+## of bearable length can run between them without passing over a third one.
+static func _pairs_in_reach(plan: RegionPlan) -> Array[Dictionary]:
+	var ports: Array[Array] = []
+	for place: RegionPlace in plan.places:
+		ports.append(ports_of(place))
+	var reach: float = plan.def.roofways.get("reach_m", REACH)
+	var result: Array[Dictionary] = []
+	for a: int in plan.places.size():
+		for b: int in plan.places.size():
+			if a == b or ports[a].is_empty() or ports[b].is_empty():
+				continue
+			for side: Vector2i in [Vector2i.RIGHT, Vector2i.DOWN]:
+				var off: Vector2i = plan.places[b].area().position - plan.places[a].area().end
+				var gap: int = off.x if side.x != 0 else off.y
+				if gap < LEAST_GAP or gap > reach:
+					continue
+				var best: Dictionary = _closest(ports[a], ports[b], side)
+				if best.is_empty():
+					continue
+				var stretches: Array[Rect2i] = _stretches(
+					best["from"] as Array, best["to"] as Array, side
+				)
+				if _length(stretches) <= reach and _is_clear(plan, stretches, a, b):
+					best.merge({"a": a, "b": b, "side": side})
+					result.append(best)
+	return result
+
+
+static func _length(stretches: Array[Rect2i]) -> int:
+	var length: int = 0
+	for stretch: Rect2i in stretches:
+		length += maxi(stretch.size.x, stretch.size.y) - WIDTH - 2
+	return length
+
+
+static func _is_clear(plan: RegionPlan, stretches: Array[Rect2i], a: int, b: int) -> bool:
+	for index: int in plan.places.size():
+		if index != a and index != b:
+			for stretch: Rect2i in stretches:
+				if stretch.intersects(plan.places[index].area()):
+					return false
+	return true
+
+
+## The straight pieces of a catwalk with its railings, as rectangles.
+static func _stretches(from: Array, to: Array, side: Vector2i) -> Array[Rect2i]:
+	var corners: Array[Vector2i] = _corners(from, to, side)
+	var result: Array[Rect2i] = []
+	for index: int in corners.size() - 1:
+		var low: Vector2i = corners[index].min(corners[index + 1])
+		var high: Vector2i = corners[index].max(corners[index + 1])
+		result.append(Rect2i(low, high - low + Vector2i.ONE * WIDTH).grow(1))
 	return result
 
 
@@ -192,15 +265,21 @@ func _build(pair: Dictionary) -> void:
 	links.append({"a": pair["a"], "b": pair["b"], "kind": kind})
 
 
-## The corners of a catwalk, step by step: out to the middle of the road, along it, and on.
-func _route(from: Array, to: Array, side: Vector2i) -> Array[Vector2i]:
+## Where a catwalk starts, turns twice and ends: out to the middle of the road, along it, and on.
+static func _corners(from: Array, to: Array, side: Vector2i) -> Array[Vector2i]:
 	var start: Vector2i = (from[0] as Vector2i) + side
 	var end: Vector2i = (to[0] as Vector2i) - side
 	var across: Vector2i = Vector2i(side.y, side.x)
 	var middle: Vector2i = start + Vector2i(Vector2((end - start) * side) / 2.0)
 	var turn: Vector2i = middle * side + end * across
-	var route: Array[Vector2i] = [start]
-	for goal: Vector2i in [middle, turn, end]:
+	return [start, middle, turn, end]
+
+
+## The same, step by step.
+func _route(from: Array, to: Array, side: Vector2i) -> Array[Vector2i]:
+	var corners: Array[Vector2i] = _corners(from, to, side)
+	var route: Array[Vector2i] = [corners[0]]
+	for goal: Vector2i in corners.slice(1):
 		while route[-1] != goal:
 			route.append(route[-1] + (goal - route[-1]).sign())
 	return route
