@@ -39,7 +39,7 @@ static func details() -> String:
 		"\n"
 		. join(
 			[
-				"Escape %s" % (version if version != "" else "(no version)"),
+				"Escape %s" % (version if version != "" else "?"),
 				"Store: %s" % Services.platform.store_name(),
 				"System: %s %s" % [OS.get_distribution_name(), OS.get_version()],
 				"Processor: %s" % OS.get_processor_name(),

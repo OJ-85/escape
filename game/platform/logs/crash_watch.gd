@@ -33,7 +33,7 @@ func begin(path: String) -> void:
 	has_crashed = FileAccess.file_exists(path)
 	var file: FileAccess = FileAccess.open(path, FileAccess.WRITE)
 	if file != null:
-		file.store_string("The game is running, or it crashed.\n")
+		file.store_string("running\n")
 
 
 func end() -> void:
