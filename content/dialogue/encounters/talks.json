@@ -651,7 +651,7 @@
               {"do": "pass_time", "minutes": 60},
               {"do": "reputation", "faction": "faction.ferrymen", "amount": 6},
               {"do": "give_item", "item": "item.fuel"},
-              {"do": "encounter_end"}
+              {"do": "set_flag", "flag": "encounters.bram_pushed"}, {"do": "encounter_end"}
             ]
           },
           {"text_key": "encounters.broken_wheel.a_c2", "to": "what"},
@@ -669,7 +669,7 @@
               {"do": "pass_time", "minutes": 60},
               {"do": "reputation", "faction": "faction.ferrymen", "amount": 6},
               {"do": "give_item", "item": "item.fuel"},
-              {"do": "encounter_end"}
+              {"do": "set_flag", "flag": "encounters.bram_pushed"}, {"do": "encounter_end"}
             ]
           },
           {
@@ -759,9 +759,9 @@
           {
             "text_key": "encounters.stowaway.a_c1",
             "to": "dock",
-            "effects": [{"do": "reputation", "faction": "faction.ferrymen", "amount": 5}, {"do": "give_item", "item": "item.bolts", "count": 6}, {"do": "encounter_end"}]
+            "effects": [{"do": "reputation", "faction": "faction.ferrymen", "amount": 5}, {"do": "give_item", "item": "item.bolts", "count": 6}, {"do": "set_flag", "flag": "encounters.stowaway_dock"}, {"do": "encounter_end"}]
           },
-          {"text_key": "encounters.stowaway.a_c2", "to": "inland", "effects": [{"do": "give_item", "item": "item.tape", "count": 2}, {"do": "encounter_end"}]},
+          {"text_key": "encounters.stowaway.a_c2", "to": "inland", "effects": [{"do": "give_item", "item": "item.tape", "count": 2}, {"do": "set_flag", "flag": "encounters.stowaway_inland"}, {"do": "encounter_end"}]},
           {"text_key": "encounters.stowaway.a_c3", "to": "end"}
         ]
       },
@@ -842,7 +842,7 @@
             "text_key": "encounters.firewood.a_c1",
             "to": "tea",
             "when": [{"if": "item", "item": "item.wood", "count": 4}],
-            "effects": [{"do": "take_item", "item": "item.wood", "count": 4}, {"do": "give_item", "item": "item.pine_tea", "count": 2}, {"do": "encounter_end"}]
+            "effects": [{"do": "take_item", "item": "item.wood", "count": 4}, {"do": "give_item", "item": "item.pine_tea", "count": 2}, {"do": "set_flag", "flag": "encounters.widow_warm"}, {"do": "encounter_end"}]
           },
           {
             "text_key": "encounters.firewood.a_c2",
@@ -851,7 +851,7 @@
               {"do": "pass_time", "minutes": 60},
               {"do": "give_item", "item": "item.pine_tea", "count": 2},
               {"do": "experience", "tree": "force", "amount": 30},
-              {"do": "encounter_end"}
+              {"do": "set_flag", "flag": "encounters.widow_warm"}, {"do": "encounter_end"}
             ]
           },
           {"text_key": "encounters.firewood.a_c3", "to": "end"}
@@ -878,7 +878,7 @@
               {"do": "pass_time", "minutes": 10},
               {"do": "give_item", "item": "item.bolts", "count": 8},
               {"do": "experience", "tree": "wits", "amount": 20},
-              {"do": "encounter_end"}
+              {"do": "set_flag", "flag": "encounters.hunter_free"}, {"do": "encounter_end"}
             ]
           },
           {
@@ -888,7 +888,7 @@
               {"do": "give_item", "item": "item.crossbow"},
               {"do": "encounter_noise", "noise": "noise.humans.shout"},
               {"do": "encounter_release", "group": "heard"},
-              {"do": "encounter_end"}
+              {"do": "set_flag", "flag": "encounters.hunter_robbed"}, {"do": "encounter_end"}
             ]
           },
           {"text_key": "encounters.snare.a_c3", "to": "end"}
@@ -954,7 +954,7 @@
               {"do": "give_item", "item": "item.rifle_rounds", "count": 16},
               {"do": "give_item", "item": "item.first_aid_kit"},
               {"do": "experience", "tree": "wits", "amount": 40},
-              {"do": "encounter_end"}
+              {"do": "set_flag", "flag": "encounters.lowe_jacket"}, {"do": "encounter_end"}
             ]
           },
           {
@@ -965,7 +965,7 @@
               {"do": "take_item", "item": "item.cloth", "count": 3},
               {"do": "give_item", "item": "item.rifle_rounds", "count": 10},
               {"do": "experience", "tree": "wits", "amount": 25},
-              {"do": "encounter_end"}
+              {"do": "set_flag", "flag": "encounters.lowe_poncho"}, {"do": "encounter_end"}
             ]
           },
           {"text_key": "encounters.deserter.a_c3", "to": "ruts", "effects": [{"do": "give_item", "item": "item.rifle_rounds", "count": 4}, {"do": "encounter_end"}]},

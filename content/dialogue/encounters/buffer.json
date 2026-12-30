@@ -1,0 +1,188 @@
+[
+  {
+    "id": "dialogue.encounters.off_duty",
+    "npc": "npc.encounters.deserter",
+    "when": [{"if": "encounter", "encounter": "encounter.off_duty"}],
+    "start": [
+      {"to": "poncho", "when": [{"if": "flag", "flag": "encounters.lowe_poncho"}]},
+      {"to": "jacket", "when": [{"if": "flag", "flag": "encounters.lowe_jacket"}]},
+      {"to": "bare"}
+    ],
+    "nodes": [
+      {
+        "id": "poncho",
+        "lines": [
+          {"text_key": "encounters.off_duty.poncho_1", "narration": true},
+          {"text_key": "encounters.off_duty.poncho_2"}
+        ],
+        "choices": [
+          {
+            "text_key": "encounters.off_duty.poncho_c1",
+            "to": "sorrel",
+            "effects": [
+              {"do": "give_item", "item": "item.first_aid_kit"},
+              {"do": "experience", "tree": "wits", "amount": 30},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.off_duty.poncho_c2",
+            "to": "walk",
+            "effects": [{"do": "give_item", "item": "item.rifle_rounds", "count": 6}, {"do": "encounter_end"}]
+          }
+        ]
+      },
+      {
+        "id": "jacket",
+        "lines": [{"text_key": "encounters.off_duty.jacket_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.off_duty.jacket_c1",
+            "to": "sorrel",
+            "effects": [
+              {"do": "give_item", "item": "item.first_aid_kit"},
+              {"do": "experience", "tree": "wits", "amount": 30},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.off_duty.jacket_c2",
+            "to": "pump",
+            "effects": [
+              {"do": "give_item", "item": "item.rifle_rounds", "count": 6},
+              {"do": "experience", "tree": "wits", "amount": 10},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bare",
+        "lines": [{"text_key": "encounters.off_duty.bare_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.off_duty.bare_c1",
+            "to": "sorrel",
+            "effects": [
+              {"do": "give_item", "item": "item.first_aid_kit"},
+              {"do": "experience", "tree": "wits", "amount": 30},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.off_duty.bare_c2",
+            "to": "cloth",
+            "when": [{"if": "item", "item": "item.cloth", "count": 2}],
+            "effects": [
+              {"do": "take_item", "item": "item.cloth", "count": 2},
+              {"do": "give_item", "item": "item.rifle_rounds", "count": 10},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {"id": "sorrel", "lines": [{"text_key": "encounters.off_duty.sorrel_1"}], "next": [{"to": "end"}]},
+      {"id": "walk", "lines": [{"text_key": "encounters.off_duty.walk_1"}], "next": [{"to": "end"}]},
+      {"id": "pump", "lines": [{"text_key": "encounters.off_duty.pump_1"}], "next": [{"to": "end"}]},
+      {"id": "cloth", "lines": [{"text_key": "encounters.off_duty.cloth_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.last_flag",
+    "npc": "npc.encounters.nobody",
+    "when": [{"if": "encounter", "encounter": "encounter.last_flag"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "encounters.last_flag.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "encounters.last_flag.a_c1",
+            "to": "line",
+            "effects": [
+              {"do": "pass_time", "minutes": 20},
+              {"do": "give_item", "item": "item.pipe_bomb"},
+              {"do": "give_item", "item": "item.scrap", "count": 3},
+              {"do": "experience", "tree": "wits", "amount": 30},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.last_flag.a_c2",
+            "to": "broom",
+            "effects": [{"do": "give_item", "item": "item.wood"}, {"do": "encounter_end"}]
+          },
+          {
+            "text_key": "encounters.last_flag.a_c3",
+            "to": "leave",
+            "effects": [{"do": "experience", "tree": "wits", "amount": 10}, {"do": "encounter_end"}]
+          }
+        ]
+      },
+      {
+        "id": "line",
+        "lines": [{"text_key": "encounters.last_flag.line_1", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "broom",
+        "lines": [{"text_key": "encounters.last_flag.broom_1", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "leave",
+        "lines": [{"text_key": "encounters.last_flag.leave_1", "narration": true}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.encounters.loudspeaker",
+    "npc": "npc.encounters.nobody",
+    "when": [{"if": "encounter", "encounter": "encounter.loudspeaker"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "encounters.loudspeaker.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "encounters.loudspeaker.a_c1",
+            "to": "cut",
+            "effects": [
+              {"do": "give_item", "item": "item.electronics", "count": 2},
+              {"do": "give_item", "item": "item.battery"},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.loudspeaker.a_c2",
+            "to": "say",
+            "effects": [
+              {"do": "encounter_noise", "noise": "noise.humans.shout"},
+              {"do": "reputation", "faction": "faction.holdouts", "amount": 3},
+              {"do": "experience", "tree": "wits", "amount": 35},
+              {"do": "encounter_release", "group": "heard"},
+              {"do": "encounter_end"}
+            ]
+          },
+          {"text_key": "encounters.loudspeaker.a_c3", "to": "end", "effects": [{"do": "encounter_end"}]}
+        ]
+      },
+      {
+        "id": "cut",
+        "lines": [{"text_key": "encounters.loudspeaker.cut_1", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "say",
+        "lines": [
+          {"text_key": "encounters.loudspeaker.say_1", "narration": true},
+          {"text_key": "encounters.loudspeaker.say_2", "narration": true}
+        ],
+        "next": [{"to": "end"}]
+      }
+    ]
+  }
+]

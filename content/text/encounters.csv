@@ -404,3 +404,115 @@ encounters.phone_booth.a_c2,Hang up.
 encounters.phone_booth.a_c3,Take the phone apart.
 encounters.phone_booth.one_1,"""Thank you. Please remain at your location."" The coin box drops open. Then, from around the corner, comes the sound of boots."
 encounters.phone_booth.parts_1,"It rings once more in your hands, and stops."
+encounters.partner.hint,"There! That's my partner! I told you, enormous!"
+encounters.partner.busy_1,"Little help? Little help, partner?"
+encounters.partner.safe_1,"They wanted the crate. I said fine, open it. They didn't like what was in it, and then it was my fault."
+encounters.partner.safe_c1,What was in it?
+encounters.partner.safe_c2,Get it to the dock.
+encounters.partner.shoes_1,"Shoes. All lefts. The rights go out tomorrow, on another boat. That's how you stop people stealing shoes."
+encounters.partner.shoes_c1,Get it to the dock.
+encounters.partner.dock_1,"On my way. Here, it was going to fall off the cart anyhow. Bram pays."
+encounters.laps.hint,Hey. Hey! It's me. From the box.
+encounters.laps.dock_1,"I found Ruiz! South, like you said. She gave me a chair. She's got me writing down trains that don't come."
+encounters.laps.dock_c1,How many so far?
+encounters.laps.inland_1,"I went inland. It's mostly walls. So I came back for my wrench, and then I sort of sat down."
+encounters.laps.inland_c1,Is the box still dry?
+encounters.laps.inland_c2,Go to the dock. Ask for Ruiz.
+encounters.laps.shut_1,"Nobody knocked. So I knocked. From the inside. And then I thought, well, that's a knock."
+encounters.laps.shut_c1,Go to the dock. Ask for Ruiz.
+encounters.laps.shut_c2,How does it feel out here?
+encounters.laps.trains_1,Zero. But it's a really tidy zero. She said to give these to whoever sent me.
+encounters.laps.box_1,Bone dry. You could use it. I picked the padlock so many times the picks know the way.
+encounters.laps.dock_now_1,Ruiz. Okay. Is it far? It doesn't matter. It's more than four steps.
+encounters.laps.out_1,"Big. Um. Really big. Is it always this loud? Here, I had these for the dark."
+encounters.burning_goods.hint,Soldiers. They're burning crates so that nobody else can have them.
+encounters.burning_goods.seen,Thick smoke over the yards. It smells of plastic.
+encounters.crane_gang.hint,"Leave it! Leave the forklift, they're coming!"
+encounters.angler.name,Man with a fishing rod
+encounters.angler.bark_1,Shh. He's down there.
+encounters.storm_drain.a_1,He sits on an upturned bucket and holds a fishing rod over a storm drain. The line goes a long way down.
+encounters.storm_drain.a_2,"Eels. They come up with the tide. Got one like my leg last week. Lost him. Got one like my thumb, ate him."
+encounters.storm_drain.a_c1,Clean water for something hot.
+encounters.storm_drain.a_c2,What do you use for bait?
+encounters.storm_drain.a_c3,Good luck.
+encounters.storm_drain.bait_1,"You want lunch, or you want to know?"
+encounters.storm_drain.bait_c1,Clean water for something hot.
+encounters.storm_drain.bait_c2,I want to know.
+encounters.storm_drain.meal_1,That's a fair swap. Don't look at it too long. It's better if you don't look.
+encounters.storm_drain.know_1,Thumbs like that don't grow on trees. ... Canned corn. It's canned corn! You should see your face.
+encounters.live_hive.hint,"You. Come here a minute, would you?"
+encounters.live_hive.friend_1,"You're the one with the wood. I've got a hive here that isn't dead. I had to tell somebody, and you're the only somebody I know."
+encounters.live_hive.friend_c1,Show me.
+encounters.live_hive.friend_c2,Could you spare anything?
+encounters.live_hive.stranger_1,You went by me the other day. That's all right. Listen. Put your ear on that box and tell me I'm not making it up.
+encounters.live_hive.stranger_c1,Put your ear to the box.
+encounters.live_hive.stranger_c2,Not now.
+encounters.live_hive.show_1,"It hums, low and even, like a refrigerator in another room. Neither of you says anything for quite a while."
+encounters.live_hive.show_2,"There. Now hold still, you're bleeding on my bees. Honey's good for that."
+encounters.live_hive.spare_1,"My husband's pills. He's done with them, and you walk the way he did. Take them, take them."
+encounters.two_bent_bolts.hint,Hold it there. I know that walk.
+encounters.two_bent_bolts.friend_1,"Got him. What I set the snare for. Took both the bent bolts, and I had to throw a boot. Half's yours, that's only fair."
+encounters.two_bent_bolts.friend_c1,I'll take half.
+encounters.two_bent_bolts.friend_c2,Keep it. Show me the snare.
+encounters.two_bent_bolts.robbed_1,"He has a pistol now. It's pointed at the ground, for the time being."
+encounters.two_bent_bolts.robbed_2,I think you've got something of mine. It's got a string on it.
+encounters.two_bent_bolts.robbed_c1,Give the crossbow back.
+encounters.two_bent_bolts.robbed_c2,I sold it. Take what I got for it.
+encounters.two_bent_bolts.robbed_c3,I needed it more.
+encounters.two_bent_bolts.left_1,"A moment, you said. I was there till dark, you know. Counting moments."
+encounters.two_bent_bolts.left_c1,I'm sorry.
+encounters.two_bent_bolts.left_c2,You got out.
+encounters.two_bent_bolts.half_1,It's tough as a belt. Chew it like you mean it.
+encounters.two_bent_bolts.learn_1,"Loop, peg, and then you go away. That's the hard part. Folks can't go away."
+encounters.two_bent_bolts.back_1,"Huh. Well. I had a whole speech. I practiced it on a tree. Here, eat something."
+encounters.two_bent_bolts.paid_1,That's not what it's worth. But I guess it's what I'm going to get. Go on.
+encounters.two_bent_bolts.fight_1,"He nods, as if you had told him the time."
+encounters.two_bent_bolts.sorry_1,Yep.
+encounters.two_bent_bolts.out_1,My foot did. I'm still short a boot.
+encounters.radio_pyre.use,Look into the fire
+encounters.radio_pyre.hint,"Two of the Choir, feeding a fire. The others are asleep around it."
+encounters.radio_pyre.seen,"White smoke above the trees, very straight."
+encounters.radio_pyre.a_1,"Radios. Dozens of them, a television, a baby monitor and a hearing aid. The robed ones watch your hands and say nothing."
+encounters.radio_pyre.a_c1,Lay a battery in the fire.
+encounters.radio_pyre.a_c2,Pull out what still works.
+encounters.radio_pyre.a_c3,Step back.
+encounters.radio_pyre.add_1,"It pops. One of them bows to you, slightly, as people do on stairs."
+encounters.radio_pyre.rob_1,"Nobody stops you. One of them is counting what you take, on their fingers."
+encounters.singing_road.hint,"Soldiers beside a truck, and singing. The singing is getting closer."
+encounters.off_duty.hint,Psst. Down here. It's me. Off duty.
+encounters.off_duty.poncho_1,He lies flat behind the stump under three pieces of cloth.
+encounters.off_duty.poncho_2,They walked right by me. Twice. I was a cactus the whole time.
+encounters.off_duty.poncho_c1,Find Sergeant Sorrel's people. They don't ask.
+encounters.off_duty.poncho_c2,Get up slowly. Walk behind me.
+encounters.off_duty.jacket_1,"One of them asked me for directions. I've got a jacket on, so he asked me for directions! I sent him to the pump station."
+encounters.off_duty.jacket_c1,Find Sergeant Sorrel's people. They don't ask.
+encounters.off_duty.jacket_c2,What's at the pump station?
+encounters.off_duty.bare_1,"Still in uniform. I know. I tried it without, and there's thistles."
+encounters.off_duty.bare_c1,Find Sergeant Sorrel's people. They don't ask.
+encounters.off_duty.bare_c2,Here. Cloth. Cover up.
+encounters.off_duty.sorrel_1,"Sorrel. Like the horse? Okay. Okay! Take the kit, it's got somebody's name on it and it isn't mine."
+encounters.off_duty.walk_1,"Slowly. Right. I'm just a, what grows here? Nothing grows here. I'm nothing. I'm walking."
+encounters.off_duty.pump_1,No idea! I've never been! It felt great!
+encounters.off_duty.cloth_1,Thanks. Do I look like a civilian? Don't tell me.
+encounters.last_flag.use,Look at the broom
+encounters.last_flag.hint,A kitchen broom is leaning on a mine sign.
+encounters.last_flag.a_1,"Little flags run from here to the wire in a line, very straight. The last one is a dish towel. On it, in marker: I'M THROUGH. MIND THIS ONE, HE'S SLY."
+encounters.last_flag.a_c1,"Walk her line, and take what she dug up."
+encounters.last_flag.a_c2,Take the broom.
+encounters.last_flag.a_c3,Leave it for the next one.
+encounters.last_flag.line_1,"She has laid them out beside the path in order of size, wiped clean."
+encounters.last_flag.broom_1,It's only a broom. The bristles are worn down on the left.
+encounters.last_flag.leave_1,"You straighten it, so that it can be seen from the road."
+encounters.back_to_back.hint,"Two soldiers, back to back, and everything in the field is walking toward them."
+encounters.back_to_back.seen,Orange smoke. Somebody out there wants to be found.
+encounters.loudspeaker.name,Loudspeaker
+encounters.loudspeaker.use,Open the gray box
+encounters.loudspeaker.hint,Good afternoon. You are doing very well. Please remain where you are.
+encounters.loudspeaker.a_1,"A speaker on a pole, a cable and a gray box. It has said the same three sentences since the first week. Inside the box is a microphone."
+encounters.loudspeaker.a_c1,Cut the cable.
+encounters.loudspeaker.a_c2,Say something.
+encounters.loudspeaker.a_c3,Leave it on.
+encounters.loudspeaker.cut_1,In the quiet you notice how long you had been standing still.
+encounters.loudspeaker.say_1,"You say that you are here, and that it isn't true about remaining. It comes back to you off the wall, a second late, in your own voice."
+encounters.loudspeaker.say_2,You weren't the only one listening.
+encounters.wire_cutters.hint,Hurry it up! I can hear one! I can hear it humming!

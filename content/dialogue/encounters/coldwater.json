@@ -1,0 +1,192 @@
+[
+  {
+    "id": "dialogue.encounters.live_hive",
+    "npc": "npc.encounters.widow",
+    "when": [{"if": "encounter", "encounter": "encounter.live_hive"}],
+    "start": [{"to": "friend", "when": [{"if": "flag", "flag": "encounters.widow_warm"}]}, {"to": "stranger"}],
+    "nodes": [
+      {
+        "id": "friend",
+        "lines": [{"text_key": "encounters.live_hive.friend_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.live_hive.friend_c1",
+            "to": "show",
+            "effects": [
+              {"do": "pass_time", "minutes": 20},
+              {"do": "give_item", "item": "item.bandage", "count": 3},
+              {"do": "experience", "tree": "wits", "amount": 30},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.live_hive.friend_c2",
+            "to": "spare",
+            "effects": [{"do": "give_item", "item": "item.painkillers", "count": 2}, {"do": "encounter_end"}]
+          }
+        ]
+      },
+      {
+        "id": "stranger",
+        "lines": [{"text_key": "encounters.live_hive.stranger_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.live_hive.stranger_c1",
+            "to": "show",
+            "effects": [
+              {"do": "pass_time", "minutes": 20},
+              {"do": "give_item", "item": "item.bandage", "count": 2},
+              {"do": "experience", "tree": "wits", "amount": 20},
+              {"do": "encounter_end"}
+            ]
+          },
+          {"text_key": "encounters.live_hive.stranger_c2", "to": "end"}
+        ]
+      },
+      {
+        "id": "show",
+        "lines": [
+          {"text_key": "encounters.live_hive.show_1", "narration": true},
+          {"text_key": "encounters.live_hive.show_2"}
+        ],
+        "next": [{"to": "end"}]
+      },
+      {"id": "spare", "lines": [{"text_key": "encounters.live_hive.spare_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.two_bent_bolts",
+    "npc": "npc.encounters.hunter",
+    "when": [{"if": "encounter", "encounter": "encounter.two_bent_bolts"}],
+    "start": [
+      {"to": "friend", "when": [{"if": "flag", "flag": "encounters.hunter_free"}]},
+      {"to": "robbed", "when": [{"if": "flag", "flag": "encounters.hunter_robbed"}]},
+      {"to": "left"}
+    ],
+    "nodes": [
+      {
+        "id": "friend",
+        "lines": [{"text_key": "encounters.two_bent_bolts.friend_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.two_bent_bolts.friend_c1",
+            "to": "half",
+            "effects": [
+              {"do": "give_item", "item": "item.jerky", "count": 3},
+              {"do": "experience", "tree": "wits", "amount": 15},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.two_bent_bolts.friend_c2",
+            "to": "learn",
+            "effects": [
+              {"do": "pass_time", "minutes": 30},
+              {"do": "experience", "tree": "wits", "amount": 50},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "robbed",
+        "lines": [
+          {"text_key": "encounters.two_bent_bolts.robbed_1", "narration": true},
+          {"text_key": "encounters.two_bent_bolts.robbed_2"}
+        ],
+        "choices": [
+          {
+            "text_key": "encounters.two_bent_bolts.robbed_c1",
+            "to": "back",
+            "when": [{"if": "item", "item": "item.crossbow"}],
+            "effects": [
+              {"do": "take_item", "item": "item.crossbow"},
+              {"do": "give_item", "item": "item.jerky", "count": 2},
+              {"do": "experience", "tree": "wits", "amount": 25},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.two_bent_bolts.robbed_c2",
+            "to": "paid",
+            "when": [{"if": "item", "item": "item.scrap", "count": 4}],
+            "effects": [{"do": "take_item", "item": "item.scrap", "count": 4}, {"do": "encounter_end"}]
+          },
+          {
+            "text_key": "encounters.two_bent_bolts.robbed_c3",
+            "to": "fight",
+            "effects": [{"do": "encounter_turn"}, {"do": "encounter_end"}]
+          }
+        ]
+      },
+      {
+        "id": "left",
+        "lines": [{"text_key": "encounters.two_bent_bolts.left_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.two_bent_bolts.left_c1",
+            "to": "sorry",
+            "effects": [{"do": "experience", "tree": "wits", "amount": 5}, {"do": "encounter_end"}]
+          },
+          {"text_key": "encounters.two_bent_bolts.left_c2", "to": "out", "effects": [{"do": "encounter_end"}]}
+        ]
+      },
+      {"id": "half", "lines": [{"text_key": "encounters.two_bent_bolts.half_1"}], "next": [{"to": "end"}]},
+      {"id": "learn", "lines": [{"text_key": "encounters.two_bent_bolts.learn_1"}], "next": [{"to": "end"}]},
+      {"id": "back", "lines": [{"text_key": "encounters.two_bent_bolts.back_1"}], "next": [{"to": "end"}]},
+      {"id": "paid", "lines": [{"text_key": "encounters.two_bent_bolts.paid_1"}], "next": [{"to": "end"}]},
+      {
+        "id": "fight",
+        "lines": [{"text_key": "encounters.two_bent_bolts.fight_1", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {"id": "sorry", "lines": [{"text_key": "encounters.two_bent_bolts.sorry_1"}], "next": [{"to": "end"}]},
+      {"id": "out", "lines": [{"text_key": "encounters.two_bent_bolts.out_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.radio_pyre",
+    "npc": "npc.encounters.nobody",
+    "when": [{"if": "encounter", "encounter": "encounter.radio_pyre"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "encounters.radio_pyre.a_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "encounters.radio_pyre.a_c1",
+            "to": "add",
+            "when": [{"if": "item", "item": "item.battery"}],
+            "effects": [
+              {"do": "take_item", "item": "item.battery"},
+              {"do": "reputation", "faction": "faction.choir", "amount": 6},
+              {"do": "experience", "tree": "wits", "amount": 20},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.radio_pyre.a_c2",
+            "to": "rob",
+            "effects": [
+              {"do": "give_item", "item": "item.electronics", "count": 3},
+              {"do": "reputation", "faction": "faction.choir", "amount": -8},
+              {"do": "encounter_end"}
+            ]
+          },
+          {"text_key": "encounters.radio_pyre.a_c3", "to": "end", "effects": [{"do": "encounter_end"}]}
+        ]
+      },
+      {
+        "id": "add",
+        "lines": [{"text_key": "encounters.radio_pyre.add_1", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "rob",
+        "lines": [{"text_key": "encounters.radio_pyre.rob_1", "narration": true}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  }
+]
