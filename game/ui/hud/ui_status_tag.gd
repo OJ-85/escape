@@ -28,6 +28,7 @@ func _ready() -> void:
 	position += Vector2(MARGIN, -MARGIN)
 	modulate.a = 0.0
 	Events.player.spawned.connect(_follow)
+	(Events.domain(&"melee") as MeleeEvents).refused.connect(_on_refused)
 	_follow(get_tree().get_first_node_in_group(Groups.PLAYER))
 
 
@@ -44,6 +45,11 @@ func _follow(player: Node) -> void:
 	_player = player
 	if player != null:
 		model.start(_health(), _meter(MeterComponent.STAMINA), _meter(MeterComponent.VIRAL_LOAD))
+
+
+func _on_refused(entity: Node) -> void:
+	if entity == _player:
+		model.refuse()
 
 
 func _health() -> float:
@@ -80,6 +86,11 @@ func _draw() -> void:
 	var tired: bool = model.is_stamina_critical()
 	var stamina_colour: Color = Color(_colour(&"accent"), 0.55 if tired else 1.0)
 	_draw_bar(66.0, 8.0, &"ui.tag.stamina", model.stamina, stamina_colour, 0.0)
+	if model.refusal > 0.0:
+		var frame: Rect2 = Rect2(BAR_LEFT, 86.0, BAR_WIDTH, 8.0).grow(4.0)
+		var warning: Color = Color(_colour(&"danger"), model.refusal)
+		draw_rect(frame, Color(warning, model.refusal * 0.5))
+		draw_rect(frame, warning, false, 3.0)
 
 
 func _draw_viral_load() -> void:

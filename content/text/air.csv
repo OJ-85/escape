@@ -6,9 +6,9 @@ air.need.airframe_hint,"It stands east of the hangar at Tanner Field, in Coldwat
 air.need.pilot,A pilot
 air.need.pilot_hint,Somebody at the fire tower in Coldwater watches the sky.
 air.need.rotor,A rotor blade
-air.need.rotor_hint,The Authority lost a helicopter on the roof of Meridian Tower in Brennock. It has blades left.
+air.need.rotor_hint,The Authority lost a helicopter on the roof of Meridian Tower in Brennock. Its blades are still somewhere in the city.
 air.need.avionics,Flight instruments
-air.need.avionics_hint,The Authority mends its drones in a shed in the Buffer.
+air.need.avionics_hint,The Authority flies drones all over the Buffer. Take one apart.
 air.need.fuel,Clean aviation fuel
 air.need.fuel_hint,The drums at Tanner Field have water in them. Pump it out and filter it through cloth at a workbench.
 air.need.lights,Working lights on the field
@@ -30,12 +30,12 @@ air.pilot.first_3,"Lou Fenwick. I flew the medevac for Ostrander. Brought their 
 air.pilot.first_c1,Does it still fly?
 air.pilot.first_c2,Why didn't you leave?
 air.pilot.why_1,"Tried. Something hit the rotor over the tree line, and I put it down at Tanner Field. Textbook landing. No witnesses, naturally."
-air.pilot.why_2,Few weeks later an Authority crew tried the same line and got further. What's left of them is on a roof in Brennock.
+air.pilot.why_2,Few weeks later an Authority crew tried the same line and got farther. What's left of them is on a roof in Brennock.
 air.pilot.why_c1,Does yours still fly?
 air.pilot.fly_1,"Blade, no. Instruments, no. Fuel, there's a pond in it. And a night's work with the lights on, that's the item that gets you killed."
 air.pilot.fly_2,"Last on the list, pilot. See remarks."
 air.pilot.need_1,"They hold out a hand. It shakes, and the veins on the back of it have gone white."
-air.pilot.need_2,"Bitten, nine days back. Two doses of suppressant would hold this still long enough. Till then I wouldn't get in with me."
+air.pilot.need_2,"Bitten, last week. Two doses of suppressant would hold this still long enough. Till then I wouldn't get in with me."
 air.pilot.need_c1,Here. Two doses.
 air.pilot.need_c2,I'll find some.
 air.pilot.again_1,Fourteen seconds. Still. Anything for the hand?
@@ -63,11 +63,11 @@ air.pilot.help,Bring Lou Fenwick two doses of suppressant
 air.pilot.title,Somebody who can fly
 air.pilot.summary,A helicopter without a pilot is a shed. Somebody at the fire tower in Coldwater watches the sky.
 air.rotor.take,Take a rotor blade from the wreck on Meridian Tower
-air.rotor.title,A blade from the roof
+air.rotor.title,A blade for the medevac
 air.rotor.summary,An Authority helicopter came down on Meridian Tower in Brennock. It was the same model.
 air.avionics.take,Take the instruments from the drone shed in the Buffer
 air.avionics.title,Something that knows which way is up
-air.avionics.summary,The Authority mends its drones in a shed in the Buffer. What tells a drone where the ground is can tell a pilot too.
+air.avionics.summary,What tells a drone where the ground is can tell a pilot too. The Authority flies plenty of them in the Buffer.
 air.fuel.pump,Pump the fuel out of the drums at Tanner Field
 air.fuel.filter,Filter it through cloth at a workbench
 air.fuel.title,Water in the fuel

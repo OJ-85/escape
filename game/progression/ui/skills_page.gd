@@ -94,6 +94,11 @@ func _card(perk: PerkDef) -> Button:
 	lines.add_child(title)
 	lines.add_child(_wrapped(UiKit.label(perk.desc_key, UiKit.CAPTION)))
 	card.add_child(margins)
+	# A button does not grow with what lies on it.
+	margins.minimum_size_changed.connect(
+		func() -> void:
+			card.custom_minimum_size.y = maxf(CARD_HEIGHT, margins.get_combined_minimum_size().y)
+	)
 	_cards[perk.id] = card
 	return card
 

@@ -94,6 +94,15 @@ func is_in_reach() -> bool:
 	return _nearest(_tuning.number("reach_m"), _is_hunting) != null
 
 
+## More than one of them is close, which is when it pays to cripple some.
+func is_outnumbered() -> bool:
+	return _count(_tuning.number("hunted_m") * 0.5, _is_hunting) > 1
+
+
+func has_crippled() -> bool:
+	return _count(_tuning.number("hunted_m"), _is_crawling) > 0
+
+
 func is_near_sleeper() -> bool:
 	return not is_hunted() and _nearest(_tuning.number("sleeper_m"), _is_asleep) != null
 
@@ -238,6 +247,11 @@ func _would_do(kind: StringName) -> bool:
 	return move.kind == kind and move.is_possible()
 
 
+func _is_crawling(watcher: StealthWatcher) -> bool:
+	var infected: Infected = watcher.body as Infected
+	return infected != null and infected.is_crawling()
+
+
 func _is_asleep(watcher: StealthWatcher) -> bool:
 	return watcher.is_asleep()
 
@@ -248,21 +262,34 @@ func _is_hunting(watcher: StealthWatcher) -> bool:
 
 ## The nearest enemy on the player's level that `wanted` accepts, or null.
 func _nearest(within_m: float, wanted: Callable) -> StealthWatcher:
-	var system: StealthSystem = StealthSystem.current(player.get_tree())
-	if system == null:
-		return null
 	var best: StealthWatcher = null
 	var best_distance: float = Units.m(within_m)
+	for watcher: StealthWatcher in _within(within_m, wanted):
+		var distance: float = watcher.body.global_position.distance_to(player.global_position)
+		if distance <= best_distance:
+			best = watcher
+			best_distance = distance
+	return best
+
+
+func _count(within_m: float, wanted: Callable) -> int:
+	return _within(within_m, wanted).size()
+
+
+func _within(within_m: float, wanted: Callable) -> Array[StealthWatcher]:
+	var result: Array[StealthWatcher] = []
+	var system: StealthSystem = StealthSystem.current(player.get_tree())
+	if system == null:
+		return result
 	for watcher: StealthWatcher in system.watchers():
 		if not is_instance_valid(watcher.body) or not watcher.is_active():
 			continue
 		if LevelBody.level_of(watcher.body) != LevelBody.level_of(player):
 			continue
 		var distance: float = watcher.body.global_position.distance_to(player.global_position)
-		if distance <= best_distance and wanted.call(watcher):
-			best = watcher
-			best_distance = distance
-	return best
+		if distance <= Units.m(within_m) and wanted.call(watcher):
+			result.append(watcher)
+	return result
 
 
 func _is_kind(stack: ItemStack, category: StringName) -> bool:

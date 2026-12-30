@@ -163,7 +163,10 @@ class Story:
                 if objective["id"] in seen:
                     self.error(at, f"the objective '{objective['id']}' is used twice")
                 seen.add(objective["id"])
-                self.check_rule(f"{at} objective {objective['id']}", "objective", objective)
+                for place in placed(objective):
+                    self.check_rule(f"{at} objective {objective['id']}", "objective", place)
+                    if "text_key" not in place:
+                        self.error(at, f"the objective '{objective['id']}' has no text")
                 self.check_rules(at, "effect", objective.get("on_done", []))
             if all(objective.get("optional") for objective in stage["objectives"]):
                 self.error(at, "every objective is optional, so it would end at once")
@@ -193,6 +196,12 @@ class Story:
         for flag, where in self.flags_read.items():
             if flag not in self.flags_set and flag not in self.code:
                 self.error(where, f"nothing ever sets the flag '{flag}'")
+
+
+def placed(objective: dict) -> list[dict]:
+    """The objective as it is at each of its places."""
+    common = {name: value for name, value in objective.items() if name != "places"}
+    return [common | place for place in objective.get("places", [{}])]
 
 
 def graph_problems(ways: dict[str, set[str]], starts: set[str], noun: str) -> list[str]:

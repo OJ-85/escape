@@ -166,10 +166,24 @@
         "objectives": [
           {
             "id": "take",
-            "type": "interact",
-            "text_key": "air.rotor.take",
-            "at": "location.brennock.crash_tower",
-            "place": "brennock.crash.rotor",
+            "places": [
+              {
+                "type": "interact",
+                "text_key": "air.rotor.take",
+                "at": "location.brennock.crash_tower",
+                "place": "brennock.crash.rotor"
+              },
+              {
+                "type": "handle",
+                "at": "location.brennock.parking",
+                "location": "location.brennock.parking",
+                "column": 32,
+                "row": 12,
+                "prop": "sprite.world.pallet_boxes",
+                "use_key": "places.air.parking_use",
+                "text_key": "places.air.parking"
+              }
+            ],
             "on_done": [
               {
                 "do": "give_item",
@@ -218,10 +232,24 @@
         "objectives": [
           {
             "id": "take",
-            "type": "interact",
-            "text_key": "air.avionics.take",
-            "at": "location.buffer.drone_shed",
-            "place": "buffer.drone_shed.log",
+            "places": [
+              {
+                "type": "interact",
+                "text_key": "air.avionics.take",
+                "at": "location.buffer.drone_shed",
+                "place": "buffer.drone_shed.log"
+              },
+              {
+                "type": "handle",
+                "at": "location.buffer.relay_station",
+                "location": "location.buffer.relay_station",
+                "column": 7,
+                "row": 14,
+                "prop": "sprite.buffer.desk_radio",
+                "use_key": "air.use.avionics",
+                "text_key": "places.air.relay"
+              }
+            ],
             "on_done": [
               {
                 "do": "heist_begin",

@@ -12,6 +12,7 @@
     "behaviour": "res://game/bosses/den_mother/den_mother_behaviour.gd",
     "visual": "res://game/bosses/den_mother/den_mother_rig.tscn",
     "params": {
+      "special_aim_fixed_s": 0.25,
       "special_windup_s": 0.9,
       "special_recover_s": 1.3,
       "special_rest_s": 6,
@@ -32,6 +33,11 @@
       "daze_rest_s": 10,
       "to_breaker_mps": 2.6,
       "smash_reach_m": 1.9,
+      "dark_below": 0.4,
+      "rebound_m": 1.4,
+      "split_s": 4.5,
+      "split_factor": 1.6,
+      "dark_rest_s": 2.5,
       "brood_calls": 3,
       "brood_limit": 3
     },

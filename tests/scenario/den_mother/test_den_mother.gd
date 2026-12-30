@@ -112,6 +112,27 @@ func test_she_heals_when_the_player_leaves() -> void:
 	assert_eq(health.health, health.max_health)
 
 
+func test_at_the_end_only_a_wall_opens_her() -> void:
+	var mother: Infected = await _open()
+	var mind: DenMotherBehaviour = mother.behaviour as DenMotherBehaviour
+	var health: HealthComponent = HealthComponent.of(mother)
+	HealthComponent.of(_player()).invulnerable = true
+	mother.set_state(Infected.State.IDLE)
+	health.apply_damage(DamageInfo.create(health.max_health * 0.7, DamageInfo.FALL))
+	await seconds(0.2)
+	assert_true(mind.is_dark())
+	await seconds(20.0)
+	for circuit: StringName in [&"west", &"middle", &"east"]:
+		assert_false(_den().power.is_ready(circuit), "the wiring stays dead")
+	var in_the_dark: float = _hit(mother, 10.0)
+	mother.global_position = _cell(Vector2i(11, 13))
+	mother.global_rotation = PI
+	mind.start_special()
+	assert_true(await bot.wait_until(mind.is_soft, 6.0), "she runs into the wall")
+	assert_eq(mother.state, Infected.State.STAGGER)
+	assert_gt(_hit(mother, 10.0), in_the_dark * 8.0)
+
+
 func test_a_bot_that_uses_the_breakers_wins() -> void:
 	var mother: Infected = await _open()
 	Debug.execute("give bandage 3")

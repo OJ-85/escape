@@ -11,6 +11,9 @@ const KEY: StringName = &"item_storage"
 ## What it holds before anyone has touched it: item ID and count.
 @export var contents: Dictionary[StringName, int] = {}
 
+## The screen offers to put all materials in at once.
+@export var takes_materials: bool = false
+
 var grid: ItemGrid = null
 
 

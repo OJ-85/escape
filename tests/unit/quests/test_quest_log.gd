@@ -235,3 +235,27 @@ func test_a_worn_item_counts_as_collected() -> void:
 	quests.start(id)
 	quests.refresh()
 	assert_eq(quests.state_of(id), QuestLog.COMPLETED)
+
+
+func test_an_objective_with_places_is_at_one_of_them_for_the_whole_run() -> void:
+	var usual: int = Rng.run_seed
+	var here: Dictionary = {"text_key": "here", "at": "location.a"}
+	var there: Dictionary = {"text_key": "there", "at": "location.b"}
+	var id: StringName = _quest(
+		&"quest.test.places",
+		[{"id": "one", "objectives": [{"id": "a", "type": "meet", "places": [here, there]}]}]
+	)
+	var def: QuestDef = Content.quests.get_def(id) as QuestDef
+	var seen: Dictionary[StringName, bool] = {}
+	for run: int in 20:
+		Rng.seed_run(run)
+		var place: StringName = def.place_of(&"a")
+		seen[place] = true
+		Rng.stream(&"quests").randi()
+		assert_eq(def.objectives(&"one")[0]["at"], String(place), "it stays there")
+		var rule: Dictionary = {
+			"if": "placed", "quest": String(id), "objective": "a", "at": String(place)
+		}
+		assert_true(StoryRules.is_met(rule))
+	assert_eq(seen.size(), 2, "runs differ")
+	Rng.seed_run(usual)

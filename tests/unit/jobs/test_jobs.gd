@@ -5,6 +5,7 @@ const FACTIONS: Array[String] = ["holdouts", "terminal", "ferrymen", "choir", "f
 
 
 func test_every_job_comes_up_and_every_day_has_three() -> void:
+	RegionService.current().reset()
 	for faction: String in FACTIONS:
 		var seen: Dictionary[StringName, bool] = {}
 		for day: int in range(1, 200):
@@ -15,7 +16,7 @@ func test_every_job_comes_up_and_every_day_has_three() -> void:
 				seen[quest] = true
 		for each: ContentDef in Content.registry(JobBoard.KIND).all():
 			if String(each.id).get_slice(".", 1) == faction:
-				for quest: StringName in (each as JobDef).quests():
+				for quest: StringName in (each as JobDef).quests_here():
 					assert_true(seen.has(quest), "%s is offered some day" % quest)
 
 
@@ -27,18 +28,27 @@ func test_every_job_is_a_quest_that_can_be_taken_again() -> void:
 			assert_gt(def.repeat_after_hours, 0.0, quest)
 
 
-func test_places_of_jobs_are_in_every_run() -> void:
-	for each: ContentDef in Content.registry(JobBoard.KIND).all():
-		for target: Dictionary in (each as JobDef).targets:
-			if not target.has("location"):
-				continue
-			var id: StringName = StringName(target["location"] as String)
-			var region: RegionDef = RegionDef.find(
-				StringName("region." + String(id).get_slice(".", 1))
-			)
-			for run_seed: int in 12:
-				var plan: RegionPlan = RegionGenerator.generate(region, run_seed)
-				assert_not_null(plan.place(id), "%s with seed %d" % [id, run_seed])
+func test_no_job_leads_to_a_place_that_this_run_lacks() -> void:
+	var service: RegionService = RegionService.current()
+	var seed_before: int = Rng.run_seed
+	for run_seed: int in 12:
+		Rng.run_seed = run_seed
+		service.reset()
+		for faction: String in FACTIONS:
+			var seen: Dictionary[StringName, bool] = {}
+			for day: int in range(1, 40):
+				var offers: Array[StringName] = JobBoard.offers(faction, day)
+				assert_eq(offers.size(), JobBoard.JOBS_A_DAY, "%s on day %d" % [faction, day])
+				for quest: StringName in offers:
+					seen[quest] = true
+			for quest: StringName in seen:
+				for objective: Dictionary in (Content.quests.get_def(quest) as QuestDef).objectives(
+					&"work"
+				):
+					var place: StringName = StringName(objective.get("location", "") as String)
+					assert_true(place == &"" or service.has_place(place), quest)
+	Rng.run_seed = seed_before
+	service.reset()
 
 
 ## Those who only live by day are few, and once they are dead the job could not be finished.

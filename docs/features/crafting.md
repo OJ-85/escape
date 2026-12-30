@@ -75,12 +75,15 @@ system.has_read(&"item.blueprint_electrics")
 | `bench.watts` | power that recipes of each tier draw |
 | `bench.upgrades` | materials for tiers 2 to 4 |
 
+## The stash
+
+A station in a hideout also uses what lies in the stash there, after what the player carries. While its screen is open, `InventoryComponent.reach` is the stash. `at_hand` counts both and `spend` takes from both, so repairs and mods work the same way.
+
 ## Debug
 
 `craft [workbench|stove]` opens the screen. `recipes`, `learn <blueprint|all>`, `materials <recipe>` and `bench <1-4>`.
 
 ## Known gaps
 
-- Materials in the stash do not count. Carry them.
 - During sleep the clock moves an hour at a time, so a generator that runs dry can still finish that hour's work.
 - The numbers are first guesses, and nobody has played a run with them yet.

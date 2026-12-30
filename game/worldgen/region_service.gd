@@ -16,6 +16,8 @@ var _opened: Dictionary[StringName, bool] = {}
 ## The infected that roam a region, by region ID. The crowd of the open region keeps its own.
 var _crowds: Dictionary[String, Dictionary] = {}
 var _crowd: RegionCrowd = null
+## For `has_place`: the places of each region, by region ID and the seed they were asked for.
+var _known_places: Dictionary[String, Dictionary] = {}
 
 
 static func current() -> RegionService:
@@ -34,6 +36,7 @@ func reset() -> void:
 	_plans.clear()
 	_opened.clear()
 	_crowds.clear()
+	_known_places.clear()
 
 
 ## The layout of a region in this run. It is made on the first visit and then kept. When an
@@ -51,7 +54,29 @@ func plan_of(id: StringName) -> RegionPlan:
 			_move_run(id, RegionMove.new(_plans[String(id)], plan))
 	if plan != null:
 		_plans[String(id)] = plan.to_dict()
+		_known_places.clear()
 	return plan
+
+
+## Whether a location stands in this run. A run shows only some of the places of a region. This
+## also works for regions the player has not been to, and never lays out a saved one anew.
+func has_place(location_id: StringName) -> bool:
+	var region: String = "region.%s" % String(location_id).get_slice(".", 1)
+	if not RegionDef.exists(StringName(region)):
+		return RegionPlaceInfo.exists(location_id)
+	var key: String = "%s:%d" % [region, Rng.run_seed]
+	if not _known_places.has(key):
+		var ids: Dictionary[String, bool] = {}
+		if _plans.has(region):
+			for saved: Array in _plans[region]["places"]:
+				ids[saved[0] as String] = true
+		else:
+			for place: RegionPlace in (
+				RegionGenerator.generate(RegionDef.find(StringName(region)), Rng.run_seed).places
+			):
+				ids[String(place.location_id)] = true
+		_known_places[key] = ids
+	return _known_places[key].has(String(location_id))
 
 
 func _move_run(id: StringName, move: RegionMove) -> void:

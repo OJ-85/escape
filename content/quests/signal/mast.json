@@ -42,10 +42,24 @@
         "objectives": [
           {
             "id": "xray",
-            "type": "interact",
-            "text_key": "signal.mast.xray",
-            "at": "location.brennock.hospital",
-            "place": "brennock.hospital.xray",
+            "places": [
+              {
+                "type": "interact",
+                "text_key": "signal.mast.xray",
+                "at": "location.brennock.hospital",
+                "place": "brennock.hospital.xray"
+              },
+              {
+                "type": "handle",
+                "at": "location.millrace.clinic",
+                "location": "location.millrace.clinic",
+                "column": 20,
+                "row": 8,
+                "prop": "sprite.world.medical_cart",
+                "use_key": "signal.use.xray",
+                "text_key": "places.signal.clinic"
+              }
+            ],
             "on_done": [
               {
                 "do": "heist_begin",

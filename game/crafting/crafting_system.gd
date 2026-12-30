@@ -65,6 +65,16 @@ func power_of(station: CraftingStation) -> HideoutPower:
 	return hideouts.state_of(station.hideout_id).power
 
 
+## What lies in the stash of the hideout that a station stands in, or null.
+func stash_of(station: CraftingStation) -> ItemGrid:
+	if station.hideout_id == &"":
+		return null
+	for node: Node in get_tree().get_nodes_in_group(HideoutStash.GROUP):
+		if (node as HideoutStash).hideout_id == station.hideout_id:
+			return ItemStorage.of(node).grid
+	return null
+
+
 ## Moves all work forward, in in-game minutes.
 func advance(minutes: float) -> void:
 	for station: CraftingStation in _stations.values():
@@ -147,9 +157,7 @@ static func _comes_before(a: RecipeDef, b: RecipeDef) -> bool:
 
 
 static func can_pay(costs: Dictionary[StringName, int], inventory: InventoryComponent) -> bool:
-	return costs.keys().all(
-		func(id: StringName) -> bool: return inventory.count_of(id) >= costs[id]
-	)
+	return costs.keys().all(func(id: StringName) -> bool: return inventory.at_hand(id) >= costs[id])
 
 
 func _pay(costs: Dictionary[StringName, int], inventory: InventoryComponent) -> void:

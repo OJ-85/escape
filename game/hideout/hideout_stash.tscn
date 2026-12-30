@@ -35,6 +35,7 @@ script = ExtResource("sto")
 title_key = &"hideout.stash.title"
 columns = 8
 rows = 5
+takes_materials = true
 
 [node name="Saveable" type="Node" parent="."]
 script = ExtResource("sav")

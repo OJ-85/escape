@@ -3,7 +3,8 @@ extends InfectedTypeBehaviour
 ## The Den Mother barely sees, and hunts what she hears. In the dark her hide turns almost every
 ## blow. Lamplight softens it and dazes her, and then she goes for the breaker that feeds it. She
 ## charges in a straight line, and as she weakens she calls a brood out of the growths that are
-## still uncut. See docs/features/den_mother.md.
+## still uncut. For the last third she tears out the wiring. Then only a charge into a wall opens
+## her, so her prey has to call her. See docs/features/den_mother.md.
 
 ## How far ahead of her skin she feels for walls while she charges, in world units.
 const FEELER: float = 8.0
@@ -19,6 +20,9 @@ const FREE: Array[Infected.State] = [
 var _box: DenBreaker = null
 var _until_daze: float = 0.0
 var _from: Vector2 = Vector2.ZERO
+var _is_dark: bool = false
+## Seconds for which a wall has left her soft.
+var _split_seconds: float = 0.0
 
 
 func setup(infected: Infected) -> void:
@@ -28,10 +32,21 @@ func setup(infected: Infected) -> void:
 	health.damaged.connect(_on_hurt)
 	var agent: NavigationAgent2D = body.get_node("Agent")
 	agent.max_speed = maxf(agent.max_speed, Units.m(body.def.param("charge_speed_mps")))
+	ChargeMark.put_on(body)
 
 
 func is_in_light() -> bool:
 	return light_on_her() != &""
+
+
+## Whether a blow gets through her hide now.
+func is_soft() -> bool:
+	return is_in_light() or _split_seconds > 0.0
+
+
+## The last third, after she has torn out the wiring.
+func is_dark() -> bool:
+	return _is_dark
 
 
 ## Dazed, or getting up from a blow or a charge.
@@ -44,6 +59,15 @@ func is_open() -> bool:
 func light_on_her() -> StringName:
 	var den: DenSystem = DenSystem.current(body.get_tree())
 	return den.lit_by(body.global_position) if den != null and den.is_open() else &""
+
+
+func act(delta: float) -> void:
+	super(delta)
+	_split_seconds = maxf(_split_seconds - delta, 0.0)
+	var health: HealthComponent = HealthComponent.of(body)
+	var is_low: bool = health.health <= health.max_health * body.def.param("dark_below")
+	if is_low and not _is_dark and body.state in FREE:
+		_tear_out_the_wiring()
 
 
 func think(delta: float) -> void:
@@ -121,6 +145,16 @@ func _act_attack(delta: float) -> void:
 		Events.fx.shake_requested.emit(SHAKE, SHAKE_SECONDS)
 
 
+func _tear_out_the_wiring() -> void:
+	_is_dark = true
+	_box = null
+	cry("daze")
+	Events.fx.shake_requested.emit(SHAKE, SHAKE_SECONDS * 2.0)
+	for node: Node in body.get_tree().get_nodes_in_group(DenBreaker.GROUP):
+		(node as DenBreaker).smash()
+	DenSystem.current(body.get_tree()).power.cut_off()
+
+
 # --- The charge
 
 
@@ -144,12 +178,24 @@ func _special_runs(delta: float) -> bool:
 		body.velocity = Vector2.ZERO
 		NoiseEmitter.of(body).emit_noise(&"noise.den_mother.crash")
 		Events.fx.shake_requested.emit(SHAKE, SHAKE_SECONDS)
+		# Back the way she came, or she stays wedged between a wall and what stands beside it.
+		var back: Vector2 = -Vector2.from_angle(body.global_rotation)
+		CombatBody.of(body).push(back, body.def.param("rebound_m"))
+		if _is_dark:
+			_split_seconds = body.def.param("split_s")
+			CombatBody.of(body).stagger(_split_seconds)
 		return false
 	var run_m: float = Units.to_metres(body.global_position.distance_to(_from))
 	if _timer <= 0.0 or run_m >= body.def.param("charge_distance_m"):
 		return false
 	body.mover.lunge(speed_mps)
 	return true
+
+
+## In the dark she has nothing else to do, and her prey nothing else to strike at.
+func _special_ends() -> void:
+	if _is_dark:
+		_rest = body.def.param("dark_rest_s")
 
 
 func _is_wall_ahead(step: float) -> bool:
@@ -171,10 +217,10 @@ func _take_hit(info: DamageInfo) -> void:
 	# Loading a save gives the body a new behaviour, and the old one must not count as well.
 	if body.behaviour != self or info.type == DamageInfo.FALL:
 		return
-	if not is_in_light():
+	if not is_soft():
 		info.amount *= body.def.param("dark_factor")
 		return
-	info.amount *= body.def.param("lit_factor")
+	info.amount *= body.def.param("lit_factor" if is_in_light() else "split_factor")
 	if info.type == DamageInfo.SLASH:
 		# Soft, she can be cut, which her armour otherwise prevents.
 		info.amount *= body.def.param("lit_slash_factor")

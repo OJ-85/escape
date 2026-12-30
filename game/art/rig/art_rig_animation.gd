@@ -14,6 +14,10 @@ var mode: Mode = Mode.STANCE
 var seconds: float = 1.0
 ## World units covered by one cycle, or 0 when it runs on time.
 var stride: float = 0.0
+## The share of a blow at which it lands, or 0 for everything that is not a blow.
+var strike: float = 0.0
+## The share of a blow at which it is drawn back furthest: the last key before the strike.
+var drawn: float = 0.0
 
 var _targets: PackedInt32Array = []
 var _samples: Array[PackedVector3Array] = []
@@ -23,12 +27,16 @@ var _samples: Array[PackedVector3Array] = []
 func _init(data: Dictionary, targets: Dictionary[StringName, int]) -> void:
 	mode = MODES[data["mode"] as String]
 	seconds = data.get("seconds", 1.0) as float
+	strike = data.get("strike", 0.0) as float
 	stride = Units.m(data.get("stride_m", 0.0) as float)
 	for track: Dictionary in data["tracks"]:
 		var target: StringName = StringName(track["target"] as String)
 		if not targets.has(target):
 			push_error("A rig animation moves the unknown part '%s'" % target)
 			continue
+		for key: Array in track["keys"] as Array:
+			if key[0] as float < strike:
+				drawn = maxf(drawn, key[0] as float)
 		_targets.append(targets[target])
 		_samples.append(_bake(track["keys"] as Array))
 

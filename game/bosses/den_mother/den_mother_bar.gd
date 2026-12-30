@@ -5,12 +5,16 @@ extends VBoxContainer
 
 const WIDTH: float = 420.0
 const DARK_BLOWS: int = 3
+## How long it says that the last third is played by other rules.
+const NEWS_SECONDS: float = 7.0
 
 var _boss: Infected = null
 var _bar: ProgressBar = null
 var _hint: Label = null
 var _fill: StyleBoxFlat = StyleBoxFlat.new()
 var _dark_blows: int = 0
+## How long the last third has lasted.
+var _last_seconds: float = 0.0
 
 
 func _ready() -> void:
@@ -35,17 +39,24 @@ func _ready() -> void:
 	_process(0.0)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_boss = _find()
 	visible = _boss != null
 	if not visible:
 		_dark_blows = 0
+		_last_seconds = 0.0
+		_hint.text = "den_mother.hint.dark"
 		return
 	var health: HealthComponent = HealthComponent.of(_boss)
 	_bar.value = health.health / health.max_health
-	var is_soft: bool = (_boss.behaviour as DenMotherBehaviour).is_in_light()
+	var mind: DenMotherBehaviour = _boss.behaviour as DenMotherBehaviour
+	var is_soft: bool = mind.is_soft()
 	_fill.bg_color = get_theme_color(&"accent" if is_soft else &"danger", &"Palette")
-	_hint.visible = not is_soft and _dark_blows >= DARK_BLOWS
+	if mind.is_dark():
+		_last_seconds += delta
+		_hint.text = "den_mother.hint.wiring"
+	var is_news: bool = _last_seconds > 0.0 and _last_seconds < NEWS_SECONDS
+	_hint.visible = is_news or (not is_soft and _dark_blows >= DARK_BLOWS)
 
 
 func _find() -> Infected:
@@ -64,7 +75,7 @@ func _find() -> Infected:
 func _on_damaged(entity: Node, _info: DamageInfo) -> void:
 	if _boss == null or entity != _boss:
 		return
-	if (_boss.behaviour as DenMotherBehaviour).is_in_light():
+	if (_boss.behaviour as DenMotherBehaviour).is_soft():
 		_dark_blows = 0
 	else:
 		_dark_blows += 1

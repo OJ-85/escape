@@ -72,7 +72,10 @@ func phase_progress() -> float:
 
 ## Moves time forward and reports every hour, phase and day passed on the way, in order.
 func advance(minutes: float) -> void:
-	var target: float = _minutes + maxf(minutes, 0.0)
+	_pass_until(_minutes + maxf(minutes, 0.0))
+
+
+func _pass_until(target: float) -> void:
 	while true:
 		# Phases start on whole hours, so stopping at each hour misses nothing.
 		var next_hour: float = (floorf(_minutes / 60.0) + 1.0) * 60.0
@@ -90,7 +93,10 @@ func advance(minutes: float) -> void:
 
 ## Moves forward to the next time the clock shows this hour.
 func advance_to_hour(target_hour: float) -> void:
-	advance(fposmod(target_hour - hour(), HOURS) * 60.0)
+	var target: float = _minutes + fposmod(target_hour - hour(), HOURS) * 60.0
+	# Rounding may leave the sum a hair short of the hour, which would then only pass in the
+	# next frame, when the caller has long gone on as if it had.
+	_pass_until(maxf(roundf(target * 1000.0) / 1000.0, _minutes))
 
 
 ## Jumps without reporting anything passed on the way. For loading, tests and debugging.

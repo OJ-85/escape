@@ -20,6 +20,9 @@ const PATH_WIDTH: int = 2
 const TRIES: int = 6
 ## Where a scene has this ground, it shows what lies around it instead.
 const SCENE_GROUND: String = "tile.world.grass"
+## How far the ground around a place reaches into it, in cells: always, and at most on top.
+const FRAY_LEAST: float = 1.0
+const FRAY_MOST: float = 9.0
 const PHYSICS: Dictionary[String, Cell] = {"solid": Cell.SOLID, "low": Cell.LOW, "veil": Cell.VEIL}
 
 var plan: RegionPlan = null
@@ -46,6 +49,8 @@ var roofways: RegionRoofways = null
 
 var _def: RegionDef = null
 var _random: RandomNumberGenerator = null
+var _fray_noise: FastNoiseLite = FastNoiseLite.new()
+var _rough: Array = Content.tuning(&"worldgen").table("ground")["rough"]
 
 
 func _init(from: RegionPlan, run_seed: int) -> void:
@@ -57,6 +62,8 @@ func _init(from: RegionPlan, run_seed: int) -> void:
 		palette.append(_def.ground[key] as String)
 	for yard: Dictionary in _def.yards:
 		palette.append(yard["tile"] as String)
+	_fray_noise.seed = run_seed
+	_fray_noise.frequency = 1.0 / 9.0
 	tiles.resize(size.x * size.y)
 	cells.resize(size.x * size.y)
 	tiles.fill(FIRST_YARD)
@@ -72,9 +79,11 @@ func _init(from: RegionPlan, run_seed: int) -> void:
 
 ## Joins the ground of the places to that around them, for RegionGroundLook.
 func _mix_paint() -> void:
-	paint = tiles.duplicate() if under_roads.is_empty() else under_roads
+	paint = tiles.duplicate() if under_roads.is_empty() else under_roads.duplicate()
+	var grown: PackedByteArray = under_roads
 	paint_names = palette.duplicate()
 	var region: String = String(_def.id).get_slice(".", 1)
+	var scene_ground: String = String(MapTiles.of(region).asset_id(SCENE_GROUND))
 	for place: RegionPlace in plan.places:
 		var info: RegionPlaceInfo = place.info()
 		var numbers: PackedInt32Array = []
@@ -90,9 +99,41 @@ func _mix_paint() -> void:
 				if ground == RegionPlaceInfo.NO_GROUND:
 					paint[index] = NO_TILE
 				elif (
-					place.kind != RegionPlace.SCENE or paint_names[numbers[ground]] != SCENE_GROUND
+					place.kind != RegionPlace.SCENE or paint_names[numbers[ground]] != scene_ground
 				):
 					paint[index] = numbers[ground]
+		if place.kind != RegionPlace.SCENE and not under_roads.is_empty():
+			_fray(place, grown)
+
+
+## The open ground at the rim of a place gives way to what grows around it, so that nothing looks
+## like a square cut out of the land. It is only a picture: what lies there and who can walk there
+## stays the same.
+func _fray(place: RegionPlace, grown: PackedByteArray) -> void:
+	var area: Rect2i = place.area()
+	var last: Vector2i = area.end - Vector2i.ONE
+	var rim: Dictionary[int, int] = {}
+	for y: int in range(area.position.y, area.end.y):
+		var is_end: bool = y == area.position.y or y == last.y
+		for x: int in range(area.position.x, area.end.x, 1 if is_end else area.size.x - 1):
+			var ground: int = paint[y * size.x + x]
+			rim[ground] = rim.get(ground, 0) + 1
+	var most: int = NO_TILE
+	for ground: int in rim:
+		if most == NO_TILE or rim[ground] > rim[most]:
+			most = ground
+	if most == NO_TILE or not paint_names[most] in _rough:
+		return
+	for y: int in range(area.position.y, area.end.y):
+		for x: int in range(area.position.x, area.end.x):
+			var inside: Vector2i = (Vector2i(x, y) - area.position).min(last - Vector2i(x, y))
+			var index: int = y * size.x + x
+			if paint[index] == most and mini(inside.x, inside.y) < _fray_depth(x, y):
+				paint[index] = grown[index]
+
+
+func _fray_depth(x: int, y: int) -> float:
+	return FRAY_LEAST + FRAY_MOST * (_fray_noise.get_noise_2d(x, y) * 0.5 + 0.5)
 
 
 func _lay_grid() -> void:
