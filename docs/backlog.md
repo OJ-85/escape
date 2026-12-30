@@ -540,7 +540,7 @@ E5 and E8 can start any time after C4. The rest start when wave D is merged.
 - **Depends on:** C4
 - **Owns:** `tools/release/demo/`, `docs/store/`
 - **Build:** a demo build limited to Millrace; a trailer capture mode with scripted camera paths; store page text; screenshots; a press kit.
-- **Done when:** the demo build passes its own full-run bot; store assets meet Steam's size list. Store capsule art should be commissioned.
+- **Done when:** the demo build passes its own full-run bot; store assets meet Steam's size list. Store capsule art is generated too, as decided on 30 December 2026.
 
 ### E9 · Replay features
 

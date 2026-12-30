@@ -308,7 +308,7 @@ Art and sound are generated inside the repository by scripts and shaders. They f
 
 ### Where generated assets stop
 
-Generated assets can reach a coherent, stylised look that is good enough for a public demo. They are unlikely to match hand-made work for hero characters, creature animation, themed music and store art. The vertical slice gate is the point to decide how much to commission.
+Generated assets can reach a coherent, stylised look that is good enough for a public demo. They are unlikely to match hand-made work for hero characters, creature animation, themed music and store art. At the vertical slice gate Olli decided to commission nothing: all art and sound stays generated (30 December 2026).
 
 ## Technical architecture
 
@@ -464,7 +464,7 @@ The two risks most likely to decide whether this reaches commercial quality are 
 
 | Risk | Why it matters | Response in the plan |
 | --- | --- | --- |
-| Art and audio fall short | Threads can only generate assets with scripts. Hero characters, creature animation, music and store art are where this shows. | The asset contract allows file-for-file replacement. The commissioning decision sits at the C4 gate, with a real slice to show artists. |
+| Art and audio fall short | Threads can only generate assets with scripts. Hero characters, creature animation, music and store art are where this shows. | The asset contract allows file-for-file replacement. Olli chose on 30 December 2026 to keep everything generated, so quality has to come from better generators. |
 | Fun and feel cannot be tested by threads | Tests can prove a hit lands. They cannot prove it feels good or that a night is frightening. | Gates A12 and C4 each deliver a build to Olli with a question sheet. Outside playtesters join from C4. |
 | Scope is large | Five regions and five routes is a big game for any team. | River and Air are a named cut line. C4 is a go or no-go point before full production. Content is data, so cutting is cheap. |
 | Top-down parkour may not read well | Height is hard to show from above. The idea is the game’s main hook. | B1 starts first in wave B. If it fails at C4, the fallback is two levels with simpler climbing. |
@@ -480,7 +480,7 @@ None of these block the build threads. Work continues on the recommendation in e
 | Decision | Recommendation | Needed by |
 | --- | --- | --- |
 | Camera, engine and platform | Top-down 2D, Godot 4.8, PC on Steam | Now. Foundation will start on these. |
-| Commissioning art, music and sound | Decide after playing the slice, and plan to commission at least creature art, music and store art | Gate C4 |
+| Commissioning art, music and sound | Decided on 30 December 2026: commission nothing, keep all art and sound generated | Done |
 | Steam account | Olli opens a Steamworks account and app. Threads cannot do this. | Before E5 and E8 |
 | Release shape | A free Millrace demo first, then 1.0. Early Access is possible once two regions are done. | Gate C4 |
 | Game title | Keep Escape as the working title and pick the shipping title before the store page | Before E8 |
