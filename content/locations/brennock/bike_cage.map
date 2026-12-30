@@ -12,6 +12,7 @@ F prop asset=sprite.world.fence_chain physics=low
 1 container kind=crate loot=loot.common.garage
 2 container kind=shelf loot=loot.common.hardware
 J prop asset=sprite.world.tyre angle=40
+X spawn enemy=enemy.scavenger state=idle
 
 @level street
 gggggggEggggg
@@ -19,9 +20,9 @@ gIFIIFIIFIIgg
 gaaaaaaaaaIgg
 gaJaJaJaJaIgg
 gaaaaaaaaaIgg
-gaaaaaaaaaggg
+gaXaaaaaaaggg
 gaJaJaJaJaggg
 gaaaaaaaa2Igg
 gIFIIFIIFIIgg
-ggg1ggggggggg
+ggg1gggXggggg
 gggggEggggggg

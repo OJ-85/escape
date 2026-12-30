@@ -15,6 +15,7 @@ G prop asset=sprite.world.manhole
 1 container kind=crate loot=loot.common.workshop
 2 container kind=crate loot=loot.common.night_cache
 D prop asset=sprite.coldwater.pit_prop physics=low angle=90
+X spawn enemy=enemy.choir_acolyte state=idle
 
 @level street
 gggggEggggg
@@ -22,9 +23,9 @@ goggggggogg
 ggvvvvvvggg
 ggvCvvCvggg
 ggvvGvvvgng
-ggvvvvvvggg
+ggvvvvvXggg
 ggvDvvDvggg
 ggvvvvvvg1g
-gJggggggggg
+gJgXggggggg
 gg2gggggJgg
 ggggEgggggg

@@ -58,6 +58,8 @@ Y prop asset=sprite.world.roof_vent physics=low
 Z prop asset=sprite.world.air_conditioner physics=low
 0 container kind=crate loot=loot.brennock.roof_cache
 1 weak_roof size=5x5
+6 spawn enemy=enemy.scavenger state=idle
+7 spawn enemy=enemy.scavenger_gunman state=idle
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -94,9 +96,9 @@ aaI#zzzzzzzzzzzzzzzz#ccccccqccccccccJc#aaa
 aaa#zKzzzmzzzzzzlzzz#cccccccccccccnccv#aaa
 aaa#gzAGAzzzAGAmzzzz######+############aaa
 aaa=zzzzzzzzzmzzzzzz#LaaaaaaaaaaaaMaaa=aaa
-aaa#zzzzzzzzzzzzzzzz#aaaaaaaaaaaaaNaaa+aaa
+aaa#zzzzzzzzzzzzzzzz#aaa7aa6aaaaaaNaaa+aaa
 aaa#OzAGAzzzAGAzzzzz#aaPaaaaPmaaaPaaaa#aaa
-aaa#zzzzuzzzzzzzzzzz#Qaaaaaaaaaaaaaaaa#aaa
+aaa#zzzzuzzzzzzzzzzz#Qaaaaaaaa6aaaaaaa#aaa
 aaa#zzzzzzzzzzzzzzzz#aaaaaaRaaaSaaaaSa#aaa
 aaa##=###=#++=###=###=###=###=###=#####aaa
 aaaaaaaaaaaaaaaaTaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -14,6 +14,20 @@ People who fight the player, the infected and each other. Try them with `make ru
 
 On a map: `S spawn enemy=enemy.scavenger`, like infected. A patrol walks or flies past the nearest `marker` tiles that share a `patrol` word, in the order of their `step`: `1 marker id=gate_1 patrol=gate step=1`.
 
+## Where they are
+
+| Region | On the maps | On the road, see [encounters.md](encounters.md) |
+| --- | --- | --- |
+| Millrace | scavengers in the storage yard, at a yard sale and at a pile-up, a trooper at the sweep post | a patrol, looters |
+| Brennock | scavengers in the boxing gym, the department store and three scenes, a patrol inside City Hall | a card game, a fight over a supply drop |
+| The Stacks | scavengers in the scrapyard | a gang at a forklift, troopers who burn goods |
+| Coldwater | acolytes in five scenes, a patrol north of the quarry pit, scavengers at the campground | the Choir at a fire, soldiers against the Choir |
+| The Buffer | troopers and machines at the posts | troopers against a horde, scavengers at the wire |
+
+- **Keep people with guns away from the roads.** A patrol on Garnet Square and one at the road through the quarry killed somebody who sprinted past by day in 3 of 40 runs. Behind walls or a pit they cost nothing. `RegionRunTest` measures it.
+- Acolytes on a map leave the player alone until the Choir is hostile, or one of them is harmed.
+- `tools/validate/check_humans.py` fails when a region loses its people.
+
 ## Parts
 
 | Part | Job |
