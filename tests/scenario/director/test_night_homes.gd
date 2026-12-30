@@ -109,12 +109,18 @@ func _shut_in(day: int, boarded: bool) -> Array[int]:
 	var director: NightDirector = NightDirector.current(get_tree())
 	director.begin_night(NightPlan.new())
 	var side: float = home.night_home_rect().size.y / 2.0 + Units.m(4.0)
-	for index: int in 8:
-		director.spawn(
+	# Who climbs follows from its name, which chance gives, so about one time in thirty none of
+	# eight would. More come until one does.
+	var has_climber: bool = false
+	var sent: int = 0
+	while sent < 8 or not has_climber:
+		var infected: Infected = director.spawn(
 			&"enemy.husk",
-			home.global_position + Vector2(Units.m(index - 4.0), side),
+			home.global_position + Vector2(Units.m(sent % 8 - 4.0), side),
 			Layers.Level.STREET
 		)
+		has_climber = has_climber or NightIntruder.is_one(infected)
+		sent += 1
 	var is_in: Callable = func() -> bool:
 		count[1] = 0
 		for infected: Infected in director.living():
