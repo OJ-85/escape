@@ -154,6 +154,11 @@ func charge_share() -> float:
 	return clampf(_charged_for / _number("charge_seconds"), 0.0, 1.0)
 
 
+## Seconds of holding the button until the charge is full.
+func charge_seconds() -> float:
+	return _number("charge_seconds")
+
+
 ## For the owner's movement.
 func speed_multiplier() -> float:
 	return _number("speed." + SPEED_KEYS[state]) if SPEED_KEYS.has(state) else 1.0

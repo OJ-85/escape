@@ -1,0 +1,5 @@
+[
+  {"id": "sfx.combat.ready", "variants": ["sfx.combat.ready_1", "sfx.combat.ready_2"], "volume_db": -3.0, "pitch_spread": 0.02},
+  {"id": "sfx.combat.parry", "variants": ["sfx.combat.parry_1", "sfx.combat.parry_2"], "volume_db": -4},
+  {"id": "sfx.player.gasp", "variants": ["sfx.player.gasp_1", "sfx.player.gasp_2"], "volume_db": -12, "bus": "ambience"}
+]

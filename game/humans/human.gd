@@ -161,10 +161,8 @@ func _on_died(info: DamageInfo) -> void:
 
 
 func _on_move_started(move: StringName) -> void:
-	var seconds: float = 0.0
-	for phase: String in ["windup_seconds", "active_seconds", "recovery_seconds"]:
-		seconds += attacker.moveset.number(move, phase)
-	rig.play(&"attack_light", seconds)
+	var moves: MeleeMoveset = attacker.moveset
+	rig.swing(&"attack_light", moves.number(move, "windup_seconds"), moves.seconds_after_blow(move))
 
 
 func _make_steps() -> void:

@@ -8,6 +8,9 @@ signal state_changed(from: State, to: State)
 
 enum State { DORMANT, IDLE, INVESTIGATE, CHASE, ATTACK, STAGGER, DEAD }
 
+## The gait of those whose legs are broken.
+const CRAWL: StringName = &"crawl"
+
 @export var def_id: StringName = &""
 @export var start_dormant: bool = false
 ## When false, hits only cost health, and something else calls stagger() and knock_back().
@@ -106,6 +109,8 @@ func set_state(to: State) -> void:
 		return
 	if _visual != null and _visual.has_method(&"show_state"):
 		_visual.call(&"show_state", to)
+	if to == State.ATTACK:
+		show_swing()
 	state_changed.emit(from, to)
 	if _is_hunting(to) != was_hunting:
 		_report_hunt(not was_hunting)
@@ -130,6 +135,39 @@ func stagger(seconds: float) -> void:
 func delay_attack(seconds: float) -> void:
 	if state == State.ATTACK:
 		behaviour.delay_attack(seconds)
+
+
+## Its body made of parts, or null while a placeholder stands in for it.
+func rig() -> ArtRig:
+	return _visual as ArtRig
+
+
+## Whether its legs are broken and it drags itself along. Creatures without a crawl, such as the
+## brute, only slow down.
+func is_crawling() -> bool:
+	return rig() != null and rig().has_animation(CRAWL) and _has_broken_legs()
+
+
+func _has_broken_legs() -> bool:
+	return CombatBody.of(self).is_broken(CombatDamage.LEGS)
+
+
+func _on_limb_broken(limb: StringName) -> void:
+	if limb != CombatDamage.LEGS or not is_crawling() or state == State.DEAD:
+		return
+	rig().set_only_gait(CRAWL)
+	# It goes down before it comes on again.
+	CombatBody.of(self).stagger.call_deferred(_tuning.number("crawl.fall_seconds"))
+
+
+## Has its rig show the attack that its behaviour winds up.
+func show_swing() -> void:
+	var look: ArtRig = rig()
+	if look == null:
+		return
+	var clip: StringName = behaviour.attack_animation()
+	if look.has_animation(clip):
+		look.swing(clip, behaviour.seconds_to_blow(), behaviour.seconds_after_blow())
 
 
 func knock_back(direction: Vector2, metres: float) -> void:
@@ -184,6 +222,8 @@ func load_state(data: Dictionary) -> void:
 	velocity = Vector2.ZERO
 	if data.has("body"):
 		CombatBody.of(self).load_state(data["body"] as Dictionary)
+		if is_crawling():
+			rig().set_only_gait(CRAWL)
 	perception.forget()
 	var dormant: bool = data["dormant"] as bool
 	set_state(State.DORMANT if dormant else State.IDLE)
@@ -197,6 +237,8 @@ func _apply_def() -> void:
 	_hitbox.team = def.team
 	var combat_body: CombatBody = CombatBody.of(self)
 	combat_body.profile = def.body
+	if not combat_body.limb_broken.is_connected(_on_limb_broken):
+		combat_body.limb_broken.connect(_on_limb_broken)
 	combat_body.overrides = {"poise": def.poise, "stagger_seconds": def.stagger_seconds}
 	# Shapes are shared between instances of a scene, so each body gets its own.
 	var body_shape: CircleShape2D = CircleShape2D.new()

@@ -39,15 +39,24 @@ func setup(infected: Infected) -> void:
 	body = infected
 
 
-## Whether the player runs into it. Not while it is in the air.
+## Whether the player runs into it. Not while it is in the air or on its belly.
 func is_in_the_way() -> bool:
-	return true
+	return not body.is_crawling()
 
 
 ## Until the blow it is winding up lands, or INF when none is under way.
 func seconds_to_blow() -> float:
 	var winds_up: bool = body.state == Infected.State.ATTACK and _phase == AttackPhase.WINDUP
 	return _timer if winds_up else INF
+
+
+## What the rest of the attack takes, or 0 when that is not known yet.
+func seconds_after_blow() -> float:
+	return body.def.attack_active_s + body.def.attack_recover_s
+
+
+func attack_animation() -> StringName:
+	return &"attack"
 
 
 ## Speed of the chase in metres per second. Called often.
@@ -63,7 +72,10 @@ func can_attack(target: Node2D) -> bool:
 
 
 func _is_in_reach(offset: Vector2) -> bool:
-	if offset.length() > Units.m(body.def.attack_range_m):
+	var reach: float = Units.m(body.def.attack_range_m)
+	if body.is_crawling():
+		reach *= tuning.number("crawl.reach")
+	if offset.length() > reach:
 		return false
 	return absf(angle_difference(body.global_rotation, offset.angle())) < PI / 4.0
 
@@ -153,6 +165,8 @@ func delay_attack(seconds: float) -> void:
 	var given: float = minf(seconds, _delay_left)
 	_delay_left -= given
 	_timer += given
+	if body.rig() != null:
+		body.rig().delay_swing(given)
 
 
 ## Back to the chase after an interruption, or to looking around when the prey is gone.

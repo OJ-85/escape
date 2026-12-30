@@ -2,7 +2,8 @@ class_name ForemanTactics
 extends RefCounted
 ## Plays the fight the way the player should: open a valve, wait at the board until he comes to
 ## shut it, throw the switch of the torn cable beside him, and strike while his plate is cracked.
-## Steps out of the ring when he slams.
+## Steps out of the ring when he slams. Once the plate is off, runs from him, well away from the
+## burning gas, and strikes when he is out of breath.
 
 const STRIKE_EVERY: int = 40
 const REACH: float = 62.0
@@ -61,10 +62,13 @@ func _act(frame: int) -> void:
 	var here: Vector2 = _bot.player.global_position
 	var mind: ForemanBehaviour = _boss.behaviour as ForemanBehaviour
 	var gap: float = here.distance_to(_boss.global_position)
+	Input.action_release(&"sprint")
 	var strikes: bool = _boss.state == Infected.State.ATTACK and not mind.is_open()
 	var pest: Infected = _nearest_pest(here)
 	var arc: IndustrialSwitch = _live_arc()
-	if mind.is_cracked() and arc != null and here.distance_to(arc.global_position) < REACH:
+	if mind.is_bare():
+		_outlast(frame, here, gap, mind.is_open() and mind.is_cracked())
+	elif mind.is_cracked() and arc != null and here.distance_to(arc.global_position) < REACH:
 		# Or the next blast hits both.
 		_use(frame, here, arc)
 	elif mind.is_cracked() and not strikes:
@@ -80,6 +84,39 @@ func _act(frame: int) -> void:
 			Input.action_press(&"quick_heal")
 	else:
 		_set_the_trap(frame, here)
+
+
+func _outlast(frame: int, here: Vector2, gap: float, is_spent: bool) -> void:
+	_let_go()
+	if is_spent and _fire_gap(_boss.global_position) > 0.0:
+		_strike(frame, here, _boss)
+		return
+	var best: Vector2 = here
+	var best_score: float = -INF
+	for step: int in 12:
+		var place: Vector2 = here + Vector2.from_angle(TAU * step / 12.0) * Units.m(4.0)
+		var path: PackedVector2Array = _bot.path_to(place)
+		if path.size() < 2 or _is_shut(path):
+			continue
+		var score: float = minf(_gap(path[-1]), Units.m(6.0))
+		score += 0.5 * _gap(here.move_toward(path[1], Units.m(1.0)))
+		score += 3.0 * minf(_fire_gap(path[-1]), 0.0)
+		if score > best_score:
+			best_score = score
+			best = path[1]
+	if gap < Units.m(5.0):
+		Input.action_press(&"sprint")
+	_bot.steer(here.direction_to(best))
+
+
+## How far a place is from the nearest blast there may be. Below 0 is inside.
+func _fire_gap(place: Vector2) -> float:
+	var nearest: float = INF
+	for line: StringName in LINES:
+		var leak: IndustrialLeak = _leak(line)
+		if leak.plant.is_open(line):
+			nearest = minf(nearest, place.distance_to(leak.global_position))
+	return nearest - Units.m(5.0)
 
 
 ## One line at a time: the open one, or else the one that is further from him.
@@ -161,7 +198,7 @@ func _flee(here: Vector2) -> void:
 	for step: int in 12:
 		var place: Vector2 = here + Vector2.from_angle(TAU * step / 12.0) * Units.m(4.0)
 		var path: PackedVector2Array = _bot.path_to(place)
-		if path.size() < 2:
+		if path.size() < 2 or _is_shut(path):
 			continue
 		# Far enough is enough. What counts then is to get nearer to the next trap.
 		var gap: float = minf(_gap(path[-1]), Units.m(6.0))
@@ -179,6 +216,19 @@ func _go(frame: int, here: Vector2, there: Vector2) -> void:
 	while not _path.is_empty() and here.distance_to(_path[0]) < Bot.CORNER_REACH:
 		_path.remove_at(0)
 	_bot.steer(here.direction_to(there if _path.is_empty() else _path[0]))
+
+
+## Paths lead through shut doors, and whoever flees has no time to open one.
+func _is_shut(path: PackedVector2Array) -> bool:
+	var space: PhysicsDirectSpaceState2D = _boss.get_world_2d().direct_space_state
+	var mask: int = Layers.bit(Layers.Category.SOLID, Layers.Level.BELOW)
+	for index: int in path.size() - 1:
+		var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
+			path[index], path[index + 1], mask
+		)
+		if not space.intersect_ray(query).is_empty():
+			return true
+	return false
 
 
 func _gap(place: Vector2) -> float:

@@ -3,7 +3,10 @@ extends InfectedTypeBehaviour
 ## The Foreman wears steel plate that turns almost every blow. Burning gas or the load of a crane
 ## cracks it for a while, and every crack leaves a gap that stays. He keeps his floor in order:
 ## when a gas valve is open, he walks to it and shuts it, which is where to catch him. Near prey
-## he slams the ground around him. See docs/features/foreman.md.
+## he slams the ground around him. For the last third the plate is off and the fight turns around:
+## he tears the valves open, leaves the torn cables live and runs his prey down through the fire,
+## until he is out of breath.
+## See docs/features/foreman.md.
 
 const SHAKE: float = 0.7
 const SHAKE_SECONDS: float = 0.35
@@ -24,6 +27,9 @@ var _valve: IndustrialValve = null
 ## How often he has struck the wheel of an open valve.
 var _blows: int = 0
 var _ring: ForemanRing = null
+var _is_bare: bool = false
+## Seconds he can still run before he has to stand and breathe.
+var _breath: float = 0.0
 
 
 func setup(infected: Infected) -> void:
@@ -48,6 +54,11 @@ func is_open() -> bool:
 	return body.state == Infected.State.STAGGER or is_spent
 
 
+## The last third, without the plate.
+func is_bare() -> bool:
+	return _is_bare
+
+
 ## Hurt badly, he hurries.
 func chase_speed() -> float:
 	return super() * _hurry()
@@ -59,7 +70,7 @@ static func plate_share(whole: float, loss: float, count: int) -> float:
 
 
 func think(delta: float) -> void:
-	_valve = _open_valve()
+	_valve = null if _is_bare else _open_valve()
 	if body.state == Infected.State.DORMANT and _valve != null:
 		body.play(body.def.sound_notice)
 		body.set_state(Infected.State.IDLE)
@@ -73,6 +84,7 @@ func act(delta: float) -> void:
 	super(delta)
 	_cracked_seconds = maxf(_cracked_seconds - delta, 0.0)
 	_until_daze = maxf(_until_daze - delta, 0.0)
+	_mind_the_last_stand(delta)
 	var winds_up: bool = (
 		is_special() and body.state == Infected.State.ATTACK and _phase == AttackPhase.WINDUP
 	)
@@ -88,16 +100,81 @@ func wants_special(target: Node2D) -> bool:
 	return SightQuery.is_clear(body, body.global_position, target.global_position, level)
 
 
+# --- The last stand
+
+
+func _mind_the_last_stand(delta: float) -> void:
+	if body.state == Infected.State.DORMANT or body.state == Infected.State.DEAD:
+		return
+	var health: HealthComponent = HealthComponent.of(body)
+	if not _is_bare and health.health <= health.max_health * body.def.param("bare_below"):
+		_throw_off_the_plate()
+	if not _is_bare:
+		return
+	if body.state == Infected.State.IDLE or body.state == Infected.State.INVESTIGATE:
+		# Hiding and waiting is no way out of it.
+		_look_for_the_culprit()
+		if body.perception.valid_target() != null:
+			body.set_state(Infected.State.CHASE)
+	if body.state != Infected.State.CHASE or not body.mover.moving:
+		return
+	_breath -= delta
+	if _breath <= 0.0:
+		_breath = body.def.param("breath_s")
+		_cracked_seconds = body.def.param("winded_s")
+		cry("daze")
+		CombatBody.of(body).stagger(_cracked_seconds)
+
+
+func _throw_off_the_plate() -> void:
+	_is_bare = true
+	_valve = null
+	_breath = body.def.param("breath_s")
+	var level: Layers.Level = LevelBody.level_of(body)
+	Services.audio.play_at(&"sfx.foreman.crack", body.global_position, level)
+	Events.fx.effect_requested.emit(&"fx.debris", body.global_position, level, {})
+	Events.fx.shake_requested.emit(SHAKE, SHAKE_SECONDS)
+	cry("special")
+	for valve: IndustrialValve in _valves():
+		if not valve.plant.is_open(valve.line):
+			valve.turn()
+	_leave_the_cables_live(level)
+	_look_for_the_culprit()
+
+
+## The wiring feeds only a few circuits, so whatever else hangs on it goes off first.
+func _leave_the_cables_live(level: Layers.Level) -> void:
+	var torn: Array[StringName] = []
+	var switches: Array[IndustrialSwitch] = []
+	for node: Node in body.get_tree().get_nodes_in_group(Groups.ENTITY):
+		if node is IndustrialSpark and (node as IndustrialSpark).level() == level:
+			torn.append((node as IndustrialSpark).circuit)
+		elif node is IndustrialSwitch and (node as IndustrialSwitch).level() == level:
+			switches.append(node as IndustrialSwitch)
+	for wants_live: bool in [false, true]:
+		for switch: IndustrialSwitch in switches:
+			var is_torn: bool = switch.circuit in torn
+			if is_torn == wants_live and switch.plant.is_live(switch.circuit) != wants_live:
+				switch.use()
+
+
 # --- The valves
+
+
+## Those on his floor.
+func _valves() -> Array[IndustrialValve]:
+	var result: Array[IndustrialValve] = []
+	for node: Node in body.get_tree().get_nodes_in_group(Groups.ENTITY):
+		var valve: IndustrialValve = node as IndustrialValve
+		if valve != null and valve.level() == LevelBody.level_of(body):
+			result.append(valve)
+	return result
 
 
 func _open_valve() -> IndustrialValve:
 	var best: IndustrialValve = null
 	var best_distance: float = INF
-	for node: Node in body.get_tree().get_nodes_in_group(Groups.ENTITY):
-		var valve: IndustrialValve = node as IndustrialValve
-		if valve == null or valve.level() != LevelBody.level_of(body):
-			continue
+	for valve: IndustrialValve in _valves():
 		var distance: float = _distance_m(valve)
 		if valve.plant.is_open(valve.line) and distance < best_distance:
 			best = valve
@@ -198,6 +275,8 @@ func _take_hit(info: DamageInfo) -> void:
 		info.amount *= body.def.param("cracked_factor")
 		if info.type == DamageInfo.SLASH:
 			info.amount *= body.def.param("cracked_slash_factor")
+	elif _is_bare:
+		info.amount *= body.def.param("bare_factor")
 	else:
 		var whole: float = body.def.param("plate_factor")
 		info.amount *= plate_share(whole, body.def.param("plate_loss"), cracks)
@@ -218,6 +297,8 @@ func _crack() -> void:
 
 
 func _hurry() -> float:
+	if _is_bare:
+		return body.def.param("bare_speed")
 	var health: HealthComponent = HealthComponent.of(body)
 	var is_raging: bool = health.health <= health.max_health * body.def.param("rage_below")
 	return body.def.param("rage_speed") if is_raging else 1.0

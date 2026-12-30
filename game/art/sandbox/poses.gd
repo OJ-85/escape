@@ -26,21 +26,38 @@ const MOMENTS: Array[Array] = [
 	["dead", 0.0, 1.0],
 ]
 
+## The player's other swings, in a row of their own.
+const SWINGS: Array[Array] = [
+	["stab", 0.0, 0.42],
+	["thrust", 0.0, 0.44],
+	["lunge", 0.0, 0.36],
+	["lunge", 0.0, 0.5],
+	["overhead", 0.0, 0.36],
+	["overhead", 0.0, 0.5],
+	["backhand", 0.0, 0.28],
+	["backhand", 0.0, 0.48],
+]
+
 
 func _ready() -> void:
 	for row: int in RIGS.size():
-		var column: int = 0
-		var scene: PackedScene = load("res://game/art/rig/%s_rig.tscn" % RIGS[row])
-		for moment: Array in MOMENTS:
-			var rig: ArtRig = scene.instantiate() as ArtRig
-			rig.position = Vector2(column + 0.5, row + 0.5) * STEP
-			add_child(rig)
-			var animation: StringName = StringName(moment[0] as String)
-			if animation != &"" and not rig.def.clips.has(animation):
-				rig.queue_free()
-				continue
-			_pose(rig, animation, moment[1] as float, moment[2] as float)
-			column += 1
+		_show_row(row, RIGS[row], MOMENTS)
+	_show_row(RIGS.size(), "player", SWINGS)
+
+
+func _show_row(row: int, kind: String, moments: Array[Array]) -> void:
+	var column: int = 0
+	var scene: PackedScene = load("res://game/art/rig/%s_rig.tscn" % kind)
+	for moment: Array in moments:
+		var rig: ArtRig = scene.instantiate() as ArtRig
+		rig.position = Vector2(column + 0.5, row + 0.5) * STEP
+		add_child(rig)
+		var animation: StringName = StringName(moment[0] as String)
+		if animation != &"" and not rig.def.clips.has(animation):
+			rig.queue_free()
+			continue
+		_pose(rig, animation, moment[1] as float, moment[2] as float)
+		column += 1
 
 
 func _pose(rig: ArtRig, animation: StringName, speed_mps: float, share: float) -> void:

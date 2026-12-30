@@ -47,3 +47,13 @@ func test_lost_health_trails_and_healing_does_not() -> void:
 	_model.update(0.8, 1.0, 0.1)
 	_model.advance(0.01, AUTO)
 	assert_eq(_model.trail, 0.8)
+
+
+func test_a_refused_attack_wakes_the_tag_and_fades() -> void:
+	assert_false(_model.is_wanted(AUTO))
+	_model.refuse()
+	assert_true(_model.is_wanted(AUTO))
+	_model.advance(_tuning.number("status_tag.refusal_seconds") * 0.5, AUTO)
+	assert_almost_eq(_model.refusal, 0.5, 0.01)
+	_model.advance(1.0, AUTO)
+	assert_eq(_model.refusal, 0.0)
