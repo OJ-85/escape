@@ -5,6 +5,7 @@ extends PanelContainer
 
 const BAR_SIZE: Vector2 = Vector2(150.0, 10.0)
 const NEAR_M: float = 8.0
+const FEET_IN_A_METRE: float = 3.28084
 
 var _lamps: ProgressBar = null
 var _air: ProgressBar = null
@@ -46,7 +47,9 @@ func _process(_delta: float) -> void:
 	_charges.text = str(system.charges_left())
 	if is_running and system.player_body() != null:
 		var lead: float = maxf(system.collapse.lead_m(system.player_body().global_position), 0.0)
-		_roof.text = Localization.text(&"under.panel.metres").format({"metres": roundi(lead)})
+		_roof.text = Localization.text(&"under.panel.metres").format(
+			{"metres": roundi(lead * FEET_IN_A_METRE)}
+		)
 		var colour: StringName = &"danger" if lead < NEAR_M else &"accent"
 		_roof.add_theme_color_override(&"font_color", get_theme_color(colour, &"Palette"))
 

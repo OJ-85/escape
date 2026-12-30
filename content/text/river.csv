@@ -9,16 +9,16 @@ river.panel.drift,Engine off
 river.panel.slow,Slow ahead
 river.panel.full,Full ahead
 river.panel.shore,Shore
-river.panel.metres,{count} m to go
+river.panel.metres,{count} yd to go
 river.panel.buoys,Buoys left: {count}
 river.toast.wrecked,The river washed you up at the docks. {count} cans of fuel went down with the boat.
-river.line.steer,"Point her where you want to go and be patient. Sprint opens the engine up, crouch cuts it."
-river.line.drift,"Hear that? Engine off, nothing. Full ahead, they hear you at the boom. A few seconds, to get away. Then cut it."
-river.line.lights,"Light on the left bank, another on the right further down. Go when they look away."
-river.line.reeds,In the reeds they cannot see us. On the engine they can hear us anyway.
-river.line.bend,"North is wide and lit. South of the island is narrow and full of rocks. Your hands, your choice."
-river.line.boom,"That cable is the boom. One gap in it, up on the left. They know about the gap."
-river.line.gap,"Left. More left. Bow at the gap, and do not touch the floats."
+river.line.steer,"Point her, then wait. She turns when she likes. Sprint opens the engine up, crouch cuts it."
+river.line.drift,"Hear that? Engine off, nothing. Full ahead, they hear you at the boom. So, a few seconds, get away. Then cut it."
+river.line.lights,"Light, left bank. Other one, right, further down. Go when they look away."
+river.line.reeds,"Reeds. Good. They can't see us in here. They can hear that engine, though."
+river.line.bend,"North's wide, and lit. South of the island, narrow, rocks. Your hands. Your pick."
+river.line.boom,"That cable, that's the boom. One gap, up on the left. They know about the gap."
+river.line.gap,"Left. More left. Bow at the gap, and don't touch the floats."
 river.line.heard,"They've got us on the radio. Cut the engine. Cut it, cut it."
 river.line.lost_us,"Nothing. They've lost us. Slow, now."
 river.line.out,"Nothing behind that but water. Go on. Go on, go on."
@@ -32,14 +32,14 @@ river.engine.scrap,Bring Magda scrap metal
 river.engine.electronics,Bring Magda electronics
 river.engine.tape,Bring Magda tape
 river.engine.fit,Bolt the engine into the boat at the dock
-river.engine.title,"It floats, it does not go"
+river.engine.title,"It floats, it doesn't go"
 river.engine.summary,"Magda Kowal has a hull, and an engine in pieces."
 river.trial.board,Take the boat out from the dock
-river.trial.round,Go round the four buoys in the backwater
+river.trial.round,Go around the four buoys in the backwater
 river.trial.lost,Bring the boat back in one piece
 river.trial.tell,Hear what Magda thinks of your steering
-river.trial.title,Round the buoys
-river.trial.summary,Nobody steers past the Authority who has not steered past a buoy.
+river.trial.title,Around the buoys
+river.trial.summary,Nobody steers past the Authority who hasn't steered past a buoy.
 river.dark.ask,Ask Old Tam about the weather on the river
 river.dark.title,A dark night or a loud one
 river.dark.summary,"The lights on the river see everything, except in bad weather."
@@ -58,62 +58,62 @@ river.route.plan,"The Ferrymen run a boat down the Verlaine, past the lights and
 river.route.seat,A seat from Tobias Brandt
 river.route.seat_hint,He only sells to people the Ferrymen trust.
 river.route.engine,An engine in the boat
-river.route.engine_hint,Magda Kowal at the dock knows what is missing.
-river.route.fuel,"Fuel, 40 litres"
+river.route.engine_hint,Magda Kowal at the dock knows what's missing.
+river.route.fuel,Four cans of fuel
 river.route.fuel_hint,Refineries and fuel depots. The Ferrymen also trade it.
-river.route.trial,A trip round the buoys
+river.route.trial,A trip around the buoys
 river.route.trial_hint,Take the boat out from the dock once she runs.
 river.route.dark,"A storm, or no lights"
 river.route.dark_hint,Old Tam reads the weather. Magda has an idea about the lights, and Ruiz knows who is on duty at the boom.
-river.brandt_terms.a_1,The river. So you want to be cargo.
-river.brandt_terms.a_2,"One boat, one night, and only for people my people would pull out of the water. That is the price."
+river.brandt_terms.a_1,"So you'd like to be cargo. Sit, sit. Have an olive. The olive's free."
+river.brandt_terms.a_2,"The river does one boat, one night. And only for people my people would jump in after. That's the fare."
 river.brandt_terms.a_c1,And if they would?
-river.brandt_terms.a_c2,They do not know me yet.
-river.brandt_terms.ready_1,"They would. I asked. Then you have a seat, and I have one more thing to say about it."
-river.brandt_terms.go_1,"Then work. Tam has lights that need lighting. Ruiz has lists. When they stop counting their fingers after you leave, come back."
+river.brandt_terms.a_c2,They don't know me yet.
+river.brandt_terms.ready_1,"They would. I asked around, over dinner. So the river has a seat for you, and one small condition."
+river.brandt_terms.go_1,"So let them. Tam has lamps that want lighting. Ruiz has lists. When they stop counting their fingers after you leave, come and eat with me."
 river.brandt_deal.a_1,He gets out of the chair. You have not seen him do that before.
-river.brandt_deal.a_2,"You owe me one. I choose now. Magda goes with the boat, and you steer it."
-river.brandt_deal.a_3,"Magda goes with the boat, and you steer it. The last one who steered for me is still down there."
+river.brandt_deal.a_2,"You owe the river one, and tonight it collects. Magda goes with the boat. You steer it."
+river.brandt_deal.a_3,"Magda goes with the boat, and you steer it. The last one who steered for me is still down there. Lovely man."
 river.brandt_deal.a_c1,Why me?
 river.brandt_deal.a_c2,Then I steer.
-river.brandt_deal.why_1,"Because you came through my tunnel in the dark, and out at the right end."
+river.brandt_deal.why_1,You came through my tunnel in the dark and came out at the right end. You'd be amazed what I pay for that.
 river.brandt_deal.why_c1,Then I steer.
 river.brandt_deal.shake_1,He spits in his hand and holds it out. You shake it.
-river.brandt_deal.shake_2,She gets seasick. Do not mention it. Get her out of here.
-river.kowal_engine.a_1,Toll says yes? Toll says yes to a boat without an engine. Good for Toll.
-river.kowal_engine.a_2,"The block is fine. The rest I sold, or ate. I need metal I can cut, something with a circuit that still thinks, and tape. A lot of tape."
+river.brandt_deal.shake_2,"She gets seasick. I never told you. Now get her out of here, and that one I'm giving away."
+river.kowal_engine.a_1,"Toll said yes? To a boat with no. Hand me the, no, flat one. Good for Toll."
+river.kowal_engine.a_2,Block's fine. The rest I sold. Or ate. So. Metal I can cut. A circuit that still thinks. Tape. Lots of tape.
 river.kowal_engine.a_c1,How much?
-river.kowal_engine.a_c2,I will find it.
-river.kowal_engine.much_1,"Six pieces of scrap. Two boards with their parts still on. Two rolls. Bring it as you find it, I am not going anywhere. That is the problem."
-river.kowal_parts.a_1,"Show me. What I can use I take, what I cannot I throw at you."
-river.kowal_fit.a_1,"That is all of it. She is in the boat, on two planks. You put the bolts in, my hands do not fit any more. The boat, at the dock."
-river.kowal_board.a_1,"She runs. Now we see if you do. Get in the boat, we go round the buoys in the backwater. Nobody shoots there."
+river.kowal_engine.a_c2,I'll find it.
+river.kowal_engine.much_1,"Scrap, six. Boards, two, with the bits still on. Tape, two rolls. Bring it as you find it. I'm not going anywhere. That's what's wrong with it."
+river.kowal_parts.a_1,"Show me. That, yes. That, no. That, who sold you that?"
+river.kowal_fit.a_1,"That's the lot. She's in the boat, on two planks. Bolts are yours, my hands won't go in there anymore. Half-inch. At the dock."
+river.kowal_board.a_1,"She runs. Now we see if you do. In. Around the buoys, in the backwater. Nobody shoots there. Much."
 river.kowal_trial.a_1,"She is a little green, and holds on to a post."
-river.kowal_trial.a_2,"I have seen worse. He drowned, but I have seen worse."
-river.kowal_trial.a_3,"Forty litres and a bad night, and we go. Tam knows about the nights."
-river.kowal_trial.a_c1,And if there is no bad night?
+river.kowal_trial.a_2,Seen worse. He drowned. But I've seen worse.
+river.kowal_trial.a_3,"Four cans and a bad night. Then we go. Nights, ask Tam."
+river.kowal_trial.a_c1,And if there's no bad night?
 river.kowal_trial.a_c2,Then we wait for one.
-river.kowal_trial.timer_1,Then we make one. The boom and the lights hang on the same line. I have a timer from a school bell.
+river.kowal_trial.timer_1,"Make one. Boom and lights, same line. And I've got, where is it, there. Timer. Out of a school bell."
 river.kowal_trial.timer_c1,Give it to me.
 river.kowal_trial.timer_c2,Too risky.
-river.kowal_trial.give_1,"On the winch, up in the Buffer. Red on red. At dark it takes the whole line down, every evening until they find it. Then they send every boat they have, so do not thank me."
-river.kowal_timer.a_1,"The boom and the lights hang on the same line. I have a timer from a school bell. On the winch, up in the Buffer, red on red. No lights. But they will send every boat they have."
+river.kowal_trial.give_1,"On the winch, up in the Buffer. Red on red. Every dark, the whole line drops, till they find it. Then they send every boat they've got. So don't thank me."
+river.kowal_timer.a_1,"Boom and lights, same line. This is a timer, off a school bell. Goes on the winch, up in the Buffer, red on red. They'll send every boat they've got, mind."
 river.kowal_timer.a_c1,Give it to me.
 river.kowal_timer.a_c2,Not now.
 river.kowal_timer.topic,Can we put the lights out?
-river.tam_weather.a_1,"The river? I lit it for forty years, so that nobody would run it at night. Now you ask me how."
-river.tam_weather.a_2,"In a storm the lights see rain and the boats hear waves. There is one every few days. The glass falls before it comes. Ask me, I look at it every morning."
-river.tam_weather.a_3,"It will throw you about, though. The river does not take sides."
-river.tam_glass.in_0_1,"Tonight. Listen to the ropes. If you are going, go."
-river.tam_glass.in_1_1,Tomorrow. My knee and the glass agree.
-river.tam_glass.in_2_1,Two days.
-river.tam_glass.in_3_1,Three days. Mend something.
-river.tam_glass.in_4_1,Four days. The glass is so high I could drink from it.
+river.tam_weather.a_1,"Thirty-six years I lit that river so that nobody would have to run it blind, and here you sit, asking me how to run it blind."
+river.tam_weather.a_2,"Now, in a storm the lights only see rain and the boats only hear waves. There's one every few days, and the glass drops first. I look every morning."
+river.tam_weather.a_3,"It'll throw you about, mind. I knew a cook who came through one with the soup still in the pot, but he was a very stubborn cook."
+river.tam_glass.in_0_1,"Tonight. Listen to those ropes, they've been talking since noon. If you're going, go."
+river.tam_glass.in_1_1,"Tomorrow, says the glass, and my knee says so too, and the knee was in the merchant navy."
+river.tam_glass.in_2_1,"Two days, I'd say. There was a time I'd have said it to the hour."
+river.tam_glass.in_3_1,"Three days, so mend something. There's always something, on a boat."
+river.tam_glass.in_4_1,"Oh, four days. It's so high I could drink out of it, and I've known men who did."
 river.tam_glass.topic,What does the glass say?
 river.ending.title,The river
 river.ending.storm,The storm lasted until morning. Nobody on either bank could say afterwards that they had seen a boat.
-river.ending.dark,For eleven minutes there was not one light on the Verlaine. The report blamed a school bell.
+river.ending.dark,For seventeen minutes there was not one light on the Verlaine. The report blamed a school bell.
 river.ending.out,"Behind the boom the river is wide, and it smells of fields. Magda Kowal cut the engine there and let the boat go where it wanted."
 river.ending.magda,"She sold the boat for a train ticket. She has not been on water since, and says so to everybody."
 river.ending.brandt,Tobias Brandt wrote a line through a name in his small book. The next night he asked Tam what the glass said.
-river.brandt_terms.a_c3,I will think about it.
+river.brandt_terms.a_c3,I'll think about it.
