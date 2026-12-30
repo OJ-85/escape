@@ -35,6 +35,21 @@ func test_speaking_with_someone_behind_a_door() -> void:
 	assert_eq(stage.screen.runner.def.id, &"dialogue.samples.mae")
 
 
+func test_somebody_beside_a_shut_door_does_not_keep_it_shut() -> void:
+	var door: MapDoor = sandbox.find_children("*", "MapDoor", true, false)[0] as MapDoor
+	var abel: Npc = people.find(ABEL)
+	abel.set_physics_process(false)
+	var into: Vector2 = Vector2.DOWN if door.marker.text("axis") != "y" else Vector2.RIGHT
+	bot.player.global_position = door.global_position + into * 24.0
+	abel.global_position = bot.player.global_position + into.orthogonal() * 40.0
+	await wait_physics_frames(4)
+	var interactor: Interactor = Interactor.of(bot.player)
+	assert_eq(interactor.target, door.interactable)
+	door.open()
+	await wait_physics_frames(4)
+	assert_eq(Components.entity_of(interactor.target), abel, "an open door is in nobody's way")
+
+
 func test_people_walk_to_where_the_hour_wants_them() -> void:
 	assert_true(_is_at(ABEL, &"samples.bench"), "it is noon")
 	await bot.navigation_settled()
