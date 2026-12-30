@@ -1,43 +1,43 @@
 keys,en
 act1.static.a_1,Any station. Any station on the utility band.
-act1.static.a_2,"If you can hear this, find the set and key it. I will wait."
+act1.static.a_2,"If you can hear this, find the set and key it. I'll wait."
 act1.torch.a_1,Good. Use it indoors and keep it off in the street. Light shows you to everything that looks.
-act1.arrived.a_1,"That is the place. There will be some inside. By day they sleep, so go slowly and strike first."
-act1.claimed.a_1,Good work. Now the doors. Boards hold longer than hinges do.
-act1.claimed.a_2,"The generator runs the lamps, but it is loud. Use it when you need it."
-act1.dusk_one.a_1,"That is the light going. Whatever you are doing, finish it indoors."
-act1.night_one.a_1,They are moving. I can hear it through your set.
-act1.night_one.a_2,Stay behind the boards. Morning is at six. I will be here.
-act1.morning.a_1,"Six o'clock, and you are still there. The one before you was not."
-act1.morning.a_2,"There is a handbell on your side of town. Every morning, the same time."
-act1.morning.a_3,I think it is Saint Brendan's. Somebody there is alive.
+act1.arrived.a_1,"That's the place. There'll be some inside. By day they sleep, so go slowly and strike first."
+act1.claimed.a_1,Copy. Good work. Now the doors. Boards hold longer than hinges do.
+act1.claimed.a_2,"The generator runs the lamps, but it's loud. Use it when you need it."
+act1.dusk_one.a_1,"That's the light going. Whatever you're doing, finish it indoors."
+act1.night_one.a_1,They're moving. I can hear it through your set.
+act1.night_one.a_2,Stay behind the boards. Morning's at six. I'll be here. I've got tea.
+act1.morning.a_1,"Six o'clock, and you're still there. The last one wasn't. Sorry. Good morning."
+act1.morning.a_2,"There's a handbell on your side of town. Every morning, same time."
+act1.morning.a_3,I think it's Saint Brendan's. Somebody there is alive.
 act1.bulletin.a_1,This is the Federal Containment Authority. Calder remains closed.
 act1.bulletin.a_2,There are no survivors inside the Line. Do not approach it.
-act1.bulletin.a_3,"Every day, the same words. You get used to it. No. You do not."
-act1.scream.a_1,"If you hear a scream tonight, do not go and look. It is calling the others."
+act1.bulletin.a_3,"Every day, the same words. You get used to it. No. You don't."
+act1.scream.a_1,"If you hear a scream tonight, don't go and look. It's calling the others."
 act1.spliced.a_1,There you are. Clear as a wire. I can hear the wind up there.
 act1.spliced.a_2,"Look east, past the river. The tall one is the Brennock mast. Remember it."
 act1.spliced.a_3,Now go home and call me from your own set. I want to show you how people get out.
-act1.pinned.a_1,One pin is not a plan. But yesterday you had none.
+act1.pinned.a_1,One pin isn't a plan. But yesterday you had none.
 act1.pinned.a_2,The bridge to Brennock is gated. Ask Ines Calloway who had the key.
-act1.key.a_1,Your set went dead for a while. Do not do that to me again.
-act1.key.a_2,"You have the key. The gate has a second lock, on a timer. It cycles once a week, at dawn."
-act1.key.a_3,The next time is the morning of your sixth day. Be ready for it.
-act1.key.a_4,It cycled already. Go when you are ready.
+act1.key.a_1,Your set went dead for a while. Don't do that to me again.
+act1.key.a_2,"You've got the key. The gate has a second lock, on a timer. It cycles once a week, at dawn."
+act1.key.a_3,Next one's the morning of your sixth day. Be ready for it.
+act1.key.a_4,It cycled already. Go when you're ready.
 act1.last_night.a_1,"One more night in that house, if the lock keeps its day. Sleep, if they let you."
-act1.sixth.a_1,"It is dawn, and the lock has cycled. Take the key to the bridge."
-act1.bridge.a_1,That is the bolt. I can see it open on my board.
+act1.sixth.a_1,"It's dawn, and the lock has cycled. Take the key to the bridge."
+act1.bridge.a_1,That's the bolt. I can see it open on my board.
 act1.bridge.a_2,"Hear it, I mean. I can hear it."
 act1.bridge.b_1,"Go across. Stay low, and call me from the other side."
 act1.wren_first.a_1,The set in the bunk room is warm. Somebody is breathing on the other end.
-act1.wren_first.a_2,Say again? There is a person on this band? Keep the volume low.
-act1.wren_first.a_3,My name is Wren. I have called on this band for two weeks. You are the first to answer.
+act1.wren_first.a_2,"Say again? There's a, there's a person on this band? Keep the volume low."
+act1.wren_first.a_3,My name is Wren. I've been calling on this band for two weeks. You're the first to answer.
 act1.wren_first.a_c1,Who are you?
 act1.wren_first.a_c2,"What are they, out there?"
 act1.wren_first.a_c3,How do I get out of here?
-act1.wren_first.who_1,Someone with a receiver and a map of the power grid. That is all I can say over the air.
+act1.wren_first.who_1,Someone with a receiver and a map of the power grid. That's all I can say over the air.
 act1.wren_first.what_1,"You saw how it began. The fever, the white skin, and the Line going up on day six."
-act1.wren_first.what_2,This is day forty-one. They are not sick any more. They are what the sickness made.
+act1.wren_first.what_2,This is day forty-one. They're not sick anymore. They're what the sickness made.
 act1.wren_first.more_c1,Who are you?
 act1.wren_first.more_c2,"What are they, out there?"
 act1.wren_first.more_c3,How do I get out?
@@ -48,28 +48,28 @@ act1.wren_first.out_4,Three. At nine in the evening the sun goes and they come o
 act1.wren_first.out_c1,Where is a good door?
 act1.wren_first.out_c2,Why are you helping me?
 act1.wren_first.why_1,Because you answered.
-act1.wren_first.where_1,"Engine House 3. Brick walls, real doors, a generator. It is a few blocks from you."
-act1.wren_first.where_2,Take a flashlight first. A line depot has flashlights in the lockers.
-act1.wren_first.where_c1,I am on my way.
-act1.wren_board.a_1,"That is your own set. Good. Sit down, this takes a minute."
-act1.wren_board.a_2,"I keep a board here, with every way out that anybody has tried. You should have one too."
+act1.wren_first.where_1,"Engine House 3. Brick walls, real doors, a generator. It's a few blocks from you."
+act1.wren_first.where_2,"Take a flashlight first. It's a line depot, there'll be some in the lockers."
+act1.wren_first.where_c1,I'm on my way.
+act1.wren_board.a_1,"That's your own set. Good. Sit down, this takes a minute."
+act1.wren_board.a_2,"I keep a board here, with every way out that anybody's tried. You should have one too."
 act1.wren_board.a_3,The first pin is the mast in Brennock. The transmitter still works.
-act1.wren_board.a_4,"If the world heard who is alive in here, they could not keep the Line shut."
+act1.wren_board.a_4,"If the world heard who's alive in here, they couldn't keep the Line shut."
 act1.wren_board.a_c1,Would you help me do it?
 act1.wren_board.a_c2,What do they say about us out there?
 act1.wren_board.a_c3,What do I do first?
-act1.wren_board.help_1,I can open the channel. I cannot climb the mast.
-act1.wren_board.say_1,That nobody inside is alive. I have read that sentence twice a day since it started.
-act1.wren_board.say_2,Heard it. I have heard it read.
+act1.wren_board.help_1,I can open the channel. I can't climb the mast.
+act1.wren_board.say_1,That nobody inside is alive. I've read that sentence twice a day since it started.
+act1.wren_board.say_2,Heard it. I've heard it read.
 act1.wren_board.more_c1,Would you help me do it?
 act1.wren_board.more_c2,What do they say about us out there?
 act1.wren_board.more_c3,What do I do first?
 act1.wren_board.first_1,Put it on the board in the engine house. Then we find you a way over the river.
 act1.wren_board.first_2,"And I need to know one thing. If I tell you to move, will you move?"
 act1.wren_board.first_c1,Yes. I trust you.
-act1.wren_board.first_c2,I will decide that when it happens.
-act1.wren_board.yes_1,Then I will try to deserve it.
-act1.wren_board.no_1,Good. That is what I would say.
+act1.wren_board.first_c2,I'll decide that when it happens.
+act1.wren_board.yes_1,Then I'll try to deserve it.
+act1.wren_board.no_1,Good. That's what I'd say.
 act1.wren.early_1,"Find that flashlight, then get to Engine House 3. We can talk when you have a door to shut."
 act1.wren.hub_1,Wren here. Go ahead.
 act1.wren.hub_c1,"Where are you, Wren?"
@@ -79,99 +79,99 @@ act1.wren.hub_c4,What should I do now?
 act1.wren.hub_c5,Out.
 act1.wren.where_1,Somewhere with four walls and a door that locks from the outside.
 act1.wren.where_2,Ask me something else.
-act1.wren.timer_1,I listen to a lot of people who do not know that I am listening.
-act1.wren.rules_1,"Light hurts them. Sound brings them. Nine in the evening, behind a door."
+act1.wren.timer_1,I listen to a lot of people who don't know I'm listening.
+act1.wren.rules_1,"Light hurts them. Sound brings them. Nine in the evening, behind a door. That's the lot."
 act1.wren.now_1,"Make that engine house yours, and be inside it when the light goes."
 act1.wren.now_2,The bell. Go to Saint Brendan's and see who rings it.
-act1.wren.now_3,Get me a better line. There is a relay box at the top of the water tower.
+act1.wren.now_3,Get me a better line. There's a relay box at the top of the water tower.
 act1.wren.now_4,The bridge key. It went into that school with sixty people.
 act1.wren.now_5,"The bridge. Rest, eat, and be there once the lock has cycled."
-act1.wren.now_6,Keep your lamps fuelled and your doors boarded. I will call.
+act1.wren.now_6,Keep your lamps fueled and your doors boarded. I'll call.
 act1.calloway.first_1,A woman leans on a camp bed with one boot off. The ankle above it is black.
-act1.calloway.first_2,Ines Calloway. I carry letters for the terminal in Brennock. Carried.
-act1.calloway.first_3,"I came over the bridge nine days ago. Then the gate shut behind me, and then I fell off a roof."
-act1.calloway.hub_1,What do you want to know?
-act1.calloway.hub_c1,What is in Brennock?
+act1.calloway.first_2,Ines Calloway. I carry letters for the terminal in Brennock. Carried. Would carry.
+act1.calloway.first_3,"Nine days ago, over the bridge and up along the roofs. Then the gate shut behind me, then I ran out of roof."
+act1.calloway.hub_1,"Quick, before Noor sees me sitting up. What?"
+act1.calloway.hub_c1,What's in Brennock?
 act1.calloway.hub_c2,What shut the gate?
-act1.calloway.hub_c3,How is the ankle?
+act1.calloway.hub_c3,How's the ankle?
 act1.calloway.hub_c4,Rest now.
-act1.calloway.brennock_1,"Two hundred people in a bus terminal, with lights and a kitchen. Marguerite Osei runs it."
-act1.calloway.brennock_2,"There is also a man there who sells other people's names. Good papers, they say."
-act1.calloway.gate_1,"Nobody I saw. It rolled shut by itself, like something had been told to."
-act1.calloway.ankle_1,Noor says I keep the foot if I keep still. So you will have to do the walking.
-act1.calloway_key.a_1,The bridge key? Teague had it. He was the evacuation marshal.
-act1.calloway_key.a_2,On day nine he took sixty people into the school gym and locked the doors to keep them safe.
-act1.calloway_key.a_3,They were already sick. Nobody came out.
-act1.calloway_key.a_4,Lyle Marsh was the custodian. He sits on the school roof and will not come down. Talk to him.
-act1.calloway_key.a_c1,I will find him.
-act1.marsh.first_1,A man in a grey work shirt sits by the vent with a ring of keys in his lap.
-act1.marsh.first_2,Keep your voice down. She hears better than you do.
-act1.marsh.first_3,Lyle Marsh. Twenty-two years I have opened these doors every morning.
-act1.marsh.hub_1,"You want the marshal's key. It is down there with him, in the gym."
-act1.marsh.hub_2,It is quiet. I had forgotten what this building sounds like.
+act1.calloway.brennock_1,"A bus terminal, follow the smell of soup. Two hundred people, lights, a kitchen. Marguerite Osei runs it."
+act1.calloway.brennock_2,"Also a man who sells other people's names. By the ticket windows. Good papers, they say. Wash your hand after you shake his."
+act1.calloway.gate_1,"Nobody. It rolled shut on its own, like it had been told to. I told it a few things too."
+act1.calloway.ankle_1,Noor says I keep the foot if I keep still. I've never kept still in my life. So you're the legs.
+act1.calloway_key.a_1,"The bridge key? Teague had it. Evacuation marshal, orange vest, very loud."
+act1.calloway_key.a_2,"Day nine, he walked sixty people into the school gym and locked the doors, to keep them safe."
+act1.calloway_key.a_3,They were already sick. I had that school on my route. I go around it now.
+act1.calloway_key.a_4,Lyle Marsh was the custodian. He's up on the school roof and he won't come down. Go up and talk to him. Quietly.
+act1.calloway_key.a_c1,I'll find him.
+act1.marsh.first_1,A man in a gray work shirt sits by the vent with a ring of keys in his lap.
+act1.marsh.first_2,"Keep your voice down, if you would. She hears better than you do."
+act1.marsh.first_3,"Lyle Marsh. Twenty-two years I've opened this building, door one through door thirty. Every morning."
+act1.marsh.hub_1,"You'll be wanting the marshal's key. It's down there with him, behind door nineteen. That's the gym."
+act1.marsh.hub_2,It's quiet. That's the boiler you can hear. I'd forgotten she had a boiler.
 act1.marsh.hub_c1,Who is she?
 act1.marsh.hub_c2,How do I get past her?
 act1.marsh.hub_c3,Why do you stay up here?
 act1.marsh.hub_c4,You can come down now.
 act1.marsh.hub_c5,"Stay safe, Lyle."
-act1.marsh.she_1,"I do not know who she was. One of the sixty. The others lie down around her, like children."
-act1.marsh.how_1,"She hardly sees. She goes by sound, and she runs straight at it. So step aside."
-act1.marsh.how_2,In the dark nothing you do will hurt her. The gym lamps make her soft. A flashlight does not.
-act1.marsh.how_3,"There are three breakers. Each one lights its part of the floor for a short while, and each one is loud."
-act1.marsh.how_4,"The growths in the gym are her nests. Cut them down first, and she has nobody to call."
-act1.marsh.how_5,"The air is foul down there. Bring a respirator. And do not leave halfway, or she mends."
+act1.marsh.she_1,"I couldn't say who she was. One of the sixty. The others lie down around her, like children at nap time."
+act1.marsh.how_1,"She hardly sees. She goes by sound, and she runs straight at it. So you step aside, and you let her by."
+act1.marsh.how_2,"In the dark nothing you do will hurt her. The gym lamps make her soft. A flashlight won't, I'm sorry to say."
+act1.marsh.how_3,"There are three breakers. Each one lights its part of the floor for a short while, and each one bangs. I'd put in for new ones."
+act1.marsh.how_4,"Those growths in the gym are her nests. Cut them down first, and she's got nobody to call."
+act1.marsh.how_5,"The air's foul down there. Bring a respirator. And please don't leave halfway, or she mends."
 act1.marsh.stay_1,I helped him carry the mats in. I held the door for them.
 act1.marsh.stay_2,Somebody should be here who knows their names.
-act1.marsh.down_1,Soon. I will lock up first. I always do.
+act1.marsh.down_1,"Soon. I'll lock up first. Thirty doors. It takes a while, done properly."
 act1.haddad.first_1,She looks at your eyes and your gums before she looks at your face.
-act1.haddad.first_2,"No fever. Good. Noor Haddad, I was a nurse at the urgent care on Ward Street."
+act1.haddad.first_2,"No fever. Good. Noor Haddad, I was a nurse at the urgent care on Ward Street. When did you last sleep?"
 act1.haddad.hub_1,"Are you hurt, or are you asking?"
 act1.haddad.hub_c1,How does it spread?
 act1.haddad.hub_c2,Is there a cure?
 act1.haddad.hub_c3,Nothing. Thank you.
-act1.haddad.spread_1,Bites. And the air where they sleep. It gets into you a little at a time.
-act1.haddad.spread_2,You will hear things that are not there. That is how you know it is working.
-act1.haddad.cure_1,No. Suppressant pushes it back for a while. There is never enough of it.
-act1.dunn.first_1,"Other ear, please. This one went in the navy."
-act1.dunn.first_2,"Walter Dunn. Radio and Repair, on the corner by the clinic. Forty years."
-act1.dunn.first_3,So you are the one with a set. I heard you this morning. You and somebody else.
-act1.dunn.hub_1,What is it?
+act1.haddad.spread_1,"Bites. And the air where they sleep. It gets into you a little at a time. You're covering your mouth in there, aren't you?"
+act1.haddad.spread_2,"You'll hear things that aren't there. That's how you know it's working. You'll come and tell me when you do, won't you?"
+act1.haddad.cure_1,"No. Suppressant pushes it back for a while. There's never enough of it. You weren't going to ask me twice, were you?"
+act1.dunn.first_1,Other ear. This one went in the navy.
+act1.dunn.first_2,"What's that? Walter Dunn. Radio and Repair, on the corner by the clinic. Since before you were born, I'd say."
+act1.dunn.first_3,"So you're the one with a set. I heard you this morning, you and somebody else. Nice set. Don't kick it."
+act1.dunn.hub_1,"Lunch? No, we had lunch."
 act1.dunn.hub_c1,What do you know about Wren?
-act1.dunn.hub_c2,Can the set in the depot reach further?
+act1.dunn.hub_c2,Can the set in the depot reach farther?
 act1.dunn.hub_c3,"Later, Walter."
-act1.dunn.wren_1,"Clean signal. No hum, no drift. That is not a person in a basement with a battery."
-act1.dunn.wren_2,"I would say it comes from the east. From the Line, or close to it."
-act1.dunn.reach_1,"Not from down there. The old relay is on the water tower. Splice that, and you could talk to the moon."
+act1.dunn.wren_1,"A hen? Oh, Wren. Clean signal. No hum, no drift. You don't get that in a basement with a battery. Lovely equipment."
+act1.dunn.wren_2,"East, I'd say. From the Line, or close to it. I'd give my good ear to see that transmitter."
+act1.dunn.reach_1,"Not from down there. The old relay's on the water tower. Splice that, and you could talk to the moon. She's a beautiful relay."
 act1.job_food.topic,Do you need anything?
-act1.job_food.a_1,"Food. There are nineteen of us behind that door, and we count the tins every night."
-act1.job_food.a_2,Bring me four tins and I will find you something useful.
-act1.job_food.a_c1,Four tins. All right.
+act1.job_food.a_1,"Food, dear. There are nineteen of us behind that door, and I write down every can. Hold this bag open, would you?"
+act1.job_food.a_2,"Bring me four cans and I'll find you something useful. And since you'll be passing the door, wedge it, it bangs."
+act1.job_food.a_c1,Four cans. All right.
 act1.job_food.a_c2,Not now.
-act1.job_food_done.a_1,"Four. That is two days if nobody is greedy, and nobody is."
-act1.job_food_done.a_2,Take these. Boards do more for you than for us.
+act1.job_food_done.a_1,"Four. There, it's in the ledger, under you. That's two days, if nobody's greedy, and I'd know."
+act1.job_food_done.a_2,"Take these boards. No, the long ones. And you can carry that pot through on your way out."
 act1.job_clinic.topic,Can I bring you anything?
-act1.job_clinic.a_1,"My clinic. They moved into the cellar in the first week, and there is medicine on every shelf above them."
-act1.job_clinic.a_2,"Somewhere down there is the thing that keeps them. Break it, and the rest will not come back."
-act1.job_clinic.a_3,Go by day. Go quietly. It can be done without waking one of them.
-act1.job_clinic.a_c1,I will clear it.
+act1.job_clinic.a_1,"You know my clinic? They moved into the cellar in the first week, and there's medicine on every shelf above them."
+act1.job_clinic.a_2,"Something down there keeps them. Break it, and the rest won't come back. You'll take a respirator, won't you?"
+act1.job_clinic.a_3,"You'll go by day, and you'll go quietly? It can be done without waking a single one."
+act1.job_clinic.a_c1,I'll clear it.
 act1.job_clinic.a_c2,Not now.
-act1.job_clinic_done.a_1,You smell of that cellar. So it is done.
-act1.job_clinic_done.a_2,"Take this respirator. The air in the school is worse. And one dose, for after."
+act1.job_clinic_done.a_1,"You smell of that cellar. So it's done. You're going to wash, aren't you?"
+act1.job_clinic_done.a_2,"You'll take this respirator. The air in the school's worse. And one dose, for after. After, not during, yes?"
 act1.job_shop.topic,What about your shop?
-act1.job_shop.a_1,"If the clinic cellar is empty, my street is safe. Then somebody should live in the shop. Not me."
-act1.job_shop.a_2,"Make it yours. There is a bench, a generator and a good roof. Come back and tell me it still stands."
-act1.job_shop.a_c1,I will take care of it.
+act1.job_shop.a_1,"Stop? Oh, the shop. Clinic cellar's empty, so my street's safe. Somebody should live in there. Not me. The stairs."
+act1.job_shop.a_2,"Make it yours. There's a bench, a generator, a good roof. The good solder's in the second drawer. Come and tell me it's still standing."
+act1.job_shop.a_c1,I'll take care of it.
 act1.job_shop.a_c2,Not now.
-act1.job_shop_done.a_1,Still standing. My wife painted that sign.
-act1.job_shop_done.a_2,"This lamp was on my bench. It gives the violet light, the kind they cannot bear."
+act1.job_shop_done.a_1,"Still standing, eh? My wife painted that sign. I told her the R was crooked. It isn't."
+act1.job_shop_done.a_2,"This lamp was on my bench. Violet light, the kind they can't bear. Mind the ballast, they don't make them now."
 act1.job_letters.topic,Did you lose anything on the way?
-act1.job_letters.a_1,"My bag. I left it in the hall of the commuter station, when I had to choose between it and running."
-act1.job_letters.a_2,It is only letters. Forty people wrote them. I would like to say that I delivered one.
-act1.job_letters.a_c1,I will look for it.
+act1.job_letters.a_1,"My bag. Commuter station, main hall. It was the bag or the stairs, and I took the stairs."
+act1.job_letters.a_2,It's only letters. Fifty-three of them. I'd like to be able to say I delivered one.
+act1.job_letters.a_c1,I'll look for it.
 act1.job_letters.a_c2,Not now.
-act1.job_letters_done.a_1,All of them. Even the wet ones.
-act1.job_letters_done.a_2,"There is one for this hall, for Noor. I will let her read it first."
-act1.job_letters_done.a_3,Take the firecrackers. I used to throw them behind me.
+act1.job_letters_done.a_1,All of them. Even the wet ones. Ha. Okay. Give me a second.
+act1.job_letters_done.a_2,"There's one for this hall. For Noor. I'm going to let her read it before I say a word, which will kill me."
+act1.job_letters_done.a_3,"Take the firecrackers. I used to throw them behind me at corners. Works on dogs, too."
 act1.band.radio,Answer the radio in the bunk room
 act1.band.light,Find a flashlight in the lockers
 act1.band.there,Go to Engine House 3
@@ -193,12 +193,12 @@ act1.tower.relay,Climb the water tower and splice the relay
 act1.tower.talk,Call Wren from the radio in the engine house
 act1.tower.board,Look at the board in the engine house
 act1.tower.title,Line of sight
-act1.tower.summary,The relay on the water tower would carry Wren's voice much further. It is work you know.
+act1.tower.summary,The relay on the water tower would carry Wren's voice much farther. It's work you know.
 act1.gym.calloway,Ask Ines Calloway who had the key
 act1.gym.marsh,Find Lyle Marsh on the school roof
 act1.gym.mother,Break the den in the school gym
 act1.gym.title,Sixty people
-act1.gym.summary,"The key to the bridge went into the school with the evacuation marshal, and did not come out."
+act1.gym.summary,"The key to the bridge went into the school with the evacuation marshal, and didn't come out."
 act1.bridge.day,Wait for the morning of day 6
 act1.bridge.bolt,Unlock the gate on the Mill Race bridge
 act1.bridge.wren,Listen to Wren
@@ -206,7 +206,7 @@ act1.bridge.title,Mill Race
 act1.bridge.summary,"The key, the timer and the river. After that, Brennock."
 act1.job_food.tins,Bring Ada Pruitt canned food
 act1.job_food.title,Nineteen people
-act1.job_food.summary,Ada Pruitt counts the tins in the church hall every night.
+act1.job_food.summary,Ada Pruitt counts the cans in the church hall every night.
 act1.job_clinic.heart,Break the den below the clinic
 act1.job_clinic.haddad,Tell Noor Haddad
 act1.job_clinic.title,Ward Street
@@ -217,7 +217,7 @@ act1.job_shop.title,Radio and Repair
 act1.job_shop.summary,Walter Dunn's shop needs somebody to live in it.
 act1.job_letters.bag,Find the bag in the station hall
 act1.job_letters.letters,Bring Ines Calloway her bag
-act1.job_letters.title,Forty letters
+act1.job_letters.title,Fifty-three letters
 act1.job_letters.summary,Ines Calloway left her bag in the hall of the commuter station.
 ending.act1.title,The far bank
 ending.act1.gate,"The gate rolls back on its own weight. The bridge is long, and the river under it is the first thing in weeks that sounds clean."
@@ -229,17 +229,17 @@ act1.wren.name,Wren
 act1.voice.name,Radio
 act1.bulletin.name,Authority bulletin
 act1.calloway.name,Ines Calloway
-act1.calloway.bark_1,Mind the foot.
+act1.calloway.bark_1,Mind the foot. Other side. Other side!
 act1.dunn.name,Walter Dunn
 act1.dunn.bark_1,Other ear.
 act1.haddad.name,Noor Haddad
-act1.haddad.bark_1,Wash your hands.
+act1.haddad.bark_1,"You've washed your hands, haven't you?"
 act1.marsh.name,Lyle Marsh
-act1.marsh.bark_1,Quiet. She is listening.
+act1.marsh.bark_1,"Quiet, please. She's listening."
 act1.item.bridge_key.name,Bridge key
 act1.item.bridge_key.desc,"It hung around the marshal's neck. Mill Race, east gate."
 act1.item.courier_bag.name,Courier's bag
-act1.item.courier_bag.desc,"Forty letters, some of them wet. None of them opened."
+act1.item.courier_bag.desc,"Fifty-three letters, some of them wet. None of them opened."
 act1.use.relay,Splice the relay
 act1.use.gate,Unlock the gate
 act1.use.bag,Take the bag
