@@ -1,10 +1,8 @@
 class_name PlaythroughTown
 extends RefCounted
-## Getting around Millrace for the playthrough: homes and nights, places, dens and people.
+## Getting around a region for the playthrough: homes and nights, places, dens and people.
 ## What to do there, and in which order, is up to PlaythroughAct1.
 
-const HOME: String = "firehouse"
-const HOME_ID: StringName = &"hideout.millrace.firehouse"
 const CLINIC: StringName = &"den.millrace.clinic"
 const SCHOOL: StringName = &"den.millrace.school"
 const GO_HOME_HOUR: float = 19.0
@@ -51,6 +49,9 @@ const GOODBYES: Array[String] = [
 	"millrace.pruitt.bye"
 ]
 
+## The place that the bot goes back to before dark.
+var base: String = "firehouse"
+
 var _me: PlaythroughBot = null
 var _log: PlaythroughLog = null
 var _tree: SceneTree = null
@@ -68,10 +69,14 @@ func _init(survivor: PlaythroughBot, book: PlaythroughLog) -> void:
 # --- Home and the night
 
 
+func _home_id() -> StringName:
+	return StringName("hideout.%s.%s" % [_me.region(), base])
+
+
 func _go_home() -> bool:
 	if LevelBody.level_of(_me.player()) == Layers.Level.ROOF and not await _come_down():
 		return false
-	var bed: MapMarker = _me.location(HOME).markers(&"rest")[0]
+	var bed: MapMarker = _me.location(base).markers(&"rest")[0]
 	return await _me.go(bed.global_position() + Vector2(0, Units.m(1.2)), 2.0)
 
 
@@ -79,26 +84,26 @@ func _claim(place: String) -> bool:
 	var board: MapMarker = _me.location(place).markers(&"hideout")[0]
 	if not await _me.go(board.global_position() + Vector2(0, Units.m(1)), 1.5):
 		return false
-	var home: Hideout = null
+	var house: Hideout = null
 	for node: Node in _me.things("Hideout"):
 		if (node as Hideout).area.location == _me.location(place):
-			home = node as Hideout
-	if home.state.is_claimed:
+			house = node as Hideout
+	if house.state.is_claimed:
 		return true
-	if not await _clear_house(home.area.world_rect()):
+	if not await _clear_house(house.area.world_rect()):
 		return false
 	await _me.loot(12, 24.0)
-	await _shut_doors(home.area.id)
-	if home.claim_problem() != &"":
-		_log.say("cannot claim: %s" % home.claim_problem(), _me.player())
+	await _shut_doors(house.area.id)
+	if house.claim_problem() != &"":
+		_log.say("cannot claim: %s" % house.claim_problem(), _me.player())
 		return false
 	# The home itself is the middle of the building, and the board to claim it hangs on a wall.
 	if not await _me.go(board.global_position() + Vector2(0, Units.m(1)), 0.5):
 		return false
 	# Close enough that nothing else is nearer, such as a shelf that would get the key instead.
 	await _me.bot.go_to(board.global_position(), Units.m(0.3), 3.0)
-	await _me.bot.use(home, 4.0)
-	return home.state.is_claimed
+	await _me.bot.use(house, 4.0)
+	return house.state.is_claimed
 
 
 ## Finds the sleepers in a house and kills them.
@@ -151,7 +156,7 @@ func _step_inside(place: HideoutBarricade, metres: float = 1.1, aside_m: float =
 
 ## Boards the doors, as far as the wood goes, and then the windows.
 func _board_up() -> void:
-	var places: Array[HideoutBarricade] = HideoutSystem.current(_tree).barricades(HOME_ID)
+	var places: Array[HideoutBarricade] = HideoutSystem.current(_tree).barricades(_home_id())
 	var is_door: Callable = func(place: HideoutBarricade) -> bool: return place.host is MapDoor
 	var doors: Array[HideoutBarricade] = places.filter(is_door)
 	await _build(doors, "doors")
@@ -164,7 +169,7 @@ func _build(places: Array[HideoutBarricade], what: String) -> void:
 	var built: int = 0
 	for place: HideoutBarricade in places:
 		if not place.is_built:
-			if _me.inventory().count_of(&"item.wood") < 4:
+			if _me.spare_wood() < 4:
 				continue
 			# From the middle of the door, the door itself would be used.
 			await _step_inside(place, 0.8, 0.45)
@@ -179,10 +184,10 @@ func _night() -> void:
 	if GameClock.hour() < MORNING_HOUR:
 		# It is the end of a night already.
 		day -= 1
-	if not HideoutSystem.current(_tree).state_of(HOME_ID).is_claimed:
-		await _claim(HOME)
+	if not HideoutSystem.current(_tree).state_of(_home_id()).is_claimed:
+		await _claim(base)
 	if await _go_home():
-		await _shut_doors(HOME_ID)
+		await _shut_doors(_home_id())
 		await _board_up()
 		await _go_home()
 	_log.close_day(GameClock.day(), _me.player())
@@ -275,13 +280,24 @@ func _is_open_way(to: Vector2) -> bool:
 	return _me.can_reach(to)
 
 
-## Up a ladder or pipe of a place, onto its roof.
-func _climb(place: String) -> bool:
+## Up a ladder or pipe of a place, onto its roof. A place can have several roofs, so `goal`
+## is what the way up should be close to.
+func _climb(place: String, goal: Vector2 = Vector2.INF) -> bool:
 	if LevelBody.level_of(_me.player()) == Layers.Level.ROOF:
 		return true
 	var foot: MapMarker = null
 	for marker: MapMarker in _me.location(place).markers(&"link"):
-		if marker.level == Layers.Level.STREET and marker.text("to") == "roof":
+		if marker.level != Layers.Level.STREET or marker.text("to") != "roof":
+			continue
+		var is_closer: bool = (
+			foot == null
+			or not goal.is_finite()
+			or (
+				marker.global_position().distance_to(goal)
+				< foot.global_position().distance_to(goal)
+			)
+		)
+		if is_closer:
 			foot = marker
 	if not await _me.go(foot.global_position(), 1.5):
 		return false
@@ -289,9 +305,17 @@ func _climb(place: String) -> bool:
 
 
 func _come_down() -> bool:
-	var link: TraversalLink = TraversalLink.nearest(
-		_tree, _me.here_now(), LevelBody.level_of(_me.player()), Units.m(60)
-	)
+	var link: TraversalLink = null
+	var best: float = Units.m(60)
+	for node: Node in _tree.get_nodes_in_group(TraversalLink.GROUP):
+		var other: TraversalLink = node as TraversalLink
+		var distance: float = other.global_position.distance_to(_me.here_now())
+		# Cables and planks lead from this roof to others.
+		if other.target_level() != Layers.Level.STREET or distance >= best:
+			continue
+		if LevelBody.level_of(other) == Layers.Level.ROOF:
+			link = other
+			best = distance
 	if link == null:
 		_log.say("no way down from the roof", _me.player())
 		return false
@@ -304,6 +328,9 @@ func _take_link(at: Vector2, to: Layers.Level) -> bool:
 	for _try: int in 5:
 		if not await _me.cope():
 			return false
+		# A slow climb may have ended only now, and another use would lead on from there.
+		if LevelBody.level_of(_me.player()) == to:
+			return true
 		var link: TraversalLink = TraversalLink.nearest(
 			_tree, at, LevelBody.level_of(_me.player()), Units.m(2)
 		)
