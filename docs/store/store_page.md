@@ -60,7 +60,7 @@ Drafts in English. Check every number against the finished game before publishin
 | Controller | Keyboard and mouse, gamepad | menus and play are built for both; no person has tested a gamepad |
 | Systems | Windows, Linux | the Windows demo has not been started by a person yet |
 | System requirements | to be measured in item E2 | no |
-| Achievements, cloud saves | item E5. Steam does not want achievements in a demo. | no |
+| Achievements, cloud saves | 40 achievements and Steam Cloud, see [steam_upload.md](steam_upload.md). None in the demo, as Steam asks. | only against a stand-in for Steam |
 
 ## Screenshots
 
