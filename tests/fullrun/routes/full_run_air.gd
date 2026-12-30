@@ -7,7 +7,9 @@ const PILOT: StringName = &"npc.air.pilot"
 const MOST_FLIGHTS: int = 8
 const DOSES: Dictionary[StringName, int] = {&"item.suppressant": 2}
 const CLOTH: Dictionary[StringName, int] = {&"item.cloth": 4, &"item.electronics": 2}
-const SHELLS: Dictionary[StringName, int] = {&"item.shells": 24}
+## The night at the field is made for somebody with a gun, so the bot looks for one for a few days.
+const DEFENCE: Dictionary[StringName, int] = {&"item.shotgun": 1, &"item.shells": 24}
+const DAYS_TO_PREPARE: int = 6
 
 
 func _init(run: FullRunMain, bot: FullRunBot) -> void:
@@ -112,7 +114,7 @@ func _is_packed(need: StringName) -> bool:
 
 
 func _prepare() -> bool:
-	await _run._gather(SHELLS)
+	await _run._gather_for_days(DEFENCE, DAYS_TO_PREPARE)
 	return await _set_out()
 
 

@@ -6,9 +6,12 @@ extends RefCounted
 const NEAR_M: float = 7.0
 const FAR_M: float = 14.0
 const LONGEST_SECONDS: float = 900.0
+## Fights with one enemy before it counts as out of reach, behind a wall for example.
+const MOST_FIGHTS: int = 4
 
 var _me: FullRunBot = null
 var _least_hull: float = 1.0
+var _fights: Dictionary[int, int] = {}
 
 
 func _init(bot: FullRunBot) -> void:
@@ -40,6 +43,7 @@ func _act(field: AirField, post: Vector2) -> void:
 		await _me.bot.press(&"quick_heal")
 		await _me.bot.seconds(0.4)
 	elif enemy != null:
+		_fights[enemy.get_instance_id()] = (_fights.get(enemy.get_instance_id(), 0) as int) + 1
 		await _me._fight(enemy)
 	elif not field.defence.has_power:
 		await _me.bot.use(_me.nearest("AirGenerator"), 15.0)
@@ -62,6 +66,8 @@ func _nearest(metres: float) -> Node2D:
 		if HealthComponent.of(infected).is_dead() or distance >= best_distance:
 			continue
 		if LevelBody.level_of(infected) != Layers.Level.STREET:
+			continue
+		if (_fights.get(infected.get_instance_id(), 0) as int) >= MOST_FIGHTS:
 			continue
 		if infected.state != Infected.State.DORMANT:
 			best = infected

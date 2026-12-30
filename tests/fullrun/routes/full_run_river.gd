@@ -60,6 +60,18 @@ func _trust() -> bool:
 				return false
 		if not await _run._visit(job[0] as StringName):
 			return false
+	return _is_trusted() or await _bring_fuel()
+
+
+## Two jobs are not enough for somebody who gave the Ferrymen a wrong answer on the way.
+func _bring_fuel() -> bool:
+	var quest: String = "stacks.job_fuel"
+	if _run._stage(quest) == &"":
+		var begin: Array[String] = ["stacks.job_fuel.topic", "stacks.job_fuel.a_c1"]
+		if not await _run._visit(RUIZ, begin):
+			return false
+	if not await _run._gather_for_days({&"item.fuel": 4}) or not await _run._visit(RUIZ):
+		return false
 	return _is_trusted()
 
 

@@ -287,11 +287,34 @@ func _steal(quest: String, objective: StringName, heist: StringName) -> bool:
 	if LevelBody.level_of(_me.player()) == Layers.Level.ROOF:
 		await _come_down()
 	await _go_home()
+	await _get_away(HeistSystem.current(_tree))
 	var is_over: Callable = func() -> bool:
 		return HeistSystem.current(_tree).state_of(heist) != HeistSystem.RUNNING
 	await _me.bot.wait_until(is_over, 20.0)
 	await _me.bot.seconds(0.6)
 	return HeistSystem.current(_tree).state_of(heist) == HeistSystem.WON
+
+
+## Where the home is close to the scene, it runs on to the nearest place that is far enough.
+func _get_away(system: HeistSystem) -> void:
+	if system.running == null:
+		return
+	var scene: Vector2 = system._place
+	var enough: float = Units.m(system.running.away_m + 15.0)
+	if _me.here_now().distance_to(scene) >= enough:
+		return
+	var best: MapLocation = null
+	for node: Node in _tree.get_nodes_in_group(MapLocation.GROUP):
+		var map: MapLocation = node as MapLocation
+		var at: Vector2 = map.bounds().get_center()
+		if map.region() != _me.region() or map.markers(&"exit").is_empty():
+			continue
+		if at.distance_to(scene) < enough:
+			continue
+		if best == null or at.distance_to(scene) < best.bounds().get_center().distance_to(scene):
+			best = map
+	if best != null:
+		await _go_to_place(String(best.location_id).get_slice(".", 2))
 
 
 # --- Searching
