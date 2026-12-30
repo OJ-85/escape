@@ -1,0 +1,20 @@
+{
+  "act1_early": {"region": "millrace", "home": "firehouse", "day": 2, "heat": 10, "viral": 5,
+    "wear": [], "melee": "claw_hammer", "gun": "", "rounds": 0,
+    "bandages": 3, "kits": 0, "wood": 8, "windows": 0.0},
+  "act1_late": {"region": "millrace", "home": "firehouse", "day": 6, "heat": 25, "viral": 15,
+    "wear": ["padded_jacket"], "melee": "baseball_bat", "gun": "", "rounds": 0,
+    "bandages": 4, "kits": 0, "wood": 12, "windows": 0.5},
+  "act2_brennock": {"region": "brennock", "home": "print_works", "day": 11, "heat": 25, "viral": 20,
+    "wear": ["padded_jacket"], "melee": "fire_axe", "gun": "pistol", "rounds": 20,
+    "bandages": 5, "kits": 0, "wood": 14, "windows": 0.7},
+  "act2_stacks": {"region": "stacks", "home": "signal_box", "day": 15, "heat": 30, "viral": 25,
+    "wear": ["padded_jacket", "riot_helmet"], "melee": "machete", "gun": "shotgun", "rounds": 12,
+    "bandages": 5, "kits": 1, "wood": 16, "windows": 0.8},
+  "act2_coldwater": {"region": "coldwater", "home": "ranger_station", "day": 20, "heat": 30, "viral": 25,
+    "wear": ["kevlar_vest", "riot_helmet"], "melee": "machete", "gun": "shotgun", "rounds": 18,
+    "bandages": 6, "kits": 1, "wood": 16, "windows": 0.8},
+  "act3_buffer": {"region": "buffer", "home": "last_house", "day": 26, "heat": 35, "viral": 30,
+    "wear": ["kevlar_vest", "riot_helmet"], "melee": "halligan_bar", "gun": "shotgun", "rounds": 24,
+    "bandages": 6, "kits": 2, "wood": 20, "windows": 0.9}
+}

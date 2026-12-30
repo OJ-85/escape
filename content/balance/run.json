@@ -1,0 +1,33 @@
+{
+  "measured_at": 0.85,
+  "start_medicine": 40,
+  "containers_on_the_way": 6,
+  "containers_when_short": 9,
+  "search_share": 0.45,
+  "wanted_medicine": 60,
+  "carried_most": 200,
+  "rest_below": 55,
+  "hours_a_day": 12,
+  "night_rest": 60,
+  "day_spread": 0.45,
+  "night_spread": 0.5,
+  "loot_spread": 0.35,
+  "day_reach": 0.6,
+  "bare_below": 20,
+  "bare_strength": 0.7,
+  "viral_per_damage": 0.05,
+  "lost_outside": 0.4,
+  "delay_days": 2,
+  "players": {
+    "bot": {"day_harm": 1.0, "night_order": 0.55},
+    "careful": {"day_harm": 0.65, "night_order": 0.8},
+    "veteran": {"day_harm": 0.45, "night_order": 1.0}
+  },
+  "stages": [
+    {"region": "millrace", "days": 5, "heat": 20, "day_damage": 65, "night": {"holds": 22, "damage": 44}},
+    {"region": "brennock", "days": 3.5, "heat": 25, "day_damage": 60, "night": {"holds": 70, "damage": 23}},
+    {"region": "stacks", "days": 4, "heat": 30, "day_damage": 46, "night": {"holds": 50, "damage": 57}},
+    {"region": "coldwater", "days": 3, "heat": 30, "day_damage": 42, "night": {"holds": 61, "damage": 99}},
+    {"region": "buffer", "days": 4.5, "heat": 35, "day_damage": 49, "night": {"holds": 110, "damage": 126}}
+  ]
+}

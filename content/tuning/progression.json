@@ -44,8 +44,10 @@
       }
     },
     "standard": {
-      "damage_taken": 0.85,
-      "tuning": {}
+      "damage_taken": 0.8,
+      "tuning": {
+        "director.budget.per_day": 0.8
+      }
     },
     "harsh": {
       "damage_taken": 1.0,
@@ -55,15 +57,17 @@
         "director.waves.first_night": 1.34,
         "trade.restock_factor": 1.5,
         "escape.cauterize.delay_max_days": 0.5,
-        "loot.abundance": 0.85,
+        "loot.abundance": 0.8,
         "director.budget.first_night": 1.1,
         "director.budget.per_day": 1.1
       }
     },
     "one_life": {
-      "damage_taken": 0.85,
+      "damage_taken": 0.7,
       "one_life": true,
-      "tuning": {}
+      "tuning": {
+        "director.budget.per_day": 0.8
+      }
     }
   }
 }
