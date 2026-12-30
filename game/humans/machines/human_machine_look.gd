@@ -1,7 +1,7 @@
 class_name HumanMachineLook
 extends Node2D
 ## Draws a machine: its picture, and what changes on it. The eye tells what it thinks: white is
-## calm, amber is suspicious, red has found somebody.
+## calm, amber with a ring is suspicious, red with two rings has found somebody.
 
 const EYES: Array[Color] = [Color(0.8, 0.9, 1.0), Color(1.0, 0.7, 0.2), Color(1.0, 0.2, 0.15)]
 const DARK: Color = Color(0.09, 0.1, 0.12)
@@ -104,3 +104,5 @@ func _draw_eye(at: Vector2, radius: float) -> void:
 	draw_circle(at, radius + 1.0, DARK)
 	if not _is_broken:
 		draw_circle(at, radius, EYES[_alert])
+		for ring: int in _alert:
+			draw_arc(at, radius + 3.0 + ring * 3.0, 0.0, TAU, 20, EYES[_alert], 1.4, true)

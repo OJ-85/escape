@@ -45,6 +45,7 @@ func _process(_delta: float) -> void:
 	_bar.value = health.health / health.max_health
 	var is_open: bool = (_boss.behaviour as RoostAlphaBehaviour).is_open()
 	_fill.bg_color = get_theme_color(&"accent" if is_open else &"danger", &"Palette")
+	AccessStripes.mark(_bar, not is_open)
 	_hint.visible = not is_open and _vain_blows >= VAIN_BLOWS
 
 

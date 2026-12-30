@@ -54,6 +54,7 @@ func _fill(row: Row, state: CompanionState) -> void:
 	row.bar.value = state.down_left / _down_seconds() if is_down else health / most
 	var colour: StringName = &"danger" if is_down or health < most * 0.4 else &"steel"
 	row.fill.bg_color = get_theme_color(colour, &"Palette")
+	AccessStripes.mark(row.bar, colour == &"danger")
 
 
 func _down_seconds() -> float:

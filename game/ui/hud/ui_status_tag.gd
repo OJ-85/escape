@@ -83,6 +83,9 @@ func _draw() -> void:
 	_draw_viral_load()
 	var health_colour: Color = _colour(&"danger" if model.is_health_critical() else &"steel")
 	_draw_bar(18.0, 14.0, &"ui.tag.health", model.health, health_colour, model.trail)
+	if model.is_health_critical():
+		var left: Rect2 = Rect2(BAR_LEFT, 38.0, BAR_WIDTH * model.health, 14.0)
+		AccessStripes.draw_on(self, left, _colour(&"backdrop"))
 	var tired: bool = model.is_stamina_critical()
 	var stamina_colour: Color = Color(_colour(&"accent"), 0.55 if tired else 1.0)
 	_draw_bar(66.0, 8.0, &"ui.tag.stamina", model.stamina, stamina_colour, 0.0)

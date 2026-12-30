@@ -11,6 +11,7 @@ var circuit: StringName = &""
 var _interactable: Interactable = null
 var _noise: NoiseEmitter = NoiseEmitter.new()
 var _pilot: WorldLight = WorldLight.new()
+var _sign: AccessPowerSign = AccessPowerSign.new()
 
 
 func _init() -> void:
@@ -22,6 +23,7 @@ func _init() -> void:
 	_pilot.brightness = 0.5
 	_pilot.casts_shadow = false
 	add_child(_pilot)
+	add_child(_sign)
 
 
 func map_setup(from: MapMarker) -> void:
@@ -38,6 +40,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var is_live: bool = plant.is_live(circuit)
 	_pilot.color = LIT if is_live else DARK
+	_sign.colour = _pilot.color
+	_sign.is_on = is_live
 	_interactable.prompt_key = &"industrial.switch.off" if is_live else &"industrial.switch.on"
 
 

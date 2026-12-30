@@ -5,6 +5,10 @@ extends CanvasLayer
 
 const GROUP: StringName = &"viral_screen"
 const SHADER: Shader = preload("res://game/viral/ui/viral_screen.gdshader")
+## How much of it is shown, for players whom it makes sick or who can no longer read the picture.
+const SETTING: StringName = &"setting.accessibility.infection_effects"
+## Lighter darkness helps to see, so it always stays.
+const HELPFUL: StringName = &"lift"
 const LOOKS: Array[StringName] = [&"veins", &"pallor", &"lift", &"glare", &"closing"]
 
 var _material: ShaderMaterial = ShaderMaterial.new()
@@ -59,8 +63,9 @@ func _blend(step: float) -> void:
 			var left: float = viral.effect(&"glare") / own if own > 0.0 else 1.0
 			goal *= viral.body.sun() * clampf(left, 0.0, 1.0)
 		_shown[look] = move_toward(_shown.get(look, 0.0), goal, step)
-		_material.set_shader_parameter(look, _shown[look])
-		total += _shown[look]
+		var seen: float = _shown[look] * (1.0 if look == HELPFUL else Settings.number(SETTING))
+		_material.set_shader_parameter(look, seen)
+		total += seen
 	_material.set_shader_parameter(&"seconds", _seconds)
 	# The clean player should not pay for a pass over the whole screen.
 	_cover.visible = total > 0.0

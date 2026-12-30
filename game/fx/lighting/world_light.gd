@@ -52,7 +52,8 @@ func _process(delta: float) -> void:
 		return
 	_flicker_time += delta
 	var wave: float = sin(_flicker_time * 11.0) * 0.6 + sin(_flicker_time * 27.0) * 0.4
-	energy = brightness * (1.0 - flicker * (0.5 + 0.5 * wave))
+	var depth: float = flicker * AccessFlash.amount()
+	energy = brightness * (1.0 - depth * (0.5 + 0.5 * wave))
 
 
 ## Call after changing the exported values at run time.
