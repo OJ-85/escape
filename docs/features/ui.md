@@ -40,7 +40,7 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 - **A gamepad that disconnects** during play opens the pause menu. So does leaving the window, unless `setting.gameplay.pause_unfocused` is off.
 - **Leaving a run** saves it first. If that fails, the menu says so and asks again.
 - **High contrast** (`UiContrast`) changes the colours and panels of the project theme, so whatever uses theme types follows it.
-- **One press for sprint and crouch** is `PlayerHeldButtons`: it keeps the action pressed, so the rest of the game sees a held button.
+- **One press for sprint, crouch and block, and two for a heavy attack,** is `PlayerHeldButtons`: it keeps the action pressed, so the rest of the game sees a held button.
 - **Game flow and saves** are reached through `UiRun`, by method name: the service `flow` and `saves_of` and `delete_run` on the save service. Until those exist, the entries that need them are disabled.
 - **Fonts** are Barlow and Barlow Condensed, stored as Godot resources. The project theme loads before the first import, when a `.ttf` cannot be read yet. To replace one, load the new file into a `FontFile` with `data` and save it as `.res`.
 
