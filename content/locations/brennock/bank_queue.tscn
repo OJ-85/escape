@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from bank_queue.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(1, 1, 9, 1, 4, 4, 9, 1, 2, 6, 1, 1, 1, 7, 9, 1)
+walk_points = PackedVector2Array(0, 0, 0, 20, 0, 76, 0, 116, 0, 172, 0, 180, 0, 212, 0, 268, 0, 332, 0, 352, 20, 20, 20, 76, 20, 212, 20, 268, 52, 180, 52, 212, 108, 180, 108, 212, 116, 116, 116, 172, 332, 20, 332, 76, 332, 212, 332, 244, 332, 268, 340, 244, 340, 268, 340, 332, 396, 244, 396, 332, 428, 116, 428, 172, 448, 0, 448, 20, 448, 76, 448, 116, 448, 172, 448, 180, 448, 212, 448, 244, 448, 332, 448, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 32, 33, 20, 10, 1), PackedInt32Array(1, 10, 11, 2), PackedInt32Array(20, 33, 34, 21), PackedInt32Array(2, 11, 21, 34, 35, 30, 18, 3), PackedInt32Array(3, 18, 19, 4), PackedInt32Array(30, 35, 36, 31), PackedInt32Array(4, 19, 31, 36, 37, 16, 14, 5), PackedInt32Array(5, 14, 15, 12, 6), PackedInt32Array(16, 37, 38, 22, 17), PackedInt32Array(6, 12, 13, 7), PackedInt32Array(22, 38, 39, 28, 25, 23), PackedInt32Array(23, 25, 26, 24), PackedInt32Array(28, 39, 40, 29), PackedInt32Array(7, 13, 24, 26, 27, 8), PackedInt32Array(8, 27, 29, 40, 41, 9)])
+prop_cells = Array[Vector2i]([Vector2i(2, 1), Vector2i(5, 1), Vector2i(8, 1), Vector2i(1, 2), Vector2i(3, 2), Vector2i(5, 2), Vector2i(7, 2), Vector2i(9, 2), Vector2i(11, 2), Vector2i(5, 4), Vector2i(8, 4), Vector2i(11, 4), Vector2i(1, 5), Vector2i(3, 5), Vector2i(5, 5), Vector2i(7, 5), Vector2i(9, 5), Vector2i(11, 5), Vector2i(2, 6), Vector2i(2, 7), Vector2i(5, 7), Vector2i(8, 7), Vector2i(1, 8), Vector2i(3, 8), Vector2i(5, 8), Vector2i(7, 8), Vector2i(9, 8)])
+prop_assets = PackedStringArray("sprite.world.barrier", "sprite.world.barrier", "sprite.world.barrier", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.barrier", "sprite.world.barrier", "sprite.world.barrier", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.ticket_machine", "sprite.world.barrier", "sprite.world.barrier", "sprite.world.barrier", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers")
+prop_angles = PackedFloat32Array(0, 0, 0, 30, 30, 30, 30, 30, 30, 0, 0, 0, 30, 30, 30, 30, 30, 30, 0, 0, 0, 0, 30, 30, 30, 30, 30)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"spawn", "cell": Vector2i(8, 8), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"container", "cell": Vector2i(11, 8), "props": {"kind": "crate", "loot": "loot.common.office"}}, {"type": &"container", "cell": Vector2i(11, 9), "props": {"kind": "crate", "loot": "loot.common.trash"}}, {"type": &"exit", "cell": Vector2i(6, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(11, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 51, -12, 51, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 1), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 275, -12, 275, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(4, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 275, -12, 275, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(1, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(3, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 211, -12, 211, 44, 13, 44)}])
+
+[node name="BankQueue" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.brennock.bank_queue"
+name_key = &"brennock.place.bank_queue"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(14, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

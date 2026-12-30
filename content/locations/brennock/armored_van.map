@@ -1,0 +1,27 @@
+// The money van. The doors were cut open with great care. The money is all still here.
+@location location.brennock.armored_van
+@name brennock.place.armored_van
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+V prop asset=sprite.world.van physics=low angle=180
+T prop asset=sprite.world.traffic_cone
+r prop asset=sprite.world.papers angle=30
+q prop asset=sprite.world.body_bag angle=80
+1 container kind=locker loot=loot.brennock.money_van
+2 container kind=crate loot=loot.common.car
+
+@level street
+gggggggEgggg
+ggTgggggggTg
+gggIIIIIIggg
+ggrIIIVIIggg
+grgIIIIIIggg
+grr1gggggggg
+ggrggggqgggg
+gggrgggg2ggg
+ggTgggggggTg
+ggggggEggggg

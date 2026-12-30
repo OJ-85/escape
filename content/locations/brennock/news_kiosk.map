@@ -1,0 +1,25 @@
+// Late edition. A newsstand. The last headline says the city is safe.
+@location location.brennock.news_kiosk
+@name brennock.place.news_kiosk
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+r prop asset=sprite.world.papers angle=30
+1 container kind=shelf loot=loot.brennock.kiosk
+M container kind=shelf loot=loot.common.office
+P prop asset=sprite.world.mailbox physics=low
+
+@level street
+gggggEgggggg
+grggggggrggg
+ggg######ggg
+ggg#1wwM#ggg
+ggg#wwww+ggg
+ggg##==##grg
+grggrgggrggg
+gggrggrgggPg
+gggggggggrgg
+gggggEgggggg

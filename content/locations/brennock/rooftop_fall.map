@@ -1,0 +1,25 @@
+// The jump. Two running shoes, set side by side. The next roof is five meters away.
+@location location.brennock.rooftop_fall
+@name brennock.place.rooftop_fall
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+h prop asset=sprite.world.bush physics=veil angle=40
+q prop asset=sprite.world.body_bag angle=80
+u prop asset=sprite.world.rubble angle=40
+1 container kind=crate loot=loot.brennock.runner
+S prop asset=sprite.world.suitcase angle=60
+
+@level street
+gggggEggggg
+ggggggggugg
+ggggggggggg
+ggggqgggggg
+gggggggS1gg
+ggugggggggg
+ggggggggggg
+gggggggughg
+ggggggggggg
+gggggEggggg

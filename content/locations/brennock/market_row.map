@@ -1,0 +1,29 @@
+// Closing time. Five stalls and a lot of rotten fruit. The scale still weighs true.
+@location location.brennock.market_row
+@name brennock.place.market_row
+@size 14 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+b prop asset=sprite.world.trash_bag angle=50
+u prop asset=sprite.world.rubble angle=40
+M prop asset=sprite.brennock.market_stall physics=low
+1 container kind=crate loot=loot.brennock.market
+2 container kind=crate loot=loot.common.kitchen
+3 container kind=crate loot=loot.common.trash
+
+@level street
+gggggggEgggggg
+gbgggggggggggg
+gggggggggggggg
+gIMIgggIMIgggg
+gggggggggggggg
+ggggggggggggbg
+gg1ggugggg2ggg
+gggggggggggggg
+gIMIgggIMIgggg
+gggggggggggggg
+ggggbggggg3ggg
+ggggggEggggggg

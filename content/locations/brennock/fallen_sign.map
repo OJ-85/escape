@@ -1,0 +1,26 @@
+// What a view. The billboard came down in the first storm. The family on it is still laughing.
+@location location.brennock.fallen_sign
+@name brennock.place.fallen_sign
+@size 14 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+u prop asset=sprite.world.rubble angle=40
+z spawn enemy=enemy.husk state=dormant
+B prop asset=sprite.brennock.billboard physics=low angle=8
+1 container kind=crate loot=loot.common.hardware
+2 container kind=crate loot=loot.common.car
+
+@level street
+ggggggEggggggg
+gguggggggugggg
+gggggggggggggg
+gggIIIBIIgggug
+gggggggggggggg
+gugggugggggggg
+gggg1ggggugg2g
+gggggggggggggg
+ggugggguggzggg
+gggggggEgggggg

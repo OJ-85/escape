@@ -1,0 +1,29 @@
+// The night shift. A guard booth with a heater, a crossword and one word still missing.
+@location location.brennock.night_shift
+@name brennock.place.night_shift
+@size 11 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+w tile asset=tile.world.floor_wood
+C prop asset=sprite.world.office_chair angle=200
+D prop asset=sprite.world.desk physics=low
+1 container kind=shelf loot=loot.common.office
+2 container kind=locker loot=loot.common.police
+R room size=4x4 daylight=0.4
+N prop asset=sprite.world.barrier physics=low
+
+@level street
+ggggggEgggg
+ggggggggggg
+gg##=###ggg
+gg#RwDw#ggg
+gg=wwCw+ggg
+gg#1www#ggg
+gg#www2#ggg
+gg###=##ggg
+gINIggggINI
+ggggggggggg
+gggggEggggg

@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from memorial_wall.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "00000000000000..", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(1, 2, 12, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 108, 0, 244, 0, 300, 0, 352, 20, 52, 20, 108, 52, 244, 52, 300, 108, 244, 108, 300, 428, 52, 428, 108, 448, 0, 448, 52, 448, 108, 448, 244, 448, 300, 448, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 14, 15, 12, 6, 1), PackedInt32Array(1, 6, 7, 2), PackedInt32Array(12, 15, 16, 13), PackedInt32Array(2, 7, 13, 16, 17, 10, 8, 3), PackedInt32Array(3, 8, 9, 4), PackedInt32Array(10, 17, 18, 11), PackedInt32Array(4, 9, 11, 18, 19, 5)])
+prop_cells = Array[Vector2i]([Vector2i(3, 2), Vector2i(7, 2), Vector2i(11, 2), Vector2i(1, 3), Vector2i(3, 3), Vector2i(4, 3), Vector2i(6, 3), Vector2i(8, 3), Vector2i(9, 3), Vector2i(11, 3), Vector2i(2, 4), Vector2i(4, 4), Vector2i(5, 4), Vector2i(7, 4), Vector2i(8, 4), Vector2i(10, 4), Vector2i(1, 5), Vector2i(11, 5), Vector2i(7, 7)])
+prop_assets = PackedStringArray("sprite.world.fence_chain", "sprite.world.fence_chain", "sprite.world.fence_chain", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.papers", "sprite.world.leaves_small", "sprite.world.papers", "sprite.world.papers", "sprite.world.leaves_small", "sprite.world.papers", "sprite.world.leaves_small", "sprite.world.leaves_small", "sprite.world.papers")
+prop_angles = PackedFloat32Array(0, 0, 0, 30, 30, 30, 30, 30, 30, 30, 30, 0, 30, 30, 0, 30, 0, 0, 30)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"light", "cell": Vector2i(4, 5), "props": {"colour": "#ffb366", "flicker": 0.7, "radius_m": 4.0}}, {"type": &"light", "cell": Vector2i(9, 5), "props": {"colour": "#ffb366", "flicker": 0.7, "radius_m": 4.0}}, {"type": &"container", "cell": Vector2i(2, 8), "props": {"kind": "crate", "loot": "loot.common.bedroom"}}, {"type": &"spawn", "cell": Vector2i(12, 8), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"exit", "cell": Vector2i(6, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 371, -12, 371, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="MemorialWall" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.brennock.memorial_wall"
+name_key = &"brennock.place.memorial_wall"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(14, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

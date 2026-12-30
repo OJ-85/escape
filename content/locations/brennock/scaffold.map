@@ -1,0 +1,31 @@
+// Hard hats must be worn. The building inside this scaffold was going to be finished in the spring.
+@location location.brennock.scaffold
+@name brennock.place.scaffold
+@size 15 13
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+c tile asset=tile.world.concrete
+p prop asset=sprite.world.pallet angle=12
+u prop asset=sprite.world.rubble angle=40
+1 container kind=crate loot=loot.common.hardware
+2 container kind=shelf loot=loot.common.workshop
+X prop asset=sprite.world.barrier physics=low
+D prop asset=sprite.world.dumpster physics=low
+
+@level street
+gggggggEggggggg
+gggpggggggggugg
+gg####g####gggg
+gg#ccccccc#gugg
+gg#c1ccuccggggg
+gg#cccccccgIIIg
+gggccuccc#gIDIg
+gg#cccccc#gIIIg
+gg#c2ccup#ggggg
+gg####c###ggggg
+gugggggggggpggg
+ggIXIgggIXIgggg
+ggggggggEgggggg
