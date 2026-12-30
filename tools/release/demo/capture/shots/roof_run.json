@@ -8,7 +8,9 @@
   "commands": [
     "quest finish act1.band",
     "quest finish act1.engine_house",
-    "equip item.claw_hammer"
+    "equip item.claw_hammer",
+    "guide meet husk",
+    "guide meet sprinter"
   ],
   "enemies": [],
   "steps": [
