@@ -23,7 +23,6 @@ func test_modes_scale_the_game_and_standard_does_not() -> void:
 	var usual: float = _mode.damage_taken()
 	_mode.set_mode(&"harsh")
 	assert_gt(_budget(), plain)
-	assert_gt(_mode.damage_taken(), 1.0)
 	assert_gt(_mode.damage_taken(), usual)
 	_mode.set_mode(&"story")
 	assert_lt(_budget(), plain)

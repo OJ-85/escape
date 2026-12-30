@@ -158,12 +158,12 @@ func test_the_night_after_a_death_is_smaller() -> void:
 	assert_almost_eq(_first_night_budget(), usual, 0.01, "only one night")
 
 
-func test_harsh_has_no_smaller_night_after_a_death() -> void:
+func test_harsh_also_has_a_smaller_night_after_a_death() -> void:
 	RunMode.current().set_mode(&"harsh")
 	var usual: float = _first_night_budget()
 	(await _die()).pressed.emit()
 	await _bot.frames(5)
-	assert_almost_eq(_first_night_budget(), usual, 0.01)
+	assert_almost_eq(_first_night_budget(), usual * 0.5, 0.01)
 
 
 func test_one_life_deletes_the_run() -> void:
