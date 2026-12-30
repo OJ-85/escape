@@ -1,6 +1,6 @@
 # Store page texts
 
-Drafts in English. Check every number against the finished game before publishing. The demo page may only describe what is in the demo.
+Drafts. The game and its page are in English only. The numbers were compared with the game on 2026-12-30; compare them again before publishing. The demo page may only describe what is in the demo.
 
 ## Full game
 
@@ -12,9 +12,9 @@ Drafts in English. Check every number against the finished game before publishin
 
 **About this game**
 
-> **The state of Calder is sealed.** Officially, nobody inside is alive. You are a lineworker with a torch, a radio and about thirty days.
+> **The state of Calder is sealed.** Officially, nobody inside is alive. You are a lineworker with an old radio, a depot nobody signs back in to, and about thirty days.
 >
-> **By day, you search.** The infected hide from the light, in cellars and dark rooms. The daylight hours are yours: search houses, climb to the roofs, trade with the people who are left, and be home before dark.
+> **By day, you search.** The infected hide from the light, in cellars and dark rooms. The daylight hours are yours: search houses, climb to the roofs, trade with the people who are left, find a flashlight and batteries for it, and be home before dark.
 >
 > **By night, you hold a house.** Board the doors, fuel the generator, set the traps and hang the violet lamps. Then listen.
 >
@@ -22,14 +22,15 @@ Drafts in English. Check every number against the finished game before publishin
 >
 > **It is in you, too.** Every bite raises your Viral Load. It gives you things no healthy person has, and it takes control in return.
 >
-> **Escape is a plan.** Pin the ways out to your board. Each needs its own gear, allies and knowledge, and each ends in its own way.
+> **Escape is a plan.** Five ways out can go up on your board. Each needs its own gear, allies and knowledge, each has a heist at its heart, and each ends in its own way.
 >
-> - Five regions, dealt anew in every run
-> - Several ways out, each prepared over many days
+> - Five regions, dealt anew in every run, from a small town to the minefields at the Line
+> - Five ways out, each prepared over many days, and more than five endings
 > - Fights hand to hand with weapons that wear out, and guns that everybody hears
 > - Rooftops, streets and cellars: three levels to run, hide and fall through
-> - Companions who can come with you, or not
-> - Difficulty from story mode to a single life
+> - Six companions who can come with you, or not
+> - Four difficulties, from Story to One Life, and New Game Plus
+> - Captions for sounds, aim assistance, a slower game, and controls you can change
 
 **Tags:** Survival Horror, Top-Down, Zombies, Open World, Survival, Crafting, Stealth, Parkour, Atmospheric, Singleplayer, Post-apocalyptic, Action, Multiple Endings, Base Building, 2D
 
@@ -56,10 +57,10 @@ Drafts in English. Check every number against the finished game before publishin
 | --- | --- | --- |
 | Genre | Action, Adventure, Indie | |
 | Players | Single-player | yes |
-| Languages | English: interface and subtitles. No spoken words. | yes |
-| Controller | Keyboard and mouse, gamepad | menus and play are built for both; no person has tested a gamepad |
+| Languages | English only: interface and subtitles. No spoken words. Tick no other language. | yes |
+| Controller | Keyboard and mouse, gamepad | every screen was checked with a simulated gamepad; no person has tested a real one |
 | Systems | Windows, Linux | the Windows demo has not been started by a person yet |
-| System requirements | to be measured in item E2 | no |
+| System requirements | need one run on a real graphics card, see [performance.md](../performance.md) | no |
 | Achievements, cloud saves | 40 achievements and Steam Cloud, see [steam_upload.md](steam_upload.md). None in the demo, as Steam asks. | only against a stand-in for Steam |
 
 ## Screenshots
@@ -82,7 +83,7 @@ Steam asks for at least five that show only play, and at least four marked as su
 
 1. Pick the shipping title and check it for trademarks.
 2. Open a Steamworks account and pay the app fee.
-3. Decide on commissioned capsule art.
+3. Look at the store pictures. They are made from the game's own art, as all art stays generated.
 4. Fill in the content survey from [disclosure.md](disclosure.md).
 5. Play the demo once on a real Windows computer.
 6. The page of the full game has to be public as "coming soon" before the demo can come out.

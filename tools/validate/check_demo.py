@@ -24,6 +24,9 @@ def main() -> int:
     for id, origin in definitions.origin.items():
         if cut.parts_of(origin) & cut.NEEDED and id not in kept:
             problems.append(f"the demo would lose {id} from {origin}")
+    for id in kept:
+        if cut.names_later_place(definitions.defs[id]):
+            problems.append(f"{id} is in the demo, but points to a place of a later region")
     for region in definitions.origin:
         if region.startswith("region.") and region not in regions and "sandbox" not in region:
             name = region.split(".")[1]

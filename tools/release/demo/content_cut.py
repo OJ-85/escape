@@ -13,6 +13,7 @@ from pathlib import Path
 LATER = {"brennock", "buffer", "coldwater", "stacks", "stacks_jobs", "main", "main_story"}
 LATER |= {"under", "paper", "signal", "river", "air", "under_gallery", "samples"}
 LATER |= {"dahl", "imani", "kit", "rusk", "thole"}
+LATER |= {"strand", "seat", "heists", "aftermath"}
 # Steam does not want achievements in a demo.
 LATER |= {"achievements"}
 LATER |= {"foreman", "gavel", "roost", "caller", "cantor", "deep_choir", "first_playable"}
@@ -24,12 +25,27 @@ SCRIPTS = {".gd", ".tscn", ".tres", ".json", ".map", ".gdshader"}
 WORD = re.compile(r"[a-z][a-z0-9_]*(?:\.[a-z0-9_]+)+")
 
 
+# Text files that hold lines of all acts. Their keys stand in the data as they are, so an unused
+# line belongs to something that was cut.
+SHARED_TEXTS = {"side", "jobs", "encounters"}
+# Later things with everyday names, which can stand in the key of a line that the first act shows.
+EVERYDAY = {"air", "kit", "main", "paper", "river", "signal", "stacks", "under"}
+PLACE = re.compile(r"location\.([a-z0-9_]+)\.")
+
+
 def parts_of(path: Path) -> set[str]:
     return {part.split(".")[0] for part in path.parts}
 
 
 def is_later(path: Path) -> bool:
-    return bool(parts_of(path) & LATER) and not parts_of(path) & NEEDED
+    # brennock_scenes belongs to brennock.
+    parts = {part.removesuffix("_scenes") for part in parts_of(path)}
+    return bool(parts & LATER) and not parts & NEEDED
+
+
+def names_later_place(item: dict) -> bool:
+    places = (PLACE.match(text) for text in strings(item))
+    return any(place and place[1] in LATER for place in places)
 
 
 def strings(value) -> set[str]:
@@ -89,7 +105,8 @@ class Definitions:
             for id in self.names[waiting.pop()] - needed - barred:
                 needed.add(id)
                 waiting.append(id)
-        kept = (self.defs.keys() - later) | needed
+        elsewhere = {id for id, item in self.defs.items() if names_later_place(item)}
+        kept = (self.defs.keys() - later - elsewhere) | needed
         while True:
             broken = {id for id in kept - needed if self.names[id] - kept}
             if not broken:
@@ -121,19 +138,24 @@ def words_in(folders: list[Path]) -> set[str]:
     return found
 
 
+def later_key(key: str) -> bool:
+    """A line about a companion, a place or a boss that comes later, in a file that others share."""
+    return bool(set(key.split(".")) & (LATER - EVERYDAY))
+
+
 def cut_texts(text: Path, used: set[str]) -> int:
     """Takes unused lines out of the text files of later acts, so that nobody reads them early."""
     removed = 0
     # Translations lie in folders of their own, with the same file names.
     for path in sorted(text.rglob("*.csv")):
-        if not is_later(Path(path.name)):
-            continue
+        whole_file = is_later(Path(path.name)) or path.stem in SHARED_TEXTS
         with path.open(newline="", encoding="utf-8") as file:
             header, *rows = csv.reader(file)
-        left = [row for row in rows if row and row[0] in used]
+        left = [row for row in rows if row and (row[0] in used or not (whole_file or later_key(row[0])))]
         removed += len(rows) - len(left)
         if left:
-            write_csv(path, [header, *left])
+            if len(left) < len(rows):
+                write_csv(path, [header, *left])
         else:
             for file in path.parent.glob(path.stem + ".*"):
                 file.unlink()

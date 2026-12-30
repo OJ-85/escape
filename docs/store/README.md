@@ -19,7 +19,7 @@ tools/release/demo/bot.sh --unhurt=yes   # plays the packed demo from a new game
 
 The demo is the first act: Millrace, six days, the first boss and the bridge. The run ends at the bridge with the slides of `ending.act1`, a page about the full game, and the summary.
 
-- **Later acts are taken out, not locked.** `stage.py` copies the project into `build/.demo`, and `content_cut.py` takes later definitions, places, texts, pictures and sounds out of the copy. They are recognised by name (`LATER`). What the first act itself refers to always stays. A new region or route needs its name in that list. `tools/validate/check_demo.py` checks the result of the cut in every pull request.
+- **Later acts are taken out, not locked.** `stage.py` copies the project into `build/.demo`, and `content_cut.py` takes later definitions, places, texts, pictures and sounds out of the copy. They are recognised by name (`LATER`), and so are things that point to a place of a later region. What the first act itself refers to always stays. A new region or route needs its name in that list. `tools/validate/check_demo.py` checks the result of the cut in every pull request.
 - **The code is the same**, so the scripts of later bosses are in the pack, without anything that uses them.
 - **Saves** are in a folder of their own, `Escape Demo`, because the demo cannot open a save from another region. Carrying a demo save into the full game is not built.
 - **The wishlist button** appears when `content/tuning/demo.json` has the address of the store page.
@@ -52,4 +52,4 @@ tools/release/demo/store_art.sh          # build/store, checked against Steam's 
 
 `demo/` has the capsules and the logo with the word "Demo", which a demo with a page of its own must show. Sizes are from the [Steamworks asset pages](https://partner.steamgames.com/doc/store/assets), read on 2026-12-29. Steam changes them now and then, so compare with its templates before uploading.
 
-**These pictures are placeholders.** They are made from the game's own pictures. The plan recommends commissioned capsule art, because the capsule decides whether anybody opens the page. Finished art replaces the files in `build/store`, and `store_art.py check` tells whether it fits.
+**The pictures are made from the game's own art**, because all art stays generated (Olli, 2026-12-30). The icons are the icon of the game. Renew everything when the look of the game changes: film, then `store_art.sh`. A picture from elsewhere can replace a file in `build/store`, and `store_art.py check` tells whether it fits.

@@ -6,6 +6,7 @@
   "place": "church",
   "player": [12, 30],
   "weather": [0.1, 1.0],
+  "warm_up": 30,
   "commands": [
     "quest finish act1.band",
     "quest finish act1.engine_house",

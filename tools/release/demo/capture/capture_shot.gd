@@ -75,6 +75,9 @@ func prepare() -> void:
 	WorldStreamer.current(_tree).load_now(player.global_position)
 	for line: String in data.get("commands", []):
 		print("> %s: %s" % [line, Debug.execute(line)])
+	# So that no news of the field guide lies over the shot.
+	for enemy: Dictionary in data.get("enemies", []):
+		Debug.execute("guide meet %s" % enemy["type"])
 	_show_display(data.get("display", true) as bool)
 
 

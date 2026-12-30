@@ -8,7 +8,10 @@
   "commands": [
     "quest finish act1.band",
     "quest finish act1.engine_house",
+    "equip item.torch",
     "equip item.fire_axe",
+    "torch",
+    "guide meet den_mother",
     "den enter millrace.school"
   ],
   "steps": [
@@ -19,5 +22,5 @@
     {"do": "fight", "target": "@infected", "within": 8}
   ],
   "seconds": 12,
-  "still": 8.2
+  "still": 7.2
 }
