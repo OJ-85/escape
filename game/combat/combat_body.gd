@@ -67,7 +67,8 @@ func _physics_process(delta: float) -> void:
 	_move_push(delta)
 	_since_hit += delta
 	_pin_left = maxf(_pin_left - delta, 0.0)
-	if _since_hit >= _number("poise_delay_seconds"):
+	# Most of a horde has not been hit, and there is nothing to work out for it.
+	if _poise_lost > 0.0 and _since_hit >= _number("poise_delay_seconds"):
 		_poise_lost = maxf(_poise_lost - _number("poise_recovery_per_second") * delta, 0.0)
 	if _stagger_left > 0.0:
 		_stagger_left -= delta
@@ -105,11 +106,13 @@ func unbalance(points: float, down: float = 1.0) -> void:
 
 
 func is_broken(limb: StringName) -> bool:
+	if not _limb_damage.has(limb):
+		return false
 	var limbs: Dictionary = _profile()["limbs"]
 	if not limbs.has(String(limb)):
 		return false
 	var limit: float = (limbs[String(limb)] as Dictionary)["health"] as float
-	return (_limb_damage.get(limb, 0.0) as float) >= limit
+	return _limb_damage[limb] >= limit
 
 
 ## Slides the entity over a distance in metres, stopping at walls.

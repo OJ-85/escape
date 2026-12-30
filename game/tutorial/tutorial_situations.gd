@@ -8,6 +8,10 @@ var player: Node2D = null
 var walked_m: float = 0.0
 
 var _last_at: Vector2 = Vector2.INF
+## During one look at all lessons, most of them ask about the same enemies.
+var _is_looking: bool = false
+var _known: Array[StealthWatcher] = []
+var _is_hunted: bool = false
 var _tuning: TuningTable = Content.tuning(&"tutorial")
 
 
@@ -45,6 +49,18 @@ func track(who: Node2D) -> void:
 		var step: float = Units.to_metres(_last_at.distance_to(who.global_position))
 		walked_m += step if step < _tuning.number("longest_step_m") else 0.0
 	_last_at = who.global_position
+
+
+## Until `end_look`, nothing in the world moves, so every enemy is only judged once.
+func begin_look() -> void:
+	_known = _active()
+	_is_hunted = is_hunted()
+	_is_looking = true
+
+
+func end_look() -> void:
+	_is_looking = false
+	_known.clear()
 
 
 # --- Getting around
@@ -87,6 +103,8 @@ func can_drop() -> bool:
 
 
 func is_hunted() -> bool:
+	if _is_looking:
+		return _is_hunted
 	return _nearest(_tuning.number("hunted_m"), _is_hunting) != null
 
 
@@ -277,18 +295,25 @@ func _count(within_m: float, wanted: Callable) -> int:
 
 
 func _within(within_m: float, wanted: Callable) -> Array[StealthWatcher]:
+	var limit: float = Units.m(within_m)
+	return (_known if _is_looking else _active()).filter(
+		func(watcher: StealthWatcher) -> bool:
+			var distance: float = watcher.body.global_position.distance_to(player.global_position)
+			return distance <= limit and wanted.call(watcher) as bool
+	)
+
+
+## Every living enemy on the player's level.
+func _active() -> Array[StealthWatcher]:
 	var result: Array[StealthWatcher] = []
 	var system: StealthSystem = StealthSystem.current(player.get_tree())
 	if system == null:
 		return result
+	var level: Layers.Level = LevelBody.level_of(player)
 	for watcher: StealthWatcher in system.watchers():
-		if not is_instance_valid(watcher.body) or not watcher.is_active():
-			continue
-		if LevelBody.level_of(watcher.body) != LevelBody.level_of(player):
-			continue
-		var distance: float = watcher.body.global_position.distance_to(player.global_position)
-		if distance <= Units.m(within_m) and wanted.call(watcher):
-			result.append(watcher)
+		if is_instance_valid(watcher.body) and watcher.is_active():
+			if LevelBody.level_of(watcher.body) == level:
+				result.append(watcher)
 	return result
 
 

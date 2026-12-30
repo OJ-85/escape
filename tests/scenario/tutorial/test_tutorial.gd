@@ -97,3 +97,18 @@ func test_the_first_bite_points_to_the_journal() -> void:
 	var player: Node2D = get_tree().get_first_node_in_group(Groups.PLAYER) as Node2D
 	MeterComponent.of(player, &"viral_load").value = 8.0
 	assert_true(await _shows(&"infected"))
+
+
+func test_one_look_judges_the_enemies_once() -> void:
+	await _open()
+	var situations: TutorialSituations = system.situations
+	var husk: Infected = sandbox.world.find_child("Husk", true, false) as Infected
+	husk.global_position = sandbox.player.global_position + Vector2(64, 0)
+	assert_true(situations.is_near_sleeper())
+	situations.begin_look()
+	assert_true(situations.is_near_sleeper(), "a look gives the same answers")
+	husk.perception.alert_to(sandbox.player)
+	husk.set_state(Infected.State.CHASE)
+	assert_false(situations.is_hunted(), "nothing changes during a look")
+	situations.end_look()
+	assert_true(situations.is_hunted())

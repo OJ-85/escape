@@ -89,6 +89,7 @@ func _measure_region(region: StringName) -> void:
 		weather.hold(0.6, 1.0)
 		weather.settle()
 	await _walk(play, "%s, walk in a wet night" % label, 15.0)
+	await _fight(play, "%s, 60 hunters in a wet night" % label, 0, 60)
 	if weather != null:
 		weather.let_go()
 
@@ -122,24 +123,29 @@ func _measure_crowds() -> void:
 	var regions: Array[ContentDef] = Content.registry(&"regions").all()
 	var play: RegionPlay = await _open(regions[0].id)
 	GameClock.set_time(3, NIGHT)
-	var system: InfectedSystem = InfectedSystem.current(get_tree())
 	var there: int = 0
 	for size: int in [0, 30, 60, 90, 150]:
-		for index: int in range(there, size):
-			var way: Vector2 = Vector2.from_angle(index * 2.4) * Units.m(6.0 + index % 7)
-			system.spawn(&"enemy.husk", play.player.global_position + way, Layers.Level.STREET)
+		await _fight(play, "crowd of %d" % size, there, size)
 		there = size
-		await _wait(0.5)
-		_hunt(play.player)
-		await _wait(1.0)
-		var meter: BenchmarkMeter = BenchmarkMeter.new()
-		var left: float = 8.0 * pace
-		meter.start()
-		while left > 0.0:
-			await get_tree().process_frame
-			meter.tick(get_viewport().get_viewport_rid())
-			left -= get_process_delta_time()
-		report.parts["crowd of %d" % size] = meter.result()
+
+
+## Fills up the crowd around the player from `there` to `size`, and sets it on the player.
+func _fight(play: RegionPlay, label: String, there: int, size: int) -> void:
+	var system: InfectedSystem = InfectedSystem.current(get_tree())
+	for index: int in range(there, size):
+		var way: Vector2 = Vector2.from_angle(index * 2.4) * Units.m(6.0 + index % 7)
+		system.spawn(&"enemy.husk", play.player.global_position + way, Layers.Level.STREET)
+	await _wait(0.5)
+	_hunt(play.player)
+	await _wait(1.0)
+	var meter: BenchmarkMeter = BenchmarkMeter.new()
+	var left: float = 8.0 * pace
+	meter.start()
+	while left > 0.0:
+		await get_tree().process_frame
+		meter.tick(get_viewport().get_viewport_rid())
+		left -= get_process_delta_time()
+	report.parts[label] = meter.result()
 
 
 func _hunt(player: Node2D) -> void:
