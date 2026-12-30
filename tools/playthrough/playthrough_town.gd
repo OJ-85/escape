@@ -93,6 +93,8 @@ func _claim(place: String) -> bool:
 	if not await _clear_house(house.area.world_rect()):
 		return false
 	await _me.loot(12, 24.0)
+	if not is_instance_valid(house):
+		return false  # Died, and woke up in another region.
 	await _shut_doors(house.area.id)
 	if house.claim_problem() != &"":
 		_log.say("cannot claim: %s" % house.claim_problem(), _me.player())

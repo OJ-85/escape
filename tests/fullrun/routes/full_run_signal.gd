@@ -6,6 +6,7 @@ const PARTS: Dictionary[StringName, int] = {&"item.electronics": 4}
 const FUEL: Dictionary[StringName, int] = {&"item.fuel": 2}
 ## For the generator in the longest night.
 const NIGHT_FUEL: Dictionary[StringName, int] = {&"item.fuel": 2}
+const ENOUGH_L: float = 12.0
 const SHELLS: Dictionary[StringName, int] = {&"item.shells": 16}
 const MAST: String = "signal.mast"
 
@@ -98,9 +99,10 @@ func _board_up() -> bool:
 	return await _set_out()
 
 
-## Fills the tank as far as the cans go, and switches it on.
+## Fills the tank as far as the cans go, and switches it on. What is left of the fuel that brought
+## the mast to life does not last until the night.
 func _start_generator(system: SignalSystem) -> bool:
-	if system.has_power():
+	if system.has_power() and system.mast.home().power.fuel_l > ENOUGH_L:
 		return true
 	if not await _run._gather_for_days(NIGHT_FUEL):
 		return false
