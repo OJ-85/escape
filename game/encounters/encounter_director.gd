@@ -74,7 +74,11 @@ func begin(def: EncounterDef) -> bool:
 	stage.roll = random.randf()
 	stage.ends_at = GameClock.total_minutes() + def.minutes
 	picker.note(def, GameClock.total_minutes(), random)
-	stage.raise()
+	if def.is_far():
+		stage.show_smoke(walker.global_position)
+		_say(def.smoke["seen_key"] as String)
+	else:
+		stage.raise()
 	return true
 
 
@@ -120,22 +124,26 @@ func _is_on_the_road(walker: Node2D) -> bool:
 
 func _watch(walker: Node2D) -> void:
 	var distance: float = Units.to_metres(stage.at.distance_to(walker.global_position))
-	if not stage.is_met and distance <= _tuning.number("meet_m"):
+	if not stage.is_standing and distance <= _tuning.number("place.farthest_m"):
+		stage.raise()
+	if not stage.is_met and stage.is_standing and distance <= _tuning.number("meet_m"):
 		stage.is_met = true
 		picker.met[stage.def.id] = true
 		if stage.def.hint_key != &"" and not stage.is_settled:
-			Events.ui.subtitle_requested.emit(
-				stage.def.speaker_key,
-				stage.def.hint_key,
-				NpcRadio.reading_seconds(stage.def.hint_key)
-			)
+			_say(stage.def.hint_key, stage.def.speaker_key)
 	if stage.is_met and stage.is_silent() and stage.is_clear():
 		stage.settle()
 	if GameClock.total_minutes() >= stage.ends_at:
 		stage.settle()
-	var limit: String = "clear_m" if stage.is_settled else "leave_m"
+	var limit: String = "leave_far_m" if stage.def.is_far() else "leave_m"
+	if stage.is_settled:
+		limit = "clear_m"
 	if distance > _tuning.number(limit):
 		clear()
+
+
+func _say(line: StringName, speaker: StringName = &"") -> void:
+	Events.ui.subtitle_requested.emit(speaker, line, NpcRadio.reading_seconds(line))
 
 
 func _note_heading(at: Vector2) -> void:

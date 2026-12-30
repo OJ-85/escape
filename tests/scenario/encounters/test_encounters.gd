@@ -31,6 +31,8 @@ func _begin(def: EncounterDef) -> bool:
 		sandbox.player.call(&"place", _director.ground().plan.cell_to_world(from), 1)
 		if _director.begin(def):
 			WorldStreamer.current(get_tree()).load_now(_director.stage.at)
+			if not _director.stage.is_standing:
+				_director.stage.raise()
 			await bot.frames(3)
 			return true
 	return false
@@ -40,6 +42,9 @@ func _talks_of(def: EncounterDef) -> Array[DialogueDef]:
 	var result: Array[DialogueDef] = []
 	for each: ContentDef in Content.registry(DialogueDef.KIND).all():
 		var talk: DialogueDef = each as DialogueDef
+		# Somebody the player meets twice has a conversation for each time.
+		if talk.when.is_empty() or talk.when[0].get("encounter", "") != String(def.id):
+			continue
 		for piece: Dictionary in def.pieces:
 			var is_theirs: bool = piece.get("person", "") == String(talk.npc)
 			if is_theirs or piece.get("dialogue", "") == String(talk.id):
@@ -172,6 +177,57 @@ func test_one_comes_by_itself_and_can_be_talked_to() -> void:
 	assert_true(await bot.use(people[0] as Node2D, 60.0), "the bot walks up and talks")
 	assert_signal_emitted(Events.ui, "subtitle_requested")
 	assert_true(DialogueStage.current(get_tree()).is_open())
+
+
+func test_smoke_shows_the_way_to_a_far_one() -> void:
+	await _open("millrace")
+	var def: EncounterDef = _find(&"encounter.tire_fire")
+	watch_signals(Events.ui)
+	var road: Vector2 = _director.ground().plan.cell_to_world(_road().get_center())
+	sandbox.player.call(&"place", road, 1)
+	assert_true(_director.begin(def))
+	assert_signal_emitted_with_parameters(
+		Events.ui,
+		"subtitle_requested",
+		[&"", def.smoke["seen_key"], NpcRadio.reading_seconds(def.smoke["seen_key"] as String)]
+	)
+	var stage: EncounterStage = _director.stage
+	assert_gt(Units.to_metres(stage.at.distance_to(road)), 45.0, "farther than the others")
+	await seconds(1.0)
+	assert_same(_director.stage, stage, "it waits for somebody that far away")
+	assert_eq(sandbox.find_children("*", "Npc", true, false).size(), 0, "nobody is there yet")
+	assert_eq(sandbox.find_children("*", "EncounterSmoke", true, false).size(), 1)
+	sandbox.player.call(&"place", stage.at + Vector2(0, Units.m(30.0)), 1)
+	await seconds(1.0)
+	assert_eq(sandbox.find_children("*", "Npc", true, false).size(), 1)
+
+
+func test_a_patrol_walks_and_minds_only_the_foes_of_its_faction() -> void:
+	await _open("millrace")
+	assert_true(await _begin(_find(&"encounter.road_patrol")))
+	var units: Array[HumanUnit] = HumanSystem.current(get_tree()).units()
+	assert_eq(units.size(), 2)
+	for unit: HumanUnit in units:
+		assert_false(unit.is_provoked)
+		assert_eq(unit.route.size(), 2)
+	Factions.current(get_tree()).change(&"faction.fca", 100)
+	assert_false(HumanSystem.current(get_tree()).is_against_player(units[0]))
+
+
+func test_a_meeting_is_remembered_for_the_next() -> void:
+	await _open("millrace")
+	var again: EncounterDef = _find(&"encounter.biscuit")
+	GameClock.set_time(2, 10.0)
+	assert_false(StoryRules.all_met(again.when), "not before the first")
+	assert_true(await _begin(_find(&"encounter.late_bus")))
+	_director.picker.met[&"encounter.late_bus"] = true
+	assert_false(StoryRules.all_met(again.when), "not on the same day")
+	GameClock.set_time(3, 11.0)
+	assert_true(StoryRules.all_met(again.when))
+
+
+func _find(id: StringName) -> EncounterDef:
+	return Content.registry(EncounterPicker.KIND).get_def(id) as EncounterDef
 
 
 func test_the_director_waits_for_its_time_and_the_road() -> void:
