@@ -2,7 +2,18 @@
   "id": "den.stacks.cold_store",
   "name_key": "dens.stacks.cold_store",
   "shell": "location.stacks.cold_store",
-  "map": "den_cold_store",
+  "map": "den_cold_store_aisle",
   "enter_key": "dens.stacks.cold_store.enter",
-  "air_points_per_second": 0.15
+  "air_points_per_second": 0.15,
+  "ways": {
+    "hoist": {
+      "kind": "drop",
+      "enter_key": "dens.stacks.cold_store.hoist"
+    },
+    "dock": {
+      "kind": "barred",
+      "enter_key": "dens.stacks.cold_store.dock",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

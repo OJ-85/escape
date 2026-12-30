@@ -46,6 +46,8 @@ L power_spark circuit=arc_south
 M gas_valve line=south
 N container kind=crate loot=loot.stacks.den
 O link to=below kind=stairs
+0 den_way way=flue
+1 den_way way=pipeway
 
 @level below
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -56,7 +58,7 @@ aaaaaaaaaddddddddddddddddddddddddddddddda
 aaaaaaaaaddddjdddddddddddddkddlddddddddda
 aaaaaaaaaddddddmmmmmdddddddddddddddddddda
 aaaaaaaaaddddddmmmmmddddddddddddnddjdddoa
-aaaaaaaaaddddddmmpmmddddjddddddddddddddda
+aaaaaaaaaddddddmmpmmddddjdddddddddddddd1a
 aaaaaaaaaqdddddmmmmmdddddddddddddddddddda
 aaaaaaaaaddddddmmmmmdddddddddddddddddddda
 arrrrrraasdddddddddddddddddddddddddddddda
@@ -74,7 +76,7 @@ arrrrrraaddddddmmmmmdddddddddddddddjdddda
 arJrrrraaddddddmmmmmdddddddddddddddddddda
 arrrrrraaddddjdddddddddddddKddLddddddddda
 arrrrrraaddddddddddddddddddddddddddddddda
-arrrJrraadddddddddddddddddddddhddddddddia
+arrrJrraaddd0dddddddddddddddddhddddddddia
 arrrrrraadddddddddddddddddddMddddddddddda
 atrrrNraabbcbbbcbdddeddddddddddbbcbbbcbda
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

@@ -77,6 +77,8 @@ Z prop asset=sprite.world.skid angle=200
 > link to=street kind=ladder
 ( prop asset=sprite.world.air_conditioner physics=low
 ) prop asset=sprite.world.roof_vent physics=low
+Α den_way way=flue
+Β den_way way=pipeway
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -101,7 +103,7 @@ aaaaabbbbbbbbbaaaaaaaaaaaaaacaaaaaaabbbbbaaabbbbbaaaBBBBBB+BBBBB=BBB=BBBBBBB=BBB
 aaaaabbbbbbbbbaaaaaaDaaaaaaacaaaaaaaaaaaaaaaaaaaaaaaBFGGGGGGGHIH#GGGHJHGHJHGGGGGGBaaaaaaaaaaa
 aaaaabbbbbbbbbaaaaaaaaKaaaaasaaaaaaaaaaaaaaaaaaaaaaaBGGGGGGGGGGG#GGGGGGGGGGGGGGGGBaaaaLaaaaaa
 aaaaabbbbbbbbbaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaaaaaBMGGGGGGGGGG#GGNGOGGGGGGGGGGH=aaaaaLaaaaa
-aaaaabbbbpbbbbaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaaaaaBPGGGGQGGRGG+GGGGGGGQGGGGGGGSBaaaaLaaaaaa
+aaaaabbbbpbbbbaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaaaaaBPGGGGQGGRGG+GGGGGGGQGGGGGGGSBaaaΒLaaaaaa
 aaaaabbbbbbbbbaaaaaaaaaaaaaacaaaaaaaayaaaaaaaaaaaaaaBGGGGGGGGGGG#GGGGGGGGGGyGGGGHBaaaaaaaaaaa
 aaaTabbbbbbbbbaaaaaaaaaaaaaasaaaaaaaKayaaaaaaaaaaaaaBGGGGGGGGGGG#GGGGGGGGGGGGGGGGBUaaaaaaaaaa
 aaaaabbbbbbbbbaaaaaaaaaaaaaacaaaaaaaaaaaaaaaaaaaVaaaBGGGGGGGGGGG#GGGGGGGGGGGGGGGGBaaaaaaaaaaa
@@ -147,7 +149,7 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaa
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_...<........................_,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_............................_,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_............................_,,,,,,,,,,,
-,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_.............................>,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_.................Α...........>,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_............................_,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_............................_,,,,,,,,,,,
 ,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,_............................_,,,,,,,,,,,

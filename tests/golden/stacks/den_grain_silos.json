@@ -1,1 +1,1 @@
-{"scene": "res://tests/golden/stacks/den_grain_silos.tscn", "size": [1280, 720], "frames": 80, "tolerance": 0.03, "params": {"cell": [12, 10], "look": 0, "lit": true}}
+{"scene": "res://tests/golden/dens/whole_den.tscn", "size": [1300, 884], "frames": 20, "tolerance": 0.02, "params": {"den": "den.stacks.grain_silos", "spot": "south"}}

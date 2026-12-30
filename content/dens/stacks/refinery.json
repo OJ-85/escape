@@ -5,5 +5,16 @@
   "map": "den_refinery",
   "enter_key": "dens.stacks.refinery.enter",
   "air_points_per_second": 0.12,
-  "boss": "enemy.foreman"
+  "boss": "enemy.foreman",
+  "ways": {
+    "flue": {
+      "kind": "drop",
+      "enter_key": "dens.stacks.refinery.flue"
+    },
+    "pipeway": {
+      "kind": "barred",
+      "enter_key": "dens.stacks.refinery.pipeway",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

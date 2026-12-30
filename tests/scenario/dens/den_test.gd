@@ -162,6 +162,18 @@ func _is_free(at: Vector2) -> bool:
 	return true
 
 
+## Throws the switch and turns the wheel at the stairs, as a careful player does first.
+func make_safe() -> void:
+	for node: Node2D in things(IndustrialSwitch):
+		var power: IndustrialSwitch = node as IndustrialSwitch
+		if power.plant.is_live(power.circuit):
+			power.use()
+	for node: Node2D in things(IndustrialValve):
+		var valve: IndustrialValve = node as IndustrialValve
+		if valve.plant.is_open(valve.line):
+			valve.turn()
+
+
 ## Goes there so slowly that nobody hears it, and opens the doors on the way.
 func sneak_to(goal: Vector2) -> bool:
 	var cells: Array[Vector2i] = quiet_way(goal)
@@ -224,6 +236,7 @@ func check_quiet_ways(id: StringName) -> void:
 		den().load_state({"dens": {}, "inside": "", "door": [0.0, 0.0]})
 		await seconds(0.2)
 		await enter(id, &"", spot)
+		make_safe()
 		var viral: MeterComponent = MeterComponent.of(player(), MeterComponent.VIRAL_LOAD)
 		viral.value = 0.0
 		assert_true(await sneak_to(heart().global_position), "%s: gets to %s" % [id, spot])

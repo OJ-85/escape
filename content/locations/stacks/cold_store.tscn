@@ -49,6 +49,7 @@ walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 25, 26, 23, 1), Pac
 prop_cells = Array[Vector2i]([Vector2i(2, 8), Vector2i(2, 12)])
 prop_assets = PackedStringArray("sprite.world.filing_cabinets", "sprite.world.desk")
 prop_angles = PackedFloat32Array(90, 90)
+markers = Array[Dictionary]([{"type": &"den_way", "cell": Vector2i(38, 12), "props": {"way": "dock"}}])
 
 [sub_resource type="Resource" id="street_0_1"]
 script = ExtResource("2")
@@ -158,7 +159,7 @@ walk_points = PackedVector2Array(3, 206, 3, 274, 3, 334, 3, 370, 3, 430, 3, 515,
 walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 12, 13, 10, 8, 1), PackedInt32Array(1, 8, 9, 2), PackedInt32Array(10, 13, 14, 11), PackedInt32Array(2, 9, 11, 14, 15, 6, 3), PackedInt32Array(6, 15, 16, 7), PackedInt32Array(4, 7, 16, 17, 5)])
 prop_cells = Array[Vector2i]([Vector2i(0, 12)])
 prop_assets = PackedStringArray("sprite.world.air_conditioner")
-markers = Array[Dictionary]([{"type": &"container", "cell": Vector2i(30, 9), "props": {"kind": "crate", "loot": "loot.stacks.roof_cache"}}, {"type": &"vault", "cell": Vector2i(16, 12), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}, {"type": &"vault", "cell": Vector2i(30, 9), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}, {"type": &"vault", "cell": Vector2i(30, 9), "props": {"axis": "y"}, "way": PackedVector2Array(15, -14, 17, -14, 17, 46, 15, 46)}, {"type": &"vault", "cell": Vector2i(16, 12), "props": {"axis": "y"}, "way": PackedVector2Array(15, -14, 17, -14, 17, 46, 15, 46)}])
+markers = Array[Dictionary]([{"type": &"container", "cell": Vector2i(30, 9), "props": {"kind": "crate", "loot": "loot.stacks.roof_cache"}}, {"type": &"den_way", "cell": Vector2i(24, 14), "props": {"way": "hoist"}}, {"type": &"vault", "cell": Vector2i(16, 12), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}, {"type": &"vault", "cell": Vector2i(30, 9), "props": {"axis": "x"}, "way": PackedVector2Array(46, 15, 46, 17, -14, 17, -14, 15)}, {"type": &"vault", "cell": Vector2i(30, 9), "props": {"axis": "y"}, "way": PackedVector2Array(15, -14, 17, -14, 17, 46, 15, 46)}, {"type": &"vault", "cell": Vector2i(16, 12), "props": {"axis": "y"}, "way": PackedVector2Array(15, -14, 17, -14, 17, 46, 15, 46)}])
 
 [sub_resource type="Resource" id="roof_2_0"]
 script = ExtResource("2")
