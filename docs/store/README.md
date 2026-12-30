@@ -7,6 +7,7 @@ Everything a Steam page needs, prepared as files. Nothing has been uploaded, and
 | [store_page.md](store_page.md) | texts, tags and settings for the page of the full game and of the demo |
 | [disclosure.md](disclosure.md) | drafts for the content survey: generated content and mature content |
 | [press_kit.md](press_kit.md) | the fact sheet for press and creators |
+| [steam_upload.md](steam_upload.md) | the way to Steam: what is missing, how to build and upload |
 | [capture.md](capture.md) | how to film a shot or take a screenshot |
 
 ## The demo
@@ -20,7 +21,7 @@ The demo is the first act: Millrace, six days, the first boss and the bridge. Th
 
 - **Later acts are taken out, not locked.** `stage.py` copies the project into `build/.demo`, and `content_cut.py` takes later definitions, places, texts, pictures and sounds out of the copy. They are recognised by name (`LATER`). What the first act itself refers to always stays. A new region or route needs its name in that list. `tools/validate/check_demo.py` checks the result of the cut in every pull request.
 - **The code is the same**, so the scripts of later bosses are in the pack, without anything that uses them.
-- **Saves** are in a folder of their own, `Escape Demo`, because the demo cannot open a save from another region. Carrying a demo save into the full game is not built. Steam suggests it through a shared cloud folder (item E5).
+- **Saves** are in a folder of their own, `Escape Demo`, because the demo cannot open a save from another region. Carrying a demo save into the full game is not built.
 - **The wishlist button** appears when `content/tuning/demo.json` has the address of the store page.
 - **The nightly check** builds the demo and plays one seed.
 
