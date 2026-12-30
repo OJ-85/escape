@@ -75,7 +75,7 @@ func _weapon_button(stack: ItemStack) -> Button:
 
 
 func _show_work(weapon: WeaponStack) -> void:
-	_work.add_child(UiKit.plain_label(_name_of(weapon.stack.item_id), UiKit.HEADING))
+	_work.add_child(UiColumnHeading.create(_name_of(weapon.stack.item_id)))
 	var text: Label = UiKit.label(String(ItemDef.of(weapon.stack).desc_key))
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_work.add_child(text)
@@ -143,7 +143,7 @@ func _button(key: StringName, action: Callable, values: Dictionary = {}) -> Butt
 	var button: Button = UiKit.button(Localization.text(key, values), action, UiKit.LIST_BUTTON)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
-	return button
+	return UiKit.let_wrap(button)
 
 
 # --- Work

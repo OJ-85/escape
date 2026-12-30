@@ -72,7 +72,7 @@ func _fill_list() -> void:
 		var title: String = _section_of(recipe)
 		if title != section:
 			section = title
-			_list.add_child(UiKit.plain_label(section, UiKit.SECTION))
+			_list.add_child(_wrapped(UiKit.plain_label(section, UiKit.SECTION)))
 		_list.add_child(_recipe_button(recipe))
 		if _shown == null:
 			_shown = recipe
@@ -91,7 +91,7 @@ func _recipe_button(recipe: RecipeDef) -> Button:
 	button.custom_minimum_size.y = ICON + 16.0
 	button.add_theme_constant_override(&"icon_max_width", ICON)
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UiKit.let_wrap(button)
 	button.focus_entered.connect(_show_recipe.bind(recipe))
 	_buttons[recipe.id] = button
 	return button
@@ -126,10 +126,7 @@ func _show_detail() -> void:
 	var title: String = Localization.text(def.name_key)
 	if _shown.count > 1:
 		title += "  ×%d" % _shown.count
-	var heading: Label = UiKit.plain_label(title, UiKit.HEADING)
-	# Never in the middle of a word.
-	heading.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_detail.add_child(heading)
+	_detail.add_child(UiColumnHeading.create(title))
 	var picture: TextureRect = TextureRect.new()
 	picture.texture = Assets.texture(def.icon)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -140,13 +137,13 @@ func _show_detail() -> void:
 	if facts_of_it != "":
 		_detail.add_child(_wrapped(UiKit.plain_label(facts_of_it, UiKit.STRONG)))
 	_detail.add_child(_wrapped(UiKit.label(def.desc_key)))
-	_detail.add_child(UiKit.label("crafting.needs", UiKit.SECTION))
+	_detail.add_child(_wrapped(UiKit.label("crafting.needs", UiKit.SECTION)))
 	_add_costs(_detail, _shown.costs())
 	var facts: String = Localization.text(&"crafting.time", {"time": _time(_shown.minutes)})
 	var watts: float = station.watts_for(_shown)
 	if watts > 0.0:
 		facts += "   " + Localization.text(&"crafting.watts", {"watts": roundi(watts)})
-	_detail.add_child(UiKit.plain_label(facts, UiKit.CAPTION))
+	_detail.add_child(_wrapped(UiKit.plain_label(facts, UiKit.CAPTION)))
 	# Beside this list a tooltip would cover the recipe itself.
 	for tip: String in ItemTips.lines_of(_shown.product(), _inventory):
 		_detail.add_child(_wrapped(UiKit.plain_label(tip, UiKit.CAPTION)))
@@ -164,7 +161,7 @@ func _add_costs(rows: VBoxContainer, costs: Dictionary[StringName, int]) -> void
 			"need": costs[id],
 		}
 		var text: String = Localization.text(&"crafting.cost", values)
-		rows.add_child(UiKit.plain_label(text) if have >= costs[id] else _warning(text))
+		rows.add_child(_wrapped(UiKit.plain_label(text)) if have >= costs[id] else _warning(text))
 
 
 # --- The queue
@@ -173,7 +170,7 @@ func _add_costs(rows: VBoxContainer, costs: Dictionary[StringName, int]) -> void
 func _show_queue() -> void:
 	var focus: int = _queue_buttons().find(get_viewport().gui_get_focus_owner() as Button)
 	_clear(_queue)
-	_queue.add_child(UiKit.label("crafting.queue", UiKit.SECTION))
+	_queue.add_child(_wrapped(UiKit.label("crafting.queue", UiKit.SECTION)))
 	for index: int in station.jobs.size():
 		_queue.add_child(_job_button(index))
 	var standstill: StringName = station.standstill(_system.power_of(station))
@@ -208,7 +205,7 @@ func _show_tier() -> void:
 	var space: Control = Control.new()
 	space.custom_minimum_size.y = SPACE
 	_queue.add_child(space)
-	_queue.add_child(UiKit.plain_label(title, UiKit.SECTION))
+	_queue.add_child(_wrapped(UiKit.plain_label(title, UiKit.SECTION)))
 	var cost: Dictionary[StringName, int] = station.upgrade_cost()
 	if cost.is_empty() or station.hideout_id == &"":
 		return
@@ -259,7 +256,7 @@ func _plain_button(text: String, action: Callable) -> Button:
 	var button: Button = UiKit.button(text, action)
 	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UiKit.let_wrap(button)
 	return button
 
 

@@ -28,6 +28,7 @@ var _sheet: WorldMapSheet = null
 var _goals: Array[WorldMapGoals.Goal] = []
 var _homes: Array[Vector2] = []
 var _dens: Dictionary[StringName, bool] = {}
+var _was_moved: bool = false
 var _marks: Control = Control.new()
 var _tuning: TuningTable = Content.tuning(&"worldmap")
 var _pressed_at: Vector2 = Vector2.INF
@@ -59,7 +60,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	resized.connect(_place)
+	resized.connect(_on_resized)
 	_record.changed.connect(_on_record_changed)
 	UiService.current().input_changed.connect(_marks.queue_redraw)
 	if not is_usable:
@@ -92,6 +93,7 @@ func to_cell(at: Vector2) -> Vector2:
 
 func move_to(cell: Vector2) -> void:
 	centre = cell
+	_was_moved = true
 	_place()
 
 
@@ -101,6 +103,7 @@ func zoom_by(steps: float, around: Vector2 = size / 2.0) -> void:
 	zoom *= pow(_tuning.number("view.zoom_step"), steps)
 	_limit_zoom()
 	centre = held - (around - size / 2.0) / zoom
+	_was_moved = true
 	_place()
 
 
@@ -118,6 +121,13 @@ func _limit_zoom() -> void:
 
 func _is_aimed_by_middle() -> bool:
 	return is_usable and (_is_steered or UiService.current().is_gamepad())
+
+
+## While a screen opens, the view passes through sizes that push the player out of the middle.
+func _on_resized() -> void:
+	if not _was_moved:
+		centre = _player_cell
+	_place()
 
 
 ## Keeps the sheet in the view, or in its middle where it is smaller than the view.

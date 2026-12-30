@@ -184,7 +184,7 @@ func _button(text: String, action: Callable) -> Button:
 	var button: Button = UiKit.button(text, action)
 	button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	UiKit.let_wrap(button)
 	return button
 
 
@@ -272,9 +272,7 @@ func _add_names(title_key: String, names: PackedStringArray) -> void:
 
 
 func _add_heading(text: String) -> void:
-	var heading: Label = UiKit.plain_label(text, UiKit.HEADING)
-	heading.autowrap_mode = TextServer.AUTOWRAP_WORD
-	_detail.add_child(heading)
+	_detail.add_child(UiColumnHeading.create(text))
 
 
 func _add_text(text: String) -> void:

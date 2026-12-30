@@ -5,6 +5,8 @@ extends Node
 # This folder is hidden from the importer, so its classes have no global names.
 const GoldenDiff = preload("res://tests/golden/_harness/golden_diff.gd")
 const GoldenReport = preload("res://tests/golden/_harness/golden_report.gd")
+## By path, because the check of this script alone knows no autoloads, which this one uses.
+const LONGER_TEXTS: String = "res://tools/loc/loc_pseudo.gd"
 const ROOT: String = "res://tests/golden"
 const OUTPUT: String = "res://build/golden"
 const DEFAULT_TOLERANCE: float = 0.005
@@ -127,6 +129,9 @@ func _render(case: Dictionary) -> Image:
 			roundi(viewport.size.x * 1080.0 / viewport.size.y), 1080
 		)
 		viewport.size_2d_override_stretch = true
+	# `"longer": true` shows the case in a made-up language with longer words.
+	if case.get("longer", false):
+		(load(LONGER_TEXTS) as GDScript).call(&"start", case.get("longest", false) as bool)
 	var node: Node = scene.instantiate()
 	viewport.add_child(node)
 	if node.has_method(&"golden_setup"):
@@ -137,6 +142,8 @@ func _render(case: Dictionary) -> Image:
 	var image: Image = viewport.get_texture().get_image()
 	image.convert(Image.FORMAT_RGB8)
 	viewport.queue_free()
+	if case.get("longer", false):
+		(load(LONGER_TEXTS) as GDScript).call(&"stop")
 	if case.has("scale"):
 		settings.call(&"reset_to_default", &"setting.interface.scale")
 	await get_tree().process_frame

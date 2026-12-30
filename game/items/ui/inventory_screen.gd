@@ -42,6 +42,7 @@ var _name: Label = UiKit.label("", UiKit.STRONG)
 var _facts: Label = UiKit.plain_label("", UiKit.STRONG)
 var _description: Label = Label.new()
 var _lift_label: Label = UiKit.label("items.screen.lift")
+var _actions: HFlowContainer = HFlowContainer.new()
 var _primary: Button = null
 var _split: Button = null
 var _drop: Button = null
@@ -336,9 +337,28 @@ func _refresh() -> void:
 
 
 ## With many rows or large text the slots scroll, so that the buttons below stay in view.
+## The panel is as wide as its longest line, but a long text wraps before the edge of the screen.
+func _fit_width() -> void:
+	var padding: float = _panel.get_theme_stylebox(&"panel").get_minimum_size().x
+	var room: float = size.x - EDGE * 2.0 - padding
+	var wanted: float = -GAP
+	for child: Node in _actions.get_children():
+		var control: Control = child as Control
+		if control.visible:
+			wanted += control.get_combined_minimum_size().x + GAP
+	_actions.custom_minimum_size.x = minf(wanted, room)
+	var font: Font = _description.get_theme_font(&"font")
+	var letters: int = _description.get_theme_font_size(&"font_size")
+	var line: float = (
+		font.get_string_size(tr(_description.text), HORIZONTAL_ALIGNMENT_LEFT, -1, letters).x
+	)
+	_description.custom_minimum_size.x = minf(ceilf(line) + 1.0, room)
+
+
 func _fit_height() -> void:
 	if not visible:
 		return
+	_fit_width()
 	var wanted: Vector2 = _sections.get_combined_minimum_size()
 	_rows.add_theme_constant_override(&"separation", SECTION_GAP)
 	_scroll.custom_minimum_size.y = 0.0
@@ -378,25 +398,27 @@ func _build() -> void:
 	title.add_child(_facts)
 	detail.add_child(title)
 	_description.add_theme_color_override(&"font_color", MUTED)
+	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_description.minimum_size_changed.connect(_fit_height, CONNECT_DEFERRED)
 	detail.add_child(_description)
 
-	var actions: HBoxContainer = HBoxContainer.new()
-	actions.add_theme_constant_override(&"separation", GAP)
-	_rows.add_child(actions)
-	_add_glyph(actions, &"interact")
-	_primary = _add_action(actions, USE, _on_primary)
-	_add_glyph(actions, &"ui_accept")
-	actions.add_child(_lift_label)
-	_split = _add_action(actions, &"items.screen.split", _on_split)
-	_drop = _add_action(actions, &"items.screen.drop", _on_drop)
-	_take_all = _add_action(actions, &"items.screen.take_all", take_all)
-	_store = _add_action(actions, &"items.screen.store_materials", store_materials)
-	_add_action(actions, &"items.screen.sort", _on_sort)
-	_add_glyph(actions, &"ui_cancel")
-	_add_action(actions, &"items.screen.close", close).add_to_group(UiPrompt.WAY_BACK)
+	_actions.add_theme_constant_override(&"h_separation", GAP)
+	_actions.add_theme_constant_override(&"v_separation", GAP)
+	_rows.add_child(_actions)
+	_add_glyph(_actions, &"interact")
+	_primary = _add_action(_actions, USE, _on_primary)
+	_add_glyph(_actions, &"ui_accept")
+	_actions.add_child(_lift_label)
+	_split = _add_action(_actions, &"items.screen.split", _on_split)
+	_drop = _add_action(_actions, &"items.screen.drop", _on_drop)
+	_take_all = _add_action(_actions, &"items.screen.take_all", take_all)
+	_store = _add_action(_actions, &"items.screen.store_materials", store_materials)
+	_add_action(_actions, &"items.screen.sort", _on_sort)
+	_add_glyph(_actions, &"ui_cancel")
+	_add_action(_actions, &"items.screen.close", close).add_to_group(UiPrompt.WAY_BACK)
 
 
-func _add_action(row: HBoxContainer, key: StringName, action: Callable) -> Button:
+func _add_action(row: Container, key: StringName, action: Callable) -> Button:
 	var button: Button = Button.new()
 	button.text = key
 	button.pressed.connect(action)
@@ -404,7 +426,7 @@ func _add_action(row: HBoxContainer, key: StringName, action: Callable) -> Butto
 	return button
 
 
-func _add_glyph(row: HBoxContainer, action: StringName) -> void:
+func _add_glyph(row: Container, action: StringName) -> void:
 	var glyph: UiGlyph = UiGlyph.create(action)
 	_glyphs.append(glyph)
 	row.add_child(glyph)

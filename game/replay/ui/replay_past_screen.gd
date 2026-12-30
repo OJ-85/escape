@@ -4,6 +4,7 @@ extends UiPageScreen
 ## once there is a run to show.
 
 const WIDTH: float = 1180.0
+const FIRST_WIDTH: float = 200.0
 const ROW_GAP: int = 12
 const COLUMN_GAP: int = 36
 
@@ -73,6 +74,8 @@ func _best(archive: ReplayArchive, id: StringName, mode: StringName) -> String:
 func _cell(grid: GridContainer, label: Label, is_first: bool = false) -> void:
 	if is_first:
 		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size.x = FIRST_WIDTH
 	else:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	grid.add_child(label)
