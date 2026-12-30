@@ -36,7 +36,12 @@
       "valve_blows": 3,
       "valve_reach_m": 1.9,
       "rage_below": 0.5,
-      "rage_speed": 1.25
+      "rage_speed": 1.25,
+      "bare_below": 0.34,
+      "bare_factor": 0.6,
+      "bare_speed": 1.65,
+      "breath_s": 6,
+      "winded_s": 3.5
     },
     "health": 700,
     "colour": "#8d8f8a",

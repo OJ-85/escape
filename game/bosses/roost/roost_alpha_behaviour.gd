@@ -129,6 +129,7 @@ func start_special() -> void:
 	var health: HealthComponent = HealthComponent.of(body)
 	if _is_second:
 		_timer = body.def.param("second_windup_s")
+		body.show_swing()
 	_is_second = not _is_second and health.health < health.max_health * 0.5
 	_to = _aim()
 	_mark = RoostMark.new()

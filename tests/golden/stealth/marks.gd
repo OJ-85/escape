@@ -18,10 +18,13 @@ func golden_setup(params: Dictionary) -> void:
 	]
 	InfectedSystem.current(get_tree()).set_physics_process(false)
 	Input.action_press(&"crouch")
+	# The view would still be on its way closer, and how far depends on what was drawn before.
+	Settings.set_value(CombatCamera.SETTING, false)
 
 
 func _exit_tree() -> void:
 	Input.action_release(&"crouch")
+	Settings.reset_to_default(CombatCamera.SETTING)
 
 
 func _physics_process(_delta: float) -> void:

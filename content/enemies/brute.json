@@ -10,6 +10,7 @@
   "behaviour": "res://game/infected/types/brute/brute_behaviour.gd",
   "visual": "res://game/infected/types/brute/brute_rig.tscn",
   "params": {
+    "special_aim_fixed_s": 0.25,
     "special_windup_s": 1.0,
     "special_recover_s": 1.0,
     "special_rest_s": 3.5,

@@ -264,6 +264,12 @@
             "description": "Length",
             "minimum": 0.01
           },
+          "strike": {
+            "type": "number",
+            "description": "For blows: the share of the clip at which it lands. Has to be a key with a hand at its furthest",
+            "minimum": 0,
+            "maximum": 1
+          },
           "stride_m": {
             "type": "number",
             "description": "For gaits: distance covered by one cycle, instead of seconds",
