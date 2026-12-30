@@ -1,0 +1,136 @@
+[
+  {
+    "id": "dialogue.encounters.gap_goes",
+    "npc": "npc.encounters.jumper",
+    "when": [{"if": "encounter", "encounter": "encounter.gap_goes"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "encounters.gap_goes.a_1", "narration": true}, {"text_key": "encounters.gap_goes.a_2"}],
+        "choices": [
+          {
+            "text_key": "encounters.gap_goes.a_c1",
+            "to": "leg",
+            "when": [{"if": "item", "item": "item.splint"}],
+            "effects": [
+              {"do": "take_item", "item": "item.splint"},
+              {"do": "experience", "tree": "agility", "amount": 40},
+              {"do": "give_item", "item": "item.grapple_line", "count": 2},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.gap_goes.a_c2",
+            "to": "leg",
+            "when": [
+              {"if": "item", "item": "item.wood", "count": 2},
+              {"if": "item", "item": "item.cloth", "count": 2}
+            ],
+            "effects": [
+              {"do": "take_item", "item": "item.wood", "count": 2},
+              {"do": "take_item", "item": "item.cloth", "count": 2},
+              {"do": "experience", "tree": "agility", "amount": 40},
+              {"do": "give_item", "item": "item.grapple_line", "count": 2},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.gap_goes.a_c3",
+            "to": "neck",
+            "effects": [{"do": "experience", "tree": "agility", "amount": 10}, {"do": "encounter_end"}]
+          },
+          {"text_key": "encounters.gap_goes.a_c4", "to": "end"}
+        ]
+      },
+      {"id": "leg", "lines": [{"text_key": "encounters.gap_goes.leg_1"}], "next": [{"to": "end"}]},
+      {"id": "neck", "lines": [{"text_key": "encounters.gap_goes.neck_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.luggage",
+    "npc": "npc.encounters.concierge",
+    "when": [{"if": "encounter", "encounter": "encounter.luggage"}],
+    "start": [{"to": "safe", "when": [{"if": "encounter_clear"}]}, {"to": "busy"}],
+    "nodes": [
+      {"id": "busy", "lines": [{"text_key": "encounters.luggage.busy_1"}], "next": [{"to": "end"}]},
+      {
+        "id": "safe",
+        "lines": [{"text_key": "encounters.luggage.safe_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.luggage.safe_c1",
+            "to": "desk",
+            "effects": [
+              {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+              {"do": "give_item", "item": "item.painkillers", "count": 2},
+              {"do": "experience", "tree": "force", "amount": 20},
+              {"do": "encounter_end"}
+            ]
+          },
+          {"text_key": "encounters.luggage.safe_c2", "to": "six"}
+        ]
+      },
+      {
+        "id": "six",
+        "lines": [{"text_key": "encounters.luggage.six_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.luggage.six_c1",
+            "to": "desk",
+            "effects": [
+              {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+              {"do": "give_item", "item": "item.painkillers", "count": 2},
+              {"do": "experience", "tree": "force", "amount": 20},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {"id": "desk", "lines": [{"text_key": "encounters.luggage.desk_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.phone_booth",
+    "npc": "npc.encounters.nobody",
+    "when": [{"if": "encounter", "encounter": "encounter.phone_booth"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "encounters.phone_booth.a_1", "narration": true},
+          {"text_key": "encounters.phone_booth.a_2", "narration": true}
+        ],
+        "choices": [
+          {
+            "text_key": "encounters.phone_booth.a_c1",
+            "to": "one",
+            "effects": [
+              {"do": "experience", "tree": "wits", "amount": 35},
+              {"do": "give_item", "item": "item.battery"},
+              {"do": "encounter_release", "group": "visit"},
+              {"do": "encounter_end"}
+            ]
+          },
+          {"text_key": "encounters.phone_booth.a_c2", "to": "end", "effects": [{"do": "encounter_end"}]},
+          {
+            "text_key": "encounters.phone_booth.a_c3",
+            "to": "parts",
+            "effects": [{"do": "give_item", "item": "item.electronics", "count": 2}, {"do": "encounter_end"}]
+          }
+        ]
+      },
+      {
+        "id": "one",
+        "lines": [{"text_key": "encounters.phone_booth.one_1", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "parts",
+        "lines": [{"text_key": "encounters.phone_booth.parts_1", "narration": true}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  }
+]

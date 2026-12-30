@@ -12,6 +12,8 @@ const SHADER: Shader = preload("res://game/worldgen/region_ground.gdshader")
 const LARGEST: int = 24
 ## As in the shader.
 const MOST_ROADS: int = 8
+## As in the shader. More than LARGEST.
+const BUILT: int = 32
 
 static var _stacks: Dictionary[String, Array] = {}
 
@@ -24,7 +26,9 @@ static func of(fill: RegionFill) -> Material:
 	var cells: Image = _picture(fill, names)
 	var material: ShaderMaterial = ShaderMaterial.new()
 	material.shader = SHADER
-	material.set_shader_parameter(&"cells", ImageTexture.create_from_image(cells))
+	var picture: ImageTexture = ImageTexture.create_from_image(cells)
+	material.set_shader_parameter(&"cells", picture)
+	material.set_shader_parameter(&"edges", picture)
 	material.set_shader_parameter(&"size", Vector2(fill.size))
 	material.set_shader_parameter(&"corner", fill.plan.def.corner() / Units.PER_METRE)
 	material.set_shader_parameter(&"roads", _road_looks(fill.plan.def, names))
@@ -37,20 +41,20 @@ static func of(fill: RegionFill) -> Material:
 	return material
 
 
-## Red is the number of the ground plus one, and green is 1 for what people have built. Blue is
-## how far the edge of a road is, and alpha the number of that road's look plus one.
+## Red is the number of the ground plus one, and BUILT more for what people have built. Green is
+## 1 where such ground meets no other, so that its edges are straight. Blue is how far the edge of
+## a road is, and alpha the number of that road's look plus one.
 static func _picture(fill: RegionFill, names: PackedStringArray) -> Image:
 	var kinds: Dictionary = Content.tuning(&"worldgen").table("ground")
 	var rough: Array = kinds["rough"]
 	var built: Array = kinds["built"]
 	var reds: PackedByteArray = []
-	var greens: PackedByteArray = []
 	for asset: String in fill.paint_names:
 		var is_drawn: bool = asset in fill.palette or asset in rough or asset in built
 		if is_drawn and names.size() < LARGEST:
 			names.append(asset)
-		reds.append(names.size() if is_drawn else 0)
-		greens.append(255 if asset in built else 0)
+		var number: int = names.size() + (BUILT if asset in built else 0)
+		reds.append(number if is_drawn else 0)
 	var drawing: RegionDrawing = fill.plan.drawing
 	var looks: PackedByteArray = []
 	if drawing != null:
@@ -64,7 +68,6 @@ static func _picture(fill: RegionFill, names: PackedStringArray) -> Image:
 		var ground: int = fill.paint[index]
 		if ground != RegionFill.NO_TILE:
 			data[index * 4] = reds[ground]
-			data[index * 4 + 1] = greens[ground]
 		if drawing != null and drawing.beside[index] != RegionDrawing.NO_ROAD:
 			var edge: float = drawing.edge_of[index] / RegionDrawing.FAR * 0.5 + 0.5
 			data[index * 4 + 2] = roundi(clampf(edge, 0.0, 1.0) * 255.0)
@@ -75,7 +78,22 @@ static func _picture(fill: RegionFill, names: PackedStringArray) -> Image:
 			data[index * 4 + 3] = 0 if is_place else looks[drawing.beside[index]]
 		else:
 			data[index * 4 + 2] = 255
+	_mark_built(data, fill.size)
 	return Image.create_from_data(fill.size.x, fill.size.y, false, Image.FORMAT_RGBA8, data)
+
+
+## Per corner of four cells, and noted with the first of them.
+static func _mark_built(data: PackedByteArray, size: Vector2i) -> void:
+	var wide: int = size.x * 4
+	for y: int in size.y - 1:
+		for at: int in range(y * wide, (y + 1) * wide - 4, 4):
+			if (
+				(data[at] >= BUILT or data[at] == 0)
+				and (data[at + 4] >= BUILT or data[at + 4] == 0)
+				and (data[at + wide] >= BUILT or data[at + wide] == 0)
+				and (data[at + wide + 4] >= BUILT or data[at + wide + 4] == 0)
+			):
+				data[at + 1] = 255
 
 
 ## For each kind of road: the number of its ground, that of its pavement, how wide the pavement

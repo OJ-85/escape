@@ -36,10 +36,7 @@ func _run(run_seed: int) -> Array[StringName]:
 		var now: float = GameClock.total_minutes()
 		if now >= picker.next_at:
 			var def: EncounterDef = picker.choose(
-				_region_on(GameClock.day()),
-				now,
-				random,
-				func(_def: EncounterDef) -> bool: return true
+				_region_on(GameClock.day()), now, random, _allows.bind(picker)
 			)
 			if def != null:
 				picker.note(def, now, random)
@@ -51,8 +48,25 @@ func _run(run_seed: int) -> Array[StringName]:
 	return result
 
 
-func test_there_are_thirty() -> void:
-	assert_gte(_all().size(), 30)
+## Every answer counts as given, but whoever comes back must have been met before.
+func _allows(def: EncounterDef, picker: EncounterPicker) -> bool:
+	return def.when.all(
+		func(rule: Dictionary) -> bool:
+			return rule["if"] != "encounter_met" or EncounterRules.is_long_met(picker, rule)
+	)
+
+
+func test_each_region_has_its_own() -> void:
+	for region: StringName in [&"millrace", &"brennock"]:
+		var own: Array[ContentDef] = _all().filter(
+			func(def: ContentDef) -> bool: return region in (def as EncounterDef).regions
+		)
+		assert_gte(own.size(), 8, region)
+		var is_far: Callable = func(def: ContentDef) -> bool: return (def as EncounterDef).is_far()
+		assert_true(own.any(is_far), "%s has one that is seen from far away" % region)
+		var follows: Callable = func(def: ContentDef) -> bool:
+			return not (def as EncounterDef).when.is_empty()
+		assert_true(own.any(follows), "%s has one that follows from another" % region)
 
 
 func test_every_encounter_can_occur() -> void:
@@ -114,10 +128,12 @@ func test_people_have_something_to_say() -> void:
 				continue
 			var talks: Array = Content.registry(DialogueDef.KIND).all().filter(
 				func(def: DialogueDef) -> bool:
-					return def.npc == StringName(piece["person"] as String)
+					return (
+						def.npc == StringName(piece["person"] as String)
+						and def.when[0]["encounter"] == String(each.id)
+					)
 			)
-			assert_eq(talks.size(), 1, piece["person"] as String)
-			assert_eq((talks[0] as DialogueDef).when[0]["encounter"], String(each.id))
+			assert_eq(talks.size(), 1, "%s in %s" % [piece["person"], each.id])
 
 
 func test_a_picker_survives_json() -> void:

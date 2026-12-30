@@ -1,0 +1,31 @@
+// The last broadcast. A pickup, a wire over a branch, and a microphone taped down.
+@location location.coldwater.radio_truck
+@name coldwater.place.radio_truck
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+t prop asset=sprite.world.tree_pine physics=low
+y prop asset=sprite.world.tree_dead physics=low angle=70
+k prop asset=sprite.world.leaves_small angle=20
+r prop asset=sprite.world.papers angle=30
+n prop asset=sprite.world.rock_flat
+P prop asset=sprite.world.pickup physics=low angle=10
+A spawn enemy=enemy.caller state=dormant
+R prop asset=sprite.world.radio_set physics=low
+1 container kind=crate loot=loot.common.electronics
+2 container kind=crate loot=loot.common.car
+
+@level street
+ggggggEggggt
+gkgggggggggg
+gIIIIIggRggg
+gIIPIIgggggg
+gIIIIIggnggg
+gg2ggggggggg
+gggggggggg1g
+gygggAgggggg
+ggggggggrggg
+tggggEgggggg

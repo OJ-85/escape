@@ -1,0 +1,28 @@
+// Supper in the clearing. Bowls for a dozen, all rinsed and turned over. Every chair faces away from the table.
+@location location.coldwater.quiet_supper
+@name coldwater.place.quiet_supper
+@size 15 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.chair
+J prop asset=sprite.coldwater.effigy physics=low angle=25
+D prop asset=sprite.world.table physics=low
+S prop asset=sprite.world.chair angle=180
+1 container kind=crate loot=loot.common.kitchen
+2 container kind=crate loot=loot.coldwater.choir
+
+@level street
+gggggggEggggggg
+gJgggggggggggJg
+gggSgSgSgSgSggg
+ggIIIIIIIIIIIgg
+ggIDIDIDIDIDIgg
+ggIIIIIIIIIIIgg
+gggTgTgTgTgTggg
+ggggggggggggggg
+gg1ggggggggg2gg
+gJgggggggggggJg
+ggggggEgggggggg

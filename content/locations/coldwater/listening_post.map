@@ -1,0 +1,29 @@
+// The listening post. A chair in a ring of effigies, turned toward the ground.
+@location location.coldwater.listening_post
+@name coldwater.place.listening_post
+@size 11 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+n prop asset=sprite.world.rock_flat
+J prop asset=sprite.coldwater.effigy physics=low angle=25
+C prop asset=sprite.world.mattress angle=80
+1 container kind=crate loot=loot.coldwater.listening
+S prop asset=sprite.world.chair angle=180
+
+@level street
+tggggEggggt
+gghgggggggg
+gggJgggJggg
+ggggggggghg
+gJgggSgggJg
+gggggnggggg
+ggggggggggg
+gggJgggJggg
+ghgggggCg1g
+gggggggggkg
+tggggEgggtg

@@ -65,7 +65,45 @@ run_gut_dirs() { # log_name comma_separated_dirs extra_args...
 	grep -qE '^Passing Tests +[1-9]' "$BUILD/$name.log"
 }
 
-stage_unit() { run_gut unit; }
+# Several runs side by side, because one does not fit in the time limit. The folders that lay
+# out a whole region 200 times take by far the longest, so they are dealt out first.
+UNIT_RUNS=4
+stage_unit() {
+	if [[ -n "$FEATURE" ]]; then
+		run_gut unit
+		return
+	fi
+	if compgen -G 'tests/unit/test_*.gd' >/dev/null; then
+		echo "Move the tests in tests/unit/ into a folder of their feature, or they do not run." >&2
+		return 1
+	fi
+	local folders=() dirs=() pids=() failed=0 index run
+	mapfile -t folders < <(
+		for folder in tests/unit/*/; do
+			has_tests "$folder" || continue
+			compgen -G "${folder}test_*region*.gd" >/dev/null && echo "0 ${folder%/}" || echo "1 ${folder%/}"
+		done | sort | cut -d' ' -f2
+	)
+	[[ ${#folders[@]} -gt 0 ]] || return 1
+	for index in "${!folders[@]}"; do
+		run=$((index % UNIT_RUNS))
+		dirs[run]="${dirs[run]:+${dirs[run]},}res://${folders[index]}"
+	done
+	for run in "${!dirs[@]}"; do
+		(
+			start=$SECONDS status=0
+			run_gut_dirs "unit_$run" "${dirs[run]}" || status=1
+			echo "Run $run took $((SECONDS - start))s: ${dirs[run]//res:\/\/tests\/unit\//}"
+			exit $status
+		) >"$BUILD/unit_$run.out" 2>&1 &
+		pids[run]=$!
+	done
+	for run in "${!pids[@]}"; do
+		wait "${pids[run]}" || failed=1
+		cat "$BUILD/unit_$run.out"
+	done
+	return $failed
+}
 
 # A fixed frame rate makes headless scenarios run faster than real time and
 # gives the same result on every machine.

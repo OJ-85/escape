@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from outhouse.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "wall", "tile.world.floor_wood")
+ground = PackedStringArray("000000000.......", "000000000.......", "001111000.......", "001331000.......", "001331000.......", "001011000.......", "000000000.......", "000000000.......", "000000000.......", "000000000.......", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "..2222..........", "..2..2..........", "..2..2..........", "..2.22..........", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(2, 2, 4, 1, 2, 3, 1, 3, 5, 3, 1, 2, 4, 5, 2, 1)
+low = PackedInt32Array(0, 0, 1, 1, 8, 0, 1, 1, 4, 3, 1, 1, 8, 9, 1, 1)
+veil = PackedInt32Array(0, 9, 1, 1)
+walk_points = PackedVector2Array(0, 44, 0, 52, 0, 204, 0, 212, 0, 268, 0, 276, 0, 320, 20, 212, 20, 268, 44, 0, 44, 44, 52, 52, 52, 204, 76, 212, 76, 268, 108, 108, 108, 140, 108, 148, 108, 160, 108, 192, 108, 204, 116, 108, 116, 140, 116, 148, 116, 160, 116, 192, 116, 204, 148, 140, 148, 148, 180, 212, 180, 268, 204, 52, 204, 204, 236, 212, 236, 268, 244, 0, 244, 44, 244, 276, 244, 320, 288, 44, 288, 52, 288, 204, 288, 212, 288, 268, 288, 276)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(9, 35, 36, 10), PackedInt32Array(0, 10, 36, 39, 40, 31, 11, 1), PackedInt32Array(1, 11, 12, 2), PackedInt32Array(31, 40, 41, 32), PackedInt32Array(15, 21, 22, 16), PackedInt32Array(16, 22, 27, 28, 23, 17), PackedInt32Array(17, 23, 24, 18), PackedInt32Array(19, 25, 26, 20), PackedInt32Array(2, 12, 20, 26, 32, 41, 42, 33, 29, 13, 7, 3), PackedInt32Array(3, 7, 8, 4), PackedInt32Array(13, 29, 30, 14), PackedInt32Array(33, 42, 43, 34), PackedInt32Array(4, 8, 14, 30, 34, 43, 44, 37, 5), PackedInt32Array(5, 37, 38, 6)])
+prop_cells = Array[Vector2i]([Vector2i(0, 0), Vector2i(8, 0), Vector2i(4, 3), Vector2i(7, 3), Vector2i(3, 7), Vector2i(0, 9), Vector2i(8, 9)])
+prop_assets = PackedStringArray("sprite.world.tree_pine", "sprite.world.tree_pine", "sprite.world.toilet", "sprite.world.leaves_small", "sprite.world.rock_flat", "sprite.world.bush", "sprite.world.tree_pine")
+prop_angles = PackedFloat32Array(0, 0, 180, 20, 0, 40, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"room", "cell": Vector2i(3, 3), "props": {"daylight": 0.2, "size": "2x2"}}, {"type": &"spawn", "cell": Vector2i(3, 4), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"door", "cell": Vector2i(3, 5), "props": {"axis": "x"}, "way": PackedVector2Array(12, 0, 20, 0, 20, 32, 12, 32)}, {"type": &"container", "cell": Vector2i(1, 7), "props": {"kind": "crate", "loot": "loot.common.bathroom"}}, {"type": &"container", "cell": Vector2i(6, 7), "props": {"kind": "crate", "loot": "loot.common.trash"}}, {"type": &"exit", "cell": Vector2i(3, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(1, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(6, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(6, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="Outhouse" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.coldwater.outhouse"
+name_key = &"coldwater.place.outhouse"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(9, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

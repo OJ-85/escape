@@ -180,5 +180,19 @@
     "look": "survivor",
     "colour": "#a8927f",
     "barks": ["encounters.sweeper.bark_1"]
+  },
+  {
+    "id": "npc.encounters.signaler",
+    "name_key": "encounters.signaler.name",
+    "look": "survivor",
+    "colour": "#9c6f5a",
+    "barks": ["encounters.signaler.bark_1"]
+  },
+  {
+    "id": "npc.encounters.lemonade",
+    "name_key": "encounters.lemonade.name",
+    "look": "survivor",
+    "colour": "#c2b24f",
+    "barks": ["encounters.lemonade.bark_1"]
   }
 ]

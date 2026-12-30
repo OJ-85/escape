@@ -1,6 +1,14 @@
 # Coldwater Valley
 
-The fourth region: farms, forest and mining towns, 6 by 6 blocks. The player comes up from the Stacks at the dam in the west and leaves for the Buffer by the logging road in the east. The valley is flat, sight is short and sound decides.
+The fourth region: farms, forest and mining towns, about 400 m across. The player comes up from the Stacks at the dam in the west and leaves for the Buffer by the logging road in the east. The valley is flat, sight is short and sound decides.
+
+There is no grid of streets. One dirt road winds from the dam to the gate, lanes branch off it and end, trails lead through the woods, and a creek stops whoever walks straight on. It has three ground plans, and each may be mirrored from north to south:
+
+| Plan | What it is |
+| --- | --- |
+| `switchback` | The road doubles back on itself in two long bends. One creek cuts the valley in half, and only the road crosses it, and in half of the runs a trail. |
+| `pond` | The road goes around a lake in the middle. A lane takes the other side, and an ore railway ends at the mine. |
+| `two_creeks` | Two creeks cut off two corners. The road weaves between them. |
 
 ![One dealing of the valley](coldwater/region.jpg)
 
@@ -12,9 +20,18 @@ The fourth region: farms, forest and mining towns, 6 by 6 blocks. The player com
 | Hideouts | `ranger_station` (also the start of a run that begins here), `orchard_farm` |
 | Dens | `mine` (No. 6), `sawmill`, `creamery` |
 | Always there | `tanner_field` (the airfield, two blocks), `choir_hall`, `fire_tower`, `assay_office`, `old_chapel`, `beekeeper`, `company_row` |
-| 8 to 10 of these 11 | `barn_farm`, `silo_farm`, `lake_cabin`, `hunters_cabin`, `trailer_park`, `country_store`, `feed_store`, `miners_bar`, `clearcut`, `campground`, `quarry` |
+| 5 of these 11 | `barn_farm`, `silo_farm`, `lake_cabin`, `hunters_cabin`, `trailer_park`, `country_store`, `feed_store`, `miners_bar`, `clearcut`, `campground`, `quarry` |
 
 The files are `content/locations/coldwater/<place>.map`. The rules for where they may stand are in `content/regions/coldwater.json`, described in [worldgen.md](worldgen.md).
+
+## Scenes and what has happened
+
+- **Scenes:** 13 to 15 small ones from a pool of 37 fill the woods and fields: a corn maze, a school under the trees, a rowing boat far from any water. Of these, 15 hold something that exists nowhere else (`content/items/coldwater_finds.json`, found through `content/loot/coldwater/scenes.json`).
+- **Conditions:** in every run something has happened to one part of the valley. A storm has laid the trees flat (`blowdown`), a plane has covered it in white dust that killed what grew and what walked (`dusting`), or the Choir has passed through and left effigies and shoes (`procession`). Each has two scenes that stand only there.
+- **Shared between two runs:** about 64 % of the places, scenes included, because twelve places carry the story and are always there. `test_coldwater_runs.gd` allows 65 %.
+- **Packs** stand on the road and wander off it. The numbers and how to tune them are in [worldgen.md](worldgen.md).
+
+No quest, job or person may count on a place that is not always there.
 
 ## What other work can build on
 

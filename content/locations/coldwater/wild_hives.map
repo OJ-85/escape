@@ -1,0 +1,28 @@
+// The dark hives. Bees in a fallen trunk. The comb has gone the color of tar.
+@location location.coldwater.wild_hives
+@name coldwater.place.wild_hives
+@size 11 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+f prop asset=sprite.world.log physics=low angle=10
+i tile asset=tile.coldwater.fern physics=veil
+1 container kind=crate loot=loot.coldwater.honey
+B prop asset=sprite.coldwater.beehive physics=low
+D prop asset=sprite.world.den_bloom
+
+@level street
+thgggEgggth
+hgggggggggg
+gggfggggigg
+ggggggBgggg
+giggggggggg
+ggBggDgfggg
+gggggggggig
+giggBggg1gg
+ggggggggggg
+hggfggggggh
+tthggEgghtt

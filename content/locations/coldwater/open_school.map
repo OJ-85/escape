@@ -1,0 +1,30 @@
+// The open-air school. Desks in rows under the trees. The lesson on the board is how to sit still.
+@location location.coldwater.open_school
+@name coldwater.place.open_school
+@size 13 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+r prop asset=sprite.world.papers angle=30
+z spawn enemy=enemy.husk state=dormant
+B prop asset=sprite.world.chalkboard physics=low
+D prop asset=sprite.world.school_desk physics=low
+1 container kind=crate loot=loot.common.office
+2 container kind=crate loot=loot.common.bathroom
+
+@level street
+gggggggEggggg
+gTggggggggTgg
+gggggIBIggggg
+ggggggggggggg
+ggDgDgDgDgDgg
+ggggggggggggg
+ggDgDgzgDgDgg
+ggggggggggggg
+ggDgDgDgDgDgg
+gggg1gggg2ggg
+gTggrgggggggT
+gggggEggggggg

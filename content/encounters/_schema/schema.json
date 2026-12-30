@@ -71,6 +71,23 @@
       "type": "string",
       "x-text": true
     },
+    "smoke": {
+      "type": "object",
+      "description": "Smoke that shows the way to it from far off. It then lies farther away.",
+      "additionalProperties": false,
+      "required": ["colour", "seen_key"],
+      "properties": {
+        "colour": {
+          "type": "string",
+          "pattern": "^#[0-9a-f]{6}$"
+        },
+        "seen_key": {
+          "type": "string",
+          "description": "Said when it goes up.",
+          "x-text": true
+        }
+      }
+    },
     "minutes": {
       "type": "number",
       "minimum": 30,
@@ -136,6 +153,22 @@
           "enemy": {
             "type": "string",
             "x-ref": "enemies"
+          },
+          "calm": {
+            "type": "boolean",
+            "description": "People only. They leave the player alone unless their faction is hostile."
+          },
+          "walks": {
+            "type": "array",
+            "description": "People only. Places they patrol in turn, in metres from the middle.",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
           },
           "asleep": {
             "type": "boolean",

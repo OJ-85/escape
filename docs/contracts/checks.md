@@ -30,6 +30,8 @@ After changing or adding a `class_name` script or an asset, run `make import` be
 
 `tools/ci/scenario_parts.py` deals the folders of `tests/scenario/` over machines and runs by the seconds in `tools/ci/scenario_seconds.json`, so that all runs take about as long. A new folder counts as a minute until somebody measures it, so there is nothing to register. Each run prints its time at its end. When they come near 600 seconds, raise `MACHINES` there, the only setting. When they drift apart, run `make scenario` and then `tools/ci/scenario_parts.py measure`.
 
+The unit tests are dealt over four runs side by side on one machine, those that lay out whole regions first. When a run comes near 600 seconds, raise `UNIT_RUNS` in `tools/ci/run_all.sh`. All unit tests must lie in a folder of their feature.
+
 ## Tests of speed
 
 A scenario test that fails when something takes too long goes into a file called `timed_<name>.gd` instead of `test_<name>.gd`. These files run one after the other, once the other scenarios are done. Beside them, a busy machine would look like a slow game.

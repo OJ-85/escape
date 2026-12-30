@@ -1,0 +1,30 @@
+// The goat pen. The goats are fine. The goats have been fine all along, and they have let themselves out.
+@location location.coldwater.goat_pen
+@name coldwater.place.goat_pen
+@size 13 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+d tile asset=tile.world.dirt
+w tile asset=tile.world.floor_wood
+k prop asset=sprite.world.leaves_small angle=20
+M prop asset=sprite.coldwater.hay_bale physics=low angle=30
+P prop asset=sprite.world.fence_wood physics=low
+1 container kind=crate loot=loot.coldwater.goats
+2 container kind=crate loot=loot.common.hardware
+
+@level street
+gggggggEggggg
+gIIPIIgIIPIIg
+gddddddddddgg
+gdMddddddddgg
+gddddd###ddgg
+gddddd#w#dMgg
+gddddd#w=ddgg
+gdddddwww1dgg
+gd2ddddddddgg
+gIIPIIgIIPIIg
+ggggggggggkgg
+ggggggEgggggg

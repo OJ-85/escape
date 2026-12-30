@@ -1,8 +1,12 @@
+class_name EncounterRules
 extends StoryRule
 ## The conditions and effects with which conversations steer the encounter they belong to.
 
 
 func is_met(rule: StringName, args: Dictionary) -> bool:
+	if rule == &"encounter_met":
+		var director: EncounterDirector = EncounterDirector.current(tree())
+		return director != null and is_long_met(director.picker, args)
 	var stage: EncounterStage = _stage()
 	if stage == null:
 		return false
@@ -32,6 +36,15 @@ func apply(rule: StringName, args: Dictionary) -> void:
 			stage.settle()
 		_:
 			push_error("Unknown effect %s" % rule)
+
+
+## Whether the player came close to an encounter at least `days` ago.
+static func is_long_met(picker: EncounterPicker, args: Dictionary) -> bool:
+	var id: StringName = StringName(args["encounter"] as String)
+	if not picker.met.has(id):
+		return false
+	var since: float = GameClock.total_minutes() - picker.last_minute.get(id, 0.0)
+	return since >= (args.get("days", 0.0) as float) * GameClock.HOURS * 60.0
 
 
 static func _stage() -> EncounterStage:
