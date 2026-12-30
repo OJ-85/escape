@@ -1,0 +1,36 @@
+// Do not enter. A transformer stands in its own puddle. Someone left a crate on the far side of the switch.
+@location location.stacks.live_yard
+@name stacks.place.live_yard
+@size 15 11
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B tile asset=tile.world.grass physics=low
+C prop asset=sprite.world.fence_chain physics=low angle=90
+D prop asset=sprite.stacks.transformer physics=low
+F power_lamp circuit=yard radius_m=6 colour=#cfe8ff
+G live_floor circuit=yard size=7x4
+H tile asset=tile.world.concrete
+I prop asset=sprite.world.puddle angle=160
+J container kind=crate loot=loot.stacks.live
+K prop asset=sprite.world.puddle angle=250
+L prop asset=sprite.stacks.cable_drum physics=low
+M spawn enemy=enemy.husk state=idle
+N prop asset=sprite.world.body_bag angle=20
+O power_switch circuit=yard on=yes
+P prop asset=sprite.world.puddle angle=70
+Q prop asset=sprite.world.rubble angle=250
+
+@level street
+AAAAAAAAAAAAAAA
+AAAAAABBBAAAAAA
+AACAAABDBAFACAA
+AAAAGHHHHHHAAAA
+IAAAHHHHHHHAAAA
+EAAAHHHJHHHAKAE
+AAAAHHHHHHHAAAA
+AAAAAAAAAAAAAAA
+ALAMANAAAAAAOAA
+AAAAAAAAAAAAAAA
+AAAAPAAEAAAAQAA

@@ -1,0 +1,33 @@
+// Hot work. A mask, a rod and half a gate. The other half would have closed the street.
+@location location.stacks.welders_corner
+@name stacks.place.welders_corner
+@size 13 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.oil_stain angle=160
+C prop asset=sprite.world.generator physics=low
+D prop asset=sprite.world.barrel_blue physics=low
+F prop asset=sprite.world.rubble angle=20
+G prop asset=sprite.world.rubble angle=70
+H tile asset=tile.world.grass physics=low
+I prop asset=sprite.world.fence_chain physics=low angle=90
+J prop asset=sprite.stacks.girder physics=low
+K prop asset=sprite.world.oil_stain angle=310
+L container kind=locker loot=loot.stacks.welder
+M prop asset=sprite.world.rubble angle=160
+N spawn enemy=enemy.husk state=dormant
+O container kind=crate loot=loot.common.hardware
+
+@level street
+AAAAAAAAAAAAA
+AAAAAAAAAAAAA
+BACAAAAAADAAF
+GAAHHHHHAAIAA
+AAAHHJHHAAAAA
+AAAHHHHHAAAAA
+EKAAAAAAADAAA
+AAAALMNAAAOAA
+AAAAAAAAAAAAA
+AAAAAAAEAAAAA

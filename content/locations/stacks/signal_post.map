@@ -1,0 +1,33 @@
+// The dark signal. A signal mast by the line and a hut with one lamp in it, trimmed and full.
+@location location.stacks.signal_post
+@name stacks.place.signal_post
+@size 12 11
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.leaves angle=160
+C prop asset=sprite.world.rubble angle=70
+D prop asset=sprite.world.lamp_post physics=low angle=90
+F room size=4x3 daylight=0.3
+G prop asset=sprite.world.desk physics=low
+H tile asset=tile.world.floor_wood
+I container kind=locker loot=loot.stacks.signal
+J prop asset=sprite.world.chair angle=180
+K prop asset=sprite.stacks.rail_switch physics=low
+L prop asset=sprite.world.radio_set
+M prop asset=sprite.world.leaves angle=110
+N prop asset=sprite.world.rubble angle=200
+
+@level street
+AAAAEABAAAAA
+AAACAAAAAAAA
+AAAAAAAAAADA
+AAA######AAA
+AAA#FGHI#AAA
+AAA=HJHH#AKA
+AAA#HHHL#AAA
+AAA###+##AAA
+AAAAAAAAAAAA
+AAAMAAAAAAAA
+AAAAAAEAANAA

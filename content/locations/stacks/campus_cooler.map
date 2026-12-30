@@ -1,0 +1,31 @@
+// The dropped cooler. A courier from the campus, an open cooler, and one ampoule that did not break.
+@location location.stacks.campus_cooler
+@name stacks.place.campus_cooler
+@size 13 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.papers angle=250
+C prop asset=sprite.world.window_smashed angle=310
+D tile asset=tile.world.grass physics=low
+F prop asset=sprite.world.papers angle=110
+G prop asset=sprite.world.car_sedan_cream physics=low angle=6
+H prop asset=sprite.world.medical_cart physics=low angle=30
+I container kind=crate loot=loot.common.pharmacy
+J container kind=crate loot=loot.stacks.cooler
+K prop asset=sprite.world.body_bag angle=60
+L prop asset=sprite.world.papers angle=30
+M spawn enemy=enemy.husk state=dormant
+
+@level street
+AAAAAAEAAAAAA
+AAABAAAAAAAAC
+AAADDDDDDAFAA
+AAADDDGDDAAAA
+AAADDDDDDBHAA
+AAAAAAAAAAAAA
+AAAIAAAAJAAAA
+AAAAAAKAALAMA
+AAAAAAAAAAAAA
+AAAFAAEAAAAAA

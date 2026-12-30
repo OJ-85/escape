@@ -1,86 +1,27 @@
 {
   "id": "region.stacks",
   "name_key": "stacks.region",
-  "origin_m": [
-    1200,
-    0
-  ],
-  "blocks": [
-    6,
-    6
-  ],
+  "origin_m": [1200, 0],
+  "layout": 2,
+  "blocks": [9, 6],
   "block_cells": 42,
   "road_cells": 9,
   "start": "location.stacks.rail_tunnel",
   "landmarks": [
-    {
-      "location": "location.stacks.ferry_dock",
-      "zone": "south"
-    },
-    {
-      "location": "location.stacks.refinery",
-      "apart": [
-        {
-          "from": "location.stacks.ferry_dock",
-          "blocks": 2
-        }
-      ]
-    },
-    {
-      "location": "location.stacks.container_port",
-      "zone": "north"
-    },
-    {
-      "location": "location.stacks.campus"
-    },
-    {
-      "location": "location.stacks.rail_yard"
-    },
-    {
-      "location": "location.stacks.pilot_house",
-      "near": [
-        {
-          "from": "location.stacks.ferry_dock",
-          "blocks": 2
-        }
-      ]
-    },
+    {"location": "location.stacks.ferry_dock"},
+    {"location": "location.stacks.refinery", "apart": [{"from": "location.stacks.ferry_dock", "blocks": 2}]},
+    {"location": "location.stacks.container_port"},
+    {"location": "location.stacks.campus"},
+    {"location": "location.stacks.rail_yard"},
+    {"location": "location.stacks.pilot_house", "near": [{"from": "location.stacks.ferry_dock", "blocks": 2}]},
     {
       "location": "location.stacks.signal_box",
-      "near": [
-        {
-          "from": "location.stacks.rail_yard",
-          "blocks": 2
-        }
-      ],
-      "apart": [
-        {
-          "from": "location.stacks.pilot_house",
-          "blocks": 2
-        }
-      ]
+      "near": [{"from": "location.stacks.rail_yard", "blocks": 2}],
+      "apart": [{"from": "location.stacks.pilot_house", "blocks": 2}]
     },
-    {
-      "location": "location.stacks.substation"
-    },
-    {
-      "location": "location.stacks.cold_store",
-      "apart": [
-        {
-          "from": "location.stacks.pilot_house",
-          "blocks": 2
-        }
-      ]
-    },
-    {
-      "location": "location.stacks.grain_silos",
-      "apart": [
-        {
-          "from": "location.stacks.signal_box",
-          "blocks": 2
-        }
-      ]
-    }
+    {"location": "location.stacks.substation"},
+    {"location": "location.stacks.cold_store", "apart": [{"from": "location.stacks.pilot_house", "blocks": 2}]},
+    {"location": "location.stacks.grain_silos", "apart": [{"from": "location.stacks.signal_box", "blocks": 2}]}
   ],
   "sites": {
     "pool": [
@@ -98,8 +39,8 @@
       "location.stacks.workers_row",
       "location.stacks.canteen"
     ],
-    "min": 10,
-    "max": 12
+    "min": 5,
+    "max": 6
   },
   "crossings": [
     {
@@ -126,350 +67,440 @@
   "roads": {
     "verge_cells": 1,
     "closed_share": 0.2,
-    "line": {
-      "asset": "sprite.world.road_line",
-      "every_cells": 4
-    },
+    "line": {"asset": "sprite.world.road_line", "every_cells": 4},
     "lamps": {
       "asset": "sprite.world.lamp_post",
       "every_cells": 24,
       "lit_share": 0.12,
       "colour": "#ffb366",
       "radius_m": 7
-    },
-    "clutter": [
-      {
-        "asset": "sprite.world.car_sedan",
-        "per_hectare": 3,
-        "size": [
-          5,
-          3
-        ],
-        "physics": "low",
-        "turn": "along"
-      },
-      {
-        "asset": "sprite.world.car_sedan_cream",
-        "per_hectare": 3,
-        "size": [
-          5,
-          3
-        ],
-        "physics": "low",
-        "turn": "along"
-      },
-      {
-        "asset": "sprite.world.car_burnt",
-        "per_hectare": 9,
-        "size": [
-          5,
-          3
-        ],
-        "physics": "low",
-        "turn": "square"
-      },
-      {
-        "asset": "sprite.world.van",
-        "per_hectare": 8,
-        "size": [
-          6,
-          3
-        ],
-        "physics": "low",
-        "turn": "along"
-      },
-      {
-        "asset": "sprite.world.pickup",
-        "per_hectare": 5,
-        "size": [
-          5,
-          3
-        ],
-        "physics": "low",
-        "turn": "along"
-      },
-      {
-        "asset": "sprite.world.barrier",
-        "per_hectare": 5,
-        "size": [
-          3,
-          1
-        ],
-        "physics": "low",
-        "turn": "square"
-      },
-      {
-        "asset": "sprite.world.traffic_cone",
-        "per_hectare": 7,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.skid",
-        "per_hectare": 9,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.rubble",
-        "per_hectare": 8,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.puddle",
-        "per_hectare": 12,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.papers",
-        "per_hectare": 22,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.oil_stain",
-        "per_hectare": 24,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.stacks.cable_drum",
-        "per_hectare": 3,
-        "size": [
-          3,
-          3
-        ],
-        "physics": "low",
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.pallet_boxes",
-        "per_hectare": 5,
-        "physics": "low",
-        "turn": "square"
-      }
-    ]
+    }
   },
   "yards": [
     {
-      "weight": 5,
+      "weight": 4,
       "tile": "tile.world.gravel",
       "clutter": [
-        {
-          "asset": "sprite.world.dumpster",
-          "per_hectare": 12,
-          "size": [
-            3,
-            1
-          ],
-          "physics": "low",
-          "turn": "square"
-        },
-        {
-          "asset": "sprite.world.car_burnt",
-          "per_hectare": 18,
-          "size": [
-            5,
-            3
-          ],
-          "physics": "low",
-          "turn": "square"
-        },
-        {
-          "asset": "sprite.world.barrel",
-          "per_hectare": 14,
-          "physics": "low"
-        },
-        {
-          "asset": "sprite.world.pallet_boxes",
-          "per_hectare": 9,
-          "physics": "low",
-          "turn": "square"
-        },
-        {
-          "asset": "sprite.world.pallet",
-          "per_hectare": 9,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.rubble",
-          "per_hectare": 45,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.tyre",
-          "per_hectare": 25,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.trash_bag",
-          "per_hectare": 20,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.stacks.cable_drum",
-          "per_hectare": 10,
-          "size": [
-            3,
-            3
-          ],
-          "physics": "low",
-          "turn": "any"
-        },
+        {"asset": "sprite.world.dumpster", "per_hectare": 12, "size": [3, 1], "physics": "low", "turn": "square"},
+        {"asset": "sprite.world.car_burnt", "per_hectare": 18, "size": [5, 3], "physics": "low", "turn": "square"},
+        {"asset": "sprite.world.barrel", "per_hectare": 14, "physics": "low"},
+        {"asset": "sprite.world.pallet_boxes", "per_hectare": 9, "physics": "low", "turn": "square"},
+        {"asset": "sprite.world.pallet", "per_hectare": 9, "turn": "any"},
+        {"asset": "sprite.world.rubble", "per_hectare": 45, "turn": "any"},
+        {"asset": "sprite.world.tyre", "per_hectare": 25, "turn": "any"},
+        {"asset": "sprite.world.trash_bag", "per_hectare": 20, "turn": "any"},
+        {"asset": "sprite.stacks.cable_drum", "per_hectare": 10, "size": [3, 3], "physics": "low", "turn": "any"},
         {
           "asset": "sprite.stacks.container_grey",
           "per_hectare": 8,
-          "size": [
-            7,
-            3
-          ],
+          "size": [7, 3],
           "physics": "solid",
           "turn": "square"
         },
         {
           "asset": "sprite.stacks.container_blue",
           "per_hectare": 6,
-          "size": [
-            7,
-            3
-          ],
+          "size": [7, 3],
           "physics": "solid",
           "turn": "square"
         },
         {
           "asset": "sprite.stacks.container_red",
           "per_hectare": 6,
-          "size": [
-            7,
-            3
-          ],
+          "size": [7, 3],
           "physics": "solid",
           "turn": "square"
         }
       ],
-      "fence": {
-        "asset": "sprite.world.fence_chain",
-        "length_cells": 4,
-        "share": 0.6
-      }
+      "fence": {"asset": "sprite.world.fence_chain", "length_cells": 4, "share": 0.6},
+      "name": "yard"
     },
     {
-      "weight": 2.5,
+      "weight": 3,
       "tile": "tile.world.dirt",
       "clutter": [
-        {
-          "asset": "sprite.world.tree_dead",
-          "per_hectare": 35,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.tree_pine",
-          "per_hectare": 30,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.rock_flat",
-          "per_hectare": 18,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.bush",
-          "per_hectare": 50,
-          "physics": "veil",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.rubble",
-          "per_hectare": 35,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.puddle",
-          "per_hectare": 14,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.tyre",
-          "per_hectare": 12,
-          "turn": "any"
-        }
+        {"asset": "sprite.world.tree_dead", "per_hectare": 35, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_pine", "per_hectare": 30, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.rock_flat", "per_hectare": 18, "turn": "any"},
+        {"asset": "sprite.world.bush", "per_hectare": 50, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.world.rubble", "per_hectare": 35, "turn": "any"},
+        {"asset": "sprite.world.puddle", "per_hectare": 14, "turn": "any"},
+        {"asset": "sprite.world.tyre", "per_hectare": 12, "turn": "any"}
       ],
-      "fence": {
-        "asset": "sprite.world.fence_chain",
-        "length_cells": 4,
-        "share": 0.35
-      }
+      "fence": {"asset": "sprite.world.fence_chain", "length_cells": 4, "share": 0.35},
+      "name": "waste"
     },
     {
-      "weight": 1,
+      "weight": 1.5,
       "tile": "tile.world.grass",
       "clutter": [
-        {
-          "asset": "sprite.world.tree_dead",
-          "per_hectare": 20,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.tree_pine",
-          "per_hectare": 7,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.bush",
-          "per_hectare": 85,
-          "physics": "veil",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.leaves",
-          "per_hectare": 70,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.leaves_small",
-          "per_hectare": 60,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.trash_bag",
-          "per_hectare": 8,
-          "turn": "any"
-        }
+        {"asset": "sprite.world.tree_dead", "per_hectare": 20, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_pine", "per_hectare": 7, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.bush", "per_hectare": 85, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.world.leaves", "per_hectare": 70, "turn": "any"},
+        {"asset": "sprite.world.leaves_small", "per_hectare": 60, "turn": "any"},
+        {"asset": "sprite.world.trash_bag", "per_hectare": 8, "turn": "any"}
       ],
-      "fence": {
-        "asset": "sprite.world.fence_wood",
-        "length_cells": 4,
-        "share": 0.75
-      }
+      "fence": {"asset": "sprite.world.fence_wood", "length_cells": 4, "share": 0.75},
+      "name": "green"
+    },
+    {
+      "weight": 1.5,
+      "name": "apron",
+      "tile": "tile.world.concrete",
+      "clutter": [
+        {
+          "asset": "sprite.stacks.container_grey",
+          "per_hectare": 16,
+          "size": [7, 3],
+          "physics": "solid",
+          "turn": "along"
+        },
+        {
+          "asset": "sprite.stacks.container_blue",
+          "per_hectare": 13,
+          "size": [7, 3],
+          "physics": "solid",
+          "turn": "along"
+        },
+        {
+          "asset": "sprite.stacks.container_red",
+          "per_hectare": 13,
+          "size": [7, 3],
+          "physics": "solid",
+          "turn": "along"
+        },
+        {
+          "asset": "sprite.stacks.container_green",
+          "per_hectare": 9,
+          "size": [7, 3],
+          "physics": "solid",
+          "turn": "along"
+        },
+        {
+          "asset": "sprite.stacks.container_open",
+          "per_hectare": 4,
+          "size": [7, 3],
+          "physics": "low",
+          "turn": "square"
+        },
+        {"asset": "sprite.stacks.cable_drum", "per_hectare": 8, "size": [3, 3], "physics": "low", "turn": "any"},
+        {"asset": "sprite.stacks.forklift", "per_hectare": 3, "size": [4, 2], "physics": "low", "turn": "any"},
+        {"asset": "sprite.stacks.girder", "per_hectare": 4, "size": [5, 2], "physics": "low", "turn": "square"},
+        {"asset": "sprite.stacks.net_pile", "per_hectare": 4, "size": [3, 3], "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.pallet_boxes", "per_hectare": 14, "physics": "low", "turn": "square"},
+        {"asset": "sprite.world.pallet", "per_hectare": 16, "turn": "any"},
+        {"asset": "sprite.world.barrel", "per_hectare": 10, "physics": "low"},
+        {"asset": "sprite.world.oil_stain", "per_hectare": 30, "turn": "any"},
+        {"asset": "sprite.world.puddle", "per_hectare": 22, "turn": "any"},
+        {"asset": "sprite.world.rubble", "per_hectare": 20, "turn": "any"},
+        {"asset": "sprite.world.papers", "per_hectare": 16, "turn": "any"},
+        {"asset": "sprite.world.tyre", "per_hectare": 10, "turn": "any"}
+      ],
+      "fence": {"asset": "sprite.world.fence_chain", "length_cells": 4, "share": 0.6}
     }
   ],
   "population": {
     "types": [
-      {
-        "enemy": "enemy.husk",
-        "count": 74
-      },
-      {
-        "enemy": "enemy.sprinter",
-        "count": 16
-      },
-      {
-        "enemy": "enemy.spitter",
-        "count": 4
-      },
-      {
-        "enemy": "enemy.crawler",
-        "count": 8
-      },
-      {
-        "enemy": "enemy.bloater",
-        "count": 3
-      },
-      {
-        "enemy": "enemy.brute",
-        "count": 2
-      }
+      {"enemy": "enemy.husk", "count": 100},
+      {"enemy": "enemy.sprinter", "count": 22},
+      {"enemy": "enemy.spitter", "count": 5},
+      {"enemy": "enemy.crawler", "count": 10},
+      {"enemy": "enemy.bloater", "count": 4},
+      {"enemy": "enemy.brute", "count": 2}
     ],
-    "den_pull": 4
+    "den_pull": 4,
+    "packs": {
+      "count": 12,
+      "more_at_night": 0,
+      "night_speed": 1.15,
+      "on_the_way": 0,
+      "apart_m": 32,
+      "members": {"enemy.husk": [1, 2], "enemy.sprinter": [1, 1]},
+      "at_night": {"enemy.sprinter": 1, "enemy.husk": 1},
+      "hear_runner_m": {"day": 12, "night": 34}
+    }
+  },
+  "drawn": {
+    "plans": ["long_quay", "two_bridges", "old_harbour"],
+    "roads": {
+      "quay": {
+        "width": 9,
+        "tile": "tile.world.concrete",
+        "line": {"asset": "sprite.world.rail_track", "every_cells": 4},
+        "clutter": [
+          {
+            "asset": "sprite.stacks.container_grey",
+            "per_hectare": 7,
+            "size": [7, 3],
+            "physics": "solid",
+            "turn": "along"
+          },
+          {
+            "asset": "sprite.stacks.container_blue",
+            "per_hectare": 6,
+            "size": [7, 3],
+            "physics": "solid",
+            "turn": "along"
+          },
+          {
+            "asset": "sprite.stacks.container_red",
+            "per_hectare": 6,
+            "size": [7, 3],
+            "physics": "solid",
+            "turn": "along"
+          },
+          {"asset": "sprite.stacks.forklift", "per_hectare": 8, "size": [4, 2], "physics": "low", "turn": "any"},
+          {"asset": "sprite.stacks.cable_drum", "per_hectare": 10, "size": [3, 3], "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.pallet_boxes", "per_hectare": 14, "physics": "low", "turn": "square"},
+          {"asset": "sprite.stacks.fish_crate", "per_hectare": 14, "physics": "low", "turn": "any"},
+          {"asset": "sprite.stacks.net_pile", "per_hectare": 7, "size": [3, 3], "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.oil_stain", "per_hectare": 30, "turn": "any"},
+          {"asset": "sprite.world.puddle", "per_hectare": 34, "turn": "any"},
+          {"asset": "sprite.world.pallet", "per_hectare": 14, "turn": "any"},
+          {"asset": "sprite.world.papers", "per_hectare": 16, "turn": "any"}
+        ]
+      },
+      "street": {
+        "width": 9,
+        "verge": 1,
+        "tile": "tile.world.asphalt",
+        "verge_tile": "tile.world.concrete",
+        "line": {"asset": "sprite.world.road_line", "every_cells": 4},
+        "lamps": {
+          "asset": "sprite.world.lamp_post",
+          "every_cells": 24,
+          "lit_share": 0.12,
+          "colour": "#ffb366",
+          "radius_m": 7
+        },
+        "clutter": [
+          {"asset": "sprite.world.car_sedan", "per_hectare": 3, "size": [5, 3], "physics": "low", "turn": "along"},
+          {
+            "asset": "sprite.world.car_sedan_cream",
+            "per_hectare": 3,
+            "size": [5, 3],
+            "physics": "low",
+            "turn": "along"
+          },
+          {"asset": "sprite.world.car_burnt", "per_hectare": 9, "size": [5, 3], "physics": "low", "turn": "square"},
+          {"asset": "sprite.world.van", "per_hectare": 8, "size": [6, 3], "physics": "low", "turn": "along"},
+          {"asset": "sprite.world.pickup", "per_hectare": 5, "size": [5, 3], "physics": "low", "turn": "along"},
+          {"asset": "sprite.world.barrier", "per_hectare": 5, "size": [3, 1], "physics": "low", "turn": "square"},
+          {"asset": "sprite.world.traffic_cone", "per_hectare": 7, "turn": "any"},
+          {"asset": "sprite.world.skid", "per_hectare": 9, "turn": "any"},
+          {"asset": "sprite.world.rubble", "per_hectare": 8, "turn": "any"},
+          {"asset": "sprite.world.puddle", "per_hectare": 12, "turn": "any"},
+          {"asset": "sprite.world.papers", "per_hectare": 22, "turn": "any"},
+          {"asset": "sprite.world.oil_stain", "per_hectare": 24, "turn": "any"},
+          {"asset": "sprite.stacks.cable_drum", "per_hectare": 3, "size": [3, 3], "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.pallet_boxes", "per_hectare": 5, "physics": "low", "turn": "square"}
+        ]
+      },
+      "alley": {
+        "width": 6,
+        "tile": "tile.world.asphalt",
+        "lamps": {
+          "asset": "sprite.world.lamp_post",
+          "every_cells": 34,
+          "lit_share": 0.12,
+          "colour": "#ffb366",
+          "radius_m": 7
+        },
+        "clutter": [
+          {"asset": "sprite.world.car_burnt", "per_hectare": 9, "size": [5, 3], "physics": "low", "turn": "square"},
+          {"asset": "sprite.world.van", "per_hectare": 8, "size": [6, 3], "physics": "low", "turn": "along"},
+          {"asset": "sprite.world.barrier", "per_hectare": 5, "size": [3, 1], "physics": "low", "turn": "square"},
+          {"asset": "sprite.world.skid", "per_hectare": 9, "turn": "any"},
+          {"asset": "sprite.world.rubble", "per_hectare": 8, "turn": "any"},
+          {"asset": "sprite.world.puddle", "per_hectare": 12, "turn": "any"},
+          {"asset": "sprite.world.papers", "per_hectare": 22, "turn": "any"},
+          {"asset": "sprite.world.oil_stain", "per_hectare": 24, "turn": "any"},
+          {"asset": "sprite.world.pallet_boxes", "per_hectare": 5, "physics": "low", "turn": "square"}
+        ]
+      },
+      "rail": {
+        "width": 5,
+        "tile": "tile.world.ballast",
+        "houses": false,
+        "line": {"asset": "sprite.world.rail_track", "every_cells": 4, "crosses": true},
+        "clutter": [
+          {"asset": "sprite.stacks.boxcar", "per_hectare": 28, "size": [13, 3], "physics": "low", "turn": "along"},
+          {"asset": "sprite.stacks.tank_wagon", "per_hectare": 14, "size": [11, 3], "physics": "low", "turn": "along"},
+          {"asset": "sprite.world.rubble", "per_hectare": 20, "turn": "any"},
+          {"asset": "sprite.world.oil_stain", "per_hectare": 26, "turn": "any"}
+        ]
+      },
+      "track": {
+        "width": 2.4,
+        "tile": "tile.world.dirt",
+        "houses": false,
+        "clutter": [
+          {"asset": "sprite.world.tyre", "per_hectare": 40, "turn": "any"},
+          {"asset": "sprite.world.trash_bag", "per_hectare": 40, "turn": "any"}
+        ]
+      }
+    },
+    "water": {"tile": "tile.stacks.water", "bank": "tile.world.concrete"},
+    "edge": "waste",
+    "edge_growth": [
+      {"asset": "sprite.world.tree_dead", "per_hectare": 150},
+      {"asset": "sprite.world.tree_pine", "per_hectare": 60},
+      {"asset": "sprite.world.bush", "per_hectare": 170},
+      {"asset": "sprite.world.rubble", "per_hectare": 160},
+      {"asset": "sprite.world.tyre", "per_hectare": 90},
+      {"asset": "sprite.stacks.container_grey", "per_hectare": 12},
+      {"asset": "sprite.stacks.container_red", "per_hectare": 10},
+      {"asset": "sprite.stacks.cable_drum", "per_hectare": 14},
+      {"asset": "sprite.world.car_burnt", "per_hectare": 12}
+    ],
+    "road_ends": ["sprite.world.barrier", "sprite.world.sandbags"],
+    "plots": {"tags": ["industrial"], "asset": "sprite.world.fence_chain", "share": 0.6},
+    "scenes": {
+      "pool": [
+        "location.stacks.open_boxcar",
+        "location.stacks.stacked_out",
+        "location.stacks.beached_boat",
+        "location.stacks.last_shift",
+        "location.stacks.toolbox_talk",
+        "location.stacks.night_line",
+        "location.stacks.customs_shed",
+        "location.stacks.crane_cab",
+        "location.stacks.live_yard",
+        "location.stacks.small_gantry",
+        "location.stacks.gas_cellar",
+        "location.stacks.union_picket",
+        "location.stacks.signal_post",
+        "location.stacks.parts_van",
+        "location.stacks.ferry_queue",
+        "location.stacks.container_home",
+        "location.stacks.weighed",
+        "location.stacks.welders_corner",
+        "location.stacks.silo_ladder",
+        "location.stacks.radio_mast",
+        "location.stacks.tarpaulin",
+        "location.stacks.divers_bench",
+        "location.stacks.truck_jam",
+        "location.stacks.drum_maze",
+        "location.stacks.pipe_nest",
+        "location.stacks.yardmaster",
+        "location.stacks.container_choir",
+        "location.stacks.tally_wall",
+        "location.stacks.switchman",
+        "location.stacks.float_test",
+        "location.stacks.campus_cooler"
+      ],
+      "min": 14,
+      "max": 16
+    },
+    "conditions": [
+      {
+        "id": "spill",
+        "radius_m": 85,
+        "tiles": {
+          "tile.world.grass": "tile.world.mud",
+          "tile.world.dirt": "tile.world.mud",
+          "tile.world.gravel": "tile.world.mud"
+        },
+        "tiles_share": 0.7,
+        "assets": {
+          "sprite.world.tree_pine": "sprite.world.tree_dead",
+          "sprite.world.bush": "sprite.world.tree_dead",
+          "sprite.world.puddle": "sprite.world.oil_stain"
+        },
+        "clutter": [
+          {"asset": "sprite.world.oil_stain", "per_hectare": 230, "turn": "any"},
+          {"asset": "sprite.world.barrel_blue", "per_hectare": 26, "physics": "low"},
+          {"asset": "sprite.world.barrel", "per_hectare": 16, "physics": "low"},
+          {"asset": "sprite.world.sandbags", "per_hectare": 8, "size": [3, 1], "physics": "low", "turn": "square"}
+        ],
+        "road_clutter": [
+          {"asset": "sprite.world.oil_stain", "per_hectare": 240, "turn": "any"},
+          {"asset": "sprite.world.barrel_blue", "per_hectare": 30, "physics": "low"},
+          {"asset": "sprite.world.traffic_cone", "per_hectare": 40, "turn": "any"},
+          {"asset": "sprite.world.barrier", "per_hectare": 14, "size": [3, 1], "physics": "low", "turn": "square"}
+        ],
+        "scenes": ["location.stacks.spill_wagon", "location.stacks.decon_line"],
+        "pull": 0.7
+      },
+      {
+        "id": "surge",
+        "radius_m": 85,
+        "tiles": {
+          "tile.world.grass": "tile.world.mud",
+          "tile.world.dirt": "tile.world.mud",
+          "tile.world.concrete": "tile.world.mud"
+        },
+        "tiles_share": 0.45,
+        "clutter": [
+          {"asset": "sprite.world.puddle", "per_hectare": 240, "turn": "any"},
+          {
+            "asset": "sprite.stacks.container_blue",
+            "per_hectare": 9,
+            "size": [7, 3],
+            "physics": "solid",
+            "turn": "any"
+          },
+          {
+            "asset": "sprite.stacks.container_green",
+            "per_hectare": 9,
+            "size": [7, 3],
+            "physics": "solid",
+            "turn": "any"
+          },
+          {"asset": "sprite.stacks.net_pile", "per_hectare": 14, "size": [3, 3], "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.log", "per_hectare": 12, "size": [3, 1], "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.pallet", "per_hectare": 30, "turn": "any"},
+          {"asset": "sprite.stacks.fish_crate", "per_hectare": 26, "physics": "low", "turn": "any"}
+        ],
+        "road_clutter": [
+          {"asset": "sprite.world.puddle", "per_hectare": 240, "turn": "any"},
+          {
+            "asset": "sprite.stacks.container_red",
+            "per_hectare": 7,
+            "size": [7, 3],
+            "physics": "solid",
+            "turn": "any"
+          },
+          {"asset": "sprite.stacks.net_pile", "per_hectare": 12, "size": [3, 3], "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.log", "per_hectare": 14, "size": [3, 1], "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.pallet", "per_hectare": 30, "turn": "any"}
+        ],
+        "scenes": ["location.stacks.surge_boat", "location.stacks.surge_wall"],
+        "pull": 1.5
+      },
+      {
+        "id": "blaze",
+        "radius_m": 85,
+        "tiles": {
+          "tile.world.grass": "tile.buffer.scorched",
+          "tile.world.gravel": "tile.buffer.scorched",
+          "tile.world.dirt": "tile.buffer.scorched"
+        },
+        "tiles_share": 0.8,
+        "assets": {
+          "sprite.world.tree_pine": "sprite.world.tree_dead",
+          "sprite.world.bush": "sprite.world.tree_dead",
+          "sprite.world.leaves": "sprite.world.rubble",
+          "sprite.world.leaves_small": "sprite.world.rubble",
+          "sprite.world.car_sedan": "sprite.world.car_burnt",
+          "sprite.world.car_sedan_cream": "sprite.world.car_burnt",
+          "sprite.world.pickup": "sprite.world.car_burnt",
+          "sprite.world.pallet": "sprite.world.rubble"
+        },
+        "clutter": [
+          {"asset": "sprite.world.rubble", "per_hectare": 150, "turn": "any"},
+          {"asset": "sprite.world.barrel", "per_hectare": 20, "physics": "low"},
+          {"asset": "sprite.world.body_bag", "per_hectare": 8, "turn": "any"}
+        ],
+        "road_clutter": [
+          {"asset": "sprite.world.car_burnt", "per_hectare": 14, "size": [5, 3], "physics": "low", "turn": "square"},
+          {"asset": "sprite.world.rubble", "per_hectare": 60, "turn": "any"},
+          {"asset": "sprite.world.barrier", "per_hectare": 12, "size": [3, 1], "physics": "low", "turn": "square"}
+        ],
+        "scenes": ["location.stacks.blaze_engine", "location.stacks.blaze_shed"],
+        "pull": 1.6
+      }
+    ]
   }
 }

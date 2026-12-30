@@ -1,0 +1,36 @@
+// The empty silo. One silo, a hatch at its foot, and grain trodden into a path.
+@location location.stacks.silo_ladder
+@name stacks.place.silo_ladder
+@size 13 13
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.rubble angle=70
+C prop asset=sprite.world.leaves_small angle=200
+D prop asset=sprite.world.leaves_small angle=70
+F prop asset=sprite.world.rubble angle=310
+G tile asset=tile.world.grass physics=solid
+H spawn enemy=enemy.crawler state=dormant
+I prop asset=sprite.world.trash_bag
+J prop asset=sprite.stacks.silo physics=solid
+K prop asset=sprite.world.leaves_small angle=160
+L spawn enemy=enemy.husk state=dormant
+M container kind=crate loot=loot.common.night_cache
+N prop asset=sprite.stacks.conveyor physics=low
+O container kind=crate loot=loot.common.shop
+
+@level street
+AAAABEAAAAAAA
+CAAADACAFAAAA
+AAAGGGGGGGAAA
+AAAGGGGGGGAHA
+AIAGGGGGGGAAA
+AAAGGGJGGGDAA
+AAAGGGGGGGAAE
+AAKGGGGGGGAAA
+AAAGGGGGGGALA
+AAAAAAAAAAAAA
+AAMAANAAAAOAA
+AAAAAAAAAAAAA
+AAAAAAAEAAAAA

@@ -1,0 +1,34 @@
+// The ferry queue. Suitcases in a line, a step apart. The people went ahead without them.
+@location location.stacks.ferry_queue
+@name stacks.place.ferry_queue
+@size 16 9
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.papers angle=20
+C prop asset=sprite.world.bench_metal physics=low
+D prop asset=sprite.world.papers angle=250
+F prop asset=sprite.world.ticket_machine physics=low
+G prop asset=sprite.world.suitcase angle=10
+H prop asset=sprite.world.suitcase angle=350
+I prop asset=sprite.world.suitcase angle=20
+J prop asset=sprite.world.suitcase angle=5
+K prop asset=sprite.world.suitcase angle=340
+L prop asset=sprite.world.suitcase angle=15
+M container kind=crate loot=loot.common.bedroom
+N container kind=crate loot=loot.common.bathroom
+O spawn enemy=enemy.husk state=dormant
+P spawn enemy=enemy.crawler state=dormant
+Q prop asset=sprite.world.papers angle=200
+
+@level street
+AAAAAAAAEAAAAAAA
+AAAAAAAAAAAAAABA
+AAAAAACAAACDAFAA
+AADAAAAAAAAAAAAA
+EAGAHAIAJAKALAMA
+AAAAAAAAAAAAAAAA
+AAANAAAAOAAAPAAA
+AAAAAAAAAAAAAAAA
+AAAAAAQAEABAAAAA

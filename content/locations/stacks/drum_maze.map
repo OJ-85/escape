@@ -1,0 +1,30 @@
+// The drum store. Two hundred liters each. Most are empty, and those ring when they are touched.
+@location location.stacks.drum_maze
+@name stacks.place.drum_maze
+@size 14 11
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.oil_stain angle=310
+C prop asset=sprite.world.barrel physics=low
+D prop asset=sprite.world.barrel_blue physics=low
+F prop asset=sprite.world.oil_stain angle=250
+G prop asset=sprite.world.oil_stain angle=20
+H container kind=crate loot=loot.common.workshop
+I spawn enemy=enemy.sprinter state=dormant
+J prop asset=sprite.world.oil_stain angle=160
+K container kind=crate loot=loot.common.hardware
+
+@level street
+AAAAAAAAAEAAAA
+ABAAAAAAAAAAAA
+AAACACADAAACAA
+AAAAAAAAAAAFAA
+AACACAAGCACAAA
+EAAAAAHAAAAAAA
+AAADAAADADADAA
+AAAAIAAAAAAAAA
+AAAACADACACAAA
+GAAAAAJAAAAAKA
+AAAAAAAEAAAAAA

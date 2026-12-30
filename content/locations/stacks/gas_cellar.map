@@ -1,0 +1,34 @@
+// The gas hut. Door shut, windows shut, valve open. Whoever did this meant to come back with a match.
+@location location.stacks.gas_cellar
+@name stacks.place.gas_cellar
+@size 14 11
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.stacks.pipe_run physics=low
+C prop asset=sprite.world.oil_stain angle=200
+D prop asset=sprite.world.rubble angle=20
+F room size=8x4 daylight=0.2
+G container kind=locker loot=loot.stacks.hut
+H tile asset=tile.world.floor_lino
+I container kind=shelf loot=loot.common.garage
+J gas_leak line=hut radius_m=4
+K spawn enemy=enemy.husk state=dormant
+L spawn enemy=enemy.crawler state=dormant
+M prop asset=sprite.world.barrel physics=low
+N gas_valve line=hut open=yes
+O prop asset=sprite.world.rubble angle=250
+
+@level street
+AAAAAAAAAAAAAA
+AAAAABACAADAAA
+AA##########AA
+AA#FGHHHHHI#AA
+AA=HHHJHKHH=AA
+EA#HKHHHHHH#AA
+AA#HHHHHHLH#AA
+AA#####+####AA
+AMAAAAAAAAAAAA
+AAAAAAAAANAAAA
+AAAAAAAEAAAAOA

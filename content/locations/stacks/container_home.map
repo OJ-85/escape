@@ -1,0 +1,33 @@
+// Unit forty-one. A front door cut into a steel box, with a mat and a number.
+@location location.stacks.container_home
+@name stacks.place.container_home
+@size 15 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B room size=7x3 daylight=0.25
+C prop asset=sprite.world.bed physics=low
+D tile asset=tile.world.floor_wood
+F container kind=shelf loot=loot.common.bedroom
+G prop asset=sprite.world.rug_blue
+H prop asset=sprite.world.sofa physics=low
+I light colour=#ffb366 radius_m=4
+J container kind=fridge loot=loot.common.kitchen
+K prop asset=sprite.world.bathtub physics=low angle=20
+L prop asset=sprite.world.leaves_small angle=20
+M prop asset=sprite.world.trash_bag angle=310
+N prop asset=sprite.world.clothes_rack physics=low
+O prop asset=sprite.world.leaves_small angle=70
+
+@level street
+AAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAA
+AAA######=##AAA
+AAA#BCDDDDF#AAA
+AAA=DDDGDHD#AAA
+EAA#DDIDDDJ#AAA
+AAA####+####AAA
+AKAAAAAAAAAAAAA
+ALAAMAAAAAAANAA
+AAAAAAAEAAAAOAA

@@ -37,6 +37,16 @@ func _all_places() -> Array[RegionPlaceInfo]:
 	return result
 
 
+func _all_scenes() -> Array[RegionPlaceInfo]:
+	var ids: Array = (_def().drawn["scenes"]["pool"] as Array).duplicate()
+	for condition: Dictionary in _def().drawn["conditions"]:
+		ids.append_array(condition["scenes"] as Array)
+	var result: Array[RegionPlaceInfo] = []
+	for id: String in ids:
+		result.append(RegionPlaceInfo.of(StringName(id)))
+	return result
+
+
 func test_every_seed_can_be_played() -> void:
 	var layouts: Dictionary[String, bool] = {}
 	for run_seed: int in SEEDS:
@@ -108,7 +118,7 @@ func test_the_places_of_the_story_are_always_there() -> void:
 
 
 func test_every_hazard_has_a_way_to_make_it_safe() -> void:
-	for info: RegionPlaceInfo in _all_places():
+	for info: RegionPlaceInfo in _all_places() + _all_scenes():
 		var valves: Array[String] = _values(info, &"gas_valve", "line")
 		var switches: Array[String] = _values(info, &"power_switch", "circuit")
 		for line: String in _values(info, &"gas_leak", "line"):

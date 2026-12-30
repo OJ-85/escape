@@ -1,0 +1,34 @@
+// Harbor control. The set is dead. The log beside it runs four days past the last ship.
+@location location.stacks.radio_mast
+@name stacks.place.radio_mast
+@size 12 11
+@tags scene open
+
+@legend
+A prop asset=sprite.world.papers angle=310
+B tile asset=tile.world.grass
+C prop asset=sprite.world.floodlight physics=low
+D prop asset=sprite.world.papers angle=70
+F room size=5x3 daylight=0.3
+G prop asset=sprite.world.radio_set
+H tile asset=tile.world.floor_lino
+I container kind=shelf loot=loot.common.electronics
+J prop asset=sprite.world.papers angle=250
+K prop asset=sprite.world.desk physics=low angle=90
+L light colour=#cfe0ff radius_m=4 flicker=0.5
+M prop asset=sprite.world.chair angle=300
+N container kind=locker loot=loot.common.office
+O prop asset=sprite.world.papers angle=160
+
+@level street
+ABBBEBBBBBBB
+BBBBBBBBBBBB
+BCBBBBBDBBBB
+BBB#######BB
+BBB#FGHHI#JB
+BBB#KHLHH=BB
+BBB#HMHHN#BB
+BBB###+###BB
+BBBBBBBBBBOB
+BBBBBBBBBBBB
+BBBBBBEBBBBB

@@ -1,0 +1,39 @@
+// The narrow lane. Two rows of containers with a lane between them. Something has been dragged along it.
+@location location.stacks.stacked_out
+@name stacks.place.stacked_out
+@size 17 13
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B tile asset=tile.world.grass physics=solid
+C prop asset=sprite.world.papers angle=110
+D prop asset=sprite.stacks.container_blue physics=solid
+F prop asset=sprite.stacks.container_red physics=solid
+G container kind=crate loot=loot.common.garage
+H prop asset=sprite.world.oil_stain
+I spawn enemy=enemy.husk state=dormant
+J prop asset=sprite.world.rubble angle=110
+K spawn enemy=enemy.crawler state=dormant
+L prop asset=sprite.world.body_bag angle=80
+M prop asset=sprite.world.rubble angle=160
+N container kind=crate loot=loot.common.night_cache
+O tile asset=tile.world.grass physics=low
+P prop asset=sprite.stacks.container_grey physics=solid
+Q prop asset=sprite.stacks.container_open physics=low angle=180
+R prop asset=sprite.world.papers angle=160
+
+@level street
+AAAAAAAAAAAAAAAAA
+ABBBBBBBCBBBBBBBA
+ABBBDBBBABBBFBBBA
+ABBBBBBBABBBBBBBA
+AAAAAAAAAAAAAAAAA
+AAGAAAHAAAAAAAIAA
+EJAAKAAAAALAAAAAE
+AAAAAAAAAAAAAMAAA
+ABBBBBBBNOOOOOOOA
+ABBBPBBBAOOOQOOOA
+ABBBBBBBAOOOOOOOA
+AAAAAAAAAAAAAAAAA
+AAAARAAAEAAAAAAAA

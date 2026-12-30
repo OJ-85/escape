@@ -1,0 +1,30 @@
+// Found wanting. A platform scale, a body and a figure chalked beside it.
+@location location.stacks.weighed
+@name stacks.place.weighed
+@size 12 9
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.pallet angle=250
+C prop asset=sprite.world.pallet angle=70
+D prop asset=sprite.world.chalkboard physics=low angle=20
+F prop asset=sprite.world.papers angle=110
+G spawn enemy=enemy.husk state=dormant
+H tile asset=tile.world.grass physics=low
+I prop asset=sprite.world.papers angle=250
+J prop asset=sprite.world.body_bag angle=90
+K prop asset=sprite.stacks.crane_load physics=low
+L container kind=crate loot=loot.common.trash
+M container kind=crate loot=loot.common.office
+
+@level street
+AAAAAAEAAAAA
+AAAAABAAAAAA
+CADAAAAFGAAA
+AAAAHHHHAAAA
+AIAAHHHHAJAA
+AAAAHHKHAAAA
+AALAHHHHAAMA
+AAAAFAAAAAAA
+AAAAAAEAAAAA

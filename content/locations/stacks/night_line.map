@@ -1,0 +1,33 @@
+// The night line. A fire barrel, three lines in the water of a drain, and a pan that is still clean.
+@location location.stacks.night_line
+@name stacks.place.night_line
+@size 12 10
+@tags scene open
+
+@legend
+A prop asset=sprite.world.trash_bag angle=110
+B tile asset=tile.world.grass
+C light colour=#ff8a4a radius_m=5 flicker=0.6
+D container kind=crate loot=loot.stacks.eel
+F prop asset=sprite.world.puddle angle=250
+G prop asset=sprite.world.chair angle=90
+H prop asset=sprite.world.barrel physics=low
+I prop asset=sprite.world.chair angle=250
+J prop asset=sprite.stacks.fish_crate physics=low
+K prop asset=sprite.world.chair
+L prop asset=sprite.stacks.fish_crate physics=low angle=20
+M prop asset=sprite.world.trash_bag angle=70
+N prop asset=sprite.world.drain
+O prop asset=sprite.world.puddle angle=110
+
+@level street
+ABBBBEBBBBBB
+BBBBBBBBBBBB
+BBBBBBBBBBBB
+BBBBBBCBBDBB
+FBBBGBHBBBBB
+BBBBBBBBIBBB
+BBJBBBKBBBBB
+BBBLBBMBBNBB
+BBBBBBBBBBBO
+BBBBBBBEBBBB

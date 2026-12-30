@@ -1,0 +1,35 @@
+// Held for inspection. Everything in here was waiting for a stamp.
+@location location.stacks.customs_shed
+@name stacks.place.customs_shed
+@size 14 11
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B room size=8x4 daylight=0.2
+C prop asset=sprite.world.shelf physics=low
+D tile asset=tile.world.floor_lino
+F container kind=crate loot=loot.stacks.customs
+G prop asset=sprite.world.papers angle=110
+H prop asset=sprite.world.suitcase angle=200
+I prop asset=sprite.world.suitcase angle=30
+J prop asset=sprite.world.papers angle=60
+K prop asset=sprite.world.desk physics=low
+L container kind=shelf loot=loot.common.shop
+M door lock=simple
+N prop asset=sprite.world.suitcase angle=70
+O prop asset=sprite.world.suitcase angle=310
+P prop asset=sprite.world.papers angle=310
+
+@level street
+AAAAAAAAAAAAAA
+AAAAAAAAAAAAAA
+AA##########AA
+AA#BCDDCDDF#AA
+GA#DDDDDDDD=AA
+AA=DDHDIJDD#AA
+AA#DKDDDDDL#AA
+AA####M#####AN
+EAAAAAAAAAAAAA
+AAAAOAAAAAAAAP
+AAAAAGEAAAAAAA

@@ -1,0 +1,32 @@
+// Clocking off. Six hard hats in a row, and one hook that is empty.
+@location location.stacks.last_shift
+@name stacks.place.last_shift
+@size 13 10
+@tags scene open
+
+@legend
+A tile asset=tile.world.grass
+B prop asset=sprite.world.papers angle=200
+C prop asset=sprite.world.traffic_cone angle=20
+D room size=7x3 daylight=0.35
+F prop asset=sprite.world.locker_row physics=low
+G tile asset=tile.world.floor_lino
+H container kind=locker loot=loot.stacks.rigger
+I prop asset=sprite.world.papers angle=110
+J prop asset=sprite.world.papers angle=310
+K prop asset=sprite.world.bench_metal physics=low
+L prop asset=sprite.world.office_chair angle=40
+M container kind=locker loot=loot.common.garage
+N prop asset=sprite.world.traffic_cone angle=310
+
+@level street
+AAAAAAAAAABAA
+AAAACAAAAAAAA
+AA#######=#AA
+AA#DFGGGGH#IA
+AJ=GGGKGGG#AA
+EA#GLGGGGM#AA
+AA####+####AA
+AAAAAAAAAAAAA
+NAAAAAAAAAAAA
+AAAAAAEAAAAAA
