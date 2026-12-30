@@ -64,7 +64,7 @@ Numbers of a type are in its definition. Shared ones are in `content/tuning/infe
 
 ## Performance
 
-Beyond `full_m` an infected moves every few frames without avoidance. Beyond `reduced_m` it glides along its path twice a second. `test_infected_performance.gd` fails when 150 hunting infected with full behaviour need more than a 60 fps frame. In a cloud container without rendering, the median was about 3.5 ms.
+Beyond `full_m` an infected moves every few frames without avoidance. Beyond `reduced_m` it glides along its path twice a second. `timed_infected.gd` fails when 150 hunting infected with full behaviour need more than a 60 fps frame. In a cloud container without rendering, the median was about 3.5 ms.
 
 ## Debug
 

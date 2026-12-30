@@ -59,7 +59,7 @@ run_gut_dirs() { # log_name comma_separated_dirs extra_args...
 	local name="$1" dirs="$2"
 	shift 2
 	LOG_FILTER=outside_tests godot_strict "$name" --headless --path . "$@" -s res://addons/gut/gut_cmdln.gd \
-		-gconfig=res://tests/gutconfig.json -gdir="$dirs" \
+		-gconfig=res://tests/gutconfig.json -gdir="$dirs" -gprefix="${GUT_PREFIX:-test_}" \
 		-gjunit_xml_file="res://build/$name.xml" || return 1
 	# GUT exits 0 when a test script fails to load, so make sure tests really ran.
 	grep -qE '^Passing Tests +[1-9]' "$BUILD/$name.log"
@@ -75,7 +75,8 @@ stage_unit() { run_gut unit; }
 # holds the number of machines.
 stage_scenario() {
 	if [[ -n "$FEATURE" ]]; then
-		run_gut scenario --fixed-fps 60
+		run_gut scenario --fixed-fps 60 || return 1
+		run_timed "tests/scenario/$FEATURE"
 		return
 	fi
 	if compgen -G 'tests/scenario/test_*.gd' >/dev/null; then
@@ -88,8 +89,17 @@ stage_scenario() {
 	[[ -n "$parts" ]] || return 1
 	for part in $parts; do
 		run_scenario_part "$part" || failed=1
+		# Once, whatever the number of machines.
+		[[ "$part" != 1/* ]] || run_timed tests/scenario || failed=1
 	done
 	return $failed
+}
+
+# Tests that measure real time are in files called timed_*.gd. They run alone and after the
+# others, because anything beside them would count as slowness of the game.
+run_timed() { # dir
+	[[ -n "$(find "$1" -name 'timed_*.gd' -print -quit 2>/dev/null)" ]] || return 0
+	GUT_PREFIX=timed_ run_gut_dirs scenario_timed "res://$1" --fixed-fps 60
 }
 
 run_scenario_part() { # part, such as 1/2
