@@ -1,9 +1,26 @@
 [
   {
     "id": "setting.accessibility.screen_shake",
+    "order": 50,
     "name_key": "player.setting.screen_shake",
     "category": "accessibility",
     "type": "range",
     "default": 1.0
+  },
+  {
+    "id": "setting.controls.toggle_sprint",
+    "order": 10,
+    "name_key": "player.setting.toggle_sprint",
+    "category": "controls",
+    "type": "toggle",
+    "default": false
+  },
+  {
+    "id": "setting.controls.toggle_crouch",
+    "order": 20,
+    "name_key": "player.setting.toggle_crouch",
+    "category": "controls",
+    "type": "toggle",
+    "default": false
   }
 ]

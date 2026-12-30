@@ -10,6 +10,7 @@ const BASE_HEIGHT: float = 1080.0
 class FakeFlow:
 	extends Object
 	var calls: Array[Array] = []
+	var can_save: bool = true
 
 	func can_continue() -> bool:
 		return true
@@ -22,6 +23,9 @@ class FakeFlow:
 
 	func new_game(slot: StringName, _run_seed: int) -> void:
 		calls.append([&"new_game", slot])
+
+	func save_before_leaving() -> bool:
+		return can_save
 
 	func open_menu() -> void:
 		calls.append([&"open_menu"])
@@ -113,6 +117,7 @@ func golden_setup(params: Dictionary) -> void:
 	(menu.backdrop.material as ShaderMaterial).set_shader_parameter(&"grain", 0.0)
 	_use_glyphs(params.get("glyphs", "keyboard") as String)
 	_override(UiLayer.SCALE, params.get("scale", 1.0))
+	_override(UiContrast.SETTING, params.get("contrast", false))
 	match params.get("screen", "main_menu"):
 		"settings":
 			var settings: UiSettingsScreen = UiSettingsScreen.new()
@@ -120,6 +125,13 @@ func golden_setup(params: Dictionary) -> void:
 			settings.open_category(StringName(params.get("category", "controls") as String))
 		"new_game":
 			menu.screen.push(UiSlotsScreen.create(true))
+		"run_setup":
+			menu.screen.push(UiRunSetupScreen.create(&"slot_1"))
+		"opening":
+			var opening: OpeningScreen = OpeningScreen.new()
+			menu.screen.push(opening)
+			for _line: int in Content.tuning(&"opening").integer("lines"):
+				opening._show_next()
 		"saves":
 			menu.screen.push(UiSavesScreen.create(&"slot_1"))
 		"confirm":

@@ -42,6 +42,14 @@
       ]
     },
     "default": {},
+    "order": {
+      "type": "integer",
+      "description": "Place on the page. Lower comes first, 100 if left out."
+    },
+    "per_screen": {
+      "type": "boolean",
+      "description": "The options after the first are monitors. Only those plugged in are offered."
+    },
     "minimum": {
       "type": "number"
     },

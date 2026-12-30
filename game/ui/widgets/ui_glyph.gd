@@ -111,6 +111,14 @@ func _notification(what: int) -> void:
 		_update()
 
 
+## On a touch screen a glyph that stands alone in a menu, as beside the tabs, can be tapped.
+func _gui_input(event: InputEvent) -> void:
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT:
+		accept_event()
+		UiService.tap(action)
+
+
 ## True when the action has nothing bound on this device.
 func is_unbound() -> bool:
 	return _event == null
@@ -124,6 +132,8 @@ func _update() -> void:
 	if InputMap.has_action(action):
 		_event = UiBindings.event_for(action, device as UiBindings.Device)
 	_family = UiService.current().glyph_family()
+	var can_tap: bool = UiService.is_touch and fixed_device < 0 and not get_parent() is UiPrompt
+	mouse_filter = Control.MOUSE_FILTER_STOP if can_tap else Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(_width(), _height())
 	update_minimum_size()
 	queue_redraw()

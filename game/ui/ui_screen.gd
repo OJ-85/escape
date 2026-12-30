@@ -31,6 +31,8 @@ func _init() -> void:
 
 func _ready() -> void:
 	_build()
+	if not can_go_back:
+		content.add_to_group(UiPrompt.WAY_BACK)
 	Events.ui.screen_opened.emit(screen_id)
 	focus_something()
 

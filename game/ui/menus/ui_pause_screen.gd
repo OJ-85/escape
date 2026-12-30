@@ -64,5 +64,16 @@ func _add(page: VBoxContainer, key: String, action: Callable) -> Button:
 
 func _ask(action_key: StringName, action: Callable) -> void:
 	var question: UiConfirm = UiConfirm.create(action_key, &"ui.pause.leave_text", action_key)
+	question.confirmed.connect(_leave.bind(action))
+	push(question)
+
+
+func _leave(action: Callable) -> void:
+	if UiRun.save_before_leaving():
+		action.call()
+		return
+	var question: UiConfirm = UiConfirm.create(
+		&"ui.pause.not_saved", &"ui.pause.not_saved_text", &"ui.pause.leave_anyway"
+	)
 	question.confirmed.connect(action)
 	push(question)

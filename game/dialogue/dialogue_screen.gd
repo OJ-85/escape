@@ -29,6 +29,8 @@ static func create(dialogue_runner: DialogueRunner) -> DialogueScreen:
 
 
 func _build() -> void:
+	# A conversation is left by what it offers.
+	content.add_to_group(UiPrompt.WAY_BACK)
 	var dim: ColorRect = ColorRect.new()
 	dim.color = Color(0.0, 0.0, 0.0, DIM)
 	dim.set_anchors_preset(Control.PRESET_FULL_RECT)

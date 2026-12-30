@@ -112,11 +112,21 @@ func _render(case: Dictionary) -> Image:
 	get_tree().paused = false
 	# Creatures made during play get a random name, and the name decides what they wear.
 	seed(1)
+	# A case that showed gamepad buttons would hand them on to the next one.
+	# By name, because the check of this script alone knows no autoloads.
+	get_node(^"/root/Services").call(&"other", &"ui").call(&"use_keyboard")
 	add_child(viewport)
 	# The clock stands in the corner of every scene with a display, so a change to it would
 	# renew them all. Only the cases about the display show it.
 	var settings: Node = get_node(^"/root/Settings")
 	settings.call(&"set_value", &"setting.interface.clock", case.get("clock", false))
+	# A case can ask for larger text: `"scale": 1.4`, on a screen laid out as a window is.
+	if case.has("scale"):
+		settings.call(&"set_value", &"setting.interface.scale", case["scale"])
+		viewport.size_2d_override = Vector2i(
+			roundi(viewport.size.x * 1080.0 / viewport.size.y), 1080
+		)
+		viewport.size_2d_override_stretch = true
 	var node: Node = scene.instantiate()
 	viewport.add_child(node)
 	if node.has_method(&"golden_setup"):
@@ -127,6 +137,8 @@ func _render(case: Dictionary) -> Image:
 	var image: Image = viewport.get_texture().get_image()
 	image.convert(Image.FORMAT_RGB8)
 	viewport.queue_free()
+	if case.has("scale"):
+		settings.call(&"reset_to_default", &"setting.interface.scale")
 	await get_tree().process_frame
 	return image
 

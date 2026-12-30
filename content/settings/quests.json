@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.interface.quest_tracker",
+    "order": 30,
     "name_key": "quests.setting.tracker",
     "category": "interface",
     "type": "choice",
