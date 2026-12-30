@@ -1,0 +1,10 @@
+keys,en
+help.title,Help
+help.about,"If something goes wrong, the log of the game says what happened. Send the newest files in this folder along with your report. Nothing is sent by itself."
+help.crashed,The game stopped unexpectedly last time. The log of that time is {file}.
+help.open_logs,Open log folder
+help.open_saves,Open save folder
+help.copy,Copy details of this computer
+help.copied,Copied
+help.crash_notice.title,The game stopped unexpectedly
+help.crash_notice.text,"Your last save is safe. If this happens again, the log of the game shows what went wrong."

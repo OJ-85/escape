@@ -20,6 +20,7 @@ const CASES: Array[String] = [
 	"quests/journal",
 	"replay/past",
 	"replay/seed",
+	"logs/help",
 	"trade/deal",
 	"ui/brightness",
 	"ui/confirm",
