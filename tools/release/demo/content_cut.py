@@ -13,6 +13,8 @@ from pathlib import Path
 LATER = {"brennock", "buffer", "coldwater", "stacks", "stacks_jobs", "main", "main_story"}
 LATER |= {"under", "paper", "signal", "river", "air", "under_gallery", "samples"}
 LATER |= {"dahl", "imani", "kit", "rusk", "thole"}
+# Steam does not want achievements in a demo.
+LATER |= {"achievements"}
 LATER |= {"foreman", "gavel", "roost", "caller", "cantor", "deep_choir", "first_playable"}
 # The first act, everything it names, and the one route it puts on the board.
 NEEDED = {"act1", "millrace"}

@@ -1,0 +1,5 @@
+{"entries": [
+  {"id": "platform", "script": "res://game/platform/steam/steam_platform.gd", "order": 10},
+  {"id": "achievements", "script": "res://game/platform/achievements/achievement_service.gd"},
+  {"id": "presence", "script": "res://game/platform/presence_service.gd"}
+]}
