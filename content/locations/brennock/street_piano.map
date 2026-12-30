@@ -1,0 +1,28 @@
+// Play me. A painted piano on the corner. Somebody still keeps it in tune.
+@location location.brennock.street_piano
+@name brennock.place.street_piano
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+s prop asset=sprite.world.suitcase angle=15
+C prop asset=sprite.world.mattress angle=20
+K prop asset=sprite.world.desk physics=low
+S prop asset=sprite.world.chair angle=180
+1 container kind=crate loot=loot.common.bedroom
+L light colour=#ffb366 radius_m=4 flicker=0.6
+
+@level street
+ggggggEgggg
+ggrgggggggg
+ggggggggggg
+ggggIKIgrgg
+gggggSggggg
+gggLggggggg
+ggggggggCgg
+gsg1ggggggg
+gggggggrggg
+gggggEggggg

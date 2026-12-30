@@ -1,0 +1,29 @@
+// White to move. Stone tables under a tree. One game was never finished.
+@location location.brennock.chess_tables
+@name brennock.place.chess_tables
+@size 12 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+l prop asset=sprite.world.leaves angle=75
+k prop asset=sprite.world.leaves_small angle=20
+D prop asset=sprite.world.table physics=low
+S prop asset=sprite.world.chair
+R prop asset=sprite.world.chair angle=180
+1 container kind=crate loot=loot.common.trash
+Q spawn enemy=enemy.husk state=dormant
+
+@level street
+gggggEgggggg
+gTgggggggglg
+ggSgggSgggSg
+ggDgggDgggDg
+ggRgggRgggRg
+gglggggggggg
+ggSggkSggggg
+ggDgggDgggTg
+ggRgggQggggg
+gg1ggggglggg
+ggggggEggggg

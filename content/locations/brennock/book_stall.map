@@ -1,0 +1,25 @@
+// One dollar each. A book stall. The survival guides are gone. So is all the poetry.
+@location location.brennock.book_stall
+@name brennock.place.book_stall
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+r prop asset=sprite.world.papers angle=30
+B prop asset=sprite.world.bookcase physics=low
+R prop asset=sprite.world.bookcase physics=low angle=180
+1 container kind=shelf loot=loot.brennock.books
+2 container kind=crate loot=loot.common.office
+
+@level street
+gggggEgggggg
+grgggggggrgg
+ggBgBgBgBggg
+gggggggggggg
+ggrgggrggrgg
+ggRgRgRgRggg
+gggggggggggg
+gg1gggrgg2gg
+grgggggggggg
+ggggggEggggg

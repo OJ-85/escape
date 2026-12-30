@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from pigeon_loft.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "wall", "tile.world.floor_wood")
+ground = PackedStringArray("000000000000....", "000000000000....", "001111111100....", "001333333100....", "003333333000....", "001333333100....", "001333333100....", "001111311100....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "..22222222......", "..2......2......", "................", "..2......2......", "..2......2......", "..2222.222......", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(2, 2, 8, 1, 2, 3, 1, 1, 9, 3, 1, 1, 2, 5, 1, 2, 9, 5, 1, 2, 2, 7, 4, 1, 7, 7, 3, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 268, 0, 320, 52, 52, 52, 268, 108, 108, 108, 140, 108, 180, 108, 212, 116, 108, 116, 140, 172, 108, 172, 140, 204, 212, 204, 224, 204, 256, 204, 268, 212, 180, 212, 212, 212, 224, 212, 256, 212, 268, 268, 180, 268, 212, 276, 108, 276, 140, 276, 180, 276, 212, 332, 52, 332, 268, 384, 0, 384, 52, 384, 268, 384, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 31, 32, 29, 4, 1), PackedInt32Array(1, 4, 5, 2), PackedInt32Array(29, 32, 33, 30), PackedInt32Array(6, 10, 11, 7), PackedInt32Array(12, 25, 26, 13), PackedInt32Array(7, 11, 13, 26, 27, 23, 18, 8), PackedInt32Array(8, 18, 19, 14, 9), PackedInt32Array(23, 27, 28, 24), PackedInt32Array(14, 19, 20, 15), PackedInt32Array(16, 21, 22, 17), PackedInt32Array(2, 5, 17, 22, 30, 33, 34, 3)])
+prop_cells = Array[Vector2i]([Vector2i(9, 1), Vector2i(5, 4), Vector2i(6, 4), Vector2i(4, 6), Vector2i(1, 8), Vector2i(9, 8)])
+prop_assets = PackedStringArray("sprite.world.leaves", "sprite.world.leaves", "sprite.world.leaves", "sprite.world.leaves", "sprite.world.leaves", "sprite.world.leaves")
+prop_angles = PackedFloat32Array(0, 0, 75, 75, 0, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"room", "cell": Vector2i(3, 3), "props": {"daylight": 0.5, "size": "6x4"}}, {"type": &"container", "cell": Vector2i(4, 3), "props": {"kind": "shelf", "loot": "loot.brennock.pigeons"}}, {"type": &"window", "cell": Vector2i(2, 4), "props": {}}, {"type": &"window", "cell": Vector2i(9, 4), "props": {}}, {"type": &"container", "cell": Vector2i(7, 6), "props": {"kind": "crate", "loot": "loot.common.trash"}}, {"type": &"door", "cell": Vector2i(6, 7), "props": {"axis": "x"}, "way": PackedVector2Array(12, 0, 20, 0, 20, 32, 12, 32)}, {"type": &"exit", "cell": Vector2i(5, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(4, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}])
+
+[node name="PigeonLoft" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.brennock.pigeon_loft"
+name_key = &"brennock.place.pigeon_loft"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

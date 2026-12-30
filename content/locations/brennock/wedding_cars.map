@@ -1,0 +1,28 @@
+// Just married. Cans on strings, a white ribbon, and rice that the birds have not touched.
+@location location.brennock.wedding_cars
+@name brennock.place.wedding_cars
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+k prop asset=sprite.world.leaves_small angle=20
+s prop asset=sprite.world.suitcase angle=15
+z spawn enemy=enemy.husk state=dormant
+A prop asset=sprite.world.car_sedan_cream physics=low
+1 container kind=crate loot=loot.common.car
+2 container kind=crate loot=loot.common.bedroom
+Y prop asset=sprite.world.papers angle=80
+
+@level street
+ggggggEggggg
+gggYggggkggg
+ggIIIIIggggg
+ggIIAIIgYggg
+ggIIIIIggggg
+gg1gYggggggg
+ggggggsggggg
+gYggggggg2gg
+ggggkgggzggg
+gggggEgggggg

@@ -1,0 +1,27 @@
+// See the city. An open-top bus of visitors. The recorded voice was the last thing to stop.
+@location location.brennock.tour_bus
+@name brennock.place.tour_bus
+@size 15 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+V prop asset=sprite.brennock.bus physics=low
+r prop asset=sprite.world.papers angle=30
+s prop asset=sprite.world.suitcase angle=15
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.brennock.tour_bus
+2 container kind=crate loot=loot.common.car
+
+@level street
+gggggggEggggggg
+gggrgggggggsggg
+ggIIIIIIIIIIIgg
+ggIIIIIVIIIIIgg
+ggIIIIIIIIIIIgg
+ggggsgggggggggg
+g1ggggggzgggggg
+gggggsggggzgg2g
+ggrggggggggsggg
+ggggggggEgggggg

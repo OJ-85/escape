@@ -1,0 +1,26 @@
+// Halfway up. The platform came down with everything still on it but the man.
+@location location.brennock.window_cleaner
+@name brennock.place.window_cleaner
+@size 13 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+q prop asset=sprite.world.body_bag angle=80
+u prop asset=sprite.world.rubble angle=40
+P prop asset=sprite.world.pallet physics=low
+1 container kind=crate loot=loot.brennock.cleaner
+W prop asset=sprite.world.window_smashed angle=40
+
+@level street
+ggggggEgggggg
+gugWgggggWggg
+ggggIIIIIgggg
+ggggIPPPIgugg
+ggggIIIIIgggg
+gggWggugggWgg
+ggugg1ggggggg
+ggggggggqgggg
+gWggugggggugg
+ggggggEgggggg
