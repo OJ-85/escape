@@ -197,6 +197,7 @@ func _refresh() -> void:
 	if task == "build" and host is MapWindow:
 		task = "build_window"
 	_interactable.prompt_key = StringName("hideout.barricade." + task)
+	_interactable.blocks_way = is_built and host is MapDoor
 
 
 func _apply_level(level: Layers.Level) -> void:
