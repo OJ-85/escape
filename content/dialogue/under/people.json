@@ -28,7 +28,26 @@
             "text_key": "under.ruth_ask.2"
           },
           {
-            "text_key": "under.ruth_ask.3"
+            "text_key": "under.ruth_ask.3",
+            "when": [
+              {
+                "if": "placed",
+                "quest": "quest.under.survey",
+                "objective": "sheet",
+                "at": "location.coldwater.company_row"
+              }
+            ]
+          },
+          {
+            "text_key": "places.under.ruth_chapel",
+            "when": [
+              {
+                "if": "placed",
+                "quest": "quest.under.survey",
+                "objective": "sheet",
+                "at": "location.coldwater.old_chapel"
+              }
+            ]
           }
         ],
         "choices": [

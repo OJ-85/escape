@@ -9,6 +9,8 @@ import re
 import sys
 from pathlib import Path
 
+from check_quests import placed
+
 ROOT = Path(__file__).resolve().parents[2]
 WORDS = {"home", "anywhere"}
 
@@ -39,7 +41,7 @@ def main() -> int:
             if quest.get("hidden"):
                 continue
             for stage in quest["stages"]:
-                for goal in stage["objectives"]:
+                for goal in [at for each in stage["objectives"] for at in placed(each)]:
                     count += 1
                     where = f"{quest['id']}, {goal['id']}"
                     at = goal.get("at", goal.get("location", ""))
