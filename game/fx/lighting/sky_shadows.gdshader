@@ -18,11 +18,12 @@ void vertex() {
 void fragment() {
 	vec2 metre = vec2(1.0) / vec2(length(dFdx(world)), length(dFdy(world))) * SCREEN_PIXEL_SIZE;
 	float shade = 0.0;
-	for (int x = -1; x <= 1; x++) {
-		for (int y = -1; y <= 1; y++) {
-			shade += textureLod(screen, SCREEN_UV + vec2(float(x), float(y)) * 0.07 * metre, 0.0).a;
+	// Each reading lies between pixels and blends four of them, so four readings are enough.
+	for (float x = -1.0; x < 2.0; x += 2.0) {
+		for (float y = -1.0; y < 2.0; y += 2.0) {
+			shade += textureLod(screen, SCREEN_UV + vec2(x, y) * 0.057 * metre, 0.0).a;
 		}
 	}
 	float roof = step(0.5, texture(cover, (world - cover_corner) / vec2(textureSize(cover, 0))).r);
-	COLOR = vec4(0.0, 0.0, 0.0, shade / 9.0 * strength * (1.0 - roof));
+	COLOR = vec4(0.0, 0.0, 0.0, shade / 4.0 * strength * (1.0 - roof));
 }

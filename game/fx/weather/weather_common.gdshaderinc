@@ -47,3 +47,10 @@ vec4 over(vec4 below, vec3 colour, float share) {
 	vec3 mixed = mix(below.rgb * below.a, colour, share);
 	return vec4(mixed / max(total, 0.0001), total);
 }
+
+// Broad patches of light and dark on dry ground, from two readings of the noise.
+vec4 ground_patches(float broad, float middle) {
+	float patches = (broad + middle - 1.0) * 1.7;
+	vec4 lies = vec4(0.05, 0.045, 0.035, clamp(-patches, 0.0, 1.0) * 0.32);
+	return over(lies, vec3(0.60, 0.56, 0.47), clamp(patches, 0.0, 1.0) * 0.15);
+}

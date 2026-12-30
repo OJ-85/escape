@@ -143,6 +143,7 @@ They are dealt anew every morning, never within 60 m of the start. A pack member
 
 - **Streaming** is that of the [world feature](world.md). A region is only data until `WorldStreamer` builds the chunks near the player, which includes the ground.
 - **`RegionStock`** loads the pictures, marker scenes and enemies of the region behind the loading screen and holds them until the region is left. Loading one of them during play costs 10 to 30 ms, which is a visible stop. Pictures named `sprite.<region>.*` are found by themselves.
+- **`ShaderWarmup`** then draws every shader of the world once, because the driver builds a shader when it is first drawn. A new `.gdshader` for the world goes into its list; a unit test reminds you.
 - **Nothing is cut off:** everything that stands in the way keeps a free cell on every side, and fences keep a gap on every side.
 - **Paths** cross the seam between the ground and a location because the engine joins sides that touch.
 

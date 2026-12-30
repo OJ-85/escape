@@ -17,7 +17,7 @@ Rain, fog, storms and ash, and the wear of the ground. The code is in `game/fx/w
 - **The sky** (`WeatherSky`) follows from the seed and the hour, so nothing is saved. A region has slots of some hours, and the weather glides from one to the next.
 - **Two layers** cover the screen: the ground layer lies between the ground and what stands on it, the air layer is above the people. Both take light, so rain shows around a lamp and is lost in the dark. Both are measured in metres of the world and stay put when the camera moves.
 - **Roofs** (`WeatherCover`) come from the `room` markers of a map, one pixel per metre. A house without a `room` marker is rained into.
-- **The ground layer** also works in dry weather: broad patches of light and dark hide that ground textures repeat. In rain it lays puddles, which darken what is under them and throw lamps back in pieces. They keep off the tiles named in `puddles.none_on`, where water sinks in.
+- **The ground layer** also works in dry weather: broad patches of light and dark hide that ground textures repeat. In rain it lays puddles, which darken what is under them and throw lamps back in pieces. They keep off the tiles named in `puddles.none_on`, where water sinks in. While nothing is wet and no ash lies, `weather_ground_dry.gdshader` draws the same patches for about half the cost.
 - **Lightning** is only a picture and a sound. It does not raise anyone's exposure. The setting "Lightning flashes" turns it down or off.
 - It is a `play_systems` entry, so sandboxes do not show it. Golden pictures that open a whole play scene, such as `viral/kin_day`, show the ground layer.
 
