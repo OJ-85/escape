@@ -18,7 +18,7 @@ The files are `content/locations/brennock/<place>.map`. The rules for where they
 - **Scenes:** 14 to 16 small ones from a pool of 40 stand on the open ground, such as a newsstand, a tour bus or a queue of numbered tickets. More than a third hold something that exists nowhere else (`content/items/brennock_finds.json`, found through `content/loot/brennock/scenes.json`).
 - **Conditions:** in every run one quarter lies under the dust of a collapse, burnt in a riot, or is overgrown by the infection, with two scenes that stand only there.
 - **Shared between two runs:** about 60 % of the places, scenes included. `test_brennock_runs.gd` allows 65 %.
-- **Packs:** a sprint from the bridge to the tunnel costs 31 health by day. At night it costs 91, and 14 of 20 runners die. `tests/scenario/run_brennock/` keeps watch.
+- **Packs:** a sprint from the bridge to the tunnel costs 31 health by day. At night it costs 93, and 16 of 20 runners die. `tests/scenario/run_brennock/` keeps watch.
 
 No quest, job or person may count on a place that is not always there.
 
