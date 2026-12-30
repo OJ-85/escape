@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.video.window_mode",
+    "order": 10,
     "name_key": "flow.setting.window_mode",
     "category": "video",
     "type": "choice",
@@ -9,6 +10,7 @@
   },
   {
     "id": "setting.video.vsync",
+    "order": 30,
     "name_key": "flow.setting.vsync",
     "category": "video",
     "type": "toggle",

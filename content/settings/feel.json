@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.accessibility.rumble",
+    "order": 60,
     "name_key": "feel.setting.rumble",
     "category": "accessibility",
     "type": "range",

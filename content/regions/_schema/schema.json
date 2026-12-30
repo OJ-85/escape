@@ -179,7 +179,7 @@
                 "description": "Cells it takes up before turning. One cell if left out.",
                 "minItems": 2,
                 "maxItems": 2,
-                "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                "items": {"type": "integer", "minimum": 1, "maximum": 14}
               },
               "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
               "turn": {
@@ -217,7 +217,7 @@
                   "description": "Cells it takes up before turning. One cell if left out.",
                   "minItems": 2,
                   "maxItems": 2,
-                  "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                  "items": {"type": "integer", "minimum": 1, "maximum": 14}
                 },
                 "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
                 "turn": {
@@ -415,7 +415,7 @@
                       "description": "Cells it takes up before turning. One cell if left out.",
                       "minItems": 2,
                       "maxItems": 2,
-                      "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                      "items": {"type": "integer", "minimum": 1, "maximum": 14}
                     },
                     "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
                     "turn": {
@@ -451,7 +451,7 @@
                 "description": "Cells it takes up before turning. One cell if left out.",
                 "minItems": 2,
                 "maxItems": 2,
-                "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                "items": {"type": "integer", "minimum": 1, "maximum": 14}
               },
               "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
               "turn": {
@@ -525,7 +525,7 @@
                       "description": "Cells it takes up before turning. One cell if left out.",
                       "minItems": 2,
                       "maxItems": 2,
-                      "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                      "items": {"type": "integer", "minimum": 1, "maximum": 14}
                     },
                     "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
                     "turn": {
@@ -550,7 +550,7 @@
                       "description": "Cells it takes up before turning. One cell if left out.",
                       "minItems": 2,
                       "maxItems": 2,
-                      "items": {"type": "integer", "minimum": 1, "maximum": 9}
+                      "items": {"type": "integer", "minimum": 1, "maximum": 14}
                     },
                     "physics": {"type": "string", "enum": ["solid", "low", "veil"]},
                     "turn": {

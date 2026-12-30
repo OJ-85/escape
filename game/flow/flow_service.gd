@@ -138,6 +138,12 @@ func load_newest() -> void:
 			return
 
 
+## Saves the run before the player leaves it. False when that failed and leaving would lose
+## something. After a death there is nothing to save.
+func save_before_leaving() -> bool:
+	return autosave.suspended or not autosave.is_running() or autosave.save_now()
+
+
 ## Leaves the run, if there is one, after saving it.
 func open_menu() -> void:
 	if _busy or not GameFlow.can_change_to(GameFlow.State.MENU):

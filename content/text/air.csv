@@ -14,50 +14,50 @@ air.need.fuel_hint,The drums at Tanner Field have water in them. Pump it out and
 air.need.lights,Working lights on the field
 air.need.lights_hint,The generator at Tanner Field needs electronics. Nobody can fit a rotor in the dark.
 air.item.rotor_blade.name,Rotor blade
-air.item.rotor_blade.desc,"Three metres of it, cut down to the part that matters. It is lighter than it looks and hates doorways."
+air.item.rotor_blade.desc,"Ten feet of it, cut down to the part that matters. It's lighter than it looks and hates doorways."
 air.item.avionics.name,Flight instruments
 air.item.avionics.desc,"A horizon, an altimeter and a compass, taken out of something that flew by itself."
 air.item.fouled_fuel.name,Fouled aviation fuel
-air.item.fouled_fuel.desc,It has stood since spring. There is a finger of water at the bottom and something growing between the two.
+air.item.fouled_fuel.desc,"It has stood since spring. There's a finger of water at the bottom, and something growing between the two."
 air.item.aviation_fuel.name,Aviation fuel
 air.item.aviation_fuel.desc,"Clean, clear and strained twice."
 air.pilot.name,Lou Fenwick
-air.pilot.bark_1,Wind is from the west. It is always from the west.
+air.pilot.bark_1,"Wind, west. Surprise, none."
 air.helicopter.name,The helicopter
-air.pilot.first_1,"Somebody sits against the leg of the tower with a stopwatch, looking east. They do not turn round."
-air.pilot.first_2,Fourteen seconds between the lights. Last month it was twenty. They are getting nervous over there.
-air.pilot.first_3,"Lou Fenwick. I flew the medevac for Ostrander. I brought their last doctor out here, and then I ran out of places to bring anybody."
+air.pilot.first_1,"Somebody sits against the leg of the tower with a stopwatch, looking east. They do not turn around."
+air.pilot.first_2,"Fourteen seconds between the lights. Last month, twenty. Somebody over there's lost their nerve, or found a budget."
+air.pilot.first_3,"Lou Fenwick. I flew the medevac for Ostrander. Brought their last doctor out here, and then I ran out of places to bring people."
 air.pilot.first_c1,Does it still fly?
-air.pilot.first_c2,Why did you not leave?
-air.pilot.why_1,I tried. Something hit the rotor over the tree line and I put it down at Tanner Field. It was a good landing. Nobody saw it.
-air.pilot.why_2,"A few weeks later an Authority crew tried the same line, and they got further. What's left of them is on a roof in Brennock."
+air.pilot.first_c2,Why didn't you leave?
+air.pilot.why_1,"Tried. Something hit the rotor over the tree line, and I put it down at Tanner Field. Textbook landing. No witnesses, naturally."
+air.pilot.why_2,Few weeks later an Authority crew tried the same line and got further. What's left of them is on a roof in Brennock.
 air.pilot.why_c1,Does yours still fly?
-air.pilot.fly_1,"It needs a blade, instruments, and fuel without a pond in it. And a night's work with the lights on, which is the part that kills you."
-air.pilot.fly_2,"Then it needs me, and I am not much use to anybody."
+air.pilot.fly_1,"Blade, no. Instruments, no. Fuel, there's a pond in it. And a night's work with the lights on, that's the item that gets you killed."
+air.pilot.fly_2,"Last on the list, pilot. See remarks."
 air.pilot.need_1,"They hold out a hand. It shakes, and the veins on the back of it have gone white."
-air.pilot.need_2,"Bitten, nine days ago. Two doses of suppressant would keep that hand still for as long as it takes. I would not fly with me before that."
+air.pilot.need_2,"Bitten, nine days back. Two doses of suppressant would hold this still long enough. Till then I wouldn't get in with me."
 air.pilot.need_c1,Here. Two doses.
-air.pilot.need_c2,I will find some.
-air.pilot.again_1,Fourteen seconds. Did you bring something for this hand?
+air.pilot.need_c2,I'll find some.
+air.pilot.again_1,Fourteen seconds. Still. Anything for the hand?
 air.pilot.again_c1,Here. Two doses.
 air.pilot.again_c2,Tell me again what it needs.
 air.pilot.again_c3,Not yet.
 air.pilot.given_1,They wait with the needle in until the shaking stops. It takes a long time.
-air.pilot.given_2,"All right. I will be in the office at Tanner Field. One thing, and it is not a request."
-air.pilot.given_3,Whoever is standing on that field when we lift comes with us. I have flown over people once. I do not do it twice.
-air.pilot.hub_1,Still steady. Look.
+air.pilot.given_2,"Hand, steady. Okay. I'll be in the office at Tanner Field. One more item, and it's not a request."
+air.pilot.given_3,Whoever's standing on that field when we lift comes with us. I flew over people once. They waved.
+air.pilot.hub_1,"Hand, still steady. Look at that. I could do weddings."
 air.pilot.hub_c1,What happens on the night?
 air.pilot.hub_c2,And after we lift?
 air.pilot.hub_c3,See you on the field.
-air.pilot.night_1,"You give me the parts and I work until it turns over. I need the lights for that. When they go out, I stop."
-air.pilot.night_2,"The generator trips when it gets hot. You run over and kick it. While you are gone they chew on my helicopter, so do not be gone long."
-air.pilot.after_1,You take the stick when I say. This hand is good for the engine and not for both.
-air.pilot.after_2,"Stay out of the lights. Smoke hides us. If a drone gets on our tail, burn a flare, or take it past something taller than it is."
+air.pilot.night_1,"You hand me the parts, I work till it turns over. I need light for that. Lights go out, I stop, and I sing. Nobody wants that."
+air.pilot.night_2,"The generator trips when it gets hot. Run over, kick it, run back. They'll be chewing on my helicopter the whole time."
+air.pilot.after_1,"You take the stick when I say. This hand can do the engine. It can't do the engine and the stick, I asked it."
+air.pilot.after_2,"Stay out of the lights. Smoke's good. Drone on the tail, burn a flare, or go past something taller than it is."
 air.look.a_1,One rotor blade is gone at the root. The panel is a row of holes with wires in them. The tank is dry.
 air.look.a_2,Somebody has swept the leaves off it. Not long ago.
 air.look.look,Look over the helicopter at Tanner Field
 air.look.title,The bird at Tanner Field
-air.look.summary,"Solvay's helicopter stands at Tanner Field in Coldwater Valley. It does not fly, but it is not a wreck."
+air.look.summary,"Solvay's helicopter stands at Tanner Field in Coldwater Valley. It doesn't fly, but it isn't a wreck."
 air.pilot.find,Speak with the watcher at the fire tower
 air.pilot.help,Bring Lou Fenwick two doses of suppressant
 air.pilot.title,Somebody who can fly
@@ -75,7 +75,7 @@ air.fuel.summary,The drums at Tanner Field have stood since spring. The fuel in 
 air.lights.parts,Find electronics for the generator
 air.lights.mend,Mend the generator at Tanner Field
 air.lights.title,Lights on the field
-air.lights.summary,The floodlights at Tanner Field are whole. The generator that feeds them is not.
+air.lights.summary,The floodlights at Tanner Field are whole. The generator that feeds them isn't.
 air.finale.arrive,Go to the helicopter at Tanner Field
 air.finale.fit,Hand over the parts
 air.finale.dusk,Wait for dusk
@@ -91,7 +91,7 @@ ending.air.quiet,"Nobody speaks. Lou counts under their breath, fourteen, fourte
 ending.air.wren,"The radio comes on once. It's Wren. They read out a tail number that hasn't flown since August, and say that they see nothing on their screen, nothing at all."
 ending.air.empty,"There were seats left. You both saw them, and neither of you says so."
 ending.air.full,The cabin smells of fuel and wet wool. Somebody has fallen asleep on somebody else's shoulder. It is the heaviest that helicopter has ever been.
-ending.air.down,"You come down in a field of beet, forty miles out, on the last of the fuel. A farmer walks over with a dog and stops at the edge of the wind. Behind them it is getting light."
+ending.air.down,"You come down in a field of beets, sixty miles out, on the last of the fuel. A farmer walks over with a dog and stops at the edge of the wind. Behind them it is getting light."
 air.use.rotor,Unbolt a blade
 air.use.avionics,Take out the instruments
 air.use.look,Look it over
@@ -106,16 +106,16 @@ air.field.work,Lou at work
 air.field.spool,Engine warming up
 air.field.hull,Helicopter
 air.field.dark,The lights are out. Restart the generator.
-air.field.away,Lou will not work alone out here. Go back.
+air.field.away,Lou won't work alone out here. Go back.
 air.toast.lost,"They tore the helicopter open. Lou can mend it, but not tonight."
 air.toast.died,The night at Tanner Field is lost. The parts are still there.
-air.say.start,"Right. Lights stay on, and nothing gets to the tail. Talk to me if you hear me stop."
-air.say.dark,I am blind here! Get the generator!
-air.say.light,There. I can see my hands again.
-air.say.hurt,They are in the panels! Get them off me!
-air.say.half,Blade is on. Now the clever part.
+air.say.start,"Lights, on. Tail, clear, and you keep it clear. If I stop talking, that's bad, come and look."
+air.say.dark,I'm blind here! Get the generator!
+air.say.light,"There. Hands, two. Carry on."
+air.say.hurt,They're in the panels! Get them off me!
+air.say.half,"Blade, on. Now for the clever part."
 air.say.spool,Turning over! Every one of them in the valley heard that!
-air.say.ready,"She is up! Get in, get in!"
+air.say.ready,"She's up! Get in, get in!"
 air.flight.hull,Hull
 air.flight.seen,Seen
 air.flight.flares,Flares
@@ -123,12 +123,12 @@ air.flight.line,To the Line
 air.flight.beyond,Over the Line
 air.flight.steer,Steer. Forward is faster.
 air.flight.flare,Burn a flare
-air.flight.say_start,"Take the stick. Stay low, stay dark. I have the engine."
-air.flight.say_seen,"They have us! Break left, right, anything!"
-air.flight.say_lost,Lost them. Do not wave.
+air.flight.say_start,Take the stick. Low and dark. I've got the engine.
+air.flight.say_seen,"They've got us! Break left, right, anything!"
+air.flight.say_lost,Lost them. Don't wave.
 air.flight.say_drones,"Drones. Smoke, or a flare. Your choice."
-air.flight.say_line,That is the Line. They will throw everything up now. Watch the rings.
+air.flight.say_line,That's the Line. They'll throw everything up now. Watch the rings.
 air.flight.say_hit,She can take that. Not often.
 air.flight.down.title,Down
-air.flight.down.text,The trees come up. Lou shouts something about the pedals. It does not have to end here.
+air.flight.down.text,The trees come up. Lou shouts something about the pedals. It doesn't have to end here.
 air.flight.down.again,Try again from the field
