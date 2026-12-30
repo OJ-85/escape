@@ -1,0 +1,15 @@
+{
+  "id": "den.buffer.mine_galleries",
+  "name_key": "dens.buffer.mine_galleries",
+  "shell": "location.buffer.trench_line",
+  "map": "den_mine_galleries",
+  "enter_key": "dens.buffer.mine_galleries.enter",
+  "air_points_per_second": 0.12,
+  "ways": {
+    "sap": {
+      "kind": "barred",
+      "enter_key": "dens.buffer.mine_galleries.sap",
+      "leave_key": "dens.unbar"
+    }
+  }
+}

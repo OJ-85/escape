@@ -37,6 +37,8 @@ C prop asset=sprite.world.barrier physics=low
 D prop asset=sprite.world.oil_stain angle=110
 F prop asset=sprite.world.oil_stain angle=200
 G prop asset=sprite.buffer.stump physics=low
+0 den
+1 den_way way=airlock
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -62,11 +64,11 @@ aaaffff#####+#####fffffffffoffffffpaaa
 aaaffff#qrrrrrrrr#ffffffffsffffffffaaa
 aaaffff#rrrrrrrrt#ffffffffuffffffffaaa
 aaaffff=rrrrvrrrr#fffffffffffffffffaaa
-abaffff#rwxrrrrrr#ffffyffffffffffffaaa
+abaffff#rwxrr0rrr#ffffyffffffffffffaaa
 aaaffff#rrrrrrzrr#ffAffffffffffffffaaa
 aaaffff#rrrrrrrrB#fffffjCDffjCFffffaaa
 aaaffff##=########fffffffffffffffffaaa
-aaaffffffffffffffffffffffffffffffffaaa
+aaafffffffffffffffffff1ffffffffffffaaa
 aaafffffffffffffffffffffffffffffffaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaGaaa
 aaaaaaAaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

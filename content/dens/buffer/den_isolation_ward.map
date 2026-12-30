@@ -1,0 +1,120 @@
+// The ward under the holding pens. Whoever tested positive got a cell of their own and a door that
+// shuts. They still lie behind those doors. One of them dug through to the next corridor.
+@location location.buffer.den_isolation_ward
+@name dens.buffer.isolation_ward
+@size 48 31
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.concrete
+c prop asset=sprite.world.bed physics=low
+d container kind=crate loot=loot.buffer.medical
+e spawn enemy=enemy.husk state=dormant only=row
+f tile asset=tile.world.floor_lino
+g container kind=locker loot=loot.buffer.officer
+h spawn enemy=enemy.husk state=dormant
+i spawn enemy=enemy.sprinter state=dormant
+j link to=street kind=stairs
+k den_growth
+l den_heart spot=row
+m den_lamp circuit=front radius_m=6
+n tile asset=tile.world.floor_clinic
+o prop asset=sprite.traces.drag
+p prop asset=sprite.world.papers
+q prop asset=sprite.world.medical_cart physics=low
+r prop asset=sprite.world.den_threads_thin
+s prop asset=sprite.world.mattress physics=low
+t breaker circuit=front
+u prop asset=sprite.world.filing_cabinets physics=low
+v prop asset=sprite.world.desk physics=low
+w prop asset=sprite.traces.belongings
+x spawn enemy=enemy.lurker state=dormant only=bath,back
+y container kind=crate loot=loot.common.night_growth
+z tile asset=tile.world.dirt
+A prop asset=sprite.world.den_cocoon physics=low angle=20
+B prop asset=sprite.world.den_threads
+C den_plug size=1x2 only=row
+D breaker circuit=rear
+F prop asset=sprite.world.hospital_bed physics=low
+G spawn enemy=enemy.husk state=dormant only=row,back
+H den_heart spot=bath
+I prop asset=sprite.world.rubble
+J container kind=crate loot=loot.buffer.den
+K prop asset=sprite.world.body_bag
+L prop asset=sprite.traces.body_curled
+M den_lamp circuit=rear radius_m=6
+N prop asset=sprite.world.body_bag angle=80
+O den_way way=airlock
+P den_heart spot=back
+Q spawn enemy=enemy.husk state=dormant only=bath
+R spawn enemy=enemy.bloater state=dormant
+S spawn enemy=enemy.husk state=dormant only=row,bath
+T spawn enemy=enemy.husk state=dormant only=back
+U link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaabcbbbabcbbdabbbbbabcbbbabbbebabcbbbaaa
+afffffgffabbbhbabbibbabbbhbabbhbbabbbbbabbbhbaaa
+affffffffabbbbbabbbbbabbbbbabbbbbabbbbbabbbbbaaa
+affjfffffabbbbbakbbbbabbbbbabbbbbalbbbbabbbbbaaa
+affffffffabbbbbabbbbbabbbbbabbbbdabbbbbabbbbbaaa
+affffffffaaa+aaaaa+aaaaa+aaaaa+aaaaa+aaaaa+aaaaa
+affffmfff+nnnnmnnonnnnnnnnmnnnnpnnnnnnmnnnnnnnna
+affffffffannnnnnnnnnqnnnnnnnnnnnnnnnnnnnnnrnnnna
+affffffffaaa+aaaaa+aaaaa+aaaaa+aaaaa+aaaaa+aanna
+affffffffabbbbbabbbbbabbbbkabsbbbabbbbbabbbbanna
+atfffufvfabbbbbabbbbbabbwbbabbbbbabbbbbabbbbanna
+aaaaaaaaaabhbbbabbhbbabbbbbabbhbbabbbbbabxbbanna
+aaaaaaaaaabsbbyabsbbbabbzbbabbbbbabbbbkabbbAaBna
+aaaaaaaaaaaaaaaaaaaaaaaaCaaaaaaaaaaaaaaaaaaaanna
+aaaaaaaaaaaaaaaaaaaaaaaazaaaaaaaaaaaaaaaaaaaanDa
+abbbbbbbbabbbbbabbbbbabbzbbabbbbbabsbbbabbbbanna
+abbbbbFbbabhbbbabGbbbabbbbbabbibbabbhbbabhbbanna
+abHbbbbbbabbbbbabbbbbabbIbbabbbbbabbbbbabbbbanna
+abbbbbbbbabsbbbabbbbbabbbbbabbbbbabbbbbabbbJanna
+abbbbbFbbaaa+aaaaa+aaaaa+aaaaa+aaaaa+aaaaa+aanna
+abbbKbbbb+nnnnnnnnnnnnnnnnnnnnLnnnnqnnnnnnnnnnna
+abbbbbbbbannnnnnMnnnnnnnnnnnMnnnnnnnnnnnMnnnnnna
+abbbbMbbbaaa+aaaaa+aaaaa+aaaaa+aaaaa+aaaaa+aaaaa
+abbbNbbbbabbbbkabbbbbabbbbbabbbbbabbbbbabbbbbaaa
+abbbbbbbbabbbbbabbbbbabBbbbabbbbbabbbbbabbbbbaaa
+abbObbbbbabbbbbabbbbbaPbbbbabbbbbabbbbbabbbbbaaa
+adbbbbbQbabbhbbabbRbbabbbbbabbhbbabbhbbabbSbbaaa
+aaaaaaaaaabbbbbabsbbbabbbbTabbbbbabsbbJabbbbbaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,UE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

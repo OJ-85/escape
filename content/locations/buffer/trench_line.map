@@ -27,6 +27,8 @@ s prop asset=sprite.world.body_bag physics=low
 t prop asset=sprite.world.puddle angle=75
 u prop asset=sprite.world.oil_stain angle=200
 v prop asset=sprite.world.rubble angle=110
+0 den
+1 den_way way=sap
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -38,7 +40,7 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 adaaaaabeaaaaaaaaaafaaaaaaaaaaaabeaaaaaa
 ggggggggggggggggaaaaaaaaaggggggggggggggg
-ggggggggggggggggaaaaaaaaaggggggggggggggg
+ggggggggggggggggaaaaaaaaagggggggggggg1gg
 gggggggggghgggggaaaaaaaaaggggiggggjggggg
 ggggggggggggggggaaaaaaaaaggggggggggggggg
 aaaaaaaaaaaaggggaaaaaaaaaggggaaaaaaaaaaa
@@ -48,7 +50,7 @@ aaaaaaaaaaaaggggabeaaaaaaggggaaaaaaaaaaa
 aaaaaaaaaaaagggggggggggggggggaaaaaaaaaaa
 aaaamaaaaaaaggggggngggggggggiaaaoaaaaaaa
 aaaaaaaapaaagggggqgrsgghgggggaaaaaaaaaaa
-aaaaaaaaaaaagggggggggggggggggaaaaaaaaaaa
+aaaaaaaaaaaaggggggggg0gggggggaaaaaaaaaaa
 EaaaaataaaamaaaaaaaaaaaaaaaaaaaaaaaaaaaE
 aaaadaaaaaaaaaaaaaabeaabeaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

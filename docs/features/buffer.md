@@ -33,6 +33,10 @@ A job or a side story whose place is missing is not offered. It asks with the co
 
 The files are `content/locations/buffer/<place>.map`, the rules `content/regions/buffer.json`, the loot `content/loot/buffer/`. Mines, fuse boxes and posts are described in [military.md](military.md), the boss in [gavel.md](gavel.md).
 
+## Dens
+
+Three places that every run has lead down into one: `quarantine_pens`, `trench_line` and `river_boom`. What each is like stands in [dens.md](dens.md). The region's boss, Gavel, stands in the open and has none.
+
 ## What other work can build on
 
 - **Motor pool:** `buffer.motor_pool.uniform`, a locker in the workshop, for the Paper route.
@@ -70,5 +74,4 @@ The sandbox `buffer/region` opens the region without the menus.
 
 ## Known gaps
 
-- There is no den here. The backlog asks for none.
 - All numbers are first guesses that nobody has played.
