@@ -1,0 +1,30 @@
+// Three tractors. Parked in a line and wiped down. The keys hang from a nail.
+@location location.coldwater.tractor_row
+@name coldwater.place.tractor_row
+@size 16 13
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.coldwater.tractor physics=low
+j prop asset=sprite.world.tyre
+M prop asset=sprite.coldwater.hay_bale physics=low angle=30
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.coldwater.tractor
+2 container kind=crate loot=loot.common.garage
+
+@level street
+gggggggggEgggggg
+gIIIIIgggggggggg
+gIITIIggg1gggMgg
+gIIIIIgggggggggg
+ggggggggggggggMg
+gIIIIIgggg2ggggg
+gIITIIgggggggggg
+gIIIIIgggggggggg
+ggggggggggggMggg
+gIIIIIggjggggggg
+gIITIIgggggggggg
+gIIIIIggggzggggg
+ggggggggEggggggg

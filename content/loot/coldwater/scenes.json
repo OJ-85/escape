@@ -1,0 +1,146 @@
+[
+  {
+    "id": "loot.coldwater.maze",
+    "rolls": [
+      {"item": "item.scarecrow_coat"},
+      {"item": "item.bottle", "chance": 0.6, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.coldwater.cider",
+    "rolls": [
+      {"item": "item.applejack", "min": 1, "max": 2},
+      {"item": "item.bottle", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.chemicals", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.coldwater.core",
+    "rolls": [
+      {"item": "item.carbide_lamp"},
+      {"item": "item.painkillers", "chance": 0.6},
+      {"item": "item.electronics", "chance": 0.4}
+    ]
+  },
+  {
+    "id": "loot.coldwater.listening",
+    "rolls": [
+      {"item": "item.tuning_fork"},
+      {"item": "item.cloth", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.bloom", "chance": 0.4, "tier": "night"}
+    ]
+  },
+  {
+    "id": "loot.coldwater.venison",
+    "rolls": [
+      {"item": "item.salted_venison", "min": 1, "max": 2},
+      {"item": "item.bolts", "chance": 0.5, "min": 2, "max": 4},
+      {"item": "item.hunting_knife", "chance": 0.3, "condition": [0.4, 0.8]}
+    ]
+  },
+  {
+    "id": "loot.coldwater.trapper",
+    "rolls": [
+      {"item": "item.trapper_furs"},
+      {"item": "item.hunting_knife", "chance": 0.5, "condition": [0.5, 0.9]},
+      {"item": "item.blades", "chance": 0.6, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.coldwater.tractor",
+    "rolls": [
+      {"item": "item.seed_cap"},
+      {"item": "item.fuel", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.scrap", "chance": 0.7, "min": 1, "max": 3}
+    ]
+  },
+  {
+    "id": "loot.coldwater.angler",
+    "rolls": [
+      {"item": "item.angler_vest"},
+      {"item": "item.grapple_line", "chance": 0.35},
+      {"item": "item.canned_food", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.coldwater.miner_hat",
+    "rolls": [
+      {"item": "item.miners_hard_hat"},
+      {"item": "item.claw_hammer", "chance": 0.5, "condition": [0.4, 0.8]},
+      {"item": "item.battery", "chance": 0.5}
+    ]
+  },
+  {
+    "id": "loot.coldwater.pilgrim",
+    "rolls": [
+      {"item": "item.pilgrim_shawl"},
+      {"item": "item.water_bottle", "chance": 0.8, "min": 1, "max": 2},
+      {"item": "item.bandage", "chance": 0.6}
+    ]
+  },
+  {
+    "id": "loot.coldwater.goats",
+    "rolls": [
+      {"item": "item.goat_cheese", "min": 1, "max": 2},
+      {"item": "item.cloth", "chance": 0.5, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.coldwater.cellar",
+    "rolls": [
+      {"item": "item.pickled_eggs", "min": 1, "max": 2},
+      {"item": "item.canned_food", "chance": 0.8, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.coldwater.logger_gear",
+    "rolls": [
+      {"item": "item.logger_chaps"},
+      {"item": "item.fire_axe", "chance": 0.35, "tier": "rare", "condition": [0.4, 0.7]},
+      {"item": "item.fuel", "chance": 0.5}
+    ]
+  },
+  {
+    "id": "loot.coldwater.birds",
+    "rolls": [{"item": "item.birding_glass"}, {"item": "item.battery", "chance": 0.5}]
+  },
+  {
+    "id": "loot.coldwater.honey",
+    "rolls": [
+      {"item": "item.dark_honey", "min": 1, "max": 2},
+      {"item": "item.bloom", "chance": 0.5, "tier": "night"}
+    ]
+  },
+  {
+    "id": "loot.coldwater.powder",
+    "rolls": [
+      {"item": "item.pipe_bomb", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.blueprint_explosives", "chance": 0.25, "tier": "rare"},
+      {"item": "item.chemicals", "chance": 0.8, "min": 1, "max": 3}
+    ]
+  },
+  {
+    "id": "loot.coldwater.hollow",
+    "rolls": [
+      {"item": "item.torch", "chance": 0.5},
+      {"item": "item.first_aid_kit", "chance": 0.6},
+      {"item": "item.energy_drink", "chance": 0.7, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.coldwater.duster",
+    "rolls": [
+      {"item": "item.duster_goggles"},
+      {"item": "item.respirator_filter", "chance": 0.7, "min": 1, "max": 2},
+      {"item": "item.fuel", "chance": 0.7, "min": 1, "max": 2}
+    ]
+  },
+  {
+    "id": "loot.coldwater.soles",
+    "rolls": [
+      {"item": "item.felt_soles"},
+      {"item": "item.cloth", "chance": 0.8, "min": 1, "max": 3},
+      {"item": "item.painkillers", "chance": 0.4}
+    ]
+  }
+]

@@ -1,0 +1,30 @@
+// The white line. Drums set out in a row, and a white line drawn past them. It held on one side.
+@location location.coldwater.powder_line
+@name coldwater.place.powder_line
+@size 14 12
+@tags scene dusted
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+q prop asset=sprite.world.body_bag angle=80
+C tile asset=tile.world.concrete
+B prop asset=sprite.world.barrel_blue physics=low
+1 container kind=crate loot=loot.common.pharmacy
+2 container kind=crate loot=loot.common.police
+S prop asset=sprite.world.sandbags physics=low
+
+@level street
+gggggggEgggggg
+gggqggggggqggg
+gggggqgggggggg
+gCCCCCCCCCCCCg
+gCCCCCCCCCCCCg
+ggBggBggBggBgg
+gggggggggggggg
+gISIgg1gggISIg
+gggggggggggggg
+gg2ggggggrgggg
+gggggggggggggg
+ggggggEggggggg

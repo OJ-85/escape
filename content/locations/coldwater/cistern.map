@@ -1,0 +1,35 @@
+// The stock tank. A dry pump, and hoofprints all the way around that never leave.
+@location location.coldwater.cistern
+@name coldwater.place.cistern
+@size 18 17
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+m tile asset=tile.world.mud
+k prop asset=sprite.world.leaves_small angle=20
+z spawn enemy=enemy.husk state=dormant
+W prop asset=sprite.world.water_tank physics=low
+U prop asset=sprite.millrace.pump physics=low
+1 container kind=crate loot=loot.common.garage
+2 container kind=crate loot=loot.common.night_cache
+
+@level street
+gggggggEgggggggggg
+gggggggggggggggkgg
+ggmmmmmmmmmmmmgggg
+ggmIIIIIIIIIImgggg
+ggmIIIIIIIIIImgggg
+ggmIIIIIIIIIImgggg
+ggmIIIIIIIIIImggzg
+ggmIIIIIIIIIImgggg
+ggmIIIIIWIIIImgUgg
+ggmIIIIIIIIIImgggg
+ggmIIIIIIIIIImg1gg
+ggmIIIIIIIIIImgggg
+ggmIIIIIIIIIImgggg
+ggmmmmmmmmmmmmgggg
+gkgggggggggggggggg
+gggg2ggggggggggggg
+ggggggggggEggggggg

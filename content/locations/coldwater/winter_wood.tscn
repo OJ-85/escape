@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from winter_wood.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("0000000000000...", "0000000000000...", "0010000001000...", "0000000000000...", "0000000000000...", "0000000000000...", "0010000001000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(1, 1, 4, 3, 8, 1, 4, 3, 1, 5, 4, 3, 8, 5, 4, 3)
+walk_points = PackedVector2Array(0, 0, 0, 20, 0, 140, 0, 148, 0, 268, 0, 300, 0, 332, 0, 352, 20, 20, 20, 140, 20, 148, 20, 268, 84, 268, 84, 300, 140, 268, 140, 276, 140, 300, 172, 20, 172, 140, 172, 148, 172, 268, 244, 20, 244, 140, 244, 148, 244, 268, 276, 276, 276, 300, 276, 332, 332, 276, 332, 332, 396, 20, 396, 140, 396, 148, 396, 268, 416, 0, 416, 20, 416, 140, 416, 148, 416, 268, 416, 276, 416, 332, 416, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 34, 35, 30, 21, 17, 8, 1), PackedInt32Array(1, 8, 9, 2), PackedInt32Array(17, 21, 22, 18), PackedInt32Array(30, 35, 36, 31), PackedInt32Array(2, 9, 18, 22, 31, 36, 37, 32, 23, 19, 10, 3), PackedInt32Array(3, 10, 11, 4), PackedInt32Array(19, 23, 24, 20), PackedInt32Array(32, 37, 38, 33), PackedInt32Array(4, 11, 12, 13, 5), PackedInt32Array(14, 20, 24, 33, 38, 39, 28, 25, 15), PackedInt32Array(15, 25, 26, 16), PackedInt32Array(28, 39, 40, 29), PackedInt32Array(5, 13, 16, 26, 27, 6), PackedInt32Array(6, 27, 29, 40, 41, 7)])
+prop_cells = Array[Vector2i]([Vector2i(2, 2), Vector2i(9, 2), Vector2i(11, 4), Vector2i(2, 6), Vector2i(9, 6), Vector2i(7, 8), Vector2i(11, 8), Vector2i(1, 9)])
+prop_assets = PackedStringArray("sprite.coldwater.log_pile", "sprite.coldwater.log_pile", "sprite.world.rock_flat", "sprite.coldwater.log_pile", "sprite.coldwater.log_pile", "sprite.world.rock_flat", "sprite.world.leaves_small", "sprite.world.leaves_small")
+prop_angles = PackedFloat32Array(0, 0, 0, 0, 0, 0, 20, 20)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"container", "cell": Vector2i(3, 8), "props": {"kind": "crate", "loot": "loot.coldwater.logger"}}, {"type": &"container", "cell": Vector2i(9, 9), "props": {"kind": "crate", "loot": "loot.common.hardware"}}, {"type": &"exit", "cell": Vector2i(6, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(3, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 9), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 9), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="WinterWood" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.coldwater.winter_wood"
+name_key = &"coldwater.place.winter_wood"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(13, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

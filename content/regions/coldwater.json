@@ -1,123 +1,49 @@
 {
   "id": "region.coldwater",
   "name_key": "coldwater.region",
-  "origin_m": [
-    1800,
-    0
-  ],
-  "blocks": [
-    6,
-    6
-  ],
+  "origin_m": [1800, 0],
+  "blocks": [8, 8],
   "block_cells": 42,
   "road_cells": 7,
   "start": "location.coldwater.ranger_station",
   "landmarks": [
-    {
-      "location": "location.coldwater.tanner_field",
-      "zone": "edge",
-      "apart": [
-        {
-          "from": "location.coldwater.ranger_station",
-          "blocks": 2
-        }
-      ]
-    },
+    {"location": "location.coldwater.tanner_field"},
     {
       "location": "location.coldwater.ranger_station",
-      "zone": "west",
-      "apart": [
-        {
-          "from": "location.coldwater.mine",
-          "blocks": 3
-        }
-      ]
+      "apart": [{"from": "location.coldwater.logging_gate", "blocks": 4}]
     },
     {
       "location": "location.coldwater.orchard_farm",
-      "zone": "east",
-      "apart": [
-        {
-          "from": "location.coldwater.ranger_station",
-          "blocks": 3
-        }
-      ]
+      "apart": [{"from": "location.coldwater.ranger_station", "blocks": 3}]
     },
     {
       "location": "location.coldwater.choir_hall",
-      "apart": [
-        {
-          "from": "location.coldwater.ranger_station",
-          "blocks": 2
-        }
-      ]
+      "apart": [{"from": "location.coldwater.ranger_station", "blocks": 2}]
     },
     {
       "location": "location.coldwater.mine",
-      "near": [
-        {
-          "from": "location.coldwater.assay_office",
-          "blocks": 2
-        }
-      ]
+      "near": [{"from": "location.coldwater.assay_office", "blocks": 3}],
+      "apart": [{"from": "location.coldwater.ranger_station", "blocks": 3}]
     },
     {
       "location": "location.coldwater.sawmill",
       "apart": [
-        {
-          "from": "location.coldwater.ranger_station",
-          "blocks": 2
-        },
-        {
-          "from": "location.coldwater.choir_hall",
-          "blocks": 2
-        }
+        {"from": "location.coldwater.ranger_station", "blocks": 2},
+        {"from": "location.coldwater.choir_hall", "blocks": 2}
       ]
     },
     {
       "location": "location.coldwater.creamery",
       "apart": [
-        {
-          "from": "location.coldwater.ranger_station",
-          "blocks": 2
-        },
-        {
-          "from": "location.coldwater.mine",
-          "blocks": 2
-        },
-        {
-          "from": "location.coldwater.choir_hall",
-          "blocks": 2
-        }
+        {"from": "location.coldwater.ranger_station", "blocks": 2},
+        {"from": "location.coldwater.choir_hall", "blocks": 2}
       ]
     },
-    {
-      "location": "location.coldwater.fire_tower"
-    },
-    {
-      "location": "location.coldwater.assay_office",
-      "apart": [
-        {
-          "from": "location.coldwater.choir_hall",
-          "blocks": 2
-        }
-      ]
-    },
-    {
-      "location": "location.coldwater.old_chapel"
-    },
-    {
-      "location": "location.coldwater.beekeeper"
-    },
-    {
-      "location": "location.coldwater.company_row",
-      "near": [
-        {
-          "from": "location.coldwater.assay_office",
-          "blocks": 2
-        }
-      ]
-    }
+    {"location": "location.coldwater.fire_tower"},
+    {"location": "location.coldwater.assay_office"},
+    {"location": "location.coldwater.old_chapel"},
+    {"location": "location.coldwater.beekeeper"},
+    {"location": "location.coldwater.company_row", "near": [{"from": "location.coldwater.assay_office", "blocks": 3}]}
   ],
   "sites": {
     "pool": [
@@ -133,8 +59,8 @@
       "location.coldwater.campground",
       "location.coldwater.quarry"
     ],
-    "min": 8,
-    "max": 10
+    "min": 5,
+    "max": 5
   },
   "crossings": [
     {
@@ -169,249 +95,258 @@
       "radius_m": 7
     },
     "clutter": [
-      {
-        "asset": "sprite.world.pickup",
-        "per_hectare": 5,
-        "physics": "low",
-        "turn": "along",
-        "size": [
-          5,
-          3
-        ]
-      },
-      {
-        "asset": "sprite.world.car_burnt",
-        "per_hectare": 4,
-        "physics": "low",
-        "turn": "square",
-        "size": [
-          5,
-          3
-        ]
-      },
-      {
-        "asset": "sprite.world.log",
-        "per_hectare": 12,
-        "physics": "low",
-        "turn": "square",
-        "size": [
-          3,
-          1
-        ]
-      },
-      {
-        "asset": "sprite.world.rock",
-        "per_hectare": 10,
-        "physics": "low",
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.rock_flat",
-        "per_hectare": 18,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.puddle",
-        "per_hectare": 26,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.leaves",
-        "per_hectare": 34,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.leaves_small",
-        "per_hectare": 30,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.skid",
-        "per_hectare": 6,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.world.tyre",
-        "per_hectare": 5,
-        "turn": "any"
-      },
-      {
-        "asset": "sprite.coldwater.effigy",
-        "per_hectare": 2,
-        "physics": "low",
-        "turn": "any"
-      }
+      {"asset": "sprite.world.pickup", "per_hectare": 5, "physics": "low", "turn": "along", "size": [5, 3]},
+      {"asset": "sprite.world.car_burnt", "per_hectare": 4, "physics": "low", "turn": "square", "size": [5, 3]},
+      {"asset": "sprite.world.log", "per_hectare": 12, "physics": "low", "turn": "square", "size": [3, 1]},
+      {"asset": "sprite.world.rock", "per_hectare": 10, "physics": "low", "turn": "any"},
+      {"asset": "sprite.world.rock_flat", "per_hectare": 18, "turn": "any"},
+      {"asset": "sprite.world.puddle", "per_hectare": 26, "turn": "any"},
+      {"asset": "sprite.world.leaves", "per_hectare": 34, "turn": "any"},
+      {"asset": "sprite.world.leaves_small", "per_hectare": 30, "turn": "any"},
+      {"asset": "sprite.world.skid", "per_hectare": 6, "turn": "any"},
+      {"asset": "sprite.world.tyre", "per_hectare": 5, "turn": "any"},
+      {"asset": "sprite.coldwater.effigy", "per_hectare": 2, "physics": "low", "turn": "any"}
     ]
   },
   "yards": [
     {
-      "weight": 6,
+      "weight": 5,
       "tile": "tile.world.forest",
       "clutter": [
-        {
-          "asset": "sprite.world.tree_pine",
-          "per_hectare": 225.0,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.tree_dead",
-          "per_hectare": 67.5,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.bush",
-          "per_hectare": 150,
-          "physics": "veil",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.log",
-          "per_hectare": 22,
-          "physics": "low",
-          "turn": "square",
-          "size": [
-            3,
-            1
-          ]
-        },
-        {
-          "asset": "sprite.world.rock",
-          "per_hectare": 18,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.leaves",
-          "per_hectare": 70,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.leaves_small",
-          "per_hectare": 60,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.rock_flat",
-          "per_hectare": 22,
-          "turn": "any"
-        }
-      ]
+        {"asset": "sprite.world.tree_pine", "per_hectare": 190, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_dead", "per_hectare": 45, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.bush", "per_hectare": 150, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.world.log", "per_hectare": 22, "physics": "low", "turn": "square", "size": [3, 1]},
+        {"asset": "sprite.world.rock", "per_hectare": 18, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.leaves", "per_hectare": 70, "turn": "any"},
+        {"asset": "sprite.world.leaves_small", "per_hectare": 60, "turn": "any"},
+        {"asset": "sprite.world.rock_flat", "per_hectare": 22, "turn": "any"}
+      ],
+      "name": "woods"
     },
     {
       "weight": 2,
       "tile": "tile.world.grass",
       "clutter": [
-        {
-          "asset": "sprite.world.tree_leafy",
-          "per_hectare": 50,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.tree_pine",
-          "per_hectare": 35,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.bush",
-          "per_hectare": 90,
-          "physics": "veil",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.coldwater.hay_bale",
-          "per_hectare": 8,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.leaves",
-          "per_hectare": 50,
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.rock_flat",
-          "per_hectare": 18,
-          "turn": "any"
-        }
+        {"asset": "sprite.world.tree_leafy", "per_hectare": 50, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.tree_pine", "per_hectare": 35, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.bush", "per_hectare": 90, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.coldwater.hay_bale", "per_hectare": 8, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.leaves", "per_hectare": 50, "turn": "any"},
+        {"asset": "sprite.world.rock_flat", "per_hectare": 18, "turn": "any"}
       ],
-      "fence": {
-        "asset": "sprite.world.fence_wood",
-        "length_cells": 4,
-        "share": 0.6
-      }
+      "fence": {"asset": "sprite.world.fence_wood", "length_cells": 4, "share": 0.6},
+      "name": "meadow"
     },
     {
       "weight": 2,
       "tile": "tile.coldwater.stubble",
       "clutter": [
-        {
-          "asset": "sprite.coldwater.hay_bale",
-          "per_hectare": 26,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.coldwater.tractor",
-          "per_hectare": 3,
-          "physics": "low",
-          "turn": "square",
-          "size": [
-            5,
-            3
-          ]
-        },
-        {
-          "asset": "sprite.world.bush",
-          "per_hectare": 22,
-          "physics": "veil",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.tree_dead",
-          "per_hectare": 10,
-          "physics": "low",
-          "turn": "any"
-        },
-        {
-          "asset": "sprite.world.rock_flat",
-          "per_hectare": 14,
-          "turn": "any"
-        }
+        {"asset": "sprite.coldwater.hay_bale", "per_hectare": 26, "physics": "low", "turn": "any"},
+        {"asset": "sprite.coldwater.tractor", "per_hectare": 3, "physics": "low", "turn": "square", "size": [5, 3]},
+        {"asset": "sprite.world.bush", "per_hectare": 22, "physics": "veil", "turn": "any"},
+        {"asset": "sprite.world.tree_dead", "per_hectare": 10, "physics": "low", "turn": "any"},
+        {"asset": "sprite.world.rock_flat", "per_hectare": 14, "turn": "any"}
       ],
-      "fence": {
-        "asset": "sprite.world.fence_wood",
-        "length_cells": 4,
-        "share": 0.7
-      }
+      "fence": {"asset": "sprite.world.fence_wood", "length_cells": 4, "share": 0.7},
+      "name": "field"
     }
   ],
   "population": {
     "types": [
-      {
-        "enemy": "enemy.husk",
-        "count": 62
-      },
-      {
-        "enemy": "enemy.sprinter",
-        "count": 16
-      },
-      {
-        "enemy": "enemy.shrieker",
-        "count": 2
-      },
-      {
-        "enemy": "enemy.spitter",
-        "count": 4
-      },
-      {
-        "enemy": "enemy.caller",
-        "count": 5
-      }
+      {"enemy": "enemy.husk", "count": 62},
+      {"enemy": "enemy.sprinter", "count": 16},
+      {"enemy": "enemy.shrieker", "count": 2},
+      {"enemy": "enemy.spitter", "count": 4},
+      {"enemy": "enemy.caller", "count": 5}
     ],
-    "den_pull": 4
+    "den_pull": 4,
+    "packs": {
+      "count": 9,
+      "more_at_night": 1,
+      "night_speed": 1.15,
+      "on_the_way": 1,
+      "apart_m": 34,
+      "members": {"enemy.husk": [1, 2], "enemy.sprinter": [1, 1]},
+      "at_night": {"enemy.sprinter": 2, "enemy.husk": 1},
+      "hear_runner_m": {"day": 10, "night": 34}
+    }
+  },
+  "layout": 2,
+  "drawn": {
+    "plans": ["switchback", "pond", "two_creeks"],
+    "roads": {
+      "road": {
+        "width": 8,
+        "verge": 1,
+        "tile": "tile.world.dirt",
+        "verge_tile": "tile.world.gravel",
+        "lamps": {
+          "asset": "sprite.world.lamp_post",
+          "every_cells": 40,
+          "lit_share": 0.08,
+          "colour": "#ffb366",
+          "radius_m": 7
+        },
+        "clutter": [
+          {"asset": "sprite.world.pickup", "per_hectare": 5, "physics": "low", "turn": "along", "size": [5, 3]},
+          {"asset": "sprite.world.car_burnt", "per_hectare": 4, "physics": "low", "turn": "square", "size": [5, 3]},
+          {"asset": "sprite.world.log", "per_hectare": 12, "physics": "low", "turn": "square", "size": [3, 1]},
+          {"asset": "sprite.world.rock", "per_hectare": 10, "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.rock_flat", "per_hectare": 18, "turn": "any"},
+          {"asset": "sprite.world.puddle", "per_hectare": 26, "turn": "any"},
+          {"asset": "sprite.world.leaves", "per_hectare": 34, "turn": "any"},
+          {"asset": "sprite.world.leaves_small", "per_hectare": 30, "turn": "any"},
+          {"asset": "sprite.world.skid", "per_hectare": 6, "turn": "any"},
+          {"asset": "sprite.world.tyre", "per_hectare": 5, "turn": "any"},
+          {"asset": "sprite.coldwater.effigy", "per_hectare": 2, "physics": "low", "turn": "any"}
+        ]
+      },
+      "lane": {
+        "width": 4.6,
+        "tile": "tile.world.dirt",
+        "clutter": [
+          {"asset": "sprite.world.pickup", "per_hectare": 5, "physics": "low", "turn": "along", "size": [5, 3]},
+          {"asset": "sprite.world.rock_flat", "per_hectare": 18, "turn": "any"},
+          {"asset": "sprite.world.puddle", "per_hectare": 26, "turn": "any"},
+          {"asset": "sprite.world.leaves", "per_hectare": 34, "turn": "any"},
+          {"asset": "sprite.world.leaves_small", "per_hectare": 30, "turn": "any"},
+          {"asset": "sprite.world.tyre", "per_hectare": 5, "turn": "any"}
+        ]
+      },
+      "trail": {
+        "width": 2.4,
+        "tile": "tile.world.dirt",
+        "houses": false,
+        "clutter": [
+          {"asset": "sprite.world.leaves", "per_hectare": 120, "turn": "any"},
+          {"asset": "sprite.world.leaves_small", "per_hectare": 120, "turn": "any"}
+        ]
+      },
+      "rail": {
+        "width": 4,
+        "tile": "tile.world.ballast",
+        "houses": false,
+        "line": {"asset": "sprite.world.rail_track", "every_cells": 4, "crosses": true},
+        "clutter": [
+          {"asset": "sprite.world.rock_flat", "per_hectare": 40, "turn": "any"},
+          {"asset": "sprite.world.leaves", "per_hectare": 60, "turn": "any"}
+        ]
+      }
+    },
+    "water": {"tile": "tile.millrace.water", "bank": "tile.world.mud"},
+    "edge": "woods",
+    "edge_growth": [
+      {"asset": "sprite.world.tree_pine", "per_hectare": 380},
+      {"asset": "sprite.world.tree_dead", "per_hectare": 70},
+      {"asset": "sprite.world.bush", "per_hectare": 240}
+    ],
+    "road_ends": ["sprite.world.log", "sprite.world.barrier"],
+    "plots": {"tags": ["farm"], "asset": "sprite.world.fence_wood", "share": 0.75},
+    "scenes": {
+      "pool": [
+        "location.coldwater.corn_maze",
+        "location.coldwater.cider_press",
+        "location.coldwater.core_camp",
+        "location.coldwater.listening_post",
+        "location.coldwater.salt_lick",
+        "location.coldwater.trapline",
+        "location.coldwater.tractor_row",
+        "location.coldwater.trout_weir",
+        "location.coldwater.ore_spill",
+        "location.coldwater.pilgrim_bus",
+        "location.coldwater.goat_pen",
+        "location.coldwater.root_cellar",
+        "location.coldwater.saw_pit",
+        "location.coldwater.bird_tables",
+        "location.coldwater.wild_hives",
+        "location.coldwater.lightning_tree",
+        "location.coldwater.hay_ride",
+        "location.coldwater.powder_shed",
+        "location.coldwater.lookout_bench",
+        "location.coldwater.good_dog",
+        "location.coldwater.loggers_shack",
+        "location.coldwater.tire_swing",
+        "location.coldwater.boat_up_hill",
+        "location.coldwater.two_tents",
+        "location.coldwater.radio_truck",
+        "location.coldwater.winter_wood",
+        "location.coldwater.cistern",
+        "location.coldwater.quiet_supper",
+        "location.coldwater.snagged_fence",
+        "location.coldwater.fallen_barn",
+        "location.coldwater.truck_scales",
+        "location.coldwater.open_school",
+        "location.coldwater.outhouse",
+        "location.coldwater.grain_spill",
+        "location.coldwater.hunters_truck",
+        "location.coldwater.mine_vent",
+        "location.coldwater.singing_fence"
+      ],
+      "min": 13,
+      "max": 15
+    },
+    "conditions": [
+      {
+        "id": "blowdown",
+        "radius_m": 85,
+        "tiles": {"tile.world.grass": "tile.world.forest"},
+        "tiles_share": 0.5,
+        "assets": {"sprite.world.tree_pine": "sprite.world.log", "sprite.world.tree_leafy": "sprite.world.log"},
+        "clutter": [
+          {"asset": "sprite.world.log", "per_hectare": 150, "size": [3, 1], "physics": "low", "turn": "any"},
+          {"asset": "sprite.buffer.stump", "per_hectare": 60, "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.leaves", "per_hectare": 160, "turn": "any"}
+        ],
+        "road_clutter": [
+          {"asset": "sprite.world.log", "per_hectare": 110, "size": [3, 1], "physics": "low", "turn": "any"},
+          {"asset": "sprite.world.leaves", "per_hectare": 160, "turn": "any"}
+        ],
+        "scenes": ["location.coldwater.pinned_truck", "location.coldwater.root_hollow"],
+        "pull": 0.8
+      },
+      {
+        "id": "dusting",
+        "radius_m": 85,
+        "tiles": {
+          "tile.world.grass": "tile.buffer.gravel",
+          "tile.world.forest": "tile.buffer.gravel",
+          "tile.coldwater.stubble": "tile.buffer.gravel",
+          "tile.world.dirt": "tile.buffer.gravel"
+        },
+        "tiles_share": 0.85,
+        "assets": {
+          "sprite.world.tree_leafy": "sprite.world.tree_dead",
+          "sprite.world.tree_pine": "sprite.world.tree_dead"
+        },
+        "clutter": [
+          {"asset": "sprite.traces.body_prone", "per_hectare": 14, "turn": "any"},
+          {"asset": "sprite.traces.body_curled", "per_hectare": 10, "turn": "any"},
+          {"asset": "sprite.traces.drag", "per_hectare": 10, "turn": "any"}
+        ],
+        "road_clutter": [
+          {"asset": "sprite.traces.body_prone", "per_hectare": 16, "turn": "any"},
+          {"asset": "sprite.world.papers", "per_hectare": 40, "turn": "any"}
+        ],
+        "scenes": ["location.coldwater.duster", "location.coldwater.powder_line"],
+        "pull": 0.4
+      },
+      {
+        "id": "procession",
+        "radius_m": 85,
+        "clutter": [
+          {"asset": "sprite.coldwater.effigy", "per_hectare": 26, "physics": "low", "turn": "any"},
+          {"asset": "sprite.traces.belongings", "per_hectare": 16, "turn": "any"},
+          {"asset": "sprite.world.suitcase", "per_hectare": 10, "turn": "any"}
+        ],
+        "road_clutter": [
+          {"asset": "sprite.coldwater.effigy", "per_hectare": 34, "physics": "low", "turn": "any"},
+          {"asset": "sprite.traces.belongings", "per_hectare": 34, "turn": "any"},
+          {"asset": "sprite.world.suitcase", "per_hectare": 26, "turn": "any"}
+        ],
+        "scenes": ["location.coldwater.laid_down_shoes", "location.coldwater.singing_ring"],
+        "pull": 2.0
+      }
+    ]
   }
 }

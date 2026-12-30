@@ -15,7 +15,7 @@ How Millrace was redrawn, for whoever does the next one. The fields are describe
 
 - **Brennock:** dense blocks with alleys, and its roofways, which need places with ports close together.
 - **The Stacks:** one long quay with rail lines. The river is on the same side as in Millrace, so that it reads as one river.
-- **Coldwater:** one winding road, trails and trees.
+- **Coldwater:** one winding road, trails and trees. Done, and the second example besides Millrace: it has twelve landmarks, so it needs a larger pool of scenes to stay under 65 %, and 8 by 8 blocks to find room for them.
 - **The Buffer:** open ground cut by trenches and wire.
 
 ## In this order

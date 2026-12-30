@@ -1,0 +1,27 @@
+// In memory of the view. A plaque, a bench, and pines that have grown across all of it.
+@location location.coldwater.lookout_bench
+@name coldwater.place.lookout_bench
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+n prop asset=sprite.world.rock_flat
+B prop asset=sprite.world.bench physics=low
+1 container kind=crate loot=loot.common.bedroom
+2 container kind=crate loot=loot.common.hunting
+
+@level street
+ttgtgEgtggt
+tggtgggtgtg
+gggggggggtt
+gtggggggggg
+ggggIBIgggt
+gkggggggggg
+ggg1ggnggtg
+gtggggggggg
+ggggggg2gkg
+tgggEggggtt

@@ -1,0 +1,27 @@
+// Wood for three winters. Stacked by somebody who did not expect to share it.
+@location location.coldwater.winter_wood
+@name coldwater.place.winter_wood
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+k prop asset=sprite.world.leaves_small angle=20
+n prop asset=sprite.world.rock_flat
+L prop asset=sprite.coldwater.log_pile physics=low
+1 container kind=crate loot=loot.coldwater.logger
+2 container kind=crate loot=loot.common.hardware
+
+@level street
+gggggggEggggg
+gIIIIgggIIIIg
+gILIIgggILIIg
+gIIIIgggIIIIg
+gggggggggggng
+gIIIIgggIIIIg
+gILIIgggILIIg
+gIIIIgggIIIIg
+ggg1gggngggkg
+gkggggggg2ggg
+ggggggEgggggg

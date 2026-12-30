@@ -1,0 +1,28 @@
+// The bird tables. Nine feeders on nine posts, and a notebook that stops at the crows.
+@location location.coldwater.bird_tables
+@name coldwater.place.bird_tables
+@size 11 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+r prop asset=sprite.world.papers angle=30
+1 container kind=crate loot=loot.coldwater.birds
+F prop asset=sprite.world.mailbox physics=low angle=45
+B prop asset=sprite.world.bench physics=low
+
+@level street
+hggggEggggh
+ggggggggggg
+gFggFgFggFg
+ggggggggggg
+gggFgggFggg
+ggggggggggg
+gFgggggggFg
+gggFggggggg
+gggggIBIg1g
+grggggggggg
+hggggEggggt

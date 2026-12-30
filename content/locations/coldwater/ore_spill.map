@@ -1,0 +1,30 @@
+// The runaway. Four carts and no rails. They came down from somewhere, at some speed.
+@location location.coldwater.ore_spill
+@name coldwater.place.ore_spill
+@size 12 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+y prop asset=sprite.world.tree_dead physics=low angle=70
+q prop asset=sprite.world.body_bag angle=80
+o prop asset=sprite.world.rock physics=low
+u prop asset=sprite.world.rubble angle=40
+C prop asset=sprite.coldwater.mine_cart physics=low angle=25
+D prop asset=sprite.coldwater.mine_cart physics=low angle=110
+1 container kind=locker loot=loot.coldwater.miner_hat
+R prop asset=sprite.world.rubble angle=10
+L prop asset=sprite.world.rail_track angle=80
+
+@level street
+ggggggEggggg
+ggLggggggggg
+gggggRggggog
+ggCgguggDggg
+ggggRggggggg
+goggggRgCggg
+gggDgguggqgg
+ggggggggRggg
+g1gggogggggg
+ggggggggggyg
+gggggEgggggg
