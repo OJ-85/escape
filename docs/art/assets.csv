@@ -1,0 +1,1025 @@
+id,item,state,width,height,pivot_x,pivot_y,note
+sheet.rigs.player,ART-10,new,,,,,drawn frames of rig.player
+sprite.player.arm_lower,ART-10,existing,60,32,14,16,
+sprite.player.arm_upper,ART-10,existing,56,32,14,16,
+sprite.player.head,ART-10,existing,64,64,32,32,
+sprite.player.leg,ART-10,existing,64,32,14,16,
+sprite.player.pack,ART-10,existing,48,80,40,40,
+sprite.player.torso,ART-10,existing,80,112,40,56,
+sheet.rigs.husk,ART-16,new,,,,,drawn frames of rig.husk
+sprite.infected.husk_arm_lower,ART-16,existing,72,40,14,20,
+sprite.infected.husk_arm_upper,ART-16,existing,56,32,14,16,
+sprite.infected.husk_arm_upper_coat,ART-16,existing,56,32,14,16,
+sprite.infected.husk_arm_upper_dress,ART-16,existing,56,32,14,16,
+sprite.infected.husk_arm_upper_flannel,ART-16,existing,56,32,14,16,
+sprite.infected.husk_arm_upper_gown,ART-16,existing,56,32,14,16,
+sprite.infected.husk_arm_upper_worker,ART-16,existing,56,32,14,16,
+sprite.infected.husk_head,ART-16,existing,56,56,28,28,
+sprite.infected.husk_head_bald,ART-16,existing,56,56,28,28,
+sprite.infected.husk_head_cap,ART-16,existing,56,56,28,28,
+sprite.infected.husk_head_grey,ART-16,existing,56,56,28,28,
+sprite.infected.husk_head_long,ART-16,existing,56,56,28,28,
+sprite.infected.husk_leg,ART-16,existing,64,32,14,16,
+sprite.infected.husk_leg_bare,ART-16,existing,64,32,14,16,
+sprite.infected.husk_leg_denim,ART-16,existing,64,32,14,16,
+sprite.infected.husk_torso,ART-16,existing,80,112,40,56,
+sprite.infected.husk_torso_coat,ART-16,existing,80,112,40,56,
+sprite.infected.husk_torso_dress,ART-16,existing,80,112,40,56,
+sprite.infected.husk_torso_flannel,ART-16,existing,80,112,40,56,
+sprite.infected.husk_torso_gown,ART-16,existing,80,112,40,56,
+sprite.infected.husk_torso_worker,ART-16,existing,80,112,40,56,
+sheet.rigs.sprinter,ART-17,new,,,,,drawn frames of rig.sprinter
+sprite.infected.sprinter_arm_lower,ART-17,existing,80,40,14,20,
+sprite.infected.sprinter_arm_upper,ART-17,existing,60,32,14,16,
+sprite.infected.sprinter_arm_upper_hoodie,ART-17,existing,60,32,14,16,
+sprite.infected.sprinter_arm_upper_jersey,ART-17,existing,60,32,14,16,
+sprite.infected.sprinter_arm_upper_shirt,ART-17,existing,60,32,14,16,
+sprite.infected.sprinter_head,ART-17,existing,60,48,30,24,
+sprite.infected.sprinter_head_shaved,ART-17,existing,60,48,30,24,
+sprite.infected.sprinter_head_tail,ART-17,existing,60,48,30,24,
+sprite.infected.sprinter_leg,ART-17,existing,64,32,14,16,
+sprite.infected.sprinter_leg_bare,ART-17,existing,64,32,14,16,
+sprite.infected.sprinter_torso,ART-17,existing,88,96,44,48,
+sprite.infected.sprinter_torso_hoodie,ART-17,existing,88,96,44,48,
+sprite.infected.sprinter_torso_jersey,ART-17,existing,88,96,44,48,
+sprite.infected.sprinter_torso_shirt,ART-17,existing,88,96,44,48,
+sheet.rigs.crawler,ART-18,new,,,,,drawn frames of rig.crawler
+sprite.infected.crawler_arm_lower,ART-18,existing,76,44,14,22,
+sprite.infected.crawler_arm_upper,ART-18,existing,56,36,14,18,
+sprite.infected.crawler_head,ART-18,existing,60,56,30,28,
+sprite.infected.crawler_leg,ART-18,existing,72,36,14,18,
+sprite.infected.crawler_torso,ART-18,existing,144,104,84,52,
+sheet.rigs.shrieker,ART-19,new,,,,,drawn frames of rig.shrieker
+sprite.infected.shrieker_arm_lower,ART-19,existing,76,36,14,18,
+sprite.infected.shrieker_arm_upper,ART-19,existing,56,28,14,14,
+sprite.infected.shrieker_head,ART-19,existing,84,72,32,36,
+sprite.infected.shrieker_leg,ART-19,existing,64,28,14,14,
+sprite.infected.shrieker_torso,ART-19,existing,80,84,40,42,
+sheet.rigs.den_mother,ART-20,new,,,,,drawn frames of rig.den_mother
+sprite.infected.den_mother_arm_lower,ART-20,existing,152,92,20,46,
+sprite.infected.den_mother_arm_upper,ART-20,existing,116,72,20,36,
+sprite.infected.den_mother_head,ART-20,existing,104,112,44,56,
+sprite.infected.den_mother_leg,ART-20,existing,128,72,20,36,
+sprite.infected.den_mother_torso,ART-20,existing,300,276,150,138,
+sheet.rigs.human,ART-21,new,,,,,drawn frames of rig.human
+sprite.people.acolyte_arm_lower,ART-21,existing,60,32,14,16,
+sprite.people.acolyte_arm_upper,ART-21,existing,56,32,14,16,
+sprite.people.acolyte_head,ART-21,existing,108,64,64,32,
+sprite.people.acolyte_leg,ART-21,existing,64,32,14,16,
+sprite.people.acolyte_torso,ART-21,existing,120,124,68,62,
+sprite.people.ferryman_arm_lower,ART-21,existing,60,32,14,16,
+sprite.people.ferryman_arm_upper,ART-21,existing,56,32,14,16,
+sprite.people.ferryman_head,ART-21,existing,64,64,32,32,
+sprite.people.ferryman_leg,ART-21,existing,64,32,14,16,
+sprite.people.ferryman_torso,ART-21,existing,80,112,40,56,
+sprite.people.gunman_arm_lower,ART-21,existing,60,32,14,16,
+sprite.people.gunman_arm_upper,ART-21,existing,56,32,14,16,
+sprite.people.gunman_head,ART-21,existing,64,64,32,32,
+sprite.people.gunman_leg,ART-21,existing,64,32,14,16,
+sprite.people.gunman_torso,ART-21,existing,80,112,40,56,
+sprite.people.scavenger_arm_lower,ART-21,existing,60,32,14,16,
+sprite.people.scavenger_arm_upper,ART-21,existing,56,32,14,16,
+sprite.people.scavenger_head,ART-21,existing,64,64,32,32,
+sprite.people.scavenger_leg,ART-21,existing,64,32,14,16,
+sprite.people.scavenger_pack,ART-21,existing,48,80,40,40,
+sprite.people.scavenger_torso,ART-21,existing,80,112,40,56,
+sprite.people.trooper_arm_lower,ART-21,existing,60,32,14,16,
+sprite.people.trooper_arm_upper,ART-21,existing,56,32,14,16,
+sprite.people.trooper_head,ART-21,existing,64,64,32,32,
+sprite.people.trooper_leg,ART-21,existing,64,32,14,16,
+sprite.people.trooper_pack,ART-21,existing,48,80,40,40,
+sprite.people.trooper_torso,ART-21,existing,80,112,40,56,
+sprite.people.survivor_arm_lower,ART-22,existing,60,32,14,16,
+sprite.people.survivor_arm_upper,ART-22,existing,56,32,14,16,
+sprite.people.survivor_head,ART-22,existing,64,64,32,32,
+sprite.people.survivor_leg,ART-22,existing,64,32,14,16,
+sprite.people.survivor_torso,ART-22,existing,80,112,40,56,
+tile.world.asphalt,ART-30,existing,512,512,0,0,
+tile.world.ballast,ART-30,existing,512,512,0,0,
+tile.world.concrete,ART-30,existing,512,512,0,0,
+tile.world.dirt,ART-30,existing,512,512,0,0,
+tile.world.edge,ART-30,existing,512,512,0,0,
+tile.world.floor,ART-30,existing,512,512,0,0,
+tile.world.floor_carpet,ART-30,existing,512,512,0,0,
+tile.world.floor_carpet_green,ART-30,existing,512,512,0,0,
+tile.world.floor_clinic,ART-30,existing,512,512,0,0,
+tile.world.floor_grate,ART-30,existing,512,512,0,0,
+tile.world.floor_gym,ART-30,existing,512,512,0,0,
+tile.world.floor_lino,ART-30,existing,512,512,0,0,
+tile.world.floor_school,ART-30,existing,512,512,0,0,
+tile.world.floor_wood,ART-30,existing,512,512,0,0,
+tile.world.forest,ART-30,existing,512,512,0,0,
+tile.world.grass,ART-30,existing,512,512,0,0,
+tile.world.gravel,ART-30,existing,512,512,0,0,
+tile.world.growth,ART-30,existing,512,512,0,0,
+tile.world.mud,ART-30,existing,512,512,0,0,
+tile.world.obstacle,ART-30,existing,512,512,0,0,
+tile.world.parking,ART-30,existing,512,512,0,0,
+tile.world.roof,ART-30,existing,512,512,0,0,
+tile.world.roof_metal,ART-30,existing,512,512,0,0,
+tile.world.roof_shingle,ART-30,existing,512,512,0,0,
+tile.world.roof_tar,ART-30,existing,512,512,0,0,
+tile.world.tunnel,ART-30,existing,512,512,0,0,
+tile.world.wall,ART-30,existing,512,512,0,0,
+tile.world.wall_block,ART-30,existing,512,512,0,0,
+tile.world.wall_brick,ART-30,existing,512,512,0,0,
+tile.world.wall_metal,ART-30,existing,512,512,0,0,
+tile.world.wall_plaster,ART-30,existing,512,512,0,0,
+tile.world.wall_wood,ART-30,existing,512,512,0,0,
+tile.worldgen.floor,ART-30,existing,512,512,0,0,
+tile.worldgen.roof,ART-30,existing,512,512,0,0,
+tile.worldgen.wall,ART-30,existing,512,512,0,0,
+sprite.millrace.gravestone,ART-32,existing,112,160,56,80,
+sprite.millrace.pew,ART-32,existing,272,72,136,36,
+sprite.millrace.pump,ART-32,existing,432,144,216,72,
+tile.millrace.asphalt,ART-32,existing,512,512,0,0,
+tile.millrace.concrete,ART-32,existing,512,512,0,0,
+tile.millrace.dirt,ART-32,existing,512,512,0,0,
+tile.millrace.floor,ART-32,existing,512,512,0,0,
+tile.millrace.grass,ART-32,existing,512,512,0,0,
+tile.millrace.hedge,ART-32,existing,512,512,0,0,
+tile.millrace.roof,ART-32,existing,512,512,0,0,
+tile.millrace.wall,ART-32,existing,512,512,0,0,
+tile.millrace.water,ART-32,existing,512,512,0,0,
+sprite.world.air_conditioner,ART-33,existing,208,176,104,88,
+sprite.world.ambulance,ART-33,existing,704,304,352,152,
+sprite.world.barbecue,ART-33,existing,128,128,64,64,
+sprite.world.barrel,ART-33,existing,96,96,48,48,
+sprite.world.barrel_blue,ART-33,existing,96,96,48,48,
+sprite.world.barrier,ART-33,existing,288,80,144,40,
+sprite.world.bus_shelter,ART-33,existing,448,208,224,104,
+sprite.world.car_burnt,ART-33,existing,608,272,304,136,
+sprite.world.car_sedan,ART-33,existing,608,272,304,136,
+sprite.world.car_sedan_cream,ART-33,existing,608,272,304,136,
+sprite.world.dumpster,ART-33,existing,272,176,136,88,
+sprite.world.fence_chain,ART-33,existing,512,32,256,16,
+sprite.world.fence_picket,ART-33,existing,512,48,256,24,
+sprite.world.fence_wood,ART-33,existing,512,48,256,24,
+sprite.world.floodlight,ART-33,existing,160,160,80,80,
+sprite.world.hydrant,ART-33,existing,64,64,32,32,
+sprite.world.lamp_post,ART-33,existing,256,96,40,48,
+sprite.world.mailbox,ART-33,existing,64,80,32,40,
+sprite.world.phone_booth,ART-33,existing,144,144,72,72,
+sprite.world.pickup,ART-33,existing,656,288,328,144,
+sprite.world.picnic_table,ART-33,existing,288,256,144,128,
+sprite.world.playground_slide,ART-33,existing,416,128,208,64,
+sprite.world.rail_track,ART-33,existing,512,256,256,128,
+sprite.world.roof_vent,ART-33,existing,96,96,48,48,
+sprite.world.sandbags,ART-33,existing,288,112,144,56,
+sprite.world.school_bus,ART-33,existing,1344,384,672,192,
+sprite.world.skylight,ART-33,existing,272,208,136,104,
+sprite.world.swing_set,ART-33,existing,448,256,224,128,
+sprite.world.traffic_cone,ART-33,existing,64,64,32,32,
+sprite.world.train_car,ART-33,existing,1792,448,896,224,
+sprite.world.trash_bag,ART-33,existing,96,96,48,48,
+sprite.world.tyre,ART-33,existing,96,96,48,48,
+sprite.world.van,ART-33,existing,704,304,352,152,
+sprite.world.water_tank,ART-33,existing,1408,1408,704,704,
+sprite.world.armchair,ART-34,existing,144,144,72,72,
+sprite.world.bathtub,ART-34,existing,256,128,128,64,
+sprite.world.bookcase,ART-34,existing,256,80,128,40,
+sprite.world.breaker_box,ART-34,existing,96,64,48,32,
+sprite.world.chair,ART-34,existing,80,80,40,40,
+sprite.world.counter,ART-34,existing,272,96,136,48,
+sprite.world.fridge,ART-34,existing,112,112,56,56,
+sprite.world.nightstand,ART-34,existing,80,80,40,40,
+sprite.world.rug,ART-34,existing,384,256,192,128,
+sprite.world.rug_blue,ART-34,existing,384,256,192,128,
+sprite.world.shelf,ART-34,existing,272,80,136,40,
+sprite.world.sink,ART-34,existing,112,96,56,48,
+sprite.world.sofa,ART-34,existing,272,128,136,64,
+sprite.world.suitcase,ART-34,existing,128,112,64,56,
+sprite.world.table_kitchen,ART-34,existing,208,128,104,64,
+sprite.world.television,ART-34,existing,176,96,88,48,
+sprite.world.toilet,ART-34,existing,96,128,48,64,
+sprite.world.wardrobe,ART-34,existing,256,112,128,56,
+sprite.world.basketball_hoop,ART-35,existing,256,160,40,80,
+sprite.world.bench,ART-35,existing,288,80,144,40,
+sprite.world.bench_metal,ART-35,existing,288,80,144,40,
+sprite.world.bleachers,ART-35,existing,512,288,256,144,
+sprite.world.body_bag,ART-35,existing,272,112,136,56,
+sprite.world.chalkboard,ART-35,existing,384,48,192,24,
+sprite.world.checkout,ART-35,existing,336,160,168,80,
+sprite.world.clothes_rack,ART-35,existing,240,112,120,56,
+sprite.world.desk,ART-35,existing,224,128,112,64,
+sprite.world.filing_cabinets,ART-35,existing,272,88,136,44,
+sprite.world.gondola,ART-35,existing,400,144,200,72,
+sprite.world.gondola_empty,ART-35,existing,400,144,200,72,
+sprite.world.gym_mat,ART-35,existing,272,144,136,72,
+sprite.world.hospital_bed,ART-35,existing,288,144,144,72,
+sprite.world.locker_row,ART-35,existing,272,88,136,44,
+sprite.world.mattress,ART-35,existing,272,144,136,72,
+sprite.world.medical_cart,ART-35,existing,112,96,56,48,
+sprite.world.office_chair,ART-35,existing,96,96,48,48,
+sprite.world.pallet,ART-35,existing,160,160,80,80,
+sprite.world.pallet_boxes,ART-35,existing,160,160,80,80,
+sprite.world.school_desk,ART-35,existing,112,128,56,64,
+sprite.world.shopping_cart,ART-35,existing,128,96,64,48,
+sprite.world.ticket_machine,ART-35,existing,144,128,72,64,
+sprite.world.turnstile,ART-35,existing,144,144,72,72,
+sprite.world.vending_machine,ART-35,existing,144,128,72,64,
+sprite.world.washing_machine,ART-35,existing,112,112,56,56,
+sprite.items.crate,ART-36,existing,128,128,64,64,
+sprite.progression.backpack,ART-36,existing,128,128,64,64,
+sprite.world.barricade,ART-36,existing,144,64,72,32,
+sprite.world.container,ART-36,existing,128,128,64,64,
+sprite.world.container_crate,ART-36,existing,128,128,64,64,
+sprite.world.container_fridge,ART-36,existing,128,128,64,64,
+sprite.world.container_locker,ART-36,existing,128,128,64,64,
+sprite.world.container_shelf,ART-36,existing,128,128,64,64,
+sprite.world.door,ART-36,existing,144,128,8,64,
+sprite.world.door_broken,ART-36,existing,144,128,8,64,
+sprite.world.door_metal,ART-36,existing,144,128,8,64,
+sprite.world.door_wood,ART-36,existing,136,32,4,16,
+sprite.world.link_hatch,ART-36,existing,128,128,64,64,
+sprite.world.link_ladder,ART-36,existing,128,128,64,64,
+sprite.world.link_stairs,ART-36,existing,128,128,64,64,
+sprite.world.table,ART-36,existing,128,128,64,64,
+sprite.world.window,ART-36,existing,128,128,64,64,
+sprite.world.window_frame,ART-36,existing,128,48,64,24,
+sprite.world.window_smashed,ART-36,existing,128,128,64,64,
+sprite.crafting.stove,ART-37,existing,128,128,64,64,
+sprite.escape.board,ART-37,existing,192,128,96,64,
+sprite.hideout.board_claimed,ART-37,existing,128,128,64,64,
+sprite.hideout.board_free,ART-37,existing,128,128,64,64,
+sprite.hideout.trap_fire,ART-37,existing,128,128,64,64,
+sprite.hideout.trap_fire_spent,ART-37,existing,128,128,64,64,
+sprite.hideout.trap_jaws,ART-37,existing,128,128,64,64,
+sprite.hideout.trap_jaws_spent,ART-37,existing,128,128,64,64,
+sprite.hideout.trap_shock,ART-37,existing,128,128,64,64,
+sprite.hideout.trap_spikes,ART-37,existing,128,128,64,64,
+sprite.hideout.trap_spikes_spent,ART-37,existing,128,128,64,64,
+sprite.world.bed,ART-37,existing,272,152,136,76,
+sprite.world.generator,ART-37,existing,144,112,72,56,
+sprite.world.radio_set,ART-37,existing,128,112,64,56,
+sprite.world.uv_lamp,ART-37,existing,80,112,40,56,
+sprite.world.workbench,ART-37,existing,272,128,136,64,
+sprite.dens.boiler,ART-38,existing,288,176,144,88,
+sprite.dens.breaker_off,ART-38,existing,128,128,64,64,
+sprite.dens.breaker_on,ART-38,existing,128,128,64,64,
+sprite.dens.entrance,ART-38,existing,256,192,128,96,
+sprite.dens.heart,ART-38,existing,320,320,160,160,
+sprite.dens.heart_cut,ART-38,existing,320,320,160,160,
+sprite.dens.heart_veins,ART-38,existing,768,768,384,384,
+sprite.dens.lamp,ART-38,existing,128,64,64,32,
+sprite.dens.landing,ART-38,existing,192,192,96,96,
+sprite.dens.linen,ART-38,existing,320,256,160,128,
+sprite.dens.plug,ART-38,existing,176,176,88,88,
+sprite.dens.shaft,ART-38,existing,192,192,96,96,
+sprite.dens.sheet,ART-38,existing,128,96,64,48,
+sprite.dens.yellow_hat,ART-38,existing,48,48,24,24,
+sprite.world.den_bloom,ART-38,existing,256,256,128,128,
+sprite.world.den_bloom_picked,ART-38,existing,256,256,128,128,
+sprite.world.den_cocoon,ART-38,existing,160,288,80,144,
+sprite.world.den_threads,ART-38,existing,512,512,256,256,
+sprite.world.den_threads_thin,ART-38,existing,512,512,256,256,
+sprite.world.den_wall_growth,ART-38,existing,512,160,256,80,
+sprite.fx.blood_drag,ART-39,existing,384,96,192,48,
+sprite.fx.blood_pool,ART-39,existing,256,256,128,128,
+sprite.fx.blood_splat_1,ART-39,existing,160,128,80,64,
+sprite.fx.blood_splat_2,ART-39,existing,160,128,80,64,
+sprite.fx.blood_splat_3,ART-39,existing,160,128,80,64,
+sprite.fx.scorch,ART-39,existing,256,256,128,128,
+sprite.traces.barricade,ART-39,existing,288,192,144,96,
+sprite.traces.belongings,ART-39,existing,224,176,112,88,
+sprite.traces.body_bones,ART-39,existing,256,144,128,72,
+sprite.traces.body_curled,ART-39,existing,208,176,104,88,
+sprite.traces.body_prone,ART-39,existing,288,192,144,96,
+sprite.traces.body_prone_wine,ART-39,existing,288,192,144,96,
+sprite.traces.body_sitting,ART-39,existing,208,144,104,72,
+sprite.traces.claws,ART-39,existing,192,128,96,64,
+sprite.traces.drag,ART-39,existing,512,128,256,64,
+sprite.traces.hands_crawl,ART-39,existing,384,96,192,48,
+sprite.traces.hands_door,ART-39,existing,160,128,80,64,
+sprite.traces.nest,ART-39,existing,256,224,128,112,
+sprite.traces.pool_dry,ART-39,existing,224,192,112,96,
+sprite.traces.pool_dry_small,ART-39,existing,128,112,64,56,
+sprite.world.crosswalk,ART-39,existing,64,384,32,192,
+sprite.world.drain,ART-39,existing,96,48,48,24,
+sprite.world.leaves,ART-39,existing,192,192,96,96,
+sprite.world.leaves_small,ART-39,existing,128,128,64,64,
+sprite.world.manhole,ART-39,existing,104,104,52,52,
+sprite.world.oil_stain,ART-39,existing,160,160,80,80,
+sprite.world.papers,ART-39,existing,160,128,80,64,
+sprite.world.puddle,ART-39,existing,256,192,128,96,
+sprite.world.road_edge,ART-39,existing,512,20,256,10,
+sprite.world.road_line,ART-39,existing,256,24,128,12,
+sprite.world.rubble,ART-39,existing,256,192,128,96,
+sprite.world.skid,ART-39,existing,512,96,256,48,
+sprite.world.bush,ART-40,existing,192,192,96,96,
+sprite.world.hedge,ART-40,existing,512,128,256,64,
+sprite.world.log,ART-40,existing,384,96,192,48,
+sprite.world.rock,ART-40,existing,192,160,96,80,
+sprite.world.rock_flat,ART-40,existing,192,160,96,80,
+sprite.world.tree_dead,ART-40,existing,512,512,256,256,
+sprite.world.tree_leafy,ART-40,existing,512,512,256,256,
+sprite.world.tree_pine,ART-40,existing,512,512,256,256,
+sprite.fx.particle_chip,ART-41,existing,32,32,16,16,
+sprite.fx.particle_drop,ART-41,existing,32,32,16,16,
+sprite.fx.particle_soft,ART-41,existing,64,64,32,32,
+sprite.fx.particle_spark,ART-41,existing,16,64,8,32,
+sprite.infected.acid_glob,ART-42,existing,64,64,32,32,
+sprite.fx.weather_noise,ART-43,existing,256,256,128,128,
+sprite.fx.light_cone,ART-44,existing,1024,1024,512,512,
+sprite.fx.light_round,ART-44,existing,512,512,256,256,
+sprite.fx.shadow_body,ART-44,existing,128,128,64,64,
+icon.air.aviation_fuel,ART-52,existing,128,128,64,64,
+icon.air.avionics,ART-52,existing,128,128,64,64,
+icon.air.fouled_fuel,ART-52,existing,128,128,64,64,
+icon.air.rotor_blade,ART-52,existing,128,128,64,64,
+icon.arsenal.adrenaline_shot,ART-52,existing,128,128,64,64,
+icon.arsenal.barbed_wire,ART-52,existing,128,128,64,64,
+icon.arsenal.binoculars,ART-52,existing,128,128,64,64,
+icon.arsenal.bloom_extract,ART-52,existing,128,128,64,64,
+icon.arsenal.boar_spear,ART-52,existing,128,128,64,64,
+icon.arsenal.caffeine_pills,ART-52,existing,128,128,64,64,
+icon.arsenal.caustic_edge,ART-52,existing,128,128,64,64,
+icon.arsenal.clotting_powder,ART-52,existing,128,128,64,64,
+icon.arsenal.combat_knife,ART-52,existing,128,128,64,64,
+icon.arsenal.crowbar,ART-52,existing,128,128,64,64,
+icon.arsenal.extended_magazine,ART-52,existing,128,128,64,64,
+icon.arsenal.frying_pan,ART-52,existing,128,128,64,64,
+icon.arsenal.ghillie_cloak,ART-52,existing,128,128,64,64,
+icon.arsenal.grip_tape,ART-52,existing,128,128,64,64,
+icon.arsenal.halligan_bar,ART-52,existing,128,128,64,64,
+icon.arsenal.handler_jacket,ART-52,existing,128,128,64,64,
+icon.arsenal.hatchet,ART-52,existing,128,128,64,64,
+icon.arsenal.headlamp,ART-52,existing,128,128,64,64,
+icon.arsenal.hockey_stick,ART-52,existing,128,128,64,64,
+icon.arsenal.hunting_knife,ART-52,existing,128,128,64,64,
+icon.arsenal.jerky,ART-52,existing,128,128,64,64,
+icon.arsenal.kevlar_vest,ART-52,existing,128,128,64,64,
+icon.arsenal.laser_sight,ART-52,existing,128,128,64,64,
+icon.arsenal.lock_gun,ART-52,existing,128,128,64,64,
+icon.arsenal.machete,ART-52,existing,128,128,64,64,
+icon.arsenal.meat_cleaver,ART-52,existing,128,128,64,64,
+icon.arsenal.moonshine,ART-52,existing,128,128,64,64,
+icon.arsenal.multitool,ART-52,existing,128,128,64,64,
+icon.arsenal.nail_bat,ART-52,existing,128,128,64,64,
+icon.arsenal.night_goggles,ART-52,existing,128,128,64,64,
+icon.arsenal.pitchfork,ART-52,existing,128,128,64,64,
+icon.arsenal.prophylactic,ART-52,existing,128,128,64,64,
+icon.arsenal.rebar_maul,ART-52,existing,128,128,64,64,
+icon.arsenal.reinforced_core,ART-52,existing,128,128,64,64,
+icon.arsenal.riot_helmet,ART-52,existing,128,128,64,64,
+icon.arsenal.sabre,ART-52,existing,128,128,64,64,
+icon.arsenal.saw_axe,ART-52,existing,128,128,64,64,
+icon.arsenal.screwdriver,ART-52,existing,128,128,64,64,
+icon.arsenal.sign_glaive,ART-52,existing,128,128,64,64,
+icon.arsenal.sledgehammer,ART-52,existing,128,128,64,64,
+icon.arsenal.suppressor,ART-52,existing,128,128,64,64,
+icon.arsenal.table_leg,ART-52,existing,128,128,64,64,
+icon.arsenal.trauma_kit,ART-52,existing,128,128,64,64,
+icon.arsenal.uv_torch,ART-52,existing,128,128,64,64,
+icon.arsenal.weighted_head,ART-52,existing,128,128,64,64,
+icon.crafting.blueprint,ART-52,existing,128,128,64,64,
+icon.crafting.hot_meal,ART-52,existing,128,128,64,64,
+icon.crafting.pine_tea,ART-52,existing,128,128,64,64,
+icon.hideout.trap_fire,ART-52,existing,128,128,64,64,
+icon.hideout.trap_jaws,ART-52,existing,128,128,64,64,
+icon.hideout.trap_shock,ART-52,existing,128,128,64,64,
+icon.hideout.trap_spikes,ART-52,existing,128,128,64,64,
+icon.hideout.uv_lamp,ART-52,existing,128,128,64,64,
+icon.items.bandage,ART-52,existing,128,128,64,64,
+icon.items.baseball_bat,ART-52,existing,128,128,64,64,
+icon.items.battery,ART-52,existing,128,128,64,64,
+icon.items.blades,ART-52,existing,128,128,64,64,
+icon.items.bloom,ART-52,existing,128,128,64,64,
+icon.items.bottle,ART-52,existing,128,128,64,64,
+icon.items.canned_food,ART-52,existing,128,128,64,64,
+icon.items.chemicals,ART-52,existing,128,128,64,64,
+icon.items.claw_hammer,ART-52,existing,128,128,64,64,
+icon.items.cloth,ART-52,existing,128,128,64,64,
+icon.items.electronics,ART-52,existing,128,128,64,64,
+icon.items.energy_drink,ART-52,existing,128,128,64,64,
+icon.items.fire_axe,ART-52,existing,128,128,64,64,
+icon.items.firecrackers,ART-52,existing,128,128,64,64,
+icon.items.first_aid_kit,ART-52,existing,128,128,64,64,
+icon.items.fuel,ART-52,existing,128,128,64,64,
+icon.items.gate_key,ART-52,existing,128,128,64,64,
+icon.items.grapple_line,ART-52,existing,128,128,64,64,
+icon.items.kitchen_knife,ART-52,existing,128,128,64,64,
+icon.items.lockpick,ART-52,existing,128,128,64,64,
+icon.items.padded_jacket,ART-52,existing,128,128,64,64,
+icon.items.painkillers,ART-52,existing,128,128,64,64,
+icon.items.petrol_bomb,ART-52,existing,128,128,64,64,
+icon.items.pipe_wrench,ART-52,existing,128,128,64,64,
+icon.items.respirator,ART-52,existing,128,128,64,64,
+icon.items.scrap,ART-52,existing,128,128,64,64,
+icon.items.shop_key,ART-52,existing,128,128,64,64,
+icon.items.splint,ART-52,existing,128,128,64,64,
+icon.items.suppressant,ART-52,existing,128,128,64,64,
+icon.items.tape,ART-52,existing,128,128,64,64,
+icon.items.torch,ART-52,existing,128,128,64,64,
+icon.items.water_bottle,ART-52,existing,128,128,64,64,
+icon.items.wood,ART-52,existing,128,128,64,64,
+icon.paper.blank,ART-52,existing,128,128,64,64,
+icon.paper.orders,ART-52,existing,128,128,64,64,
+icon.paper.stamped,ART-52,existing,128,128,64,64,
+icon.paper.uniform,ART-52,existing,128,128,64,64,
+icon.paper.vial,ART-52,existing,128,128,64,64,
+icon.viral.filter,ART-52,existing,128,128,64,64,
+icon.viral.tainted_rations,ART-52,existing,128,128,64,64,
+icon.weapons.bolts,ART-52,existing,128,128,64,64,
+icon.weapons.burn_wrap,ART-52,existing,128,128,64,64,
+icon.weapons.crossbow,ART-52,existing,128,128,64,64,
+icon.weapons.flare_gun,ART-52,existing,128,128,64,64,
+icon.weapons.flares,ART-52,existing,128,128,64,64,
+icon.weapons.pipe_bomb,ART-52,existing,128,128,64,64,
+icon.weapons.pistol,ART-52,existing,128,128,64,64,
+icon.weapons.pistol_rounds,ART-52,existing,128,128,64,64,
+icon.weapons.rifle,ART-52,existing,128,128,64,64,
+icon.weapons.rifle_rounds,ART-52,existing,128,128,64,64,
+icon.weapons.serrated_edge,ART-52,existing,128,128,64,64,
+icon.weapons.shells,ART-52,existing,128,128,64,64,
+icon.weapons.shock_coil,ART-52,existing,128,128,64,64,
+icon.weapons.shotgun,ART-52,existing,128,128,64,64,
+icon.weapons.uv_flare,ART-52,existing,128,128,64,64,
+icon.weapons.uv_strip,ART-52,existing,128,128,64,64,
+icon.own.anchor_blazer,ART-53,new,128,128,64,64,"item.anchor_blazer, Anchor's blazer. Borrows icon.items.padded_jacket"
+icon.own.angler_vest,ART-53,new,128,128,64,64,"item.angler_vest, Angler's vest. Borrows icon.items.padded_jacket"
+icon.own.applejack,ART-53,new,128,128,64,64,"item.applejack, Applejack. Borrows icon.arsenal.moonshine"
+icon.own.barber_roll,ART-53,new,128,128,64,64,"item.barber_roll, Barber's roll. Borrows icon.arsenal.multitool"
+icon.own.bee_veil,ART-53,new,128,128,64,64,"item.bee_veil, Beekeeper's veil. Borrows icon.items.respirator"
+icon.own.birding_glass,ART-53,new,128,128,64,64,"item.birding_glass, Birder's glass. Borrows icon.arsenal.binoculars"
+icon.own.blasting_cap,ART-53,new,128,128,64,64,"item.blasting_cap, Blasting cap. Borrows icon.items.electronics"
+icon.own.blasting_charge,ART-53,new,128,128,64,64,"item.blasting_charge, Blasting charge. Borrows icon.weapons.pipe_bomb"
+icon.own.blind_poncho,ART-53,new,128,128,64,64,"item.blind_poncho, Blind poncho. Borrows icon.arsenal.ghillie_cloak"
+icon.own.blueprint_armour,ART-53,new,128,128,64,64,"item.blueprint_armour, Riot squad workbook. Borrows icon.crafting.blueprint"
+icon.own.blueprint_crossbow,ART-53,new,128,128,64,64,"item.blueprint_crossbow, Crossbow plans. Borrows icon.crafting.blueprint"
+icon.own.blueprint_electrics,ART-53,new,128,128,64,64,"item.blueprint_electrics, Electrician's folder. Borrows icon.crafting.blueprint"
+icon.own.blueprint_explosives,ART-53,new,128,128,64,64,"item.blueprint_explosives, Quarry manual. Borrows icon.crafting.blueprint"
+icon.own.blueprint_field_medicine,ART-53,new,128,128,64,64,"item.blueprint_field_medicine, Field medic's manual. Borrows icon.crafting.blueprint"
+icon.own.blueprint_gunsmith,ART-53,new,128,128,64,64,"item.blueprint_gunsmith, Gunsmith's catalog. Borrows icon.crafting.blueprint"
+icon.own.blueprint_heavy_tools,ART-53,new,128,128,64,64,"item.blueprint_heavy_tools, Foreman's sketchbook. Borrows icon.crafting.blueprint"
+icon.own.blueprint_reloading,ART-53,new,128,128,64,64,"item.blueprint_reloading, Reloading handbook. Borrows icon.crafting.blueprint"
+icon.own.blueprint_suppressant,ART-53,new,128,128,64,64,"item.blueprint_suppressant, Ostrander lab notes. Borrows icon.crafting.blueprint"
+icon.own.bonded_whiskey,ART-53,new,128,128,64,64,"item.bonded_whiskey, Bonded whiskey. Borrows icon.arsenal.moonshine"
+icon.own.brass_lantern,ART-53,new,128,128,64,64,"item.brass_lantern, Brass lantern. Borrows icon.arsenal.headlamp"
+icon.own.bridge_key,ART-53,new,128,128,64,64,"item.bridge_key, Bridge key. Borrows icon.items.gate_key"
+icon.own.camp_lantern,ART-53,new,128,128,64,64,"item.camp_lantern, Tent lantern. Borrows icon.arsenal.headlamp"
+icon.own.campus_ampoule,ART-53,new,128,128,64,64,"item.campus_ampoule, Campus ampoule. Borrows icon.items.suppressant"
+icon.own.carbide_lamp,ART-53,new,128,128,64,64,"item.carbide_lamp, Carbide lamp. Borrows icon.arsenal.headlamp"
+icon.own.coach_jacket,ART-53,new,128,128,64,64,"item.coach_jacket, Coach's jacket. Borrows icon.items.padded_jacket"
+icon.own.courier_bag,ART-53,new,128,128,64,64,"item.courier_bag, Courier's bag. Borrows icon.items.cloth"
+icon.own.court_shield,ART-53,new,128,128,64,64,"item.court_shield, Ash Court breastplate. Borrows icon.arsenal.kevlar_vest"
+icon.own.cutter_lamp,ART-53,new,128,128,64,64,"item.cutter_lamp, Vault cutter's lamp. Borrows icon.arsenal.headlamp"
+icon.own.dark_honey,ART-53,new,128,128,64,64,"item.dark_honey, Dark honey. Borrows icon.items.bloom"
+icon.own.dented_helmet,ART-53,new,128,128,64,64,"item.dented_helmet, Dented helmet. Borrows icon.arsenal.riot_helmet"
+icon.own.dispatch_cap,ART-53,new,128,128,64,64,"item.dispatch_cap, Dispatcher's cap. Borrows icon.items.padded_jacket"
+icon.own.diver_hood,ART-53,new,128,128,64,64,"item.diver_hood, Diver's hood. Borrows icon.arsenal.ghillie_cloak"
+icon.own.driver_glasses,ART-53,new,128,128,64,64,"item.driver_glasses, Crane driver's glasses. Borrows icon.arsenal.binoculars"
+icon.own.driver_gloves,ART-53,new,128,128,64,64,"item.driver_gloves, Driver's gloves. Borrows icon.arsenal.multitool"
+icon.own.drone_eye,ART-53,new,128,128,64,64,"item.drone_eye, Hunter's eye. Borrows icon.arsenal.headlamp"
+icon.own.dugout_liner,ART-53,new,128,128,64,64,"item.dugout_liner, Rubber poncho liner. Borrows icon.items.padded_jacket"
+icon.own.dust_hood,ART-53,new,128,128,64,64,"item.dust_hood, Dust hood. Borrows icon.arsenal.ghillie_cloak"
+icon.own.duster_goggles,ART-53,new,128,128,64,64,"item.duster_goggles, Duster's mask. Borrows icon.items.respirator"
+icon.own.evidence_ledger,ART-53,new,128,128,64,64,"item.evidence_ledger, Head count. Borrows icon.items.cloth"
+icon.own.evidence_orders,ART-53,new,128,128,64,64,"item.evidence_orders, Flight recorder. Borrows icon.items.electronics"
+icon.own.evidence_tape,ART-53,new,128,128,64,64,"item.evidence_tape, Solvay's testimony. Borrows icon.items.electronics"
+icon.own.feather_coat,ART-53,new,128,128,64,64,"item.feather_coat, Feather-lined coat. Borrows icon.arsenal.ghillie_cloak"
+icon.own.felt_soles,ART-53,new,128,128,64,64,"item.felt_soles, Felt soles. Borrows icon.items.cloth"
+icon.own.float_coat,ART-53,new,128,128,64,64,"item.float_coat, Float coat. Borrows icon.items.padded_jacket"
+icon.own.gas_hood,ART-53,new,128,128,64,64,"item.gas_hood, Pipefitter's hood. Borrows icon.items.respirator"
+icon.own.goat_cheese,ART-53,new,128,128,64,64,"item.goat_cheese, Goat cheese. Borrows icon.items.canned_food"
+icon.own.good_coat,ART-53,new,128,128,64,64,"item.good_coat, The good coat. Borrows icon.items.padded_jacket"
+icon.own.gym_wraps,ART-53,new,128,128,64,64,"item.gym_wraps, Mat vest. Borrows icon.items.padded_jacket"
+icon.own.halden_hood,ART-53,new,128,128,64,64,"item.halden_hood, Halden hood. Borrows icon.items.respirator"
+icon.own.honey_jar,ART-53,new,128,128,64,64,"item.honey_jar, Jar of honey. Borrows icon.crafting.pine_tea"
+icon.own.last_vest,ART-53,new,128,128,64,64,"item.last_vest, Rear guard's vest. Borrows icon.arsenal.handler_jacket"
+icon.own.line_coffee,ART-53,new,128,128,64,64,"item.line_coffee, Thermos from the line. Borrows icon.arsenal.moonshine"
+icon.own.line_mask,ART-53,new,128,128,64,64,"item.line_mask, Checkpoint mask. Borrows icon.items.respirator"
+icon.own.lineman_helmet,ART-53,new,128,128,64,64,"item.lineman_helmet, Lineman's helmet. Borrows icon.arsenal.riot_helmet"
+icon.own.linemans_gloves,ART-53,new,128,128,64,64,"item.linemans_gloves, Lineman's gloves. Borrows icon.arsenal.multitool"
+icon.own.logger_chaps,ART-53,new,128,128,64,64,"item.logger_chaps, Logger's chaps. Borrows icon.arsenal.kevlar_vest"
+icon.own.long_haul_coffee,ART-53,new,128,128,64,64,"item.long_haul_coffee, Long-haul coffee. Borrows icon.arsenal.caffeine_pills"
+icon.own.map_case,ART-53,new,128,128,64,64,"item.map_case, Surveyor's case. Borrows icon.arsenal.binoculars"
+icon.own.mine_smock,ART-53,new,128,128,64,64,"item.mine_smock, Mine walker's smock. Borrows icon.items.padded_jacket"
+icon.own.miners_hard_hat,ART-53,new,128,128,64,64,"item.miners_hard_hat, Miner's hard hat. Borrows icon.arsenal.riot_helmet"
+icon.own.orchard_apples,ART-53,new,128,128,64,64,"item.orchard_apples, Dried apples. Borrows icon.crafting.pine_tea"
+icon.own.peach_brandy,ART-53,new,128,128,64,64,"item.peach_brandy, Peach brandy. Borrows icon.arsenal.moonshine"
+icon.own.peach_preserves,ART-53,new,128,128,64,64,"item.peach_preserves, Peach preserves. Borrows icon.crafting.pine_tea"
+icon.own.pickled_eggs,ART-53,new,128,128,64,64,"item.pickled_eggs, Pickled eggs. Borrows icon.crafting.pine_tea"
+icon.own.pilgrim_shawl,ART-53,new,128,128,64,64,"item.pilgrim_shawl, Pilgrim's shawl. Borrows icon.items.cloth"
+icon.own.proximity_coat,ART-53,new,128,128,64,64,"item.proximity_coat, Proximity coat. Borrows icon.arsenal.handler_jacket"
+icon.own.reading_glass,ART-53,new,128,128,64,64,"item.reading_glass, Reading glass. Borrows icon.arsenal.binoculars"
+icon.own.rigger_harness,ART-53,new,128,128,64,64,"item.rigger_harness, Rigger's harness. Borrows icon.arsenal.kevlar_vest"
+icon.own.ring_binoculars,ART-53,new,128,128,64,64,"item.ring_binoculars, Gunner's glasses. Borrows icon.arsenal.binoculars"
+icon.own.river_waders,ART-53,new,128,128,64,64,"item.river_waders, River waders. Borrows icon.items.padded_jacket"
+icon.own.runner_vest,ART-53,new,128,128,64,64,"item.runner_vest, Roof runner's vest. Borrows icon.items.padded_jacket"
+icon.own.salted_venison,ART-53,new,128,128,64,64,"item.salted_venison, Salted venison. Borrows icon.arsenal.jerky"
+icon.own.sample_nine,ART-53,new,128,128,64,64,"item.sample_nine, Sample nine. Borrows icon.arsenal.bloom_extract"
+icon.own.scarecrow_coat,ART-53,new,128,128,64,64,"item.scarecrow_coat, Scarecrow's coat. Borrows icon.arsenal.ghillie_cloak"
+icon.own.seed_cap,ART-53,new,128,128,64,64,"item.seed_cap, Seed company cap. Borrows icon.arsenal.riot_helmet"
+icon.own.sheet_cape,ART-53,new,128,128,64,64,"item.sheet_cape, Boiled sheet. Borrows icon.arsenal.ghillie_cloak"
+icon.own.signal_lantern,ART-53,new,128,128,64,64,"item.signal_lantern, Signalman's lantern. Borrows icon.arsenal.headlamp"
+icon.own.signal_valve,ART-53,new,128,128,64,64,"item.signal_valve, Transmitter valve. Borrows icon.items.battery"
+icon.own.skate_pads,ART-53,new,128,128,64,64,"item.skate_pads, Skate pads. Borrows icon.arsenal.riot_helmet"
+icon.own.smoked_eel,ART-53,new,128,128,64,64,"item.smoked_eel, Smoked eel. Borrows icon.arsenal.jerky"
+icon.own.smoked_trout,ART-53,new,128,128,64,64,"item.smoked_trout, Smoked trout. Borrows icon.arsenal.jerky"
+icon.own.spill_suit,ART-53,new,128,128,64,64,"item.spill_suit, Spill suit. Borrows icon.arsenal.handler_jacket"
+icon.own.spotter_net,ART-53,new,128,128,64,64,"item.spotter_net, Spotter's net. Borrows icon.arsenal.ghillie_cloak"
+icon.own.survey_scope,ART-53,new,128,128,64,64,"item.survey_scope, Surveyor's scope. Borrows icon.arsenal.binoculars"
+icon.own.sweep_filter,ART-53,new,128,128,64,64,"item.sweep_filter, Sweep team mask. Borrows icon.items.respirator"
+icon.own.tag_string,ART-53,new,128,128,64,64,"item.tag_string, String of tags. Borrows icon.arsenal.multitool"
+icon.own.tinker_roll,ART-53,new,128,128,64,64,"item.tinker_roll, Tinker's roll. Borrows icon.arsenal.multitool"
+icon.own.tour_goggles,ART-53,new,128,128,64,64,"item.tour_goggles, Coin-op binoculars. Borrows icon.arsenal.binoculars"
+icon.own.toy_cape,ART-53,new,128,128,64,64,"item.toy_cape, Blanket cape. Borrows icon.arsenal.ghillie_cloak"
+icon.own.trapper_furs,ART-53,new,128,128,64,64,"item.trapper_furs, Trapper's furs. Borrows icon.arsenal.handler_jacket"
+icon.own.trial_vial,ART-53,new,128,128,64,64,"item.trial_vial, Trial vial 14. Borrows icon.items.suppressant"
+icon.own.tuning_fork,ART-53,new,128,128,64,64,"item.tuning_fork, Tuning fork. Borrows icon.arsenal.multitool"
+icon.own.turnout_coat,ART-53,new,128,128,64,64,"item.turnout_coat, Turnout coat. Borrows icon.arsenal.handler_jacket"
+icon.own.vendor_apron,ART-53,new,128,128,64,64,"item.vendor_apron, Newsman's apron. Borrows icon.arsenal.kevlar_vest"
+icon.own.ward_ampoule,ART-53,new,128,128,64,64,"item.ward_ampoule, Ampoule from tent four. Borrows icon.items.suppressant"
+icon.own.welder_mask,ART-53,new,128,128,64,64,"item.welder_mask, Welder's mask. Borrows icon.arsenal.riot_helmet"
+icon.own.window_harness,ART-53,new,128,128,64,64,"item.window_harness, Window cleaner's harness. Borrows icon.arsenal.kevlar_vest"
+icon.own.yardmaster_keys,ART-53,new,128,128,64,64,"item.yardmaster_keys, Yardmaster's keys. Borrows icon.items.gate_key"
+sprite.weapons.baseball_bat,ART-54,existing,128,24,22,12,
+sprite.weapons.boar_spear,ART-54,existing,176,32,60,16,
+sprite.weapons.claw_hammer,ART-54,existing,88,48,20,24,
+sprite.weapons.combat_knife,ART-54,existing,88,24,20,12,
+sprite.weapons.crossbow,ART-54,existing,112,96,24,48,
+sprite.weapons.crowbar,ART-54,existing,120,32,22,14,
+sprite.weapons.fire_axe,ART-54,existing,136,56,26,28,
+sprite.weapons.flare_gun,ART-54,existing,48,20,10,10,
+sprite.weapons.frying_pan,ART-54,existing,104,52,16,26,
+sprite.weapons.halligan_bar,ART-54,existing,128,48,28,24,
+sprite.weapons.hatchet,ART-54,existing,88,44,18,20,
+sprite.weapons.hockey_stick,ART-54,existing,144,40,24,14,
+sprite.weapons.hunting_knife,ART-54,existing,84,24,18,12,
+sprite.weapons.kitchen_knife,ART-54,existing,80,20,18,10,
+sprite.weapons.machete,ART-54,existing,120,28,20,14,
+sprite.weapons.meat_cleaver,ART-54,existing,84,36,16,14,
+sprite.weapons.nail_bat,ART-54,existing,128,36,22,18,
+sprite.weapons.pipe,ART-54,existing,128,24,22,12,
+sprite.weapons.pipe_wrench,ART-54,existing,128,32,22,16,
+sprite.weapons.pistol,ART-54,existing,44,16,8,8,
+sprite.weapons.pitchfork,ART-54,existing,160,44,50,22,
+sprite.weapons.rebar_maul,ART-54,existing,144,56,32,28,
+sprite.weapons.rifle,ART-54,existing,144,20,42,10,
+sprite.weapons.sabre,ART-54,existing,144,36,22,20,
+sprite.weapons.saw_axe,ART-54,existing,144,60,30,30,
+sprite.weapons.screwdriver,ART-54,existing,72,20,16,10,
+sprite.weapons.shotgun,ART-54,existing,128,20,40,10,
+sprite.weapons.sign_glaive,ART-54,existing,176,48,64,24,
+sprite.weapons.sledgehammer,ART-54,existing,144,52,30,26,
+sprite.weapons.table_leg,ART-54,existing,112,24,20,12,
+sprite.weapons.torch,ART-54,existing,64,24,18,12,
+icon.factions.choir,ART-55,new,128,128,64,64,The Choir
+icon.factions.fca,ART-55,new,128,128,64,64,Containment Authority
+icon.factions.ferrymen,ART-55,new,128,128,64,64,Ferrymen
+icon.factions.holdouts,ART-55,new,128,128,64,64,Holdouts
+icon.mutations.ash_skin,ART-55,new,128,128,64,64,Ash skin
+icon.mutations.cold_stride,ART-55,new,128,128,64,64,Cold stride
+icon.mutations.knitting_flesh,ART-55,new,128,128,64,64,Knitting flesh
+icon.mutations.long_sense,ART-55,new,128,128,64,64,Long sense
+icon.mutations.one_of_them,ART-55,new,128,128,64,64,One of them
+icon.mutations.pale_carapace,ART-55,new,128,128,64,64,Pale carapace
+icon.mutations.red_hunger,ART-55,new,128,128,64,64,Red hunger
+icon.mutations.rending_hands,ART-55,new,128,128,64,64,Rending hands
+icon.mutations.shaded_eyes,ART-55,new,128,128,64,64,Shaded eyes
+icon.perks.adrenaline,ART-55,new,128,128,64,64,Adrenaline
+icon.perks.blur,ART-55,new,128,128,64,64,Blur
+icon.perks.braced,ART-55,new,128,128,64,64,Braced
+icon.perks.breakaway,ART-55,new,128,128,64,64,Breakaway
+icon.perks.caretaker,ART-55,new,128,128,64,64,Caretaker
+icon.perks.carpenter,ART-55,new,128,128,64,64,Carpenter
+icon.perks.catch_your_breath,ART-55,new,128,128,64,64,Catch your breath
+icon.perks.clean_air,ART-55,new,128,128,64,64,Clean air
+icon.perks.cornered,ART-55,new,128,128,64,64,Cornered
+icon.perks.death_from_above,ART-55,new,128,128,64,64,Death from above
+icon.perks.deep_cuts,ART-55,new,128,128,64,64,Deep cuts
+icon.perks.deep_lungs,ART-55,new,128,128,64,64,Deep lungs
+icon.perks.deep_pockets,ART-55,new,128,128,64,64,Deep pockets
+icon.perks.easy_on_the_tools,ART-55,new,128,128,64,64,Easy on the tools
+icon.perks.field_medic,ART-55,new,128,128,64,64,Field medic
+icon.perks.finisher,ART-55,new,128,128,64,64,Finisher
+icon.perks.free_climber,ART-55,new,128,128,64,64,Free climber
+icon.perks.frenzy,ART-55,new,128,128,64,64,Frenzy
+icon.perks.ghost,ART-55,new,128,128,64,64,Ghost
+icon.perks.grey_man,ART-55,new,128,128,64,64,Gray man
+icon.perks.grim_harvest,ART-55,new,128,128,64,64,Grim harvest
+icon.perks.haggler,ART-55,new,128,128,64,64,Haggler
+icon.perks.hardened_blood,ART-55,new,128,128,64,64,Hardened blood
+icon.perks.haymaker,ART-55,new,128,128,64,64,Haymaker
+icon.perks.heavy_hands,ART-55,new,128,128,64,64,Heavy hands
+icon.perks.hurdler,ART-55,new,128,128,64,64,Hurdler
+icon.perks.in_the_flow,ART-55,new,128,128,64,64,In the flow
+icon.perks.iron_guard,ART-55,new,128,128,64,64,Iron guard
+icon.perks.keen_eye,ART-55,new,128,128,64,64,Keen eye
+icon.perks.long_jump,ART-55,new,128,128,64,64,Long jump
+icon.perks.long_wind,ART-55,new,128,128,64,64,Long wind
+icon.perks.lookout,ART-55,new,128,128,64,64,Lookout
+icon.perks.low_profile,ART-55,new,128,128,64,64,Low profile
+icon.perks.marathon,ART-55,new,128,128,64,64,Marathon
+icon.perks.marksman,ART-55,new,128,128,64,64,Marksman
+icon.perks.mechanic,ART-55,new,128,128,64,64,Mechanic
+icon.perks.night_eyes,ART-55,new,128,128,64,64,Night eyes
+icon.perks.no_mercy,ART-55,new,128,128,64,64,No mercy
+icon.perks.not_today,ART-55,new,128,128,64,64,Not today
+icon.perks.quick_feet,ART-55,new,128,128,64,64,Quick feet
+icon.perks.quick_kill,ART-55,new,128,128,64,64,Quick kill
+icon.perks.quick_search,ART-55,new,128,128,64,64,Quick search
+icon.perks.quiet_house,ART-55,new,128,128,64,64,Quiet house
+icon.perks.rooftop_ghost,ART-55,new,128,128,64,64,Rooftop ghost
+icon.perks.rooted,ART-55,new,128,128,64,64,Rooted
+icon.perks.scar_tissue,ART-55,new,128,128,64,64,Scar tissue
+icon.perks.second_nature,ART-55,new,128,128,64,64,Second nature
+icon.perks.second_wind,ART-55,new,128,128,64,64,Second wind
+icon.perks.sidestep,ART-55,new,128,128,64,64,Sidestep
+icon.perks.sixth_sense,ART-55,new,128,128,64,64,Sixth sense
+icon.perks.soft_steps,ART-55,new,128,128,64,64,Soft steps
+icon.perks.sprinter,ART-55,new,128,128,64,64,Sprinter
+icon.perks.steady_aim,ART-55,new,128,128,64,64,Steady aim
+icon.perks.steady_hands,ART-55,new,128,128,64,64,Steady hands
+icon.perks.thick_skin,ART-55,new,128,128,64,64,Thick skin
+icon.perks.throwing_arm,ART-55,new,128,128,64,64,Throwing arm
+icon.perks.trapper,ART-55,new,128,128,64,64,Trapper
+icon.perks.tuck_and_roll,ART-55,new,128,128,64,64,Tuck and roll
+icon.perks.wide_swing,ART-55,new,128,128,64,64,Wide swing
+icon.perks.workhorse,ART-55,new,128,128,64,64,Workhorse
+sprite.screens.death,ART-56,new,3840,2160,1920,1080,
+sprite.screens.loading_brennock,ART-56,new,3840,2160,1920,1080,
+sprite.screens.loading_buffer,ART-56,new,3840,2160,1920,1080,
+sprite.screens.loading_coldwater,ART-56,new,3840,2160,1920,1080,
+sprite.screens.loading_millrace,ART-56,new,3840,2160,1920,1080,
+sprite.screens.loading_stacks,ART-56,new,3840,2160,1920,1080,
+sprite.screens.logo,ART-56,new,2048,768,1024,384,
+sprite.screens.main_menu,ART-56,new,3840,2160,1920,1080,
+sprite.portraits.act1_calloway,ART-57,new,768,960,384,480,Ines Calloway (npc.act1.calloway)
+sprite.portraits.act1_dunn,ART-57,new,768,960,384,480,Walter Dunn (npc.act1.dunn)
+sprite.portraits.act1_haddad,ART-57,new,768,960,384,480,Noor Haddad (npc.act1.haddad)
+sprite.portraits.act1_marsh,ART-57,new,768,960,384,480,Lyle Marsh (npc.act1.marsh)
+sprite.portraits.companions_teo,ART-57,new,768,960,384,480,Teo Lasko (npc.companions.teo)
+sprite.portraits.millrace_pruitt,ART-57,new,768,960,384,480,Ada Pruitt (npc.millrace.pruitt)
+sprite.portraits.player,ART-57,new,768,960,384,480,"the player, helmet lamp, face in shadow"
+sprite.portraits.radio,ART-57,new,768,960,384,480,"a radio, for voices that are only heard"
+sprite.portraits.side_garrick,ART-57,new,768,960,384,480,Garrick Bell (npc.side.garrick)
+sprite.portraits.side_ines,ART-57,new,768,960,384,480,Rosalie (npc.side.ines)
+sprite.portraits.side_lorne,ART-57,new,768,960,384,480,Lorne Bell (npc.side.lorne)
+sprite.portraits.stranger,ART-57,new,768,960,384,480,"a dark figure behind a door, for voices without a face"
+sheet.rigs.lurker,ART-60,new,,,,,drawn frames of rig.lurker
+sheet.rigs.spitter,ART-60,new,,,,,drawn frames of rig.spitter
+sprite.infected.lurker_arm_lower,ART-60,existing,92,40,14,20,
+sprite.infected.lurker_arm_upper,ART-60,existing,72,28,14,14,
+sprite.infected.lurker_head,ART-60,existing,64,48,32,24,
+sprite.infected.lurker_leg_lower,ART-60,existing,76,36,14,18,
+sprite.infected.lurker_leg_upper,ART-60,existing,60,28,14,14,
+sprite.infected.lurker_torso,ART-60,existing,120,64,60,32,
+sprite.infected.spitter_arm_lower,ART-60,existing,72,40,14,20,
+sprite.infected.spitter_arm_upper,ART-60,existing,56,32,14,16,
+sprite.infected.spitter_head,ART-60,existing,84,52,30,26,
+sprite.infected.spitter_leg,ART-60,existing,64,32,14,16,
+sprite.infected.spitter_torso,ART-60,existing,104,120,52,60,
+sheet.rigs.bloater,ART-61,new,,,,,drawn frames of rig.bloater
+sheet.rigs.brute,ART-61,new,,,,,drawn frames of rig.brute
+sprite.infected.bloater_arm_lower,ART-61,existing,84,52,16,26,
+sprite.infected.bloater_arm_upper,ART-61,existing,72,52,16,26,
+sprite.infected.bloater_head,ART-61,existing,64,60,32,30,
+sprite.infected.bloater_leg,ART-61,existing,76,44,16,22,
+sprite.infected.bloater_torso,ART-61,existing,152,160,76,80,
+sprite.infected.brute_arm_lower,ART-61,existing,124,88,20,44,
+sprite.infected.brute_arm_upper,ART-61,existing,92,72,20,36,
+sprite.infected.brute_head,ART-61,existing,76,72,38,36,
+sprite.infected.brute_leg,ART-61,existing,104,60,20,30,
+sprite.infected.brute_torso,ART-61,existing,164,216,82,108,
+sheet.rigs.nightjar,ART-62,new,,,,,drawn frames of rig.nightjar
+sheet.rigs.roost_alpha,ART-62,new,,,,,drawn frames of rig.roost_alpha
+sprite.infected.nightjar_arm_lower,ART-62,existing,104,48,14,24,
+sprite.infected.nightjar_arm_upper,ART-62,existing,68,32,14,16,
+sprite.infected.nightjar_head,ART-62,existing,76,72,30,36,
+sprite.infected.nightjar_leg_lower,ART-62,existing,76,40,14,20,
+sprite.infected.nightjar_leg_upper,ART-62,existing,60,36,14,18,
+sprite.infected.nightjar_torso,ART-62,existing,128,112,64,56,
+sprite.infected.roost_alpha_arm_lower,ART-62,existing,164,84,22,42,
+sprite.infected.roost_alpha_arm_upper,ART-62,existing,104,56,22,28,
+sprite.infected.roost_alpha_head,ART-62,existing,120,112,46,56,
+sprite.infected.roost_alpha_leg_lower,ART-62,existing,116,64,22,32,
+sprite.infected.roost_alpha_leg_upper,ART-62,existing,88,60,22,30,
+sprite.infected.roost_alpha_torso,ART-62,existing,204,188,102,94,
+sheet.rigs.caller,ART-63,new,,,,,drawn frames of rig.caller
+sheet.rigs.cantor,ART-63,new,,,,,drawn frames of rig.cantor
+sprite.infected.caller_arm_lower,ART-63,existing,76,40,14,20,
+sprite.infected.caller_arm_upper,ART-63,existing,56,36,14,18,
+sprite.infected.caller_head,ART-63,existing,76,64,30,32,
+sprite.infected.caller_leg,ART-63,existing,64,32,14,16,
+sprite.infected.caller_torso,ART-63,existing,88,104,44,52,
+sprite.infected.cantor_arm_lower,ART-63,existing,76,40,14,20,
+sprite.infected.cantor_arm_upper,ART-63,existing,56,32,14,16,
+sprite.infected.cantor_head,ART-63,existing,68,60,26,30,
+sprite.infected.cantor_leg,ART-63,existing,64,32,14,16,
+sprite.infected.cantor_torso,ART-63,existing,128,116,64,58,
+sheet.rigs.foreman,ART-65,new,,,,,drawn frames of rig.foreman
+sprite.infected.foreman_arm_lower,ART-65,existing,176,112,24,56,
+sprite.infected.foreman_arm_upper,ART-65,existing,132,92,24,46,
+sprite.infected.foreman_head,ART-65,existing,112,112,48,56,
+sprite.infected.foreman_leg,ART-65,existing,144,84,24,42,
+sprite.infected.foreman_maul,ART-65,existing,368,104,68,52,
+sprite.infected.foreman_torso,ART-65,existing,292,332,146,166,
+sprite.infected.foreman_torso_open,ART-65,existing,292,332,146,166,
+sheet.rigs.deep_choir,ART-66,new,,,,,drawn frames of rig.deep_choir
+sprite.infected.deep_choir_arm_lower,ART-66,existing,140,80,20,40,
+sprite.infected.deep_choir_arm_upper,ART-66,existing,108,64,20,32,
+sprite.infected.deep_choir_head,ART-66,existing,84,80,32,40,
+sprite.infected.deep_choir_leg,ART-66,existing,128,72,20,36,
+sprite.infected.deep_choir_torso,ART-66,existing,336,336,168,168,
+sprite.buffer.gavel,ART-67,existing,320,288,160,144,
+sprite.machines.drone,ART-67,existing,112,112,56,56,
+sprite.machines.searchlight,ART-67,existing,160,136,72,68,
+sprite.machines.turret_base,ART-67,existing,192,176,96,88,
+sprite.machines.turret_gun,ART-67,existing,192,112,72,56,
+sprite.portraits.air_pilot,ART-69,new,768,960,384,480,Lou Fenwick (npc.air.pilot)
+sprite.portraits.brennock_alvarado,ART-69,new,768,960,384,480,Bex Alvarado (npc.brennock.alvarado)
+sprite.portraits.brennock_novak,ART-69,new,768,960,384,480,Del Novak (npc.brennock.novak)
+sprite.portraits.brennock_pike,ART-69,new,768,960,384,480,Roy Sadler (npc.brennock.pike)
+sprite.portraits.brennock_raman,ART-69,new,768,960,384,480,Priya Raman (npc.brennock.raman)
+sprite.portraits.buffer_amsel,ART-69,new,768,960,384,480,Amsel (npc.buffer.amsel)
+sprite.portraits.buffer_doyle,ART-69,new,768,960,384,480,Doyle (npc.buffer.doyle)
+sprite.portraits.buffer_okafor,ART-69,new,768,960,384,480,Dr. Okafor (npc.buffer.okafor)
+sprite.portraits.buffer_pike,ART-69,new,768,960,384,480,Pike (npc.buffer.pike)
+sprite.portraits.buffer_sorrel,ART-69,new,768,960,384,480,Sergeant Sorrel (npc.buffer.sorrel)
+sprite.portraits.coldwater_edda,ART-69,new,768,960,384,480,Edda (npc.coldwater.edda)
+sprite.portraits.coldwater_loam,ART-69,new,768,960,384,480,Brother Loam (npc.coldwater.loam)
+sprite.portraits.coldwater_tobin,ART-69,new,768,960,384,480,Tobin (npc.coldwater.tobin)
+sprite.portraits.coldwater_wick,ART-69,new,768,960,384,480,Sister Wick (npc.coldwater.wick)
+sprite.portraits.companions_dahl,ART-69,new,768,960,384,480,Sunniva Dahl (npc.companions.dahl)
+sprite.portraits.companions_imani,ART-69,new,768,960,384,480,Imani Frost (npc.companions.imani)
+sprite.portraits.companions_kit,ART-69,new,768,960,384,480,Kit Alvarado (npc.companions.kit)
+sprite.portraits.companions_rusk,ART-69,new,768,960,384,480,Amos Rusk (npc.companions.rusk)
+sprite.portraits.companions_thole,ART-69,new,768,960,384,480,Anneke Thole (npc.companions.thole)
+sprite.portraits.encounters_angler,ART-69,new,768,960,384,480,Man with a fishing rod (npc.encounters.angler)
+sprite.portraits.encounters_bitten,ART-69,new,768,960,384,480,Man on the bench (npc.encounters.bitten)
+sprite.portraits.encounters_concierge,ART-69,new,768,960,384,480,Concierge (npc.encounters.concierge)
+sprite.portraits.encounters_deserter,ART-69,new,768,960,384,480,Private Lowe (npc.encounters.deserter)
+sprite.portraits.encounters_filter_a,ART-69,new,768,960,384,480,Tall stranger (npc.encounters.filter_a)
+sprite.portraits.encounters_filter_b,ART-69,new,768,960,384,480,Short stranger (npc.encounters.filter_b)
+sprite.portraits.encounters_hauler,ART-69,new,768,960,384,480,Ferryman with a crate (npc.encounters.hauler)
+sprite.portraits.encounters_hunter,ART-69,new,768,960,384,480,Hunter in a snare (npc.encounters.hunter)
+sprite.portraits.encounters_jumper,ART-69,new,768,960,384,480,Woman with a rope (npc.encounters.jumper)
+sprite.portraits.encounters_lemonade,ART-69,new,768,960,384,480,Woman with a lemonade stand (npc.encounters.lemonade)
+sprite.portraits.encounters_lineman,ART-69,new,768,960,384,480,Hollis from Crew Four (npc.encounters.lineman)
+sprite.portraits.encounters_patrol,ART-69,new,768,960,384,480,Authority sergeant (npc.encounters.patrol)
+sprite.portraits.encounters_patrol_b,ART-69,new,768,960,384,480,Authority private (npc.encounters.patrol_b)
+sprite.portraits.encounters_pedlar,ART-69,new,768,960,384,480,Peddler (npc.encounters.pedlar)
+sprite.portraits.encounters_pilgrim,ART-69,new,768,960,384,480,Pilgrim (npc.encounters.pilgrim)
+sprite.portraits.encounters_pilgrim_b,ART-69,new,768,960,384,480,Second pilgrim (npc.encounters.pilgrim_b)
+sprite.portraits.encounters_signaler,ART-69,new,768,960,384,480,Woman at a tire fire (npc.encounters.signaler)
+sprite.portraits.encounters_siphoner,ART-69,new,768,960,384,480,Man with a hose (npc.encounters.siphoner)
+sprite.portraits.encounters_stowaway,ART-69,new,768,960,384,480,Stowaway (npc.encounters.stowaway)
+sprite.portraits.encounters_sweeper,ART-69,new,768,960,384,480,Woman with a broom (npc.encounters.sweeper)
+sprite.portraits.encounters_teacher,ART-69,new,768,960,384,480,Mrs. Abbott (npc.encounters.teacher)
+sprite.portraits.encounters_toll,ART-69,new,768,960,384,480,Man with a clipboard (npc.encounters.toll)
+sprite.portraits.encounters_toll_mate,ART-69,new,768,960,384,480,Quiet one (npc.encounters.toll_mate)
+sprite.portraits.encounters_traveller,ART-69,new,768,960,384,480,Traveler (npc.encounters.traveller)
+sprite.portraits.encounters_walker,ART-69,new,768,960,384,480,Woman with a stroller (npc.encounters.walker)
+sprite.portraits.encounters_walker_b,ART-69,new,768,960,384,480,Boy's father (npc.encounters.walker_b)
+sprite.portraits.encounters_widow,ART-69,new,768,960,384,480,Woman with firewood (npc.encounters.widow)
+sprite.portraits.main_aurel,ART-69,new,768,960,384,480,Mother Aurel (npc.main.aurel)
+sprite.portraits.main_brandt,ART-69,new,768,960,384,480,Tobias Brandt (npc.main.brandt)
+sprite.portraits.main_hale,ART-69,new,768,960,384,480,Corporal Hale (npc.main.hale)
+sprite.portraits.main_kowal,ART-69,new,768,960,384,480,Magda Kowal (npc.main.kowal)
+sprite.portraits.main_lindqvist,ART-69,new,768,960,384,480,Ruth Lindqvist (npc.main.lindqvist)
+sprite.portraits.main_osei,ART-69,new,768,960,384,480,Marguerite Osei (npc.main.osei)
+sprite.portraits.main_reyes,ART-69,new,768,960,384,480,Captain Dana Reyes (npc.main.reyes)
+sprite.portraits.main_sayre,ART-69,new,768,960,384,480,Emmett Sayre (npc.main.sayre)
+sprite.portraits.main_solvay,ART-69,new,768,960,384,480,Imre Solvay (npc.main.solvay)
+sprite.portraits.main_strand,ART-69,new,768,960,384,480,Deputy Director Strand (npc.main.strand)
+sprite.portraits.main_tran,ART-69,new,768,960,384,480,Josie Tran (npc.main.tran)
+sprite.portraits.main_wren,ART-69,new,768,960,384,480,Wren (npc.main.wren)
+sprite.portraits.night_visits_neighbour,ART-69,new,768,960,384,480,Neighbor (npc.night_visits.neighbour)
+sprite.portraits.night_visits_private,ART-69,new,768,960,384,480,Authority private (npc.night_visits.private)
+sprite.portraits.night_visits_sister,ART-69,new,768,960,384,480,Choir sister (npc.night_visits.sister)
+sprite.portraits.night_visits_smuggler,ART-69,new,768,960,384,480,Ferryman (npc.night_visits.smuggler)
+sprite.portraits.paper_drost,ART-69,new,768,960,384,480,Lieutenant Drost (npc.paper.drost)
+sprite.portraits.paper_hand_1,ART-69,new,768,960,384,480,Contractor (npc.paper.hand_1)
+sprite.portraits.paper_hand_2,ART-69,new,768,960,384,480,Contractor (npc.paper.hand_2)
+sprite.portraits.paper_ilves,ART-69,new,768,960,384,480,Corporal Ilves (npc.paper.ilves)
+sprite.portraits.paper_mott,ART-69,new,768,960,384,480,Sergeant Mott (npc.paper.mott)
+sprite.portraits.paper_nell,ART-69,new,768,960,384,480,Nell (npc.paper.nell)
+sprite.portraits.side_driver,ART-69,new,768,960,384,480,Ambulance driver (npc.side.driver)
+sprite.portraits.side_lineman,ART-69,new,768,960,384,480,Osk Lindgren (npc.side.lineman)
+sprite.portraits.side_lookout,ART-69,new,768,960,384,480,"Lookout, Tower 4 (npc.side.lookout)"
+sprite.portraits.side_walker,ART-69,new,768,960,384,480,The string man (npc.side.walker)
+sprite.portraits.stacks_mercer,ART-69,new,768,960,384,480,Odile Mercer (npc.stacks.mercer)
+sprite.portraits.stacks_ruiz,ART-69,new,768,960,384,480,Carmen Ruiz (npc.stacks.ruiz)
+sprite.portraits.stacks_tam,ART-69,new,768,960,384,480,Old Tam (npc.stacks.tam)
+sprite.portraits.stacks_voss,ART-69,new,768,960,384,480,Emil Voss (npc.stacks.voss)
+sprite.brennock.billboard,ART-70,existing,768,128,384,64,
+sprite.brennock.bus,ART-70,existing,1344,384,672,192,
+sprite.brennock.gurney,ART-70,existing,256,104,128,52,
+sprite.brennock.helicopter,ART-70,existing,1152,640,576,320,
+sprite.brennock.market_stall,ART-70,existing,384,256,192,128,
+sprite.brennock.marquee,ART-70,existing,768,256,384,128,
+sprite.brennock.mast,ART-70,existing,1408,1408,704,704,
+sprite.brennock.nest,ART-70,existing,320,320,160,160,
+sprite.brennock.skylight_broken,ART-70,existing,256,256,128,128,
+sprite.brennock.uv_flood,ART-70,existing,128,128,64,64,
+sprite.brennock.uv_flood_on,ART-70,existing,128,128,64,64,
+sprite.brennock.water_tank,ART-70,existing,384,384,192,192,
+sprite.brennock.weak_roof,ART-70,existing,384,384,192,192,
+tile.brennock.asphalt,ART-70,existing,512,512,0,0,
+tile.brennock.concrete,ART-70,existing,512,512,0,0,
+tile.brennock.floor,ART-70,existing,768,768,0,0,
+tile.brennock.grass,ART-70,existing,512,512,0,0,
+tile.brennock.gravel,ART-70,existing,512,512,0,0,
+tile.brennock.parking,ART-70,existing,512,512,0,0,
+tile.brennock.roof,ART-70,existing,1024,1024,0,0,
+tile.brennock.wall,ART-70,existing,512,512,0,0,
+tile.brennock.water,ART-70,existing,512,512,0,0,
+sprite.stacks.boat,ART-71,existing,1248,448,624,224,
+sprite.stacks.bollard,ART-71,existing,80,80,40,40,
+sprite.stacks.boxcar,ART-71,existing,1568,416,784,208,
+sprite.stacks.cable_drum,ART-71,existing,224,224,112,112,
+sprite.stacks.column,ART-71,existing,448,448,224,224,
+sprite.stacks.container_blue,ART-71,existing,800,336,400,168,
+sprite.stacks.container_green,ART-71,existing,800,336,400,168,
+sprite.stacks.container_grey,ART-71,existing,800,336,400,168,
+sprite.stacks.container_open,ART-71,existing,800,336,400,168,
+sprite.stacks.container_red,ART-71,existing,800,336,400,168,
+sprite.stacks.cryo_tank,ART-71,existing,144,144,72,72,
+sprite.stacks.fish_crate,ART-71,existing,128,104,64,52,
+sprite.stacks.forklift,ART-71,existing,416,192,208,96,
+sprite.stacks.fuel_hose,ART-71,existing,384,128,192,64,
+sprite.stacks.girder,ART-71,existing,512,176,256,88,
+sprite.stacks.lab_bench,ART-71,existing,272,112,136,56,
+sprite.stacks.market_awning,ART-71,existing,512,320,256,160,
+sprite.stacks.net_pile,ART-71,existing,256,256,128,128,
+sprite.stacks.pipe_run,ART-71,existing,512,144,256,72,
+sprite.stacks.server_rack,ART-71,existing,128,144,64,72,
+sprite.stacks.silo,ART-71,existing,672,672,336,336,
+sprite.stacks.storage_tank,ART-71,existing,1056,1056,528,528,
+sprite.stacks.tank_wagon,ART-71,existing,1312,352,656,176,
+sprite.stacks.transformer,ART-71,existing,320,256,160,128,
+tile.stacks.asphalt,ART-71,existing,512,512,0,0,
+tile.stacks.concrete,ART-71,existing,512,512,0,0,
+tile.stacks.dirt,ART-71,existing,512,512,0,0,
+tile.stacks.floor,ART-71,existing,512,512,0,0,
+tile.stacks.grass,ART-71,existing,512,512,0,0,
+tile.stacks.gravel,ART-71,existing,512,512,0,0,
+tile.stacks.roof,ART-71,existing,512,512,0,0,
+tile.stacks.wall,ART-71,existing,512,512,0,0,
+tile.stacks.water,ART-71,existing,512,512,0,0,
+sprite.coldwater.airplane,ART-72,existing,1152,1408,576,704,
+sprite.coldwater.altar,ART-72,existing,256,128,128,64,
+sprite.coldwater.beehive,ART-72,existing,112,112,56,56,
+sprite.coldwater.boat,ART-72,existing,512,192,256,96,
+sprite.coldwater.campfire,ART-72,existing,192,192,96,96,
+sprite.coldwater.clothes_line,ART-72,existing,512,72,256,36,
+sprite.coldwater.effigy,ART-72,existing,256,256,128,128,
+sprite.coldwater.hay_bale,ART-72,existing,224,192,112,96,
+sprite.coldwater.headframe,ART-72,existing,768,768,384,384,
+sprite.coldwater.horn,ART-72,existing,144,128,72,64,
+sprite.coldwater.horn_on,ART-72,existing,144,128,72,64,
+sprite.coldwater.log_pile,ART-72,existing,544,320,272,160,
+sprite.coldwater.mine_cart,ART-72,existing,240,176,120,88,
+sprite.coldwater.ore_chute,ART-72,existing,384,256,192,128,
+sprite.coldwater.pit_prop,ART-72,existing,384,56,192,28,
+sprite.coldwater.saw_bench,ART-72,existing,640,224,320,112,
+sprite.coldwater.silo,ART-72,existing,832,832,416,416,
+sprite.coldwater.tent,ART-72,existing,368,304,184,152,
+sprite.coldwater.tractor,ART-72,existing,512,320,256,160,
+sprite.coldwater.tyre_swing,ART-72,existing,128,128,64,64,
+sprite.coldwater.vat,ART-72,existing,256,256,128,128,
+tile.coldwater.corn,ART-72,existing,512,512,0,0,
+tile.coldwater.dirt,ART-72,existing,512,512,0,0,
+tile.coldwater.fern,ART-72,existing,512,512,0,0,
+tile.coldwater.forest,ART-72,existing,512,512,0,0,
+tile.coldwater.grass,ART-72,existing,512,512,0,0,
+tile.coldwater.gravel,ART-72,existing,512,512,0,0,
+tile.coldwater.roof,ART-72,existing,512,512,0,0,
+tile.coldwater.stubble,ART-72,existing,512,512,0,0,
+tile.coldwater.wall,ART-72,existing,512,512,0,0,
+sprite.buffer.ammo_crate,ART-73,existing,160,112,80,56,
+sprite.buffer.antenna,ART-73,existing,400,400,200,200,
+sprite.buffer.army_truck,ART-73,existing,864,352,432,176,
+sprite.buffer.barrier,ART-73,existing,384,128,192,64,
+sprite.buffer.blast_wall,ART-73,existing,512,112,256,56,
+sprite.buffer.crater,ART-73,existing,448,448,224,224,
+sprite.buffer.desk_radio,ART-73,existing,256,128,128,64,
+sprite.buffer.fuel_bladder,ART-73,existing,512,352,256,176,
+sprite.buffer.guard_booth,ART-73,existing,256,256,128,128,
+sprite.buffer.razor_wire,ART-73,existing,512,80,256,40,
+sprite.buffer.stump,ART-73,existing,128,128,64,64,
+sprite.buffer.tent,ART-73,existing,800,544,400,272,
+sprite.buffer.watchtower,ART-73,existing,384,384,192,192,
+tile.buffer.asphalt,ART-73,existing,512,512,0,0,
+tile.buffer.concrete,ART-73,existing,512,512,0,0,
+tile.buffer.dirt,ART-73,existing,512,512,0,0,
+tile.buffer.gravel,ART-73,existing,512,512,0,0,
+tile.buffer.scorched,ART-73,existing,1024,1024,0,0,
+tile.buffer.wall,ART-73,existing,512,512,0,0,
+sprite.air.helicopter,ART-77,existing,1344,512,672,256,
+sprite.air.rotor,ART-77,existing,1344,1344,672,672,
+sprite.air.rotor_short,ART-77,existing,1344,1344,672,672,
+sprite.buffer.mine,ART-78,existing,64,64,32,32,
+sprite.buffer.mine_sign,ART-78,existing,96,64,48,32,
+sprite.stacks.cable_end,ART-78,existing,144,112,72,56,
+sprite.stacks.control_desk,ART-78,existing,384,128,192,64,
+sprite.stacks.conveyor,ART-78,existing,512,144,256,72,
+sprite.stacks.crane_cab,ART-78,existing,384,384,192,192,
+sprite.stacks.crane_control,ART-78,existing,128,112,64,56,
+sprite.stacks.crane_leg,ART-78,existing,192,192,96,96,
+sprite.stacks.crane_load,ART-78,existing,352,288,176,144,
+sprite.stacks.crane_trolley,ART-78,existing,176,192,88,96,
+sprite.stacks.gantry_stairs,ART-78,existing,384,192,192,96,
+sprite.stacks.leak,ART-78,existing,160,96,80,48,
+sprite.stacks.rail_switch,ART-78,existing,192,128,96,64,
+sprite.stacks.shutter,ART-78,existing,128,128,64,64,
+sprite.stacks.valve,ART-78,existing,128,128,64,64,
+sprite.story.ash_field,ART-80,existing,960,540,480,270,
+sprite.story.bridge_dawn,ART-80,existing,960,540,480,270,
+sprite.story.bus_shelter,ART-80,existing,960,540,480,270,
+sprite.story.buses,ART-80,existing,960,540,480,270,
+sprite.story.choir_hall,ART-80,existing,960,540,480,270,
+sprite.story.companions,ART-80,existing,960,540,480,270,
+sprite.story.curtains,ART-80,existing,960,540,480,270,
+sprite.story.diner,ART-80,existing,960,540,480,270,
+sprite.story.field_road,ART-80,existing,960,540,480,270,
+sprite.story.helicopter,ART-80,existing,960,540,480,270,
+sprite.story.line_gate,ART-80,existing,960,540,480,270,
+sprite.story.lineworker,ART-80,existing,960,540,480,270,
+sprite.story.mast_night,ART-80,existing,960,540,480,270,
+sprite.story.mine_mouth,ART-80,existing,960,540,480,270,
+sprite.story.motel,ART-80,existing,960,540,480,270,
+sprite.story.phone_box,ART-80,existing,960,540,480,270,
+sprite.story.planes_high,ART-80,existing,960,540,480,270,
+sprite.story.porch,ART-80,existing,960,540,480,270,
+sprite.story.radio_set,ART-80,existing,960,540,480,270,
+sprite.story.river_boat,ART-80,existing,960,540,480,270,
+sprite.story.river_dawn,ART-80,existing,960,540,480,270,
+sprite.story.skyline_dark,ART-80,existing,960,540,480,270,
+sprite.story.stay,ART-80,existing,960,540,480,270,
+sprite.story.stones,ART-80,existing,960,540,480,270,
+sprite.story.town_burning,ART-80,existing,960,540,480,270,
+sprite.story.ward,ART-80,existing,960,540,480,270,
+sprite.story.wire,ART-80,existing,960,540,480,270,
+icon.badges.air,ART-85,new,256,256,128,128,Off the ground. Borrows icon.air.rotor_blade
+icon.badges.all_companions,ART-85,new,256,256,128,128,A full table. Borrows icon.items.canned_food
+icon.badges.all_dens,ART-85,new,256,256,128,128,Nothing sleeps here. Borrows icon.arsenal.uv_torch
+icon.badges.all_regions,ART-85,new,256,256,128,128,All of Calder. Borrows icon.arsenal.binoculars
+icon.badges.all_skills,ART-85,new,256,256,128,128,Nothing left to learn. Borrows icon.crafting.blueprint
+icon.badges.allied,ART-85,new,256,256,128,128,One of ours. Borrows icon.arsenal.handler_jacket
+icon.badges.ash,ART-85,new,256,256,128,128,Ash. Borrows icon.hideout.trap_fire
+icon.badges.brennock,ART-85,new,256,256,128,128,Across the bridge. Borrows icon.items.gate_key
+icon.badges.company,ART-85,new,256,256,128,128,Nobody left behind. Borrows icon.items.water_bottle
+icon.badges.craft,ART-85,new,256,256,128,128,"Made, not found. Borrows icon.items.tape"
+icon.badges.deep_choir,ART-85,new,256,256,128,128,The last hymn. Borrows icon.items.bloom
+icon.badges.den_mother,ART-85,new,256,256,128,128,House call. Borrows icon.arsenal.night_goggles
+icon.badges.every_way,ART-85,new,256,256,128,128,Every way out. Borrows icon.app.game
+icon.badges.first_companion,ART-85,new,256,256,128,128,Room for one more. Borrows icon.crafting.hot_meal
+icon.badges.first_den,ART-85,new,256,256,128,128,Lights on. Borrows icon.hideout.uv_lamp
+icon.badges.first_night,ART-85,new,256,256,128,128,Still here. Borrows icon.arsenal.headlamp
+icon.badges.foreman,ART-85,new,256,256,128,128,End of shift. Borrows icon.arsenal.rebar_maul
+icon.badges.gavel,ART-85,new,256,256,128,128,Adjourned. Borrows icon.arsenal.kevlar_vest
+icon.badges.harsh,ART-85,new,256,256,128,128,The hard way. Borrows icon.arsenal.boar_spear
+icon.badges.heist,ART-85,new,256,256,128,128,Borrowed. Borrows icon.items.lockpick
+icon.badges.home,ART-85,new,256,256,128,128,A door that closes. Borrows icon.items.shop_key
+icon.badges.hundred,ART-85,new,256,256,128,128,Necessary work. Borrows icon.arsenal.nail_bat
+icon.badges.jobs,ART-85,new,256,256,128,128,Odd jobs. Borrows icon.arsenal.crowbar
+icon.badges.kin,ART-85,new,256,256,128,128,It listens back. Borrows icon.items.suppressant
+icon.badges.nightjar,ART-85,new,256,256,128,128,It hunted you. Borrows icon.weapons.crossbow
+icon.badges.paper,ART-85,new,256,256,128,128,Somebody else. Borrows icon.arsenal.prophylactic
+icon.badges.quiet,ART-85,new,256,256,128,128,Quiet hands. Borrows icon.arsenal.combat_knife
+icon.badges.river,ART-85,new,256,256,128,128,Past the boom. Borrows icon.weapons.flare_gun
+icon.badges.roost,ART-85,new,256,256,128,128,Off the roof. Borrows icon.items.grapple_line
+icon.badges.seat,ART-85,new,256,256,128,128,The seat. Borrows icon.arsenal.riot_helmet
+icon.badges.side_all,ART-85,new,256,256,128,128,Nobody forgotten. Borrows icon.items.first_aid_kit
+icon.badges.side_five,ART-85,new,256,256,128,128,Other people. Borrows icon.items.bandage
+icon.badges.siege,ART-85,new,256,256,128,128,Not tonight. Borrows icon.hideout.trap_spikes
+icon.badges.signal,ART-85,new,256,256,128,128,On the air. Borrows icon.items.battery
+icon.badges.skill,ART-85,new,256,256,128,128,What the work taught you. Borrows icon.arsenal.multitool
+icon.badges.stay,ART-85,new,256,256,128,128,There you are. Borrows icon.arsenal.bloom_extract
+icon.badges.telephone,ART-85,new,256,256,128,128,A gray telephone. Borrows icon.items.electronics
+icon.badges.ten_nights,ART-85,new,256,256,128,128,Ten mornings. Borrows icon.arsenal.caffeine_pills
+icon.badges.thousand,ART-85,new,256,256,128,128,You stopped counting. Borrows icon.arsenal.sledgehammer
+icon.badges.under,ART-85,new,256,256,128,128,Under the Line. Borrows icon.weapons.pipe_bomb
+sprite.plates.bloater,ART-86,new,1024,1024,512,512,"field guide plate, enemy.bloater"
+sprite.plates.brute,ART-86,new,1024,1024,512,512,"field guide plate, enemy.brute"
+sprite.plates.caller,ART-86,new,1024,1024,512,512,"field guide plate, enemy.caller"
+sprite.plates.cantor,ART-86,new,1024,1024,512,512,"field guide plate, enemy.cantor"
+sprite.plates.choir_acolyte,ART-86,new,1024,1024,512,512,"field guide plate, enemy.choir_acolyte"
+sprite.plates.crawler,ART-86,new,1024,1024,512,512,"field guide plate, enemy.crawler"
+sprite.plates.deep_choir,ART-86,new,1024,1024,512,512,"field guide plate, enemy.deep_choir"
+sprite.plates.deep_choir_voice,ART-86,new,1024,1024,512,512,"field guide plate, enemy.deep_choir_voice"
+sprite.plates.den_brood,ART-86,new,1024,1024,512,512,"field guide plate, enemy.den_brood"
+sprite.plates.den_mother,ART-86,new,1024,1024,512,512,"field guide plate, enemy.den_mother"
+sprite.plates.drift,ART-86,new,1024,1024,512,512,"field guide plate, enemy.drift"
+sprite.plates.fca_drone,ART-86,new,1024,1024,512,512,"field guide plate, enemy.fca_drone"
+sprite.plates.fca_searchlight,ART-86,new,1024,1024,512,512,"field guide plate, enemy.fca_searchlight"
+sprite.plates.fca_trooper,ART-86,new,1024,1024,512,512,"field guide plate, enemy.fca_trooper"
+sprite.plates.fca_turret,ART-86,new,1024,1024,512,512,"field guide plate, enemy.fca_turret"
+sprite.plates.foreman,ART-86,new,1024,1024,512,512,"field guide plate, enemy.foreman"
+sprite.plates.gavel,ART-86,new,1024,1024,512,512,"field guide plate, enemy.gavel"
+sprite.plates.husk,ART-86,new,1024,1024,512,512,"field guide plate, enemy.husk"
+sprite.plates.lurker,ART-86,new,1024,1024,512,512,"field guide plate, enemy.lurker"
+sprite.plates.nightjar,ART-86,new,1024,1024,512,512,"field guide plate, enemy.nightjar"
+sprite.plates.river_patrol,ART-86,new,1024,1024,512,512,"field guide plate, enemy.river_patrol"
+sprite.plates.roost_alpha,ART-86,new,1024,1024,512,512,"field guide plate, enemy.roost_alpha"
+sprite.plates.roost_young,ART-86,new,1024,1024,512,512,"field guide plate, enemy.roost_young"
+sprite.plates.scavenger,ART-86,new,1024,1024,512,512,"field guide plate, enemy.scavenger"
+sprite.plates.scavenger_gunman,ART-86,new,1024,1024,512,512,"field guide plate, enemy.scavenger_gunman"
+sprite.plates.shrieker,ART-86,new,1024,1024,512,512,"field guide plate, enemy.shrieker"
+sprite.plates.spitter,ART-86,new,1024,1024,512,512,"field guide plate, enemy.spitter"
+sprite.plates.sprinter,ART-86,new,1024,1024,512,512,"field guide plate, enemy.sprinter"
+icon.app.game,ART-87,existing,,,,,
+icon.app.windows,ART-87,existing,,,,,

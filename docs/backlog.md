@@ -1,6 +1,6 @@
 # Escape: backlog
 
-This is the build backlog for Escape. Read `docs/plan.md` first for the game design, the architecture and the rules for parallel work.
+This is the build backlog for Escape. Read `docs/plan.md` first for the game design, the architecture and the rules for parallel work. All items here are built. The work on new art and animation has a backlog of its own: [art/backlog.md](art/backlog.md).
 
 - There are 57 items: 1 foundation item, then five waves (A to E).
 - Each wave ends at a gate. Start a wave only after the gate before it has merged.
