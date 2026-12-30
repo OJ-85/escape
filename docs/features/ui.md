@@ -23,6 +23,7 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 - **A screen:** extend `UiScreen`, fill `content` in `_build()`, set `screen_id`, and open it with `push`. Everything focusable works with a gamepad, a keyboard and a mouse. Check it with a scenario that sends real gamepad events, like `tests/scenario/ui/test_ui_menus.gd`.
 - **An option of a new game:** use the `new_game_options` slot. It stands on the page after the choice of a slot. A method `start_question() -> UiConfirm` asks before the run starts, or returns null.
 - **A pause tab:** use the `pause_tabs` slot. Give the page something that can take the focus.
+- **An entry of the pause menu:** use the `pause_menu` slot, like `main_menu` below.
 - **An entry of the main menu:** use the `main_menu` slot with a `UiScreen` and `params.title_key`. With `is_available()` it can stay hidden until there is something to show.
 - **A display widget:** use the `hud` slot, and name an `area` in the entry's `params`: `left` (clock, tasks, home), `centre` (a boss, a finale), `right` (notifications) or `bottom` (lines and hints). An area stacks its widgets by `order`, moves out of the way of the others and stays inside `UiSafeArea`, so a widget with an area must not set its own position. A widget without one places itself. If that is in a lower corner, add it to the group `UiHudShell.CORNER`, and the text at the bottom goes above it.
 - The display is hidden while the game is paused. `"in_menus": true` keeps a widget in view.

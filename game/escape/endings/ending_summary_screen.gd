@@ -1,10 +1,13 @@
 class_name EndingSummaryScreen
 extends UiScreen
-## The last page of a run: what it is called, how it went, and where to go from here.
+## The last page of a run: what it is called, how it went, and where to go from here. Entries of
+## the slot `run_summary` add to how it went.
 
 const WIDTH: float = 900.0
+const SLOT: StringName = &"run_summary"
 
 var _outcome: EscapeOutcome = null
+var _ways_on: VBoxContainer = UiKit.column(14)
 
 
 static func create(outcome: EscapeOutcome) -> EndingSummaryScreen:
@@ -52,19 +55,26 @@ func _build() -> void:
 	column.add_child(_wrapped(UiKit.label(_title(), UiKit.TITLE)))
 	for line: String in _facts():
 		column.add_child(_wrapped(UiKit.plain_label(line)))
+	Extensions.attach(SLOT, column)
 	var gap: Control = Control.new()
 	gap.custom_minimum_size.y = 24.0
 	column.add_child(gap)
+	column.add_child(_ways_on)
 	for save: SaveInfo in resumable():
 		var button: Button = UiKit.button("", resume.bind(save.id), UiKit.LIST_BUTTON)
 		button.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		button.text = Localization.text(&"escape.ending.resume", {"day": save.day})
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		column.add_child(button)
+		_ways_on.add_child(button)
 	var next: String = "escape.ending.%s" % ("next" if has_credits(_outcome) else "menu")
 	var leave: Button = UiKit.button(next, close, UiKit.LIST_BUTTON)
 	leave.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	column.add_child(leave)
+	_ways_on.add_child(leave)
+
+
+## What was added above may have buttons too, but going on comes first.
+func _first_focus() -> Control:
+	return UiKit.first_focus(_ways_on)
 
 
 ## An ending without a definition may still have a name.

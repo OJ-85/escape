@@ -1,0 +1,42 @@
+keys,en
+replay.plus.title,New Game Plus
+replay.plus.off,Off
+replay.plus.off.about,"You start from nothing, as the first time."
+replay.plus.on.about,"New Game Plus {step}. You keep the skill levels of that run and the {count} skills you learned, and nothing else. The nights are harder."
+replay.seed.title,Map and supplies
+replay.seed.any,A new one
+replay.seed.any.about,"Streets, dens and supplies nobody has seen before. Press to enter a run code or words of your own."
+replay.seed.words,These words make a state of their own. The same words always make the same one.
+replay.seed.broken,"There is a mistake in this code. You can still use it, but it will not be the state that was meant."
+replay.seed.code,"The same streets, dens and supplies as in the run with this code. It was played on {rules}. A different difficulty changes how much there is to find."
+replay.seed.enter,Enter a run code
+replay.seed.placeholder,Run code or any words
+replay.seed.use,Use it
+replay.seed.delete,Delete
+replay.seed.clear,Clear
+replay.code,Run code
+replay.code.copy,Copy
+replay.code.copied,Copied
+replay.code.about,"Give the code to somebody, or enter it for a new game: it leads to the same streets, dens and supplies."
+replay.rules.open_clock,no deadline
+replay.rules.plus,New Game Plus {step}
+replay.run.title,This run
+replay.run.name,"{ending}, day {day}"
+replay.run.partial,This run began before the game kept count. Some numbers are too low.
+replay.fact.playtime,Time played
+replay.fact.distance,Distance covered
+replay.fact.miles,{miles} mi
+replay.fact.infected,Infected killed
+replay.fact.people,People killed
+replay.fact.searched,Containers searched
+replay.fact.crafted,Things made
+replay.fact.dens,Dens cleared
+replay.fact.quests,Jobs finished
+replay.fact.deaths,Deaths
+replay.fact.perks,Skills learned
+replay.past.title,Past runs
+replay.past.one,Past run
+replay.past.runs,Runs
+replay.past.routes,"Earliest escape (highest New Game Plus)"
+replay.past.times,Escapes
+replay.past.day,Day {day}
