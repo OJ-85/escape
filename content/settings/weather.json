@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.accessibility.flashes",
+    "order": 40,
     "name_key": "weather.setting.flashes",
     "category": "accessibility",
     "type": "range",

@@ -30,7 +30,7 @@ button { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent
 #touch button.on small { color: #14100a; }
 #touch.menu { pointer-events: none; }
 #touch.menu button { pointer-events: auto; }
-#touch.menu button.fight { display: none; }
+#touch.menu button:not(.back), #touch:not(.menu) .back { display: none; }
 #touch button.wide { border-radius: 8px; height: 34px; width: 54px; font-size: 12px; transform: none; }
 .stick { position: absolute; width: 112px; height: 112px; margin: -56px; border-radius: 50%; border: 1.5px solid #d9d3c540; pointer-events: none; }
 .stick i { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px; border-radius: 50%; background: #d9d3c555; }
@@ -313,15 +313,15 @@ if (isTouch) {
 		['B', 'Dodge', 1, 'right', 52, 172],
 		['LT', 'Block', 6, 'right', 246, 52],
 		['Y', 'Tool', 3, 'right', 262, 112, 44],
-		['R3', 'Crouch', 11, 'left', 196, 44],
+		['R3', 'Crouch', 11, 'left', 250, 44],
 	];
 	const WIDE = [
 		['Bag', 8, 'right', 72], ['Pause', 9, 'right', 10], ['RB heavy', 5, 'right', 134], ['LB shove', 4, 'right', 196],
 		['Light', 12, 'left', 10], ['Heal', 13, 'left', 72], ['◀ item', 14, 'left', 134], ['item ▶', 15, 'left', 196],
 	];
-	// Tabs, accept, back and pause are also for menus. The rest only gets in the way there.
-	const IN_MENUS = [0, 1, 4, 5, 9];
 	const layer = $('touch');
+	// Shares of the screen that the buttons cover: the row at the top, and the lower right corner.
+	window.escapeCovers = () => [44 / innerHeight, 288 / innerWidth, 204 / innerHeight].join(' ');
 	// Called by the game. In menus the picture gets the touches itself, so lists and sliders work.
 	window.escapePlaying = (playing) => {
 		layer.classList.toggle('menu', !playing);
@@ -329,7 +329,6 @@ if (isTouch) {
 	};
 	const add = (label, caption, button) => {
 		const node = document.createElement('button');
-		if (!IN_MENUS.includes(button)) node.classList.add('fight');
 		node.tabIndex = -1;
 		node.textContent = label;
 		if (caption) node.append(Object.assign(document.createElement('small'), { textContent: caption }));
@@ -349,6 +348,12 @@ if (isTouch) {
 		const node = add(label, caption, button);
 		node.style.cssText = `${side}:${x}px;bottom:${y}px;${d ? `--d:${d}px;` : ''}${side === 'left' ? 'transform:translate(-50%,50%)' : ''}`;
 	}
+	// Menus are touched directly. Only a way back is left, for a screen that shows none.
+	const back = add('Back', '', 1);
+	back.classList.add('wide', 'back');
+	back.style.cssText = 'right:10px;top:8px';
+	back.hidden = true;
+	window.escapeNeedsBack = (needed) => { back.hidden = !needed; };
 	for (const [label, button, side, x] of WIDE) {
 		const node = add(label, '', button);
 		node.classList.add('wide');

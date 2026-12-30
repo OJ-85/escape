@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.audio.master",
+    "order": 10,
     "name_key": "settings.audio.master",
     "category": "audio",
     "type": "range",
@@ -8,6 +9,7 @@
   },
   {
     "id": "setting.audio.music",
+    "order": 20,
     "name_key": "settings.audio.music",
     "category": "audio",
     "type": "range",
@@ -15,6 +17,7 @@
   },
   {
     "id": "setting.audio.sfx",
+    "order": 30,
     "name_key": "settings.audio.sfx",
     "category": "audio",
     "type": "range",
@@ -22,6 +25,7 @@
   },
   {
     "id": "setting.audio.ambience",
+    "order": 50,
     "name_key": "settings.audio.ambience",
     "category": "audio",
     "type": "range",
@@ -29,6 +33,7 @@
   },
   {
     "id": "setting.audio.ui",
+    "order": 60,
     "name_key": "settings.audio.ui",
     "category": "audio",
     "type": "range",
@@ -36,6 +41,7 @@
   },
   {
     "id": "setting.audio.voice",
+    "order": 40,
     "name_key": "settings.audio.voice",
     "category": "audio",
     "type": "range",

@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.video.film_grain",
+    "order": 60,
     "name_key": "art.setting.film_grain",
     "category": "video",
     "type": "range",
@@ -8,6 +9,7 @@
   },
   {
     "id": "setting.video.vignette",
+    "order": 70,
     "name_key": "art.setting.vignette",
     "category": "video",
     "type": "range",

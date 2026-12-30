@@ -13,7 +13,7 @@
 ## How it differs from the desktop
 
 - **Keys.** Crouch is C, dodge is Z and crafting is B (`UiBindings.WEB_KEYS`). Browsers keep Ctrl and Alt combinations: crouching forward with Ctrl+W would close the tab.
-- **Touch.** On phones and tablets the page draws a gamepad over the picture and reports it as a real one, so prompts and menus need nothing extra. Dragging on the left moves, pushing further runs, dragging on the right aims, and a tap is a click. In menus the game gets the touches itself.
+- **Touch.** On phones and tablets the page draws a gamepad over the picture and reports it as a real one, so prompts and menus need nothing extra. Dragging on the left moves, pushing further runs, dragging on the right aims, and a tap is a click. The page says how much of the picture its buttons cover (`escapeCovers`), and the display stays clear of that (`UiSafeArea`). In menus the buttons are gone and the game gets the touches itself: a tap counts as the gamepad and not as a mouse (`UiService.is_touch`), and every `UiPrompt` is a button. The page adds "Back" for a screen without a way back of its own (`FlowBrowserBack`).
 - **Threads.** The build uses none, so it needs no special headers from the host. Loading a region stops the picture for a few seconds.
 - **Sound.** The browser plays the sounds, so effects on audio buses, such as muffling and echo, are not heard. Volume and direction are.
 - **Music** arrives after the game has started, all but the menu's. Until then play is without music.

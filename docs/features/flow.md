@@ -52,7 +52,7 @@ Nothing is saved while the player is dead or outside a run, such as in a sandbox
 
 ## Settings
 
-`FlowSettings` resets unusable values at start, writes changes to disk one second after the last one, and applies `setting.video.window_mode`, `vsync`, `frame_limit` and `resolution`. A resolution of 1080 draws at most 1080 lines and stretches them, which only helps on a larger screen. Tests and sandboxes do not start it.
+`FlowSettings` resets unusable values at start, writes changes to disk one second after the last one, and applies `setting.video.window_mode`, `vsync`, `frame_limit` and `resolution`. Fewer lines than the window has are drawn small and stretched; the content scale factor shrinks with them, so the same part of the world stays in view. `setting.video.monitor` moves the window to another screen; a monitor that is gone means the main one. Tests and sandboxes do not start it.
 
 ## Tuning
 

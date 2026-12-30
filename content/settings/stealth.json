@@ -1,6 +1,7 @@
 [
   {
     "id": "setting.interface.awareness",
+    "order": 45,
     "name_key": "stealth.setting.awareness",
     "category": "interface",
     "type": "choice",

@@ -21,12 +21,7 @@ func _body() -> Control:
 	_list.custom_minimum_size.x = MAIN_MENU_WIDTH
 	_list.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_fill()
-	if not _for_new_game:
-		return _list
-	var rows: VBoxContainer = UiKit.column(24)
-	rows.add_child(_list)
-	Extensions.attach(&"new_game_options", rows)
-	return rows
+	return _list
 
 
 func _resumed() -> void:
@@ -54,13 +49,18 @@ func _pick(slot: StringName) -> void:
 	if not _for_new_game:
 		push(UiSavesScreen.create(slot))
 	elif UiRun.saves_of(slot).is_empty():
-		UiRun.new_game(slot)
+		_set_up(slot)
 	else:
 		var question: UiConfirm = UiConfirm.create(
 			&"ui.saves.replace", &"ui.saves.replace_text", &"ui.saves.replace_action"
 		)
-		question.confirmed.connect(UiRun.new_game.bind(slot))
+		question.confirmed.connect(_set_up.bind(slot))
 		push(question)
+
+
+## The old run goes only when the new one starts.
+func _set_up(slot: StringName) -> void:
+	push(UiRunSetupScreen.create(slot))
 
 
 ## A wide button with a title on the left and details on the right.

@@ -9,7 +9,23 @@ const ENGINE: String = "Godot Engine"
 
 
 static func read() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string(FILE)) as Dictionary
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE)) as Dictionary
+	data["sections"] = filled(data["sections"] as Array)
+	return data
+
+
+## Without the names that nobody has filled in yet, which stand in brackets, and without the
+## sections that have no others.
+static func filled(sections: Array) -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for section: Dictionary in sections:
+		var known: Dictionary = section.duplicate()
+		known["names"] = (section["names"] as Array).filter(
+			func(who: String) -> bool: return not who.begins_with("[")
+		)
+		if not (known["names"] as Array).is_empty():
+			result.append(known)
+	return result
 
 
 ## Everything with a licence that has to come with the game: `name` and `text`.

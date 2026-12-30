@@ -5,6 +5,7 @@ extends PanelContainer
 
 const BAR_SIZE: Vector2 = Vector2(150.0, 10.0)
 const SHORE_SIZE: Vector2 = Vector2(90.0, 10.0)
+const YARDS_IN_A_METRE: float = 1.09361
 
 var _bar: ProgressBar = null
 var _shore: ProgressBar = null
@@ -71,14 +72,14 @@ func _add_bar(row: HBoxContainer, bar_size: Vector2, fill: StyleBoxFlat) -> Prog
 	return bar
 
 
-## Metres to the end of the river, or how many buoys are left.
+## Yards to the end of the river, or how many buoys are left.
 func _way_left(run: RiverRun) -> String:
 	var last: MapMarker = run.course.gates.back()
 	if last.props.has("radius_m"):
 		return Localization.text(&"river.panel.buoys", {"count": run.course.gates_left()})
 	var left: float = last.global_position().x - run.boat.global_position.x
-	var metres: int = maxi(roundi(Units.to_metres(left) / 10.0) * 10, 0)
-	return Localization.text(&"river.panel.metres", {"count": metres})
+	var yards: int = maxi(roundi(Units.to_metres(left) * YARDS_IN_A_METRE / 10.0) * 10, 0)
+	return Localization.text(&"river.panel.metres", {"count": yards})
 
 
 func _word(row: HBoxContainer, width: float) -> Label:

@@ -36,6 +36,13 @@ static func new_game(slot: StringName) -> void:
 	flow().call(&"new_game", slot, randi())
 
 
+## False when the run could not be written, so that leaving would lose something.
+static func save_before_leaving() -> bool:
+	if flow() == null or not flow().has_method(&"save_before_leaving"):
+		return true
+	return flow().call(&"save_before_leaving") as bool
+
+
 static func open_menu() -> void:
 	flow().call(&"open_menu")
 
