@@ -179,6 +179,10 @@ func test_one_life_deletes_the_run() -> void:
 	assert_true(
 		await _bot.wait_until(func() -> bool: return GameFlow.state == GameFlow.State.MENU, 8.0)
 	)
+	# The menu opens after the state has changed. Left alone it would open over later tests.
+	assert_true(
+		await _bot.wait_until(func() -> bool: return get_tree().current_scene is UiMainMenu, 8.0)
+	)
 	assert_eq(_saves.saves_of(SLOT).size(), 0, "leaving does not save it again")
 	assert_false(_flow.can_continue())
 
