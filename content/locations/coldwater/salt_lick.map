@@ -1,0 +1,28 @@
+// The salt lick. The deer still come. Something waits for them now.
+@location location.coldwater.salt_lick
+@name coldwater.place.salt_lick
+@size 12 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+o prop asset=sprite.world.rock physics=low
+i tile asset=tile.coldwater.fern physics=veil
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.coldwater.venison
+S prop asset=sprite.world.rock_flat angle=20
+
+@level street
+ttgggEggghht
+tggggggggggh
+ggiiggggiigg
+giiggggggigg
+gggggSgggggg
+ggggSoSggzgg
+gggggSgggggg
+gigggggggigg
+giigg1gggiig
+hggggggggggt
+thgggEgggttt

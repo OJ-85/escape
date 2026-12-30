@@ -1,0 +1,34 @@
+// The bunk shack. Four hooks, three coats. A card game is still dealt.
+@location location.coldwater.loggers_shack
+@name coldwater.place.loggers_shack
+@size 13 13
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+f prop asset=sprite.world.log physics=low angle=10
+M prop asset=sprite.world.mattress angle=90
+z spawn enemy=enemy.husk state=dormant
+D prop asset=sprite.world.table physics=low
+1 container kind=crate loot=loot.common.bedroom
+2 container kind=crate loot=loot.coldwater.logger
+R room size=7x5 daylight=0.25
+S prop asset=sprite.world.chair angle=70
+
+@level street
+tggggggEggggg
+ggggggggggggg
+gg#########gg
+gg#RMwwMww#gg
+gg#wwwwwww#gg
+gg=wwSDSww+gg
+gg#wwwzwww#gg
+gg#Mw1wwMw#gg
+gg####=####gg
+gfgggggggggkg
+ggfgg2ggggggg
+gfggggggggggt
+gggggEggggggg

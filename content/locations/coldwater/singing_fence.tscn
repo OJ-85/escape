@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from singing_fence.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(1, 2, 3, 1, 5, 2, 3, 1, 9, 2, 3, 1, 1, 5, 3, 1, 9, 5, 3, 1, 1, 8, 3, 1, 5, 8, 3, 1, 9, 8, 3, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 108, 0, 148, 0, 204, 0, 212, 0, 300, 0, 332, 0, 352, 20, 52, 20, 108, 20, 148, 20, 204, 20, 212, 20, 300, 76, 212, 76, 244, 140, 52, 140, 108, 140, 148, 140, 204, 140, 244, 140, 300, 148, 52, 148, 108, 148, 244, 148, 300, 268, 52, 268, 108, 268, 244, 268, 300, 276, 52, 276, 108, 276, 148, 276, 204, 276, 244, 276, 300, 308, 300, 308, 332, 364, 300, 364, 332, 396, 52, 396, 108, 396, 148, 396, 204, 396, 244, 396, 300, 416, 0, 416, 52, 416, 108, 416, 148, 416, 204, 416, 212, 416, 244, 416, 300, 416, 332, 416, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 47, 48, 41, 31, 27, 23, 17, 9, 1), PackedInt32Array(1, 9, 10, 2), PackedInt32Array(17, 23, 24, 18), PackedInt32Array(27, 31, 32, 28), PackedInt32Array(41, 48, 49, 42), PackedInt32Array(2, 10, 18, 24, 28, 32, 42, 49, 50, 43, 33, 19, 11, 3), PackedInt32Array(3, 11, 12, 4), PackedInt32Array(19, 33, 34, 20), PackedInt32Array(43, 50, 51, 44), PackedInt32Array(4, 12, 20, 34, 44, 51, 52, 15, 13, 5), PackedInt32Array(5, 13, 14, 6), PackedInt32Array(15, 52, 53, 45, 35, 29, 25, 21, 16), PackedInt32Array(21, 25, 26, 22), PackedInt32Array(29, 35, 36, 30), PackedInt32Array(45, 53, 54, 46), PackedInt32Array(6, 14, 22, 26, 30, 36, 37, 38, 7), PackedInt32Array(39, 46, 54, 55, 40), PackedInt32Array(7, 38, 40, 55, 56, 8)])
+prop_cells = Array[Vector2i]([Vector2i(1, 1), Vector2i(11, 1), Vector2i(2, 2), Vector2i(6, 2), Vector2i(10, 2), Vector2i(5, 4), Vector2i(2, 5), Vector2i(10, 5), Vector2i(2, 8), Vector2i(6, 8), Vector2i(10, 8)])
+prop_assets = PackedStringArray("sprite.world.leaves_small", "sprite.world.leaves_small", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.chair", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.fence_wood", "sprite.world.fence_wood")
+prop_angles = PackedFloat32Array(20, 20, 0, 0, 0, 200, 0, 0, 0, 0, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"spawn", "cell": Vector2i(6, 6), "props": {"enemy": "enemy.caller", "state": "dormant"}}, {"type": &"container", "cell": Vector2i(1, 7), "props": {"kind": "crate", "loot": "loot.common.kitchen"}}, {"type": &"container", "cell": Vector2i(10, 9), "props": {"kind": "crate", "loot": "loot.common.bathroom"}}, {"type": &"exit", "cell": Vector2i(5, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(1, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(10, 9), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(5, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(1, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 51, -12, 51, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(5, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 83, -12, 83, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(11, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="SingingFence" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.coldwater.singing_fence"
+name_key = &"coldwater.place.singing_fence"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(13, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

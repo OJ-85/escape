@@ -1,0 +1,31 @@
+// The trapline. Pelts on a frame, scraped clean on one side only.
+@location location.coldwater.trapline
+@name coldwater.place.trapline
+@size 11 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+f prop asset=sprite.world.log physics=low angle=10
+O prop asset=sprite.coldwater.campfire
+1 container kind=crate loot=loot.coldwater.trapper
+F prop asset=sprite.coldwater.clothes_line physics=low
+B prop asset=sprite.world.workbench physics=low
+
+@level street
+tghggEggght
+ggggggggggg
+gg######ggg
+gg#wwwB#gkg
+gg#wwww+ggg
+gg#1www#ggg
+gg##=###ggg
+ggggggggggg
+gFgggFgggfg
+ggggggggggg
+tgggOggfggt
+gggggEggggg

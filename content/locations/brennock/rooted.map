@@ -1,0 +1,29 @@
+// Rooted. They sat down to rest. It has been a while.
+@location location.brennock.rooted
+@name brennock.place.rooted
+@size 12 11
+@tags scene bloom
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+K prop asset=sprite.world.den_cocoon physics=low
+H prop asset=sprite.world.den_threads angle=40
+J prop asset=sprite.world.den_threads_thin angle=120
+B prop asset=sprite.world.den_bloom
+1 container kind=crate loot=loot.common.night_growth
+S prop asset=sprite.world.bench_metal physics=low
+U tile asset=tile.world.growth
+
+@level street
+ggggggEggggg
+gggUUUUggggg
+ggUUHUUUUggg
+gUUISIUUJUgg
+gUUUUUUUUUgg
+gUJUKUUKUBgg
+ggUUUUHUUUgg
+ggBUU1UUUggg
+gggUUUUKUggg
+ggggUUJUgggg
+gggggEgggggg

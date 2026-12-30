@@ -1,0 +1,29 @@
+// The saw pit. Two men, one long blade. Only one pair of gloves was ever hung up.
+@location location.coldwater.saw_pit
+@name coldwater.place.saw_pit
+@size 14 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+k prop asset=sprite.world.leaves_small angle=20
+q prop asset=sprite.world.body_bag angle=80
+1 container kind=crate loot=loot.coldwater.logger_gear
+S prop asset=sprite.coldwater.saw_bench physics=low
+L prop asset=sprite.coldwater.log_pile physics=low angle=90
+U prop asset=sprite.buffer.stump physics=low
+
+@level street
+ggggggEggggggg
+gUgggggggggUgg
+ggggIIIIgggggg
+gUggILIIggUggg
+ggggIIIIgggggg
+gggggggggggggU
+gUggIIIggg1ggg
+ggggISIggggggg
+ggggIIIgggUggg
+gkgqggggggggkg
+gggggUgggggggg
+gggggggEgggggg

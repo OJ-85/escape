@@ -1,0 +1,27 @@
+// The tank. A water tank from ten floors up. It landed on the only hydrant in the street.
+@location location.brennock.roof_tank
+@name brennock.place.roof_tank
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+T prop asset=sprite.brennock.water_tank physics=low
+u prop asset=sprite.world.rubble angle=40
+H prop asset=sprite.world.hydrant physics=low
+1 container kind=crate loot=loot.common.hardware
+O prop asset=sprite.world.puddle
+
+@level street
+gggggEggggggg
+gguggggggOggg
+ggggggggggggg
+gOgggIIIgggug
+gggggITIggOgg
+gguggIIIggggg
+ggggggggggggg
+gggOgHgOggggg
+gg1ggggggugOg
+ggOgggggggggg
+gggggggEggggg

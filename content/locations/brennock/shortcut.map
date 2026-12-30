@@ -1,0 +1,27 @@
+// The way through. A fence with a neat square cut out of it. The cutters hang beside the hole.
+@location location.brennock.shortcut
+@name brennock.place.shortcut
+@size 13 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+b prop asset=sprite.world.trash_bag angle=50
+p prop asset=sprite.world.pallet angle=12
+F prop asset=sprite.world.fence_chain physics=low
+1 container kind=crate loot=loot.common.hardware
+2 container kind=crate loot=loot.common.trash
+D prop asset=sprite.world.dumpster physics=low
+
+@level street
+gggggEggggggg
+gbggggggggIII
+ggggggggggIDI
+gggIIIgg1gIII
+ggggggggggggg
+gIFIIFIggIFII
+ggggggggggggg
+gg2ggbggggpgg
+ggggggggggggg
+ggggggggEgggg

@@ -1,0 +1,28 @@
+// Live at six. A news van with its mast up. The last tape is not for broadcast.
+@location location.brennock.broadcast_van
+@name brennock.place.broadcast_van
+@size 12 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+V prop asset=sprite.world.van physics=low
+r prop asset=sprite.world.papers angle=30
+q prop asset=sprite.world.body_bag angle=80
+C prop asset=sprite.world.office_chair angle=60
+1 container kind=locker loot=loot.brennock.news_van
+2 container kind=crate loot=loot.common.electronics
+L prop asset=sprite.world.floodlight physics=low
+
+@level street
+ggggggEggggg
+gggggggggLgg
+gIIIIIIggggg
+gIIVIIIgCggg
+gIIIIIIggggg
+gg1ggrgggggg
+ggggggg2ggqg
+ggLgggggrggg
+gggggggggggg
+ggggggEggggg

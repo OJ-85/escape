@@ -1,0 +1,29 @@
+// The fourth floor. A corner of an office, complete, at street level. The clock stopped on the way down.
+@location location.brennock.fourth_floor
+@name brennock.place.fourth_floor
+@size 13 11
+@tags scene collapse
+
+@legend
+g tile asset=tile.world.grass
+c tile asset=tile.world.concrete
+u prop asset=sprite.world.rubble angle=40
+z spawn enemy=enemy.husk state=dormant
+C prop asset=sprite.world.office_chair angle=40
+D prop asset=sprite.world.desk physics=low
+1 container kind=shelf loot=loot.common.office
+2 container kind=crate loot=loot.common.electronics
+F prop asset=sprite.world.filing_cabinets physics=low
+
+@level street
+gggggEggggggg
+ggugggggggugg
+gg####=##uggg
+gg#1cccccuugg
+gg#cDcccDcggg
+gg=cCccccugug
+gg#Fcccuc2ggg
+gg##uuc#ugggg
+gugggggggguug
+gggugggggzggg
+ggggggEgggggg

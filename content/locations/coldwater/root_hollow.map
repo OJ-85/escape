@@ -1,0 +1,28 @@
+// Under the roots. A pine tore out of the ground and left a room behind.
+@location location.coldwater.root_hollow
+@name coldwater.place.root_hollow
+@size 11 11
+@tags scene storm
+
+@legend
+g tile asset=tile.world.grass
+l prop asset=sprite.world.leaves angle=75
+k prop asset=sprite.world.leaves_small angle=20
+f prop asset=sprite.world.log physics=low angle=10
+o prop asset=sprite.world.rock physics=low
+M prop asset=sprite.world.mattress angle=20
+1 container kind=crate loot=loot.coldwater.hollow
+D tile asset=tile.world.dirt
+
+@level street
+gggggEggggg
+gfggggggggg
+gggfffgggkg
+ggoDDDDoggg
+ggDDMDDDggg
+ggoDDDD1ggg
+gggDDDDoggg
+gfggDDggggg
+ggggggggfgg
+gkggglggggg
+gggggEggggg

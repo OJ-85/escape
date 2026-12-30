@@ -1,0 +1,28 @@
+// High and dry. A rowboat on two trestles, half caulked. The paint is still tacky.
+@location location.brennock.boat_yard
+@name brennock.place.boat_yard
+@size 11 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+p prop asset=sprite.world.pallet angle=12
+u prop asset=sprite.world.rubble angle=40
+B prop asset=sprite.world.bathtub physics=low angle=90
+L prop asset=sprite.world.log physics=low
+1 container kind=crate loot=loot.common.workshop
+2 container kind=crate loot=loot.common.hardware
+D prop asset=sprite.world.barrel physics=low
+
+@level street
+gggggEggggg
+gpggggggggg
+gggggggggDg
+gggIBLIgggg
+ggggggggggg
+gg1gggggpgg
+ggggggggggg
+gDgggg2gggg
+gggugggggpg
+gggggEggggg

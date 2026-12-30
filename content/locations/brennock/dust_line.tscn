@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from dust_line.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "0000000000000...", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(2, 2, 1, 1, 11, 3, 1, 1, 2, 6, 1, 1, 9, 6, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 108, 0, 140, 0, 180, 0, 236, 0, 268, 0, 320, 52, 52, 52, 108, 52, 180, 52, 236, 108, 52, 108, 84, 108, 108, 108, 180, 108, 212, 108, 236, 116, 212, 116, 236, 116, 268, 172, 212, 172, 236, 172, 268, 276, 180, 276, 212, 276, 236, 332, 180, 332, 236, 340, 84, 340, 108, 340, 140, 396, 84, 396, 140, 416, 0, 416, 52, 416, 84, 416, 140, 416, 180, 416, 236, 416, 268, 416, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 34, 35, 12, 8, 1), PackedInt32Array(1, 8, 9, 2), PackedInt32Array(12, 35, 36, 32, 29, 13), PackedInt32Array(13, 29, 30, 14), PackedInt32Array(32, 36, 37, 33), PackedInt32Array(2, 9, 14, 30, 31, 3), PackedInt32Array(3, 31, 33, 37, 38, 27, 24, 15, 10, 4), PackedInt32Array(4, 10, 11, 5), PackedInt32Array(15, 24, 25, 21, 18, 16), PackedInt32Array(27, 38, 39, 28), PackedInt32Array(16, 18, 19, 17), PackedInt32Array(21, 25, 26, 22), PackedInt32Array(5, 11, 17, 19, 20, 6), PackedInt32Array(22, 26, 28, 39, 40, 23), PackedInt32Array(6, 20, 23, 40, 41, 7)])
+prop_cells = Array[Vector2i]([Vector2i(1, 1), Vector2i(3, 1), Vector2i(9, 1), Vector2i(11, 1), Vector2i(2, 2), Vector2i(7, 2), Vector2i(11, 2), Vector2i(0, 3), Vector2i(4, 3), Vector2i(11, 3), Vector2i(3, 4), Vector2i(5, 4), Vector2i(9, 4), Vector2i(11, 4), Vector2i(1, 5), Vector2i(7, 5), Vector2i(2, 6), Vector2i(5, 6), Vector2i(9, 6), Vector2i(12, 6), Vector2i(1, 7), Vector2i(9, 7), Vector2i(2, 8), Vector2i(6, 8), Vector2i(10, 8)])
+prop_assets = PackedStringArray("sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.window_smashed", "sprite.world.air_conditioner", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.window_smashed", "sprite.world.filing_cabinets", "sprite.world.rubble", "sprite.world.body_bag", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.body_bag", "sprite.world.filing_cabinets", "sprite.world.rubble", "sprite.world.air_conditioner", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.window_smashed", "sprite.world.rubble", "sprite.world.window_smashed")
+prop_angles = PackedFloat32Array(40, 40, 40, 70, 0, 40, 40, 40, 70, 0, 40, 80, 40, 40, 40, 80, 0, 40, 0, 40, 40, 40, 70, 40, 70)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"container", "cell": Vector2i(4, 7), "props": {"kind": "locker", "loot": "loot.brennock.collapse"}}, {"type": &"exit", "cell": Vector2i(5, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 2), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(4, 7), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(11, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(11, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 6), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 6), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(4, 7), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="DustLine" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.brennock.dust_line"
+name_key = &"brennock.place.dust_line"
+tags = PackedStringArray("scene", "collapse")
+size_cells = Vector2i(13, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

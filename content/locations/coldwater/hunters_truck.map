@@ -1,0 +1,32 @@
+// Season's open. A tailgate, a cooler, two folding chairs. One of them was sat in for a very long time.
+@location location.coldwater.hunters_truck
+@name coldwater.place.hunters_truck
+@size 11 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+k prop asset=sprite.world.leaves_small angle=20
+O prop asset=sprite.coldwater.campfire
+P prop asset=sprite.world.pickup physics=low angle=180
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.common.hunting
+2 container kind=crate loot=loot.common.kitchen
+S prop asset=sprite.world.chair angle=120
+Q prop asset=sprite.world.chair angle=60
+
+@level street
+tgggggEgggt
+ghggggggggg
+ggIIIIIgggg
+ggIIPII2ggg
+ggIIIIIgggg
+gggggggSggg
+ggkggOggggg
+ggggggggQgg
+g1ggggggzgg
+ggggggggggh
+tggggEggggt

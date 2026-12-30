@@ -1,0 +1,28 @@
+// The longest rope. Worn smooth where the hands go. The bare patch under it is small.
+@location location.coldwater.tire_swing
+@name coldwater.place.tire_swing
+@size 11 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+d tile asset=tile.world.dirt
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+k prop asset=sprite.world.leaves_small angle=20
+S prop asset=sprite.coldwater.tyre_swing physics=low
+1 container kind=crate loot=loot.common.trash
+2 container kind=crate loot=loot.common.bathroom
+
+@level street
+gggggEggggg
+gTggggggkgg
+ggggggggggg
+ggggIIIgggg
+gkggISIggTg
+ggggIIIgggg
+ggggdddgggg
+gggggdggg1g
+gTgg2gggggg
+gggggggggkg
+gggggEggggg

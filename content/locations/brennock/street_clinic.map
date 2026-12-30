@@ -1,0 +1,30 @@
+// Tent four. Beds in the open air. Every chart ends on the same day.
+@location location.brennock.street_clinic
+@name brennock.place.street_clinic
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+q prop asset=sprite.world.body_bag angle=80
+z spawn enemy=enemy.husk state=dormant
+H prop asset=sprite.world.hospital_bed physics=low
+M prop asset=sprite.world.medical_cart physics=low
+1 container kind=locker loot=loot.brennock.street_clinic
+2 container kind=crate loot=loot.common.pharmacy
+G prop asset=sprite.brennock.gurney physics=low angle=25
+
+@level street
+ggggggEgggggg
+gggggggggggrg
+gIHIgIHIgIHIg
+ggggggggggggg
+gggggggMggggg
+g1ggrgggggqgg
+gggggggggggqg
+gIHIgIHIgGggg
+ggggggggggggg
+g2gggggggzggg
+gggggggEggggg

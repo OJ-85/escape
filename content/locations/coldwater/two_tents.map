@@ -1,0 +1,32 @@
+// Two tents. One zipped from the inside. One cut open from the outside.
+@location location.coldwater.two_tents
+@name coldwater.place.two_tents
+@size 12 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+t prop asset=sprite.world.tree_pine physics=low
+T prop asset=sprite.coldwater.tent physics=low
+k prop asset=sprite.world.leaves_small angle=20
+q prop asset=sprite.world.body_bag angle=80
+f prop asset=sprite.world.log physics=low angle=10
+O prop asset=sprite.coldwater.campfire
+C spawn enemy=enemy.crawler state=dormant
+U prop asset=sprite.coldwater.tent physics=low angle=60
+1 container kind=crate loot=loot.coldwater.camper
+2 container kind=crate loot=loot.common.bedroom
+
+@level street
+tgggggEggggt
+ggggggggggkg
+ggIIIgggIIIg
+ggITIgggIUIg
+ggIIIgggIIIg
+gggggOggggqg
+gggfgggfgggg
+gggggfggg1gg
+gg2ggggggggg
+gkgggggggCgg
+tgggEggggggt

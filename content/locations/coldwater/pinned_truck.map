@@ -1,0 +1,29 @@
+// The pinned truck. The storm put a pine across the cab. The radio was on until the battery died.
+@location location.coldwater.pinned_truck
+@name coldwater.place.pinned_truck
+@size 12 11
+@tags scene storm
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+l prop asset=sprite.world.leaves angle=75
+q prop asset=sprite.world.body_bag angle=80
+f prop asset=sprite.world.log physics=low angle=10
+P prop asset=sprite.world.pickup physics=low
+L prop asset=sprite.world.log physics=low angle=100
+1 container kind=crate loot=loot.common.car
+2 container kind=crate loot=loot.common.hardware
+
+@level street
+gggggEgggggg
+gfggggggggfg
+ggIIIIIggggg
+ggIILIIggggg
+ggIIPIIgglgg
+ggIIIIIggggg
+ggg1ggglggqg
+gfgggggggfgg
+ggglgg2ggggg
+gggggggggggg
+gggggggEgggg

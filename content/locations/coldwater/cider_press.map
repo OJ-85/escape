@@ -1,0 +1,27 @@
+// The cider press. Apples under it, black by now, and a row of jars somebody meant to come back for.
+@location location.coldwater.cider_press
+@name coldwater.place.cider_press
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+T prop asset=sprite.world.tree_leafy physics=low angle=30
+k prop asset=sprite.world.leaves_small angle=20
+1 container kind=crate loot=loot.coldwater.cider
+S prop asset=sprite.coldwater.vat physics=low
+B prop asset=sprite.world.barrel physics=low
+
+@level street
+gggggggEggggg
+gTggggggggTgg
+gggg#####gggg
+gkgg#wBw#gggg
+gggg#www#gBgg
+ggggwwwwwgggg
+gggggSgggggkg
+gTggggg1ggggg
+gggggggggggTg
+gBgkggggggggg
+ggggggEgggggg

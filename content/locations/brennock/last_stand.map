@@ -1,0 +1,30 @@
+// Everyone from Ash Court. A barricade of beds and wardrobes. It faces both ways.
+@location location.brennock.last_stand
+@name brennock.place.last_stand
+@size 14 11
+@tags scene riot
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+q prop asset=sprite.world.body_bag angle=80
+z spawn enemy=enemy.husk state=dormant
+W prop asset=sprite.world.wardrobe physics=low
+S prop asset=sprite.world.sofa physics=low
+Q prop asset=sprite.world.barricade physics=low
+1 container kind=crate loot=loot.brennock.riot
+2 container kind=crate loot=loot.common.kitchen
+M prop asset=sprite.world.mattress angle=30
+
+@level street
+gggggggEgggggg
+gIQIIQIggIQIIg
+gggggggggggggg
+gggggWgggggWgg
+gISIgggISIgggg
+gggggggggggggg
+ggg1gggggqgggg
+gMggggqggg2ggg
+ggggggggggggzg
+gIQIIQIggIQIIg
+ggggggEggggggg

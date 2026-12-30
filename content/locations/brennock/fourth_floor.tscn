@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from fourth_floor.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "wall", "tile.world.concrete")
+ground = PackedStringArray("0000000000000...", "0000000000000...", "0011110110000...", "0013333333000...", "0013333333000...", "0033333333000...", "0013333330000...", "0011333130000...", "0000000000000...", "0000000000000...", "0000000000000...", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "..2222.22.......", "..2.............", "..2.............", "................", "..2.............", "..22...2........", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(2, 2, 4, 1, 7, 2, 2, 1, 2, 3, 1, 2, 2, 6, 1, 1, 2, 7, 2, 1, 7, 7, 1, 1)
+low = PackedInt32Array(4, 4, 1, 1, 8, 4, 1, 1, 3, 6, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 268, 0, 352, 52, 52, 52, 268, 108, 140, 108, 172, 108, 180, 116, 140, 116, 172, 140, 108, 140, 116, 140, 180, 140, 212, 140, 268, 172, 116, 172, 172, 212, 212, 212, 268, 244, 116, 244, 172, 268, 212, 268, 236, 268, 268, 276, 180, 276, 212, 276, 236, 300, 52, 300, 108, 300, 116, 300, 172, 332, 180, 332, 236, 416, 0, 416, 52, 416, 108, 416, 116, 416, 172, 416, 180, 416, 236, 416, 268, 416, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 34, 35, 28, 4, 1), PackedInt32Array(1, 4, 5, 2), PackedInt32Array(28, 35, 36, 29), PackedInt32Array(11, 29, 36, 37, 30, 20, 16, 12), PackedInt32Array(16, 20, 21, 17), PackedInt32Array(30, 37, 38, 31), PackedInt32Array(6, 9, 10, 7), PackedInt32Array(7, 10, 17, 21, 31, 38, 39, 32, 25, 13, 8), PackedInt32Array(13, 25, 26, 22, 18, 14), PackedInt32Array(32, 39, 40, 33), PackedInt32Array(14, 18, 19, 15), PackedInt32Array(22, 26, 27, 23), PackedInt32Array(23, 27, 33, 40, 41, 24), PackedInt32Array(2, 5, 15, 19, 24, 41, 42, 3)])
+prop_cells = Array[Vector2i]([Vector2i(2, 1), Vector2i(10, 1), Vector2i(9, 2), Vector2i(9, 3), Vector2i(10, 3), Vector2i(4, 4), Vector2i(8, 4), Vector2i(4, 5), Vector2i(9, 5), Vector2i(11, 5), Vector2i(3, 6), Vector2i(7, 6), Vector2i(4, 7), Vector2i(5, 7), Vector2i(8, 7), Vector2i(1, 8), Vector2i(10, 8), Vector2i(11, 8), Vector2i(3, 9)])
+prop_assets = PackedStringArray("sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.desk", "sprite.world.desk", "sprite.world.office_chair", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.filing_cabinets", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble", "sprite.world.rubble")
+prop_angles = PackedFloat32Array(40, 40, 40, 40, 40, 0, 0, 40, 40, 40, 0, 40, 40, 40, 40, 40, 40, 40, 40)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"window", "cell": Vector2i(6, 2), "props": {}}, {"type": &"container", "cell": Vector2i(3, 3), "props": {"kind": "shelf", "loot": "loot.common.office"}}, {"type": &"window", "cell": Vector2i(2, 5), "props": {}}, {"type": &"container", "cell": Vector2i(9, 6), "props": {"kind": "crate", "loot": "loot.common.electronics"}}, {"type": &"spawn", "cell": Vector2i(9, 9), "props": {"enemy": "enemy.husk", "state": "dormant"}}, {"type": &"exit", "cell": Vector2i(6, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(4, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(8, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(4, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(8, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 6), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="FourthFloor" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.brennock.fourth_floor"
+name_key = &"brennock.place.fourth_floor"
+tags = PackedStringArray("scene", "collapse")
+size_cells = Vector2i(13, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

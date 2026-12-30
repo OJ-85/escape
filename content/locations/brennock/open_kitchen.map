@@ -1,0 +1,29 @@
+// The long queue. A soup kitchen on trestles. The bowls are washed and stacked by size.
+@location location.brennock.open_kitchen
+@name brennock.place.open_kitchen
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+r prop asset=sprite.world.papers angle=30
+C prop asset=sprite.world.chair angle=30
+D prop asset=sprite.world.table physics=low
+1 container kind=crate loot=loot.common.kitchen
+2 container kind=shelf loot=loot.common.kitchen
+B prop asset=sprite.world.barbecue physics=low
+R prop asset=sprite.world.barrier physics=low
+
+@level street
+ggggggEgggggg
+gggggggggggrg
+gIIIIIIIIIggg
+gIDIDIDIDIgBg
+gIIIIIIIIIggg
+ggggggggggg1g
+gIRIIRIIRIggg
+gggggggggggCg
+grgggggggg2gg
+gggCggggggggg
+ggggggEgggggg
