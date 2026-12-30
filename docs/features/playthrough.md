@@ -15,6 +15,7 @@ Each run prints what the bot does and what hurts it, and ends with `PASSED`, or 
 | --- | --- |
 | `playthrough_act1.gd` | the steps of the act, in order. A step is tried six times before it counts as impossible. |
 | `playthrough_town.gd` | homes, nights, places, dens and people |
+| `den_route.gd` | a way through a den past its sleepers, for any layout |
 | `playthrough_bot.gd` | walks, fights, heals, searches and talks, on top of the [test bot](bot.md) |
 | `playthrough_log.gd` | the log and the rows of the table |
 

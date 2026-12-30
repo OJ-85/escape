@@ -112,6 +112,23 @@ func test_waking_in_another_region_and_going_back_for_the_backpack() -> void:
 	assert_eq(_notes(FIELD), 0)
 
 
+func test_a_backpack_on_a_den_entrance_comes_before_the_entrance() -> void:
+	InventoryComponent.of(_play().player).give(ItemStack.create(&"item.scrap", 7))
+	(await _die()).pressed.emit()
+	await _bot.frames(5)
+	var pack: Node2D = get_tree().get_first_node_in_group(LostBackpack.GROUP) as Node2D
+	var scene: PackedScene = load("res://game/dens/den_entrance.tscn") as PackedScene
+	var entrance: DenEntrance = scene.instantiate() as DenEntrance
+	entrance.den_id = &"den.millrace.clinic"
+	_play().player.get_parent().add_child(entrance)
+	entrance.global_position = pack.global_position + Vector2(4, 0)
+	_play().player.global_position = entrance.global_position
+	await _bot.frames(10)
+	var interactor: Interactor = Components.find(_play().player, Interactor.KEY) as Interactor
+	assert_eq(interactor.target, pack.get_node("Interactable") as Interactable)
+	entrance.queue_free()
+
+
 func test_a_far_backpack_is_lost_with_the_next_death() -> void:
 	await RegionService.current().travel(BRIDGE)
 	InventoryComponent.of(_play().player).give(ItemStack.create(&"item.scrap", 7))
