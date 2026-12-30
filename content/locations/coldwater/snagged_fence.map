@@ -1,0 +1,30 @@
+// The long fence. They walked into the wire one after another, and nobody told the next one.
+@location location.coldwater.snagged_fence
+@name coldwater.place.snagged_fence
+@size 14 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+y prop asset=sprite.world.tree_dead physics=low angle=70
+k prop asset=sprite.world.leaves_small angle=20
+q prop asset=sprite.world.body_bag angle=80
+z spawn enemy=enemy.husk state=dormant
+Z spawn enemy=enemy.husk state=idle
+F prop asset=sprite.world.fence_chain physics=low
+1 container kind=crate loot=loot.common.hunting
+2 container kind=crate loot=loot.common.trash
+
+@level street
+ggggggEggggggg
+ggggqggggggggg
+gIIFIIFIggFIIg
+gggggggggggggg
+ggqggZgqggzggg
+gggggggggggggg
+gkggqggggggqgg
+gggggggggggggg
+g1gggygggg2ggg
+gggggggggggggg
+gggggggEgggggg

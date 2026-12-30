@@ -1,0 +1,30 @@
+// The corn maze. Five dollars a head, says the board. The prize was never collected.
+@location location.coldwater.corn_maze
+@name coldwater.place.corn_maze
+@size 15 15
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+K tile asset=tile.coldwater.corn physics=veil
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.coldwater.maze
+B prop asset=sprite.world.chalkboard physics=low
+2 container kind=crate loot=loot.common.trash
+
+@level street
+ggggggggEgggggg
+gBgggggggggg2gg
+gKKKKKKgKKKKKKg
+gKgggggggggggKg
+gKgKKKKKKKKKgKg
+gKgKgggggggKgKg
+gKgKgKKKKKgKgKg
+gKgKgKg1gKgKgKg
+gKgKgKgggKgKgKg
+gKgKgKKgKKgKgKg
+gKgKgggggggKgKg
+gKgKKKKzKKKKgKg
+gKgggggggggggKg
+gKKKKKKKgKKKKKg
+gggggggEggggggg

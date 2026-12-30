@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from quiet_supper.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor")
+ground = PackedStringArray("000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000101010101000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "000000000000000.", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(1, 1, 1, 1, 13, 1, 1, 1, 2, 3, 11, 3, 1, 9, 1, 1, 13, 9, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 20, 0, 76, 0, 84, 0, 204, 0, 244, 0, 276, 0, 332, 0, 352, 20, 20, 20, 76, 20, 276, 20, 332, 52, 84, 52, 204, 52, 244, 52, 276, 76, 20, 76, 76, 76, 300, 76, 332, 108, 244, 108, 300, 372, 244, 372, 300, 404, 20, 404, 76, 404, 300, 404, 332, 428, 84, 428, 204, 428, 244, 428, 276, 460, 20, 460, 76, 460, 276, 460, 332, 480, 0, 480, 20, 480, 76, 480, 84, 480, 204, 480, 244, 480, 276, 480, 332, 480, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 37, 38, 33, 25, 17, 9, 1), PackedInt32Array(1, 9, 10, 2), PackedInt32Array(17, 25, 26, 18), PackedInt32Array(33, 38, 39, 34), PackedInt32Array(2, 10, 18, 26, 34, 39, 40, 29, 13, 3), PackedInt32Array(3, 13, 14, 4), PackedInt32Array(29, 40, 41, 30), PackedInt32Array(4, 14, 30, 41, 42, 31, 23, 21, 15, 5), PackedInt32Array(5, 15, 16, 11, 6), PackedInt32Array(21, 23, 24, 22), PackedInt32Array(31, 42, 43, 35, 32), PackedInt32Array(6, 11, 12, 7), PackedInt32Array(35, 43, 44, 36), PackedInt32Array(19, 22, 24, 27, 28, 20), PackedInt32Array(7, 12, 20, 28, 36, 44, 45, 8)])
+prop_cells = Array[Vector2i]([Vector2i(1, 1), Vector2i(13, 1), Vector2i(3, 2), Vector2i(5, 2), Vector2i(7, 2), Vector2i(9, 2), Vector2i(11, 2), Vector2i(3, 4), Vector2i(5, 4), Vector2i(7, 4), Vector2i(9, 4), Vector2i(11, 4), Vector2i(3, 6), Vector2i(5, 6), Vector2i(7, 6), Vector2i(9, 6), Vector2i(11, 6), Vector2i(1, 9), Vector2i(13, 9)])
+prop_assets = PackedStringArray("sprite.coldwater.effigy", "sprite.coldwater.effigy", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.table", "sprite.world.table", "sprite.world.table", "sprite.world.table", "sprite.world.table", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.coldwater.effigy", "sprite.coldwater.effigy")
+prop_angles = PackedFloat32Array(25, 25, 180, 180, 180, 180, 180, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 25, 25)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(7, 0), "props": {}}, {"type": &"container", "cell": Vector2i(2, 8), "props": {"kind": "crate", "loot": "loot.common.kitchen"}}, {"type": &"container", "cell": Vector2i(12, 8), "props": {"kind": "crate", "loot": "loot.coldwater.choir"}}, {"type": &"exit", "cell": Vector2i(6, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(1, 1), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 9), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(12, 8), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(13, 1), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(13, 9), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(1, 1), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(13, 1), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(2, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(12, 8), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(1, 9), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(13, 9), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="QuietSupper" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.coldwater.quiet_supper"
+name_key = &"coldwater.place.quiet_supper"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(15, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

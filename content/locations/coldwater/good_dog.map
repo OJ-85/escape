@@ -1,0 +1,29 @@
+// A good dog. A collar on a post and a bowl. The water in it is fresh.
+@location location.coldwater.good_dog
+@name coldwater.place.good_dog
+@size 10 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+d tile asset=tile.world.dirt
+T prop asset=sprite.world.tree_leafy physics=low angle=110
+l prop asset=sprite.world.leaves angle=75
+k prop asset=sprite.world.leaves_small angle=20
+n prop asset=sprite.world.rock_flat
+e prop asset=sprite.world.puddle
+1 container kind=crate loot=loot.common.trash
+S prop asset=sprite.millrace.gravestone physics=low
+2 container kind=crate loot=loot.common.garage
+
+@level street
+ggggEggggg
+gkggggggTg
+gggglggggg
+gggnSnggeg
+ggggdggggg
+gggggggggg
+ggg2ggg1gg
+gTgggggggg
+gggggkgggg
+gggggEgggg

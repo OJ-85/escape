@@ -117,7 +117,7 @@ Register the play scene with a higher order than the current one, and new runs s
 
 They are dealt anew every morning, never within 60 m of the start. A pack member that sees or hears a runner goes to where the runner will be and strikes on the run (`Infected.cuts_off_runners`). Against somebody who walks it fights like any other.
 
-**How to tune:** `RegionRunTest.cost_of_running` in `tests/scenario/_harness/` sprints from the start to the farthest crossing without gear or fighting. Aim for 20 to 40 health by day, with nobody dead, and for most runs to be fatal at night, over 20 seeds or more. Millrace has 29 by day, and 87 at night with 15 of 20 dead. `tests/scenario/run_millrace/` keeps watch with three seeds.
+**How to tune:** `RegionRunTest.cost_of_running` in `tests/scenario/_harness/` sprints from the start to the farthest crossing without gear or fighting. Aim for 20 to 40 health by day, with nobody dead, and for most runs to be fatal at night, over 20 seeds or more. Millrace has 29 by day, and 87 at night with 15 of 20 dead. Coldwater Valley has 29 by day, where one run of 20 dies because its straight line leads through the infected at Tanner Field, and 85 at night with 14 of 20 dead. `tests/scenario/run_<region>/` keeps watch with three seeds.
 
 ## How it works
 

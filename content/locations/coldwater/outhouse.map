@@ -1,0 +1,30 @@
+// Occupied. The bolt is drawn on the inside.
+@location location.coldwater.outhouse
+@name coldwater.place.outhouse
+@size 9 10
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+h prop asset=sprite.world.bush physics=veil angle=40
+t prop asset=sprite.world.tree_pine physics=low
+T prop asset=sprite.world.toilet physics=low angle=180
+k prop asset=sprite.world.leaves_small angle=20
+n prop asset=sprite.world.rock_flat
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.common.bathroom
+2 container kind=crate loot=loot.common.trash
+R room size=2x2 daylight=0.2
+
+@level street
+tggggEggt
+ggggggggg
+gg####ggg
+gg#RT#gkg
+gg#zw#ggg
+gg#+##ggg
+ggggggggg
+g1gngg2gg
+ggggggggg
+hggEggggt

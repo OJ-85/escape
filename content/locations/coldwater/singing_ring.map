@@ -1,0 +1,29 @@
+// The singing ring. They stood here in a circle for three days. Some of them still do.
+@location location.coldwater.singing_ring
+@name coldwater.place.singing_ring
+@size 13 12
+@tags scene procession
+
+@legend
+g tile asset=tile.world.grass
+J prop asset=sprite.coldwater.effigy physics=low angle=25
+O prop asset=sprite.coldwater.campfire
+z spawn enemy=enemy.husk state=dormant
+Z spawn enemy=enemy.husk state=idle
+1 container kind=crate loot=loot.coldwater.choir
+2 container kind=crate loot=loot.common.night_cache
+L light colour=#ffb366 radius_m=6 flicker=0.6
+
+@level street
+ggggggEgggggg
+ggJgggggggJgg
+ggggZgggZgggg
+ggggggggggggg
+gJggggOggggJg
+ggZggLggggZgg
+ggggggggggggg
+ggggzgggzgggg
+gJgggggggggJg
+gg1gggJggg2gg
+ggggggggggggg
+ggggggEgggggg
