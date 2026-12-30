@@ -42,6 +42,8 @@ I container kind=crate loot=loot.stacks.roof_cache
 J link to=street kind=ladder
 K prop asset=sprite.world.skylight physics=low
 L door lock=simple
+6 spawn enemy=enemy.scavenger state=idle
+7 spawn enemy=enemy.scavenger_gunman state=idle
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaa
@@ -65,10 +67,10 @@ aaaa#aaaaaaaaajaaaaaaaaaaaaaaaaaaaaaa#aaaa
 aaaa#aaaeieaaaaeieaaaaeieaaaaaaaaaaaa#aaaa
 aaaa#raaaaaaaaaaaaasaaaaaaaa##########aaaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaaa#eteuaaaa#aaaa
-aaaa#aaaaaaaaaaaaaaaaaaaaaav#aaaaaaaa#aaaa
-aaaa#aaaaaaaaaaaaaaaaaaaaaaa#aaaaaaaa#aaaa
+aaaa#aaaaaaaaaaaaaaaaaaaaaav#aaaaa7aa#aaaa
+aaaa#aaaaaaaaaaaaaaaaaaaaaaa#aa6aaaaa#aaaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaaa#aaaaaaaaLaaaE
-aaaa#aaaaaaaaaaaaaaaaaaaaaaaLaaaaaaaa#awaa
+aaaa#aaaaaaaaaaaaaaaaaaaaaaaLaaaa6aaa#awaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaax#aaaaqaaa#aaaa
 aaaa#aaaaaaaaaaaaaaaaaaaaaay#aaaaaaaa#aaaa
 aaaa#aaaaaaaaaaaaaaazaaaaaaa#Aaaaaaaa#aaaa

@@ -19,6 +19,7 @@ L container kind=crate loot=loot.common.police
 M prop asset=sprite.world.chair
 N prop asset=sprite.world.papers angle=200
 O prop asset=sprite.world.papers angle=110
+X spawn enemy=enemy.scavenger state=idle
 
 @level street
 AAAAAAAAAAAEA
@@ -26,8 +27,8 @@ AAAAAAAAAAAAA
 AAAABBBBBAAAC
 AADABBFBBAGAA
 AHAIBBBBBAAAA
-AAAAAAAAAAAAA
+AAAAAAAAAXAAA
 AAAJAAKAALAAA
 AAAAAAMAAAANA
-AAAAAAAAAAAAA
+AAAAXAAAAAAAA
 AAAAAAEAOAAAA

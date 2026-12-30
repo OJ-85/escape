@@ -22,16 +22,18 @@ O tile asset=tile.world.grass physics=low
 P prop asset=sprite.stacks.container_grey physics=solid
 Q prop asset=sprite.stacks.container_open physics=low angle=180
 R prop asset=sprite.world.papers angle=160
+X spawn enemy=enemy.scavenger state=idle
+Y spawn enemy=enemy.scavenger_gunman state=idle
 
 @level street
 AAAAAAAAAAAAAAAAA
 ABBBBBBBCBBBBBBBA
 ABBBDBBBABBBFBBBA
 ABBBBBBBABBBBBBBA
-AAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAYAA
 AAGAAAHAAAAAAAIAA
 EJAAKAAAAALAAAAAE
-AAAAAAAAAAAAAMAAA
+AAAAAAAAAAAXAMAAA
 ABBBBBBBNOOOOOOOA
 ABBBPBBBAOOOQOOOA
 ABBBBBBBAOOOOOOOA

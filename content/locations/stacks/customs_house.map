@@ -44,6 +44,11 @@ K prop asset=sprite.world.rubble
 L link to=street kind=pipe
 M container kind=crate loot=loot.stacks.roof_cache
 N door lock=simple
+6 spawn enemy=enemy.fca_trooper state=idle
+7 marker id=stacks.customs_house.count_1 patrol=count step=1
+8 marker id=stacks.customs_house.count_2 patrol=count step=2
+9 marker id=stacks.customs_house.count_3 patrol=count step=3
+$ marker id=stacks.customs_house.count_4 patrol=count step=4
 
 @level street
 aaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -61,13 +66,13 @@ aaaaacoeeeeeeeeee#eeeeeeeepeeeeeeecaaaaa
 aaaaacfefqfeeeeer#eeeqeftfeeeeeeeecaaaaa
 uaaaa=#######+##############+#####caaaaa
 aaaaaceefvfeeeeeeeeeeefvfeeeeeeeeecaaaaa
-aaaaaceeeeeeeeeeeeeeeeeeeeeeeeeeee+aaaaE
+aaaaacee6e7eeeeeeeeeeeeeeeeeee8eee+aaaaE
 aaaaaceeeeeeeeeeeeeeeeeeeeeeeweeeecaaaaa
 aaaaaceeeeeefxfeeefxfeeeefxfeeeeeecaaaaa
 aaaaaceeeeeeeeeeeeeeeeeeeeeeeeeeeecaaaaa
 aaaaaceeeeepeeeeeeeeeeeeeeeeeeeeeecaaaaa
 yaaaaceeeeeeeeeeeeeezeeeeeieeeeeeecaaaaa
-aaaaaceeeeeeeeeeeeeeeeeeeeeeeeeeeecaaaaa
+aaaaaceeee$eeeeeeeeeeeeeeeeee9e6eecaaaaa
 aaaaaceeeeeeeeeeeeeeeeeeeepeeeeeeecaaaaa
 aaaaacAeeeeeeeeeeeeeeeefBfeeeeeeeecaaaaa
 aaaaacccc=ccc=ccccc++ccccc=ccc=ccccaaaaa

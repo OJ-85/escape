@@ -11,7 +11,7 @@ LOCATIONS = ROOT / "content/locations"
 LEAST = {
     "millrace": (7, 4),
     "brennock": (13, 6),
-    "stacks": (3, 1),
+    "stacks": (13, 6),
     "coldwater": (11, 7),
     "buffer": (10, 8),
 }
