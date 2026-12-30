@@ -3,7 +3,7 @@ extends RegionRunTest
 ## night. The numbers were tuned over 20 seeds, see docs/features/buffer.md. Three seeds are
 ## enough to notice when something takes the danger away.
 
-const SEEDS: Array[int] = [4, 8, 10]
+const SEEDS: Array[int] = [4, 10, 19]
 
 
 func test_a_sprint_costs_health_by_day_and_much_more_at_night() -> void:
