@@ -47,7 +47,7 @@ func test_a_sprinter_chases_on_sight_attacks_and_loses_the_player() -> void:
 		"it reaches the player and hits"
 	)
 	assert_signal_emitted_with_parameters(Events.senses, "player_noticed", [sprinter])
-	var blow: float = sprinter.def.attack_damage
+	var blow: float = sprinter.def.attack_damage * RunMode.current().damage_taken()
 	var lost: float = health.max_health - health.health
 	assert_between(lost, blow - 1.0, blow + 1.0, "one hit, once")
 
