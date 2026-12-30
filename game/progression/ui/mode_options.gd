@@ -5,6 +5,8 @@ extends VBoxContainer
 
 const WIDTH: float = 1000.0
 
+var _modes: UiChoice = null
+var _clocks: UiChoice = null
 var _about: Label = _caption()
 var _clock_about: Label = _caption()
 
@@ -19,15 +21,15 @@ func _ready() -> void:
 	var names: Array[StringName] = []
 	for id: StringName in RunMode.MODES:
 		names.append(StringName("progression.mode." + id))
-	var modes: UiChoice = UiChoice.create(RunMode.MODES, names, mode.next_id)
-	modes.chosen.connect(_on_mode_chosen)
-	var clocks: UiChoice = UiChoice.create(
+	_modes = UiChoice.create(RunMode.MODES, names, mode.next_id)
+	_modes.chosen.connect(_on_mode_chosen)
+	_clocks = UiChoice.create(
 		[false, true], [&"progression.clock.on", &"progression.clock.open"], mode.next_open_clock
 	)
-	clocks.chosen.connect(_on_clock_chosen)
-	add_child(UiRow.create(&"progression.mode", [modes] as Array[Control]))
+	_clocks.chosen.connect(_on_clock_chosen)
+	add_child(UiRow.create(&"progression.mode", [_modes] as Array[Control]))
 	add_child(_about)
-	add_child(UiRow.create(&"progression.clock", [clocks] as Array[Control]))
+	add_child(UiRow.create(&"progression.clock", [_clocks] as Array[Control]))
 	add_child(_clock_about)
 	_show_about()
 
@@ -39,6 +41,13 @@ func start_question() -> UiConfirm:
 	return UiConfirm.create(
 		&"progression.one_life.title", &"progression.one_life.text", &"progression.one_life.start"
 	)
+
+
+## Shows a choice that was made elsewhere, such as by a run code.
+func refresh() -> void:
+	_modes.show_value(RunMode.current().next_id)
+	_clocks.show_value(RunMode.current().next_open_clock)
+	_show_about()
 
 
 func _on_mode_chosen(value: Variant) -> void:

@@ -74,13 +74,19 @@ func _add(key: String, action: Callable, enabled: bool = true) -> void:
 	_menu.add_child(button)
 
 
-## A screen may have nothing to show yet, and says so with `is_available()`.
 func _add_entry(entry: ExtensionEntry) -> void:
-	var screen: UiScreen = entry.create() as UiScreen
-	var is_shown: bool = not screen.has_method(&"is_available")
-	if is_shown or screen.call(&"is_available") as bool:
+	if is_offered(entry):
 		_add(entry.params["title_key"] as String, _open_entry.bind(entry))
+
+
+## A screen may have nothing to show yet, and says so with `is_available()`.
+static func is_offered(entry: ExtensionEntry) -> bool:
+	var screen: UiScreen = entry.create() as UiScreen
+	var result: bool = (
+		not screen.has_method(&"is_available") or screen.call(&"is_available") as bool
+	)
 	screen.free()
+	return result
 
 
 func _open_entry(entry: ExtensionEntry) -> void:
