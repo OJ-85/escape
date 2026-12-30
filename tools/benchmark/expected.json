@@ -1,146 +1,186 @@
 {
   "speed_ms": {
-    "brennock, every place": 2.81,
-    "buffer, every place": 2.66,
-    "coldwater, every place": 2.93,
-    "millrace, every place": 4.11,
-    "stacks, every place": 2.75,
-    "brennock, walk by day": 2.98,
-    "brennock, walk in a wet night": 2.98,
-    "buffer, walk by day": 2.98,
-    "buffer, walk in a wet night": 2.98,
-    "coldwater, walk by day": 2.98,
-    "coldwater, walk in a wet night": 2.98,
-    "crowd of 0": 2.98,
-    "crowd of 150": 2.98,
-    "crowd of 30": 2.98,
-    "crowd of 60": 2.98,
-    "crowd of 90": 2.98,
-    "millrace, walk by day": 2.98,
-    "millrace, walk in a wet night": 2.98,
-    "stacks, walk by day": 2.98,
-    "stacks, walk in a wet night": 2.98
+    "brennock, every place": 2.6,
+    "buffer, every place": 7.3,
+    "coldwater, every place": 2.65,
+    "millrace, every place": 2.67,
+    "stacks, every place": 2.71,
+    "brennock, 60 hunters in a wet night": 2.68,
+    "brennock, walk by day": 2.68,
+    "brennock, walk in a wet night": 2.68,
+    "buffer, 60 hunters in a wet night": 2.68,
+    "buffer, walk by day": 2.68,
+    "buffer, walk in a wet night": 2.68,
+    "coldwater, 60 hunters in a wet night": 2.68,
+    "coldwater, walk by day": 2.68,
+    "coldwater, walk in a wet night": 2.68,
+    "crowd of 0": 2.68,
+    "crowd of 150": 2.68,
+    "crowd of 30": 2.68,
+    "crowd of 60": 2.68,
+    "crowd of 90": 2.68,
+    "millrace, 60 hunters in a wet night": 2.68,
+    "millrace, walk by day": 2.68,
+    "millrace, walk in a wet night": 2.68,
+    "stacks, 60 hunters in a wet night": 2.68,
+    "stacks, walk by day": 2.68,
+    "stacks, walk in a wet night": 2.68
   },
   "parts": {
     "brennock, every place": {
-      "draw_calls": 358.0
+      "draw_calls": 229.0
     },
     "buffer, every place": {
-      "draw_calls": 305.0
+      "draw_calls": 216.0
     },
     "coldwater, every place": {
-      "draw_calls": 402.0
+      "draw_calls": 213.0
     },
     "millrace, every place": {
-      "draw_calls": 406.0
+      "draw_calls": 247.0
     },
     "stacks, every place": {
-      "draw_calls": 438.0
+      "draw_calls": 195.0
+    },
+    "brennock, 60 hunters in a wet night": {
+      "middle_ms": 7.43,
+      "slowest_1_ms": 13.23,
+      "long_frames": 0.0,
+      "memory_mb": 329.2,
+      "nodes": 3753.0
     },
     "brennock, walk by day": {
-      "middle_ms": 4.79,
-      "slowest_1_ms": 10.68,
+      "middle_ms": 3.96,
+      "slowest_1_ms": 9.45,
       "long_frames": 0.0,
-      "memory_mb": 299.9,
-      "nodes": 3252.0
+      "memory_mb": 321.0,
+      "nodes": 2027.0
     },
     "brennock, walk in a wet night": {
-      "middle_ms": 4.62,
-      "slowest_1_ms": 11.56,
+      "middle_ms": 3.83,
+      "slowest_1_ms": 9.11,
       "long_frames": 0.0,
-      "memory_mb": 300.7,
-      "nodes": 3305.0
+      "memory_mb": 321.9,
+      "nodes": 2055.0
+    },
+    "buffer, 60 hunters in a wet night": {
+      "middle_ms": 7.45,
+      "slowest_1_ms": 12.41,
+      "long_frames": 0.0,
+      "memory_mb": 295.9,
+      "nodes": 2859.0
     },
     "buffer, walk by day": {
-      "middle_ms": 3.01,
-      "slowest_1_ms": 8.88,
-      "long_frames": 1.0,
-      "memory_mb": 256.1,
-      "nodes": 1409.0
+      "middle_ms": 2.84,
+      "slowest_1_ms": 6.84,
+      "long_frames": 0.0,
+      "memory_mb": 289.5,
+      "nodes": 1434.0
     },
     "buffer, walk in a wet night": {
-      "middle_ms": 3.89,
-      "slowest_1_ms": 9.6,
+      "middle_ms": 3.13,
+      "slowest_1_ms": 7.39,
       "long_frames": 0.0,
-      "memory_mb": 256.5,
-      "nodes": 1552.0
+      "memory_mb": 290.6,
+      "nodes": 1485.0
+    },
+    "coldwater, 60 hunters in a wet night": {
+      "middle_ms": 7.46,
+      "slowest_1_ms": 12.39,
+      "long_frames": 0.0,
+      "memory_mb": 352.7,
+      "nodes": 2900.0
     },
     "coldwater, walk by day": {
-      "middle_ms": 3.79,
-      "slowest_1_ms": 8.58,
+      "middle_ms": 3.27,
+      "slowest_1_ms": 7.57,
       "long_frames": 0.0,
-      "memory_mb": 301.7,
-      "nodes": 1493.0
+      "memory_mb": 346.9,
+      "nodes": 1872.0
     },
     "coldwater, walk in a wet night": {
-      "middle_ms": 3.76,
-      "slowest_1_ms": 8.53,
+      "middle_ms": 3.49,
+      "slowest_1_ms": 7.96,
       "long_frames": 0.0,
-      "memory_mb": 302.3,
-      "nodes": 1572.0
+      "memory_mb": 347.4,
+      "nodes": 1924.0
     },
     "crowd of 0": {
-      "middle_ms": 2.74,
-      "slowest_1_ms": 7.4,
+      "middle_ms": 2.7,
+      "slowest_1_ms": 7.62,
       "long_frames": 0.0,
-      "memory_mb": 335.7,
-      "nodes": 1288.0
+      "memory_mb": 400.5,
+      "nodes": 1352.0
     },
     "crowd of 150": {
-      "middle_ms": 16.98,
-      "slowest_1_ms": 28.15,
-      "long_frames": 119.0,
-      "memory_mb": 351.6,
-      "nodes": 5557.0
+      "middle_ms": 15.08,
+      "slowest_1_ms": 20.69,
+      "long_frames": 7.0,
+      "memory_mb": 416.7,
+      "nodes": 5729.0
     },
     "crowd of 30": {
-      "middle_ms": 4.76,
-      "slowest_1_ms": 10.93,
+      "middle_ms": 5.47,
+      "slowest_1_ms": 10.11,
       "long_frames": 0.0,
-      "memory_mb": 338.7,
-      "nodes": 2130.0
+      "memory_mb": 403.2,
+      "nodes": 2182.0
     },
     "crowd of 60": {
-      "middle_ms": 6.8,
-      "slowest_1_ms": 12.51,
+      "middle_ms": 8.15,
+      "slowest_1_ms": 12.38,
       "long_frames": 0.0,
-      "memory_mb": 341.6,
-      "nodes": 2994.0
+      "memory_mb": 406.6,
+      "nodes": 3217.0
     },
     "crowd of 90": {
-      "middle_ms": 9.91,
-      "slowest_1_ms": 18.78,
-      "long_frames": 2.0,
-      "memory_mb": 344.7,
-      "nodes": 3884.0
+      "middle_ms": 10.05,
+      "slowest_1_ms": 14.98,
+      "long_frames": 0.0,
+      "memory_mb": 409.2,
+      "nodes": 4071.0
+    },
+    "millrace, 60 hunters in a wet night": {
+      "middle_ms": 7.35,
+      "slowest_1_ms": 11.68,
+      "long_frames": 0.0,
+      "memory_mb": 357.2,
+      "nodes": 2983.0
     },
     "millrace, walk by day": {
-      "middle_ms": 3.87,
-      "slowest_1_ms": 9.61,
+      "middle_ms": 3.06,
+      "slowest_1_ms": 7.67,
       "long_frames": 0.0,
-      "memory_mb": 305.3,
-      "nodes": 2393.0
+      "memory_mb": 351.7,
+      "nodes": 1522.0
     },
     "millrace, walk in a wet night": {
-      "middle_ms": 3.65,
-      "slowest_1_ms": 8.66,
+      "middle_ms": 3.01,
+      "slowest_1_ms": 7.0,
       "long_frames": 0.0,
-      "memory_mb": 305.8,
-      "nodes": 2423.0
+      "memory_mb": 352.2,
+      "nodes": 1574.0
+    },
+    "stacks, 60 hunters in a wet night": {
+      "middle_ms": 7.76,
+      "slowest_1_ms": 14.1,
+      "long_frames": 0.0,
+      "memory_mb": 391.9,
+      "nodes": 2678.0
     },
     "stacks, walk by day": {
-      "middle_ms": 3.38,
-      "slowest_1_ms": 7.89,
+      "middle_ms": 2.87,
+      "slowest_1_ms": 6.97,
       "long_frames": 0.0,
-      "memory_mb": 322.3,
-      "nodes": 1555.0
+      "memory_mb": 386.3,
+      "nodes": 1208.0
     },
     "stacks, walk in a wet night": {
-      "middle_ms": 3.74,
-      "slowest_1_ms": 8.25,
+      "middle_ms": 3.31,
+      "slowest_1_ms": 7.29,
       "long_frames": 0.0,
-      "memory_mb": 322.4,
-      "nodes": 1583.0
+      "memory_mb": 386.6,
+      "nodes": 1237.0
     }
   }
 }

@@ -95,6 +95,7 @@ func _look(seconds: float) -> void:
 		if shown.shown_seconds >= _tuning.number("give_up_seconds"):
 			finish(shown.id)
 	var best: TutorialLesson = null
+	situations.begin_look()
 	for lesson: TutorialLesson in lessons:
 		if is_over(lesson.id):
 			continue
@@ -104,6 +105,7 @@ func _look(seconds: float) -> void:
 		lesson.waited = lesson.waited + seconds if _applies(lesson) else 0.0
 		if best == null and lesson.waited > lesson.wait_seconds:
 			best = lesson
+	situations.end_look()
 	var is_quiet: bool = _rest > 0.0 and shown == null
 	shown = best if Settings.is_on(SETTING) and not is_quiet else null
 
