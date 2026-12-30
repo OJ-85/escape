@@ -1,0 +1,28 @@
+// Shelter for nine minutes. Concrete on three sides. There are tallies scratched in it, in minutes.
+@location location.buffer.blast_corner
+@name buffer.place.blast_corner
+@size 12 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.buffer.blast_wall physics=low
+d prop asset=sprite.world.papers angle=20
+e container kind=crate loot=loot.buffer.scene_shelter
+f prop asset=sprite.buffer.blast_wall physics=low angle=90
+g prop asset=sprite.world.mattress
+h prop asset=sprite.world.mattress angle=170
+i spawn enemy=enemy.crawler state=dormant
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aabbcbbcbaaa
+aabaaaaaabaa
+aabaadeaabaa
+aafaaaaaafaa
+aabagaahabaa
+aaaaaaaaaaaa
+aaaaiaaaaaaa
+aaaaaaaEaaaa

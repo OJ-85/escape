@@ -1,0 +1,30 @@
+// Camp Nobody. A sign with the name on it, and a second one below: FULL.
+@location location.buffer.camp_nobody
+@name buffer.place.camp_nobody
+@size 15 11
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.coldwater.tent physics=low
+d prop asset=sprite.coldwater.campfire
+e light colour=#ffb366 radius_m=5 flicker=0.5
+f prop asset=sprite.coldwater.clothes_line physics=low
+g container kind=crate loot=loot.common.bedroom
+h container kind=crate loot=loot.common.kitchen
+i prop asset=sprite.world.trash_bag angle=20
+j spawn enemy=enemy.crawler state=dormant
+
+@level street
+aaaaaaEaaaaaaaa
+aaaaaaaaaaaaaaa
+aabbbaaaaabbbaa
+aabcbaaaaabcbaa
+aabbbaaaaabbbaa
+aaaaaaadeaaaaaa
+aabbbaaaaaaaaaa
+aabcbaaaaaafaaa
+aabbbagaahaaaia
+aaaaaaaaaaaajaa
+aaaaaaaaEaaaaaa

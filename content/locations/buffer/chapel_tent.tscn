@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from chapel_tent.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass", "floor", "wall", "tile.world.concrete")
+ground = PackedStringArray("0000000000000...", "0000000000000...", "0011110111100...", "0013333333100...", "0033333333000...", "0013333333100...", "0013333333100...", "0011113111100...", "0000000000000...", "0000000000000...", "0000000000000...", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "..2222.2222.....", "..2.......2.....", "................", "..2.......2.....", "..2.......2.....", "..2222.2222.....", "................", "................", "................", "................", "................", "................", "................", "................")
+solid = PackedInt32Array(2, 2, 4, 1, 7, 2, 4, 1, 2, 3, 1, 1, 10, 3, 1, 1, 2, 5, 1, 2, 10, 5, 1, 2, 2, 7, 4, 1, 7, 7, 4, 1)
+low = PackedInt32Array(6, 3, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 268, 0, 352, 52, 52, 52, 268, 108, 108, 108, 140, 108, 180, 108, 212, 180, 108, 180, 140, 204, 212, 204, 224, 204, 256, 204, 268, 212, 212, 212, 224, 212, 256, 212, 268, 236, 108, 236, 140, 276, 180, 276, 212, 308, 108, 308, 140, 308, 180, 364, 52, 364, 268, 416, 0, 416, 52, 416, 268, 416, 352)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 29, 30, 27, 4, 1), PackedInt32Array(1, 4, 5, 2), PackedInt32Array(27, 30, 31, 28), PackedInt32Array(6, 10, 11, 7), PackedInt32Array(20, 24, 25, 21), PackedInt32Array(7, 11, 21, 25, 26, 22, 8), PackedInt32Array(8, 22, 23, 16, 12, 9), PackedInt32Array(12, 16, 17, 13), PackedInt32Array(14, 18, 19, 15), PackedInt32Array(2, 5, 15, 19, 28, 31, 32, 3)])
+prop_cells = Array[Vector2i]([Vector2i(6, 3), Vector2i(4, 4), Vector2i(8, 4), Vector2i(4, 5), Vector2i(8, 5), Vector2i(3, 9), Vector2i(9, 9)])
+prop_assets = PackedStringArray("sprite.world.pallet_boxes", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.chair", "sprite.world.leaves_small", "sprite.world.rock_flat")
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"window", "cell": Vector2i(6, 2), "props": {}}, {"type": &"room", "cell": Vector2i(3, 3), "props": {"daylight": 0.35, "size": "7x4"}}, {"type": &"window", "cell": Vector2i(2, 4), "props": {}}, {"type": &"window", "cell": Vector2i(10, 4), "props": {}}, {"type": &"container", "cell": Vector2i(9, 6), "props": {"kind": "crate", "loot": "loot.common.night_cache"}}, {"type": &"door", "cell": Vector2i(6, 7), "props": {"axis": "x"}, "way": PackedVector2Array(12, 0, 20, 0, 20, 32, 12, 32)}, {"type": &"exit", "cell": Vector2i(7, 10), "props": {}}, {"type": &"vault", "cell": Vector2i(6, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}])
+
+[node name="ChapelTent" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.chapel_tent"
+name_key = &"buffer.place.chapel_tent"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(13, 11)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

@@ -1,0 +1,29 @@
+// Correct left fifty. A spotter's hole, and a list of numbers that gets shorter.
+@location location.buffer.spotter
+@name buffer.place.spotter
+@size 12 10
+@tags scene barrage
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.sandbags physics=low
+d tile asset=tile.world.mud
+e container kind=locker loot=loot.buffer.scene_spotter
+f tile asset=tile.world.mud physics=low
+g prop asset=sprite.buffer.desk_radio physics=low
+h prop asset=sprite.world.sandbags physics=low angle=90
+i prop asset=sprite.buffer.crater
+j prop asset=sprite.world.body_bag angle=50
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aaaabcbaaaaa
+aaadedddaaaa
+aaadddddabaa
+aaadfgfdahaa
+aaadddddabaa
+aaaaaaaaaaaa
+aiaaaaajaaia
+aaaaaaaEaaaa

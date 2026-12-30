@@ -1,0 +1,29 @@
+// The seventeenth tower. He could see everything from up there. That was the trouble.
+@location location.buffer.lookout
+@name buffer.place.lookout
+@size 12 11
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.crater
+c prop asset=sprite.world.papers angle=30
+d tile asset=tile.world.grass physics=low
+e prop asset=sprite.world.sandbags physics=low angle=90
+f prop asset=sprite.buffer.watchtower physics=low
+g prop asset=sprite.world.sandbags physics=low
+h container kind=crate loot=loot.buffer.scene_lookout
+i prop asset=sprite.world.body_bag angle=70
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aabaaaaaacaa
+aaaaaaaaaaaa
+aadadddaadaa
+aaeadfdaaeaa
+aadadddaadaa
+aaaaaaaaaaaa
+aaaadgdahaaa
+aaaiaaaaaaaa
+aaaaaaaEaaaa

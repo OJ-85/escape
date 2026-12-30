@@ -1,0 +1,26 @@
+// The new map. A tripod, a table and a map with the town already missing.
+@location location.buffer.surveyor
+@name buffer.place.surveyor
+@size 12 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.traffic_cone
+c prop asset=sprite.world.papers angle=20
+d prop asset=sprite.world.table physics=low
+e prop asset=sprite.world.papers angle=80
+f tile asset=tile.world.grass physics=low
+g container kind=locker loot=loot.buffer.scene_survey
+h prop asset=sprite.world.pickup physics=low
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aabaaaaaabaa
+aaaacaaaaaaa
+aaaaadaaaaaa
+aaaaaaeffffa
+aabagaffhffa
+aaaaaafffffa
+aaaaaaaEaaaa

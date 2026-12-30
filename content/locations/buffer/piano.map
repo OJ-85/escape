@@ -1,0 +1,27 @@
+// The piano. It fell from a truck. It is almost in tune.
+@location location.buffer.piano
+@name buffer.place.piano
+@size 11 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.skid angle=30
+c prop asset=sprite.world.rubble angle=50
+d prop asset=sprite.world.desk physics=low
+e prop asset=sprite.world.chair angle=180
+f container kind=crate loot=loot.common.office
+g prop asset=sprite.world.papers angle=20
+h prop asset=sprite.world.papers angle=100
+i prop asset=sprite.world.tree_dead physics=low
+
+@level street
+aaaaEaaaaaa
+aaaaaaaaaaa
+aabaaaaaaaa
+aaaaaaacaaa
+aaaaadaaaaa
+aaaaaeaafaa
+aaaagaahaaa
+aiaaaaaaaaa
+aaaaaaEaaaa

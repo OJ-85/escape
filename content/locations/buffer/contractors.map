@@ -1,0 +1,28 @@
+// Halden Sanitation. Orange suits on a line. They were washed, which was never going to help.
+@location location.buffer.contractors
+@name buffer.place.contractors
+@size 15 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.van physics=low
+d prop asset=sprite.coldwater.clothes_line physics=low
+e prop asset=sprite.world.body_bag angle=80
+f prop asset=sprite.world.barrel_blue physics=low
+g container kind=locker loot=loot.buffer.scene_halden
+h container kind=crate loot=loot.common.hardware
+i prop asset=sprite.world.puddle
+
+@level street
+aaaaaaEaaaaaaaa
+aaaaaaaaaaaaaaa
+abbbbbbaaaaaaaa
+abbbcbbaadaadaa
+abbbbbbaaaaaaaa
+aaaaaaaaaaaaaea
+aaafafaagaaaaaa
+aaaaaaaaaaahaaa
+aaaaaaaaaiaaaaa
+aaaaaaaaEaaaaaa

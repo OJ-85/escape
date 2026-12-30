@@ -1,0 +1,29 @@
+// Fall back, fall back. Four positions, each a little nearer the road.
+@location location.buffer.breach_post
+@name buffer.place.breach_post
+@size 15 11
+@tags scene breach
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.sandbags physics=low
+d container kind=crate loot=loot.buffer.ammunition
+e prop asset=sprite.buffer.barrier physics=low
+f prop asset=sprite.world.body_bag angle=30
+g container kind=crate loot=loot.buffer.scene_fallback
+h spawn enemy=enemy.husk state=dormant
+i prop asset=sprite.world.body_bag angle=120
+
+@level street
+aaaaaaEaaaaaaaa
+aaaaaaaaaaaaaaa
+aabcbadaaaabeba
+aaaaaaaaaaaaaaa
+aaafabcbaaaaaaa
+aaaaaaaaaaaaaaa
+aaaaaaaabcbagaa
+aaaaaaaaaaaaaaa
+aahaaaaaaiabcba
+aaaaaaaaaaaaaaa
+aaaaaaaaEaaaaaa

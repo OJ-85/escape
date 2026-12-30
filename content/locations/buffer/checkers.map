@@ -1,0 +1,27 @@
+// Black to move. A board drawn on an ammunition crate. The game is not over.
+@location location.buffer.checkers
+@name buffer.place.checkers
+@size 10 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.sandbags physics=low
+d prop asset=sprite.world.barrel physics=low
+e prop asset=sprite.world.chair angle=90
+f prop asset=sprite.buffer.ammo_crate physics=low
+g prop asset=sprite.world.chair angle=270
+h prop asset=sprite.world.body_bag angle=40
+i container kind=crate loot=loot.common.trash
+
+@level street
+aaaaEaaaaa
+aaaaaaaaaa
+aaabcbaada
+aaaaaaaaaa
+aaaefagaaa
+aaaaaaaaaa
+aahaaaaiaa
+aaaaaaaaaa
+aaaaaaEaaa

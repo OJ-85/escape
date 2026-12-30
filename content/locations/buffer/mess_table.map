@@ -1,0 +1,28 @@
+// Dinner for eight. Eight plates, eight spoons, and a radio that was turned down to hear something better.
+@location location.buffer.mess_table
+@name buffer.place.mess_table
+@size 14 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.stump physics=low
+c tile asset=tile.world.grass physics=low
+d prop asset=sprite.world.barrel physics=low
+e prop asset=sprite.world.picnic_table physics=low
+f prop asset=sprite.coldwater.campfire
+g prop asset=sprite.world.papers angle=40
+h prop asset=sprite.buffer.desk_radio physics=low
+i container kind=crate loot=loot.buffer.scene_mess
+
+@level street
+aaaaaaEaaaaaaa
+aaaaaaaaaaaaaa
+abaaaaaaaaaaaa
+aaacccaacccada
+aaacecaacecaaa
+aaacccaacccaaa
+aaaaaaaaaaaafa
+aagaachcaaiaaa
+aaaaaaaaaaaaaa
+aaaaaaaaEaaaaa

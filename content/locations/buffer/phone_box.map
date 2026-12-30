@@ -1,0 +1,25 @@
+// Collect call. The receiver is off. There is a queue of stones beside it.
+@location location.buffer.phone_box
+@name buffer.place.phone_box
+@size 10 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.phone_booth physics=low
+c container kind=crate loot=loot.common.trash
+d prop asset=sprite.world.papers angle=60
+e prop asset=sprite.world.rock physics=low
+f prop asset=sprite.world.suitcase angle=20
+g prop asset=sprite.world.rock_flat
+
+@level street
+aaaaEaaaaa
+aaaaaaaaaa
+aaaaaaaaaa
+aaaaabaaaa
+aacaaaadaa
+aaaaaeaaaa
+aaaaeaafaa
+aaaaagaaaa
+aaaaaaEaaa

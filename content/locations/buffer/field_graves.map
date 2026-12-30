@@ -1,0 +1,25 @@
+// Names in pencil. Six mounds and six boards. Rain has had most of the letters.
+@location location.buffer.field_graves
+@name buffer.place.field_graves
+@size 13 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.millrace.gravestone physics=low
+c prop asset=sprite.world.leaves_small
+d container kind=crate loot=loot.common.hardware
+e tile asset=tile.world.grass physics=low
+f prop asset=sprite.world.log physics=low
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aaaaaaaaaaaaa
+aaabaabaabaaa
+aaaaaacaaaaaa
+aaaaaaaaaaaaa
+aaabaabaabaaa
+adaaaaaaaaaaa
+aaaaaaaaacefe
+aaaaaaaEaaaaa

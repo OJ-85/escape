@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from blast_corner.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(2, 2, 7, 1, 2, 3, 1, 4, 9, 3, 1, 4)
+walk_points = PackedVector2Array(0, 0, 0, 52, 0, 236, 0, 320, 52, 52, 52, 236, 108, 108, 108, 116, 108, 172, 108, 236, 180, 116, 180, 172, 236, 116, 236, 172, 276, 108, 276, 116, 276, 172, 276, 236, 300, 52, 300, 84, 332, 84, 332, 236, 384, 0, 384, 52, 384, 84, 384, 236, 384, 320)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 22, 23, 18, 4, 1), PackedInt32Array(1, 4, 5, 2), PackedInt32Array(18, 23, 24, 20, 19), PackedInt32Array(20, 24, 25, 21), PackedInt32Array(6, 14, 15, 12, 10, 7), PackedInt32Array(7, 10, 11, 8), PackedInt32Array(12, 15, 16, 13), PackedInt32Array(8, 11, 13, 16, 17, 9), PackedInt32Array(2, 5, 9, 17, 21, 25, 26, 3)])
+prop_cells = Array[Vector2i]([Vector2i(4, 2), Vector2i(7, 2), Vector2i(5, 4), Vector2i(2, 5), Vector2i(9, 5), Vector2i(4, 6), Vector2i(7, 6)])
+prop_assets = PackedStringArray("sprite.buffer.blast_wall", "sprite.buffer.blast_wall", "sprite.world.papers", "sprite.buffer.blast_wall", "sprite.buffer.blast_wall", "sprite.world.mattress", "sprite.world.mattress")
+prop_angles = PackedFloat32Array(0, 0, 20, 90, 90, 0, 170)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"container", "cell": Vector2i(6, 4), "props": {"kind": "crate", "loot": "loot.buffer.scene_shelter"}}, {"type": &"spawn", "cell": Vector2i(4, 8), "props": {"enemy": "enemy.crawler", "state": "dormant"}}, {"type": &"exit", "cell": Vector2i(7, 9), "props": {}}, {"type": &"vault", "cell": Vector2i(2, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 115, -12, 115, -12, 13)}, {"type": &"vault", "cell": Vector2i(6, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 115, -12, 115, -12, 13)}, {"type": &"vault", "cell": Vector2i(3, 2), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 179, -12, 179, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(6, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="BlastCorner" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.blast_corner"
+name_key = &"buffer.place.blast_corner"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 10)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

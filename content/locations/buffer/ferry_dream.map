@@ -1,0 +1,25 @@
+// A boat, six miles from the water. He was going to drag it there. He had already bought the paint.
+@location location.buffer.ferry_dream
+@name buffer.place.ferry_dream
+@size 13 9
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.barrel_blue physics=low
+c tile asset=tile.world.grass physics=low
+d prop asset=sprite.world.skid angle=20
+e prop asset=sprite.coldwater.boat physics=low angle=8
+f container kind=crate loot=loot.common.workshop
+g prop asset=sprite.world.log physics=low angle=90
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aaaaaaaaaaaaa
+aaabcccccadaa
+aaaacceccaaaa
+aaaacccccaaaa
+aacbaaaaafaaa
+aagaaaaaaaaaa
+aacaaaaEaaaaa

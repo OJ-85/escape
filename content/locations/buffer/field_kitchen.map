@@ -1,0 +1,30 @@
+// The field kitchen. Four hundred meals a day. The pots are scrubbed, and the menu says SAME.
+@location location.buffer.field_kitchen
+@name buffer.place.field_kitchen
+@size 15 11
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b tile asset=tile.world.grass physics=low
+c prop asset=sprite.world.barbecue physics=low
+d prop asset=sprite.buffer.tent physics=low
+e prop asset=sprite.world.barrel physics=low
+f container kind=crate loot=loot.buffer.supplies
+g prop asset=sprite.world.trash_bag angle=30
+h prop asset=sprite.world.table physics=low
+i container kind=crate loot=loot.common.kitchen
+j prop asset=sprite.world.trash_bag angle=80
+
+@level street
+aaaaaaEaaaaaaaa
+aaaaaaaaaaaaaaa
+aabbbbbbbaaaaaa
+aabbbbbbbacacaa
+aabbbdbbbaaaaaa
+aabbbbbbbaaaaaa
+aabbbbbbbaaeaaa
+aaaaaaaaaaaaafa
+agaahahaaiaaaaa
+aajaaaaaaaaaaaa
+aaaaaaaaEaaaaaa

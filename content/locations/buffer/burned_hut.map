@@ -1,0 +1,29 @@
+// The code hut. They burned the books, then the shelf, then the hut.
+@location location.buffer.burned_hut
+@name buffer.place.burned_hut
+@size 12 11
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.buffer.crater
+c room size=5x4 daylight=0.35
+d tile asset=tile.buffer.scorched
+e prop asset=sprite.world.filing_cabinets physics=low
+f prop asset=sprite.world.rubble
+g prop asset=sprite.world.papers angle=70
+h container kind=locker loot=loot.buffer.officer
+i prop asset=sprite.world.tree_dead physics=low
+
+@level street
+aaaaaEaaaaaa
+aaaaaaaaaaaa
+aa##=####aba
+aa#cddde#aaa
+aa=dfddd=aaa
+aa#dddgd#aaa
+aa#hdddd#aaa
+aa###+###aaa
+aaaaaaaaaaia
+aaaaaaaaafaa
+aaaaaaaEaaaa

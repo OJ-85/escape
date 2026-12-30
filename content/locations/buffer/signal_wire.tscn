@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+; Compiled from signal_wire.map by tools/mapc. Do not edit.
+[ext_resource type="Script" path="res://game/world/map_location.gd" id="1"]
+[ext_resource type="Script" path="res://game/world/map_part.gd" id="2"]
+
+[sub_resource type="Resource" id="street_0_0"]
+script = ExtResource("2")
+level = 1
+chunk = Vector2i(0, 0)
+palette = PackedStringArray("tile.world.grass")
+ground = PackedStringArray("000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "000000000000....", "................", "................", "................", "................", "................", "................", "................")
+top = PackedStringArray("................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................", "................")
+low = PackedInt32Array(7, 3, 1, 1, 4, 4, 1, 1, 9, 5, 1, 1)
+walk_points = PackedVector2Array(0, 0, 0, 84, 0, 116, 0, 172, 0, 180, 0, 236, 0, 288, 116, 116, 116, 172, 172, 116, 172, 140, 172, 148, 172, 172, 212, 84, 212, 116, 212, 140, 212, 180, 212, 236, 268, 84, 268, 140, 268, 180, 268, 204, 268, 236, 276, 148, 276, 172, 276, 180, 276, 204, 332, 148, 332, 204, 384, 0, 384, 84, 384, 140, 384, 148, 384, 204, 384, 236, 384, 288)
+walk_polygons = Array[PackedInt32Array]([PackedInt32Array(0, 29, 30, 18, 13, 1), PackedInt32Array(1, 13, 14, 9, 7, 2), PackedInt32Array(18, 30, 31, 19), PackedInt32Array(2, 7, 8, 3), PackedInt32Array(9, 14, 15, 10), PackedInt32Array(10, 15, 19, 31, 32, 27, 23, 11), PackedInt32Array(11, 23, 24, 12), PackedInt32Array(27, 32, 33, 28), PackedInt32Array(3, 8, 12, 24, 25, 20, 16, 4), PackedInt32Array(4, 16, 17, 5), PackedInt32Array(20, 25, 26, 21), PackedInt32Array(21, 26, 28, 33, 34, 22), PackedInt32Array(5, 17, 22, 34, 35, 6)])
+prop_cells = Array[Vector2i]([Vector2i(2, 2), Vector2i(10, 2), Vector2i(7, 3), Vector2i(4, 4), Vector2i(9, 5), Vector2i(2, 6), Vector2i(4, 6)])
+prop_assets = PackedStringArray("sprite.world.traffic_cone", "sprite.world.papers", "sprite.stacks.cable_drum", "sprite.stacks.cable_drum", "sprite.world.phone_booth", "sprite.world.traffic_cone", "sprite.world.pallet")
+prop_angles = PackedFloat32Array(0, 50, 0, 0, 0, 0, 0)
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(5, 0), "props": {}}, {"type": &"container", "cell": Vector2i(7, 6), "props": {"kind": "crate", "loot": "loot.common.electronics"}}, {"type": &"exit", "cell": Vector2i(7, 8), "props": {}}, {"type": &"vault", "cell": Vector2i(4, 4), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 3), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 6), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(9, 5), "props": {"axis": "x"}, "way": PackedVector2Array(44, 13, 44, 19, -12, 19, -12, 13)}, {"type": &"vault", "cell": Vector2i(7, 3), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(4, 4), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(9, 5), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}, {"type": &"vault", "cell": Vector2i(7, 6), "props": {"axis": "y"}, "way": PackedVector2Array(13, -12, 19, -12, 19, 44, 13, 44)}])
+
+[node name="SignalWire" type="Node2D"]
+script = ExtResource("1")
+location_id = &"location.buffer.signal_wire"
+name_key = &"buffer.place.signal_wire"
+tags = PackedStringArray("scene", "open")
+size_cells = Vector2i(12, 9)
+parts = Array[ExtResource("2")]([SubResource("street_0_0")])

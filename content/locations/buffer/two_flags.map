@@ -1,0 +1,27 @@
+// Two flags. One side of the ditch has a flag, and so does the other. Same flag.
+@location location.buffer.two_flags
+@name buffer.place.two_flags
+@size 13 10
+@tags scene open
+
+@legend
+a tile asset=tile.world.grass
+b prop asset=sprite.world.lamp_post physics=low
+c prop asset=sprite.world.papers angle=40
+d tile asset=tile.world.grass physics=low
+e prop asset=sprite.world.sandbags physics=low
+f prop asset=sprite.world.body_bag angle=20
+g container kind=crate loot=loot.buffer.ammunition
+h prop asset=sprite.world.body_bag angle=200
+
+@level street
+aaaaaEaaaaaaa
+aaaaaaaaaaaaa
+aaaaaaaaaaaaa
+aabaaacaaabaa
+aaaaaaaaaaaaa
+aadedaaadedaa
+aaaaaaaaaaaaa
+aaafaagaahaaa
+aaaaaaaaaaaaa
+aaaaaaaEaaaaa
