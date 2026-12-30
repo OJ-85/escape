@@ -1,0 +1,189 @@
+[
+  {
+    "id": "item.scarecrow_coat",
+    "name_key": "coldwater.item.scarecrow_coat.name",
+    "desc_key": "coldwater.item.scarecrow_coat.desc",
+    "icon": "icon.arsenal.ghillie_cloak",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 60,
+    "equip_slot": "body",
+    "worn_effects": {"visibility": 0.62, "stamina_cost": 1.06}
+  },
+  {
+    "id": "item.applejack",
+    "name_key": "coldwater.item.applejack.name",
+    "desc_key": "coldwater.item.applejack.desc",
+    "icon": "icon.arsenal.moonshine",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 22,
+    "use_effects": [{"effect": "heal", "amount": 25}, {"effect": "stamina", "amount": 100}]
+  },
+  {
+    "id": "item.carbide_lamp",
+    "name_key": "coldwater.item.carbide_lamp.name",
+    "desc_key": "coldwater.item.carbide_lamp.desc",
+    "icon": "icon.arsenal.headlamp",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 60,
+    "equip_slot": "light",
+    "lamp": {"radius": 1.0, "cone": 2.2, "carrier_exposure": 0.8}
+  },
+  {
+    "id": "item.tuning_fork",
+    "name_key": "coldwater.item.tuning_fork.name",
+    "desc_key": "coldwater.item.tuning_fork.desc",
+    "icon": "icon.arsenal.multitool",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 60,
+    "equip_slot": "tool",
+    "worn_effects": {"noise": 0.8}
+  },
+  {
+    "id": "item.salted_venison",
+    "name_key": "coldwater.item.salted_venison.name",
+    "desc_key": "coldwater.item.salted_venison.desc",
+    "icon": "icon.arsenal.jerky",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 18,
+    "use_effects": [{"effect": "heal", "amount": 40}, {"effect": "stamina", "amount": 20}],
+    "tags": ["healing"]
+  },
+  {
+    "id": "item.trapper_furs",
+    "name_key": "coldwater.item.trapper_furs.name",
+    "desc_key": "coldwater.item.trapper_furs.desc",
+    "icon": "icon.arsenal.handler_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 75,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.8, "noise": 0.92, "stamina_cost": 1.06}
+  },
+  {
+    "id": "item.seed_cap",
+    "name_key": "coldwater.item.seed_cap.name",
+    "desc_key": "coldwater.item.seed_cap.desc",
+    "icon": "icon.arsenal.riot_helmet",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 30,
+    "equip_slot": "head",
+    "worn_effects": {"stamina_cost": 0.92}
+  },
+  {
+    "id": "item.angler_vest",
+    "name_key": "coldwater.item.angler_vest.name",
+    "desc_key": "coldwater.item.angler_vest.desc",
+    "icon": "icon.items.padded_jacket",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 50,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.93},
+    "worn_tuning": {"loot.search.pace": 0.75}
+  },
+  {
+    "id": "item.miners_hard_hat",
+    "name_key": "coldwater.item.miners_hard_hat.name",
+    "desc_key": "coldwater.item.miners_hard_hat.desc",
+    "icon": "icon.arsenal.riot_helmet",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 55,
+    "equip_slot": "head",
+    "worn_effects": {"damage_taken": 0.86}
+  },
+  {
+    "id": "item.pilgrim_shawl",
+    "name_key": "coldwater.item.pilgrim_shawl.name",
+    "desc_key": "coldwater.item.pilgrim_shawl.desc",
+    "icon": "icon.items.cloth",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 60,
+    "equip_slot": "body",
+    "worn_effects": {"viral_gain": 0.6, "damage_taken": 0.98}
+  },
+  {
+    "id": "item.goat_cheese",
+    "name_key": "coldwater.item.goat_cheese.name",
+    "desc_key": "coldwater.item.goat_cheese.desc",
+    "icon": "icon.items.canned_food",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 16,
+    "use_effects": [{"effect": "heal", "amount": 30}, {"effect": "stamina", "amount": 50}],
+    "tags": ["healing"]
+  },
+  {
+    "id": "item.pickled_eggs",
+    "name_key": "coldwater.item.pickled_eggs.name",
+    "desc_key": "coldwater.item.pickled_eggs.desc",
+    "icon": "icon.crafting.pine_tea",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 16,
+    "use_effects": [{"effect": "heal", "amount": 35}, {"effect": "stamina", "amount": 35}],
+    "tags": ["healing"]
+  },
+  {
+    "id": "item.logger_chaps",
+    "name_key": "coldwater.item.logger_chaps.name",
+    "desc_key": "coldwater.item.logger_chaps.desc",
+    "icon": "icon.arsenal.kevlar_vest",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 70,
+    "equip_slot": "body",
+    "worn_effects": {"damage_taken": 0.83, "stamina_cost": 1.05}
+  },
+  {
+    "id": "item.birding_glass",
+    "name_key": "coldwater.item.birding_glass.name",
+    "desc_key": "coldwater.item.birding_glass.desc",
+    "icon": "icon.arsenal.binoculars",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 60,
+    "equip_slot": "tool",
+    "worn_effects": {"night_vision": 0.15},
+    "worn_tuning": {"senses.sight.range_m": 1.22}
+  },
+  {
+    "id": "item.dark_honey",
+    "name_key": "coldwater.item.dark_honey.name",
+    "desc_key": "coldwater.item.dark_honey.desc",
+    "icon": "icon.items.bloom",
+    "category": "consumable",
+    "stack_max": 3,
+    "value": 40,
+    "use_effects": [{"effect": "heal", "amount": 20}, {"effect": "viral_load", "amount": -18}]
+  },
+  {
+    "id": "item.duster_goggles",
+    "name_key": "coldwater.item.duster_goggles.name",
+    "desc_key": "coldwater.item.duster_goggles.desc",
+    "icon": "icon.items.respirator",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 70,
+    "equip_slot": "head",
+    "worn_effects": {"viral_gain": 0.6, "damage_taken": 0.97}
+  },
+  {
+    "id": "item.felt_soles",
+    "name_key": "coldwater.item.felt_soles.name",
+    "desc_key": "coldwater.item.felt_soles.desc",
+    "icon": "icon.items.cloth",
+    "category": "gear",
+    "stack_max": 1,
+    "value": 65,
+    "equip_slot": "tool",
+    "worn_effects": {"noise": 0.7}
+  }
+]

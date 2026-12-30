@@ -1,0 +1,30 @@
+// The breathing hole. A grate in the ground. Put a hand over it and it pulls.
+@location location.coldwater.mine_vent
+@name coldwater.place.mine_vent
+@size 11 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+v tile asset=tile.world.gravel
+o prop asset=sprite.world.rock physics=low
+n prop asset=sprite.world.rock_flat
+J prop asset=sprite.coldwater.effigy physics=low angle=25
+C prop asset=sprite.coldwater.pit_prop physics=low
+G prop asset=sprite.world.manhole
+1 container kind=crate loot=loot.common.workshop
+2 container kind=crate loot=loot.common.night_cache
+D prop asset=sprite.coldwater.pit_prop physics=low angle=90
+
+@level street
+gggggEggggg
+goggggggogg
+ggvvvvvvggg
+ggvCvvCvggg
+ggvvGvvvgng
+ggvvvvvvggg
+ggvDvvDvggg
+ggvvvvvvg1g
+gJggggggggg
+gg2gggggJgg
+ggggEgggggg

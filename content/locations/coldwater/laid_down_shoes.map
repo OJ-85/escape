@@ -1,0 +1,25 @@
+// Shoes. Pairs, side by side, toes all pointing the same way. The smallest are at the front.
+@location location.coldwater.laid_down_shoes
+@name coldwater.place.laid_down_shoes
+@size 13 11
+@tags scene procession
+
+@legend
+g tile asset=tile.world.grass
+T prop asset=sprite.traces.belongings
+J prop asset=sprite.coldwater.effigy physics=low angle=25
+S prop asset=sprite.world.suitcase angle=0
+1 container kind=crate loot=loot.coldwater.soles
+
+@level street
+gggggggEggggg
+gJgggggggggJg
+ggTgTgTgTgTgg
+ggggggggggggg
+ggTgTgTgTgTgg
+ggggggggggggg
+ggTgTgTgTgSgg
+gggggggggg1gg
+gJgggggggggJg
+ggggggggggggg
+ggggggEgggggg

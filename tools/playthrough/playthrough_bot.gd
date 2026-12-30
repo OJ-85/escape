@@ -7,6 +7,9 @@ extends RefCounted
 const THREAT_M: float = 5.0
 const FIT: float = 0.6
 const HURT: float = 0.5
+## From this Viral Load on the bot takes a suppressant, if it has found one.
+const INFECTED: float = 45.0
+const CURES: Array[StringName] = [&"item.suppressant", &"item.trial_vial"]
 ## Cells between two stops on a long way. Only the ground near the player can be walked on.
 const LEG_CELLS: int = 14
 const LEG_SECONDS: float = 12.0
@@ -325,6 +328,8 @@ func _fight(enemy: Node2D) -> void:
 
 ## Uses medicine until the player is well enough, or there is none left.
 func heal(until_share: float) -> void:
+	if not HealthComponent.of(player()).is_dead():
+		_treat_infection()
 	for _dose: int in 5:
 		if is_over() or HealthComponent.of(player()).is_dead():
 			return
@@ -335,6 +340,15 @@ func heal(until_share: float) -> void:
 			return
 		await bot.press(&"quick_heal")
 		await bot.seconds(0.2)
+
+
+func _treat_infection() -> void:
+	for grid: ItemGrid in [inventory().hotbar, inventory().backpack]:
+		for index: int in grid.size():
+			if ViralLoad.of(player()).amount() < INFECTED:
+				return
+			if grid.at(index) != null and grid.at(index).item_id in CURES:
+				inventory().use(grid, index)
 
 
 func count_healing() -> int:

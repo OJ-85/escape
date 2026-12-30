@@ -1,0 +1,29 @@
+// The lightning tree. Struck twice, they say. Somebody has come to be here for the third.
+@location location.coldwater.lightning_tree
+@name coldwater.place.lightning_tree
+@size 11 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+d tile asset=tile.world.dirt
+k prop asset=sprite.world.leaves_small angle=20
+q prop asset=sprite.world.body_bag angle=80
+u prop asset=sprite.world.rubble angle=40
+J prop asset=sprite.coldwater.effigy physics=low angle=25
+1 container kind=crate loot=loot.common.night_cache
+Y prop asset=sprite.world.tree_dead physics=low angle=10
+S prop asset=sprite.world.chair angle=20
+
+@level street
+ggggggEgggg
+gkggggggggg
+ggggduggggg
+gggddddgJgg
+gJgduYduggg
+ggggdddgggg
+gggggugggSg
+gggggggggqg
+ggJggg1gggg
+ggggggggkgg
+gggggEggggg

@@ -1,0 +1,32 @@
+// The core samples. Stone rods in trays, each with a depth in pencil. The last tray is wet.
+@location location.coldwater.core_camp
+@name coldwater.place.core_camp
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+y prop asset=sprite.world.tree_dead physics=low angle=70
+T prop asset=sprite.coldwater.tent physics=low
+r prop asset=sprite.world.papers angle=30
+o prop asset=sprite.world.rock physics=low
+n prop asset=sprite.world.rock_flat
+O prop asset=sprite.coldwater.campfire
+1 container kind=locker loot=loot.coldwater.core
+D prop asset=sprite.world.table physics=low
+G prop asset=sprite.world.generator physics=low
+R prop asset=sprite.world.pallet_boxes physics=low angle=90
+
+@level street
+gggggggEggggg
+gygggggggggog
+ggIIIgggggggg
+ggITIgggRgRgg
+ggIIIgggggggg
+gggggOgggRgRg
+gg1gggggggggg
+gggggIDIggngg
+goggggrggggGg
+ggggggggggggg
+gggggEggggggg

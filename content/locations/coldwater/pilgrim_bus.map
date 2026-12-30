@@ -1,0 +1,31 @@
+// The pilgrims' bus. The windows are painted white. The mats lie around a fire that was lit once.
+@location location.coldwater.pilgrim_bus
+@name coldwater.place.pilgrim_bus
+@size 16 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+k prop asset=sprite.world.leaves_small angle=20
+s prop asset=sprite.world.suitcase angle=15
+J prop asset=sprite.coldwater.effigy physics=low angle=25
+M prop asset=sprite.world.mattress angle=100
+O prop asset=sprite.coldwater.campfire
+B prop asset=sprite.world.school_bus physics=low
+1 container kind=crate loot=loot.coldwater.pilgrim
+2 container kind=crate loot=loot.common.bedroom
+
+@level street
+gggggggEgggggggg
+gggggggggggggkgg
+ggIIIIIIIIIIIggg
+ggIIIIIBIIIIIggg
+ggIIIIIIIIIIIggg
+ggg1gggggggggggg
+ggggggMgggMgJggg
+gkgsgggggggggggg
+ggggggMgOgMggsgg
+ggJggggggggg2ggg
+gggggggggggggggg
+ggggggggEggggggg

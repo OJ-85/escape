@@ -1,0 +1,29 @@
+// The root cellar. Shelves to the ceiling, labels in one hand, years in another.
+@location location.coldwater.root_cellar
+@name coldwater.place.root_cellar
+@size 12 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+k prop asset=sprite.world.leaves_small angle=20
+o prop asset=sprite.world.rock physics=low
+z spawn enemy=enemy.husk state=dormant
+1 container kind=shelf loot=loot.coldwater.cellar
+2 container kind=shelf loot=loot.common.kitchen
+3 container kind=crate loot=loot.common.kitchen
+R room size=6x5 daylight=0.1
+
+@level street
+gggggggEgggg
+gggoggggoggg
+gg########gg
+gg#R1w2ww#gg
+gg#wwwwww#gg
+gg#wwzwww#gg
+gg#3wwwww#gg
+gg#wwwwww#gg
+gg####+###gg
+gkggggggggkg
+ggggggEggggg

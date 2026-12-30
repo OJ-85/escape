@@ -67,6 +67,8 @@ In a drawn region the land reaches into the rim of every place (`RegionFill`, 1 
 
 `RegionTraces` lays the dead, dried blood, broken barricades and nests on a finished region: in the open, at doors, along walls and under windows. The scenes and how many a region gets are in `content/tuning/traces.json`. There are more around dens, and in the part of a region that a condition has struck. Traces lie flat, block nothing, and follow from the seed, so they are not saved. Places with a tag of `quiet.tags` get none, because people live there.
 
+**Cost:** the ground covers the whole picture, and without a graphics card, as in some browsers, every texture the shader names is read for every pixel, also in a branch that is not taken. It names four pictures of ground and seven lookups of cells. With eight and thirteen, a frame in a browser took half as long again. Measure in a web build before adding one.
+
 ### Changing a region that players have saves in
 
 Raise `layout` in the region file. A run with another number gets the new ground plan when it is opened, and `RegionMove` takes everything along: what was inside a place moves with it, the player and dropped things from a street go to the nearest place that still exists, notes on the paper map move with their place, and explored squares and roaming infected are forgotten. Keep `origin_m`, the IDs of locations and the cells of doors, crates and spawns, because the save finds them that way.
@@ -117,7 +119,7 @@ Register the play scene with a higher order than the current one, and new runs s
 
 They are dealt anew every morning, never within 60 m of the start. A pack member that sees or hears a runner goes to where the runner will be and strikes on the run (`Infected.cuts_off_runners`). Against somebody who walks it fights like any other.
 
-**How to tune:** `RegionRunTest.cost_of_running` in `tests/scenario/_harness/` sprints from the start to the farthest crossing without gear or fighting. Aim for 20 to 40 health by day, with nobody dead, and for most runs to be fatal at night, over 20 seeds or more. Millrace has 29 by day, and 87 at night with 15 of 20 dead. `tests/scenario/run_millrace/` keeps watch with three seeds.
+**How to tune:** `RegionRunTest.cost_of_running` in `tests/scenario/_harness/` sprints from the start to the farthest crossing without gear or fighting. Aim for 20 to 40 health by day, with nobody dead, and for most runs to be fatal at night, over 20 seeds or more. Millrace has 29 by day, and 87 at night with 15 of 20 dead. Coldwater Valley has 29 by day, where one run of 20 dies because its straight line leads through the infected at Tanner Field, and 85 at night with 14 of 20 dead. `tests/scenario/run_<region>/` keeps watch with three seeds.
 
 ## How it works
 

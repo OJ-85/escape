@@ -1,0 +1,30 @@
+// The crop duster. It came in low, white to the wingtips. The tank had another county in it.
+@location location.coldwater.duster
+@name coldwater.place.duster
+@size 16 14
+@tags scene dusted
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+q prop asset=sprite.world.body_bag angle=80
+u prop asset=sprite.world.rubble angle=40
+A prop asset=sprite.coldwater.airplane physics=low angle=15
+1 container kind=locker loot=loot.coldwater.duster
+2 container kind=crate loot=loot.common.pharmacy
+
+@level street
+ggggggggEggggggg
+ggugggggggggggug
+ggIIIIIIIIIggggg
+ggIIIIIIIIIggggg
+ggIIIIIIIIIgqggg
+ggIIIIIIIIIggggg
+ggIIIIAIIIIggggg
+gggIIIIIIIggg1gg
+gggIIIIIIIgggggg
+gggIIIIIIIgggugg
+gggIIIIIIIgggggg
+gggggggggggggggg
+gg2ggggggugggggg
+ggggggggEggggggg

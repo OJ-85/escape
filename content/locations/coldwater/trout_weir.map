@@ -1,0 +1,31 @@
+// The weir. Stones set across a hollow that floods in spring. A vest hangs on the post.
+@location location.coldwater.trout_weir
+@name coldwater.place.trout_weir
+@size 13 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+m tile asset=tile.world.mud
+k prop asset=sprite.world.leaves_small angle=20
+f prop asset=sprite.world.log physics=low angle=10
+n prop asset=sprite.world.rock_flat
+e prop asset=sprite.world.puddle
+1 container kind=crate loot=loot.coldwater.angler
+R prop asset=sprite.world.rock physics=low angle=60
+B prop asset=sprite.coldwater.boat physics=low angle=20
+
+@level street
+gggggEggggggg
+gkggggggggggg
+gemmeemmmmegg
+geemmmmmmmmgg
+ggRRgRRgRRggg
+gemmmmmmmeegg
+gmmmeemmmmmgg
+gggggggggggng
+gg1gggIIIgggg
+ggggggIBIggkg
+gggggfIIIgggg
+gggEggggggggg

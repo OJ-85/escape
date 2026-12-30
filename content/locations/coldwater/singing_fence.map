@@ -1,0 +1,28 @@
+// The wind fence. Three rows of fence around nothing at all. In a wind each row has a note of its own.
+@location location.coldwater.singing_fence
+@name coldwater.place.singing_fence
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+k prop asset=sprite.world.leaves_small angle=20
+P prop asset=sprite.world.fence_wood physics=low
+A spawn enemy=enemy.caller state=dormant
+1 container kind=crate loot=loot.common.kitchen
+2 container kind=crate loot=loot.common.bathroom
+Q prop asset=sprite.world.chair angle=200
+
+@level street
+gggggggEggggg
+gkgggggggggkg
+gIPIgIPIgIPIg
+ggggggggggggg
+gggggQggggggg
+gIPIgggggIPIg
+ggggggAgggggg
+g1ggggggggggg
+gIPIgIPIgIPIg
+gggggggggg2gg
+gggggEggggggg

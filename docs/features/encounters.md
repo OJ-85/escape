@@ -20,6 +20,11 @@ Add an object to a file in `content/encounters/`, and its text to `content/text/
 - A **piece** is one of `prop`, `person`, `enemy`, `item`, or `dialogue` for something to look into. `at` is in metres from the middle. The whole is turned by quarter turns to fit the ground.
 - A `prop` with a `size` in metres is solid. `EncounterWays` takes the ground under it out of the walkable area, so infected and people walk around it, and gives it back afterwards.
 - Pieces with a `group` wait for the effect `encounter_release`. With `arrives` they come from out of sight.
+- `arrives` people and infected head for the middle.
+- **Human enemies** fight the player at once. With `calm` they ask their faction first, and `walks` lists the places they patrol. Remember that the Authority is hostile from the start.
+- **Seen from far away:** `smoke` puts an encounter 48 to 66 metres off. Its smoke drifts over the player, who can follow it back. The pieces come when the player gets near, so a fight there is still going on.
+- **Following from an earlier one:** give it `"once": true`, a `weight` of 4 and `"when": [{"if": "encounter_met", "encounter": "encounter.late_bus", "days": 1}]`. When it depends on an answer, let that answer set a flag `encounters.<word>`, and read it in `when` or in the `start` of the conversation. The same person can be used again: the conversation belongs to the encounter that its `when` names.
+- Every region has at least eight of its own, one of them with smoke and one that follows. A test counts them.
 - **People** are defined in `content/npcs/encounters.json`. Their conversation, and that of a thing, needs the condition `encounter`, so that it is over when the encounter is.
 - Conversations use everything in [dialogue.md](dialogue.md), and:
 
@@ -27,6 +32,7 @@ Add an object to a file in `content/encounters/`, and its text to `content/text/
 | --- | --- |
 | `encounter` | that encounter stands and is not settled |
 | `encounter_clear` | nothing hostile that came with it still fights |
+| `encounter_met` | the player came close to that encounter at least `days` ago |
 | `encounter_roll` | the number drawn for this encounter, 0 to 1, is between `min` and `max` |
 
 | Effect | Does |
@@ -44,7 +50,7 @@ It is not saved. After loading a game those people have moved on, while things o
 
 ## Parts and tuning
 
-`EncounterDirector` decides and watches, `EncounterPicker` chooses, `EncounterGround` finds room, `EncounterStage` is the one that stands in the world. Numbers are in `content/tuning/encounters.json`.
+`EncounterDirector` decides and watches, `EncounterPicker` chooses, `EncounterGround` finds room, `EncounterStage` is the one that stands in the world, and `EncounterSmoke` shows the way to a far one. Numbers are in `content/tuning/encounters.json`.
 
 ## Checks
 

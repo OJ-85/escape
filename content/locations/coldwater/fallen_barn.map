@@ -1,0 +1,30 @@
+// What the barn kept. The roof came down gently, on everything at once.
+@location location.coldwater.fallen_barn
+@name coldwater.place.fallen_barn
+@size 14 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+w tile asset=tile.world.floor_wood
+k prop asset=sprite.world.leaves_small angle=20
+u prop asset=sprite.world.rubble angle=40
+M prop asset=sprite.coldwater.hay_bale physics=low angle=30
+z spawn enemy=enemy.husk state=dormant
+1 container kind=crate loot=loot.coldwater.farmhouse
+2 container kind=crate loot=loot.common.garage
+S prop asset=sprite.world.rubble physics=low
+
+@level street
+gggggggEgggggg
+gkgggggggggggg
+gg##=###gg##gg
+gg#wwuwwuwg#gg
+gg#wMwSwwuwggg
+ggwwwuwwwwg#gg
+gg#Swwwzwuw#gg
+gg#wuww1wSwggg
+gg#wwSwwwwu#gg
+gg####gg####gg
+ggg2ggggggggkg
+ggggggEggggggg

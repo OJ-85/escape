@@ -245,8 +245,9 @@ func _on_slept(_hideout_id: StringName, hours: float) -> void:
 	_load.add(-tuning.number("uv_sleep.points") * share)
 
 
-## Coming back with a full load would only kill again.
+## Coming back with a full load would only kill again, and as somebody turning there is hardly a
+## way back up: less health, no trade, and a sun that burns.
 func _on_respawned(_who: Node2D) -> void:
 	var limit: float = ViralLoad.tuning().number("lost.load_after_respawn")
-	if _load.state == ViralLoad.LOST:
+	if _load.amount() > limit:
 		_load.add(limit - _load.amount())

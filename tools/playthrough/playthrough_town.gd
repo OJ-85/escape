@@ -22,8 +22,17 @@ const SUPPLIES: Array[String] = [
 	"house_birch",
 	"gas_station",
 	"auto_shop",
-	"park"
+	"park",
+	"strip_mall",
+	"diner",
+	"duplex",
+	"construction",
+	"storage",
+	"station",
+	"burnt_house"
 ]
+const WANTED_WOOD: int = 8
+const SEARCHES_A_DAY: int = 3
 const GOODBYES: Array[String] = [
 	"act1.calloway.hub_c4",
 	"act1.dunn.hub_c3",
@@ -141,12 +150,20 @@ func _step_inside(place: HideoutBarricade, metres: float = 1.1, aside_m: float =
 	await _me.bot.go_to(point, Units.m(0.2), 5.0)
 
 
-## Boards the doors, as far as the wood goes.
+## Boards the doors, as far as the wood goes, and then the windows.
 func _board_up() -> void:
+	var places: Array[HideoutBarricade] = HideoutSystem.current(_tree).barricades(HOME_ID)
+	var is_door: Callable = func(place: HideoutBarricade) -> bool: return place.host is MapDoor
+	var doors: Array[HideoutBarricade] = places.filter(is_door)
+	await _build(doors, "doors")
+	if doors.all(func(place: HideoutBarricade) -> bool: return place.is_built):
+		places = places.filter(func(place: HideoutBarricade) -> bool: return not place in doors)
+		await _build(places, "windows")
+
+
+func _build(places: Array[HideoutBarricade], what: String) -> void:
 	var built: int = 0
-	for place: HideoutBarricade in HideoutSystem.current(_tree).barricades(HOME_ID):
-		if not place.host is MapDoor:
-			continue
+	for place: HideoutBarricade in places:
 		if not place.is_built:
 			if _me.inventory().count_of(&"item.wood") < 4:
 				continue
@@ -155,7 +172,7 @@ func _board_up() -> void:
 			await _me.bot.use(place, 6.0)
 		if place.is_built:
 			built += 1
-	_log.say("%d doors are boarded up" % built, _me.player())
+	_log.say("%d of %d %s are boarded up" % [built, places.size(), what], _me.player())
 
 
 func _night() -> void:
@@ -197,13 +214,12 @@ func _night() -> void:
 
 ## Somebody badly hurt and out of medicine sleeps it off.
 func _recover() -> void:
-	await _me.heal(0.75)
-	if _me.health_share() >= 0.45 or not await _go_home():
+	if _me.health_share() >= 0.75 or _is_late() or not await _go_home():
 		return
 	var bed: HideoutBed = _me.nearest("HideoutBed", 6.0) as HideoutBed
 	if bed == null or bed.problem() != &"":
 		return
-	_log.say("sleeps by day, too hurt to go on", _me.player())
+	_log.say("rests by day, too hurt to go on", _me.player())
 	await _me.bot.use(bed, 6.0)
 	await _me.bot.wait_until(
 		func() -> bool: return not is_instance_valid(bed) or not bed.is_sleeping, 15.0
@@ -411,11 +427,7 @@ func _sneak(goal: Vector2) -> bool:
 ## and waits for the other.
 func _prepare() -> bool:
 	for _day: int in 3:
-		for place: String in SUPPLIES:
-			if _me.count_healing() >= WANTED_MEDICINE or _has_had_enough():
-				break
-			if place not in _searched:
-				await _search_place(place)
+		await _restock(WANTED_MEDICINE)
 		if _me.has_died:
 			return false
 		while _me.count_healing() < WANTED_MEDICINE:
@@ -423,6 +435,8 @@ func _prepare() -> bool:
 				break
 		# After a night at home, health has to be enough.
 		var is_ready: bool = _me.count_healing() >= 2 or _day > 0
+		if _me.health_share() < 0.8:
+			await _recover()
 		is_ready = is_ready and _me.health_share() >= 0.8
 		if is_ready and GameClock.hour() < LAST_DEN_HOUR and not _is_late():
 			break
@@ -430,6 +444,18 @@ func _prepare() -> bool:
 	await _me.heal(0.9)
 	_log.say("goes to the den with %d medicine" % _me.count_healing(), _me.player())
 	return true
+
+
+## Searches houses that nobody has searched yet until there is enough medicine and wood.
+func _restock(wanted: int, wood: int = 0, most: int = 99) -> void:
+	var left: int = most
+	for place: String in SUPPLIES:
+		var has_wood: bool = _me.inventory().count_of(&"item.wood") >= wood
+		if left <= 0 or _me.count_healing() >= wanted and has_wood or _has_had_enough():
+			return
+		if place not in _searched:
+			await _search_place(place)
+			left -= 1
 
 
 func _fight_mother() -> bool:

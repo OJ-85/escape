@@ -125,7 +125,8 @@ func test_heavy_hands_and_iron_guard() -> void:
 func test_thick_skin_and_adrenaline() -> void:
 	_perk("thick_skin")
 	var health: HealthComponent = HealthComponent.of(bot.player)
-	assert_almost_eq(health.apply_damage(DamageInfo.create(10.0, DamageInfo.FALL)), 8.8, 0.01)
+	var taken: float = health.apply_damage(DamageInfo.create(10.0, DamageInfo.FALL))
+	assert_almost_eq(taken / RunMode.current().damage_taken(), 8.8, 0.01)
 	_perk("adrenaline")
 	var stamina: MeterComponent = MeterComponent.of(bot.player, MeterComponent.STAMINA)
 	stamina.value = 10.0

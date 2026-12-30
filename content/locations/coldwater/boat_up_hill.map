@@ -1,0 +1,28 @@
+// High and dry. Half a mile from water, caulked, painted and pointed at the lake.
+@location location.coldwater.boat_up_hill
+@name coldwater.place.boat_up_hill
+@size 12 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+k prop asset=sprite.world.leaves_small angle=20
+o prop asset=sprite.world.rock physics=low
+B prop asset=sprite.coldwater.boat physics=low angle=90
+1 container kind=crate loot=loot.common.hardware
+2 container kind=crate loot=loot.common.workshop
+L prop asset=sprite.world.log physics=low angle=90
+
+@level street
+gggggggEgggg
+gggkgggggggg
+gggLgggLgggg
+ggIIIIIIIggg
+ggIIIBIIIggg
+ggIIIIIIIggg
+gggLgggLgg1g
+gggggggggggg
+g2ggogggggkg
+gggggggggggg
+ggggEggggggg

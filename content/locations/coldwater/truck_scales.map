@@ -1,0 +1,31 @@
+// The weigh station. Every load written down to the pound, up to a Tuesday.
+@location location.coldwater.truck_scales
+@name coldwater.place.truck_scales
+@size 14 12
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+I tile asset=tile.world.grass physics=low
+c tile asset=tile.world.concrete
+w tile asset=tile.world.floor_wood
+V prop asset=sprite.world.van physics=low
+k prop asset=sprite.world.leaves_small angle=20
+1 container kind=crate loot=loot.common.office
+2 container kind=crate loot=loot.common.car
+D prop asset=sprite.world.desk physics=low
+R room size=3x3 daylight=0.4
+
+@level street
+ggggggggEggggg
+ggcccccccccggg
+ggcIIIIIIccggg
+ggcIIIVIIccggg
+ggcIIIIIIccggg
+ggcccccccccggg
+gg2gg#####gggg
+ggggg#RD1#ggkg
+gkggg=www+gggg
+ggggg#www#gggg
+ggggg#####gggg
+gggggggEgggggg

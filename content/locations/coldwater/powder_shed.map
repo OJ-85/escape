@@ -1,0 +1,31 @@
+// The powder shed. A door with two locks, and a sign that has kept its word so far.
+@location location.coldwater.powder_shed
+@name coldwater.place.powder_shed
+@size 13 11
+@tags scene open
+
+@legend
+g tile asset=tile.world.grass
+c tile asset=tile.world.concrete
+w tile asset=tile.world.floor_wood
+y prop asset=sprite.world.tree_dead physics=low angle=70
+o prop asset=sprite.world.rock physics=low
+n prop asset=sprite.world.rock_flat
+1 container kind=locker loot=loot.coldwater.powder
+2 container kind=shelf loot=loot.common.workshop
+L door lock=simple
+R room size=4x4 daylight=0.1
+B prop asset=sprite.world.barrel physics=low
+
+@level street
+gggggggEggggg
+goggggggggggg
+ggggc######gg
+ggggc#R1w2#gg
+ggggc#wwww#gg
+ggggcLwwww#gg
+ggggc#Bwww#gg
+ggggc######gg
+gnggggggggggg
+gggggggggogyg
+ggggggEgggggg

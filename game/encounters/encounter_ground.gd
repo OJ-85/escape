@@ -19,13 +19,14 @@ func find(
 	def: EncounterDef, around: Vector2, heading: Vector2, random: RandomNumberGenerator
 ) -> Dictionary:
 	var off_the_road: Dictionary = {}
+	var range_key: String = "far" if def.is_far() else "place"
 	var ahead: float = heading.angle() if not heading.is_zero_approx() else random.randf() * TAU
 	for index: int in _tuning.integer("place.tries"):
 		# Straight ahead at first, then further and further to the sides.
 		var spread: float = PI * index / _tuning.number("place.tries")
 		var angle: float = ahead + random.randf_range(-spread, spread)
 		var distance: float = random.randf_range(
-			_tuning.number("place.nearest_m"), _tuning.number("place.farthest_m")
+			_tuning.number(range_key + ".nearest_m"), _tuning.number(range_key + ".farthest_m")
 		)
 		var cell: Vector2i = fill.plan.world_to_cell(
 			around + Vector2.from_angle(angle) * Units.m(distance)
@@ -64,9 +65,11 @@ func fits(def: EncounterDef, cell: Vector2i, turn: int) -> bool:
 	for piece: Dictionary in def.pieces:
 		if piece.get("arrives", false):
 			continue
-		var offset: Vector2i = Vector2i(turned(offset_of(piece), turn).round())
-		if not is_open(cell + offset):
-			return false
+		var spots: Array[Vector2] = [offset_of(piece)]
+		spots.append_array(stops_of(piece))
+		for spot: Vector2 in spots:
+			if not is_open(cell + Vector2i(turned(spot, turn).round())):
+				return false
 	return true
 
 
@@ -80,6 +83,14 @@ func is_open(cell: Vector2i) -> bool:
 static func offset_of(piece: Dictionary) -> Vector2:
 	var pair: Array = piece.get("at", [0.0, 0.0])
 	return Vector2(pair[0] as float, pair[1] as float)
+
+
+## Where somebody on patrol walks in turn, before turning.
+static func stops_of(piece: Dictionary) -> Array[Vector2]:
+	var result: Array[Vector2] = []
+	for pair: Array in piece.get("walks", []):
+		result.append(Vector2(pair[0] as float, pair[1] as float))
+	return result
 
 
 static func turned(offset: Vector2, turn: int) -> Vector2:

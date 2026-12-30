@@ -463,7 +463,7 @@
           {
             "text_key": "encounters.late_bus.a_c3",
             "to": "church",
-            "effects": [{"do": "reputation", "faction": "faction.holdouts", "amount": 5}, {"do": "give_item", "item": "item.water_bottle"}, {"do": "encounter_end"}]
+            "effects": [{"do": "reputation", "faction": "faction.holdouts", "amount": 5}, {"do": "give_item", "item": "item.water_bottle"}, {"do": "set_flag", "flag": "encounters.abbott_church"}, {"do": "encounter_end"}]
           }
         ]
       },
@@ -490,7 +490,7 @@
               {"do": "take_item", "item": "item.electronics", "count": 2},
               {"do": "give_item", "item": "item.grapple_line"},
               {"do": "experience", "tree": "agility", "amount": 40},
-              {"do": "encounter_end"}
+              {"do": "set_flag", "flag": "encounters.hollis_lit"}, {"do": "encounter_end"}
             ]
           },
           {"text_key": "encounters.crew_four.a_c2", "to": "dark", "effects": [{"do": "experience", "tree": "wits", "amount": 15}, {"do": "encounter_end"}]},
@@ -575,7 +575,7 @@
           {
             "text_key": "encounters.concierge.a_c2",
             "to": "come",
-            "effects": [{"do": "reputation", "faction": "faction.holdouts", "amount": 6}, {"do": "give_item", "item": "item.energy_drink", "count": 2}, {"do": "encounter_end"}]
+            "effects": [{"do": "reputation", "faction": "faction.holdouts", "amount": 6}, {"do": "give_item", "item": "item.energy_drink", "count": 2}, {"do": "set_flag", "flag": "encounters.concierge_comes"}, {"do": "encounter_end"}]
           },
           {"text_key": "encounters.concierge.a_c3", "to": "end"}
         ]

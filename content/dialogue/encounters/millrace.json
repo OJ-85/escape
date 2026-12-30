@@ -1,0 +1,243 @@
+[
+  {
+    "id": "dialogue.encounters.biscuit",
+    "npc": "npc.encounters.nobody",
+    "when": [{"if": "encounter", "encounter": "encounter.biscuit"}],
+    "start": [{"to": "church", "when": [{"if": "flag", "flag": "encounters.abbott_church"}]}, {"to": "coat"}],
+    "nodes": [
+      {
+        "id": "church",
+        "lines": [
+          {"text_key": "encounters.biscuit.church_1", "narration": true},
+          {"text_key": "encounters.biscuit.church_2", "narration": true}
+        ],
+        "choices": [
+          {
+            "text_key": "encounters.biscuit.church_c1",
+            "to": "fed",
+            "when": [{"if": "item", "item": "item.canned_food"}],
+            "effects": [
+              {"do": "take_item", "item": "item.canned_food"},
+              {"do": "reputation", "faction": "faction.holdouts", "amount": 5},
+              {"do": "experience", "tree": "wits", "amount": 30},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.biscuit.church_c2",
+            "to": "told",
+            "effects": [{"do": "experience", "tree": "wits", "amount": 10}, {"do": "encounter_end"}]
+          }
+        ]
+      },
+      {
+        "id": "coat",
+        "lines": [{"text_key": "encounters.biscuit.coat_1", "narration": true}],
+        "choices": [
+          {
+            "text_key": "encounters.biscuit.coat_c1",
+            "to": "fed",
+            "when": [{"if": "item", "item": "item.canned_food"}],
+            "effects": [
+              {"do": "take_item", "item": "item.canned_food"},
+              {"do": "reputation", "faction": "faction.holdouts", "amount": 3},
+              {"do": "experience", "tree": "wits", "amount": 25},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.biscuit.coat_c2",
+            "to": "pockets",
+            "effects": [
+              {"do": "give_item", "item": "item.painkillers"},
+              {"do": "give_item", "item": "item.cloth", "count": 2},
+              {"do": "encounter_end"}
+            ]
+          },
+          {"text_key": "encounters.biscuit.coat_c3", "to": "end", "effects": [{"do": "encounter_end"}]}
+        ]
+      },
+      {
+        "id": "fed",
+        "lines": [{"text_key": "encounters.biscuit.fed_1", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "told",
+        "lines": [{"text_key": "encounters.biscuit.told_1", "narration": true}],
+        "next": [{"to": "end"}]
+      },
+      {
+        "id": "pockets",
+        "lines": [{"text_key": "encounters.biscuit.pockets_1", "narration": true}],
+        "next": [{"to": "end"}]
+      }
+    ]
+  },
+  {
+    "id": "dialogue.encounters.second_lamp",
+    "npc": "npc.encounters.lineman",
+    "when": [{"if": "encounter", "encounter": "encounter.second_lamp"}],
+    "start": [
+      {"to": "lit", "when": [{"if": "encounter_clear"}, {"if": "flag", "flag": "encounters.hollis_lit"}]},
+      {"to": "dark", "when": [{"if": "encounter_clear"}]},
+      {"to": "busy"}
+    ],
+    "nodes": [
+      {"id": "busy", "lines": [{"text_key": "encounters.second_lamp.busy_1"}], "next": [{"to": "end"}]},
+      {
+        "id": "lit",
+        "lines": [{"text_key": "encounters.second_lamp.lit_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.second_lamp.lit_c1",
+            "to": "fuse",
+            "effects": [
+              {"do": "give_item", "item": "item.electronics"},
+              {"do": "experience", "tree": "wits", "amount": 25},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.second_lamp.lit_c2",
+            "to": "street",
+            "effects": [
+              {"do": "give_item", "item": "item.battery", "count": 2},
+              {"do": "experience", "tree": "force", "amount": 25},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dark",
+        "lines": [{"text_key": "encounters.second_lamp.dark_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.second_lamp.dark_c1",
+            "to": "fuse",
+            "effects": [
+              {"do": "give_item", "item": "item.electronics"},
+              {"do": "experience", "tree": "wits", "amount": 25},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.second_lamp.dark_c2",
+            "to": "street",
+            "effects": [
+              {"do": "give_item", "item": "item.battery", "count": 2},
+              {"do": "experience", "tree": "force", "amount": 25},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {"id": "fuse", "lines": [{"text_key": "encounters.second_lamp.fuse_1"}], "next": [{"to": "end"}]},
+      {"id": "street", "lines": [{"text_key": "encounters.second_lamp.street_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.tire_fire",
+    "npc": "npc.encounters.signaler",
+    "when": [{"if": "encounter", "encounter": "encounter.tire_fire"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "encounters.tire_fire.a_1", "narration": true},
+          {"text_key": "encounters.tire_fire.a_2"}
+        ],
+        "choices": [
+          {
+            "text_key": "encounters.tire_fire.a_c1",
+            "to": "out",
+            "effects": [
+              {"do": "give_item", "item": "item.fuel"},
+              {"do": "experience", "tree": "wits", "amount": 30},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.tire_fire.a_c2",
+            "to": "down",
+            "effects": [{"do": "experience", "tree": "wits", "amount": 15}, {"do": "encounter_end"}]
+          },
+          {
+            "text_key": "encounters.tire_fire.a_c3",
+            "to": "guard",
+            "effects": [
+              {"do": "give_item", "item": "item.canned_food", "count": 2},
+              {"do": "give_item", "item": "item.pistol_rounds", "count": 8},
+              {"do": "experience", "tree": "force", "amount": 30},
+              {"do": "encounter_release", "group": "drawn"},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {"id": "out", "lines": [{"text_key": "encounters.tire_fire.out_1"}], "next": [{"to": "end"}]},
+      {
+        "id": "down",
+        "lines": [
+          {"text_key": "encounters.tire_fire.down_1"},
+          {"text_key": "encounters.tire_fire.down_2", "narration": true}
+        ],
+        "next": [{"to": "end"}]
+      },
+      {"id": "guard", "lines": [{"text_key": "encounters.tire_fire.guard_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.lemonade",
+    "npc": "npc.encounters.lemonade",
+    "when": [{"if": "encounter", "encounter": "encounter.lemonade"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [{"text_key": "encounters.lemonade.a_1", "narration": true}, {"text_key": "encounters.lemonade.a_2"}],
+        "choices": [
+          {
+            "text_key": "encounters.lemonade.a_c1",
+            "to": "sold",
+            "when": [{"if": "item", "item": "item.battery"}],
+            "effects": [
+              {"do": "take_item", "item": "item.battery"},
+              {"do": "give_item", "item": "item.water_bottle", "count": 2},
+              {"do": "give_item", "item": "item.energy_drink"},
+              {"do": "encounter_end"}
+            ]
+          },
+          {"text_key": "encounters.lemonade.a_c2", "to": "why"},
+          {"text_key": "encounters.lemonade.a_c3", "to": "end"}
+        ]
+      },
+      {
+        "id": "why",
+        "lines": [{"text_key": "encounters.lemonade.why_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.lemonade.why_c1",
+            "to": "sold",
+            "when": [{"if": "item", "item": "item.battery"}],
+            "effects": [
+              {"do": "take_item", "item": "item.battery"},
+              {"do": "give_item", "item": "item.water_bottle", "count": 2},
+              {"do": "give_item", "item": "item.energy_drink"},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.lemonade.why_c2",
+            "to": "sign",
+            "effects": [{"do": "experience", "tree": "wits", "amount": 15}, {"do": "encounter_end"}]
+          }
+        ]
+      },
+      {"id": "sold", "lines": [{"text_key": "encounters.lemonade.sold_1"}], "next": [{"to": "end"}]},
+      {"id": "sign", "lines": [{"text_key": "encounters.lemonade.sign_1"}], "next": [{"to": "end"}]}
+    ]
+  }
+]

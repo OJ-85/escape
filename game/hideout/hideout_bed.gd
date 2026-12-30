@@ -13,6 +13,8 @@ var is_sleeping: bool = false
 var _hideout_id: StringName = &""
 var _needs_claim: bool = false
 var _sleeper: Node2D = null
+## Somebody hurt who lies down by day gets up when they are well, with the rest of the day left.
+var _is_rest: bool = false
 var _minutes_left: float = 0.0
 ## Adds up over a night that is interrupted.
 var _hours_slept: float = 0.0
@@ -55,6 +57,8 @@ func problem() -> StringName:
 
 func _process(delta: float) -> void:
 	var until: String = "evening" if _is_day() else "morning"
+	if _is_day() and _health_share(get_tree().get_first_node_in_group(Groups.PLAYER)) < 1.0:
+		until = "healed"
 	_interactable.prompt_key = StringName("hideout.bed.until_" + until)
 	var shade: float = _tuning.number("sleep.shade") if is_sleeping else 0.0
 	_shade.modulate.a = move_toward(_shade.modulate.a, shade, delta * 4.0)
@@ -74,7 +78,7 @@ func _physics_process(delta: float) -> void:
 	if threat != &"":
 		_wake_up()
 		return
-	if _minutes_left <= 0.0:
+	if _minutes_left <= 0.0 or _is_rest and _health_share(_sleeper) >= 1.0:
 		_wake_rested()
 		return
 	_until_step -= delta
@@ -113,6 +117,7 @@ func _on_interacted(actor: Node) -> void:
 	HideoutSystem.current(get_tree()).note_bed(_hideout_id, global_position)
 	var target: float = _tuning.number("sleep.evening_hour" if _is_day() else "sleep.morning_hour")
 	_minutes_left = fposmod(target - GameClock.hour(), GameClock.HOURS) * 60.0
+	_is_rest = _is_day() and _health_share(_sleeper) < 1.0
 
 
 ## A whole night makes up for most wounds, so that a bad day does not ruin the next one.
@@ -120,6 +125,11 @@ func _mend(hours: float) -> void:
 	var health: HealthComponent = HealthComponent.of(_sleeper)
 	if health != null:
 		health.heal(health.max_health * _tuning.number("sleep.healed_per_hour") * hours)
+
+
+static func _health_share(who: Node) -> float:
+	var health: HealthComponent = HealthComponent.of(who) if who != null else null
+	return health.health / health.max_health if health != null else 1.0
 
 
 func _wake_rested() -> void:

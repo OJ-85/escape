@@ -207,7 +207,8 @@ func test_control_is_lost_by_locks_and_death() -> void:
 func test_a_save_restores_the_player() -> void:
 	await _open()
 	_player.place(Vector2(100, 200), Layers.Level.ROOF)
-	HealthComponent.of(_player).apply_damage(DamageInfo.create(30.0, DamageInfo.BLUNT))
+	var blow: float = 30.0 / RunMode.current().damage_taken()
+	HealthComponent.of(_player).apply_damage(DamageInfo.create(blow, DamageInfo.BLUNT))
 	MeterComponent.of(_player, MeterComponent.VIRAL_LOAD).value = 12.0
 	assert_true(Services.save.save_game(&"test"))
 	_player.place(Vector2.ZERO, Layers.Level.STREET)

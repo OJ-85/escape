@@ -36,7 +36,7 @@
   "uv_sleep": {"points": 3, "full_hours": 7, "least_uv": 0.2},
   "unnoticed": {"provoked_seconds": 20, "provoked_m": 8, "arm_m": 3, "loud_m": 5, "points_per_night": 2},
   "daylight": {"tick_seconds": 2, "least_sun": 0.5, "leaves_health": 15},
-  "lost": {"seconds": 20, "ally": "faction.choir", "ending": "stay", "load_after_respawn": 70},
+  "lost": {"seconds": 20, "ally": "faction.choir", "ending": "stay", "load_after_respawn": 60},
   "visions": {
     "ripple_near_m": 4, "ripple_far_m": 11, "ripple_sound_chance": 0.5,
     "phantom_near_m": 6, "phantom_far_m": 11, "phantom_most": 2, "phantom_seconds": 7,
