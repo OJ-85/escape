@@ -87,8 +87,14 @@ func test_effects_come_and_go_with_the_state() -> void:
 	assert_eq(PlayerModifiers.total(_player.modifiers.stamina_regen), 1.0)
 
 
+## Takes exactly this much, whatever the difficulty takes off a hit.
+func _hurt(amount: float) -> void:
+	var whole: float = amount / RunMode.current().damage_taken()
+	_health.apply_damage(DamageInfo.create(whole, DamageInfo.FIRE))
+
+
 func test_maximum_health_falls_and_returns_without_healing() -> void:
-	_health.apply_damage(DamageInfo.create(50.0, DamageInfo.FIRE))
+	_hurt(50.0)
 	_set_load(80.0)
 	assert_almost_eq(_health.max_health, 75.0, 0.01)
 	assert_almost_eq(_health.health, 37.5, 0.01, "keeps the share")
@@ -201,7 +207,7 @@ func test_the_sun_burns_who_is_turning_but_does_not_kill() -> void:
 
 func test_state_and_health_survive_a_save() -> void:
 	_set_load(80.0)
-	_health.apply_damage(DamageInfo.create(30.0, DamageInfo.FIRE))
+	_hurt(30.0)
 	assert_true(Services.save.save_game(&"viral"))
 	_set_load(0.0)
 	watch_signals(Events.progress)

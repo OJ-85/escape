@@ -82,6 +82,19 @@ func test_a_second_death_takes_the_first_backpack() -> void:
 	assert_eq((_packs()[0] as LostBackpack).stacks[0].count, 3)
 
 
+func test_many_deaths_leave_a_weapon_to_fight_with() -> void:
+	_inventory.hotbar.add(ItemStack.create(&"item.baseball_bat", 1))
+	var bat: WeaponStack = null
+	for index: int in _inventory.hotbar.size():
+		if WeaponStack.of(_inventory.hotbar.at(index)) != null:
+			bat = WeaponStack.of(_inventory.hotbar.at(index))
+	for _death: int in 6:
+		Debug.execute("die")
+		Debug.execute("wake")
+		await wait_physics_frames(5)
+	assert_almost_eq(bat.condition(), 0.4, 0.01)
+
+
 func test_a_full_backpack_leaves_the_rest_on_the_ground() -> void:
 	_inventory.give(ItemStack.create(&"item.scrap", 7))
 	Debug.execute("die")

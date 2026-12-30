@@ -12,6 +12,9 @@ const NEXT_REGION: StringName = &"region.brennock"
 
 var last_day: int = 6
 
+## The day on which the bot last went out for supplies.
+var _last_restock: int = 0
+
 
 func play() -> void:
 	_quests = QuestLog.current(_tree)
@@ -52,10 +55,13 @@ func _do(what: String, step: Callable) -> bool:
 		await _me.fetch_backpack()
 		if _me.has_died:
 			continue
-		if _me.health_share() < 0.45 and GameClock.day() > 1:
+		if _me.health_share() < 0.6 and GameClock.day() > 1:
 			await _recover()
 			if _is_late():
 				await _night()
+		if GameClock.day() > 1 and GameClock.day() != _last_restock:
+			_last_restock = GameClock.day()
+			await _restock(WANTED_MEDICINE, WANTED_WOOD, SEARCHES_A_DAY)
 		if await step.call() as bool:
 			_log.say("DONE  %s" % what, _me.player() if not _me.is_over() else null)
 			return true
@@ -97,7 +103,8 @@ func _first_night() -> bool:
 			break
 		await _search_place(place)
 	await _night()
-	return GameClock.day() > 1
+	# The night in which the player died for the first time has to be lived through again.
+	return _has_begun("hall")
 
 
 func _meet_holdouts() -> bool:

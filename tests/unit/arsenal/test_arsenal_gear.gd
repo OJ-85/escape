@@ -73,8 +73,10 @@ func _use(id: String) -> bool:
 	return false
 
 
+## What a hit takes, without the share that the difficulty takes off it.
 func _hurt(amount: float) -> float:
-	return _health.apply_damage(DamageInfo.create(amount, DamageInfo.FIRE))
+	var taken: float = _health.apply_damage(DamageInfo.create(amount, DamageInfo.FIRE))
+	return taken / RunMode.current().damage_taken()
 
 
 func _effect(id: StringName) -> float:

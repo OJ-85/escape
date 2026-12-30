@@ -20,15 +20,17 @@ func _budget() -> float:
 
 func test_modes_scale_the_game_and_standard_does_not() -> void:
 	var plain: float = _budget()
+	var usual: float = _mode.damage_taken()
 	_mode.set_mode(&"harsh")
 	assert_gt(_budget(), plain)
 	assert_gt(_mode.damage_taken(), 1.0)
+	assert_gt(_mode.damage_taken(), usual)
 	_mode.set_mode(&"story")
 	assert_lt(_budget(), plain)
-	assert_lt(_mode.damage_taken(), 1.0)
+	assert_lt(_mode.damage_taken(), usual)
 	_mode.set_mode(&"standard")
 	assert_almost_eq(_budget(), plain, 0.0001)
-	assert_eq(_mode.damage_taken(), 1.0)
+	assert_eq(_mode.damage_taken(), usual)
 
 
 func test_harsh_has_rules_of_its_own() -> void:

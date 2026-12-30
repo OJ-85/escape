@@ -18,9 +18,9 @@ Each run prints what the bot does and what hurts it, and ends with `PASSED`, or 
 | `playthrough_bot.gd` | walks, fights, heals, searches and talks, on top of the [test bot](bot.md) |
 | `playthrough_log.gd` | the log and the rows of the table |
 
-## State on 2026-12-29
+## State on 2026-12-30
 
-With `--unhurt=yes` seeds 1, 2 and 7 play the whole act to its ending, on day 6. The act now ends in Brennock, on the other side of the bridge. With damage on, seeds 1, 2 and 4 reach the ending on days 7 to 10. The bot dies on the way, mostly at night at home. Read the deaths as a warning about difficulty, not as proof: see below.
+On Standard, seeds 1 and 3 reach the ending on days 9 and 10, after 2 and 3 deaths. Each day the bot searches up to three places for medicine and wood, boards doors and windows, takes suppressants, and rests when hurt. Without these habits it does not finish: the night no longer spares a player with a high Viral Load. Read the deaths as a warning about difficulty, not as proof: see below. `--unhurt=yes` looks for dead ends only.
 
 ## What it does not show
 

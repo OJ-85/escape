@@ -138,6 +138,34 @@ func test_the_morning_after_is_saved_with_the_backpack() -> void:
 	assert_eq(InventoryComponent.of(_play().player).count_of(&"item.scrap"), 0)
 
 
+func _first_night_budget() -> float:
+	return Content.tuning(&"director").number("budget.first_night")
+
+
+func test_the_night_after_a_death_is_smaller() -> void:
+	var usual: float = _first_night_budget()
+	var viral: ViralLoad = ViralLoad.of(_play().player)
+	viral.add(90.0 - viral.amount())
+	(await _die()).pressed.emit()
+	await _bot.frames(5)
+	assert_almost_eq(_first_night_budget(), usual * 0.5, 0.01)
+	assert_lt(ViralLoad.of(_play().player).amount(), 75.0, "nobody wakes up turning")
+	await _flow.load_newest()
+	await _bot.frames(5)
+	assert_almost_eq(_first_night_budget(), usual * 0.5, 0.01, "also after loading")
+	GameClock.advance_to_hour(7.0)
+	GameClock.advance_to_hour(Content.tuning(&"clock").number("phase_start.dawn"))
+	assert_almost_eq(_first_night_budget(), usual, 0.01, "only one night")
+
+
+func test_harsh_has_no_smaller_night_after_a_death() -> void:
+	RunMode.current().set_mode(&"harsh")
+	var usual: float = _first_night_budget()
+	(await _die()).pressed.emit()
+	await _bot.frames(5)
+	assert_almost_eq(_first_night_budget(), usual, 0.01)
+
+
 func test_one_life_deletes_the_run() -> void:
 	RunMode.current().next_id = &"one_life"
 	await _flow.new_game(SLOT, RUN_SEED)

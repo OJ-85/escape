@@ -5,8 +5,6 @@ extends RefCounted
 ## `death` of the tuning, so that a difficulty mode can change them.
 
 const STREAM: StringName = &"death"
-## A blade that was dropped in the mud is worse for it, but death alone never breaks one.
-const LEAST_CONDITION: float = 0.05
 
 
 ## The hideout that the dead player leaves to the attackers, or null. The yard and the roof
@@ -45,12 +43,15 @@ static func pay(player: Node2D) -> void:
 
 static func _wear_weapons(inventory: InventoryComponent) -> void:
 	var share: float = _number("weapon_wear")
+	# A blade that was dropped in the mud is worse for it, but several deaths in a row must not
+	# leave the player with nothing to fight with.
+	var floor_at: float = _number("weapon_floor")
 	if inventory == null or share <= 0.0:
 		return
 	for index: int in inventory.hotbar.size():
 		var weapon: WeaponStack = WeaponStack.of(inventory.hotbar.at(index))
-		if weapon != null and weapon.condition() > LEAST_CONDITION:
-			var left: float = maxf(weapon.condition() - share, LEAST_CONDITION)
+		if weapon != null and weapon.condition() > floor_at:
+			var left: float = maxf(weapon.condition() - share, floor_at)
 			weapon.stack.state[WeaponStack.DURABILITY] = weapon.def.durability * left
 	inventory.hotbar.changed.emit()
 

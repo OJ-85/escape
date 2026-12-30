@@ -115,14 +115,14 @@ func test_hotbar_actions_select_and_use() -> void:
 	assert_eq(_inventory().held().item_id, &"item.claw_hammer")
 	var health: HealthComponent = HealthComponent.of(sandbox.player)
 	var info: DamageInfo = DamageInfo.new()
-	info.amount = 90.0
+	info.amount = 90.0 / RunMode.current().damage_taken()
 	health.apply_damage(info)
 	await press(&"hotbar_2")
-	assert_eq(health.health, 10.0, "the first press only selects")
+	assert_almost_eq(health.health, 10.0, 0.001, "the first press only selects")
 	await press(&"hotbar_2")
 	await press(&"attack_light")
 	await press(&"quick_heal")
-	assert_eq(health.health, 70.0)
+	assert_almost_eq(health.health, 70.0, 0.001)
 	assert_null(_inventory().held())
 
 
