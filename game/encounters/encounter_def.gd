@@ -21,6 +21,9 @@ var hint_key: StringName = &""
 var speaker_key: StringName = &""
 ## In-game minutes until those who wait give up.
 var minutes: float = 240.0
+## Smoke that shows from far away where this is: {"colour", "seen_key"}. Such an encounter lies
+## farther off, and what belongs to it comes into the world when the player gets near.
+var smoke: Dictionary = {}
 var pieces: Array[Dictionary] = []
 
 
@@ -30,6 +33,10 @@ func is_open(day: int, region: StringName, hour: float) -> bool:
 	if regions.is_empty() or region in regions:
 		return true
 	return elsewhere_from_day > 0 and day >= elsewhere_from_day
+
+
+func is_far() -> bool:
+	return not smoke.is_empty()
 
 
 ## The pieces that are there from the start, with an empty name, or those that an effect calls.

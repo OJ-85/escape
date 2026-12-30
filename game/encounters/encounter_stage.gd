@@ -15,6 +15,8 @@ var ends_at: float = 0.0
 var is_met: bool = false
 ## Nothing is left to decide. What stands there remains until the player has gone.
 var is_settled: bool = false
+## Whether its pieces are in the world. A far one is only smoke until the player gets near.
+var is_standing: bool = false
 
 var _director: EncounterDirector = null
 ## Everything it brought into the world, apart from items, which belong to the player.
@@ -24,6 +26,7 @@ var _items: Array[ItemPickup] = []
 var _released: Dictionary[String, bool] = {}
 ## Leads walkers around the big things. Null while there are none.
 var _ways: EncounterWays = null
+var _smoke: EncounterSmoke = null
 
 
 func _init(owner: EncounterDirector, from: EncounterDef) -> void:
@@ -32,7 +35,14 @@ func _init(owner: EncounterDirector, from: EncounterDef) -> void:
 
 
 func raise() -> void:
+	is_standing = true
 	release("")
+
+
+## Lets the smoke of a far one drift towards somebody.
+func show_smoke(towards: Vector2) -> void:
+	_smoke = EncounterSmoke.new(Color.html(def.smoke["colour"] as String), at, towards)
+	_world().spawn(_smoke, at, Layers.Level.STREET)
 
 
 ## Brings in the pieces of a group. A second time does nothing.
@@ -107,6 +117,8 @@ func clear_away() -> void:
 	if _ways != null:
 		_ways.open_all()
 		_ways = null
+	if is_instance_valid(_smoke):
+		_smoke.fade()
 	for node: Node2D in _nodes + _foes:
 		if is_instance_valid(node):
 			node.queue_free()
@@ -123,7 +135,8 @@ func clear_away() -> void:
 func _bring(piece: Dictionary) -> void:
 	var offset: Vector2 = EncounterGround.turned(EncounterGround.offset_of(piece), turn)
 	var spot: Vector2 = at + offset.round() * Units.PER_METRE
-	if piece.get("arrives", false):
+	var arrives: bool = piece.get("arrives", false)
+	if arrives:
 		spot = _director.way_in(at)
 	if piece.has("prop"):
 		_prop(piece, spot)
@@ -143,9 +156,16 @@ func _bring(piece: Dictionary) -> void:
 		for index: int in int(piece.get("count", 1.0) as float):
 			var aside: Vector2 = Vector2.from_angle(index * 2.4) * Units.m(0.35) * sqrt(index)
 			if (Content.enemies.get_def(id) as EnemyDef).has_tag(&"human"):
-				_human(id, spot + aside)
+				var unit: HumanUnit = _human(id, spot + aside)
+				_post(piece, unit)
+				if arrives and unit is Human:
+					(unit as Human).brain.investigate(at)
 			else:
-				_infected(id, spot + aside, piece.get("asleep", false) as bool)
+				var infected: Infected = _infected(
+					id, spot + aside, piece.get("asleep", false) as bool
+				)
+				if arrives:
+					infected.behaviour.investigate(at)
 
 
 func _world() -> WorldRoot:
@@ -211,21 +231,31 @@ func _spot(piece: Dictionary, where: Vector2) -> void:
 	_add(spot, where)
 
 
-func _infected(id: StringName, spot: Vector2, asleep: bool) -> void:
+func _infected(id: StringName, spot: Vector2, asleep: bool) -> Infected:
 	var infected: Infected = InfectedSystem.current(_director.get_tree()).spawn(
 		id, spot, Layers.Level.STREET, &"", asleep
 	)
 	forget_in_saves(infected)
 	_foes.append(infected)
+	return infected
 
 
-func _human(id: StringName, spot: Vector2) -> void:
+## Those who walk a round, and those who only fight whom their faction fights.
+func _post(piece: Dictionary, unit: HumanUnit) -> void:
+	unit.is_provoked = not piece.get("calm", false)
+	for stop: Vector2 in EncounterGround.stops_of(piece):
+		var turned: Vector2 = EncounterGround.turned(stop, turn).round()
+		unit.route.append(at + turned * Units.PER_METRE)
+
+
+func _human(id: StringName, spot: Vector2) -> HumanUnit:
 	var unit: HumanUnit = HumanSystem.current(_director.get_tree()).spawn(
 		id, spot, Layers.Level.STREET
 	)
 	unit.is_provoked = true
 	forget_in_saves(unit)
 	_foes.append(unit)
+	return unit
 
 
 ## Takes something out of the save, because it belongs to a moment.

@@ -11,10 +11,25 @@
   "meet_m": 11,
   "clear_m": 26,
   "leave_m": 60,
+  "leave_far_m": 130,
+  "smoke": {
+    "seconds": 42,
+    "speed_mps": 4,
+    "already_seconds": 11,
+    "puffs": 380,
+    "narrow_m": 2.2,
+    "wide": 5.5,
+    "opacity": 0.42,
+    "aside_degrees": 3
+  },
   "place": {
     "tries": 40,
     "nearest_m": 25,
     "farthest_m": 34,
     "by_road_m": 5
+  },
+  "far": {
+    "nearest_m": 48,
+    "farthest_m": 66
   }
 }

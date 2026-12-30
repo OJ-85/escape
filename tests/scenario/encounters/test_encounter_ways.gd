@@ -72,6 +72,8 @@ func _begin(def: EncounterDef) -> bool:
 		sandbox.player.call(&"place", _director.ground().plan.cell_to_world(from), 1)
 		if _director.begin(def):
 			WorldStreamer.current(get_tree()).load_now(_director.stage.at)
+			if not _director.stage.is_standing:
+				_director.stage.raise()
 			return true
 	return false
 
