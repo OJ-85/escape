@@ -82,7 +82,7 @@ func repair(inventory: InventoryComponent) -> bool:
 	if cost.is_empty():
 		return false
 	for id: StringName in cost:
-		if inventory.count_of(id) < cost[id]:
+		if inventory.at_hand(id) < cost[id]:
 			return false
 	for id: StringName in cost:
 		inventory.spend(id, cost[id])
@@ -130,7 +130,7 @@ func accepts(mod: WeaponModDef) -> bool:
 
 ## Moves a mod from the inventory to a slot. One that was there goes back.
 func fit(slot: int, mod: WeaponModDef, inventory: InventoryComponent) -> bool:
-	if not accepts(mod) or inventory.count_of(WeaponModDef.item_of(mod.id)) < 1:
+	if not accepts(mod) or inventory.at_hand(WeaponModDef.item_of(mod.id)) < 1:
 		return false
 	if mods()[slot] != null and not remove(slot, inventory):
 		return false

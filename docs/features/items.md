@@ -43,6 +43,8 @@ inventory.spend(&"item.scrap", 5)         # all or nothing
 | `worn_effects`, `worn_tuning`, `lamp` | what wearing it does, see [arsenal.md](arsenal.md) |
 | `tags` | `healing` items are considered by the quick heal action |
 
+The backpack shows an item's numbers in one line (`ItemFacts`). A feature adds its own with a script in the `item_facts` slot that has `facts(stack: ItemStack) -> PackedStringArray`, as `WeaponFacts` does.
+
 An item is used up only when at least one effect would do something. Effects are `ItemEffect` scripts in the `item_effects` extension slot. `heal`, `stamina` and `viral_load` are here; `stop_bleeding` and `mend_fracture` come from combat.
 
 A key is an item of the category `quest` in `content/items/keys.json`. `ItemKeys` opens a door for whoever carries the item named in the door's `key`. The key is kept. Lockpicks are in [loot.md](loot.md).

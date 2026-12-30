@@ -7,6 +7,7 @@ extends HBoxContainer
 const GAP: int = 44
 const LIST_WIDTH: float = 460.0
 const QUEUE_WIDTH: float = 420.0
+const WIDEST: float = 0.3
 const ICON: int = 44
 const SPACE: float = 24.0
 const BIG_ICON: float = 128.0
@@ -26,9 +27,15 @@ var _queue: VBoxContainer = UiKit.column(8)
 func _ready() -> void:
 	add_theme_constant_override(&"separation", GAP)
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_add_column(_list, LIST_WIDTH)
+	var list: ScrollContainer = _add_column(_list, LIST_WIDTH)
 	_add_column(_detail, 0.0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_add_column(_queue, QUEUE_WIDTH)
+	var queue: ScrollContainer = _add_column(_queue, QUEUE_WIDTH)
+	# With large text on a small screen the outer columns make room for the one in the middle.
+	resized.connect(
+		func() -> void:
+			list.custom_minimum_size.x = minf(LIST_WIDTH, size.x * WIDEST)
+			queue.custom_minimum_size.x = minf(QUEUE_WIDTH, size.x * WIDEST)
+	)
 	_system = CraftingSystem.current(get_tree())
 	var player: Node = get_tree().get_first_node_in_group(Groups.PLAYER)
 	_inventory = InventoryComponent.of(player) if player != null else null
@@ -117,7 +124,10 @@ func _show_detail() -> void:
 	var title: String = Localization.text(def.name_key)
 	if _shown.count > 1:
 		title += "  ×%d" % _shown.count
-	_detail.add_child(_wrapped(UiKit.plain_label(title, UiKit.HEADING)))
+	var heading: Label = UiKit.plain_label(title, UiKit.HEADING)
+	# Never in the middle of a word.
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD
+	_detail.add_child(heading)
 	var picture: TextureRect = TextureRect.new()
 	picture.texture = Assets.texture(def.icon)
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -139,7 +149,7 @@ func _show_detail() -> void:
 
 func _add_costs(rows: VBoxContainer, costs: Dictionary[StringName, int]) -> void:
 	for id: StringName in costs:
-		var have: int = _inventory.count_of(id)
+		var have: int = _inventory.at_hand(id)
 		var values: Dictionary = {
 			"item": Localization.text((Content.items.get_def(id) as ItemDef).name_key),
 			"have": have,

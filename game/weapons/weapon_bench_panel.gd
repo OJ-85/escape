@@ -88,7 +88,7 @@ func _show_work(weapon: WeaponStack) -> void:
 	var count: int = 0
 	for def: ContentDef in Content.registry(&"weapon_mods").all():
 		var mod: WeaponModDef = def as WeaponModDef
-		if _inventory.count_of(WeaponModDef.item_of(mod.id)) > 0 and weapon.accepts(mod):
+		if _inventory.at_hand(WeaponModDef.item_of(mod.id)) > 0 and weapon.accepts(mod):
 			_work.add_child(_mod_button(weapon, mod))
 			count += 1
 	if count == 0:
@@ -104,7 +104,7 @@ func _repair_button(weapon: WeaponStack) -> Button:
 	var parts: PackedStringArray = []
 	var affordable: bool = true
 	for id: StringName in cost:
-		var have: int = _inventory.count_of(id)
+		var have: int = _inventory.at_hand(id)
 		affordable = affordable and have >= cost[id]
 		var values: Dictionary = {"item": _name_of(id), "have": have, "need": cost[id]}
 		parts.append(Localization.text(&"weapons.bench.cost", values))

@@ -124,3 +124,16 @@ func test_a_save_restores_benches_and_blueprints_into_the_same_objects() -> void
 	assert_eq(later.tier, 1, "it did not exist yet")
 	assert_true(_system.has_read(&"item.blueprint_crossbow"))
 	assert_false(_system.has_read(&"item.blueprint_electrics"))
+
+
+func test_work_is_paid_from_the_stash_within_reach_after_the_backpack() -> void:
+	var recipe: RecipeDef = RecipeDef.by_id(&"recipe.bandage")
+	var stash: ItemGrid = ItemGrid.new(4, 1)
+	stash.add(ItemStack.create(&"item.cloth", 5))
+	_give(&"item.cloth", 1)
+	assert_eq(_system.problem(_system.hands(), recipe, _inventory), &"crafting.problem.materials")
+	_inventory.reach = stash
+	assert_eq(_inventory.at_hand(&"item.cloth"), 6)
+	assert_true(_system.start(_system.hands(), recipe, _inventory))
+	assert_eq(_inventory.count_of(&"item.cloth"), 0, "what is carried goes first")
+	assert_eq(stash.count_of(&"item.cloth"), 4)
