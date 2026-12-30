@@ -40,6 +40,8 @@ G prop asset=sprite.world.rubble angle=200
 K door lock=simple
 L room size=3x3 daylight=0.3
 M container kind=crate loot=loot.buffer.sapper
+0 den
+1 den_way way=outfall
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -55,7 +57,7 @@ aaaaaaaaaaaaaaaaabbbbdaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaabbbbbaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaabbbbbaaaaaaaaaaaaaaaaaa
 eeeeeeeeeeeeeeeeebbbbbeeeeeeeeeeeeeeeeee
-ffffffffffffffffffffffffffffffffffffffff
+ffffffffffffffffffffffffffffffffffffff1f
 ffffffffgffffffffffffffffffffffffhffffff
 ffffffffffffffffffffffffffffffffffffffff
 EffffifjffffkflmffffffffffkfffffffffnffE
@@ -73,7 +75,7 @@ qqqqqqqqqqqqqqqqqqqoqqqqqq###=#####qqqqq
 EqqqqqqqqqqqqqqzAqqqqqqqBqqqqqqqqqqqqqqq
 qqqqqqo##K##qqqqqqqqqqqqqqqqqqqqqqqqqqqq
 qqqqqqq#Lff#qqqqqqqqqtqqqqqqqqqqqqqqCqqq
-qqqqqqq#fff#qqqqqqqqqqDqqqqqqqqqqqqqqqqq
+qq0qqqq#fff#qqqqqqqqqqDqqqqqqqqqqqqqqqqq
 qqtqqqq#Mfd#FqqqqqqqqqqGqqqqqqqqqqqqqqqq
 qqqqqqq#####qqqqqqqqqqqqqqqqqqFqqqqqqqqq
 qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq

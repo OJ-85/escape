@@ -24,6 +24,8 @@ SIDES = ((0, -1), (1, 0), (0, 1), (-1, 0))
 CLEAR_M = 2.5
 # A caller has better ears.
 CLEAR_OF = {"enemy.caller": 4.0}
+# Whoever treads on a mine, or right beside it, sets it off.
+MINE_M = 1.0
 # How far a fall is heard, noise.dens.landing.
 LANDING_M = 7
 WATER = "tile.world.tunnel"
@@ -65,11 +67,12 @@ class Inside:
     def steps_to(self, start: tuple, heart: tuple, spot: str, quietly: bool) -> int:
         """How far it is to the heart without cutting growth. 0 when there is no way."""
         shut = {c for cell, props in self.there("den_plug", spot) for c in self.area(cell, props)}
-        asleep = [
+        shunned = [
             (cell, CLEAR_OF.get(props.get("enemy"), CLEAR_M))
             for cell, props in self.there("spawn", spot)
             if quietly
         ]
+        shunned += [(cell, MINE_M) for cell, _ in self.there("mine", spot)]
         wet = {c for cell, props in self.of_type("den_water") for c in self.area(cell, props)}
         landings = {props["line"]: cell for cell, props in self.of_type("den_landing")}
         drops = {cell: landings[props["line"]] for cell, props in self.of_type("den_drop")}
@@ -79,7 +82,7 @@ class Inside:
                 return False
             if quietly and cell in wet and self.ground(cell) == WATER:
                 return False
-            return all((cell[0] - x) ** 2 + (cell[1] - y) ** 2 > far_m**2 for (x, y), far_m in asleep)
+            return all((cell[0] - x) ** 2 + (cell[1] - y) ** 2 > far_m**2 for (x, y), far_m in shunned)
 
         far = {start: 1}
         queue = deque([start])

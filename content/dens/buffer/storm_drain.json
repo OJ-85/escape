@@ -1,0 +1,15 @@
+{
+  "id": "den.buffer.storm_drain",
+  "name_key": "dens.buffer.storm_drain",
+  "shell": "location.buffer.river_boom",
+  "map": "den_storm_drain",
+  "enter_key": "dens.buffer.storm_drain.enter",
+  "air_points_per_second": 0.14,
+  "ways": {
+    "outfall": {
+      "kind": "barred",
+      "enter_key": "dens.buffer.storm_drain.outfall",
+      "leave_key": "dens.unbar"
+    }
+  }
+}

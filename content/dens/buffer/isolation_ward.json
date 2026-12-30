@@ -1,0 +1,15 @@
+{
+  "id": "den.buffer.isolation_ward",
+  "name_key": "dens.buffer.isolation_ward",
+  "shell": "location.buffer.quarantine_pens",
+  "map": "den_isolation_ward",
+  "enter_key": "dens.buffer.isolation_ward.enter",
+  "air_points_per_second": 0.16,
+  "ways": {
+    "airlock": {
+      "kind": "barred",
+      "enter_key": "dens.buffer.isolation_ward.airlock",
+      "leave_key": "dens.unbar"
+    }
+  }
+}

@@ -8,6 +8,7 @@ const SIDES: Array[Vector2i] = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vecto
 const CLEAR_M: float = 2.5
 ## A caller has better ears.
 const CLEAR_OF_CALLER_M: float = 4.0
+const CLEAR_OF_MINE_M: float = 1.05
 
 
 func after_each() -> void:
@@ -104,7 +105,8 @@ func way(id: StringName, is_inside: bool = true) -> DenWay:
 	return null
 
 
-## The way to a place that keeps clear of sleepers, water and growth. Empty when there is none.
+## The way to a place that keeps clear of sleepers, mines, water and growth. Empty when there
+## is none.
 func quiet_way(to: Vector2) -> Array[Vector2i]:
 	var place: MapLocation = inside()
 	var start: Vector2i = place.world_to_cell(player().global_position)
@@ -140,6 +142,9 @@ func _is_free(at: Vector2) -> bool:
 	for infected: Infected in pack():
 		var clear_m: float = CLEAR_OF_CALLER_M if infected.def_id == &"enemy.caller" else CLEAR_M
 		if infected.global_position.distance_to(at) <= Units.m(clear_m):
+			return false
+	for mine: Node in get_tree().get_nodes_in_group(MilitaryMine.GROUP):
+		if (mine as MilitaryMine).global_position.distance_to(at) <= Units.m(CLEAR_OF_MINE_M):
 			return false
 	for water: Node2D in things(DenWater):
 		if (water as DenWater).covers(at):
