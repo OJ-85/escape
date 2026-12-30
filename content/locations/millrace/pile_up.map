@@ -17,6 +17,7 @@ Q prop asset=sprite.world.car_burnt physics=low angle=90
 1 container kind=crate loot=loot.common.car
 2 container kind=crate loot=loot.common.car
 K prop asset=sprite.world.skid angle=30
+X spawn enemy=enemy.scavenger state=idle
 
 @level street
 ggggggEgggggg
@@ -25,6 +26,6 @@ gIIIIIgggIIIg
 gIIPIIuggIQIg
 gIIIIIg1gIIIg
 gggKgggggIIIg
-gg2ggggzggggg
+gg2ggggzXgggg
 gyggrgggggggk
 gggggEggggggg

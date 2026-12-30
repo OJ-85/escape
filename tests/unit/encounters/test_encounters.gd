@@ -57,7 +57,7 @@ func _allows(def: EncounterDef, picker: EncounterPicker) -> bool:
 
 
 func test_each_region_has_its_own() -> void:
-	for region: StringName in [&"millrace", &"brennock"]:
+	for region: StringName in REGIONS.values():
 		var own: Array[ContentDef] = _all().filter(
 			func(def: ContentDef) -> bool: return region in (def as EncounterDef).regions
 		)

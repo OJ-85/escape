@@ -44,6 +44,8 @@ K container kind=crate loot=loot.common.kitchen
 L container kind=crate loot=loot.coldwater.camper
 M prop asset=sprite.world.rock physics=low
 N prop asset=sprite.world.leaves
+X spawn enemy=enemy.scavenger state=idle
+Y spawn enemy=enemy.scavenger_gunman state=idle
 
 @level street
 abaacddaaaaaaadceeeeefdeeeaaaaaaaaaaaaaa
@@ -55,13 +57,13 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaiaeeaa
 aaagaaakaaamaaagaaaenaiaaaaaopaaaaaaeeea
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaeeeaaqqqaaaaaaaqaaaaaqaaaaaqqqaaaaaaia
-aaaacaaqrqaaaaaaasaataasaaaaaqrqaaaaaaaa
+aaaacaaqrqaaaaaaasaataasYaaaaqrqaaaaaaaa
 aaiaeeaqqqauaaaaaqaaaaaqaaaaaqqqavajaaaa
 aaaaeaaaaaaaaaaaaaawwwaaaaaaaaaaaaaaaama
-aaaaaanaaaaaaaaaaaawwwaaaaaanaaaaaalaaaa
+aaaaaanaaaaaaaaaaXawwwaaaaaanaaaaaalaaaa
 aaaaaaaaaaaaaaaaaaawwwaaaaaaaaaaaaaxaaaa
 aaamaaaaaaaaaaaaaaawywaaaaaaaaaaaaaaaaaa
-aaaaaaaqqqaaaaaaaaawwwaaaaaaaaaaaaaeecaa
+aaaaaaaqqqaaaaaaaaawwwaaXaaaaaaaaaaeecaa
 aazaaaaqrqaaaaaaaaawwwaaaaaaaaqqqaaaaaea
 aaaaaiaqqqaAaaaaaaawwwaaaaaaaaqrqaaaBaea
 aaaaaaaaaaaaaaaaaaawwwaaaaaaaaqqqauaaaea

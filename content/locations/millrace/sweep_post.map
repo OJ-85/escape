@@ -17,12 +17,13 @@ D prop asset=sprite.world.desk physics=low
 L light colour=#e8f0ff radius_m=8
 G prop asset=sprite.world.generator physics=low
 N prop asset=sprite.world.barrier physics=low
+X spawn enemy=enemy.fca_trooper state=idle
 
 @level street
 gggggggEgggggg
 gISIggggggISIg
 gggFggggggFggg
-gg1ggggLggggGg
+gg1gggXLggggGg
 ggggDggggggggg
 gg2ggrgggg3ggg
 gggggggggggggg

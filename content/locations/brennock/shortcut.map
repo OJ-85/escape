@@ -13,15 +13,17 @@ F prop asset=sprite.world.fence_chain physics=low
 1 container kind=crate loot=loot.common.hardware
 2 container kind=crate loot=loot.common.trash
 D prop asset=sprite.world.dumpster physics=low
+X spawn enemy=enemy.scavenger state=idle
+Y spawn enemy=enemy.scavenger_gunman state=idle
 
 @level street
 gggggEggggggg
 gbggggggggIII
 ggggggggggIDI
 gggIIIgg1gIII
-ggggggggggggg
+ggggggggXgggg
 gIFIIFIggIFII
-ggggggggggggg
+gggYggggggggg
 gg2ggbggggpgg
 ggggggggggggg
 ggggggggEgggg

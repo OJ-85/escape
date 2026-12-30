@@ -16,14 +16,15 @@ R prop asset=sprite.world.rug_blue
 1 container kind=crate loot=loot.common.garage
 2 container kind=crate loot=loot.common.shop
 B prop asset=sprite.world.bookcase physics=low
+X spawn enemy=enemy.scavenger state=idle
 
 @level street
 gggggggEggggg
 gkggggggggggg
 ggDgDggggDgDg
-ggggggRgggggg
+gggXggRgggggg
 g1ggggggggAgg
 ggTggggDg2ggg
-gggggggggggBg
+ggggggggXggBg
 gsgggrggggggg
 ggggggEgggggg

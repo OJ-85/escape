@@ -14,6 +14,7 @@ J prop asset=sprite.coldwater.effigy physics=low angle=25
 1 container kind=crate loot=loot.common.night_cache
 Y prop asset=sprite.world.tree_dead physics=low angle=10
 S prop asset=sprite.world.chair angle=20
+X spawn enemy=enemy.choir_acolyte state=idle
 
 @level street
 ggggggEgggg
@@ -23,7 +24,7 @@ gggddddgJgg
 gJgduYduggg
 ggggdddgggg
 gggggugggSg
-gggggggggqg
+ggggggggXqg
 ggJggg1gggg
 ggggggggkgg
 gggggEggggg

@@ -14,12 +14,13 @@ B prop asset=sprite.world.chalkboard physics=low
 D prop asset=sprite.world.school_desk physics=low
 1 container kind=crate loot=loot.common.office
 2 container kind=crate loot=loot.common.bathroom
+X spawn enemy=enemy.choir_acolyte state=idle
 
 @level street
 gggggggEggggg
 gTggggggggTgg
 gggggIBIggggg
-ggggggggggggg
+ggggggXgggggg
 ggDgDgDgDgDgg
 ggggggggggggg
 ggDgDgzgDgDgg

@@ -1,0 +1,180 @@
+[
+  {
+    "id": "dialogue.encounters.partner",
+    "npc": "npc.encounters.hauler",
+    "when": [{"if": "encounter", "encounter": "encounter.partner"}],
+    "start": [{"to": "safe", "when": [{"if": "encounter_clear"}]}, {"to": "busy"}],
+    "nodes": [
+      {"id": "busy", "lines": [{"text_key": "encounters.partner.busy_1"}], "next": [{"to": "end"}]},
+      {
+        "id": "safe",
+        "lines": [{"text_key": "encounters.partner.safe_1"}],
+        "choices": [
+          {"text_key": "encounters.partner.safe_c1", "to": "shoes"},
+          {
+            "text_key": "encounters.partner.safe_c2",
+            "to": "dock",
+            "effects": [
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
+              {"do": "give_item", "item": "item.fuel"},
+              {"do": "give_item", "item": "item.scrap", "count": 3},
+              {"do": "experience", "tree": "force", "amount": 25},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shoes",
+        "lines": [{"text_key": "encounters.partner.shoes_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.partner.shoes_c1",
+            "to": "dock",
+            "effects": [
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": 5},
+              {"do": "give_item", "item": "item.fuel"},
+              {"do": "give_item", "item": "item.scrap", "count": 3},
+              {"do": "experience", "tree": "force", "amount": 25},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {"id": "dock", "lines": [{"text_key": "encounters.partner.dock_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.laps",
+    "npc": "npc.encounters.stowaway",
+    "when": [{"if": "encounter", "encounter": "encounter.laps"}],
+    "start": [
+      {"to": "dock", "when": [{"if": "flag", "flag": "encounters.stowaway_dock"}]},
+      {"to": "inland", "when": [{"if": "flag", "flag": "encounters.stowaway_inland"}]},
+      {"to": "shut"}
+    ],
+    "nodes": [
+      {
+        "id": "dock",
+        "lines": [{"text_key": "encounters.laps.dock_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.laps.dock_c1",
+            "to": "trains",
+            "effects": [
+              {"do": "give_item", "item": "item.energy_drink", "count": 2},
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": 3},
+              {"do": "experience", "tree": "wits", "amount": 20},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "inland",
+        "lines": [{"text_key": "encounters.laps.inland_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.laps.inland_c1",
+            "to": "box",
+            "effects": [
+              {"do": "give_item", "item": "item.lockpick", "count": 2},
+              {"do": "give_item", "item": "item.water_bottle"},
+              {"do": "experience", "tree": "wits", "amount": 15},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.laps.inland_c2",
+            "to": "dock_now",
+            "effects": [
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": 4},
+              {"do": "experience", "tree": "wits", "amount": 20},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shut",
+        "lines": [{"text_key": "encounters.laps.shut_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.laps.shut_c1",
+            "to": "dock_now",
+            "effects": [
+              {"do": "reputation", "faction": "faction.ferrymen", "amount": 4},
+              {"do": "experience", "tree": "wits", "amount": 20},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.laps.shut_c2",
+            "to": "out",
+            "effects": [
+              {"do": "give_item", "item": "item.painkillers"},
+              {"do": "experience", "tree": "wits", "amount": 10},
+              {"do": "encounter_end"}
+            ]
+          }
+        ]
+      },
+      {"id": "trains", "lines": [{"text_key": "encounters.laps.trains_1"}], "next": [{"to": "end"}]},
+      {"id": "box", "lines": [{"text_key": "encounters.laps.box_1"}], "next": [{"to": "end"}]},
+      {"id": "dock_now", "lines": [{"text_key": "encounters.laps.dock_now_1"}], "next": [{"to": "end"}]},
+      {"id": "out", "lines": [{"text_key": "encounters.laps.out_1"}], "next": [{"to": "end"}]}
+    ]
+  },
+  {
+    "id": "dialogue.encounters.storm_drain",
+    "npc": "npc.encounters.angler",
+    "when": [{"if": "encounter", "encounter": "encounter.storm_drain"}],
+    "start": [{"to": "a"}],
+    "nodes": [
+      {
+        "id": "a",
+        "lines": [
+          {"text_key": "encounters.storm_drain.a_1", "narration": true},
+          {"text_key": "encounters.storm_drain.a_2"}
+        ],
+        "choices": [
+          {
+            "text_key": "encounters.storm_drain.a_c1",
+            "to": "meal",
+            "when": [{"if": "item", "item": "item.water_bottle"}],
+            "effects": [
+              {"do": "take_item", "item": "item.water_bottle"},
+              {"do": "give_item", "item": "item.hot_meal"},
+              {"do": "encounter_end"}
+            ]
+          },
+          {"text_key": "encounters.storm_drain.a_c2", "to": "bait"},
+          {"text_key": "encounters.storm_drain.a_c3", "to": "end", "effects": [{"do": "encounter_end"}]}
+        ]
+      },
+      {
+        "id": "bait",
+        "lines": [{"text_key": "encounters.storm_drain.bait_1"}],
+        "choices": [
+          {
+            "text_key": "encounters.storm_drain.bait_c1",
+            "to": "meal",
+            "when": [{"if": "item", "item": "item.water_bottle"}],
+            "effects": [
+              {"do": "take_item", "item": "item.water_bottle"},
+              {"do": "give_item", "item": "item.hot_meal"},
+              {"do": "encounter_end"}
+            ]
+          },
+          {
+            "text_key": "encounters.storm_drain.bait_c2",
+            "to": "know",
+            "effects": [{"do": "experience", "tree": "wits", "amount": 20}, {"do": "encounter_end"}]
+          }
+        ]
+      },
+      {"id": "meal", "lines": [{"text_key": "encounters.storm_drain.meal_1"}], "next": [{"to": "end"}]},
+      {"id": "know", "lines": [{"text_key": "encounters.storm_drain.know_1"}], "next": [{"to": "end"}]}
+    ]
+  }
+]

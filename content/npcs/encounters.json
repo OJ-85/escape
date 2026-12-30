@@ -194,5 +194,12 @@
     "look": "survivor",
     "colour": "#c2b24f",
     "barks": ["encounters.lemonade.bark_1"]
+  },
+  {
+    "id": "npc.encounters.angler",
+    "name_key": "encounters.angler.name",
+    "look": "survivor",
+    "colour": "#7d8f8a",
+    "barks": ["encounters.angler.bark_1"]
   }
 ]
