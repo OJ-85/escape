@@ -1,0 +1,25 @@
+{
+  "app_id": 0,
+  "depots": {"windows": 0, "linux": 0},
+  "branch": "playtest",
+  "cloud": {
+    "folder": "Escape",
+    "synced": [
+      {"files": "user://saves", "subfolder": "saves", "pattern": "*.save*"},
+      {"files": "user://endings.cfg", "subfolder": "", "pattern": "endings.cfg"},
+      {"files": "user://achievements", "subfolder": "", "pattern": "achievements*.cfg"},
+      {"files": "user://runs.save", "subfolder": "", "pattern": "runs.save*"}
+    ],
+    "stays": {
+      "user://settings.cfg": "has the graphics and the monitor of one computer",
+      "user://controls.cfg": "has the keys of one keyboard",
+      "user://brightness_asked": "belongs to one screen",
+      "user://benchmark": "measures one computer",
+      "user://photos": "would fill the cloud",
+      "user://running": "tells whether the game crashed here",
+      "user://sandbox_": "are only for developers"
+    },
+    "megabytes": 200,
+    "files": 200
+  }
+}

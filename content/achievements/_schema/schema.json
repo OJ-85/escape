@@ -1,0 +1,37 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name_key", "text_key", "picture", "order"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^achievement\\.[a-z0-9_]+$",
+      "description": "The name at the store comes from it, so it must never change once published."
+    },
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "name_key": {"type": "string", "x-text": true},
+    "text_key": {"type": "string", "x-text": true},
+    "secret": {"type": "boolean", "description": "The store does not say how it is earned."},
+    "picture": {"type": "string", "x-asset": true, "description": "On the badge."},
+    "order": {"type": "integer"},
+    "on": {
+      "type": "string",
+      "enum": ["night", "siege", "home", "region", "den", "kill", "fallen", "takedown", "companion", "skill", "craft", "quest", "viral", "ending"],
+      "description": "What it counts. Without it, `when` alone decides."
+    },
+    "only": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"},
+      "description": "Which of them count: IDs, or patterns such as quest.side.*"
+    },
+    "count": {"type": "integer", "minimum": 1},
+    "distinct": {"type": "boolean", "description": "The same one twice counts once."},
+    "when": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "object"},
+      "description": "Story conditions that must hold as well."
+    }
+  }
+}
