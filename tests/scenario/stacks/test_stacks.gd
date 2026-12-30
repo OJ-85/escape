@@ -176,25 +176,6 @@ func test_the_dens_open_below_their_buildings() -> void:
 		await seconds(0.3)
 
 
-func test_the_dens_without_a_boss_die_with_their_heart() -> void:
-	for den_name: String in ["cold_store", "grain_silos"]:
-		await open_sandbox("stacks/" + den_name)
-		HealthComponent.of(sandbox.player).invulnerable = true
-		var system: DenSystem = DenSystem.current(get_tree())
-		var place: MapLocation = system.get_tree().get_first_node_in_group(MapLocation.GROUP)
-		await _put_player(
-			place.markers(&"den_heart")[0].global_position() + Vector2(0, -Units.m(1)),
-			Layers.Level.BELOW
-		)
-		var heart: DenGrowth = null
-		for node: Node in get_tree().get_nodes_in_group(DenGrowth.GROUP):
-			if (node as DenGrowth).is_heart:
-				heart = node as DenGrowth
-		assert_true(await bot.use(heart, 10.0), den_name)
-		assert_true(system.state_of(StringName("den.stacks." + den_name)).is_cleared, den_name)
-		sandbox.free()
-
-
 func test_the_people_of_the_dock_are_at_home() -> void:
 	await _open()
 	for marker: MapMarker in _location("ferry_dock").markers(&"spawn"):

@@ -1,0 +1,121 @@
+// The feet of eight silos on both sides of the grain belt. Dust hangs over the belt as thick as gas:
+// one shot is enough. Low gaps lead from silo to silo behind it. The wheel by the stairs lets the dust settle.
+@location location.stacks.den_grain_silos_rounds
+@name dens.stacks.grain_silos
+@size 50 34
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.concrete
+c spawn enemy=enemy.husk state=dormant
+d spawn enemy=enemy.husk state=dormant only=north
+e spawn enemy=enemy.husk state=dormant only=south,west
+f den_growth
+g prop asset=sprite.world.den_cocoon physics=low angle=120
+h den_lamp circuit=silos radius_m=6
+i den_plug size=1x1 only=west,south
+j den_heart spot=north
+k container kind=crate loot=loot.common.workshop
+l prop asset=sprite.world.den_threads_thin
+m den_way way=grain
+n container kind=crate loot=loot.stacks.den
+o tile asset=tile.world.floor_grate
+p spawn enemy=enemy.crawler state=dormant
+q breaker circuit=silos
+r gas_leak line=dust radius_m=3
+s link to=street kind=stairs
+t den_lamp circuit=belt radius_m=6
+u tile asset=tile.world.floor_grate physics=low
+v prop asset=sprite.stacks.conveyor physics=low
+w prop asset=sprite.traces.belongings
+x container kind=crate loot=loot.common.hunting
+y breaker circuit=belt
+z den_plug size=1x1 only=west
+A spawn enemy=enemy.bloater state=dormant
+B spawn enemy=enemy.husk state=dormant only=west
+C spawn enemy=enemy.lurker state=dormant only=south
+D spawn enemy=enemy.husk state=dormant only=south
+F den_way way=pit
+G prop asset=sprite.traces.drag
+H den_plug size=1x1 only=south
+I prop asset=sprite.world.den_threads
+J den_plug size=1x1 only=north,south
+K den_heart spot=west
+L den_heart spot=south
+M spawn enemy=enemy.husk state=dormant only=north,south
+N spawn enemy=enemy.husk state=dormant only=north,west
+O prop asset=sprite.world.den_cocoon physics=low angle=30
+P link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaabbbaaaaaaabbbaaaaaaabbcaaaaaaadbeaaaa
+aaaaaaaaaaabcbbbbfaaabdbbbgbaaabbbbbbbaaabbbbbbbaa
+aaaaaaaaaaabbbbbbbaaabbbbbbbaaafbbbbbbaaabbbbbbbaa
+aaaaaaaaaabbbbhbbbbbbbbbhbbbbibbbbhbbbbbbbbbhbbbba
+aaaaaaaaabbbbbbbbbbabbbbbbbbbabbbbbbbbbabbbbbbjbba
+aaaaaabbbbbbbbbbbbbabbbbbbbbbabbbbbbbbbabbbbbbbbba
+aaaaabbaaaakbbbblbaaabbbmbbbaaabbbbbbkaaadbbbbbnaa
+aaaaabaaaaabbbbbbbaaabbbbbbbaaabbbbbbbaaabbbbbbbaa
+aaaaabaaaaaaabbbaaaaaaabbbaaaaaaabbbaaaaaaabbbaaaa
+aaaaabaaaaaaaabaaaaaaaaabaaaaaaaaabaaaaaaaaabaaaaa
+aaaaabaaaaaaaa+aaaaaaaaa+aaaaaaaaa+aaaaaaaaa+aaaaa
+aoooobooaaaaaabaaaaaaaaabaaaaaaaaabaaaaaaaaabaaaaa
+aoooooooaaooooooooooocooooooooooooooooopooooooooqa
+aooooooooooooooooroooooooooooroooooooooorooooooooa
+aosotooooooooooooooooooooooooooooooooooooooooooooa
+aooooooooooouvuooouvuooouvuooouvuooouvuooouvuooooa
+aoooooooaaootoooooooooooootoooooooooooooootooooooa
+aooowoooaaooooooooooooooooocoooooooooooooooooocoxa
+ayooobooaaaaaabaaaaaaaaabaaaaaaaaabaaaaaaaaabaaaaa
+aaaaabaaaaaaaa+aaaaaaaaa+aaaaaaaaa+aaaaaaaaa+aaaaa
+aaaaabaaaaaaaabaaaaaaaaabaaaaaaaaabaaaaaaaaabaaaaa
+aaaaazaaaaaaabbbaaaaaaabbbaaaaaaabbbaaaaaaabbbaaaa
+aaaaabaaaaabbbbbbbaaabbbfbAbaaabbbbbbbaaabbbbbbbaa
+aaaaabaaaaaBbbbbbBaaabbbbbbbaaaCbbbbbDaaabbbFbbbaa
+aaaaabbbbabbbbbbbbbabbbbbbbbbabbbbbbbbbabbbbbbbbba
+aaaaaaabbbbbbbbbbbbabbbbbbbbbabbbbbbbbbabbbbbbbbba
+aaaaaaaaaabbGbhbbbbHbbbbhlbbbbbbbbhbIbbJbbbbhbbbba
+aaaaaaaaaaabbbKbbbaaabbbbbbbaaabbbLbbbaaabbbbbMbaa
+aaaaaaaaaaabbbbbbbaaabbnbbbbaaabbNbbbbaaabObbbbbaa
+aaaaaaaaaaaaabbbaaaaaaabbbaaaaaaabbbaaaaaaabbbaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,PE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

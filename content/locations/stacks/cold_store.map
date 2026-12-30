@@ -47,6 +47,8 @@ N prop asset=sprite.world.trash_bag
 O container kind=crate loot=loot.stacks.roof_cache
 P prop asset=sprite.world.air_conditioner physics=low
 Q link to=street kind=ladder
+0 den_way way=hoist
+1 den_way way=dock
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaa
@@ -61,7 +63,7 @@ aaaaa#eeeeeeeeeeeeee#eeeeeeeeeeeeek#aaaaaa
 aaaaa#eeeeeeeeeeeeee#eeeeeeeeeeeeej#aaaaaa
 aaaaa#eeeeeeeeeeeeee#eeeeeeleeeeeee#aaaaaa
 aaaaa=meeeeeeeeeeeee+eeeeeeeneeeeej#aaaaaa
-aaaaa#eeeeeeeeeeeeee#eeeeeeeeeeeeeo#aaaaaa
+aaaaa#eeeeeeeeeeeeee#eeeeeeeeeeeeeo#aa1aaa
 aaaaa#jejjjpjjjeeeqe#eeeeeeeeeeeeej#aaaaaa
 aaaaa#jeeeeeeeeeeeee#reeeeeeeeeeeee#aaaaaa
 aaaaa#seeteeueeeeeee#eeeeeeeeeeeeee#aaaaaa
@@ -101,7 +103,7 @@ aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
 ,,,,,_............................._,,,,,,
 ,,,,,_......P...P.................._,,,,,,
 ,,,,,_............................._,,,,,,
-,,,,,_............................._,,,,,,
+,,,,,_..................0.........._,,,,,,
 ,,,,,_............................._,,,,,,
 ,,,,Q.............................._,,,,,,
 ,,,,,_............................._,,,,,,

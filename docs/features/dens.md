@@ -34,6 +34,9 @@ Each has one idea of its own, so that a player can tell them apart in the dark.
 | The Buffer, isolation ward | Two corridors of cells. Everybody sleeps behind a door, and nobody in the corridors, so the danger is in what the player opens. One patient dug through to the other corridor. Out by the airlock. |
 | The Buffer, mine galleries | Tunnels that sappers of both sides mined. The mines hurt whoever treads on them, the pack as well. The sleepers lie in dugouts at the side. Out by the forward sap. |
 | The Buffer, storm drain | It falls in steps that nobody climbs back: a basin, then the main drain with water between two ledges. Out only at the bottom, by the grate at the river. |
+| The Stacks, cold store | One aisle that folds back on itself three times. Growth closes the short ways across, and the first stretch carries current until it is switched off. In by the hoist shaft from the roof, out by the loading hatch. |
+| The Stacks, grain silos | Eight round silo feet on both sides of a belt full of dust, joined behind it by low gaps. In by the grain from the top of a silo, softly; out by the weighing pit. |
+| The Stacks, refinery | The cracking floor of the Foreman. Also entered by a flue from the roof, and left by the pipe trench. |
 
 ## Adding a den
 

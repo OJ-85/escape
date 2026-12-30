@@ -94,7 +94,7 @@ walk_polygons = Array[PackedInt32Array]([PackedInt32Array(6, 10, 11, 7), PackedI
 prop_cells = Array[Vector2i]([Vector2i(3, 2), Vector2i(7, 9), Vector2i(3, 15)])
 prop_assets = PackedStringArray("sprite.stacks.silo", "sprite.world.trash_bag", "sprite.world.van")
 prop_angles = PackedFloat32Array(245, 130, 20)
-markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(41, 24), "props": {}}])
+markers = Array[Dictionary]([{"type": &"exit", "cell": Vector2i(41, 24), "props": {}}, {"type": &"den_way", "cell": Vector2i(34, 27), "props": {"way": "pit"}}])
 
 [sub_resource type="Resource" id="street_0_2"]
 script = ExtResource("2")
@@ -158,6 +158,7 @@ top = PackedStringArray("................", "................", "...............
 gap = PackedInt32Array(0, 0, 16, 7, 3, 7, 6, 2, 12, 7, 4, 2, 3, 10, 6, 6, 12, 10, 4, 6)
 walk_points = PackedVector2Array(3, 302, 3, 306, 14, 238, 14, 302, 14, 306, 14, 515, 82, 238, 82, 302, 82, 306, 82, 515, 302, 238, 302, 302, 302, 306, 302, 515, 370, 238, 370, 302, 370, 306, 370, 515, 515, 302, 515, 306)
 walk_polygons = Array[PackedInt32Array]([PackedInt32Array(2, 6, 7, 3), PackedInt32Array(10, 14, 15, 11), PackedInt32Array(0, 3, 7, 11, 15, 18, 19, 16, 12, 8, 4, 1), PackedInt32Array(4, 8, 9, 5), PackedInt32Array(12, 16, 17, 13)])
+markers = Array[Dictionary]([{"type": &"den_way", "cell": Vector2i(26, 11), "props": {"way": "grain"}}])
 
 [sub_resource type="Resource" id="roof_2_0"]
 script = ExtResource("2")

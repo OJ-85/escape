@@ -47,6 +47,8 @@ N container kind=crate loot=loot.common.car
 O tile asset=tile.world.roof_metal
 P container kind=crate loot=loot.stacks.roof_cache
 Q link to=street kind=ladder
+0 den_way way=grain
+1 den_way way=pit
 
 @level street
 aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaba
@@ -76,7 +78,7 @@ aoaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 EaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaE
 aaaaaaaaaaaaaaaaaaaapaaaaaaaaaaqaaaaaaaraa
 aaaaaa############+#########aaaaaaaaaaaaaa
-aaaaaa#stuvuuwutttttttttttt#aaaxaaaaaaaaaa
+aaaaaa#stuvuuwutttttttttttt#aaaxaa1aaaaaaa
 aaaaaa#tytttttttttttttttttt#aazaaaaaaaaaaa
 aaaaaa#AttttttBtttttttttttt#aaaaaaaaaaaaaa
 aaaaaa#tttttCtttttttttttttt#aaaaDDDDDDDaaa
@@ -104,7 +106,7 @@ aaaaaaaaaaaaaaaaaaaaEaaaaaaaaaaaaaaaaaaaaa
 ,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OPO,,,,,
 ,,,,,,,OOtttttttOOtttttttOOtttttttOOO,,,,,
 ,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
-,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
+,,,,,,,OOO,,,,,,OOO,,,,,,O0O,,,,,,OOO,,,,,
 ,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
 ,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,
 ,,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,,OOO,,,,,

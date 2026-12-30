@@ -2,7 +2,20 @@
   "id": "den.stacks.grain_silos",
   "name_key": "dens.stacks.grain_silos",
   "shell": "location.stacks.grain_silos",
-  "map": "den_grain_silos",
+  "map": "den_grain_silos_rounds",
   "enter_key": "dens.stacks.grain_silos.enter",
-  "air_points_per_second": 0.2
+  "air_points_per_second": 0.2,
+  "ways": {
+    "grain": {
+      "kind": "drop",
+      "soft": true,
+      "enter_key": "dens.stacks.grain_silos.grain",
+      "look": "sprite.world.link_hatch"
+    },
+    "pit": {
+      "kind": "barred",
+      "enter_key": "dens.stacks.grain_silos.pit",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

@@ -171,10 +171,6 @@ def problems_of_shell(den: dict) -> list[str]:
     return []
 
 
-# Regions whose dens still have their first layout. Goes away with the last of them.
-WAITING = {"stacks"}
-
-
 def main() -> int:
     known = Known(ROOT)
     dens = read_dens()
@@ -193,8 +189,6 @@ def main() -> int:
         target = path.with_suffix(".tscn")
         if not target.exists() or target.read_text(encoding="utf-8") != scene:
             lines.append(f"{name}: out of date, run python3 tools/mapc/mapc.py {name}")
-        if path.parent.name in WAITING:
-            continue
         lines += [f"{name}: {text}" for text in problems_inside(dens[path], Inside(dens[path], blueprint))]
         lines += [f"{name}: {text}" for text in problems_of_shell(dens[path])]
     print("\n".join(lines) or f"Dens: {len(dens)} checked")
