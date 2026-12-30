@@ -29,7 +29,17 @@ const SUPPLIES: Array[String] = [
 	"construction",
 	"storage",
 	"station",
-	"burnt_house"
+	"burnt_house",
+	"line_depot",
+	"allotments",
+	"garage_sale",
+	"potting_shed",
+	"smokehouse",
+	"mail_van",
+	"wash_line",
+	"tinker",
+	"camper",
+	"school_run"
 ]
 const WANTED_WOOD: int = 8
 const SEARCHES_A_DAY: int = 3
@@ -39,17 +49,6 @@ const GOODBYES: Array[String] = [
 	"act1.haddad.hub_c3",
 	"act1.marsh.hub_c5",
 	"millrace.pruitt.bye"
-]
-## Along the walls of the clinic cellar, away from the sleepers.
-const CLINIC_WAY: Array[Vector2i] = [
-	Vector2i(3, 7),
-	Vector2i(5, 10),
-	Vector2i(8, 11),
-	Vector2i(9, 9),
-	Vector2i(14, 9),
-	Vector2i(16, 14),
-	Vector2i(26, 14),
-	Vector2i(27, 12)
 ]
 
 var _me: PlaythroughBot = null
@@ -350,16 +349,22 @@ func _den_stairs() -> Vector2:
 
 func _cut_heart() -> bool:
 	var den: MapLocation = _tree.get_nodes_in_group(MapLocation.GROUP)[-1] as MapLocation
-	for cell: Vector2i in CLINIC_WAY:
-		if not await _sneak(den.cell_to_world(cell)):
-			return false
+	# The seed decides where the heart lies and which passage is grown shut.
+	for _part: int in 60:
+		if _den_state(CLINIC).is_broken:
+			break
+		var goal: Vector2 = den.markers(&"den_heart")[0].global_position()
+		var cells: Array[Vector2i] = DenRoute.new(_me.player(), den).to(goal)
+		if cells.size() <= 1:
+			break
+		# In short parts, because the pack moves and far rooms may not be loaded yet.
+		for cell: Vector2i in cells.slice(1, 7):
+			if not await _sneak(den.cell_to_world(cell)):
+				return false
 	for _try: int in 10:
 		if not await _me.cope():
 			return false
-		var heart: Node2D = null
-		for node: Node in _me.things("DenGrowth"):
-			if (node as DenGrowth).is_heart:
-				heart = node as Node2D
+		var heart: Node2D = _heart()
 		if heart == null or _den_state(CLINIC).is_broken:
 			break
 		await _me.use(heart, 10.0)
@@ -378,6 +383,13 @@ func _cut_heart() -> bool:
 	if not _den_state(CLINIC).is_cleared:
 		_note_pack()
 	return await _leave_den() and _den_state(CLINIC).is_cleared
+
+
+func _heart() -> Node2D:
+	for node: Node in _me.things("DenGrowth"):
+		if (node as DenGrowth).is_heart:
+			return node as Node2D
+	return null
 
 
 func _pack() -> Array[Infected]:

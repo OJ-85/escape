@@ -17,6 +17,7 @@ script = ExtResource("2")
 [node name="Interactable" type="Area2D" parent="."]
 script = ExtResource("3")
 prompt_key = &"progression.backpack.take"
+rank = 1
 
 [node name="Shape" type="CollisionShape2D" parent="Interactable"]
 shape = SubResource("reach")
