@@ -19,6 +19,7 @@
     {"item": "item.shells", "chance": 0.5, "min": 2, "max": 5},
     {"item": "item.crossbow", "chance": 0.5, "condition": [0.6, 0.9], "standing": "trusted"},
     {"item": "item.blueprint_explosives", "chance": 0.5, "standing": "trusted"},
-    {"item": "item.rifle", "chance": 0.6, "condition": [0.6, 0.9], "standing": "allied"}
+    {"item": "item.rifle", "chance": 0.6, "condition": [0.6, 0.9], "standing": "allied"},
+    {"item": "item.chemicals", "chance": 0.8, "min": 1, "max": 3}
   ]
 }]
