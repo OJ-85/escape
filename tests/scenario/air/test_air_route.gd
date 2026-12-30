@@ -21,6 +21,7 @@ var _escape: EscapeSystem = null
 
 
 func before_each() -> void:
+	QuestDef.fixed_place = 0
 	# People appear only out of sight, but the bot arrives from nowhere.
 	Content.tuning(&"npc").override("unseen_m", 0.0)
 	Content.tuning(&"air").override("defence.work_seconds", 14.0)
@@ -41,6 +42,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	QuestDef.fixed_place = -1
 	Content.tuning(&"npc").clear_overrides()
 	Content.tuning(&"air").clear_overrides()
 	Bot.let_go()

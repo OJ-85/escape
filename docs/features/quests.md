@@ -26,6 +26,7 @@ Add `content/quests/<folder>/<name>.json`, its text to your CSV, and run `python
 - **Stages** run in order. `next` branches: the first way whose `when` is met is taken, and `"to": "end"` finishes the quest.
 - **Objectives** of a stage are all needed, or one of them with `"need": "any"`. An `optional` one never holds the stage. Their IDs must be unique in the quest.
 - **`at`** says where an objective is done, for the paper map: a location, `home` for the player's hideouts, or `anywhere` when there is nothing to point at. Every objective the player reads needs it, unless it has a `location`. `check_worldmap.py` tells when it is missing or wrong.
+- **`places`** puts an objective in one of several places, so that runs differ. It is a list, and each entry holds the `type`, `text_key`, `at` and other fields that belong to that place; `id`, `count` and `on_done` stay outside. The run's seed picks one, so nothing is saved, and the condition `placed` lets people talk about it before the quest begins. Say nothing about the place in the title, the summary or a later stage.
 - **Effects** go in `on_start`, `on_complete`, `on_fail`, and in `on_done` of a stage or an objective.
 - **Failing:** `limit_hours`, `fail_when` or the effect `fail_quest`.
 - **Repeating:** `repeat_after_hours` makes it available again that long after it ended.
@@ -55,6 +56,7 @@ Add `content/quests/<folder>/<name>.json`, its text to your CSV, and run `python
 | `flag` | `flag` |
 | `quest` | `quest`, `state`: `locked`, `available`, `active`, `completed`, `failed` |
 | `stage`, `objective` | `quest`, and the stage it is in or the objective that is done |
+| `placed` | `quest`, `objective`, `at`: where this run has an objective with `places` |
 | `reputation`, `standing` | `faction`, and `min`, `max` or `at_least` |
 | `item` | `item`, `count` |
 | `day`, `viral_load` | `min`, `max` |
@@ -115,4 +117,4 @@ A kill also counts when the target bleeds to death from the player's wound.
 
 `content/tuning/quests.json`: how often quests look at the world, the usual size of a place, and how long the tracker stays.
 
-`quest` lists all quests. `quest start|finish|fail|track <quest>` changes one, where `finish` completes the current stage. `flag <flag> [off]` sets a flag.
+`quest` lists all quests. `quest start|finish|fail|track <quest>` changes one, where `finish` completes the current stage. `flag <flag> [off]` sets a flag. `quest_place <number>` puts every objective with `places` into that one of them, and `quest_place run` gives them back to the run.

@@ -131,14 +131,28 @@
         "objectives": [
           {
             "id": "take",
-            "type": "handle",
-            "text_key": "heists.river.take",
-            "at": "location.stacks.container_port",
-            "location": "location.stacks.container_port",
-            "column": 24,
-            "row": 8,
-            "prop": "sprite.world.pallet_boxes",
-            "use_key": "heists.river.use"
+            "places": [
+              {
+                "type": "handle",
+                "text_key": "heists.river.take",
+                "at": "location.stacks.container_port",
+                "location": "location.stacks.container_port",
+                "column": 24,
+                "row": 8,
+                "prop": "sprite.world.pallet_boxes",
+                "use_key": "heists.river.use"
+              },
+              {
+                "type": "handle",
+                "at": "location.stacks.rail_yard",
+                "location": "location.stacks.rail_yard",
+                "column": 50,
+                "row": 16,
+                "prop": "sprite.world.pallet_boxes",
+                "use_key": "heists.river.use",
+                "text_key": "places.river.rail_yard"
+              }
+            ]
           }
         ],
         "on_done": [

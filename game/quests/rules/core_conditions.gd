@@ -16,6 +16,9 @@ func is_met(rule: StringName, args: Dictionary) -> bool:
 		&"viral_load":
 			var meter: MeterComponent = MeterComponent.of(player(), &"viral_load")
 			return meter != null and is_between(meter.value, args)
+		&"placed":
+			var def: QuestDef = Content.quests.get_def(id_in(args, "quest")) as QuestDef
+			return def.place_of(id_in(args, "objective")) == id_in(args, "at")
 		&"reputation", &"standing":
 			return _is_faction_met(rule, args)
 	return _is_quest_met(rule, args)

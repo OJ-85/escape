@@ -196,9 +196,7 @@
             "items": {
               "type": "object",
               "required": [
-                "id",
-                "type",
-                "text_key"
+                "id"
               ],
               "properties": {
                 "id": {
@@ -229,6 +227,31 @@
                     "properties": {
                       "do": {
                         "type": "string"
+                      }
+                    }
+                  }
+                },
+                "places": {
+                  "type": "array",
+                  "minItems": 2,
+                  "description": "Where it can be. A run has one of them. Each holds what `type`, `text_key` and the like say otherwise.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "type",
+                      "at",
+                      "text_key"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string"
+                      },
+                      "at": {
+                        "type": "string"
+                      },
+                      "text_key": {
+                        "type": "string",
+                        "x-text": true
                       }
                     }
                   }

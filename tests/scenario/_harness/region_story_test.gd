@@ -18,6 +18,8 @@ var _quests: QuestLog = null
 
 
 func before_each() -> void:
+	# The tests know where things are, so they are where they were first.
+	QuestDef.fixed_place = 0
 	# People appear only out of sight, but the bot arrives from nowhere.
 	Content.tuning(&"npc").override("unseen_m", 0.0)
 	_flow = Services.other(&"flow") as FlowService
@@ -35,6 +37,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	QuestDef.fixed_place = -1
 	Content.tuning(&"npc").clear_overrides()
 	Bot.let_go()
 	_flow.autosave.stop()

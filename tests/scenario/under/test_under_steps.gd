@@ -14,11 +14,13 @@ var escape: EscapeSystem = null
 
 
 func before_each() -> void:
+	QuestDef.fixed_place = 0
 	# People appear only out of sight, but the bot arrives from nowhere.
 	Content.tuning(&"npc").override("unseen_m", 0.0)
 
 
 func after_each() -> void:
+	QuestDef.fixed_place = -1
 	super()
 	Content.tuning(&"npc").clear_overrides()
 

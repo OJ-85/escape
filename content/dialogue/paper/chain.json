@@ -48,7 +48,8 @@
         ],
         "lines": [
           {"text_key": "paper.price_pay.a_1"},
-          {"text_key": "paper.price_pay.a_2"},
+          {"text_key": "paper.price_pay.a_2", "when": [{"if": "placed", "quest": "quest.paper.uniform", "objective": "find", "at": "location.buffer.motor_pool"}]},
+        {"text_key": "places.paper.sayre_laundry", "when": [{"if": "placed", "quest": "quest.paper.uniform", "objective": "find", "at": "location.buffer.field_hospital"}]},
           {"text_key": "paper.price_pay.a_3"},
           {"text_key": "paper.price_pay.a_4"}
         ],
