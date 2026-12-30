@@ -29,6 +29,7 @@ Menus, settings, key remapping and the display during play. Look at it with `mak
 - The display is hidden while the game is paused. `"in_menus": true` keeps a widget in view.
 - **Pictures:** the picture runner turns the clock off. A case about the display asks for it with `"clock": true`. `"scale": 1.4` sets the interface size, on a screen laid out as a window is.
 - **A long text beside a list:** add a `UiStickScroll` to its `ScrollContainer`, and the right stick scrolls it while the focus stays in the list.
+- **A tooltip:** `UiTooltip.attach(control, lines)`, where `lines` returns a `PackedStringArray` when it is asked. It opens beside a control that keeps the focus for `tooltip.delay_seconds`, so it works with a gamepad too. Never use `tooltip_text`, which only a mouse can read. Beside a list whose details stand next to it, put the text into the details instead.
 - **A button prompt:** `UiPrompt.create(&"interact", &"my.text")`, or `UiGlyph.create(&"interact")` for the symbol alone. Both follow the device and the player's bindings.
 - **Notifications and subtitles:** emit `Events.ui.toast_requested` or `subtitle_requested`. The same notification again counts up.
 - **Colours:** `get_theme_color(&"accent", &"Palette")`. The palette has `text`, `muted`, `accent`, `danger`, `infection`, `steel`, `panel`, `line` and `backdrop`. Bone white (`infection`) is for the infection and red (`danger`) for damage, so do not use them for anything else.

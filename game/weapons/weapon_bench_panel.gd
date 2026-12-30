@@ -133,7 +133,8 @@ func _mod_button(weapon: WeaponStack, mod: WeaponModDef) -> Button:
 	var button: Button = _button(
 		&"weapons.bench.fit", _fit.bind(weapon, mod), {"item": _name_of(item)}
 	)
-	button.tooltip_text = String((Content.items.get_def(item) as ItemDef).desc_key)
+	var about: String = Localization.text((Content.items.get_def(item) as ItemDef).desc_key)
+	UiTooltip.attach(button, func() -> PackedStringArray: return [about])
 	button.disabled = weapon.mods().find(null) < 0
 	return button
 

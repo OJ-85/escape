@@ -28,6 +28,9 @@ guide.killed,Brought down: {count}
 guide.used_for,Used for
 guide.made_from,Made from
 guide.amount,{item} ×{count}
+guide.tip.read,You have read this one already.
+guide.tip.uses,Used for: {items}
+guide.tip.uses_more,Used for: {items} and {more} more
 guide.toast,New in the field guide: {name}
 guide.fighting.title,Fighting
 guide.fighting.text,"Every blow costs stamina, and somebody out of breath can't lift an arm. Step in, strike, step back. A heavy blow is worth the wait when the other one is off balance."

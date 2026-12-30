@@ -45,6 +45,8 @@ inventory.spend(&"item.scrap", 5)         # all or nothing
 
 The backpack shows an item's numbers in one line (`ItemFacts`). A feature adds its own with a script in the `item_facts` slot that has `facts(stack: ItemStack) -> PackedStringArray`, as `WeaponFacts` does.
 
+The tooltip of a slot (`ItemTips`) compares it with what is in the hand or worn, and says how many the player carries. A feature adds lines with a script in the `item_tips` slot that has `tips(stack: ItemStack, tree: SceneTree) -> PackedStringArray`, as `GuideTips` does.
+
 An item is used up only when at least one effect would do something. Effects are `ItemEffect` scripts in the `item_effects` extension slot. `heal`, `stamina` and `viral_load` are here; `stop_bleeding` and `mend_fracture` come from combat.
 
 A key is an item of the category `quest` in `content/items/keys.json`. `ItemKeys` opens a door for whoever carries the item named in the door's `key`. The key is kept. Lockpicks are in [loot.md](loot.md).
