@@ -537,7 +537,7 @@ func say(answers: Array[String], goodbyes: Array[String]) -> bool:
 	var stage: DialogueStage = DialogueStage.current(tree)
 	var left: Array[String] = answers.duplicate()
 	for _step: int in 800:
-		if not stage.is_open():
+		if not is_instance_valid(stage) or not stage.is_open():
 			break
 		var screen: DialogueScreen = stage.screen
 		if screen.is_revealed() and not screen.runner.choices.is_empty():
@@ -563,7 +563,7 @@ func say(answers: Array[String], goodbyes: Array[String]) -> bool:
 func _hear_out() -> void:
 	var stage: DialogueStage = DialogueStage.current(tree)
 	for _step: int in 200:
-		if not stage.is_open():
+		if not is_instance_valid(stage) or not stage.is_open():
 			break
 		var choices: Array = stage.screen.runner.choices
 		if stage.screen.is_revealed() and not choices.is_empty():

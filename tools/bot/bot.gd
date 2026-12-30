@@ -216,7 +216,8 @@ func _clear_the_way(direction: Vector2) -> void:
 			steer(towards)
 			await seconds(0.25)
 			return
-		if towards.dot(direction) > 0.5:
+		# A stove or workbench never gives way, it only opens its screen over the game.
+		if towards.dot(direction) > 0.5 and Components.entity_of(target) is not CraftingBench:
 			steer(Vector2.ZERO)
 			await _interact()
 			return
