@@ -7,7 +7,9 @@ const FUEL: Dictionary[StringName, int] = {&"item.fuel": 2}
 ## For the generator in the longest night.
 const NIGHT_FUEL: Dictionary[StringName, int] = {&"item.fuel": 2}
 const ENOUGH_L: float = 12.0
-const SHELLS: Dictionary[StringName, int] = {&"item.shells": 16}
+## For the siege. Looking for them for a few days also turns up a gun and medicine.
+const DEFENCE: Dictionary[StringName, int] = {&"item.shells": 16, &"item.wood": 16}
+const DAYS_TO_PREPARE: int = 4
 const MAST: String = "signal.mast"
 
 
@@ -93,9 +95,9 @@ func _ask_osei() -> bool:
 	)
 
 
-## Rounds and boards for the longest night, as far as a day of searching goes.
+## Rounds and boards for the longest night, as far as a few days of searching go.
 func _board_up() -> bool:
-	await _run._gather(SHELLS)
+	await _run._gather_for_days(DEFENCE, DAYS_TO_PREPARE)
 	return await _set_out()
 
 
@@ -128,6 +130,8 @@ func _broadcast() -> bool:
 	var panel: MapMarker = _run._marker(&"marker", "id", &"brennock.mast.transmitter")
 	if not await _run._reach(panel):
 		return false
+	# Kept until now, for exactly this.
+	_me.wanted.erase(&"item.wood")
 	await _run._board_house(system.mast.area.id)
 	while GameClock.phase() != &"night":
 		if not await _me.cope():

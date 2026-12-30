@@ -17,6 +17,8 @@ Each run prints what the bot does and what hurts it, and ends with `PASSED`, or 
 | `playthrough_town.gd` | homes, nights, places, dens and people |
 | `den_route.gd` | a way through a den past its sleepers, for any layout |
 | `playthrough_bot.gd` | walks, fights, heals, searches and talks, on top of the [test bot](bot.md) |
+| `playthrough_streets.gd` | finds the way around things that are not part of the navigation |
+| `playthrough_deaths.gd` | remembers where it died, and which backpack is not worth fetching |
 | `playthrough_log.gd` | the log and the rows of the table |
 
 ## State on 2026-12-30
