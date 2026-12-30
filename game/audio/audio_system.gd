@@ -105,6 +105,7 @@ func play_on(id: StringName, node: Node2D) -> int:
 
 func play_ui(id: StringName) -> void:
 	var def: AudioSoundDef = def_of(id)
+	(Events.domain(&"audio") as AudioEvents).direct_sound_played.emit(def)
 	var stream: AudioStream = _pick_stream(def)
 	if stream == null:
 		return

@@ -63,7 +63,7 @@ func _page(category: StringName) -> Control:
 	for def: SettingDef in defs:
 		rows.add_child(UiSettingRow.create(def))
 	if category == &"controls":
-		return UiControlsPage.create(rows)
+		return UiControlsPage.create(rows, defs)
 	var reset: Button = UiKit.button("ui.settings.reset", _reset.bind(defs))
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	rows.add_child(_spacer())

@@ -16,9 +16,7 @@ void fragment() {
 	// Two sizes that share no multiple, so the patches themselves do not seem to repeat.
 	float broad = texture(noise, world / 61.0).r;
 	float middle = texture(noise, world.yx / 23.0 + 0.37).r;
-	float patches = (broad + middle - 1.0) * 1.7;
-	vec4 lies = vec4(0.05, 0.045, 0.035, clamp(-patches, 0.0, 1.0) * 0.32);
-	lies = over(lies, vec3(0.60, 0.56, 0.47), clamp(patches, 0.0, 1.0) * 0.15);
+	vec4 lies = ground_patches(broad, middle);
 
 	float fine = texture(noise, world / 9.0 + 0.11).g;
 	float drift = smoothstep(0.42, 0.78, middle * 0.55 + fine * 0.6 + ash_cover * 0.35);

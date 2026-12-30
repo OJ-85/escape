@@ -1,0 +1,10 @@
+[
+  {"id": "setting.accessibility.captions", "order": 15, "name_key": "accessibility.captions", "category": "accessibility", "type": "toggle", "default": false},
+  {"id": "setting.accessibility.infection_effects", "order": 45, "name_key": "accessibility.infection_effects", "category": "accessibility", "type": "range", "default": 1.0},
+  {"id": "setting.accessibility.aim_assist", "order": 72, "name_key": "accessibility.aim_assist", "category": "accessibility", "type": "choice", "default": "off", "options": ["off", "light", "strong"]},
+  {"id": "setting.accessibility.game_speed", "order": 74, "name_key": "accessibility.game_speed", "category": "accessibility", "type": "choice", "default": "100", "options": ["100", "90", "80", "70", "60", "50"]},
+  {"id": "setting.controls.toggle_block", "order": 30, "name_key": "accessibility.toggle_block", "category": "controls", "type": "toggle", "default": false},
+  {"id": "setting.controls.toggle_heavy", "order": 40, "name_key": "accessibility.toggle_heavy", "category": "controls", "type": "toggle", "default": false},
+  {"id": "setting.controls.toggle_interact", "order": 50, "name_key": "accessibility.toggle_interact", "category": "controls", "type": "toggle", "default": false},
+  {"id": "setting.controls.swap_sticks", "order": 60, "name_key": "accessibility.swap_sticks", "category": "controls", "type": "toggle", "default": false}
+]

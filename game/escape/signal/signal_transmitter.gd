@@ -12,6 +12,7 @@ var health: HealthComponent = null
 
 var _tuning: TuningTable = Content.tuning(&"signal")
 var _until_hum: float = 0.0
+var _sign: AccessPowerSign = null
 
 @onready var _interactable: Interactable = $Interactable
 @onready var _hurtbox: Hurtbox = $Hurtbox
@@ -38,6 +39,9 @@ func _ready() -> void:
 		$Visual.add_child(rack)
 	_interactable.condition = func(_actor: Node) -> bool: return task() != Task.NONE
 	_interactable.interacted.connect(_on_interacted)
+	_sign = AccessPowerSign.new()
+	_sign.position = _pilot.position
+	add_child(_sign)
 	_process(0.0)
 
 
@@ -47,6 +51,9 @@ func _process(delta: float) -> void:
 	_hurtbox.enabled = system != null and system.is_siege()
 	_pilot.enabled = is_live or (system != null and system.has_power())
 	_pilot.color = COLOURS[is_live]
+	_sign.visible = _pilot.enabled
+	_sign.colour = _pilot.color
+	_sign.is_on = is_live
 	var now: Task = task()
 	if now != Task.NONE:
 		var word: String = (Task.keys()[now] as String).to_lower()

@@ -14,6 +14,8 @@ const HUNTING: Array[Infected.State] = [
 ## Links leave and return with their part of the map, so it looks again this often.
 const SEARCH_SECONDS: float = 0.4
 const MOST_TRIED: int = 4
+## Physics frames between two thoughts about prey on another level.
+const PURSUE_FRAMES: int = 3
 
 var vaults: bool = false
 var climbs: bool = false
@@ -36,6 +38,7 @@ var _can_use_link: bool = false
 var _until_search: float = 0.0
 var _pursue_left: float = 0.0
 var _wait_left: float = 0.0
+var _turn: int = int(get_instance_id() % 7)
 
 
 func _init() -> void:
@@ -66,8 +69,10 @@ func _physics_process(delta: float) -> void:
 	elif _is_vaulting:
 		_vault(delta)
 	else:
-		_pursue(delta)
-		var frame: int = Engine.get_physics_frames() + int(get_instance_id() % 7)
+		# Each on frames of its own, so that a horde does not think all at once.
+		var frame: int = Engine.get_physics_frames() + _turn
+		if frame % PURSUE_FRAMES == 0:
+			_pursue(delta * PURSUE_FRAMES)
 		if vaults and frame % _tuning.integer("infected.check_frames") == 0:
 			_look_for_a_fence()
 
@@ -145,9 +150,8 @@ static func can_follow(infected: Infected, target: Node2D) -> bool:
 ## cannot climb that way waits below for a while.
 func _pursue(delta: float) -> void:
 	var sense: InfectedPerception = _body.perception
-	var target: Node2D = sense.valid_target()
-	var is_near: bool = target != null and LevelBody.level_of(target) == LevelBody.level_of(_body)
-	if target == null or is_near or not _body.state in HUNTING:
+	var target: Node2D = sense.valid_target() if _body.state in HUNTING else null
+	if target == null or LevelBody.level_of(target) == LevelBody.level_of(_body):
 		_pursue_left = _tuning.number("infected.climb_pursue_seconds")
 		_wait_left = _tuning.number("infected.gather_seconds")
 		_until_search = 0.0

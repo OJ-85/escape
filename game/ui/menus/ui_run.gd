@@ -6,6 +6,10 @@ extends RefCounted
 
 const FLOW: StringName = &"flow"
 const SLOTS: Array[StringName] = [&"slot_1", &"slot_2", &"slot_3"]
+const ANY_SEED: int = -1
+
+## For the next new game only, or ANY_SEED for a world that nobody has seen before.
+static var next_seed: int = ANY_SEED
 
 ## Stand-ins for screenshots and tests.
 static var fake_flow: Object = null
@@ -30,10 +34,11 @@ static func load_save(id: StringName) -> void:
 	flow().call(&"load_save", id)
 
 
-## Starts over in a slot, with a world that nobody has seen before. The flow deletes the old run
-## once the new one is saved.
+## Starts over in a slot. The flow deletes the old run once the new one is saved.
 static func new_game(slot: StringName) -> void:
-	flow().call(&"new_game", slot, randi())
+	var run_seed: int = next_seed if next_seed != ANY_SEED else randi()
+	next_seed = ANY_SEED
+	flow().call(&"new_game", slot, run_seed)
 
 
 ## False when the run could not be written, so that leaving would lose something.

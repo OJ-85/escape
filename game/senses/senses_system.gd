@@ -9,6 +9,11 @@ signal player_visibility_changed(visibility: float)
 const CREATURE_GROUPS: Array[StringName] = [Groups.INFECTED, Groups.HUMAN]
 const MEASURED: StringName = &"_senses_measured"
 const SHOWN: StringName = &"_senses_shown"
+## Whether the player saw it when that was last worked out, as the alpha it fades to.
+const TARGET: StringName = &"_senses_target"
+## In a crowd, each creature is looked at in one of so many frames.
+const TURNS: int = 2
+const CROWD: int = 20
 ## Physics ticks after which the rays are cast again for a player who stands still, because
 ## doors open and things move.
 const RECAST_TICKS: int = 6
@@ -29,6 +34,7 @@ var _overlay: SightOverlay = SightOverlay.new()
 var _unseen: UnseenMask = UnseenMask.new()
 var _last_position: Vector2 = Vector2.INF
 var _next_sensor: int = 0
+var _turn: int = 0
 ## Where from, which way, how far and on which level the rays were last cast.
 var _last_cast: Array = []
 var _since_cast: int = 0
@@ -198,18 +204,26 @@ func _score_player(player: Node2D, delta: float) -> void:
 
 func _show_creatures(delta: float) -> void:
 	var step: float = delta / _tuning.number("memory.creature_fade_seconds")
-	for creature: Node2D in _creatures():
-		var target: float = 1.0 if player_sees(creature) else 0.0
+	var creatures: Array[Node2D] = _creatures()
+	var turns: int = TURNS if creatures.size() > CROWD else 1
+	_turn = (_turn + 1) % turns
+	for index: int in creatures.size():
+		var creature: Node2D = creatures[index]
+		if index % turns == _turn or not creature.has_meta(TARGET):
+			creature.set_meta(TARGET, 1.0 if player_sees(creature) else 0.0)
+		var target: float = creature.get_meta(TARGET)
 		# A creature that appears out of sight must not flash up for a moment.
 		var shown: float = creature.get_meta(SHOWN, target)
 		shown = move_toward(shown, target, step)
 		creature.set_meta(SHOWN, shown)
-		creature.modulate.a = shown
+		if creature.modulate.a != shown:
+			creature.modulate.a = shown
 
 
 func _show_all_creatures() -> void:
 	for creature: Node2D in _creatures():
 		creature.remove_meta(SHOWN)
+		creature.remove_meta(TARGET)
 		creature.modulate.a = 1.0
 
 

@@ -1,8 +1,8 @@
 class_name ChargeMark
 extends Node2D
 ## The warning before a charge: a strip on the ground along the way it will take, as far as the
-## first wall. Dust runs down it while the charger still turns with its prey. It goes red once
-## the direction is fixed, which is the moment to step aside.
+## first wall. Dust runs down it while the charger still turns with its prey. Once the direction
+## is fixed it goes red, its edges double and its arrows fill: the moment to step aside.
 
 const AIMING: Color = Color(0.78, 0.68, 0.5, 0.5)
 const FIXED: Color = Color(0.9, 0.22, 0.15, 0.85)
@@ -78,18 +78,24 @@ func _draw() -> void:
 	if _share <= 0.0:
 		return
 	var mind: InfectedTypeBehaviour = _body.behaviour as InfectedTypeBehaviour
-	var colour: Color = FIXED if mind.is_aim_fixed() else AIMING
+	var is_fixed: bool = mind.is_aim_fixed()
+	var colour: Color = FIXED if is_fixed else AIMING
 	var half: float = Units.m(_body.def.radius_m)
 	var strip: Rect2 = Rect2(0.0, -half, _length, half * 2.0)
 	draw_rect(strip, Color(colour, 0.1 + 0.12 * _share))
 	for side: float in [-half, half]:
 		draw_line(Vector2(0.0, side), Vector2(_length, side), colour, 1.5)
+		if is_fixed:
+			draw_line(Vector2(0.0, side * 0.8), Vector2(_length, side * 0.8), colour, 1.5)
 	# Arrows that run ahead tell its direction even where the strip leaves the screen.
 	var step: float = Units.m(STEP_M)
 	var at: float = fposmod(_clock * Units.m(3.0), step)
 	while at < _length:
 		var tip: Vector2 = Vector2(at, 0.0)
 		var back: float = minf(at, half * 0.6)
+		if is_fixed and back > 1.0:
+			var tail: Vector2 = Vector2(at - back, half * 0.55)
+			draw_colored_polygon([tip, tail, Vector2(tail.x, -tail.y)], Color(colour, 0.5))
 		for side: float in [-0.7, 0.7]:
 			draw_line(tip, Vector2(at - back, half * side), Color(colour, colour.a * 0.7), 2.0)
 		at += step

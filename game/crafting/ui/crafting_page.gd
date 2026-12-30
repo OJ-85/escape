@@ -28,7 +28,9 @@ func _ready() -> void:
 	add_theme_constant_override(&"separation", GAP)
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var list: ScrollContainer = _add_column(_list, LIST_WIDTH)
-	_add_column(_detail, 0.0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var middle: ScrollContainer = _add_column(_detail, 0.0)
+	middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	middle.add_child(UiStickScroll.new())
 	var queue: ScrollContainer = _add_column(_queue, QUEUE_WIDTH)
 	# With large text on a small screen the outer columns make room for the one in the middle.
 	resized.connect(
@@ -134,6 +136,9 @@ func _show_detail() -> void:
 	picture.custom_minimum_size = Vector2.ONE * BIG_ICON
 	picture.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_detail.add_child(picture)
+	var facts_of_it: String = ItemFacts.line_of(_shown.product())
+	if facts_of_it != "":
+		_detail.add_child(_wrapped(UiKit.plain_label(facts_of_it, UiKit.STRONG)))
 	_detail.add_child(_wrapped(UiKit.label(def.desc_key)))
 	_detail.add_child(UiKit.label("crafting.needs", UiKit.SECTION))
 	_add_costs(_detail, _shown.costs())
@@ -142,6 +147,9 @@ func _show_detail() -> void:
 	if watts > 0.0:
 		facts += "   " + Localization.text(&"crafting.watts", {"watts": roundi(watts)})
 	_detail.add_child(UiKit.plain_label(facts, UiKit.CAPTION))
+	# Beside this list a tooltip would cover the recipe itself.
+	for tip: String in ItemTips.lines_of(_shown.product(), _inventory):
+		_detail.add_child(_wrapped(UiKit.plain_label(tip, UiKit.CAPTION)))
 	if _shown.tier > station.tier:
 		var values: Dictionary = {"tier": _shown.tier}
 		_detail.add_child(_warning(Localization.text(&"crafting.problem.tier", values)))

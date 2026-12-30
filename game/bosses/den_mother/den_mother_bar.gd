@@ -52,6 +52,7 @@ func _process(delta: float) -> void:
 	var mind: DenMotherBehaviour = _boss.behaviour as DenMotherBehaviour
 	var is_soft: bool = mind.is_soft()
 	_fill.bg_color = get_theme_color(&"accent" if is_soft else &"danger", &"Palette")
+	AccessStripes.mark(_bar, not is_soft)
 	if mind.is_dark():
 		_last_seconds += delta
 		_hint.text = "den_mother.hint.wiring"

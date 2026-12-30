@@ -4,7 +4,13 @@ extends Node
 const FOLDER: String = "user://playthrough"
 const SLOT: StringName = &"slot_1"
 const DEFAULTS: Dictionary[String, String] = {
-	"seed": "1", "skill": "0.6", "out": "", "until": "6", "unhurt": "no", "mode": "standard"
+	"seed": "1",
+	"skill": "0.6",
+	"out": "",
+	"until": "6",
+	"unhurt": "no",
+	"mode": "standard",
+	"settings": ""
 }
 
 
@@ -28,6 +34,9 @@ func _ready() -> void:
 	var log_book: PlaythroughLog = PlaythroughLog.new()
 	var flow: FlowService = Services.other(&"flow") as FlowService
 	RunMode.current().next_id = StringName(options["mode"])
+	if not _change_settings(options["settings"]):
+		get_tree().quit(2)
+		return
 	await flow.new_game(SLOT, options["seed"].to_int())
 	var survivor: PlaythroughBot = PlaythroughBot.new(
 		get_tree(), log_book, options["skill"].to_float()
@@ -45,6 +54,21 @@ func _ready() -> void:
 		file.close()
 	print("PASSED" if log_book.problem == "" else "FAILED: %s" % log_book.problem)
 	get_tree().quit(0 if log_book.problem == "" else 1)
+
+
+## Takes "setting.a=true,setting.b=0.5". False when one of them does not exist.
+func _change_settings(list: String) -> bool:
+	for pair: String in list.split(",", false):
+		var id: StringName = StringName(pair.get_slice("=", 0))
+		var written: String = pair.get_slice("=", 1)
+		var usual: Variant = Settings.value(id)
+		if usual == null:
+			printerr("Unknown setting %s" % id)
+			return false
+		# Choices are words even when they look like numbers.
+		Settings.set_value(id, written if usual is String else str_to_var(written))
+		print("%s is %s" % [id, Settings.value(id)])
+	return true
 
 
 ## The demo plays another one.

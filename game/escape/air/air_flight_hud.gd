@@ -66,6 +66,7 @@ func refresh(flight: AirFlight, delta: float) -> void:
 	_hull.value = flight.hull / flight.hull_max
 	_seen.value = flight.exposure
 	_seen_label.modulate = Color(1.6, 0.7, 0.6) if flight.is_certain() else Color.WHITE
+	AccessStripes.mark(_seen, flight.is_certain())
 	_flares.text = "%s  %d" % [tr("air.flight.flares"), flight.flares_left]
 	var left: float = flight.course.line - flight.at.x
 	_distance.text = tr("air.flight.beyond")

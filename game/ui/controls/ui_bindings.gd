@@ -23,6 +23,7 @@ const SECTIONS: Dictionary[StringName, Array] = {
 		&"dodge",
 	],
 	&"combat": [&"attack_light", &"attack_heavy", &"block", &"shove", &"reload"],
+	&"aim": [&"aim_up", &"aim_down", &"aim_left", &"aim_right"],
 	&"items":
 	[
 		&"interact",
@@ -47,6 +48,13 @@ const WEB_KEYS: Dictionary[StringName, Key] = {
 	&"crouch": KEY_C,
 	&"dodge": KEY_Z,
 	&"craft": KEY_B,
+}
+## The directions of the two sticks that can trade places.
+const STICKS: Dictionary[StringName, StringName] = {
+	&"move_up": &"aim_up",
+	&"move_down": &"aim_down",
+	&"move_left": &"aim_left",
+	&"move_right": &"aim_right",
 }
 const TRIGGERS: Array[JoyAxis] = [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]
 const AXIS_THRESHOLD: float = 0.5
@@ -128,6 +136,14 @@ static func reset() -> void:
 	for action: StringName in actions():
 		for device: Device in FILE_SECTIONS:
 			_replace(action, device, default_for(action, device))
+
+
+## Moves with the right stick and aims with the left, or back again.
+static func swap_sticks(swapped: bool) -> void:
+	for move: StringName in STICKS:
+		var aim: StringName = STICKS[move]
+		_replace(move, Device.GAMEPAD, default_for(aim if swapped else move, Device.GAMEPAD))
+		_replace(aim, Device.GAMEPAD, default_for(move if swapped else aim, Device.GAMEPAD))
 
 
 static func save_file(path: String = PATH) -> Error:

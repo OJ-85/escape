@@ -41,6 +41,7 @@ func _process(_delta: float) -> void:
 	_word.text = Localization.text(line_for(disguise))
 	var is_calm: bool = disguise.fault == &"" and not disguise.is_blown()
 	_fill.bg_color = get_theme_color(&"accent" if is_calm else &"danger", &"Palette")
+	AccessStripes.mark(_bar, not is_calm)
 
 
 ## What the panel says.

@@ -55,7 +55,8 @@ func _physics_process(delta: float) -> void:
 		_waits_for_release = Input.is_action_pressed(&"interact")
 	elif Input.is_action_just_pressed(&"interact"):
 		flight.burn_flare()
-	flight.advance(delta, steer)
+	# The world stands still meanwhile, so the chosen speed does not reach here by itself.
+	flight.advance(delta * AccessSpeed.share(), steer)
 	_until_rotor -= delta
 	if _until_rotor <= 0.0:
 		_until_rotor = ROTOR_EVERY

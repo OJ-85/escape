@@ -42,10 +42,14 @@ func _process(delta: float) -> void:
 			continue
 		var id: int = watcher.body.get_instance_id()
 		present[id] = true
-		# Most of a horde has hunted for a while, and nothing about it needs to be worked out.
-		var is_old_news: bool = _hunting_for.get(id, 0.0) >= hunting_limit
-		if is_old_news and _shown.get(id, 0.0) <= 0.0 and watcher.is_hunting():
-			continue
+		if _shown.get(id, 0.0) <= 0.0:
+			# Most of a horde has hunted for a while, and nothing about it needs to be worked out.
+			if watcher.is_hunting():
+				if _hunting_for.get(id, 0.0) >= hunting_limit:
+					continue
+			elif not are_wanted:
+				_hunting_for[id] = 0.0
+				continue
 		var mood: StealthWatcher.Mood = watcher.mood()
 		var is_hunting: bool = mood == StealthWatcher.Mood.HUNTING
 		_hunting_for[id] = _hunting_for.get(id, 0.0) + delta if is_hunting else 0.0

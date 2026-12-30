@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 	_bar.value = hull.health
 	var is_low: bool = hull.health < hull.max_health * 0.35
 	_fill.bg_color = get_theme_color(&"danger" if is_low else &"accent", &"Palette")
+	AccessStripes.mark(_bar, is_low)
 	_show_shore(run)
 	var gear: StringName = BoatMotor.GEAR_NAMES[run.boat.motor.gear]
 	_gear.text = Localization.text(StringName("river.panel.%s" % gear))
@@ -55,6 +56,7 @@ func _show_shore(run: RiverRun) -> void:
 	_shore.value = run.alarm.level
 	var colour: StringName = &"danger" if run.alarm.is_raised else &"accent"
 	_shore_fill.bg_color = get_theme_color(colour, &"Palette")
+	AccessStripes.mark(_shore, run.alarm.is_raised)
 
 
 func _add_bar(row: HBoxContainer, bar_size: Vector2, fill: StyleBoxFlat) -> ProgressBar:

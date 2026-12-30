@@ -24,7 +24,7 @@ func begin() -> bool:
 
 func tick(delta: float) -> void:
 	_seconds += delta
-	var flickers: bool = _seconds < def.param("flicker_seconds")
+	var flickers: bool = _seconds < def.param("flicker_seconds") and not AccessFlash.is_calm()
 	for light: WorldLight in _living_lights():
 		(light.get_parent() as MapLight).has_power = flickers and fmod(_seconds, 0.3) < 0.15
 	if _seconds >= def.param("seconds"):

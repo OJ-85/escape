@@ -49,7 +49,9 @@ static func burns_at(hour: float, turn: float) -> bool:
 	)
 	var minutes: float = (hour - from) * 60.0
 	if minutes >= 0.0 and minutes < tuning.number("lights.stutter_minutes"):
-		# It catches at the third try.
+		# It catches at the third try, or without any fuss for eyes that cannot bear it.
+		if AccessFlash.is_calm():
+			return true
 		return fmod(minutes, 1.0) < 0.35
 	return hour >= from or hour < tuning.number("lights.off_hour")
 
