@@ -64,7 +64,7 @@ The files are `content/quests/buffer/jobs.json`, `content/dialogue/buffer/` and 
 
 `make unit FEATURE=buffer` deals 200 seeds, and checks that two runs share at most 65 % of their places. `make scenario FEATURE=buffer` walks from the start to the checkpoint in one of them, claims both hideouts, cuts a post's power and waits in Wren's room. A bot also takes and finishes all ten jobs.
 
-`make scenario FEATURE=run_buffer` sprints from the start to the gate without gear. Over 20 seeds that costs 39 health by day and 97 at night, when 17 of 20 die. By day 2 of 20 die, both by rifle fire: the shortest way leads past the relay station or straight up to the gate. A person who sees the soldiers can go around.
+`make scenario FEATURE=run_buffer` sprints from the start to the gate without gear. Over 20 seeds that costs 39 health by day and 93 at night, when 17 of 20 die. By day 3 of 20 die, all by rifle fire: the shortest way leads past the relay station or straight up to the gate. A person who sees the soldiers can go around.
 
 The sandbox `buffer/region` opens the region without the menus.
 
