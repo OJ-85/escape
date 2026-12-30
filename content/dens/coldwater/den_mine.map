@@ -31,11 +31,13 @@ v prop asset=sprite.world.rubble
 t prop asset=sprite.world.den_threads
 w prop asset=sprite.world.den_threads_thin
 C prop asset=sprite.world.den_cocoon physics=low angle=20
+0 den_way way=air_shaft
+1 den_way way=adit
 
 @level below
 XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 X....XfffaffffffAfffffffffffffgffffX
-X....XfffffffffffffffffffffffffffffX
+X....Xffffffffffffff0ffffffffffffffX
 Xc...XfffffffffffffffffwfffffffffffX
 X....XfffflffffflffffffffffffffftffX
 XX+XXXffffffXXfffffffffffffXXffffffX
@@ -48,7 +50,7 @@ X....ffffffffffffffXXffffffffMfffffX
 X....XCffffffffkfffXXfffvffffffffffX
 XS...XfffffffffffffffffffffffffnffGX
 X....XffffffffffffffffmffffffffffffX
-X....XffffffXXfffffffffffffXXffffffX
+X....XffffffXXfffffffffffffXXfffff1X
 XX+XXXffffffXXfffffffffffffXXffffffX
 X....XfffffffffpfmfffffmffffffftfffX
 X...cXffffwffffffffffffffffffffffffX

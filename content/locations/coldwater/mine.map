@@ -60,6 +60,8 @@ Z spawn enemy=enemy.sprinter state=dormant
 1 container kind=crate loot=loot.common.hardware
 2 prop asset=sprite.world.log physics=low angle=110
 3 prop asset=sprite.world.leaves angle=200
+4 den_way way=air_shaft
+5 den_way way=adit
 
 @level street
 aaaaabcbaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaade
@@ -84,11 +86,11 @@ aaaaaaaaaaaa#pppppppppppppppC#ammmmmmmmmaa
 aaaaaaaaaaaa########+#########aalaaanaaDaa
 aaaa########aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 aaaa#FGGGHG#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-aaaa#GIGGGG#aaaaaaaaJaaaaaaaaaaaaaaaaaaaaa
+aaaa#GIGGGG#aaaaaaaaJaaaaaaaaa4aaaaaaaaaaa
 aaaa#GGGGGG+aaaaaaammmaaaaaaaaaaaaaaaaaaaa
 aaaa#GsGKGG#aaaaaaammmaaaaaaaaLaaaLaaaLaaa
 aaaa#MGGGGG#aaaaaaammmaaaaaaaaaaaaaaaaaaaa
-aaaa###=####aaaaaaammmaaaaaaaaaaaaaaaaaaaa
+aaaa###=####aa5aaaammmaaaaaaaaaaaaaaaaaaaa
 aaaaaaaaaaaaaaaaaaammmaaaaaaaaaazaaaaAaaaa
 aaaNaaaaaaaaaaaaaaammmaaaaaaaOaaaaaaaaaaaa
 mmmmmmmmmmmmmmmmmmmmmmaaaaPaaaaaaaaaaQOaaa

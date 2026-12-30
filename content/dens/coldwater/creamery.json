@@ -2,7 +2,14 @@
   "id": "den.coldwater.creamery",
   "name_key": "dens.coldwater.creamery",
   "shell": "location.coldwater.creamery",
-  "map": "den_creamery",
+  "map": "den_creamery_star",
   "enter_key": "dens.coldwater.creamery.enter",
-  "air_points_per_second": 0.18
+  "air_points_per_second": 0.18,
+  "ways": {
+    "dock": {
+      "kind": "barred",
+      "enter_key": "dens.coldwater.creamery.dock",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

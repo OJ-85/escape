@@ -2,7 +2,14 @@
   "id": "den.brennock.subway",
   "name_key": "dens.brennock.subway",
   "shell": "location.brennock.subway",
-  "map": "den_subway",
+  "map": "den_subway_line",
   "enter_key": "dens.brennock.subway.enter",
-  "air_points_per_second": 0.18
+  "air_points_per_second": 0.18,
+  "ways": {
+    "arcade": {
+      "kind": "open",
+      "enter_key": "dens.brennock.subway.arcade",
+      "look": "sprite.world.link_stairs"
+    }
+  }
 }

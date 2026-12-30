@@ -22,6 +22,10 @@ DENS = ROOT / "content/dens"
 SIDES = ((0, -1), (1, 0), (0, 1), (-1, 0))
 # Nearer than this a sleeper hears even careful steps.
 CLEAR_M = 2.5
+# A caller has better ears.
+CLEAR_OF = {"enemy.caller": 4.0}
+# How far a fall is heard, noise.dens.landing.
+LANDING_M = 7
 WATER = "tile.world.tunnel"
 
 
@@ -61,7 +65,11 @@ class Inside:
     def steps_to(self, start: tuple, heart: tuple, spot: str, quietly: bool) -> int:
         """How far it is to the heart without cutting growth. 0 when there is no way."""
         shut = {c for cell, props in self.there("den_plug", spot) for c in self.area(cell, props)}
-        asleep = [cell for cell, _ in self.there("spawn", spot)] if quietly else []
+        asleep = [
+            (cell, CLEAR_OF.get(props.get("enemy"), CLEAR_M))
+            for cell, props in self.there("spawn", spot)
+            if quietly
+        ]
         wet = {c for cell, props in self.of_type("den_water") for c in self.area(cell, props)}
         landings = {props["line"]: cell for cell, props in self.of_type("den_landing")}
         drops = {cell: landings[props["line"]] for cell, props in self.of_type("den_drop")}
@@ -71,7 +79,7 @@ class Inside:
                 return False
             if quietly and cell in wet and self.ground(cell) == WATER:
                 return False
-            return all((cell[0] - x) ** 2 + (cell[1] - y) ** 2 > CLEAR_M**2 for x, y in asleep)
+            return all((cell[0] - x) ** 2 + (cell[1] - y) ** 2 > far_m**2 for (x, y), far_m in asleep)
 
         far = {start: 1}
         queue = deque([start])
@@ -131,6 +139,12 @@ def problems_on_the_way(den: dict, inside: Inside, stairs: tuple, hearts: dict) 
         problems.append(f"its map has the ways {set(ways)}, its definition {set(kinds)}")
     if not {"open", "barred"} & set(kinds.values()):
         problems.append("needs a second way out")
+    drops = {name for name, way in den.get("ways", {}).items() if way["kind"] == "drop"}
+    hard = [cell for name, cell in ways.items() if name in drops and not den["ways"][name].get("soft")]
+    hard += [cell for cell, _ in inside.of_type("den_landing")]
+    for (x, y), props in inside.of_type("spawn"):
+        if any((x - a) ** 2 + (y - b) ** 2 <= LANDING_M**2 for a, b in hard):
+            problems.append(f"{props['enemy']} at {(x, y)} hears whoever falls in")
     for spot, heart in hearts.items():
         # A bar comes off from inside, so nobody starts there.
         starts = {"the stairs": stairs}
@@ -155,7 +169,7 @@ def problems_of_shell(den: dict) -> list[str]:
 
 
 # Regions whose dens still have their first layout. Goes away with the last of them.
-WAITING = {"brennock", "stacks", "coldwater"}
+WAITING = {"stacks"}
 
 
 def main() -> int:

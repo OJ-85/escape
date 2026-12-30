@@ -2,7 +2,14 @@
   "id": "den.brennock.hospital",
   "name_key": "dens.brennock.hospital",
   "shell": "location.brennock.hospital",
-  "map": "den_hospital",
+  "map": "den_hospital_shaft",
   "enter_key": "dens.brennock.hospital.enter",
-  "air_points_per_second": 0.2
+  "air_points_per_second": 0.2,
+  "ways": {
+    "ramp": {
+      "kind": "barred",
+      "enter_key": "dens.brennock.hospital.ramp",
+      "leave_key": "dens.unbar"
+    }
+  }
 }

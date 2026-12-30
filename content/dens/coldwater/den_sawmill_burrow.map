@@ -1,0 +1,122 @@
+// Under the saw hall somebody dug, and went on digging. Burrows in the sawdust with no straight wall
+// in them, and more than one way from each to the next.
+@location location.coldwater.den_sawmill_burrow
+@name dens.coldwater.sawmill
+@size 44 35
+@tags den
+
+@legend
+a tile asset=tile.world.wall_block physics=solid
+b tile asset=tile.world.dirt
+c spawn enemy=enemy.caller state=dormant
+d prop asset=sprite.world.log physics=low angle=20
+e spawn enemy=enemy.husk state=dormant
+f breaker circuit=hall
+g den_growth
+h link to=street kind=stairs
+i prop asset=sprite.world.log physics=low
+j den_lamp circuit=store radius_m=6
+k den_lamp circuit=hall radius_m=6
+l prop asset=sprite.world.den_threads_thin
+m prop asset=sprite.world.den_cocoon physics=low angle=20
+n prop asset=sprite.world.rubble
+o container kind=crate loot=loot.coldwater.den
+p spawn enemy=enemy.husk state=dormant only=pit,spring
+q den_heart spot=roots
+r spawn enemy=enemy.lurker state=dormant
+s spawn enemy=enemy.husk state=dormant only=roots
+t prop asset=sprite.traces.drag
+u den_plug size=3x1 only=roots,pit
+v prop asset=sprite.traces.body_curled
+w prop asset=sprite.world.den_threads
+x prop asset=sprite.world.log physics=low angle=80
+y prop asset=sprite.world.log physics=low angle=10
+z breaker circuit=store
+A den_way way=pit
+B den_plug size=2x1 only=pit
+C prop asset=sprite.world.log physics=low angle=40
+D spawn enemy=enemy.husk state=dormant only=pit
+F spawn enemy=enemy.husk state=dormant only=roots,pit
+G spawn enemy=enemy.husk state=dormant only=spring
+H prop asset=sprite.world.log physics=low angle=60
+I den_way way=chute
+J den_heart spot=pit
+K spawn enemy=enemy.caller state=dormant only=spring
+L den_heart spot=spring
+M spawn enemy=enemy.husk state=dormant only=roots,spring
+N prop asset=sprite.traces.belongings
+O link to=below kind=stairs
+
+@level below
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+aaaaabaaaaaaaaaaaaaaaaaaaabbbbbaaaaaaaaaaaaa
+aaabbbbbaaaaaabbcbbabbbbbbdbbbebbaaaaaaaaaaa
+aabbbbbfbaaaabbbbbbbbbbbbbbbbbbbgbaaaaaaaaaa
+abbbhbbbbbaabbbbbbbibaabbbbbjbbbbbaaaaaaaaaa
+abgbbbbbbbaabbbbkbbbbaabbbbbbbbbbbbaaaaaaaaa
+abbbbbkbbbbbbbbbbbbbbaaabebblbbbbbbbbbbbbaaa
+aabbmbbbnbbbbbobbbbbaaaaaabbbbbaaabbbbpbbbaa
+aaabbbbbaaaaaabbbbbaaaaaaaaaaaaaaaabbbbbbbaa
+aaaabbaaaaaaaaaabbaaaaaaaaaaaaaaaabbbbbqbbba
+aaaabbaaaaaaaaaaabbaaaaaaaaaaaaaaabbbbbbbbba
+aaaabbaaaaaaaaaaabbbabaaaaaaaaaaaabbbbjbboba
+aaaabbbaaaaaaaaaaarbbbbbbaaaaaaaaaabsbbbbbaa
+aaaaabbbbebaaaaaabbbbbbbbbaaaaaaaaabbbbbsbaa
+aaaabbbbbbbbbaaabbbbbkbbbbbaaaaaaaaabbbbbaaa
+aaabbbtbbbbbbbaabbbbbbbbbbbbbbaaaaaubbaaaaaa
+aaabbbbbkbbbvbabbbbwbbbbbbbabbbaaaabbaaaaaaa
+aaabbbbbbbbbbbbbbbbbbbbbebaaabbbbbgbbbaaaaaa
+aaaabrbbbbxbbaaaaabbbbybbaaaaabbbbbbzbbaaaaa
+aaaaaabbbbbbaaaaaaaaabbaaaaaabebbAbbbbbbaaaa
+aaaaaabbaaabbaaaaaaaabbaaaaaabbbbbbbbbbbaaaa
+aaaaaaBbaaaabbaaaaaaabbaaaaaabbbbbjbbbbbaaaa
+aaaaaabbaaaabbbaaaaaabbaaaaaaabCbbbbbbeaaaaa
+aaaaaabbaaaaabbbaaaaabbaaaaaaaabbbbbbbaaaaaa
+aaaaaabbaaaaaabbbaaaabbaaaaaaaaaaaaabbaaaaaa
+aaaabbDbbbbaaaabbebbbbbbaaaaaaaaaaaabbaaaaaa
+aaabbbbbbDbbaaaabbbbbbbbbaaaaaaaabbbbFGbaaaa
+aaaobbbkbbbbaaaHbbbbbjbbgbaaaaabbobbbbbbbbaa
+aaabbbbbbbbbaaabbbbbIbbbbbaaaabbbbjbbbbbbbba
+aaabbbJbbbbbbbbbbbbbbbbbbbbbabbbbbbbbbbbbKba
+aaabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbLbbbbbba
+aaaabbMbbbbaaaaaabbbbbbraaaaaaabbbbbbNbbbbaa
+aaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbaaaa
+aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+@level street
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,OE,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

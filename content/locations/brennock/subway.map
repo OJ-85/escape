@@ -61,6 +61,7 @@ Z prop asset=sprite.world.leaves angle=290
 2 prop asset=sprite.world.air_conditioner physics=low
 3 prop asset=sprite.world.roof_vent physics=low
 4 container kind=crate loot=loot.brennock.roof_cache
+5 den_way way=arcade
 
 @level street
 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaEa
@@ -98,7 +99,7 @@ aaa#mmmmmmmmmmmmmmm#aaaa#eeeeeeeeeeeee#aaa
 aaa#mmmmmmmmmmmmmmm#aaaa+eeeeeeeeeeeee#aaa
 aaa##=###=#+#=###=##aaaa=ekeeeeeeeeeee=aaa
 aaaaaaaaaaaaaaaaaaaaaaaa#eeSeeeeSeeeeV#aaa
-aaaaaaaaaaaaWaaaaaaaaaaa#eeeeeeeeeeeee#aaa
+aaaaaaaaaaaaWaaaaaaaaaaa#eeeeee5eeeeee#aaa
 aaaaaaaaaaaaaaaaaaaaaaaa#eeeeeeeeeeeee#aaa
 aaaaaaaabbbbbaaaaaaaaaaa#eeXeeeeeeeeee#aaa
 aaaaaaaabbYbbaaaaaaaaaaa##=###=###=####aaa

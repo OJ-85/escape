@@ -175,13 +175,17 @@ func break_den() -> void:
 	var loaded: Dictionary[StringName, Infected] = {}
 	for infected: Infected in _infected_in(_location.bounds()):
 		loaded[infected.save_id()] = infected
+	# All are chosen before the first one dies: a bloater bursts, and that would wake its neighbors.
+	var dying: Array[Infected] = []
 	for marker: MapMarker in _pack_markers():
 		var infected: Infected = loaded.get(marker.save_id)
 		if infected == null:
 			Services.save.mark_destroyed(marker.save_id)
 		elif infected.state == Infected.State.DORMANT or def.boss != &"":
-			var info: DamageInfo = DamageInfo.create(infected.def.health * 100.0, DamageInfo.FALL)
-			HealthComponent.of(infected).apply_damage(info)
+			dying.append(infected)
+	for infected: Infected in dying:
+		var info: DamageInfo = DamageInfo.create(infected.def.health * 100.0, DamageInfo.FALL)
+		HealthComponent.of(infected).apply_damage(info)
 	if def.boss != &"":
 		for infected: Infected in _born():
 			var info: DamageInfo = DamageInfo.create(infected.def.health * 100.0, DamageInfo.FALL)
