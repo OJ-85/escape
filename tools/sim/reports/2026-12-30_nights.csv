@@ -1,0 +1,97 @@
+night,mode,seed,skill,damage_taken,budget,units,survived,kills,least_health,damage,medicine_left,hour,hurt_by
+act1_early,harsh,1,0.6,1.0,7,6,1,3,0.46,54,3,6.00,husk:51 bleed:3
+act1_early,harsh,2,0.6,1.0,7,5,1,0,1.00,0,3,6.00,
+act1_early,harsh,3,0.6,1.0,7,5,0,2,0.00,120,2,5.75,husk:54 sprinter:66 bleed:1
+act1_early,one_life,1,0.6,0.7,6,5,1,0,1.00,0,3,6.00,
+act1_early,one_life,2,0.6,0.7,6,5,1,0,1.00,0,3,6.00,
+act1_early,one_life,3,0.6,0.7,6,4,1,4,0.63,37,3,6.01,husk:37
+act1_early,standard,1,0.6,0.8,6,5,1,0,1.00,0,3,6.00,
+act1_early,standard,2,0.6,0.8,6,5,1,0,1.00,0,3,6.00,
+act1_early,standard,3,0.6,0.8,6,4,1,4,0.46,54,2,6.00,husk:54
+act1_early,standard,1,0.6,0.85,6,5,1,0,1.00,0,3,6.00,
+act1_early,standard,2,0.6,0.85,6,5,1,0,1.00,0,3,6.00,
+act1_early,standard,3,0.6,0.85,6,4,1,2,0.04,96,3,6.02,husk:31 sprinter:61 bleed:4
+act1_early,story,1,0.6,0.6,4,3,1,0,1.00,0,4,6.00,
+act1_early,story,2,0.6,0.6,4,3,1,0,1.00,0,4,6.00,
+act1_early,story,3,0.6,0.6,4,4,1,0,1.00,0,4,6.00,
+act1_late,harsh,1,0.6,1.0,13,7,1,2,0.54,46,2,6.00,husk:31 bleed:15
+act1_late,harsh,2,0.6,1.0,13,9,1,3,1.00,0,3,6.00,
+act1_late,harsh,3,0.6,1.0,13,6,1,3,1.00,0,3,6.00,
+act1_late,standard,1,0.6,0.85,12,7,1,3,0.44,56,3,6.00,husk:40 bleed:16
+act1_late,standard,2,0.6,0.85,12,8,1,5,0.85,15,4,6.00,husk:15
+act1_late,standard,3,0.6,0.85,12,6,1,2,1.00,0,4,6.00,
+act1_late,story,1,0.6,0.6,8,6,1,1,0.78,22,5,6.00,sprinter:10 bleed:12
+act1_late,story,2,0.6,0.6,8,6,1,3,1.00,0,5,6.00,
+act1_late,story,3,0.6,0.6,8,4,1,2,1.00,0,5,6.00,
+act2_brennock,harsh,1,0.6,1.0,29,25,1,6,0.65,35,4,6.00,husk:16 bleed:19
+act2_brennock,harsh,2,0.6,1.0,29,18,1,6,0.84,16,4,6.02,husk:16
+act2_brennock,harsh,3,0.6,1.0,29,17,1,6,1.00,0,4,6.00,
+act2_brennock,standard,1,0.6,0.85,26,17,1,8,1.00,0,5,6.00,
+act2_brennock,standard,2,0.6,0.85,26,16,1,4,0.87,13,5,6.00,husk:13
+act2_brennock,standard,3,0.6,0.85,26,13,1,2,1.00,0,5,6.00,
+act2_brennock,story,1,0.6,0.6,18,14,1,5,1.00,0,6,6.00,
+act2_brennock,story,2,0.6,0.6,18,14,1,6,0.91,9,6,6.00,husk:9
+act2_brennock,story,3,0.6,0.6,18,11,1,2,1.00,0,6,6.00,
+act2_coldwater,harsh,1,0.6,1.0,57,33,1,12,0.49,62,5,6.01,sprinter:36 bleed:14 husk:11
+act2_coldwater,harsh,2,0.6,1.0,57,29,1,23,0.39,180,0,6.00,sprinter:36 bleed:14 husk:115 spitter:1 bloater:14
+act2_coldwater,harsh,3,0.6,1.0,57,27,0,18,0.00,250,1,4.77,acid:48 husk:80 sprinter:36 bleed:3 brute:83
+act2_coldwater,one_life,1,0.6,0.7,52,28,0,16,0.00,167,3,4.96,acid:41 husk:56 bleed:2 bloater:34 sprinter:34
+act2_coldwater,one_life,2,0.6,0.7,52,20,1,7,0.83,17,7,6.00,sprinter:17
+act2_coldwater,one_life,3,0.6,0.7,52,28,0,30,0.00,290,0,6.07,sprinter:68 bleed:3 acid:19 husk:41 spitter:6 brute:152
+act2_coldwater,standard,1,0.6,0.8,52,28,1,33,0.51,101,4,6.01,husk:47 bleed:14 sprinter:29 bloater:11
+act2_coldwater,standard,2,0.6,0.8,52,20,1,4,0.79,21,7,6.00,sprinter:10 bleed:11
+act2_coldwater,standard,3,0.6,0.8,52,28,0,29,0.00,288,0,6.01,husk:75 sprinter:39 bleed:11 acid:2 brute:161
+act2_coldwater,standard,1,0.6,0.85,52,28,0,25,0.00,208,1,5.67,husk:50 bleed:11 acid:38 sprinter:41 bloater:25 pallor:43
+act2_coldwater,standard,2,0.6,0.85,52,20,1,5,0.67,33,7,6.00,sprinter:21 bleed:12
+act2_coldwater,standard,3,0.6,0.85,52,28,1,25,0.31,96,4,6.00,husk:50 acid:8 spitter:7 sprinter:31
+act2_coldwater,story,1,0.6,0.6,36,18,1,7,1.00,0,9,6.00,
+act2_coldwater,story,2,0.6,0.6,36,18,1,24,0.93,7,9,6.00,sprinter:7
+act2_coldwater,story,3,0.6,0.6,36,19,1,20,0.20,222,3,6.08,acid:27 husk:69 brute:126
+act2_stacks,harsh,1,0.6,1.0,42,18,0,12,0.00,180,1,3.87,acid:52 sprinter:60 bleed:2 husk:57 spitter:10
+act2_stacks,harsh,2,0.6,1.0,42,29,1,8,0.68,32,5,6.00,sprinter:15 bleed:17
+act2_stacks,harsh,3,0.6,1.0,42,24,1,9,1.00,0,5,6.00,
+act2_stacks,one_life,1,0.6,0.7,38,16,1,8,0.78,22,6,6.00,husk:10 bleed:12
+act2_stacks,one_life,2,0.6,0.7,38,23,0,14,0.00,270,0,2.82,acid:161 sprinter:63 bleed:0 bloater:12 husk:35
+act2_stacks,one_life,3,0.6,0.7,38,17,1,8,0.77,23,6,6.00,sprinter:10 bleed:12
+act2_stacks,standard,1,0.6,0.8,38,16,1,6,0.75,25,6,6.00,husk:11 bleed:14
+act2_stacks,standard,2,0.6,0.8,38,23,0,7,0.00,245,0,3.28,acid:154 sprinter:61 bleed:3 bloater:26
+act2_stacks,standard,3,0.6,0.8,38,17,1,4,0.80,20,6,6.00,sprinter:12 bleed:8
+act2_stacks,standard,1,0.6,0.85,38,16,1,5,0.47,53,5,6.00,sprinter:38 bleed:15
+act2_stacks,standard,2,0.6,0.85,38,23,0,13,0.00,246,0,4.17,acid:120 sprinter:89 bleed:0 husk:36
+act2_stacks,standard,3,0.6,0.85,38,17,1,4,0.59,41,6,6.00,sprinter:25 bleed:15
+act2_stacks,story,1,0.6,0.6,27,14,1,21,0.20,201,1,6.00,acid:104 husk:51 bleed:2 sprinter:45
+act2_stacks,story,2,0.6,0.6,27,18,1,4,1.00,0,7,6.00,
+act2_stacks,story,3,0.6,0.6,27,16,1,4,1.00,0,7,6.00,
+act3_buffer,harsh,1,0.6,1.0,81,33,0,19,0.00,339,0,3.10,sprinter:85 bleed:4 husk:92 acid:26 brute:119 bloater:14
+act3_buffer,harsh,2,0.6,1.0,81,30,1,34,1.00,0,7,6.00,
+act3_buffer,harsh,3,0.6,1.0,81,36,1,30,0.39,254,0,6.00,sprinter:73 bleed:21 acid:8 husk:57 brute:95
+act3_buffer,one_life,1,0.6,0.7,73,38,1,33,0.30,238,0,6.00,sprinter:51 bleed:13 spitter:6 husk:102 bloater:66
+act3_buffer,one_life,2,0.6,0.7,73,27,1,9,1.00,0,8,6.00,
+act3_buffer,one_life,3,0.6,0.7,73,31,1,11,1.00,0,8,6.00,
+act3_buffer,standard,1,0.6,0.8,73,38,0,31,0.00,285,0,4.16,sprinter:87 bleed:5 husk:95 acid:36 brute:43 bloater:19
+act3_buffer,standard,2,0.6,0.8,73,27,0,35,0.00,334,0,5.83,brute:98 sprinter:99 husk:83 nightjar:28 drift:27
+act3_buffer,standard,3,0.6,0.8,73,31,1,9,0.91,9,8,6.00,husk:9
+act3_buffer,standard,1,0.6,0.85,73,38,1,26,0.28,201,1,6.00,husk:74 bloater:23 bleed:2 acid:43 brute:48 sprinter:10
+act3_buffer,standard,2,0.6,0.85,73,27,1,21,0.90,10,8,6.00,husk:10
+act3_buffer,standard,3,0.6,0.85,73,31,1,11,1.00,0,8,6.00,
+act3_buffer,story,1,0.6,0.6,51,21,1,31,0.37,163,5,6.01,husk:70 bleed:9 brute:32 sprinter:36 bloater:16
+act3_buffer,story,2,0.6,0.6,51,24,1,23,1.00,0,11,6.00,
+act3_buffer,story,3,0.6,0.6,51,20,1,8,0.93,7,11,6.00,sprinter:7
+act2_coldwater,standard,1,0.6,0.80,44,24,0,23,0.00,186,2,5.46,husk:18 bleed:11 sprinter:29 bloater:66 pallor:61
+act2_stacks,standard,1,0.6,0.80,32,16,1,24,0.04,250,0,6.04,acid:77 husk:92 sprinter:60 spitter:8 bleed:14
+act3_buffer,standard,1,0.6,0.80,61,24,1,34,0.40,133,3,6.03,husk:30 bleed:13 brute:61 spitter:6 bloater:12 sprinter:10
+act2_stacks,standard,2,0.6,0.80,32,21,1,4,1.00,0,6,6.00,
+act2_coldwater,standard,2,0.6,0.80,44,20,1,7,1.00,0,7,6.00,
+act3_buffer,standard,2,0.6,0.80,61,21,1,29,1.00,0,8,6.00,
+act2_stacks,standard,3,0.6,0.80,32,16,1,8,1.00,0,6,6.00,
+act2_coldwater,standard,3,0.6,0.80,44,21,0,13,0.00,250,2,4.36,husk:18 acid:7 brute:224
+act3_buffer,standard,3,0.6,0.80,61,22,1,17,0.14,207,5,6.01,sprinter:68 bleed:3 slash:81 husk:55
+act2_stacks,standard,4,0.6,0.80,32,16,1,6,0.88,12,6,6.00,sprinter:12
+act2_coldwater,standard,4,0.6,0.80,44,27,1,28,0.14,274,0,6.05,sprinter:58 husk:157 acid:39 spitter:19
+act3_buffer,standard,4,0.6,0.80,61,23,1,32,0.46,73,6,6.03,sprinter:39 nightjar:14 bleed:2 husk:18
+act2_orchard,standard,1,0.6,0.80,44,24,0,30,0.00,272,0,5.76,sprinter:99 bleed:2 acid:19 husk:96 bloater:56
+act2_orchard,standard,3,0.6,0.80,44,21,1,22,0.15,105,6,6.07,husk:64 sprinter:19 bleed:4 spitter:6 bloater:11
+act2_coldwater,standard,1,0.6,0.80,39,20,1,16,0.51,49,7,6.08,nightjar:14 bleed:6 bloater:11 husk:18
+act2_orchard,standard,1,0.6,0.80,39,20,1,17,0.52,48,6,6.00,bloater:11 husk:37
+act2_coldwater,standard,3,0.6,0.80,39,20,0,13,0.00,120,6,5.82,husk:18 acid:14 sprinter:19 bleed:1 bloater:25 brute:43
+act2_orchard,standard,3,0.6,0.80,39,20,0,22,0.00,270,1,6.05,bloater:11 husk:64 sprinter:29 brute:152 acid:13
