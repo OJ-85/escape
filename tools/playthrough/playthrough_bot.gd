@@ -1,6 +1,6 @@
 class_name PlaythroughBot
 extends RefCounted
-## Plays Millrace the way a careful person would: walks the streets, fights what hunts it,
+## Plays a region the way a careful person would: walks the streets, fights what hunts it,
 ## heals, searches, boards up and sleeps. It cheats only in that it knows the map.
 
 ## Nearer than this, a hunter has to be fought.
@@ -15,7 +15,6 @@ const LEG_CELLS: int = 14
 const LEG_SECONDS: float = 12.0
 ## Legs without getting any nearer before a place counts as out of reach.
 const PATIENCE: int = 14
-const GROUND: StringName = &"location.millrace.ground"
 const JUNK: Array[StringName] = [
 	&"item.bottle", &"item.tainted_rations", &"item.energy_drink", &"item.chemicals"
 ]
@@ -33,10 +32,19 @@ var skill: float = 0.6
 var log_book: PlaythroughLog = null
 ## Set by a death, until the caller has taken note of it.
 var has_died: bool = false
-## Where the backpack was left by a death on the street, or INF.
-var lost_at: Vector2 = Vector2.INF
+var deaths: PlaythroughDeaths = PlaythroughDeaths.new()
+## Called when the bed is in another region than the death, where everything is new.
+var woke_elsewhere: Callable = Callable()
 
-var _grid: AStarGrid2D = null
+## Items that the bot throws away to make room.
+var junk: Array[StringName] = JUNK.duplicate()
+
+## Melee weapons, best first.
+var weapons: Array[StringName] = WEAPONS.duplicate()
+## Takes the last answer when none that it wants is offered, instead of giving up.
+var is_talkative: bool = false
+
+var _streets: PlaythroughStreets = null
 
 
 func _init(scene_tree: SceneTree, book: PlaythroughLog, chance_to_block: float) -> void:
@@ -75,9 +83,14 @@ func things(type: String) -> Array[Node]:
 	return tree.current_scene.find_children("*", type, true, false)
 
 
+## The short name of the open region, such as `millrace`.
+func region() -> String:
+	return String(RegionService.current().region_id).trim_prefix("region.")
+
+
 func location(place: String) -> MapLocation:
 	for node: Node in tree.get_nodes_in_group(MapLocation.GROUP):
-		if (node as MapLocation).location_id == StringName("location.millrace." + place):
+		if (node as MapLocation).location_id == StringName("location.%s.%s" % [region(), place]):
 			return node as MapLocation
 	return null
 
@@ -150,7 +163,7 @@ func here_now() -> Vector2:
 func describe(point: Vector2) -> String:
 	for node: Node in tree.get_nodes_in_group(MapLocation.GROUP):
 		var map: MapLocation = node as MapLocation
-		if map.location_id != GROUND and map.bounds().has_point(point):
+		if map.location_id != "location.%s.ground" % region() and map.bounds().has_point(point):
 			return "%s %s" % [map.location_id.get_slice(".", 2), map.world_to_cell(point)]
 	return "street %s" % RegionPlay.current(tree).plan.world_to_cell(point)
 
@@ -192,9 +205,10 @@ func _way_left(from: Vector2, to: Vector2) -> float:
 
 func way(from: Vector2, to: Vector2) -> Array[Vector2i]:
 	var plan: RegionPlan = RegionPlay.current(tree).plan
-	if _grid == null:
-		_grid = _make_grid(RegionPlay.current(tree).fill)
-	return _grid.get_id_path(_open_cell(plan.world_to_cell(from)), plan.world_to_cell(to), true)
+	if _streets == null or _streets.region != RegionService.current().region_id:
+		_streets = PlaythroughStreets.new(tree)
+		deaths.shun(_streets)
+	return _streets.way(plan.world_to_cell(from), plan.world_to_cell(to))
 
 
 ## Whether the way gets there without a key or a lockpick.
@@ -204,45 +218,6 @@ func can_reach(point: Vector2) -> bool:
 		return false
 	var plan: RegionPlan = RegionPlay.current(tree).plan
 	return Vector2(cells[-1]).distance_to(Vector2(plan.world_to_cell(point))) <= 1.5
-
-
-## Prefers open streets to walking through houses, where doors and sleepers wait.
-func _make_grid(fill: RegionFill) -> AStarGrid2D:
-	var grid: AStarGrid2D = AStarGrid2D.new()
-	grid.region = Rect2i(Vector2i.ZERO, fill.size)
-	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	grid.update()
-	for y: int in fill.size.y:
-		for x: int in fill.size.x:
-			var cell: Vector2i = Vector2i(x, y)
-			if not fill.is_walkable(cell):
-				grid.set_point_solid(cell)
-			elif fill.cell_kind(cell) == RegionFill.Cell.PLACE_OPEN:
-				grid.set_point_weight_scale(cell, 1.5)
-	for node: Node in tree.get_nodes_in_group(MapLocation.GROUP):
-		for marker: MapMarker in (node as MapLocation).markers(&"door"):
-			if marker.level != Layers.Level.STREET:
-				continue
-			var cell: Vector2i = fill.plan.world_to_cell(marker.global_position())
-			if not grid.is_in_boundsv(cell):
-				continue
-			if marker.text("lock") != "":
-				grid.set_point_solid(cell)
-			else:
-				grid.set_point_weight_scale(cell, 12.0)
-	return grid
-
-
-## The player may stand on the edge of a cell that counts as shut.
-func _open_cell(cell: Vector2i) -> Vector2i:
-	if not _grid.is_point_solid(cell):
-		return cell
-	for ring: int in range(1, 4):
-		for y: int in range(-ring, ring + 1):
-			for x: int in range(-ring, ring + 1):
-				if not _grid.is_point_solid(cell + Vector2i(x, y)):
-					return cell + Vector2i(x, y)
-	return cell
 
 
 # --- Staying alive
@@ -387,11 +362,11 @@ func hold_best_weapon() -> void:
 	for grid: ItemGrid in [inventory().hotbar, inventory().backpack]:
 		for index: int in grid.size():
 			var weapon: WeaponStack = WeaponStack.of(grid.at(index))
-			if weapon == null or not weapon.stack.item_id in WEAPONS:
+			if weapon == null or not weapon.stack.item_id in weapons:
 				continue
-			if weapon.condition() < 0.5:
+			if weapon.condition() < 0.5 and may_repair(weapon):
 				weapon.repair(inventory())
-			var score: float = weapon.power() * 10.0 - WEAPONS.find(weapon.stack.item_id)
+			var score: float = worth_of(weapon)
 			if score > best_score:
 				best_grid = grid
 				best_index = index
@@ -424,7 +399,8 @@ func _press_button(action: StringName) -> void:
 
 func _wake_up() -> void:
 	has_died = true
-	lost_at = here_now() if LevelBody.level_of(player()) == Layers.Level.STREET else Vector2.INF
+	deaths.note(here_now(), LevelBody.level_of(player()), tree)
+	_streets = null
 	var held: ItemStack = inventory().held()
 	var weapon: String = "bare hands"
 	if held != null and WeaponStack.of(held) != null:
@@ -437,10 +413,13 @@ func _wake_up() -> void:
 	await bot.seconds(0.3)
 	await _press_button(&"ui_accept")
 	var is_back: Callable = func() -> bool:
-		return not tree.paused and not HealthComponent.of(player()).is_dead()
-	if not await bot.wait_until(is_back, 10.0):
+		var health: HealthComponent = HealthComponent.of(player()) if player() != null else null
+		return not tree.paused and health != null and not health.is_dead()
+	if not await bot.wait_until(is_back, 30.0):
 		log_book.fail("the player did not wake up again", player())
 	await bot.seconds(2.0)
+	if RegionService.current().region_id != deaths.region and woke_elsewhere.is_valid():
+		await woke_elsewhere.call()
 
 
 # --- Searching
@@ -448,10 +427,13 @@ func _wake_up() -> void:
 
 ## Goes back for what a death left behind.
 func fetch_backpack() -> void:
-	var at: Vector2 = lost_at
+	if deaths.region != RegionService.current().region_id:
+		# A day's walk back is not worth it, for nothing the story needs is ever lost.
+		deaths.lost_at = Vector2.INF
+	var at: Vector2 = deaths.lost_at
 	if at == Vector2.INF or not await go(at, 2.0):
 		return
-	lost_at = Vector2.INF
+	deaths.lost_at = Vector2.INF
 	var pack: Node2D = nearest("LostBackpack", 6.0)
 	if pack != null and await use(pack, 8.0, 3):
 		log_book.say("fetched the backpack", player())
@@ -521,8 +503,21 @@ func _search(box: LootContainer) -> bool:
 func _make_room() -> void:
 	var backpack: ItemGrid = inventory().backpack
 	for index: int in backpack.size():
-		if backpack.at(index) != null and backpack.at(index).item_id in JUNK:
+		if backpack.at(index) != null and backpack.at(index).item_id in junk:
 			inventory().drop(backpack, index)
+
+
+func worth_of(weapon: WeaponStack) -> float:
+	return weapon.power() * 10.0 - weapons.find(weapon.stack.item_id)
+
+
+func may_repair(_weapon: WeaponStack) -> bool:
+	return true
+
+
+## Wood that may go into boards.
+func spare_wood() -> int:
+	return inventory().count_of(&"item.wood")
 
 
 func _wear_gear() -> void:
@@ -555,6 +550,9 @@ func say(answers: Array[String], goodbyes: Array[String]) -> bool:
 			screen.proceed()
 		await bot.frames(2)
 	if not left.is_empty():
+		if is_talkative:
+			log_book.say("never offered: %s" % [left], player())
+			return true
 		log_book.fail("never offered: %s" % [left], player())
 		return false
 	await bot.seconds(0.6)
@@ -585,7 +583,7 @@ func _pick(choices: Array, left: Array[String], goodbyes: Array[String]) -> int:
 	for index: int in choices.size():
 		if (choices[index] as Dictionary)["text_key"] as String in goodbyes:
 			return index
-	return -1
+	return choices.size() - 1 if is_talkative else -1
 
 
 # --- Helpers

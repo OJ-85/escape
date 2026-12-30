@@ -93,7 +93,7 @@ func _take_torch() -> bool:
 
 
 func _claim_home() -> bool:
-	return await _claim(HOME)
+	return await _claim(base)
 
 
 ## A day to search the houses near home, and then the night.
@@ -264,6 +264,10 @@ func _open_bridge() -> bool:
 		var is_open: Callable = func() -> bool: return _is_done("bridge")
 		if not await _me.bot.wait_until(is_open, 150.0):
 			return false
+	# A death at the bridge ends the wait elsewhere, and it is open by the next morning.
+	var bridge: MapMarker = _me.location("river_bridge").markers(&"crossing")[0]
+	if not await _me.go(bridge.global_position(), 3.0):
+		return false
 	var way_out: Node2D = _me.nearest("RegionCrossing")
 	if way_out == null or not await _me.use(way_out):
 		return false
