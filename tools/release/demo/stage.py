@@ -76,9 +76,10 @@ def main() -> None:
     definitions = cut.Definitions(copy / "content")
     kept, pulled = definitions.choose()
     definitions.write(kept)
-    for region in (copy / "content/locations").iterdir():
-        if region.name in cut.LATER:
-            shutil.rmtree(region)
+    for folder in ("content/locations", "content/regions/_plans"):
+        for region in (copy / folder).iterdir():
+            if region.name in cut.LATER:
+                shutil.rmtree(region)
     for file in (copy / "content/extensions").rglob("*.json"):
         if cut.is_later(file.relative_to(copy / "content/extensions")):
             file.unlink()

@@ -4,7 +4,7 @@
     tools/release/demo/store_art.py make <key_wide.png> <key_tall.png> <fonts> <out>
     tools/release/demo/store_art.py check <out>
 
-To use commissioned art, pass other pictures of 3840 by 2160, or put finished files into <out>
+To use other art, pass other pictures of 3840 by 2160, or put finished files into <out>
 and only run `check`. Sizes: https://partner.steamgames.com/doc/store/assets, read 2026-12-29.
 """
 
@@ -16,6 +16,7 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 BONE = (232, 226, 210)
 OCHRE = (201, 160, 84)
 NAME = "ESCAPE"
+ROOT = Path(__file__).resolve().parents[3]
 
 # name: size, which picture, its part as centre x, centre y and width in shares, logo as
 # centre x, centre y and width in shares, and how dark the ground behind the logo gets.
@@ -96,12 +97,9 @@ def compose(name: str, sources: dict, fonts: Path, demo: bool) -> Image.Image:
     return picture
 
 
-def icon(source: Image.Image, size: int) -> Image.Image:
-    """The player from above, in their own light."""
-    side = source.height * 0.23
-    x, y = source.width * 0.232, source.height * 0.5
-    box = tuple(round(value) for value in (x - side / 2, y - side / 2, x + side / 2, y + side / 2))
-    return ImageEnhance.Brightness(source.crop(box).resize((size, size), Image.LANCZOS)).enhance(1.25)
+def icon(size: int) -> Image.Image:
+    """The icon of the game itself, so that the desktop and the library show the same."""
+    return Image.open(ROOT / "assets/generated/app/icon.png").convert("RGBA").resize((size, size), Image.LANCZOS)
 
 
 def make(wide: Path, tall: Path, fonts: Path, out: Path) -> None:
@@ -122,8 +120,11 @@ def make(wide: Path, tall: Path, fonts: Path, out: Path) -> None:
         mark = logo(1280, fonts, demo)
         canvas.paste(mark, (0, (720 - mark.height) // 2), mark)
         canvas.save(folder / "library_logo.png", optimize=True)
-    icon(sources["wide"], 184).save(out / "app_icon.jpg", quality=95)
-    icon(sources["wide"], 256).save(out / "shortcut_icon.png", optimize=True)
+    # A JPEG has no transparent corners.
+    flat = Image.new("RGBA", (184, 184), (4, 4, 6, 255))
+    flat.alpha_composite(icon(184))
+    flat.convert("RGB").save(out / "app_icon.jpg", quality=95)
+    icon(256).save(out / "shortcut_icon.png", optimize=True)
 
 
 def check(out: Path) -> int:

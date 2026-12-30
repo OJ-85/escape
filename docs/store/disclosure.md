@@ -8,11 +8,11 @@ Steam asks about generated content that ships with the game or its marketing and
 
 **Made during development: yes.** Draft for the public text on the page:
 
-> The pictures, sounds, music and texts of this game were created with the help of generative AI. An AI model (Claude, by Anthropic) wrote the story, the dialogue and the store texts, and wrote the programs that draw the art and synthesise the sounds and music. The trailer and store pictures are recordings of the game. [Name] directed the work and decided what is in the game.
+> The pictures, sounds, music and texts of this game were created with the help of generative AI. An AI model (Claude, by Anthropic) wrote the story, the dialogue and the store texts, and wrote the programs that draw the art and synthesize the sounds and music. No artwork, music or sound was made by a human artist. The trailer and store pictures are recordings of the game. [Name] directed the work and decided what is in the game.
 
 **Made while the game runs: no.** The game contains no AI model and does not connect to one. Towns, loot and nights are dealt by ordinary rules and a random seed.
 
-What the statement rests on, as of 2026-12-29:
+Olli decided on 2026-12-30 that all art and sound stays generated. What the statement rests on, as of that day:
 
 | Part | How it was made | Where |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ What the statement rests on, as of 2026-12-29:
 | Store texts, trailer, capsules | written by an AI model; pictures from the game | `docs/store/`, `tools/release/demo/` |
 | Fonts | made by people, open licence | `assets/licensed/`, `assets/ledger/` |
 
-Change the text when commissioned art or music replaces something. A part that people made anew no longer needs to be named.
+The fonts are the only part made by people. Change the text if that ever changes.
 
 ## Mature content
 
