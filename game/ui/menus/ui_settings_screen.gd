@@ -81,8 +81,11 @@ func _about_line(defs: Array[SettingDef], rows: VBoxContainer) -> Label:
 	var about: Label = UiKit.plain_label("")
 	for index: int in defs.size():
 		var def: UiSettingDef = defs[index] as UiSettingDef
-		var text: String = Localization.text(def.about_key()) if def.has_about() else ""
-		(rows.get_child(index) as UiRow).focused.connect(func() -> void: about.text = text)
+		# Asked each time, because the language may have changed.
+		(rows.get_child(index) as UiRow).focused.connect(
+			func() -> void:
+				about.text = Localization.text(def.about_key()) if def.has_about() else ""
+		)
 	return about
 
 

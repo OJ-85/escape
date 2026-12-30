@@ -122,8 +122,9 @@ def words_in(folders: list[Path]) -> set[str]:
 def cut_texts(text: Path, used: set[str]) -> int:
     """Takes unused lines out of the text files of later acts, so that nobody reads them early."""
     removed = 0
-    for path in sorted(text.glob("*.csv")):
-        if not is_later(path.relative_to(text)):
+    # Translations lie in folders of their own, with the same file names.
+    for path in sorted(text.rglob("*.csv")):
+        if not is_later(Path(path.name)):
             continue
         with path.open(newline="", encoding="utf-8") as file:
             header, *rows = csv.reader(file)
@@ -132,7 +133,7 @@ def cut_texts(text: Path, used: set[str]) -> int:
         if left:
             write_csv(path, [header, *left])
         else:
-            for file in text.glob(path.stem + ".*"):
+            for file in path.parent.glob(path.stem + ".*"):
                 file.unlink()
     return removed
 

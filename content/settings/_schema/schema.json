@@ -50,6 +50,10 @@
       "type": "boolean",
       "description": "The options after the first are monitors. Only those plugged in are offered."
     },
+    "per_language": {
+      "type": "boolean",
+      "description": "The options after the first are the languages that the game is translated into."
+    },
     "minimum": {
       "type": "number"
     },

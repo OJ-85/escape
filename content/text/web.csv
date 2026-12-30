@@ -1,0 +1,35 @@
+keys,en
+web.turn,Turn the phone sideways to play.
+web.refused,This browser does not keep your saves. Download the newest one before you close the page.
+web.download,Download save
+web.hide,Hide
+web.play,Play
+web.load,Load a save file
+web.copied,"This page may not save files, so your save was copied. Paste it into an empty text file and keep that. ""Load a save file"" on the start page opens it."
+web.not_copied,This page may neither save nor copy your save. Open the game in another browser to keep your progress.
+web.nothing,There is nothing to save yet.
+web.moment,One moment.
+web.saved,"Your save is a file now. ""Load a save file"" on the start page opens it."
+web.declined,The save was not downloaded. Download it before you close the page.
+web.wait,"Wait a moment, then press the button again."
+web.picture,Hold or right-click the picture to save it.
+web.close,Close
+web.chosen,{file} is loaded when you press Play
+web.hint_touch,"Left thumb moves, right thumb aims, and a tap strikes there. Best with sound. About {size} MB to load."
+web.hint,"WASD and mouse, or a gamepad. Best with sound. Your progress is kept in this browser."
+web.failed,The game could not start: {reason}
+web.touch.climb,Climb
+web.touch.dodge,Dodge
+web.touch.block,Block
+web.touch.tool,Tool
+web.touch.crouch,Crouch
+web.touch.bag,Bag
+web.touch.pause,Pause
+web.touch.hit,Hit
+web.touch.heavy,heavy
+web.touch.shove,shove
+web.touch.light,Light
+web.touch.heal,Heal
+web.touch.item,item
+web.touch.use,Use
+web.touch.back,Back

@@ -29,7 +29,7 @@ static func create(def: SettingDef) -> UiRow:
 static func option_keys(def: SettingDef, options: Array[StringName]) -> Array[StringName]:
 	var keys: Array[StringName] = []
 	for option: StringName in options:
-		keys.append(StringName("%s.%s" % [def.name_key, option]))
+		keys.append((def as UiSettingDef).option_key(option))
 	return keys
 
 

@@ -47,8 +47,8 @@ func _process(_delta: float) -> void:
 	_charges.text = str(system.charges_left())
 	if is_running and system.player_body() != null:
 		var lead: float = maxf(system.collapse.lead_m(system.player_body().global_position), 0.0)
-		_roof.text = Localization.text(&"under.panel.metres").format(
-			{"metres": roundi(lead * FEET_IN_A_METRE)}
+		_roof.text = Localization.text(
+			&"under.panel.metres", {"feet": roundi(lead * FEET_IN_A_METRE), "metres": roundi(lead)}
 		)
 		var colour: StringName = &"danger" if lead < NEAR_M else &"accent"
 		_roof.add_theme_color_override(&"font_color", get_theme_color(colour, &"Palette"))

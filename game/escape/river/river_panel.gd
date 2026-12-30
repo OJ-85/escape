@@ -79,9 +79,13 @@ func _way_left(run: RiverRun) -> String:
 	var last: MapMarker = run.course.gates.back()
 	if last.props.has("radius_m"):
 		return Localization.text(&"river.panel.buoys", {"count": run.course.gates_left()})
-	var left: float = last.global_position().x - run.boat.global_position.x
-	var yards: int = maxi(roundi(Units.to_metres(left) * YARDS_IN_A_METRE / 10.0) * 10, 0)
-	return Localization.text(&"river.panel.metres", {"count": yards})
+	var left: float = Units.to_metres(last.global_position().x - run.boat.global_position.x)
+	var way: Dictionary = {"yards": _tens(left * YARDS_IN_A_METRE), "metres": _tens(left)}
+	return Localization.text(&"river.panel.metres", way)
+
+
+func _tens(length: float) -> int:
+	return maxi(roundi(length / 10.0) * 10, 0)
 
 
 func _word(row: HBoxContainer, width: float) -> Label:

@@ -1,0 +1,3 @@
+[
+  {"id": "setting.interface.language", "order": 5, "name_key": "loc.language", "category": "interface", "type": "choice", "default": "auto", "options": ["auto", "en"], "per_language": true}
+]

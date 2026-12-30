@@ -2,6 +2,7 @@ extends ScenarioTest
 ## Every screen has room for longer texts. Opens the scenes of all golden pictures in a made-up
 ## language with longer words, where each text is also the longest of its kind, and looks for
 ## texts that are cut off or in the way. A new screen only needs its golden picture.
+## With LOC_LANGUAGE=ru in the environment it looks at that translation instead.
 
 const ROOT: String = "res://tests/golden"
 ## The screen of a Steam Deck, the narrowest shape that the game supports.
@@ -17,7 +18,9 @@ var _host: SubViewport = null
 func after_each() -> void:
 	if is_instance_valid(_host):
 		_host.free()
-	LocPseudo.stop()
+	if TranslationServer.get_locale() == LocPseudo.LOCALE:
+		LocPseudo.stop()
+	Localization.use(Localization.SOURCE_LOCALE)
 	Settings.reset_to_default(&"setting.interface.scale")
 	Settings.reset_to_default(&"setting.interface.clock")
 	GameFlow.force(GameFlow.State.PLAYING)
@@ -26,7 +29,12 @@ func after_each() -> void:
 
 
 func test_longer_texts_fit(feature: String = use_parameters(_features())) -> void:
-	LocPseudo.start(true)
+	var language: String = OS.get_environment("LOC_LANGUAGE")
+	if language == "":
+		LocPseudo.start(true)
+	else:
+		assert_has(Localization.languages(), language)
+		Localization.use(language)
 	for file: String in DirAccess.get_files_at(ROOT.path_join(feature)):
 		var case: String = "%s/%s" % [feature, file.get_basename()]
 		if file.get_extension() == "json" and case not in MOVES_OUT:

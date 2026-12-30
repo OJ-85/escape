@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cxnpqfk54rd2c"
+
+[deps]
+
+files=["res://tools/loc/glossary.keep.translation", "res://tools/loc/glossary.note.translation"]
+
+source_file="res://tools/loc/glossary.csv"
+dest_files=["res://tools/loc/glossary.keep.translation", "res://tools/loc/glossary.note.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
