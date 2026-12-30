@@ -273,7 +273,12 @@
           "maximum": 1,
           "description": "Share that are a catwalk with a piece missing"
         },
-        "broken_cells": {"type": "integer", "minimum": 1, "maximum": 4, "description": "How far to jump there"}
+        "broken_cells": {"type": "integer", "minimum": 1, "maximum": 4, "description": "How far to jump there"},
+        "reach_m": {
+          "type": "number",
+          "description": "The longest catwalk on a drawn ground plan. 48 when left out.",
+          "minimum": 4
+        }
       }
     },
     "population": {
