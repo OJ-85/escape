@@ -116,9 +116,12 @@ func _count(event: StringName, what: StringName, again: bool) -> void:
 
 
 ## Quests that the journal does not show are only the works behind the story.
+## An older save may name one that is gone.
 func _count_quest(id: StringName, again: bool) -> void:
+	if not Content.quests.has(id):
+		return
 	var def: QuestDef = Content.quests.get_def(id) as QuestDef
-	if def != null and not def.hidden:
+	if not def.hidden:
 		_count(&"quest", id, again)
 
 
