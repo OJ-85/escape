@@ -7,9 +7,9 @@ const PILOT: StringName = &"npc.air.pilot"
 const MOST_FLIGHTS: int = 8
 const DOSES: Dictionary[StringName, int] = {&"item.suppressant": 2}
 const CLOTH: Dictionary[StringName, int] = {&"item.cloth": 4, &"item.electronics": 2}
-## The night at the field is made for somebody with a gun, so the bot looks for one for a few days.
+## The night at the field is made for somebody with a gun, so the bot looks for shells for two days.
 const DEFENCE: Dictionary[StringName, int] = {&"item.shotgun": 1, &"item.shells": 24}
-const DAYS_TO_PREPARE: int = 6
+const DAYS_TO_PREPARE: int = 2
 
 
 func _init(run: FullRunMain, bot: FullRunBot) -> void:
@@ -118,11 +118,20 @@ func _prepare() -> bool:
 	return await _set_out()
 
 
+## It always holds a dozen shells, for exactly this night. Fetched last, because the bot would
+## spend them on whoever it meets before.
+func _empty_hangar_shelf() -> void:
+	var shelf: MapMarker = _run._marker(&"container", "loot", &"loot.coldwater.hangar")
+	if shelf != null and await _run._reach(shelf, 2.0):
+		await _me.loot(4, 8.0)
+
+
 func _night() -> bool:
 	if not await _set_out():
 		return false
+	var plane: MapMarker = _run._marker(&"marker", "id", &"coldwater.tanner.plane")
 	if _finale_stage() == &"arrive":
-		var plane: MapMarker = _run._marker(&"marker", "id", &"coldwater.tanner.plane")
+		await _empty_hangar_shelf()
 		if not await _run._reach(plane, 5.0):
 			return false
 		await _run._until_stage("air.finale", "fit")
@@ -132,7 +141,7 @@ func _night() -> bool:
 		return false
 	await _run._until_stage("air.finale", "hold")
 	_run._checkpoint("night_at_the_field")
-	var guard: FullRunAirGuard = FullRunAirGuard.new(_me)
+	var guard: FullRunAirGuard = FullRunAirGuard.new(_me, plane.global_position())
 	await guard.run()
 	_run._log.say("  the night ended at %s, %s" % [_finale_stage(), guard.report()])
 	if _finale_stage() == &"board":
