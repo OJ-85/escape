@@ -1,0 +1,43 @@
+# Installing a painting
+
+Keep the original and the input recipe outside Git. Start with the [reference book](../art/reference/README.md) and an accepted neighbour. Remove only the old decorator for the replacement ID and run `make art`. An ID still in another manifest is rejected. For example, save this as `/tmp/mailbox.json`, with the actual prompt and date of your painting.
+
+```json
+{
+  "id": "sprite.world.mailbox",
+  "kind": "prop",
+  "tool": "Codex image generation",
+  "date": "2026-12-31",
+  "references": ["docs/art/reference/street.jpg", "docs/style/sheets/props_street.png"],
+  "prompt": "One weathered steel mailbox directly overhead, on transparency, no lettering.",
+  "allow": [],
+  "margin": 6,
+  "lift": 12,
+  "grain": 8,
+  "shine": 0.65
+}
+```
+
+```sh
+tools/artpaint/run.sh put art_33 /tmp/mailbox.png /tmp/mailbox.json
+```
+
+This fits the painting to the size and pivot in [assets.csv](../art/assets.csv), writes the manifest, images, import settings and recipe with output hashes, and runs `make import validate`. Use `--defer` for all but the last command in a batch. Commit the generated files, including Godot's updated import sidecars. Keep the recipe under `tools/artpaint/recipes/`. To redo one, pass its object from the recipe array with the source painting. A new generation can vary even with the same prompt.
+
+## Recipe choices
+
+- All kinds require at least twice the destination resolution at the fitted scale. Optional `crop` is [left, top, right, bottom] in source pixels with exclusive right and bottom edges.
+- A `prop` uses real alpha or a flat RGB `key` such as [0,255,0]. A median filter cleans specks and `cutoff` rejects faint coverage below 12 by default. The fit keeps aspect ratio. Set `margin` in output pixels and optionally `offset` to the top left of the fitted subject, for example to align a post with its off-centre pivot.
+- For `ground`, the centre crop fills the tile. A broad blur removes lighting gradients. The outer fifth blends into a half-tile offset on each axis. The slopes also wrap.
+- Both lit kinds get a CanvasTexture with half-resolution normal and shine maps. `lift` sets the bevel height, `grain` the local relief, `shine` the strength from 0 to 1. Props receive the same rim and contact shadow as the old sprites.
+- An `icon` fits inside transparent margins. A `portrait` or `picture` fills its rectangle. All three keep the painted lighting and colours. The cutout check applies to props and icons. A full bleed picture may cover every pixel.
+- Lit RGB values end within 44 units of the nearest allowed palette entry in 8-bit Euclidean distance. For all kinds, reserve bone (within 4 of #d6cfba), saturated damage reds and UV violet. List only the meanings present in `allow` using `bone`, `damage` and `uv`. Check isolated highlights before deciding that a reserved colour is intentional.
+- Import with mipmaps. Colour and normal PNGs over 100,000 bytes request lossy storage at 0.86 and 0.96 respectively. Shine and icons stay lossless. Verify imported size when reviewing a batch.
+
+## Review
+
+`tools/artpaint/run.sh test` exercises temporary fixtures. `python3 tools/validate/check_art_paint.py` checks the committed files without the source paintings. Both run in `make validate`. Also inspect a repeating surface and move a light around a replacement in Godot.
+
+![Original and painted props under four lamp positions](../../tools/artpaint/lamp.jpg)
+
+For ART-03 the same Godot scene ran in two checkouts. The upper row shows the old assets and the lower row shows trial replacements under the same five IDs. The lamp moves from right to bottom to left to top. Compare the bright edge of the dumpster and the highlight over the joint between two asphalt tiles. The icon in the foreground stays unlit. These test replacements stay outside the playable game pending the proof.

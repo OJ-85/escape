@@ -1,0 +1,110 @@
+"""Small production-format fixtures. Never write into the game's manifest."""
+
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+from paint import FOLDER, MANIFEST, RECIPES, ROOT, check, inspect_image, install, settings
+from surface import crop, repeat
+
+
+class PaintTest(unittest.TestCase):
+    def setUp(self) -> None:
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        (self.root / "docs/art").mkdir(parents=True)
+        inventory = "docs/art/assets.csv"
+        (self.root / inventory).write_bytes((ROOT / inventory).read_bytes())
+        self.base = self.root / FOLDER / "sprite/world/mailbox"
+        self.book = self.root / RECIPES / "art_33.json"
+        self.manifest = self.root / MANIFEST / "painted_art_33.json"
+        self.recipe = dict(id="sprite.world.mailbox", kind="prop", tool="fixture", allow=[],
+                           date="2026-12-31", prompt="box", references=["test"])
+        self.source = self.root / "source.png"
+        im = Image.new("RGBA", (256, 320))
+        ImageDraw.Draw(im).rounded_rectangle((20, 20, 235, 299), 28, (88, 85, 79, 255))
+        im.save(self.source)
+        install(self.root, "art_33", self.source, self.recipe)
+
+    def test_roundtrip_and_slopes(self) -> None:
+        check(self.root)
+        with Image.open(str(self.base) + "_n.png") as im:
+            self.assertEqual(im.size, (32, 40))
+            n = np.asarray(im)
+        self.assertLess(n[20, :10, 0].min(), 100)
+        self.assertGreater(n[20, -10:, 0].max(), 155)
+        self.assertGreater(n[:10, 16, 1].max(), 155)
+        self.assertLess(n[-10:, 16, 1].min(), 100)
+        with Image.open(self.base.with_suffix(".png")) as im:
+            self.assertEqual(im.size, (64, 80))
+            self.assertEqual(im.getchannel("A").getextrema(), (0, 255))
+
+    def test_missing_book_and_orphan(self) -> None:
+        self.book.unlink()
+        with self.assertRaisesRegex(ValueError, "missing recipe"):
+            check(self.root)
+        self.manifest.unlink()
+        with self.assertRaisesRegex(ValueError, "missing recipe"):
+            check(self.root)
+
+    def test_changed_map(self) -> None:
+        Path(str(self.base) + "_s.png").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "SHA-256"):
+            check(self.root)
+
+    def test_opaque_even_with_new_hash(self) -> None:
+        path = self.base.with_suffix(".png")
+        Image.new("RGBA", (64, 80), (82, 82, 82, 255)).save(path)
+        key = str(path.relative_to(self.root))
+        self.recipe["sha256"][key] = hashlib.sha256(path.read_bytes()).hexdigest()
+        self.book.write_text(json.dumps([self.recipe]))
+        with self.assertRaisesRegex(ValueError, "true transparency"):
+            check(self.root)
+
+    def test_pivot_and_size(self) -> None:
+        for key in ("pivot", "size"):
+            entries = json.loads(self.manifest.read_text())
+            entries[0][key][0] += 1
+            self.manifest.write_text(json.dumps(entries))
+            with self.assertRaisesRegex(ValueError, "inventory"):
+                check(self.root)
+
+    def test_rejects_small_inputs_and_cleans_key(self) -> None:
+        with self.assertRaisesRegex(ValueError, "double"):
+            crop(Image.new("RGB", (128, 128)), {"kind": "ground"}, (128, 128))
+        im = Image.new("RGB", (256, 320), "#00ff00")
+        ImageDraw.Draw(im).rectangle((20, 20, 235, 299), fill="#555555")
+        out = crop(im, dict(self.recipe, key=[0, 255, 0]), (64, 80))
+        self.assertEqual(out.getpixel((0, 0))[3], 0)
+        self.assertEqual(out.getpixel((32, 40)), (85, 85, 85, 255))
+
+    def test_reserved_colours(self) -> None:
+        for tag, colour in [("uv", "#8d6bff"), ("damage", "#6e1512"), ("bone", "#d6cfba")]:
+            Image.new("RGB", (8, 8), colour).save(self.source)
+            data = self.source.read_bytes()
+            with self.assertRaisesRegex(ValueError, tag):
+                inspect_image(dict(self.recipe, kind="picture"), data, [8, 8])
+            inspect_image(dict(self.recipe, kind="picture", allow=[tag]), data, [8, 8])
+
+    def test_even_periodic_ground(self) -> None:
+        values = np.indices((128, 128)).sum(axis=0).astype(float)
+        tile = repeat(np.repeat(values[..., None], 3, axis=2))
+        self.assertLess(tile.std(), values.std() / 4)
+        for axis in (0, 1):
+            self.assertLess(np.abs(tile.take(0, axis) - tile.take(-1, axis)).max(), 2)
+
+    def test_import_budget(self) -> None:
+        self.assertIn("quality=0.96", settings("car_n.png", 110000))
+        self.assertIn("quality=0.86", settings("car.png", 110000))
+        self.assertNotIn("mode=1", settings("car_s.png", 110000))
+        self.assertNotIn("mode=1", settings("painted/icon/car.png", 110000))
+
+    def test_refuses_an_existing_owner(self) -> None:
+        with self.assertRaisesRegex(ValueError, "still belongs"):
+            install(self.root, "art_07", self.source, self.recipe)
