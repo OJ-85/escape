@@ -20,6 +20,7 @@ var preview: WeaponFlight = null
 var is_aiming: bool = false
 var is_jammed: bool = false
 
+var _motion: WeaponMotion
 var _cooldown: float = 0.0
 var _trigger_buffer: float = 0.0
 var _reload_left: float = 0.0
@@ -54,6 +55,8 @@ func _exit_tree() -> void:
 
 
 func _ready() -> void:
+	_motion = WeaponMotion.new(self, _player)
+	add_child(_motion)
 	add_child(WeaponAimView.new(self))
 	CombatBody.add_speed_modifier(_player, speed_multiplier)
 	_melee.move_started.connect(_on_move_started)
@@ -118,7 +121,10 @@ func throw() -> void:
 	var target: Vector2 = aim_point()
 	_cooldown = _number("throw.seconds")
 	Services.audio.play_at(&"sfx.weapon.throw", global_position, LevelBody.level_of(self))
-	WeaponThrown.launch(what, _player, target, _shooter.team, _number("throw.reach"))
+	var launched := WeaponThrown.launch(
+		what, _player, target, _shooter.team, _number("throw.reach")
+	)
+	_motion.release_item(launched)
 	_inventory.hotbar.take(_inventory.selected, 1)
 
 
@@ -245,13 +251,14 @@ func _start_reload(for_seconds: float) -> void:
 	_reload_left = for_seconds
 	var own: String = "sfx.weapon.reload_%s" % String(weapon.def.id).get_slice(".", 1)
 	var sound: StringName = StringName(own) if Assets.has(StringName(own)) else &"sfx.weapon.reload"
-	Services.audio.play_at(sound, global_position, LevelBody.level_of(self))
+	_motion.load_round(for_seconds, sound)
 	changed.emit()
 
 
 func _cancel_reload() -> void:
 	if is_reloading():
 		_reload_left = 0.0
+		_motion.finish_loading()
 		changed.emit()
 
 
@@ -259,9 +266,11 @@ func _advance_reload(delta: float) -> void:
 	if not is_reloading():
 		return
 	_reload_left -= delta
+	_motion.sync_sound(_reload_left)
 	if _reload_left > 0.0:
 		return
 	_reload_left = 0.0
+	_motion.finish_loading()
 	if is_jammed:
 		is_jammed = false
 		changed.emit()
@@ -293,6 +302,7 @@ func _take(stack: ItemStack) -> void:
 	preview = null
 	if _has_gun() and weapon.def.launches != &"":
 		throwable = ThrowableDef.by_id(weapon.def.launches)
+	_motion.equip()
 	refresh()
 
 
