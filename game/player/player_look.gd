@@ -20,6 +20,14 @@ var _rig: ArtRig = null
 var _melee: MeleeAttacker = null
 var _torch: TorchLight = null
 var _armed: bool = false
+var _close_weapon: bool = false
+var _swing: StringName = &""
+var _landed: bool = false
+var _trail: Line2D
+var _tip: float = 0.0
+var _age: float = 0.0
+var _samples: Array[Vector2] = []
+var _times: Array[float] = []
 var _was_charging: bool = false
 var _controller: PlayerController
 var _health: HealthComponent
@@ -39,6 +47,10 @@ func _ready() -> void:
 	_melee = MeleeAttacker.of(_player)
 	_melee.move_started.connect(_on_move_started)
 	_melee.state_changed.connect(_on_state_changed)
+	_melee.move_landed.connect(func(_target: Node, _info: DamageInfo) -> void: _landed = true)
+	_melee.blocked.connect(_on_blocked)
+	_melee.parried.connect(func(_attacker: Node) -> void: _rig.play(&"parry"))
+	_make_trail()
 	_melee.interrupted.connect(func() -> void: _rig.play(&"stagger", INTERRUPTED_SECONDS))
 	_controller = _player as PlayerController
 	if _controller != null:
@@ -97,6 +109,8 @@ func _posture(delta: float, stance: StringName) -> StringName:
 					target = .18 if hurt else .085 * sin(TAU * _breath)
 		else:
 			_travel = Vector2.ZERO
+	if _melee.charge_share() >= 1.0:
+		target += .022 * sin(TAU * 7.5 * _age)
 	# Keep the motor's aim and collision transform independent of a backward roll.
 	_rig.rotation = rotate_toward(_rig.rotation, target, delta * TAU * 4.0)
 	return stance
@@ -108,9 +122,71 @@ func _process(delta: float) -> void:
 		stance = &"block"
 	elif Input.is_action_pressed(&"crouch"):
 		stance = &"crouch"
+	elif _close_weapon:
+		stance = &"guard"
 	elif _armed or _torch != null and _torch.enabled:
 		stance = &"aim"
 	_rig.set_stance(_posture(delta, stance) if _controller != null else stance)
+	_trace(delta)
+
+
+func _on_blocked(info: DamageInfo) -> void:
+	if not info.meta.has(CombatDamage.META_PARRIED):
+		_rig.play(&"block_hit")
+
+
+func _make_trail() -> void:
+	_trail = Line2D.new()
+	_trail.name = "SwingTrail"
+	_trail.width = Units.m(.065)
+	_trail.default_color = Color(.91, .8, .57, .26)
+	_trail.width_curve = Curve.new()
+	_trail.width_curve.add_point(Vector2.ZERO)
+	_trail.width_curve.add_point(Vector2.ONE)
+	_trail.joint_mode = Line2D.LINE_JOINT_ROUND
+	_trail.z_index = 2
+	_rig.add_child(_trail)
+
+
+func _trace(delta: float) -> void:
+	_age += delta
+	if not _close_weapon or _health.is_dead() or _swing == MeleeMoveset.SHOVE:
+		_clear_trail()
+		return
+	var moving := _melee.state in [MeleeAttacker.State.WINDUP, MeleeAttacker.State.ACTIVE]
+	if not moving and _samples.is_empty():
+		return
+	# Age in seconds so the visible arc has the same length at different frame rates.
+	while not _times.is_empty() and _age - _times.front() > .068:
+		_samples.pop_front()
+		_times.pop_front()
+	if moving:
+		var hand := _rig.socket(RIGHT)
+		var point := hand.to_global(Vector2.RIGHT * _tip)
+		if _samples.is_empty() or point.distance_to(_samples.back()) > Units.m(.018):
+			_samples.append(point)
+			_times.append(_age)
+	# A fast backhand can sweep round the whole body in the same interval.
+	var remaining := Units.m(.58) * _rig.global_scale.abs().x
+	for i: int in range(_samples.size() - 2, -1, -1):
+		var length := _samples[i + 1].distance_to(_samples[i])
+		if length > remaining:
+			_samples[i] = _samples[i + 1].move_toward(_samples[i], remaining)
+			_samples = _samples.slice(i)
+			_times = _times.slice(i)
+			break
+		remaining -= length
+	_trail.clear_points()
+	for sample: Vector2 in _samples:
+		_trail.add_point(_trail.to_local(sample))
+
+
+func _clear_trail() -> void:
+	if _samples.is_empty():
+		return
+	_samples.clear()
+	_times.clear()
+	_trail.clear_points()
 
 
 func _on_state_changed(state: MeleeAttacker.State) -> void:
@@ -118,6 +194,16 @@ func _on_state_changed(state: MeleeAttacker.State) -> void:
 		_rig.draw_back(_clip_of(MeleeMoveset.HEAVY), _melee.charge_seconds())
 	elif _was_charging and state != MeleeAttacker.State.WINDUP:
 		_rig.lower_swing()
+	if (
+		state == MeleeAttacker.State.RECOVERY
+		and _swing in MeleeAttacker.HEAVY_MOVES
+		and not _landed
+	):
+		var recovery := _melee.moveset.number(_swing, "recovery_seconds")
+		_rig.play(&"miss_recover", recovery * CombatDamage.tuning().number("melee.miss_recovery"))
+	if state in [MeleeAttacker.State.STAGGER, MeleeAttacker.State.IDLE]:
+		_clear_trail()
+		_swing = &""
 	_was_charging = state == MeleeAttacker.State.CHARGE
 
 
@@ -128,13 +214,28 @@ func _clip_of(move: StringName) -> StringName:
 
 
 func _on_move_started(move: StringName) -> void:
+	_swing = move
+	_landed = false
+	_clear_trail()
 	var moves: MeleeMoveset = _melee.moveset
 	_rig.swing(_clip_of(move), moves.number(move, "windup_seconds"), moves.seconds_after_blow(move))
 
 
 func _on_equipped(entity: Node, slot: StringName, stack: ItemStack) -> void:
 	if entity == _player and slot == InventoryComponent.HAND:
+		var had_weapon := _close_weapon
 		_show_held(stack)
+		if (
+			_controller != null
+			and _controller.has_control()
+			and _controller.motor.gait != PlayerMotor.Gait.DODGE
+			and not _melee.is_busy()
+			and not _health.is_dead()
+		):
+			if _close_weapon and not had_weapon:
+				_rig.play(&"draw")
+			elif had_weapon and not _armed:
+				_rig.play(&"stow")
 
 
 ## Weapons have a picture of their own. Smaller things stay out of sight in the fist.
@@ -143,6 +244,11 @@ func _show_held(stack: ItemStack) -> void:
 	if stack != null:
 		sprite = StringName(String(stack.item_id).replace("item.", "sprite.weapons."))
 	_armed = sprite != &"" and Assets.has(sprite)
+	var weapon := WeaponDef.of(stack)
+	_close_weapon = _armed and weapon != null and weapon.kind == WeaponDef.MELEE
+	_clear_trail()
+	if _close_weapon:
+		_tip = (Assets.texture(sprite).get_width() - Assets.pivot(sprite).x) * Units.ART_SCALE
 	_rig.hold(RIGHT, sprite if _armed else &"")
 
 

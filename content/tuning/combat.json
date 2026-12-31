@@ -109,7 +109,7 @@
     },
     "knife": {
       "type": "slash",
-      "traits": {"bodies": 1, "delay_seconds": 0.08, "bleed_chance": 0.45, "takedown_seconds": 0.6, "swings": {"light": "attack_light", "light_finisher": "stab", "heavy": "lunge"}},
+      "traits": {"bodies": 1, "delay_seconds": 0.08, "bleed_chance": 0.45, "takedown_seconds": 0.6, "swings": {"light": "stab", "light_finisher": "attack_light", "heavy": "lunge"}},
       "light": {"damage": 13.6, "stagger": 12, "knockback_m": 0.12, "reach_m": 1.2, "arc_degrees": 100, "windup_seconds": 0.11, "active_seconds": 0.1, "recovery_seconds": 0.17, "stamina": 6, "lunge_m": 0.2, "hit_stop_seconds": 0.05},
       "light_finisher": {"damage": 13.6, "stagger": 21, "knockback_m": 0.3, "reach_m": 1.2, "arc_degrees": 120, "windup_seconds": 0.14, "active_seconds": 0.1, "recovery_seconds": 0.27, "stamina": 7, "lunge_m": 0.3, "hit_stop_seconds": 0.07},
       "heavy": {"damage": 29, "stagger": 30, "knockback_m": 0.45, "reach_m": 1.28, "arc_degrees": 90, "windup_seconds": 0.26, "active_seconds": 0.12, "recovery_seconds": 0.32, "stamina": 12, "lunge_m": 0.35, "hit_stop_seconds": 0.09},
@@ -118,7 +118,7 @@
     },
     "hammer": {
       "type": "blunt",
-      "traits": {"bodies": 1, "delay_seconds": 0.2, "down": 1.8, "swings": {"light": "attack_light", "light_finisher": "overhead", "heavy": "overhead"}},
+      "traits": {"bodies": 1, "delay_seconds": 0.2, "down": 1.8, "swings": {"light": "overhead", "light_finisher": "backhand", "heavy": "overhead"}},
       "light": {"damage": 18, "stagger": 22, "knockback_m": 0.23, "reach_m": 1.27, "arc_degrees": 100, "windup_seconds": 0.13, "active_seconds": 0.1, "recovery_seconds": 0.2, "stamina": 8, "lunge_m": 0.2, "hit_stop_seconds": 0.05},
       "light_finisher": {"damage": 18, "stagger": 38, "knockback_m": 0.54, "reach_m": 1.27, "arc_degrees": 120, "windup_seconds": 0.16, "active_seconds": 0.1, "recovery_seconds": 0.32, "stamina": 9, "lunge_m": 0.3, "hit_stop_seconds": 0.07},
       "heavy": {"damage": 40, "stagger": 55, "knockback_m": 0.81, "reach_m": 1.36, "arc_degrees": 90, "windup_seconds": 0.32, "active_seconds": 0.12, "recovery_seconds": 0.38, "stamina": 15, "lunge_m": 0.35, "hit_stop_seconds": 0.09},
@@ -127,7 +127,7 @@
     },
     "axe": {
       "type": "slash",
-      "traits": {"bodies": 3, "carry": 0.85, "delay_seconds": 0.12, "swings": {"light": "attack_light", "light_finisher": "backhand", "heavy": "attack_heavy"}},
+      "traits": {"bodies": 3, "carry": 0.85, "delay_seconds": 0.12, "swings": {"light": "backhand", "light_finisher": "attack_light", "heavy": "attack_heavy"}},
       "light": {"damage": 32, "stagger": 26, "knockback_m": 0.3, "reach_m": 1.5, "arc_degrees": 100, "windup_seconds": 0.2, "active_seconds": 0.1, "recovery_seconds": 0.31, "stamina": 14, "lunge_m": 0.2, "hit_stop_seconds": 0.05},
       "light_finisher": {"damage": 32, "stagger": 46, "knockback_m": 0.72, "reach_m": 1.5, "arc_degrees": 120, "windup_seconds": 0.25, "active_seconds": 0.1, "recovery_seconds": 0.5, "stamina": 16, "lunge_m": 0.3, "hit_stop_seconds": 0.07},
       "heavy": {"damage": 72, "stagger": 65, "knockback_m": 1.08, "reach_m": 1.6, "arc_degrees": 90, "windup_seconds": 0.49, "active_seconds": 0.12, "recovery_seconds": 0.59, "stamina": 27, "lunge_m": 0.35, "hit_stop_seconds": 0.09},
