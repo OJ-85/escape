@@ -62,6 +62,7 @@ func tick(delta: float) -> void:
 		has_answer = true
 		return
 	_knocks += 1
+	_guest.activity.knock()
 	_until_knock = def.param("every_seconds")
 	Services.audio.play_at(KNOCK, _step.door.global_position, _step.level())
 	Events.ui.subtitle_requested.emit(

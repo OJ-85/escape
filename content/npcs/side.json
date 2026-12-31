@@ -9,6 +9,7 @@
   },
   {
     "id": "npc.side.ines",
+    "occupation": "grieve",
     "name_key": "side.ines.name",
     "look": "teacher",
     "colour": "#f9e6d3",
@@ -16,6 +17,7 @@
   },
   {
     "id": "npc.side.garrick",
+    "occupation": "dig",
     "name_key": "side.garrick.name",
     "look": "orchard",
     "colour": "#f9e8d0",
@@ -25,6 +27,7 @@
   },
   {
     "id": "npc.side.lorne",
+    "occupation": "guard",
     "name_key": "side.lorne.name",
     "look": "clerk",
     "colour": "#d8e6f3",
@@ -34,6 +37,7 @@
   },
   {
     "id": "npc.side.craneman",
+    "occupation": "weld",
     "name_key": "side.craneman.name",
     "look": "mechanic",
     "colour": "#f9e6d3",
@@ -41,6 +45,7 @@
   },
   {
     "id": "npc.side.lineman",
+    "occupation": "weld",
     "name_key": "side.lineman.name",
     "look": "lineman",
     "colour": "#fff3b7",
@@ -50,6 +55,7 @@
   },
   {
     "id": "npc.side.lookout",
+    "occupation": "guard",
     "name_key": "side.lookout.name",
     "look": "hunter",
     "colour": "#f9e6d3",
@@ -57,6 +63,7 @@
   },
   {
     "id": "npc.side.walker",
+    "occupation": "write",
     "name_key": "side.walker.name",
     "look": "clerk",
     "colour": "#e5f3db",
@@ -65,6 +72,7 @@
   },
   {
     "id": "npc.side.chess",
+    "occupation": "sit",
     "name_key": "side.chess.name",
     "look": "elder",
     "colour": "#f9e6d3",
@@ -72,6 +80,7 @@
   },
   {
     "id": "npc.side.driver",
+    "occupation": "radio",
     "name_key": "side.driver.name",
     "look": "usher",
     "colour": "#f9e6d3",

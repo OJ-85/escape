@@ -63,9 +63,9 @@ class Fighter(Worker):
         joints = {tr["target"]: sample(tr["keys"], t) for tr in self.actions[name]["tracks"]}
         cloth, stripe = COATS[self.look]
         stride = self.clips[name][2]
-        crouch = name.startswith("crouch") or name == "cover_in"
+        crouch = name.startswith("crouch") or name.startswith("sit") or name in ("cover_in", "tend", "cower", "pray", "wounded")
         fallen = name in ("dead", "dead_back", "knocked_down")
-        fall = curve(t, (0, 0), (.22, .02), (.85, 1)) if fallen else 0
+        fall = curve(t, (0, 0), (.22, .02), (.85, 1)) if fallen else int(name == "sleep")
         if name == "rise":
             fall = 1 - curve(t, (0, 0), (.18, .07), (.74, 1))
         dx, dy, yaw = joints.get("torso", (0, 0, 0))
@@ -94,7 +94,7 @@ class Fighter(Worker):
             rise = 0
             if stride:
                 # The sole leaves the ground as soon as the heel starts to return.
-                span = dict(patrol=15, walk=14, run=9, flee=8, crouch_walk=14)[name]
+                span = dict(patrol=15, walk=14, run=9, flee=8, crouch_walk=14, climb=14, carry=14, push=14)[name]
                 contact = (span - (sign < 0)) / 32
                 swing = max(0, phase - contact) / (1 - contact)
                 lx = stride * (contact/2 - phase + curve(swing, (0, 0), (1, 1)))
@@ -119,17 +119,18 @@ class Fighter(Worker):
         return result
 
 
-def bake(root, selected, look, woman):
+def bake(root, selected, look, woman, residents=False):
     if root == ROOT or ROOT in root.parents or (root / "content/rigs/human.json").exists():
         raise ValueError("Choose a fresh output directory outside the release project")
     rig = json.loads(RIG.read_text())
     Fighter.actions = {a["name"]: a for a in rig["animations"]}
     Fighter.look, Fighter.woman = look, woman
-    for name, (mode, seconds) in timing().items():
+    from residents import timing as occupations
+    for name, (mode, seconds) in (occupations() if residents else timing()).items():
         action = Fighter.actions[name]
         Fighter.clips[name] = (mode, seconds, action.get("stride_m", 0), action.get("strike", 0))
     write(root / "content/rigs/human.json", rig)
-    render(root, Fighter, "human", "art_21", selected or list(Fighter.clips))
+    render(root, Fighter, "human", "art_23" if residents else "art_21", selected or list(Fighter.clips))
 
 
 if __name__ == "__main__":
@@ -138,5 +139,6 @@ if __name__ == "__main__":
     parser.add_argument("clips", nargs="*")
     parser.add_argument("--look", choices=COATS, default="trooper")
     parser.add_argument("--woman", action="store_true")
+    parser.add_argument("--residents", action="store_true")
     args = parser.parse_args()
-    bake(args.out.resolve(), args.clips, args.look, args.woman)
+    bake(args.out.resolve(), args.clips, args.look, args.woman, args.residents)

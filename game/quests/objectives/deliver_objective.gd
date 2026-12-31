@@ -13,4 +13,8 @@ func end() -> void:
 func _on_npc_talked(npc_id: StringName) -> void:
 	var carried: InventoryComponent = inventory()
 	if npc_id == text("npc") and carried != null and carried.spend(text("item"), needed):
+		var residents := NpcSystem.current(carried.get_tree())
+		var receiver := residents.find(npc_id) if residents != null else null
+		if receiver != null:
+			receiver.activity.receive()
 		set_count(needed)

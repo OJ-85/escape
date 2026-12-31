@@ -319,13 +319,17 @@ func pair(other: ArtRig, first: StringName, second: StringName) -> void:
 	other.play(second, seconds)
 
 
-## Draw the two halves on one external clock. The next ordinary draw takes over again,
-## so cancelling never has to put an earlier action back over a stagger or a death.
+## An external pose lasts one draw, so cancelling always preserves staggers and deaths.
 func paired_pose(key: StringName, phase: float) -> Node2D:
-	if _film != null:
-		_film.puppet()
 	_pose.fill(Vector3.ZERO)
 	def.clips[key].add_to(_pose, phase, 1.)
+	return draw_pose(_pose)
+
+
+func draw_pose(samples: PackedVector3Array) -> Node2D:
+	_pose = samples
+	if _film != null:
+		_film.puppet()
 	_apply_pose()
 	return _body
 
@@ -355,14 +359,10 @@ func _advance_frames(delta: float) -> bool:
 	if not def.baked.has(upper) or not def.baked.has(lower):
 		return false
 	# NPCs and disguises share the player skeleton. Never put the helmet back on them.
-	if (
-		_outfit != ""
-		and (
-			def.sheet_id(upper, "body", _outfit, _film.half)
-			== def.sheet_id(upper, "body", "", _film.half)
-		)
-	):
-		return false
+	if _outfit != "":
+		var dressed := def.sheet_id(upper, "body", _outfit, _film.half)
+		if dressed == def.sheet_id(upper, "body", "", _film.half):
+			return false
 	_shown_speed = velocity.length()
 	var stride: float = def.clips[lower].stride
 	if moving and stride > 0:

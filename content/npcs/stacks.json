@@ -1,6 +1,7 @@
 [
   {
     "id": "npc.stacks.mercer",
+    "occupation": "write",
     "name_key": "stacks.mercer.name",
     "look": "teacher",
     "faction": "faction.ferrymen",
@@ -13,6 +14,7 @@
   },
   {
     "id": "npc.stacks.ruiz",
+    "occupation": "carry", "station": "stacks.dock.pier",
     "name_key": "stacks.ruiz.name",
     "look": "usher",
     "faction": "faction.ferrymen",
@@ -25,6 +27,7 @@
   },
   {
     "id": "npc.stacks.tam",
+    "occupation": "hammer",
     "name_key": "stacks.tam.name",
     "look": "elder",
     "faction": "faction.ferrymen",
@@ -37,6 +40,7 @@
   },
   {
     "id": "npc.stacks.voss",
+    "occupation": "sit", "station": "stacks.yard.fuel",
     "name_key": "stacks.voss.name",
     "look": "survivor",
     "colour": "#f1e4de",

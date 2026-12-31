@@ -12,6 +12,8 @@ var health: float = 100.0
 var essential: bool = false
 var walk_speed_mps: float = 1.6
 var barks: Array[StringName] = []
+var occupation: StringName = &"lean"
+var station: StringName = &""
 var schedule: Array[Dictionary] = []
 
 

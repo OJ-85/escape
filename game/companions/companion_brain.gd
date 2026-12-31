@@ -318,7 +318,8 @@ func _perform(step: TraversalMove) -> void:
 	_move_time = 0.0
 	_move_from = npc.global_position
 	_is_landing = false
-	_rig.play(SHOVE, step.seconds)
+	if not npc.activity.cross(step.kind, 0.):
+		_rig.play(SHOVE, step.seconds)
 	if step.from.distance_to(step.to) > 1.0:
 		npc.global_rotation = step.direction().angle()
 
@@ -328,6 +329,7 @@ func _advance(delta: float) -> void:
 		return
 	_move_time += delta
 	var share: float = minf(_move_time / maxf(_move.seconds, 0.05), 1.0)
+	npc.activity.cross(_move.kind, share)
 	# Through a hatch or a door to another place there is nothing to see in between.
 	if not _move.changes_level() or not CompanionTrail.is_far(_move):
 		npc.global_position = _move_from.lerp(_move.to, share)
@@ -349,6 +351,7 @@ func _land() -> void:
 
 
 func _end_move() -> void:
+	npc.activity.cross(&"", 0.)
 	_move = null
 	_is_landing = false
 	_until_plan = 0.0

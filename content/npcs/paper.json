@@ -1,6 +1,7 @@
 [
   {
     "id": "npc.paper.mott",
+    "occupation": "guard",
     "name_key": "paper.mott.name",
     "look": "trooper",
     "colour": "#9aa38c",
@@ -10,6 +11,7 @@
   },
   {
     "id": "npc.paper.ilves",
+    "occupation": "write",
     "name_key": "paper.ilves.name",
     "look": "trooper",
     "colour": "#dfe6e2",
@@ -19,6 +21,7 @@
   },
   {
     "id": "npc.paper.drost",
+    "occupation": "guard",
     "name_key": "paper.drost.name",
     "look": "trooper",
     "colour": "#8fa0c4",
@@ -28,6 +31,7 @@
   },
   {
     "id": "npc.paper.nell",
+    "occupation": "write",
     "name_key": "paper.nell.name",
     "look": "teacher",
     "colour": "#ffe3cd",
@@ -37,6 +41,7 @@
   },
   {
     "id": "npc.paper.hand_1",
+    "occupation": "work_bench",
     "name_key": "paper.hand.name",
     "look": "lineman",
     "colour": "#d6e7f5",
@@ -46,6 +51,7 @@
   },
   {
     "id": "npc.paper.hand_2",
+    "occupation": "lean",
     "name_key": "paper.hand.name",
     "look": "mechanic",
     "colour": "#d6e7f5",

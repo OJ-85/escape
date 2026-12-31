@@ -1,6 +1,7 @@
 [
   {
     "id": "npc.air.pilot",
+    "occupation": "steer", "station": "coldwater.tanner.plane",
     "name_key": "air.pilot.name",
     "look": "courier",
     "colour": "#cde3ff",
