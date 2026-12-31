@@ -3,6 +3,9 @@ extends Node2D
 ## A character made of cut-out parts. Put it under an entity that turns to face its aim: it
 ## reads how the entity moves by itself. See docs/style/rigs.md.
 
+const EXTRA_SOCKETS: Array[StringName] = [
+	&"mouth", &"back", &"foot_l", &"foot_r", &"elbow_l", &"elbow_r", &"knee_l", &"knee_r"
+]
 const TORSO: StringName = &"torso"
 ## A blow that is given up takes this long to go down again.
 const LOWER_SECONDS: float = 0.12
@@ -92,6 +95,10 @@ func _process(delta: float) -> void:
 		_run_action(delta)
 		if _film != null:
 			_undrawn = minf(_undrawn + delta, ArtRigFrames.FADE)
+
+
+func is_acting() -> bool:
+	return _action != &""
 
 
 ## Plays an action once, or a hold until `release`. `seconds` stretches it to fit.
@@ -267,22 +274,7 @@ func hold(hand: StringName, sprite_id: StringName) -> void:
 func socket(piece: StringName) -> Node2D:
 	var node: Node2D = _arms[piece].hand if _arms.has(piece) else _parts.get(piece)
 	if _film != null:
-		if (
-			node == null
-			and (
-				piece
-				in [
-					&"mouth",
-					&"back",
-					&"foot_l",
-					&"foot_r",
-					&"elbow_l",
-					&"elbow_r",
-					&"knee_l",
-					&"knee_r"
-				]
-			)
-		):
+		if node == null and piece in EXTRA_SOCKETS:
 			node = Node2D.new()
 			_body.add_child(node)
 			_parts[piece] = node
@@ -325,6 +317,17 @@ func pair(other: ArtRig, first: StringName, second: StringName) -> void:
 	var seconds: float = def.clips[first].seconds
 	play(first, seconds)
 	other.play(second, seconds)
+
+
+## Draw the two halves on one external clock. The next ordinary draw takes over again,
+## so cancelling never has to put an earlier action back over a stagger or a death.
+func paired_pose(key: StringName, phase: float) -> Node2D:
+	if _film != null:
+		_film.puppet()
+	_pose.fill(Vector3.ZERO)
+	def.clips[key].add_to(_pose, phase, 1.)
+	_apply_pose()
+	return _body
 
 
 func _advance_frames(delta: float) -> bool:
