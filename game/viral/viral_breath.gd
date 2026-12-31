@@ -4,6 +4,8 @@ extends Node
 ## instead. A GasCloud raises the load itself for those without a respirator, so this adds its
 ## share only once the filter is spent.
 
+signal coughed
+
 const RESPIRATOR: StringName = &"item.respirator"
 ## Seconds between two looks for gas.
 const SNIFF_SECONDS: float = 0.25
@@ -71,6 +73,7 @@ func _cough(delta: float) -> void:
 	_until_cough -= delta
 	if _until_cough <= 0.0:
 		_until_cough = ViralLoad.tuning().number("air.cough_seconds") * randf_range(0.7, 1.5)
+		coughed.emit()
 		Services.audio.play_at(
 			&"sfx.viral.cough", _player.global_position, LevelBody.level_of(self)
 		)

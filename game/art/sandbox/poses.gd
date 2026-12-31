@@ -26,6 +26,12 @@ const MOMENTS: Array[Array] = [
 	["dead", 0.0, 1.0],
 ]
 
+## Leave the first row wide enough for the original fall.
+const EXTRA: Array[Array] = [
+	["sleep", 0.0, 0.0],
+	["search", 0.0, 0.35],
+	["dead_back", 0.0, 1.0],
+]
 ## The player's other swings, in a row of their own.
 const SWINGS: Array[Array] = [
 	["stab", 0.0, 0.42],
@@ -42,13 +48,15 @@ const SWINGS: Array[Array] = [
 func _ready() -> void:
 	for row: int in RIGS.size():
 		_show_row(row, RIGS[row], MOMENTS)
-	_show_row(RIGS.size(), "player", SWINGS)
+	_show_row(RIGS.size(), "player", SWINGS + EXTRA)
 
 
 func _show_row(row: int, kind: String, moments: Array[Array]) -> void:
 	var column: int = 0
 	var scene: PackedScene = load("res://game/art/rig/%s_rig.tscn" % kind)
 	for moment: Array in moments:
+		if row == 0 and EXTRA.has(moment):
+			continue
 		var rig: ArtRig = scene.instantiate() as ArtRig
 		rig.position = Vector2(column + 0.5, row + 0.5) * STEP
 		add_child(rig)
@@ -62,7 +70,7 @@ func _show_row(row: int, kind: String, moments: Array[Array]) -> void:
 
 func _pose(rig: ArtRig, animation: StringName, speed_mps: float, share: float) -> void:
 	rig.set_process(false)
-	if rig.rig_id == &"rig.player":
+	if rig.rig_id == &"rig.player" and animation not in [&"sleep", &"search", &"dead_back"]:
 		rig.hold(&"hand_r", &"sprite.weapons.pipe")
 	rig.velocity = Vector2.RIGHT * Units.m(speed_mps)
 	if animation != &"" and rig.def.clips[animation].loops():
