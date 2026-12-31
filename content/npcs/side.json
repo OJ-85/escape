@@ -10,15 +10,15 @@
   {
     "id": "npc.side.ines",
     "name_key": "side.ines.name",
-    "look": "survivor",
-    "colour": "#a08c78",
+    "look": "teacher",
+    "colour": "#f9e6d3",
     "barks": ["side.ines.bark_1"]
   },
   {
     "id": "npc.side.garrick",
     "name_key": "side.garrick.name",
-    "look": "survivor",
-    "colour": "#8f7d63",
+    "look": "orchard",
+    "colour": "#f9e8d0",
     "faction": "faction.holdouts",
     "barks": ["side.garrick.bark_1", "side.garrick.bark_2"],
     "essential": true
@@ -26,8 +26,8 @@
   {
     "id": "npc.side.lorne",
     "name_key": "side.lorne.name",
-    "look": "survivor",
-    "colour": "#6f7f8c",
+    "look": "clerk",
+    "colour": "#d8e6f3",
     "faction": "faction.holdouts",
     "barks": ["side.lorne.bark_1", "side.lorne.bark_2"],
     "essential": true
@@ -35,15 +35,15 @@
   {
     "id": "npc.side.craneman",
     "name_key": "side.craneman.name",
-    "look": "survivor",
-    "colour": "#a08c78",
+    "look": "mechanic",
+    "colour": "#f9e6d3",
     "barks": ["side.craneman.bark_1"]
   },
   {
     "id": "npc.side.lineman",
     "name_key": "side.lineman.name",
-    "look": "ferryman",
-    "colour": "#a08a4a",
+    "look": "lineman",
+    "colour": "#fff3b7",
     "faction": "faction.ferrymen",
     "barks": ["side.lineman.bark_1", "side.lineman.bark_2"],
     "essential": true
@@ -51,30 +51,30 @@
   {
     "id": "npc.side.lookout",
     "name_key": "side.lookout.name",
-    "look": "survivor",
-    "colour": "#a08c78",
+    "look": "hunter",
+    "colour": "#f9e6d3",
     "barks": ["side.lookout.bark_1"]
   },
   {
     "id": "npc.side.walker",
     "name_key": "side.walker.name",
-    "look": "survivor",
-    "colour": "#7a8a70",
+    "look": "clerk",
+    "colour": "#e5f3db",
     "barks": ["side.walker.bark_1", "side.walker.bark_2"],
     "essential": true
   },
   {
     "id": "npc.side.chess",
     "name_key": "side.chess.name",
-    "look": "survivor",
-    "colour": "#a08c78",
+    "look": "elder",
+    "colour": "#f9e6d3",
     "barks": ["side.chess.bark_1"]
   },
   {
     "id": "npc.side.driver",
     "name_key": "side.driver.name",
-    "look": "survivor",
-    "colour": "#a08c78",
+    "look": "usher",
+    "colour": "#f9e6d3",
     "barks": ["side.driver.bark_1"]
   }
 ]

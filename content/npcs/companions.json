@@ -2,8 +2,8 @@
   {
     "id": "npc.companions.teo",
     "name_key": "companions.teo.name",
-    "look": "survivor",
-    "colour": "#8fa3b0",
+    "look": "custodian",
+    "colour": "#d6e8f4",
     "health": 80
   },
   {
@@ -23,22 +23,22 @@
   {
     "id": "npc.companions.rusk",
     "name_key": "companions.rusk.name",
-    "look": "scavenger",
-    "colour": "#8d8560",
+    "look": "hunter",
+    "colour": "#f6efcd",
     "health": 80
   },
   {
     "id": "npc.companions.imani",
     "name_key": "companions.imani.name",
-    "look": "survivor",
-    "colour": "#7fa79b",
+    "look": "frost",
+    "colour": "#d1f6eb",
     "health": 80
   },
   {
     "id": "npc.companions.kit",
     "name_key": "companions.kit.name",
-    "look": "scavenger",
-    "colour": "#c0a05c",
+    "look": "youth",
+    "colour": "#fff1b1",
     "health": 80
   }
 ]

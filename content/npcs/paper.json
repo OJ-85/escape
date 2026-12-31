@@ -29,8 +29,8 @@
   {
     "id": "npc.paper.nell",
     "name_key": "paper.nell.name",
-    "look": "survivor",
-    "colour": "#c9a78f",
+    "look": "teacher",
+    "colour": "#ffe3cd",
     "essential": true,
     "walk_speed_mps": 1.9,
     "barks": ["paper.nell.bark_1"]
@@ -38,8 +38,8 @@
   {
     "id": "npc.paper.hand_1",
     "name_key": "paper.hand.name",
-    "look": "survivor",
-    "colour": "#a9bccb",
+    "look": "lineman",
+    "colour": "#d6e7f5",
     "essential": true,
     "walk_speed_mps": 1.9,
     "barks": ["paper.hand_1.bark_1"]
@@ -47,8 +47,8 @@
   {
     "id": "npc.paper.hand_2",
     "name_key": "paper.hand.name",
-    "look": "survivor",
-    "colour": "#a9bccb",
+    "look": "mechanic",
+    "colour": "#d6e7f5",
     "essential": true,
     "walk_speed_mps": 1.9,
     "barks": ["paper.hand_2.bark_1"]

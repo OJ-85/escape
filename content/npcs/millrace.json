@@ -3,7 +3,8 @@
     "id": "npc.millrace.pruitt",
     "name_key": "millrace.pruitt.name",
     "faction": "faction.holdouts",
-    "colour": "#a58f7a",
+    "look": "parish",
+    "colour": "#fae6d2",
     "essential": true,
     "barks": [
       "millrace.pruitt.bark_1",

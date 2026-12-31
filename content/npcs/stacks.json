@@ -2,9 +2,9 @@
   {
     "id": "npc.stacks.mercer",
     "name_key": "stacks.mercer.name",
-    "look": "ferryman",
+    "look": "teacher",
     "faction": "faction.ferrymen",
-    "colour": "#a8895c",
+    "colour": "#ffeac0",
     "essential": true,
     "barks": [
       "stacks.mercer.bark_1",
@@ -14,9 +14,9 @@
   {
     "id": "npc.stacks.ruiz",
     "name_key": "stacks.ruiz.name",
-    "look": "ferryman",
+    "look": "usher",
     "faction": "faction.ferrymen",
-    "colour": "#7f9a8c",
+    "colour": "#daf2e6",
     "essential": true,
     "barks": [
       "stacks.ruiz.bark_1",
@@ -26,9 +26,9 @@
   {
     "id": "npc.stacks.tam",
     "name_key": "stacks.tam.name",
-    "look": "ferryman",
+    "look": "elder",
     "faction": "faction.ferrymen",
-    "colour": "#a3a39a",
+    "colour": "#e8e8e1",
     "essential": true,
     "barks": [
       "stacks.tam.bark_1",
@@ -39,7 +39,7 @@
     "id": "npc.stacks.voss",
     "name_key": "stacks.voss.name",
     "look": "survivor",
-    "colour": "#8d7f78",
+    "colour": "#f1e4de",
     "essential": true,
     "barks": [
       "stacks.voss.bark_1",

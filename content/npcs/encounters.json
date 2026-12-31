@@ -9,94 +9,94 @@
     "id": "npc.encounters.traveller",
     "name_key": "encounters.traveller.name",
     "look": "survivor",
-    "colour": "#8fa08c",
+    "colour": "#e2f1df",
     "barks": ["encounters.traveller.bark_1", "encounters.traveller.bark_2"]
   },
   {
     "id": "npc.encounters.pedlar",
     "name_key": "encounters.pedlar.name",
-    "look": "survivor",
-    "colour": "#b89a5a",
+    "look": "clerk",
+    "colour": "#fff0b4",
     "barks": ["encounters.pedlar.bark_1", "encounters.pedlar.bark_2"]
   },
   {
     "id": "npc.encounters.bitten",
     "name_key": "encounters.bitten.name",
-    "look": "survivor",
-    "colour": "#9a8f86",
+    "look": "elder",
+    "colour": "#efe6dd",
     "barks": ["encounters.bitten.bark_1"],
     "health": 40
   },
   {
     "id": "npc.encounters.filter_a",
     "name_key": "encounters.filter_a.name",
-    "look": "survivor",
-    "colour": "#7f95a8",
+    "look": "courier",
+    "colour": "#d3e6f9",
     "barks": ["encounters.filter_a.bark_1"]
   },
   {
     "id": "npc.encounters.filter_b",
     "name_key": "encounters.filter_b.name",
-    "look": "survivor",
-    "colour": "#a87f95",
+    "look": "student",
+    "colour": "#f9d3e6",
     "barks": ["encounters.filter_b.bark_1"]
   },
   {
     "id": "npc.encounters.toll",
     "name_key": "encounters.toll.name",
-    "look": "survivor",
-    "colour": "#6f6a5c",
+    "look": "office",
+    "colour": "#ede8dc",
     "barks": ["encounters.toll.bark_1"]
   },
   {
     "id": "npc.encounters.toll_mate",
     "name_key": "encounters.toll_mate.name",
-    "look": "survivor",
-    "colour": "#5c5a55",
+    "look": "mechanic",
+    "colour": "#e8e6e3",
     "barks": ["encounters.toll_mate.bark_1"]
   },
   {
     "id": "npc.encounters.teacher",
     "name_key": "encounters.teacher.name",
-    "look": "survivor",
-    "colour": "#a89c7f",
+    "look": "teacher",
+    "colour": "#f6ebd0",
     "barks": ["encounters.teacher.bark_1", "encounters.teacher.bark_2"]
   },
   {
     "id": "npc.encounters.lineman",
     "name_key": "encounters.lineman.name",
-    "look": "survivor",
-    "colour": "#c08a3e",
+    "look": "lineman",
+    "colour": "#ffeca5",
     "barks": ["encounters.lineman.bark_1"]
   },
   {
     "id": "npc.encounters.walker",
     "name_key": "encounters.walker.name",
-    "look": "survivor",
-    "colour": "#8c7fa8",
+    "look": "usher",
+    "colour": "#e2d5fb",
     "faction": "faction.holdouts",
     "barks": ["encounters.walker.bark_1"]
   },
   {
     "id": "npc.encounters.walker_b",
     "name_key": "encounters.walker_b.name",
-    "look": "survivor",
-    "colour": "#7f8ca8",
+    "look": "orchard",
+    "colour": "#d5e2fb",
     "faction": "faction.holdouts",
     "barks": ["encounters.walker_b.bark_1"]
   },
   {
     "id": "npc.encounters.jumper",
     "name_key": "encounters.jumper.name",
-    "look": "survivor",
-    "colour": "#a86f5c",
+    "look": "runner",
+    "colour": "#ffdac8",
     "barks": ["encounters.jumper.bark_1"]
   },
   {
     "id": "npc.encounters.concierge",
     "name_key": "encounters.concierge.name",
-    "look": "survivor",
-    "colour": "#5c6f8c",
+    "look": "office",
+    "colour": "#d1e3fe",
     "barks": ["encounters.concierge.bark_1"]
   },
   {
@@ -110,16 +110,16 @@
   {
     "id": "npc.encounters.siphoner",
     "name_key": "encounters.siphoner.name",
-    "look": "survivor",
-    "colour": "#8c8c6f",
+    "look": "mechanic",
+    "colour": "#efefd4",
     "barks": ["encounters.siphoner.bark_1"],
     "health": 60
   },
   {
     "id": "npc.encounters.stowaway",
     "name_key": "encounters.stowaway.name",
-    "look": "survivor",
-    "colour": "#7f8c7a",
+    "look": "student",
+    "colour": "#e4efdf",
     "barks": ["encounters.stowaway.bark_1"]
   },
   {
@@ -141,15 +141,15 @@
   {
     "id": "npc.encounters.widow",
     "name_key": "encounters.widow.name",
-    "look": "survivor",
-    "colour": "#a8a07a",
+    "look": "parish",
+    "colour": "#f7efcc",
     "barks": ["encounters.widow.bark_1"]
   },
   {
     "id": "npc.encounters.hunter",
     "name_key": "encounters.hunter.name",
-    "look": "survivor",
-    "colour": "#6f7a5c",
+    "look": "hunter",
+    "colour": "#e8f2d7",
     "barks": ["encounters.hunter.bark_1"],
     "health": 70
   },
@@ -177,29 +177,29 @@
   {
     "id": "npc.encounters.sweeper",
     "name_key": "encounters.sweeper.name",
-    "look": "survivor",
-    "colour": "#a8927f",
+    "look": "custodian",
+    "colour": "#f9e6d3",
     "barks": ["encounters.sweeper.bark_1"]
   },
   {
     "id": "npc.encounters.signaler",
     "name_key": "encounters.signaler.name",
-    "look": "survivor",
-    "colour": "#9c6f5a",
+    "look": "runner",
+    "colour": "#ffdfcb",
     "barks": ["encounters.signaler.bark_1"]
   },
   {
     "id": "npc.encounters.lemonade",
     "name_key": "encounters.lemonade.name",
-    "look": "survivor",
-    "colour": "#c2b24f",
+    "look": "parish",
+    "colour": "#ffffa3",
     "barks": ["encounters.lemonade.bark_1"]
   },
   {
     "id": "npc.encounters.angler",
     "name_key": "encounters.angler.name",
-    "look": "survivor",
-    "colour": "#7d8f8a",
+    "look": "farmer",
+    "colour": "#ddede8",
     "barks": ["encounters.angler.bark_1"]
   }
 ]

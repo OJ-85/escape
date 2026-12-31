@@ -3,7 +3,8 @@
     "id": "npc.coldwater.wick",
     "name_key": "coldwater.wick.name",
     "faction": "faction.choir",
-    "colour": "#8f8a9c",
+    "look": "parish",
+    "colour": "#e4dfef",
     "essential": true,
     "barks": [
       "coldwater.wick.bark_1",
@@ -14,8 +15,8 @@
     "id": "npc.coldwater.loam",
     "name_key": "coldwater.loam.name",
     "faction": "faction.choir",
-    "look": "acolyte",
-    "colour": "#8f9a7c",
+    "look": "farmer",
+    "colour": "#e8f2d7",
     "essential": true,
     "barks": [
       "coldwater.loam.bark_1",
@@ -26,8 +27,8 @@
     "id": "npc.coldwater.edda",
     "name_key": "coldwater.edda.name",
     "faction": "faction.choir",
-    "look": "acolyte",
-    "colour": "#a59aa8",
+    "look": "runner",
+    "colour": "#e8dfeb",
     "essential": true,
     "barks": [
       "coldwater.edda.bark_1",
@@ -38,8 +39,8 @@
     "id": "npc.coldwater.tobin",
     "name_key": "coldwater.tobin.name",
     "faction": "faction.choir",
-    "look": "acolyte",
-    "colour": "#7f8f9e",
+    "look": "student",
+    "colour": "#d8e6f4",
     "essential": true,
     "barks": [
       "coldwater.tobin.bark_1",
