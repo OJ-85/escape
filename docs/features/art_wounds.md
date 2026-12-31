@@ -1,5 +1,7 @@
 # ART-24 · Wounds and the dead
 
+[Previous falls at 298d4dd](../../tools/artrender/wounds/before.jpg) show the same cast and no variation among the ten Husks.
+
 [Godot comparison](../../tools/artrender/wounds/live.jpg) shows four groups of three rows. Read down for wounds, falling, settled and nine seconds later. Each group starts with ten of the same Husk facing the same way, followed by two each of Husk, Sprinter, Crawler, Shrieker and human. The last row keeps the injured figures alive.
 
 ## While alive

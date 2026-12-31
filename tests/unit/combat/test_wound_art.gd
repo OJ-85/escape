@@ -97,3 +97,17 @@ func test_turn_along_a_low_obstacle_only_if_on_the_same_floor() -> void:
 	fence.collision_layer = Layers.bit(Layers.Category.LOW, Layers.Level.ROOF)
 	await wait_physics_frames(2)
 	assert_eq(CombatFall.clearance(rig, 0.), 0.)
+
+
+func test_all_jointed_falls_keep_the_hips_connected() -> void:
+	for id: StringName in [&"rig.sprinter", &"rig.shrieker", &"rig.human"]:
+		for n: int in 5:
+			var rig := _rig(id)
+			var info := CombatFixture.hit(80.)
+			info.direction = Vector2.RIGHT if n % 2 == 0 else Vector2.LEFT
+			var fall := CombatFall.start(rig, info)
+			for i: int in 24:
+				fall._process(fall.duration / 24.)
+				var centre := rig.socket(&"torso").position
+				for key: StringName in [&"leg_l", &"leg_r"]:
+					assert_lte(centre.distance_to(rig.socket(key).position), Units.m(.211))

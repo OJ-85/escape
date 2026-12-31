@@ -85,11 +85,9 @@ func _process(delta: float) -> void:
 		_rig.hip_turn = HIPS[finish] * smoothstep(.35, .9, t)
 		if t >= 1.:
 			_rig.advance(0.)
-	elif finish != 0:
+	else:
 		_pose(t)
-	elif t >= 1.:
-		# Off-screen rigs normally advance their clock without posing.
-		_rig.advance(0.)
+		_seat_legs()
 	if _wounds != null:
 		_wounds.place_marks()
 	if t >= 1.:
@@ -105,6 +103,9 @@ func _pose(share: float) -> void:
 	var targets := _rig.def.targets
 	pose.resize(targets.size())
 	_rig.def.clips[clip].add_to(pose, share, 1.)
+	if finish == 0:
+		_rig.draw_pose(pose)
+		return
 	var side := -1 if finish % 2 else 1
 	var near_hand := &"hand_l" if side < 0 else &"hand_r"
 	var far_hand := &"hand_r" if side < 0 else &"hand_l"
@@ -134,3 +135,14 @@ func _pose(share: float) -> void:
 func _settle(pose: PackedVector3Array, index: int, reach: Vector3, weight: float) -> void:
 	var target := Vector3(Units.m(reach.x), Units.m(reach.y), reach.z)
 	pose[index] = pose[index].lerp(target, weight)
+
+
+## The painted leg starts at its hip. Large offsets in a roll can pull that
+## pivot clear of the coat even when the boots land in the right place.
+func _seat_legs() -> void:
+	var centre := _rig.socket(&"torso").position
+	var reach := Units.m(.32 if _rig.rig_id == &"rig.crawler" else .21)
+	for leg: StringName in [&"leg_l", &"leg_r"]:
+		var joint := _rig.socket(leg)
+		if joint != null:
+			joint.position = centre + (joint.position - centre).limit_length(reach)
