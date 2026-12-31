@@ -1,5 +1,9 @@
 # Takedowns and grips
 
+The old rear attack borrowed the heavy swing. Here it is staged against the Husk at the same angles and phases as row six below.
+
+![Previous heavy swing](../../tools/artrender/paired/before.jpg)
+
 ![Seven stages of each pair in Godot](../../tools/artrender/paired/live.jpg)
 
 Read each row left to right. The reaching hand meets the torso during a takedown, the Crawler's hand meets the ankle, and a companion takes the player's hand. The first row stages a release with a surviving Crawler. During play a Crawler may also die or vanish as it lets go. Break free yields to another action.
@@ -19,8 +23,8 @@ Run `python3 tools/artrender/paired/tracks.py` to rebuild the 15 puppet movement
 For the separate combined render, run the following from the root with the renderer environment installed.
 
 ```sh
-PYTHONPATH=tools/artgen:tools/artrender .tools/artrender/bin/python tools/artrender/paired/preview.py build/pairs
-python3 tools/validate/check_art_render.py build/pairs
+PYTHONPATH=tools/artgen:tools/artrender .tools/artrender/bin/python tools/artrender/paired/preview.py ../pairs
+python3 tools/validate/check_art_render.py ../pairs
 ```
 
 This stages both bodies in one exposure for 14 variations and 338 poses. These are plain models for checking contact. The approved 30-clip pack stays unchanged. Runtime outfits and held equipment come from the individual rigs.
