@@ -2,7 +2,7 @@ class_name DenBroodRig
 extends ArtRig
 ## Small, pale, with the same egg clusters as the gym walls. No second Husk atlas.
 
-var _eggs := Node2D.new()
+var _eggs: Node2D
 var _age: float = 0.0
 var _birth: ArtRigAnimation
 var _birth_pose := PackedVector3Array()
@@ -17,6 +17,7 @@ func _ready() -> void:
 	_birth = mother.clips[&"brood_birth"]
 	_birth_pose.resize(mother.targets.size())
 	_head = mother.targets[&"head"]
+	_eggs = Node2D.new()
 	_body.add_child(_eggs)
 	_eggs.draw.connect(_draw_cluster)
 	_eggs.light_mask = _shadow.light_mask

@@ -2,7 +2,7 @@ class_name DenMotherRig
 extends ArtRig
 ## Combat stays on the behaviour clock. A blow or a stagger can cut a display short.
 
-var shell := DenShell.new()
+var shell: DenShell
 var _mother: Infected
 var _asleep := false
 var _roots: Array[Line2D] = []
@@ -12,6 +12,7 @@ var _opening: float = 0.0
 func _ready() -> void:
 	super()
 	_mother = get_parent() as Infected
+	shell = DenShell.new()
 	socket(&"torso").add_child(shell)
 	shell.light_mask = _shadow.light_mask
 	for i: int in 5:

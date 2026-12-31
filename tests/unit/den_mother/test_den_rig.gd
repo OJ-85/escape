@@ -75,3 +75,11 @@ func test_the_last_pose_does_not_keep_breathing() -> void:
 	var last := rig.socket(&"torso").transform
 	rig.advance(1.)
 	assert_eq(rig.socket(&"torso").transform, last)
+
+
+func test_freeing_a_preview_before_ready_leaves_no_drawing_nodes() -> void:
+	for kind: String in ["den_mother", "den_brood"]:
+		var scene := load("res://game/bosses/den_mother/%s_rig.tscn" % kind) as PackedScene
+		var initial := Node.get_orphan_node_ids().size()
+		scene.instantiate().free()
+		assert_eq(Node.get_orphan_node_ids().size(), initial, kind)
