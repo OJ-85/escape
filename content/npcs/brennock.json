@@ -3,8 +3,8 @@
   "id": "npc.brennock.novak",
   "name_key": "brennock.novak.name",
   "faction": "faction.holdouts",
-  "look": "survivor",
-  "colour": "#a4836b",
+  "look": "clerk",
+  "colour": "#ffe4cd",
   "essential": true,
   "barks": [
    "brennock.novak.bark_1",
@@ -15,8 +15,8 @@
   "id": "npc.brennock.raman",
   "name_key": "brennock.raman.name",
   "faction": "faction.holdouts",
-  "look": "survivor",
-  "colour": "#9fb0a6",
+  "look": "raman",
+  "colour": "#dfeee6",
   "essential": true,
   "barks": [
    "brennock.raman.bark_1",
@@ -27,8 +27,8 @@
   "id": "npc.brennock.pike",
   "name_key": "brennock.pike.name",
   "faction": "faction.holdouts",
-  "look": "survivor",
-  "colour": "#8a8f6a",
+  "look": "mechanic",
+  "colour": "#eef3d1",
   "essential": true,
   "barks": [
    "brennock.pike.bark_1",
@@ -39,8 +39,8 @@
   "id": "npc.brennock.alvarado",
   "name_key": "brennock.alvarado.name",
   "faction": "faction.holdouts",
-  "look": "survivor",
-  "colour": "#b0745f",
+  "look": "runner",
+  "colour": "#ffdac6",
   "essential": true,
   "barks": [
    "brennock.alvarado.bark_1",

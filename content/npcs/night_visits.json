@@ -2,8 +2,8 @@
   {
     "id": "npc.night_visits.neighbour",
     "name_key": "night_visits.neighbour.name",
-    "look": "survivor",
-    "colour": "#9a8c7f",
+    "look": "farmer",
+    "colour": "#f2e6da",
     "barks": ["night_visits.neighbour.bark_1"]
   },
   {
@@ -32,7 +32,7 @@
   {
     "id": "npc.night_visits.band",
     "name_key": "night_visits.band.name",
-    "look": "survivor",
-    "colour": "#a08c78"
+    "look": "runner",
+    "colour": "#f9e6d3"
   }
 ]

@@ -2,8 +2,8 @@
   {
     "id": "npc.air.pilot",
     "name_key": "air.pilot.name",
-    "look": "survivor",
-    "colour": "#6f86a8",
+    "look": "courier",
+    "colour": "#cde3ff",
     "essential": true,
     "barks": [
       "air.pilot.bark_1"

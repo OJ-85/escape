@@ -21,9 +21,7 @@ ARMOUR_DARK = rgb("2f3740")
 PLATE = rgb("66727f")
 ROBE = rgb("4d4a48")
 ROBE_DARK = rgb("302e2e")
-PARKA = rgb("5d6b75")
 OILSKIN = rgb("4b5148")
-HAIR = rgb("4f3a2a")
 VISOR = rgb("8fa6ad")
 
 BODY = [(-12, -26), (0, -36), (8, -34), (12, -16), (13, 16), (8, 34), (0, 36), (-12, 26)]
@@ -126,7 +124,6 @@ def acolyte_torso(c):
     c.finish(outline=0.7)
 
 
-@sprite("people.survivor_torso", 80, 112, colour=PARKA, collar=p.LINEN)
 @sprite("people.ferryman_torso", 80, 112, colour=OILSKIN, collar=OILSKIN)
 def survivor_torso(c, colour, collar):
     body = _coat(c, colour, 11.5)
@@ -210,17 +207,6 @@ def acolyte_head(c):
     c.finish(outline=0.75)
 
 
-@sprite("people.survivor_head", 64, 64)
-def survivor_head(c):
-    _face(c)
-    hair = c.rough(ellipse(c.x, c.y, -3, 0, 17.5, 16), 1.8, 7)
-    c.paint(hair, HAIR, lift=12, bevel=16, grain=0.3, shine=0.2)
-    for y in range(-13, 14, 3):
-        strand = segment(c.x, c.y, 8, y * 0.7, -19, y * 1.1, 0.5)
-        c.carve(np.maximum(strand, hair + 1), 1.4, 0.28, 1.4)
-    c.finish(outline=0.7)
-
-
 @sprite("people.ferryman_head", 64, 64)
 def ferryman_head(c):
     """An oilskin hat with a brim that is longer behind."""
@@ -239,7 +225,6 @@ def ferryman_head(c):
 @sprite("people.gunman_arm_upper", 56, 32, pivot=(14, 16), colour=COAT)
 @sprite("people.trooper_arm_upper", 56, 32, pivot=(14, 16), colour=ARMOUR_DARK)
 @sprite("people.acolyte_arm_upper", 56, 32, pivot=(14, 16), colour=ROBE)
-@sprite("people.survivor_arm_upper", 56, 32, pivot=(14, 16), colour=PARKA)
 @sprite("people.ferryman_arm_upper", 56, 32, pivot=(14, 16), colour=OILSKIN)
 def arm_upper(c, colour):
     arm(c, 26, 10.5, 9, colour, rough=1.0)
@@ -251,7 +236,6 @@ def arm_upper(c, colour):
 @sprite("people.gunman_arm_lower", 60, 32, pivot=(14, 16), sleeve=COAT, hand=p.SKIN)
 @sprite("people.trooper_arm_lower", 60, 32, pivot=(14, 16), sleeve=ARMOUR_DARK, hand=p.RUBBER, guard=ARMOUR)
 @sprite("people.acolyte_arm_lower", 60, 32, pivot=(14, 16), sleeve=ROBE, hand=p.BONE_SHADE, wide=3)
-@sprite("people.survivor_arm_lower", 60, 32, pivot=(14, 16), sleeve=PARKA, hand=p.SKIN)
 @sprite("people.ferryman_arm_lower", 60, 32, pivot=(14, 16), sleeve=OILSKIN, hand=p.LEATHER)
 def arm_lower(c, sleeve, hand, guard=None, wide=0):
     x = c.x + c.width / 2 - 14
@@ -269,7 +253,6 @@ def arm_lower(c, sleeve, hand, guard=None, wide=0):
 @sprite("people.gunman_leg", 64, 32, pivot=(14, 16), trouser=p.DENIM, boot=p.LEATHER)
 @sprite("people.trooper_leg", 64, 32, pivot=(14, 16), trouser=ARMOUR_DARK, boot=p.RUBBER)
 @sprite("people.acolyte_leg", 64, 32, pivot=(14, 16), trouser=ROBE_DARK, boot=p.BONE_SHADE)
-@sprite("people.survivor_leg", 64, 32, pivot=(14, 16), trouser=p.DENIM, boot=p.WOOD_DARK)
 @sprite("people.ferryman_leg", 64, 32, pivot=(14, 16), trouser=p.CLOTH_GREEN, boot=p.RUBBER)
 def person_leg(c, trouser, boot):
     leg(c, trouser, boot)
