@@ -19,6 +19,8 @@ The recording is 720 frames. Use stills for one picture per second, items for th
 
 ## Observations
 
+An explicit outfit without a rendered body sheet keeps its own puppet until a sheet is available. This covers NPCs sharing the player skeleton and disguises. Taking the outfit off restores the rendered player.
+
 - All 14 clips met the sampled rate, wrap and reach checks. Planted-foot drift peaked at 0.1 mm. The light attack reached its peak 2.5 ms early and the Husk 8 ms late.
 - 63 of 84 possible directed cuts exceed 6 cm before blending. This includes impossible cuts such as standing up directly from a final death pose. A 100 ms eased transition blends the layers and sockets. Sampling 12 joints at changes of upper or lower clip in the scripted fight gave a largest first-frame displacement of 3.42 cm across 60 changes at 24 Hz, and 0.27 cm across 57 changes at 60 Hz. These measurements cover the first frame of the transition. A swinging hand moves farther during the blow.
 - The six reference paintings produced 12 sheets. The street uses five paintings from ART-03 and twelve fresh ones. Total so far is 23 generated images, all used. The tool exposes no plan percentage, remaining allowance or per-image charge. No paid API was used. Of 769 rows in painted items, 17 have paintings here. One accepted image per remaining row would require 752 more before retries, subject to changes in scope.
@@ -41,6 +43,8 @@ Each crowd run drew 150 walking actors, warmed up for 40 frames and then sampled
 ## Capacity
 
 There are 356 photographed poses and 49 layer sheets per resolution. Reading all sheets into the engine took 0.518 s for full size and 0.122 s for half size. Texture allocation increased by 92.85 and 23.19 MB respectively. The current pack ships both resolutions to both targets.
+
+Run `python3 tools/artrender/pack.py` after a fresh web export to see the clips still missing from the release cut and the change in browser download. It rejects unplanned clips and changes in duration, mode or frame count. The full backlog remains visible through `tools/art/status.py`.
 
 The [approved cut](../art/proof_scope.csv) counts 12 samples per second for idle and 24 otherwise, rounding up and including the last pose for non-loops. It keeps the 14 proof clips first, then prioritises the player's and Husk's missing movements. Figures below scale the measured texture cost by frame count. Download projections use the entire proof delta per frame, including a proportional allowance for painting and metadata. Body size, wardrobe complexity, deduplication and the mix of paintings could change the result.
 

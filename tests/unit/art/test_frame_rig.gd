@@ -146,3 +146,19 @@ func test_first_frame_of_a_cut_eases_the_hand_then_reaches_the_new_pose() -> voi
 		assert_lt(hand.position.distance_to(before), Units.m(.06))
 		rig._film.display(&"aim", 0.33, &"idle", 0.0, 0.0, Vector2.ZERO, .15)
 		assert_almost_eq(hand.position.x, Units.m(.5), .01)
+
+
+func test_survivor_without_a_sheet_keeps_their_own_clothes() -> void:
+	var rig := ArtRig.new()
+	rig.rig_id = &"rig.player"
+	add_child_autofree(rig)
+	rig.set_process(false)
+	assert_true(rig._film.active)
+	rig.wear(&"survivor")
+	rig.advance(0.1)
+	assert_false(rig._film.active)
+	assert_false(rig.socket(&"pack").visible)
+	rig.take_off()
+	rig.advance(0.1)
+	assert_true(rig._film.active)
+	assert_true(rig.socket(&"pack").visible)
