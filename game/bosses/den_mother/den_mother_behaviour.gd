@@ -97,6 +97,14 @@ func hear(noise: NoiseEvent, loudness: float) -> void:
 		body.set_state(Infected.State.CHASE)
 
 
+func attack_animation() -> StringName:
+	if is_special():
+		return &"charge_ready"
+	if is_instance_valid(_box) and _obstacle == _box:
+		return &"smash_breaker"
+	return super()
+
+
 func wants_special(target: Node2D) -> bool:
 	var distance: float = _distance_m(target)
 	if distance < body.def.param("charge_nearest_m") or distance > body.def.param("charge_reach_m"):
@@ -147,6 +155,8 @@ func _act_attack(delta: float) -> void:
 
 func _tear_out_the_wiring() -> void:
 	_is_dark = true
+	if body.rig() != null:
+		body.rig().play(&"tear_wiring")
 	_box = null
 	cry("daze")
 	Events.fx.shake_requested.emit(SHAKE, SHAKE_SECONDS * 2.0)
@@ -159,6 +169,9 @@ func _tear_out_the_wiring() -> void:
 
 
 func _special_begins() -> void:
+	var look := body.rig() as DenMotherRig
+	if look != null:
+		look.charge()
 	_from = body.global_position
 	# An agent that never had a goal reports no velocity, and then the body would stand still.
 	var ahead: Vector2 = Vector2.from_angle(body.global_rotation)
@@ -184,6 +197,9 @@ func _special_runs(delta: float) -> bool:
 		if _is_dark:
 			_split_seconds = body.def.param("split_s")
 			CombatBody.of(body).stagger(_split_seconds)
+		var look := body.rig() as DenMotherRig
+		if look != null:
+			look.wall_impact(_is_dark)
 		return false
 	var run_m: float = Units.to_metres(body.global_position.distance_to(_from))
 	if _timer <= 0.0 or run_m >= body.def.param("charge_distance_m"):
@@ -252,6 +268,9 @@ func _call_brood() -> void:
 	if not body.is_inside_tree() or body.state == Infected.State.DEAD:
 		return
 	cry("brood")
+	var look := body.rig() as DenMotherRig
+	if look != null:
+		look.call_brood()
 	var room: int = body.def.param("brood_limit") as int - _brood_size()
 	var level: Layers.Level = LevelBody.level_of(body)
 	for nest: DenGrowth in _nests():
