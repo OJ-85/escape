@@ -80,6 +80,22 @@
       ],
       "additionalProperties": false,
       "properties": {
+        "dyes": {
+          "description": "Looks that reuse a garment sheet. Keep the puppet by default.",
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["sheet", "fabric", "trim", "cool"],
+            "additionalProperties": false,
+            "properties": {
+              "sheet": {"type": "string"},
+              "puppet": {"type": "string"},
+              "fabric": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"},
+              "trim": {"type": "string", "pattern": "^#[a-fA-F0-9]{6}$"},
+              "cool": {"type": "boolean"}
+            }
+          }
+        },
         "sets": {
           "type": "array",
           "items": {

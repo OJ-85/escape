@@ -50,8 +50,16 @@ func _layer(label: String) -> Sprite2D:
 	return sprite
 
 
-func dress(looks: Dictionary) -> void:
-	_looks = looks
+func dress(looks: Dictionary, lighting: ShaderMaterial = null) -> void:
+	_looks = looks.duplicate()
+	if lighting != null and _def.wardrobe != null:
+		for i: int in PARTS.size():
+			var layer := PARTS[i]
+			var look: String = looks.get(layer, "")
+			_looks[layer] = _def.wardrobe.sheet(look)
+			var cloth := _def.wardrobe.material(look, lighting)
+			_layers[i].material = cloth
+			_ghosts[i].material = cloth
 	_textures.clear()
 	_index = -1
 

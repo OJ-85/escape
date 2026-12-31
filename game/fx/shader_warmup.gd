@@ -5,6 +5,7 @@ extends SubViewport
 ## first lamp or the first bite.
 
 const SHADERS: Array[Shader] = [
+	preload("res://game/art/rig/fabric.gdshader"),
 	preload("res://game/fx/lighting/creature.gdshader"),
 	preload("res://game/fx/lighting/sight_memory.gdshader"),
 	preload("res://game/fx/lighting/sky_shadows.gdshader"),
