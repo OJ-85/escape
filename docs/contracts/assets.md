@@ -32,6 +32,22 @@ Art is drawn at 128 pixels per metre and shown at a quarter of that size. Charac
 
 `tools/validate/check_assets.py` fails when an entry has no file or a file has no entry.
 
+## Replacing generated art
+
+| Contents | Final files | Manifest |
+| --- | --- | --- |
+| Paintings fitted by `tools/artpaint/` | `assets/generated/painted/` | `assets/manifest/painted_<item>.json` |
+| Sheets rendered by `tools/artrender/` | `assets/generated/rendered/` | `assets/manifest/rendered_<item>.json` |
+
+Use a lower-case item name such as `art_33`. Each ID has one owner. Keep its size and pivot from [the inventory](../art/assets.csv), with `origin` set to `generated` and `licence` to `project`. Give each colour, normal and shine file its own manifest entry when the public ID points to a CanvasTexture.
+
+Move the ID in one pull request.
+
+1. Find the decorator in `tools/artgen/artgen/generators/`. Remove just the decorator for that ID. A sprite and its icon may share a function. Check for aliases in other manifests, including the regional wall, floor and roof tiles. Give aliases their own files before retiring the shared path.
+2. Run `make art`. It regenerates the original manifest and contact sheet and removes the obsolete files. Its byte check still covers every remaining old asset.
+3. Install the replacement with the same public ID. For paintings follow [the recipe instructions](../features/art_paint.md). Record the final hashes and commit the recipe or rendering script with the generated files. Keep uncut paintings out of Git.
+4. Run `make import` and `make validate` if the installer deferred them. Commit the import sidecars with the manifest. Check the result in the running game under a moving light before updating any affected golden screenshots.
+
 ## Licence ledger
 
 Every licensed or commissioned file, and every addon, needs a row in `assets/ledger/<feature>.csv` with the columns `path,name,author,source,licence`. A row for a folder covers its contents.
