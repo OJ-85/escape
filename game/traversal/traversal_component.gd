@@ -13,13 +13,17 @@ const LOCK: StringName = &"traversal"
 const GRAPPLE_ITEM: StringName = &"item.grapple_line"
 const TOOL_SLOT: StringName = &"tool"
 const AGILITY: StringName = &"agility"
-## Which pose of the rig comes closest to each move.
+## Base poses. A window and an exhausted vault have their own variants.
 const POSES: Dictionary[StringName, StringName] = {
-	TraversalMove.VAULT: &"shove",
-	TraversalMove.JUMP: &"shove",
-	TraversalMove.CLIMB: &"shove",
-	TraversalMove.MANTLE: &"shove",
-	TraversalMove.GRAPPLE: &"shove",
+	TraversalMove.VAULT: &"vault",
+	TraversalMove.JUMP: &"jump",
+	TraversalMove.CLIMB: &"climb",
+	TraversalMove.MANTLE: &"mantle",
+	TraversalMove.GRAPPLE: &"grapple",
+	TraversalMove.ZIPLINE: &"zip",
+	TraversalMove.SLIDE: &"slide",
+	TraversalMove.ROLL: &"dodge",
+	TraversalMove.DROP: &"drop",
 }
 
 ## Unlocked late in the game. Whoever grants it also saves it.
@@ -30,7 +34,7 @@ var probe: TraversalProbe = null
 var current: TraversalMove = null
 
 var _player: PlayerController = null
-var _visual: Node2D = null
+var _motion: TraversalMotion
 var _tuning: TuningTable = Content.tuning(&"traversal")
 var _time: float = 0.0
 var _buffer: float = 0.0
@@ -54,7 +58,8 @@ func _exit_tree() -> void:
 
 func _ready() -> void:
 	_player = Components.entity_of(self) as PlayerController
-	_visual = _player.get_node("Visual") as Node2D
+	_motion = TraversalMotion.new(_player.get_node("Visual") as ArtRig)
+	add_child(_motion)
 	var shape: CollisionShape2D = _player.get_node("Shape")
 	probe = TraversalProbe.new(_player, (shape.shape as CircleShape2D).radius)
 	_player.modifiers.stamina_cost.append(flow.stamina_factor)
@@ -148,11 +153,13 @@ func use_link(link: TraversalLink) -> void:
 func perform(move: TraversalMove) -> bool:
 	if current != null or not move.is_possible():
 		return false
+	var slow_vault := false
 	if move.stamina > 0.0 and not _player.stamina.try_spend(move.stamina):
 		# Fear gets anyone over a fence, only not quickly.
 		if move.kind != TraversalMove.VAULT:
 			move.refusal = TraversalMove.TIRED
 			return false
+		slow_vault = true
 		move.seconds *= _tuning.number("tired_factor")
 	current = move
 	_time = 0.0
@@ -165,8 +172,7 @@ func perform(move: TraversalMove) -> bool:
 		_player.rotation = move.direction().angle()
 	if move.kind != TraversalMove.SLIDE and move.kind != TraversalMove.ROLL:
 		_player.collision_mask = 0
-	if POSES.has(move.kind):
-		(_visual as ArtRig).play(POSES[move.kind], move.seconds)
+	_motion.begin(move, POSES[move.kind], slow_vault)
 	started.emit(move)
 	return true
 
@@ -228,13 +234,13 @@ func _advance(delta: float) -> void:
 		return
 	_time = minf(_time + delta, current.seconds)
 	var share: float = _time / current.seconds
-	_visual.scale = Vector2.ONE * (1.0 + _swell * sin(share * PI))
 	if current.kind == TraversalMove.SLIDE or current.kind == TraversalMove.ROLL:
 		var way: Vector2 = (current.to - current.from) * delta / current.seconds
 		if _player.move_and_collide(way) != null:
 			share = 1.0
 	else:
 		_player.global_position = current.from.lerp(current.to, share)
+	_motion.step(share, _swell)
 	if share < 1.0:
 		return
 	if current.changes_level():
@@ -296,10 +302,10 @@ func _land_from_drop(drop: TraversalMove) -> void:
 	HealthComponent.of(_player).apply_damage(hurt)
 
 
-func _release() -> void:
+func _release(interrupted: bool = false) -> void:
 	current = null
 	_is_landing = false
-	_visual.scale = Vector2.ONE
+	_motion.end(interrupted)
 	var body: LevelBody = LevelBody.of(_player)
 	_player.collision_mask = Layers.mask(body.collides_with, body.level)
 	_player.set_control_lock(LOCK, false)
@@ -311,7 +317,7 @@ func _on_staggered(_seconds: float) -> void:
 		return
 	if current.kind in [TraversalMove.CLIMB, TraversalMove.MANTLE]:
 		var move: TraversalMove = current
-		_release()
+		_release(true)
 		_player.global_position = move.from
 		move.refusal = TraversalMove.BLOCKED
 		flow.reset()
