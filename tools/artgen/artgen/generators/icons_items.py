@@ -165,7 +165,6 @@ def bloom(c):
 # --- Medicine
 
 
-@icon("items.bandage")
 def bandage(c):
     c.paint(box(c.x, c.y, 22, 26, 62, 24, 2), p.LINEN, lift=5, bevel=3, grain=0.12)
     _cross(c, 38, 26, 15)
@@ -251,7 +250,6 @@ def _can(c, y, height, colour, wide=62):
         c.paint(box(c.x, c.y, 0, at, wide + 3, 5, 2), p.STEEL, lift=wide * 0.34, bevel=wide * 0.4, shine=0.9)
 
 
-@icon("items.canned_food", label=p.BRICK, bad=False)
 @icon("viral.tainted_rations", label=rgb("6d6a4a"), bad=True)
 def canned_food(c, label, bad):
     _can(c, 8, 72, FOOD_CAN)
@@ -270,7 +268,6 @@ def canned_food(c, label, bad):
     c.finish(outline=0.5)
 
 
-@icon("items.water_bottle")
 def water_bottle(c):
     blue = rgb("7f9ba3")
     body = np.minimum(box(c.x, c.y, 0, 14, 44, 76, 9), segment(c.x, c.y, 0, -22, 0, -38, 19, 9))
@@ -370,7 +367,6 @@ def lockpick(c):
     c.finish(outline=0.5)
 
 
-@icon("items.battery", turn=14)
 def battery(c):
     for x in (-21, 21):
         c.paint(box(c.x, c.y, x, -44, 12, 9, 2), p.STEEL, lift=8, bevel=4, shine=0.9)

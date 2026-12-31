@@ -76,7 +76,6 @@ def _leaves(c, cell, more, colours):
 LEAVES = (rgb("7d5a2f"), rgb("6b4027"), rgb("8a7440"))
 
 
-@tile("millrace.concrete")
 def millrace_concrete(c):
     _base(c, rgb("837a68"), 0.24)
     _speck(c, 5.0, rgb("9a917d"), 0.25, 0.4, 0.4)
@@ -85,7 +84,6 @@ def millrace_concrete(c):
     c.finish()
 
 
-@tile("millrace.asphalt")
 def millrace_asphalt(c):
     """Bleached by forty summers, with the stones showing."""
     _base(c, rgb("585650"), 0.26)
@@ -96,7 +94,6 @@ def millrace_asphalt(c):
     c.finish()
 
 
-@tile("millrace.grass")
 def millrace_grass(c):
     _blades(c, p.DIRT, rgb("626838"), rgb("94834f"), 0.45, 9500, 8, 0.18)
     _leaves(c, 14.0, 0.86, LEAVES)

@@ -32,6 +32,16 @@ class PaintTest(unittest.TestCase):
         im.save(self.source)
         install(self.root, "art_33", self.source, self.recipe)
 
+    def test_portrait_with_space_for_dialogue_frame(self) -> None:
+        with Image.open(self.source) as im:
+            portrait = dict(kind="portrait", margin=25)
+            result = crop(im, portrait, (152, 180))
+            self.assertEqual(result.size, (152, 180))
+            self.assertEqual(result.getpixel((20, 90))[3], 0)
+            self.assertEqual(result.getpixel((76, 90))[3], 255)
+            with self.assertRaisesRegex(ValueError, "double resolution"):
+                crop(im, portrait, (190, 210))
+
     def test_roundtrip_and_slopes(self) -> None:
         check(self.root)
         with Image.open(str(self.base) + "_n.png") as im:

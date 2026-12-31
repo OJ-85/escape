@@ -135,3 +135,41 @@ func test_half_size_keeps_pivot_and_world_extent() -> void:
 	var normal := ArtRigDef.new()
 	normal.frames = "sheet.rigs.worker"
 	assert_eq(normal.sheet_id(&"idle", "head", "", true), &"sheet.rigs.worker.idle.head_web")
+
+
+func test_first_frame_of_a_cut_eases_the_hand_then_reaches_the_new_pose() -> void:
+	for rate: float in [24.0, 60.0]:
+		var rig := _rig()
+		var hand := rig.socket(&"hand_r")
+		var before := hand.position
+		rig._film.display(&"aim", 0.33, &"idle", 0.0, 0.0, Vector2.ZERO, 1.0 / rate)
+		assert_lt(hand.position.distance_to(before), Units.m(.06))
+		rig._film.display(&"aim", 0.33, &"idle", 0.0, 0.0, Vector2.ZERO, .15)
+		assert_almost_eq(hand.position.x, Units.m(.5), .01)
+
+
+func test_survivor_without_a_sheet_keeps_their_own_clothes() -> void:
+	var rig := ArtRig.new()
+	rig.rig_id = &"rig.player"
+	add_child_autofree(rig)
+	rig.set_process(false)
+	assert_true(rig._film.active)
+	rig.wear(&"survivor")
+	rig.advance(0.1)
+	assert_false(rig._film.active)
+	assert_false(rig.socket(&"pack").visible)
+	rig.take_off()
+	rig.advance(0.1)
+	assert_true(rig._film.active)
+	assert_true(rig.socket(&"pack").visible)
+
+
+func test_culled_swing_keeps_contact_time_when_sampling_the_hand() -> void:
+	var rig := _rig()
+	var hand := rig.socket(&"hand_r")
+	rig.hide()
+	rig.swing(&"attack_light", .45, .35)
+	for step: int in 28:
+		rig._process(1.0 / 60)
+		rig.advance(0.0)
+	assert_almost_eq(hand.position.x, Units.m(.5), .01)

@@ -15,14 +15,20 @@ def align(n: int) -> int:
     return (n + 3) // 4 * 4
 
 
-def pack(shots: list[Shot]) -> tuple[list, list]:
+def pack(shots: list[Shot], alternate: list[Shot] | None = None) -> tuple[list, list]:
     frames, cells, seen = [], [], {}
     x = y = bottom = width = 0
-    for shot in shots:
-        left, top, right, base = shot[0].getbbox()
+    for i, shot in enumerate(shots):
+        image = shot[0]
+        if alternate:
+            # Cycles can put an antialiased edge in a different pixel in another column.
+            image = Image.alpha_composite(image, alternate[i][0])
+        left, top, right, base = image.getbbox()
         rect = (left // 4 * 4, top // 4 * 4, align(right), align(base))
         tiles = [im.crop(rect) for im in shot]
         key = (tiles[0].size, *(im.tobytes() for im in tiles))
+        if alternate:
+            key = (key, *(im.crop(rect).tobytes() for im in alternate[i]))
         if key not in seen:
             w, h = tiles[0].size
             if x + w + GUTTER * 2 > 1024:
@@ -45,8 +51,9 @@ def pack(shots: list[Shot]) -> tuple[list, list]:
     return frames, sheets
 
 
-def save(root: Path, name: str, clip: str, layer: str, shots: list[Shot]) -> tuple[list, list]:
-    frames, sheets = pack(shots)
+def save(root: Path, name: str, clip: str, layer: str, shots: list[Shot],
+         alternate: list[Shot] | None = None) -> tuple[list, list]:
+    frames, sheets = pack(shots, alternate)
     entries = []
     for scale, suffix in [(1, ""), (2, "_web")]:
         ident = f"{name}.{clip}.{layer}{suffix}"

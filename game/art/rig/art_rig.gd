@@ -25,6 +25,8 @@ var def: ArtRigDef = null
 var velocity: Vector2 = Vector2.ZERO
 
 var _film: ArtRigFrames = null
+var _outfit: String = ""
+var _undrawn: float = 0.0
 var _moving: bool = false
 var _body: Node2D = null
 var _parts: Dictionary[StringName, Node2D] = {}
@@ -88,6 +90,8 @@ func _process(delta: float) -> void:
 	else:
 		# Or a blow that comes into view would lag behind the one that hurts.
 		_run_action(delta)
+		if _film != null:
+			_undrawn = minf(_undrawn + delta, ArtRigFrames.FADE)
 
 
 ## Plays an action once, or a hold until `release`. `seconds` stretches it to fit.
@@ -161,6 +165,7 @@ func release() -> void:
 ## Puts on the clothes `sprite.people.<look>_<part>`, on a rig that has the player's parts.
 ## A part that the look does not have, such as a pack, is not shown.
 func wear(look: StringName) -> void:
+	_outfit = String(look)
 	if _film != null:
 		_film.puppet()
 		_film.dress({"body": String(look), "legs": String(look), "head": String(look)})
@@ -176,6 +181,7 @@ func wear(look: StringName) -> void:
 
 ## Back into the clothes that the rig came with.
 func take_off() -> void:
+	_outfit = ""
 	if _film != null:
 		_film.puppet()
 		_film.dress({})
@@ -190,6 +196,7 @@ func take_off() -> void:
 ## Makes it somebody: clothes, a head, a build and a posture out of the wardrobe of its
 ## definition. The same name always gives the same one.
 func become(who: String) -> void:
+	_outfit = ""
 	var person: ArtRigWardrobe.Person = def.wardrobe.pick(who, def.targets)
 	for piece: Dictionary in def.parts:
 		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
@@ -288,6 +295,7 @@ func advance(delta: float) -> void:
 		_run_action(delta)
 		if _advance_frames(delta):
 			return
+		_undrawn = 0.0
 		_film.puppet()
 	_pose.fill(Vector3.ZERO)
 	for index: int in _slouch.size():
@@ -339,6 +347,15 @@ func _advance_frames(delta: float) -> bool:
 			lower = upper
 	if not def.baked.has(upper) or not def.baked.has(lower):
 		return false
+	# NPCs and disguises share the player skeleton. Never put the helmet back on them.
+	if (
+		_outfit != ""
+		and (
+			def.sheet_id(upper, "body", _outfit, _film.half)
+			== def.sheet_id(upper, "body", "", _film.half)
+		)
+	):
+		return false
 	_shown_speed = velocity.length()
 	var stride: float = def.clips[lower].stride
 	if moving and stride > 0:
@@ -357,7 +374,11 @@ func _advance_frames(delta: float) -> bool:
 		_step_flinch(delta)
 	_body.position = Vector2.ZERO
 	_body.rotation = 0.0
-	_film.display(upper, share, lower, phase, _heading if stride > 0 else 0.0, _flinch, delta)
+	# A socket can be sampled between draws. Only the fade still owes this time.
+	_film.display(
+		upper, share, lower, phase, _heading if stride > 0 else 0.0, _flinch, delta + _undrawn
+	)
+	_undrawn = 0.0
 	return true
 
 

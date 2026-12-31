@@ -77,7 +77,7 @@ def inspect_image(recipe: Recipe, data: bytes, size: list[int]) -> None:
             raise ValueError("wrong dimensions or format")
         rgba = np.array(im.convert("RGBA"))
     alpha = rgba[..., 3]
-    if recipe["kind"] in ("prop", "icon"):
+    if recipe["kind"] in ("prop", "icon") or (recipe["kind"] == "portrait" and "margin" in recipe):
         border = np.concatenate((alpha[0], alpha[-1], alpha[:, 0], alpha[:, -1]))
         if np.count_nonzero(border == 0) < len(border) // 2 or not np.any(alpha >= 240):
             raise ValueError("needs true transparency and a visible subject")

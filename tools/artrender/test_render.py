@@ -33,6 +33,18 @@ class RenderTest(unittest.TestCase):
         self.assertEqual(run.returncode, int(bool(error)), run.stderr)
         self.assertIn(error, run.stderr)
 
+    def test_husk_coat(self) -> None:
+        self.bake("--model", "husk", "--only", "attack")
+        self.verify()
+        rig = json.loads((self.root / "content/rigs/husk.json").read_text())
+        self.assertEqual(set(rig["clips"][0]["frames"][0]), {"legs", "body", "head"})
+        folder = self.root / "assets/generated/rendered/husk/attack"
+        for suffix in ("", "_web"):
+            regular = (folder / f"body{suffix}.png").read_bytes()
+            coat = (folder / f"body_coat{suffix}.png").read_bytes()
+            self.assertEqual(regular[16:24], coat[16:24])
+            self.assertNotEqual(regular, coat)
+
     def test_isolated_rebuild(self) -> None:
         def hashes() -> dict:
             return {p: hashlib.sha256(p.read_bytes()).digest() for p in self.root.rglob("*") if p.is_file()}

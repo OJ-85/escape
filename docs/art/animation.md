@@ -6,7 +6,7 @@ What "commercial level" means here, and how to get there. Clips are listed in [c
 
 Characters become **frame animation photographed from 3D bodies.** A script builds the body in Blender, a skeleton moves it, and a camera straight above takes every frame with its colours, slopes and shine. Limbs then turn, bend and get shorter by themselves, light falls right on them in every pose, and new clothes need no new movement.
 
-Tried on 2026-12-30 in a cloud container without a graphics card: `pip install bpy` (5.3.1, 1.1 GB with its environment) builds, rigs and renders without a display, at 0.33 seconds for a frame of 192 by 192 pixels with 16 samples. The real bodies, their look and their size in memory have not been tried. That is what ART-07 is for. Should it fail there, the fallback is today's puppet with more parts, each drawn at several angles.
+Tried on 2026-12-30 in a cloud container without a graphics card: `pip install bpy` (5.3.1, 1.1 GB with its environment) builds, rigs and renders without a display, at 0.33 seconds for a frame of 192 by 192 pixels with 16 samples. The [ART-07 proof](../features/art_proof.md) measures the player and Husk on the software renderer. Olli approved the look, movement and size on 2026-12-31. Keep the existing puppets for movements outside the current pack.
 
 What must hold for the engine side (ART-05):
 
@@ -73,9 +73,9 @@ A clip is done when all of this is true. ART-06 measures the first five.
 
 ## Limits
 
-Set by ART-07 after measuring; until then these are the aims.
+Approved at ART-07. Treat the size limits below as ceilings. The [measured proof](../features/art_proof.md) puts more precise limits on how much animation fits. Use decimal MB and count both sets of textures in today's downloads.
 
-| What | Aim |
+| What | Ceiling |
 | --- | --- |
 | Pictures of bodies in graphics memory at once | 350 MB on a computer, 150 MB in the browser with sheets of half size |
 | Download | at most 150 MB more for the full game, 30 MB more before the browser version starts |
@@ -83,3 +83,12 @@ Set by ART-07 after measuring; until then these are the aims.
 | Loading a region | under 10 seconds |
 
 So load only bodies that a region can show, cut empty borders off frames, store each frame once, and keep slow idling at 12 frames. Clothes are rendered only for the clips that their wearers play.
+
+
+### Approved release cut
+
+The [scope table](proof_scope.csv) marks the first 30 clips for the current pack. It keeps both proof bodies, adds the missing traversal movements and limits the two releases to 671 new frames each. Recheck at 24 MB of additional browser download. That leaves 6 MB for other changes before the limit. Charge new paintings against it too.
+
+At the measured density, cap the resident set at 1,200 full-size frames or 2,000 half-size frames. This allows about 313 MB or 130 MB of sheets, leaving room for variation. Check actual bytes first, especially with larger enemies or extra clothes. Aim for under five seconds to load Millrace before adding any optional sheets.
+
+The next 76 clips would require separate exports and eviction of unused sheets. Keep the remaining 466 deferred. The full inventory stays in [clips.csv](clips.csv) for tracking, including the work that would remain on puppets. No backlog item is signed off by this cut.

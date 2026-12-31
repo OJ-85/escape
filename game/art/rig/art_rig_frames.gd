@@ -10,7 +10,7 @@ var active: bool = false
 var _body: Node2D
 var _def: ArtRigDef
 var _puppet: Array[Sprite2D] = []
-var _original: Dictionary[Sprite2D, Texture2D] = {}
+var _original: Dictionary[Sprite2D, Color] = {}
 var _layers: Array[Sprite2D] = []
 var _ghosts: Array[Sprite2D] = []
 var _looks: Dictionary = {}
@@ -20,6 +20,7 @@ var _from: Dictionary[StringName, Transform2D] = {}
 var _animation: StringName = &""
 var _legs: StringName = &""
 var _weight: float = 1.0
+var _elapsed: float = FADE
 var _index: int = -1
 var _leg_index: int = -1
 var _upper: Dictionary = {}
@@ -58,7 +59,7 @@ func dress(looks: Dictionary) -> void:
 func puppet() -> void:
 	if active:
 		for sprite: Sprite2D in _puppet:
-			sprite.texture = _original[sprite]
+			sprite.self_modulate = _original[sprite]
 		for sprite: Sprite2D in _layers + _ghosts:
 			sprite.visible = false
 		_animation = &""
@@ -123,13 +124,15 @@ func _transition() -> void:
 	if not active:
 		active = true
 		for sprite: Sprite2D in _puppet:
-			_original[sprite] = sprite.texture
-			sprite.texture = null
+			# Keep the selected wardrobe and any children attached to these sockets.
+			_original[sprite] = sprite.self_modulate
+			sprite.self_modulate.a = 0.0
 		for layer: Sprite2D in _layers:
 			layer.modulate.a = 1.0
 		_weight = 1.0
 		return
 	_weight = 0.0
+	_elapsed = 0.0
 	for key: StringName in _sockets:
 		var node: Node2D = _sockets[key]
 		_from[key] = Transform2D(node.rotation, node.position)
@@ -174,7 +177,11 @@ func display(
 	var a := sample(top, time)
 	var b := sample(bottom, phase)
 	if _weight < 1.0:
-		_weight = minf(1, _weight + delta / FADE)
+		# A cut can land anywhere between two draws. Sample the first interval at
+		# its midpoint and ease both ends so the sockets do not snap on the cut.
+		_elapsed += delta * (0.5 if change and delta < FADE else 1.0)
+		var u := clampf(_elapsed / FADE, 0.0, 1.0)
+		_weight = u * u * u * (u * (u * 6.0 - 15.0) + 10.0)
 		for i: int in PARTS.size():
 			_layers[i].modulate.a = _weight
 			_ghosts[i].modulate.a = 1.0 - _weight
