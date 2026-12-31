@@ -55,6 +55,12 @@ func _ready() -> void:
 	add_child(_picture)
 
 
+## Only offset the picture. Keep the planned flight and collision origin unchanged.
+func show_launch_from(hand: Vector2) -> void:
+	_picture.global_position = hand
+	create_tween().tween_property(_picture, "position", Vector2.ZERO, .075)
+
+
 func _physics_process(delta: float) -> void:
 	if _flight.has_landed:
 		_fuse -= delta
