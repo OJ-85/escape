@@ -37,3 +37,17 @@ Godot 4.8, software OpenGL, 150 visible bodies. Each run warmed up for 40 frames
 | Puppet | 3.43 | 18.50 | 24.38 |
 
 For the five worker clips the imported texture files totalled 2,051,290 bytes at full size and 1,058,262 at half size. With four bytes per colour and normal pixel, one per shine pixel and mipmaps, the decoded estimates were 23.82 MB and 5.96 MB. Keep the renderer's lossy setting for large colour and normal images and use the smaller sheets on web. Disk compression alone saves no decoded memory. This choice controls residency. Export size also depends on which files are packed.
+
+## Sharing a garment between looks
+
+A rig can now supply a `looks.dyes` table. Each key is the same look name used in its wardrobe. For example, this uses the coat's geometry, lit normals and specular response at both resolutions.
+
+```json
+{"linen": {"sheet": "coat", "fabric": "#9b9993", "trim": "#d6b587", "cool": true}}
+```
+
+Set `cool` for the blue coat and denim. Leave it false for the rust jacket. The shader measures the red and blue channels before applying the creature's shade and the crossfade. It keeps neutral skin out of the cloth mask. Trim follows the original wear and stitching. The wardrobe caches one material per dyed look. No texture is copied at runtime.
+
+The puppet keeps its own outfit unless an entry specifies `puppet`, the suffix of a garment it can borrow. Check the borrowed torso and sleeve together. Neutral fabrics take little dye. These are sample combinations in Godot, with the walk and blow above and the older puppet parts underneath. There are only two rendered body sheets per motion here.
+
+![Garments on a shared rig](../../tests/unit/art/fixtures/cloth.jpg)

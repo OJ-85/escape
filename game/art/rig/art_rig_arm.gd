@@ -52,6 +52,10 @@ func wear(upper_id: StringName, lower_id: StringName) -> void:
 	dress(_lower, lower_id)
 
 
+func set_sleeve_material(material: ShaderMaterial) -> void:
+	_upper.material = material
+
+
 ## Puts another picture on a sprite, at its own pivot.
 static func dress(sprite: Sprite2D, id: StringName) -> void:
 	sprite.texture = Assets.texture(id)

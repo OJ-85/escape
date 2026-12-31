@@ -76,9 +76,9 @@ func _ready() -> void:
 	_build()
 	if not def.frames.is_empty() and not def.baked.is_empty():
 		_film = ArtRigFrames.new(_body, def)
+	_light_up()
 	if def.wardrobe != null:
 		become(_who())
-	_light_up()
 	LevelBody.follow(self, _apply_level)
 	advance(0.0)
 
@@ -166,9 +166,10 @@ func release() -> void:
 ## A part that the look does not have, such as a pack, is not shown.
 func wear(look: StringName) -> void:
 	_outfit = String(look)
+	_cloth(_lit)
 	if _film != null:
 		_film.puppet()
-		_film.dress({"body": String(look), "legs": String(look), "head": String(look)})
+		_film.dress({"body": String(look), "legs": String(look), "head": String(look)}, _lit)
 	for piece: Dictionary in def.parts:
 		var id: StringName = _picture_of(look, piece["sprite"] as String)
 		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
@@ -181,10 +182,11 @@ func wear(look: StringName) -> void:
 
 ## Back into the clothes that the rig came with.
 func take_off() -> void:
+	_cloth(_lit)
 	_outfit = ""
 	if _film != null:
 		_film.puppet()
-		_film.dress({})
+		_film.dress({}, _lit)
 	for piece: Dictionary in def.parts:
 		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
 		sprite.visible = true
@@ -193,11 +195,19 @@ func take_off() -> void:
 		arm.wear(arm.upper, arm.lower)
 
 
+func _cloth(cloth: ShaderMaterial) -> void:
+	if _parts.has(TORSO):
+		(_parts[TORSO] as Sprite2D).material = cloth
+	for arm: ArtRigArm in _arms.values():
+		arm.set_sleeve_material(cloth)
+
+
 ## Makes it somebody: clothes, a head, a build and a posture out of the wardrobe of its
 ## definition. The same name always gives the same one.
 func become(who: String) -> void:
 	_outfit = ""
 	var person: ArtRigWardrobe.Person = def.wardrobe.pick(who, def.targets)
+	_cloth(def.wardrobe.material(person.looks.get("torso", ""), _lit, true))
 	for piece: Dictionary in def.parts:
 		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
 		ArtRigArm.dress(sprite, person.picture(piece["sprite"] as String))
@@ -205,13 +215,7 @@ func become(who: String) -> void:
 		arm.wear(person.picture(arm.upper), person.picture(arm.lower))
 	if _film != null:
 		_film.puppet()
-		_film.dress(
-			{
-				"body": person.looks.get("torso", ""),
-				"legs": person.looks.get("leg", ""),
-				"head": person.looks.get("head", "")
-			}
-		)
+		_film.dress(person.layers(), _lit)
 	_body.scale = person.build
 	_body.modulate = person.shade
 	_clock = person.clock
