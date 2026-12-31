@@ -18,6 +18,10 @@ func wants_special(target: Node2D) -> bool:
 	return body.perception.sees_target and can_attack(target)
 
 
+func attack_animation() -> StringName:
+	return &"grab" if is_special() else super()
+
+
 func holds() -> Node2D:
 	return _held if is_instance_valid(_held) else null
 
@@ -43,6 +47,9 @@ func _special_runs(delta: float) -> bool:
 	if _until_bite <= 0.0:
 		_until_bite = body.def.param("bite_seconds")
 		body.strike()
+		var look := body.rig() as InfectedCrawlerRig
+		if look != null:
+			look.bite(_until_bite)
 	return true
 
 
