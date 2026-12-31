@@ -154,7 +154,8 @@ func _on_died(info: DamageInfo) -> void:
 	velocity = Vector2.ZERO
 	_corpse_seconds = _tuning.number("corpse_s")
 	($Agent as NavigationAgent2D).avoidance_enabled = false
-	rig.play(&"dead")
+	rig.hold(&"hand_r", &"")
+	CombatFall.start(rig, info)
 	HumanDrops.leave(self, not has_given_up)
 	# The dead lie below everything that still moves.
 	rig.z_index = -1
