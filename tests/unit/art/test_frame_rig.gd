@@ -162,3 +162,14 @@ func test_survivor_without_a_sheet_keeps_their_own_clothes() -> void:
 	rig.advance(0.1)
 	assert_true(rig._film.active)
 	assert_true(rig.socket(&"pack").visible)
+
+
+func test_culled_swing_keeps_contact_time_when_sampling_the_hand() -> void:
+	var rig := _rig()
+	var hand := rig.socket(&"hand_r")
+	rig.hide()
+	rig.swing(&"attack_light", .45, .35)
+	for step: int in 28:
+		rig._process(1.0 / 60)
+		rig.advance(0.0)
+	assert_almost_eq(hand.position.x, Units.m(.5), .01)

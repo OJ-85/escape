@@ -26,6 +26,7 @@ var velocity: Vector2 = Vector2.ZERO
 
 var _film: ArtRigFrames = null
 var _outfit: String = ""
+var _undrawn: float = 0.0
 var _moving: bool = false
 var _body: Node2D = null
 var _parts: Dictionary[StringName, Node2D] = {}
@@ -89,6 +90,8 @@ func _process(delta: float) -> void:
 	else:
 		# Or a blow that comes into view would lag behind the one that hurts.
 		_run_action(delta)
+		if _film != null:
+			_undrawn = minf(_undrawn + delta, ArtRigFrames.FADE)
 
 
 ## Plays an action once, or a hold until `release`. `seconds` stretches it to fit.
@@ -292,6 +295,7 @@ func advance(delta: float) -> void:
 		_run_action(delta)
 		if _advance_frames(delta):
 			return
+		_undrawn = 0.0
 		_film.puppet()
 	_pose.fill(Vector3.ZERO)
 	for index: int in _slouch.size():
@@ -370,7 +374,11 @@ func _advance_frames(delta: float) -> bool:
 		_step_flinch(delta)
 	_body.position = Vector2.ZERO
 	_body.rotation = 0.0
-	_film.display(upper, share, lower, phase, _heading if stride > 0 else 0.0, _flinch, delta)
+	# A socket can be sampled between draws. Only the fade still owes this time.
+	_film.display(
+		upper, share, lower, phase, _heading if stride > 0 else 0.0, _flinch, delta + _undrawn
+	)
+	_undrawn = 0.0
 	return true
 
 
