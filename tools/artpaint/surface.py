@@ -1,0 +1,136 @@
+"""Fit paintings and derive the maps using the same coordinates as the old sprites."""
+
+from typing import Any
+
+import numpy as np
+from PIL import Image, ImageFilter, ImageOps
+
+from artgen import noise, palette
+from artgen.canvas import Canvas
+from artgen.png import encode, to_bytes
+
+Recipe = dict[str, Any]
+RESERVED = {"bone": ["BONE"], "damage": ["BLOOD", "BLOOD_DARK"], "uv": ["UV"]}
+LIMIT = 44  # distance in 8-bit RGB after the canvas pass
+
+
+def closest(rgb: np.ndarray, allow: list[str]) -> tuple[np.ndarray, np.ndarray]:
+    exclude = {name for tag, names in RESERVED.items() if tag not in allow for name in names}
+    best = np.full(rgb.shape[:2], np.inf)
+    colour = np.zeros_like(rgb)
+    for name, value in vars(palette).items():
+        if not name.isupper() or name in exclude:
+            continue
+        d = np.sum((rgb - np.asarray(value) * 255) ** 2, axis=2)
+        mask = d < best
+        colour[mask] = np.asarray(value) * 255
+        best[mask] = d[mask]
+    return colour, np.sqrt(best)
+
+
+def reserved(rgb: np.ndarray) -> dict[str, np.ndarray]:
+    r, g, b = rgb.transpose(2, 0, 1)
+    return {
+        "bone": np.linalg.norm(rgb - np.array(palette.BONE) * 255, axis=2) <= 4,
+        "damage": (r > 43) & (r > 2.4 * g) & (r > 2.4 * b),
+        "uv": (b > 130) & (b > 1.3 * r) & (b > 1.55 * g) & (r > g),
+    }
+
+
+def pull(rgb: np.ndarray, allow: list[str]) -> np.ndarray:
+    near, distance = closest(rgb, allow)
+    amount = np.minimum(0.82, (LIMIT - 2) / np.maximum(1, distance))
+    result = near + (rgb - near) * amount[..., None]
+    for tag, mask in reserved(result.round()).items():
+        if tag not in allow:
+            result[mask] = near[mask]
+    return result.clip(0, 255)
+
+
+def crop(source: Image.Image, recipe: Recipe, size: tuple[int, int]) -> Image.Image:
+    im = source.convert("RGBA")
+    if "crop" in recipe:
+        x, y, right, bottom = recipe["crop"]
+        if not (0 <= x < right <= im.width and 0 <= y < bottom <= im.height):
+            raise ValueError("crop falls outside painting")
+        im = im.crop((x, y, right, bottom))
+    if recipe["kind"] == "prop":
+        if "key" in recipe:
+            rgba = np.array(im).astype(float)
+            key = np.array(recipe["key"])
+            opacity = np.clip((np.linalg.norm(rgba[..., :3] - key, axis=2) - 16) / 55, 0, 1)
+            rgba[..., :3] = key + (rgba[..., :3] - key) / np.maximum(opacity[..., None], 0.01)
+            rgba[..., 3] *= opacity
+            im = Image.fromarray(rgba.clip(0, 255).astype(np.uint8))
+        alpha = im.getchannel("A").filter(ImageFilter.MedianFilter(3))
+        im.putalpha(alpha.point(lambda v: 0 if v < recipe.get("cutoff", 12) else v))
+    if recipe["kind"] in ("prop", "icon"):
+        if im.getchannel("A").getextrema()[0] != 0 or not im.getbbox():
+            raise ValueError("cutout needs a transparent background and visible paint")
+        im = im.crop(im.getbbox())
+        margin = recipe.get("margin", 6)
+        bounds = tuple(v - margin * 2 for v in size)
+        if margin < 1 or min(bounds) <= 0:
+            raise ValueError("invalid margin")
+        fitted = ImageOps.contain(im, bounds, Image.Resampling.LANCZOS)
+        if min(im.width / fitted.width, im.height / fitted.height) < 1.99:
+            raise ValueError("paint at double resolution or larger")
+        out = Image.new("RGBA", size)
+        xy = recipe.get("offset", [(size[0] - fitted.width) // 2, (size[1] - fitted.height) // 2])
+        if any(a < 0 or a + b > c for a, b, c in zip(xy, fitted.size, size, strict=True)):
+            raise ValueError("offset clips painting")
+        out.paste(fitted, tuple(xy))
+        return out
+    if im.width < size[0] * 2 or im.height < size[1] * 2:
+        raise ValueError("paint at double resolution or larger")
+    return ImageOps.fit(im, size, Image.Resampling.LANCZOS)
+
+
+def repeat(rgb: np.ndarray) -> np.ndarray:
+    # Remove broad illumination, then crossfade between two half-period offsets.
+    # Near each boundary the neighbouring pixels come from the middle of the painting.
+    light = rgb.mean(axis=2)
+    broad = noise.blur(light, min(light.shape) // 10)
+    rgb = rgb - (broad - broad.mean())[..., None]
+    for axis, n in enumerate(light.shape):
+        t = np.minimum(np.arange(n), np.arange(n)[::-1]) / n
+        mask = noise.smooth((0.20 - t) / 0.16).reshape((-1, 1, 1) if axis == 0 else (1, -1, 1))
+        rgb = rgb * (1 - mask) + np.roll(rgb, n // 2, axis=axis) * mask
+    return rgb
+
+
+def maps(source: Image.Image, recipe: Recipe, size: tuple[int, int]) -> dict[str, bytes]:
+    rgba = np.array(crop(source, recipe, size))
+    if recipe["kind"] not in ("ground", "prop"):
+        # Lanczos rings of a few alpha units have meaningless RGB after unpremultiplication.
+        rgba[rgba[..., 3] < 8] = 0
+        return {"": encode(rgba)}
+    ground = recipe["kind"] == "ground"
+    canvas = Canvas(*size, seed=0, wrap=ground)
+    canvas.alpha = rgba[..., 3] / 255
+    rgb = rgba[..., :3].astype(float)
+    if ground:
+        if np.any(canvas.alpha < 1):
+            raise ValueError("ground must cover the tile")
+        rgb = repeat(rgb)
+    canvas.colour = rgb / 255
+    light = canvas.colour.mean(axis=2)
+    height = noise.blur(light, 1, ground) - noise.blur(light, 5, ground)
+    canvas.relief = height * recipe.get("grain", 8)
+    if not ground:
+        canvas.relief += noise.blur(canvas.alpha, 3) * recipe.get("lift", 12)
+    canvas.shine = np.clip(recipe.get("shine", 0.2) * (0.55 + light) * canvas.alpha, 0, 1)
+    canvas.finish(shadow=0.65, reach=min(6, recipe.get("margin", 6) // 2))
+    if not ground:
+        # A soft contact shadow can reach past the fit margin. Fade its tail at the atlas edge.
+        y, x = np.indices(canvas.alpha.shape)
+        distance = np.minimum(np.minimum(x, size[0] - 1 - x), np.minimum(y, size[1] - 1 - y))
+        canvas.alpha *= np.minimum(1, distance / 2)
+    diffuse = pull(canvas.colour * 255, recipe["allow"]) / 255
+    if not ground:
+        diffuse = np.dstack((diffuse, canvas.alpha))
+    return {
+        "": encode(to_bytes(diffuse)),
+        "_n": encode(to_bytes(canvas.normals())),
+        "_s": encode(to_bytes(canvas.shine[::2, ::2, None])),
+    }
