@@ -1,6 +1,7 @@
 [
   {
     "id": "npc.millrace.pruitt",
+    "occupation": "cook", "station": "millrace.church.hall",
     "name_key": "millrace.pruitt.name",
     "faction": "faction.holdouts",
     "look": "parish",

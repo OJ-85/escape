@@ -1,7 +1,7 @@
 [
-  {"id": "npc.buffer.sorrel", "name_key": "buffer.sorrel.name", "look": "trooper", "colour": "#8a8468", "essential": true, "barks": ["buffer.sorrel.bark_1", "buffer.sorrel.bark_2"]},
-  {"id": "npc.buffer.pike", "name_key": "buffer.pike.name", "look": "lineman", "colour": "#ffe9c3", "essential": true, "barks": ["buffer.pike.bark_1"]},
-  {"id": "npc.buffer.doyle", "name_key": "buffer.doyle.name", "look": "scavenger", "colour": "#7c8a72", "essential": true, "barks": ["buffer.doyle.bark_1"]},
-  {"id": "npc.buffer.okafor", "name_key": "buffer.okafor.name", "look": "frost", "colour": "#e4e8e6", "essential": true, "barks": ["buffer.okafor.bark_1"]},
-  {"id": "npc.buffer.amsel", "name_key": "buffer.amsel.name", "look": "clerk", "colour": "#e7ecde", "essential": true, "barks": ["buffer.amsel.bark_1"]}
+  {"id": "npc.buffer.sorrel", "occupation": "guard", "name_key": "buffer.sorrel.name", "look": "trooper", "colour": "#8a8468", "essential": true, "barks": ["buffer.sorrel.bark_1", "buffer.sorrel.bark_2"]},
+  {"id": "npc.buffer.pike", "occupation": "work_bench", "name_key": "buffer.pike.name", "look": "lineman", "colour": "#ffe9c3", "essential": true, "barks": ["buffer.pike.bark_1"]},
+  {"id": "npc.buffer.doyle", "occupation": "carry", "name_key": "buffer.doyle.name", "look": "scavenger", "colour": "#7c8a72", "essential": true, "barks": ["buffer.doyle.bark_1"]},
+  {"id": "npc.buffer.okafor", "occupation": "tend", "name_key": "buffer.okafor.name", "look": "frost", "colour": "#e4e8e6", "essential": true, "barks": ["buffer.okafor.bark_1"]},
+  {"id": "npc.buffer.amsel", "occupation": "write", "station": "buffer.hospital.records", "name_key": "buffer.amsel.name", "look": "clerk", "colour": "#e7ecde", "essential": true, "barks": ["buffer.amsel.bark_1"]}
 ]

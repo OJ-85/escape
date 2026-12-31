@@ -94,6 +94,37 @@
           }
         }
       }
+    },
+    "occupation": {
+      "type": "string",
+      "enum": [
+        "carry",
+        "cook",
+        "cower",
+        "dig",
+        "fish",
+        "grieve",
+        "guard",
+        "hammer",
+        "lean",
+        "pray",
+        "push",
+        "radio",
+        "sit",
+        "sit_floor",
+        "steer",
+        "sweep",
+        "tend",
+        "warm_hands",
+        "weld",
+        "work_bench",
+        "wounded",
+        "write"
+      ]
+    },
+    "station": {
+      "type": "string",
+      "description": "Optional named map marker to face while working on the same level."
     }
   }
 }

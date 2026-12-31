@@ -1,6 +1,7 @@
 [
   {
     "id": "npc.coldwater.wick",
+    "occupation": "pray", "station": "coldwater.choir.fire",
     "name_key": "coldwater.wick.name",
     "faction": "faction.choir",
     "look": "parish",
@@ -13,6 +14,7 @@
   },
   {
     "id": "npc.coldwater.loam",
+    "occupation": "dig", "station": "coldwater.choir.yard",
     "name_key": "coldwater.loam.name",
     "faction": "faction.choir",
     "look": "farmer",
@@ -25,6 +27,7 @@
   },
   {
     "id": "npc.coldwater.edda",
+    "occupation": "write", "station": "coldwater.choir.fire",
     "name_key": "coldwater.edda.name",
     "faction": "faction.choir",
     "look": "runner",
@@ -37,6 +40,7 @@
   },
   {
     "id": "npc.coldwater.tobin",
+    "occupation": "sit",
     "name_key": "coldwater.tobin.name",
     "faction": "faction.choir",
     "look": "student",

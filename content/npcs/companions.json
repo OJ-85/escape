@@ -1,6 +1,7 @@
 [
   {
     "id": "npc.companions.teo",
+    "occupation": "hammer",
     "name_key": "companions.teo.name",
     "look": "custodian",
     "colour": "#d6e8f4",
@@ -8,6 +9,7 @@
   },
   {
     "id": "npc.companions.thole",
+    "occupation": "guard",
     "name_key": "companions.thole.name",
     "look": "trooper",
     "colour": "#8b94a3",
@@ -15,6 +17,7 @@
   },
   {
     "id": "npc.companions.dahl",
+    "occupation": "fish", "station": "stacks.dock.pier",
     "name_key": "companions.dahl.name",
     "look": "ferryman",
     "colour": "#b07a5a",
@@ -22,6 +25,7 @@
   },
   {
     "id": "npc.companions.rusk",
+    "occupation": "warm_hands",
     "name_key": "companions.rusk.name",
     "look": "hunter",
     "colour": "#f6efcd",
@@ -29,6 +33,7 @@
   },
   {
     "id": "npc.companions.imani",
+    "occupation": "tend",
     "name_key": "companions.imani.name",
     "look": "frost",
     "colour": "#d1f6eb",
@@ -36,6 +41,7 @@
   },
   {
     "id": "npc.companions.kit",
+    "occupation": "sit_floor",
     "name_key": "companions.kit.name",
     "look": "youth",
     "colour": "#fff1b1",

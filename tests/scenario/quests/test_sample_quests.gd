@@ -79,6 +79,9 @@ func test_a_bot_completes_a_quest_of_every_objective_type() -> void:
 	await _take_job("deliver")
 	await _talk(ABEL, [])
 	await _expect_done("deliver")
+	var act := _person(ABEL).activity
+	assert_eq(act.resident.key, &"hand_over")
+	assert_eq(act.visitor.key, &"hand_over")
 	assert_eq(InventoryComponent.of(bot.player).count_of(&"item.tape"), 0)
 
 	await _take_job("reach")

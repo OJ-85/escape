@@ -7,6 +7,7 @@
   },
   {
     "id": "npc.encounters.traveller",
+    "occupation": "lean",
     "name_key": "encounters.traveller.name",
     "look": "survivor",
     "colour": "#e2f1df",
@@ -14,6 +15,7 @@
   },
   {
     "id": "npc.encounters.pedlar",
+    "occupation": "write",
     "name_key": "encounters.pedlar.name",
     "look": "clerk",
     "colour": "#fff0b4",
@@ -21,6 +23,7 @@
   },
   {
     "id": "npc.encounters.bitten",
+    "occupation": "wounded",
     "name_key": "encounters.bitten.name",
     "look": "elder",
     "colour": "#efe6dd",
@@ -29,6 +32,7 @@
   },
   {
     "id": "npc.encounters.filter_a",
+    "occupation": "carry",
     "name_key": "encounters.filter_a.name",
     "look": "courier",
     "colour": "#d3e6f9",
@@ -36,6 +40,7 @@
   },
   {
     "id": "npc.encounters.filter_b",
+    "occupation": "lean",
     "name_key": "encounters.filter_b.name",
     "look": "student",
     "colour": "#f9d3e6",
@@ -43,6 +48,7 @@
   },
   {
     "id": "npc.encounters.toll",
+    "occupation": "write",
     "name_key": "encounters.toll.name",
     "look": "office",
     "colour": "#ede8dc",
@@ -50,6 +56,7 @@
   },
   {
     "id": "npc.encounters.toll_mate",
+    "occupation": "guard",
     "name_key": "encounters.toll_mate.name",
     "look": "mechanic",
     "colour": "#e8e6e3",
@@ -57,6 +64,7 @@
   },
   {
     "id": "npc.encounters.teacher",
+    "occupation": "write",
     "name_key": "encounters.teacher.name",
     "look": "teacher",
     "colour": "#f6ebd0",
@@ -64,6 +72,7 @@
   },
   {
     "id": "npc.encounters.lineman",
+    "occupation": "weld",
     "name_key": "encounters.lineman.name",
     "look": "lineman",
     "colour": "#ffeca5",
@@ -71,6 +80,7 @@
   },
   {
     "id": "npc.encounters.walker",
+    "occupation": "push",
     "name_key": "encounters.walker.name",
     "look": "usher",
     "colour": "#e2d5fb",
@@ -79,6 +89,7 @@
   },
   {
     "id": "npc.encounters.walker_b",
+    "occupation": "lean",
     "name_key": "encounters.walker_b.name",
     "look": "orchard",
     "colour": "#d5e2fb",
@@ -87,6 +98,7 @@
   },
   {
     "id": "npc.encounters.jumper",
+    "occupation": "cower",
     "name_key": "encounters.jumper.name",
     "look": "runner",
     "colour": "#ffdac8",
@@ -94,6 +106,7 @@
   },
   {
     "id": "npc.encounters.concierge",
+    "occupation": "write",
     "name_key": "encounters.concierge.name",
     "look": "office",
     "colour": "#d1e3fe",
@@ -101,6 +114,7 @@
   },
   {
     "id": "npc.encounters.hauler",
+    "occupation": "carry",
     "name_key": "encounters.hauler.name",
     "look": "ferryman",
     "colour": "#a8895c",
@@ -109,6 +123,7 @@
   },
   {
     "id": "npc.encounters.siphoner",
+    "occupation": "work_bench",
     "name_key": "encounters.siphoner.name",
     "look": "mechanic",
     "colour": "#efefd4",
@@ -117,6 +132,7 @@
   },
   {
     "id": "npc.encounters.stowaway",
+    "occupation": "sit_floor",
     "name_key": "encounters.stowaway.name",
     "look": "student",
     "colour": "#e4efdf",
@@ -124,6 +140,7 @@
   },
   {
     "id": "npc.encounters.pilgrim",
+    "occupation": "pray",
     "name_key": "encounters.pilgrim.name",
     "look": "acolyte",
     "colour": "#c9c2a8",
@@ -132,6 +149,7 @@
   },
   {
     "id": "npc.encounters.pilgrim_b",
+    "occupation": "pray",
     "name_key": "encounters.pilgrim_b.name",
     "look": "acolyte",
     "colour": "#b8b4a0",
@@ -140,6 +158,7 @@
   },
   {
     "id": "npc.encounters.widow",
+    "occupation": "grieve",
     "name_key": "encounters.widow.name",
     "look": "parish",
     "colour": "#f7efcc",
@@ -147,6 +166,7 @@
   },
   {
     "id": "npc.encounters.hunter",
+    "occupation": "guard",
     "name_key": "encounters.hunter.name",
     "look": "hunter",
     "colour": "#e8f2d7",
@@ -155,6 +175,7 @@
   },
   {
     "id": "npc.encounters.deserter",
+    "occupation": "guard",
     "name_key": "encounters.deserter.name",
     "look": "trooper",
     "colour": "#8c94a0",
@@ -162,6 +183,7 @@
   },
   {
     "id": "npc.encounters.patrol",
+    "occupation": "guard",
     "name_key": "encounters.patrol.name",
     "look": "trooper",
     "colour": "#6f7a86",
@@ -169,6 +191,7 @@
   },
   {
     "id": "npc.encounters.patrol_b",
+    "occupation": "guard",
     "name_key": "encounters.patrol_b.name",
     "look": "trooper",
     "colour": "#7a8691",
@@ -176,6 +199,7 @@
   },
   {
     "id": "npc.encounters.sweeper",
+    "occupation": "sweep",
     "name_key": "encounters.sweeper.name",
     "look": "custodian",
     "colour": "#f9e6d3",
@@ -183,6 +207,7 @@
   },
   {
     "id": "npc.encounters.signaler",
+    "occupation": "lean",
     "name_key": "encounters.signaler.name",
     "look": "runner",
     "colour": "#ffdfcb",
@@ -190,6 +215,7 @@
   },
   {
     "id": "npc.encounters.lemonade",
+    "occupation": "carry",
     "name_key": "encounters.lemonade.name",
     "look": "parish",
     "colour": "#ffffa3",
@@ -197,6 +223,7 @@
   },
   {
     "id": "npc.encounters.angler",
+    "occupation": "fish",
     "name_key": "encounters.angler.name",
     "look": "farmer",
     "colour": "#ddede8",

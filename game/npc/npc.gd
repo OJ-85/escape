@@ -11,6 +11,8 @@ var def: NpcDef = null
 ## Combat slows people down through these.
 var speed_modifiers: Array[Callable] = []
 
+var activity: NpcActivity
+
 var _goal: Vector2 = Vector2.INF
 var _facing: Vector2 = Vector2.INF
 var _next_bark: int = 0
@@ -43,6 +45,9 @@ func _ready() -> void:
 	_rig.modulate = def.colour
 	add_child(_rig)
 	_rig.wear(def.look)
+	activity = NpcActivity.new(self, _rig)
+	add_child(activity)
+	_interactable.focus_changed.connect(activity.greet)
 
 
 func _physics_process(delta: float) -> void:
@@ -111,7 +116,9 @@ func _on_interacted(actor: Node) -> void:
 
 
 func _say(text_key: StringName) -> void:
-	Events.ui.subtitle_requested.emit(def.name_key, text_key, NpcRadio.reading_seconds(text_key))
+	var span := NpcRadio.reading_seconds(text_key)
+	activity.speak(span, text_key == &"npc.refuses")
+	Events.ui.subtitle_requested.emit(def.name_key, text_key, span)
 
 
 func _direction() -> Vector2:
