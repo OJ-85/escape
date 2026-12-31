@@ -95,8 +95,8 @@ def update():
     cycle("sleep", bow, pose((-.125, .11, 49), (-.15, -.123, -65),
                              (.082, -.01, 8), (.172, -.008, -9)))
     # Place the leading hand first. The foot spends longer planted on one side.
-    for name, stride, count in (("shamble", .49, 19), ("crawl", .42, 16), ("climb", .84, 16)):
-        entry = cycle(name, left, tug if name == "crawl" else droop, hook,
+    for name, stride, count in (("shamble", .49, 19), ("climb", .84, 16)):
+        entry = cycle(name, left, droop, hook,
                       bow if name != "climb" else clutch)
         entry["stride_m"] = stride
         for sign, target in [(-1, "leg_l"), (1, "leg_r")]:
@@ -109,10 +109,19 @@ def update():
                     swing = (at - span) / (32 - span)
                     u -= swing * swing * (3 - 2 * swing)
                 x = (.5 - u) * span * stride / 32
-                if name == "crawl":
-                    x -= .092
                 keys.append([i / 32, round(x, 5), .018 * sign, round(sign * (12 + 13 * u), 2)])
             entry["tracks"].append(dict(target=target, keys=keys))
+    # The hands pull. Each boot rolls inward after the opposite elbow digs in.
+    def drag(side):
+        return pose((-.06 - .16 * side, .044 * side, 22 * side),
+                    (-.06 + .16 * side, .044 * side, 22 * side),
+                    (-.035, .024 * side, 9 * side), (.084, .019 * side, -14 * side),
+                    (-.25 - .022 * side, -.011 * side, 181 - 9 * side),
+                    (-.25 + .022 * side, .011 * side, 182 - 8 * side))
+
+    pull = pose((-.157, .08, 31), (-.112, -.06, -29), (-.087, 0, 0), (.057, 0, 0),
+                (-.26, -.022, 176), (-.26, .022, 184))
+    cycle("crawl", drag(1), pull, drag(-1), pull)["stride_m"] = .42
     data["gaits"] = [g for g in data["gaits"] if g["animation"] != "shamble"]
     data["gaits"].insert(1, dict(animation="shamble", speed_mps=.47))
     if set(clips) != set(timing):

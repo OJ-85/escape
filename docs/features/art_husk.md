@@ -30,7 +30,7 @@ make export-web
 python3 tools/artrender/pack.py
 ```
 
-All strips were checked. The motion tool samples each puppet track 32 times, which flags the rate of the long sleep, search, reach, feed, crawl and hanging-arm loops. The unit test separately samples those at 60 Hz and checks for half-second freezes. The nine baked clips had no rate, seam, contact or slide flags.
+All strips were checked. The motion tool samples each puppet track 32 times, which flags the rate of the long sleep, search, reach, feed, crawl and hanging-arm loops. The unit test separately samples those at 60 Hz and checks for half-second freezes. The crawl intentionally drags the boots behind the hips. The checker infers a planted foot from backward motion and reports 17 cm of slide. The combat scenario checks the limp and the unit test checks both boots through 65 phases. The nine baked clips had no rate, seam, contact or slide flags.
 
 ## ART-07 size review
 

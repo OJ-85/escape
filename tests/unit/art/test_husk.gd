@@ -98,3 +98,16 @@ func test_slow_loops_keep_moving_between_the_32_strip_samples() -> void:
 			longest = maxi(longest, still)
 			previous = pose
 		assert_lt(longest, 30, track)
+
+
+func test_dragging_legs_never_step_past_the_hips() -> void:
+	var rig := _definition()
+	var crawl := rig.clips[&"crawl"]
+	for i: int in 65:
+		var pose := PackedVector3Array()
+		pose.resize(rig.targets.size())
+		crawl.add_to(pose, i / 64.0, 1)
+		for foot: StringName in [&"leg_l", &"leg_r"]:
+			var offset := pose[rig.targets[foot]]
+			assert_lt(offset.x, Units.m(-.2))
+			assert_lt(absf(angle_difference(PI, offset.z)), deg_to_rad(15))
