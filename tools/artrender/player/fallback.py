@@ -27,6 +27,10 @@ def project(row: dict) -> dict:
                 # Follow the direction to the boot and keep the hip on the torso.
                 tx, ty, _, _ = frame["torso"]
                 dx, dy = x - tx, y - ty - .11 * side
+                # During climbing the projected boot circles its hip. A rigid leg
+                # folds out to that side and back, never through a full turn.
+                if cycle:
+                    dy = side * max(.10, side * dy)
                 angle = atan2(dy, dx)
                 x = tx + .06 + .085 * cos(angle)
                 y = ty + .085 * sin(angle)
