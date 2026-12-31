@@ -18,6 +18,49 @@
         "type": "string"
       }
     },
+    "frames": {"type":"string","x-asset":true},
+    "clips": {
+      "type":"array", "minItems":1,
+      "items": {
+        "type":"object","additionalProperties":false,
+        "required": ["name", "mode", "fps", "seconds", "strike", "stride_m", "frames", "sockets"],
+        "properties": {
+          "name": {"type": "string"},
+          "mode": {"type": "string", "enum": ["loop", "gait", "once", "strike", "hold", "paired"]},
+          "fps": {"type": "number", "minimum": 12},
+          "seconds": {"type": "number", "minimum": 0.001},
+          "strike": {"type": "number", "minimum": 0, "maximum": 1},
+          "stride_m": {"type": "number", "minimum": 0},
+          "frames": {
+            "type":"array","minItems":1,
+            "items":{"type":"object","additionalProperties":false,"properties":{
+              "legs": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "integer"}},
+              "body": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "integer"}},
+              "head": {"type": "array", "minItems": 6, "maxItems": 6, "items": {"type": "integer"}}
+            }}
+          },
+          "sockets": {
+            "type":"array","minItems":1,
+            "items":{"type":"object","additionalProperties":false,"properties":{
+              "torso": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "back": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "pack": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "mouth": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "head": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "pivot": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "hand_l": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "hand_r": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "foot_l": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "foot_r": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "knee_l": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "knee_r": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "elbow_l": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}},
+              "elbow_r": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}}
+            }}
+          }
+        }
+      }
+    },
     "shadow_m": {
       "type": "number",
       "description": "Diameter of the soft shadow",

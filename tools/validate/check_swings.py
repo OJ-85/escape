@@ -25,6 +25,13 @@ def read_all(folder: str) -> list[dict]:
 
 def reach_share(clip: dict) -> float:
     """The share of the clip at which the first hand has reached furthest forward."""
+    if "sockets" in clip:
+        poses = clip["sockets"]
+        if len(poses) < 2:
+            return -1.0
+        reach = [max((pos[0] for hand, pos in frame.items() if hand.startswith("hand")), default=-1)
+                 for frame in poses]
+        return reach.index(max(reach)) / (len(poses) - 1) if max(reach) > 0.05 else -1.0
     peaks = []
     for track in clip["tracks"]:
         if track["target"].startswith("hand"):
@@ -59,7 +66,7 @@ def rig_of(scene: str) -> str:
 
 
 def main() -> int:
-    clips = {rig["id"]: {a["name"]: a for a in rig["animations"]} for rig in read_all("content/rigs")}
+    clips = {rig["id"]: {a["name"]: a for a in rig["animations"] + rig.get("clips", [])} for rig in read_all("content/rigs")}
     lines = []
     source = (ROOT / "game/infected/enemy_def.gd").read_text(encoding="utf-8")
     usual = {key: float(value) for key, value in re.findall(r"var (attack_\w+_s): float = (\S+)", source)}
