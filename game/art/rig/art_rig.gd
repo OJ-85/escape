@@ -24,6 +24,8 @@ var def: ArtRigDef = null
 ## Speed that is shown, in world units per second. Read from the parent's movement.
 var velocity: Vector2 = Vector2.ZERO
 
+var _film: ArtRigFrames = null
+var _moving: bool = false
 var _body: Node2D = null
 var _parts: Dictionary[StringName, Node2D] = {}
 var _rest: Dictionary[StringName, Vector2] = {}
@@ -64,11 +66,14 @@ var _slouch: PackedVector3Array = []
 
 
 func _ready() -> void:
-	def = Content.registry(&"rigs").get_def(rig_id) as ArtRigDef
+	if def == null:
+		def = Content.registry(&"rigs").get_def(rig_id) as ArtRigDef
 	if def == null:
 		set_process(false)
 		return
 	_build()
+	if not def.frames.is_empty() and not def.baked.is_empty():
+		_film = ArtRigFrames.new(_body, def)
 	if def.wardrobe != null:
 		become(_who())
 	_light_up()
@@ -156,6 +161,9 @@ func release() -> void:
 ## Puts on the clothes `sprite.people.<look>_<part>`, on a rig that has the player's parts.
 ## A part that the look does not have, such as a pack, is not shown.
 func wear(look: StringName) -> void:
+	if _film != null:
+		_film.puppet()
+		_film.dress({"body": String(look), "legs": String(look), "head": String(look)})
 	for piece: Dictionary in def.parts:
 		var id: StringName = _picture_of(look, piece["sprite"] as String)
 		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
@@ -168,6 +176,9 @@ func wear(look: StringName) -> void:
 
 ## Back into the clothes that the rig came with.
 func take_off() -> void:
+	if _film != null:
+		_film.puppet()
+		_film.dress({})
 	for piece: Dictionary in def.parts:
 		var sprite: Sprite2D = _parts[StringName(piece["name"] as String)]
 		sprite.visible = true
@@ -185,6 +196,15 @@ func become(who: String) -> void:
 		ArtRigArm.dress(sprite, person.picture(piece["sprite"] as String))
 	for arm: ArtRigArm in _arms.values():
 		arm.wear(person.picture(arm.upper), person.picture(arm.lower))
+	if _film != null:
+		_film.puppet()
+		_film.dress(
+			{
+				"body": person.looks.get("torso", ""),
+				"legs": person.looks.get("leg", ""),
+				"head": person.looks.get("head", "")
+			}
+		)
 	_body.scale = person.build
 	_body.modulate = person.shade
 	_clock = person.clock
@@ -228,27 +248,117 @@ func hold(hand: StringName, sprite_id: StringName) -> void:
 	var sprite: Sprite2D = Assets.sprite(sprite_id)
 	sprite.light_mask = _shadow.light_mask
 	sprite.material = _lit
-	_arms[hand].hand.add_child(sprite)
+	socket(hand).add_child(sprite)
 	_held[hand] = sprite
 
 
 ## A node that follows a hand or a part, for lights and muzzle flashes.
 func socket(piece: StringName) -> Node2D:
-	return _arms[piece].hand if _arms.has(piece) else _parts.get(piece)
+	var node: Node2D = _arms[piece].hand if _arms.has(piece) else _parts.get(piece)
+	if _film != null:
+		if (
+			node == null
+			and (
+				piece
+				in [
+					&"mouth",
+					&"back",
+					&"foot_l",
+					&"foot_r",
+					&"elbow_l",
+					&"elbow_r",
+					&"knee_l",
+					&"knee_r"
+				]
+			)
+		):
+			node = Node2D.new()
+			_body.add_child(node)
+			_parts[piece] = node
+		if node != null:
+			_film.follow(piece, node)
+	return node
 
 
 ## Moves the animation on. Called every frame; tests call it themselves.
 func advance(delta: float) -> void:
 	_refresh_numbers()
 	_clock += delta * _tempo
+	if _film != null:
+		_run_action(delta)
+		if _advance_frames(delta):
+			return
+		_film.puppet()
 	_pose.fill(Vector3.ZERO)
 	for index: int in _slouch.size():
 		_pose[index] = _slouch[index]
 	_add_gait(delta)
 	_add_stances(delta)
-	_add_action(delta)
+	_add_action(delta if _film == null else 0.0)
 	_add_physics(delta)
 	_apply_pose()
+
+
+## Incoming is the direction of travel of the hit in world space.
+func react(incoming: Vector2, fatal: bool, blast: bool = false) -> void:
+	var base := "dead" if fatal else "stagger"
+	var rear := incoming.dot(Vector2.RIGHT.rotated(global_rotation)) > 0
+	var variant := StringName(base + ("_blast" if blast else "_back"))
+	play(variant if (blast or rear) and has_animation(variant) else StringName(base))
+
+
+func pair(other: ArtRig, first: StringName, second: StringName) -> void:
+	if not has_animation(first) or not other.has_animation(second):
+		return
+	var seconds: float = def.clips[first].seconds
+	play(first, seconds)
+	other.play(second, seconds)
+
+
+func _advance_frames(delta: float) -> bool:
+	var speed := Units.to_metres(velocity.length())
+	var moving := speed > _numbers[&"moving_mps"]
+	var gait := def.gait_at(speed)
+	var lower: StringName = gait["high"] if (gait["share"] as float) >= 0.5 else gait["low"]
+	if moving and lower == &"idle":
+		lower = gait["high"]
+	if _only_gait != &"":
+		lower = _only_gait
+	if _moving != moving and _action == &"":
+		var edge: StringName = &"start" if moving else &"stop"
+		if def.baked.has(edge):
+			play(edge)
+	_moving = moving
+	var upper: StringName = lower if _stance == &"" else _stance
+	if _action != &"":
+		upper = _action
+		if (
+			def.baked.has(upper)
+			and (not moving or def.baked[upper]["mode"] in ["hold", "paired", "once"])
+		):
+			lower = upper
+	if not def.baked.has(upper) or not def.baked.has(lower):
+		return false
+	_shown_speed = velocity.length()
+	var stride: float = def.clips[lower].stride
+	if moving and stride > 0:
+		var angle := angle_difference(global_rotation, velocity.angle())
+		var reverse := absf(angle) > PI / 2
+		var target := wrapf(angle + PI, -PI, PI) if reverse else angle
+		_heading = lerp_angle(_heading, target, _ease(_numbers[&"turn_rate"], delta))
+		_phase = fposmod(_phase + _shown_speed * delta / stride * (-1 if reverse else 1), 1)
+	var phase := _phase if stride > 0 else fposmod(_clock / def.clips[lower].seconds, 1)
+	var share := phase if upper == lower else fposmod(_clock / def.clips[upper].seconds, 1)
+	if _action != &"":
+		share = _action_share
+		if lower == upper:
+			phase = share
+	if _flinch != Vector2.ZERO or _flinch_speed != Vector2.ZERO:
+		_step_flinch(delta)
+	_body.position = Vector2.ZERO
+	_body.rotation = 0.0
+	_film.display(upper, share, lower, phase, _heading if stride > 0 else 0.0, _flinch, delta)
+	return true
 
 
 func _build() -> void:
@@ -403,6 +513,8 @@ func _apply_pose() -> void:
 	_body.rotation = body.z
 	var torso: Transform2D = Transform2D.IDENTITY
 	for part: StringName in _parts:
+		if not def.targets.has(part):
+			continue
 		var offset: Vector3 = _pose[def.targets[part]]
 		var shift: Vector2 = Vector2(offset.x, offset.y)
 		var node: Node2D = _parts[part]
