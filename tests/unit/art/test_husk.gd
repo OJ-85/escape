@@ -77,7 +77,7 @@ func test_the_slow_walk_and_crawl_are_distinct_from_the_run() -> void:
 	assert_eq(rig.gait_at(.45).high, &"shamble")
 	assert_eq(rig.gait_at(1.0).high, &"walk")
 	assert_eq(rig.gait_at(3.0).high, &"run")
-	assert_eq(rig.clips.size(), 28)
+	assert_eq(rig.clips.size(), 31)
 	for clip: StringName in rig.clips:
 		assert_false(rig.clips[clip]._targets.is_empty(), clip)
 

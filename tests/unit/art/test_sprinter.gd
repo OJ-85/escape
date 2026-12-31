@@ -57,7 +57,7 @@ func test_skid_braces_one_foot_and_vault_pulls_both_back() -> void:
 
 func test_sprinter_wardrobe_and_clip_coverage() -> void:
 	var rig := _definition()
-	assert_eq(rig.clips.size(), 29)
+	assert_eq(rig.clips.size(), 32)
 	var styles: Dictionary = {}
 	for i: int in 400:
 		var actor := rig.wardrobe.pick("courtyard." + str(i), rig.targets)

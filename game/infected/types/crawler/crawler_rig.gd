@@ -72,9 +72,13 @@ func bite(period: float) -> void:
 	_clock = 0.0
 
 
+func bite_share() -> float:
+	return minf(_clock / _bite_period, 1.0)
+
+
 func _add_clip(animation: StringName, weight: float) -> void:
 	if animation == &"grip":
-		def.clips[animation].add_to(_pose, minf(_clock / _bite_period, 1.0), weight)
+		def.clips[animation].add_to(_pose, bite_share(), weight)
 	else:
 		super(animation, weight)
 

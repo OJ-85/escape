@@ -6,6 +6,7 @@ extends Node2D
 signal finished(victim: Node2D)
 signal interrupted
 
+const CRAWLER := preload("res://game/infected/types/crawler/crawler_behaviour.gd")
 const KEY: StringName = &"stealth_takedown"
 const LOCK: StringName = &"stealth_takedown"
 const WITS: StringName = &"wits"
@@ -23,6 +24,16 @@ var _left: float = 0.0
 ## Somebody broke the fall that is just being worked out.
 var _is_cushioned: bool = false
 var _tuning: TuningTable = Content.tuning(&"stealth")
+var _hero: ArtRig
+var _span: float
+var _first: StringName
+var _second: StringName
+var _fall: StealthWatcher
+var _air_time: float
+var _grabs: Array[Infected] = []
+var _biting: InfectedCrawlerRig
+var _bite_time: float
+var _pair := Contact.new()
 
 
 static func of(node: Node) -> StealthTakedown:
@@ -60,6 +71,11 @@ func _ready() -> void:
 	health.damaged.connect(func(_info: DamageInfo) -> void: _interrupt())
 	CombatBody.of(_player).staggered.connect(func(_seconds: float) -> void: _interrupt())
 	TraversalComponent.of(_player).finished.connect(_on_move_finished)
+	TraversalComponent.of(_player).started.connect(_on_move_started)
+	Events.combat.attack_started.connect(_watch_grab)
+	_hero = _player.get_node("Visual") as ArtRig
+	# Draw after the rigs. Physics order and collision bodies stay untouched.
+	process_priority = 10
 
 
 func is_busy() -> bool:
@@ -80,6 +96,8 @@ func is_unaware(watcher: StealthWatcher) -> bool:
 
 func _physics_process(delta: float) -> void:
 	_is_cushioned = false
+	if _fall != null:
+		_air_time += delta
 	if _victim != null:
 		_hold(delta)
 		return
@@ -153,7 +171,13 @@ func _begin() -> void:
 	_player.set_control_lock(LOCK, true)
 	_player.velocity = Vector2.ZERO
 	_player.look_at(_victim.body.global_position)
-	(_player.get_node("Visual") as ArtRig).play(&"attack_heavy", _left)
+	_span = _left
+	var kind := MeleeAttacker.of(_player).moveset.type
+	_first = &"takedown" if kind in [DamageInfo.SLASH, DamageInfo.PIERCE] else &"takedown_blunt"
+	_second = &"taken_behind"
+	if _victim.is_asleep():
+		_first = &"takedown_sleeper"
+		_second = &"taken_sleeper"
 	_victim.be_seized(_left + _tuning.number("takedown.slack_seconds"))
 	Events.combat.attack_started.emit(_player, &"takedown")
 
@@ -185,6 +209,7 @@ func _interrupt() -> void:
 
 
 func _let_go() -> void:
+	_pair.clear()
 	_victim = null
 	_player.set_control_lock(LOCK, false)
 
@@ -192,9 +217,14 @@ func _let_go() -> void:
 # --- From above
 
 
-func _on_move_finished(move: TraversalMove) -> void:
-	if move.kind != TraversalMove.DROP:
-		return
+func _on_move_started(move: TraversalMove) -> void:
+	_air_time = 0.
+	_fall = _below(move) if move.kind == TraversalMove.DROP else null
+	if _fall != null and not is_unaware(_fall):
+		_fall = null
+
+
+func _below(move: TraversalMove) -> StealthWatcher:
 	var below: StealthWatcher = null
 	var best_distance: float = Units.m(_tuning.number("drop.reach_m"))
 	for watcher: StealthWatcher in _enemies(move.to, best_distance, move.level_to):
@@ -202,6 +232,15 @@ func _on_move_finished(move: TraversalMove) -> void:
 		if distance <= best_distance:
 			below = watcher
 			best_distance = distance
+	return below
+
+
+func _on_move_finished(move: TraversalMove) -> void:
+	if move.kind != TraversalMove.DROP:
+		return
+	_fall = null
+	# The preview can move away or become aware. Only this fresh query decides the hit.
+	var below := _below(move)
 	if below == null:
 		return
 	_is_cushioned = true
@@ -248,3 +287,154 @@ func _hit(target: StealthWatcher, amount: float, stagger: float, knockback_m: fl
 
 func _hurtbox_of(watcher: StealthWatcher) -> Hurtbox:
 	return watcher.body.get_node("Hurtbox") as Hurtbox
+
+
+# --- Shared poses
+
+
+func _watch_grab(actor: Node, kind: StringName) -> void:
+	if kind == &"enemy.crawler" and actor is Infected and not _grabs.has(actor):
+		_grabs.append(actor as Infected)
+
+
+func _grabbing() -> InfectedCrawlerRig:
+	for index: int in range(_grabs.size() - 1, -1, -1):
+		var enemy := _grabs[index]
+		if not is_instance_valid(enemy) or enemy.state != Infected.State.ATTACK:
+			_grabs.remove_at(index)
+			continue
+		var mind := enemy.behaviour as CRAWLER
+		if mind != null and mind.holds() == _player:
+			return enemy.rig() as InfectedCrawlerRig
+	return null
+
+
+func _process(delta: float) -> void:
+	if _hero == null or _player == null:
+		return
+	var current := TraversalComponent.of(_player).current
+	if _victim != null and is_instance_valid(_victim.body):
+		var t := 1. - _left / _span
+		_take(_victim, _first, _second, t, .31)
+		return
+	if current != null and current.kind == TraversalMove.DROP and _fall != null:
+		if (
+			is_instance_valid(_fall.body)
+			and _fall.is_active()
+			and is_unaware(_fall)
+			and LevelBody.level_of(_fall.body) == current.level_to
+			and (
+				_fall.body.global_position.distance_to(current.to)
+				<= Units.m(_tuning.number("drop.reach_m"))
+			)
+		):
+			var t := clampf(_air_time / current.seconds, 0, 1)
+			_take(_fall, &"takedown_drop", &"taken_drop", t, .84)
+			return
+		_fall = null
+	var holder := _grabbing()
+	if holder != _biting:
+		if (
+			holder == null
+			and current == null
+			and not _hero.is_acting()
+			and not HealthComponent.of(_player).is_dead()
+		):
+			_hero.play(&"break_free")
+		_biting = holder
+		_bite_time = 0.
+	if holder != null and current == null:
+		_bite_time += delta
+		var t := fposmod(_bite_time / _hero.def.clips[&"gripped"].seconds, 1.)
+		_pair.align(
+			holder,
+			_hero,
+			&"grip",
+			&"gripped",
+			holder.bite_share(),
+			t,
+			smoothstep(0, .15, _bite_time),
+			&"leg_l"
+		)
+		return
+	var use := Interactor.of(_player)
+	if (
+		use != null
+		and is_instance_valid(use.target)
+		and use.target.prompt_key == &"companions.help_up"
+	):
+		var t := use.hold_progress
+		if t > 0 and t < 1:
+			var friend := _figure(use.target.get_parent())
+			if friend != null and friend.has_animation(&"rise"):
+				_pair.align(_hero, friend, &"rescue", &"rise", t, t, _weight(t, .31), &"hand_l")
+				return
+	_pair.clear()
+
+
+func _take(
+	target: StealthWatcher, first: StringName, second: StringName, t: float, meet: float
+) -> void:
+	var figure := _figure(target.body)
+	if figure == null or not figure.has_animation(second):
+		_hero.paired_pose(first, t)
+		return
+	_pair.align(_hero, figure, first, second, t, t, _weight(t, meet), &"torso")
+
+
+static func _weight(t: float, meet: float) -> float:
+	var begin := .49 if meet > .5 else 0.
+	var leave := .86 if meet > .5 else .72
+	return smoothstep(begin, meet, t) * (1. - smoothstep(leave, 1., t))
+
+
+static func _figure(actor: Node) -> ArtRig:
+	for child: Node in actor.get_children():
+		if child is ArtRig:
+			return child as ArtRig
+	return null
+
+
+## The offset belongs to the drawing only and is rebuilt from the two rest positions
+## on every draw. Scaling, facing and different parent spaces are already in the sockets.
+class Contact:
+	var first: StringName
+	var second: StringName
+	var _lead: ArtRig
+	var _partner: ArtRig
+
+	func clear() -> void:
+		if first == &"":
+			return
+		if is_instance_valid(_lead) and _lead.is_inside_tree():
+			_lead.advance(0.)
+		if is_instance_valid(_partner) and _partner.is_inside_tree():
+			_partner.advance(0.)
+		_lead = null
+		_partner = null
+		first = &""
+		second = &""
+
+	func align(
+		a: ArtRig,
+		b: ArtRig,
+		lead: StringName,
+		follow: StringName,
+		ta: float,
+		tb: float,
+		weight: float,
+		socket: StringName
+	) -> void:
+		if a != _lead or b != _partner:
+			clear()
+			_lead = a
+			_partner = b
+		first = lead
+		second = follow
+		var left := a.paired_pose(lead, ta)
+		var right := b.paired_pose(follow, tb)
+		var goal := b.socket(socket).global_position
+		var delta := goal - a.socket(&"hand_l").global_position
+		var offset := delta * (.5 * weight)
+		left.global_position += offset
+		right.global_position -= offset
