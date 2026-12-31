@@ -19,7 +19,6 @@ def _panel(c, points, colour, **options):
     return distance
 
 
-@sprite("world.car_sedan", 608, 272, body=p.CAR_TEAL, burnt=False)
 @sprite("world.car_sedan_cream", 608, 272, body=p.CAR_CREAM, burnt=False)
 @sprite("world.car_burnt", 608, 272, body=p.RUST, burnt=True)
 def car(c, body, burnt):
@@ -76,7 +75,6 @@ def car(c, body, burnt):
     c.finish(shadow=0.75, reach=9)
 
 
-@sprite("world.dumpster", 272, 176)
 def dumpster(c):
     c.paint(box(c.x, c.y, 0, 0, 236, 138, 5), p.CLOTH_GREEN, lift=20, bevel=8, grain=0.3, shine=0.3)
     c.paint(box(c.x, c.y, 0, 6, 214, 112, 3), p.INK, lift=-10)
@@ -92,7 +90,6 @@ def dumpster(c):
     c.finish(shadow=0.75, reach=8)
 
 
-@sprite("world.trash_bag", 96, 96)
 def trash_bag(c):
     c.paint(c.rough(ellipse(c.x, c.y, 0, 2, 32, 29), 5, 22), p.RUBBER, lift=22, bevel=30, shine=0.7)
     folds = np.abs(c.noise(24, 4) - 0.5) * 12
@@ -146,7 +143,6 @@ def barrier(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.fence_wood", 512, 48)
 def fence_wood(c):
     """Four metres of garden fence. The pales show their tops."""
     c.paint(box(c.x, c.y, 0, 5, 508, 7), p.WOOD_DARK, lift=5, bevel=3, grain=0.3)
@@ -163,7 +159,6 @@ def fence_wood(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.lamp_post", 256, 96, pivot=(40, 48))
 def lamp_post(c):
     """A street lamp: the foot is the pivot and the arm reaches right over the road."""
     x = c.x + 128
@@ -183,7 +178,6 @@ def hydrant(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.mailbox", 64, 80)
 def mailbox(c):
     c.paint(box(c.x, c.y, 0, 0, 32, 58, 5), p.STEEL, lift=14, bevel=15, grain=0.2, shine=0.5)
     c.paint(box(c.x, c.y, 19, 10, 5, 18, 1), p.HAZARD, lift=5, bevel=2)

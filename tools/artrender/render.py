@@ -11,6 +11,7 @@ from pathlib import Path
 from atlas import save
 from camera import Camera, ROOT
 from model import Machine, Worker
+from proof import Player, Husk
 
 
 def load(path: Path, default: object) -> object:
@@ -51,10 +52,17 @@ def render(root: Path, model: type, name: str, item: str, selected: list[str]) -
                 poses.append(actor.pose(key, i / ticks, seconds / ticks))
                 shots.append(camera.shoot())
             frames = [{} for _ in shots]
+            variants = getattr(model, "variants", {})
+            partners = {**variants, **{v: k for k, v in variants.items()}}
             for part in model.layers:
-                cells, records = save(root, name, key, part, [shot[part] for shot in shots])
+                other = [shot[partners[part]] for shot in shots] if part in partners else None
+                cells, records = save(root, name, key, part, [shot[part] for shot in shots], other)
+                base = variants.get(part)
                 for frame, cell in zip(frames, cells, strict=True):
-                    frame[part] = cell
+                    if not base:
+                        frame[part] = cell
+                    elif frame[base] != cell:
+                        raise ValueError(f"{part} does not fit {base}")
                 for entry in records:
                     entries[entry["id"]] = entry
             clips[key] = dict(name=key, mode=mode, seconds=seconds, fps=fps, stride_m=stride,
@@ -80,11 +88,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=ROOT / "build/artrender")
     parser.add_argument("--item", default="art_04")
-    parser.add_argument("--model", default="worker", choices=["worker", "machine"])
+    parser.add_argument("--model", default="worker", choices=["worker", "machine", "player", "husk"])
     parser.add_argument("--name")
     parser.add_argument("--only", action="append", help="clip name, repeatable")
     args = parser.parse_args()
-    model = Worker if args.model == "worker" else Machine
+    model = {"worker": Worker, "machine": Machine, "player": Player, "husk": Husk}[args.model]
     name = args.name or args.model
     if not re.fullmatch("[a-z][a-z0-9_]*", name) or not re.fullmatch("art_[0-9]+", args.item):
         parser.error("invalid rig name or item")

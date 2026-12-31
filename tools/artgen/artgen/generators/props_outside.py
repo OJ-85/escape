@@ -261,7 +261,6 @@ def hedge(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.tree_pine", 512, 512)
 def tree_pine(c):
     """Whorls of branches that get shorter toward the top."""
     random = c.random()

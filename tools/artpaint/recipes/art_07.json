@@ -1,0 +1,309 @@
+[
+  {
+    "id": "sprite.world.dumpster",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One squat industrial dumpster, landscape silhouette width 1.77 times height, two dark grey lid panels horizontally side by side, three long raised ribs on each lid, rusty chipped olive green steel frame, a lifting lug each side. All edges exactly parallel to the image edges, no front or side surface at all, see only the top, like a flat diagram. Lid closed. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/sprites/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.42,
+    "sha256": {
+      "assets/generated/painted/sprite/world/dumpster.png": "9d0a24658e3bccaa81b5285bfc25b9c166f1753010a95b6c585e162cbf6dbcc3",
+      "assets/generated/painted/sprite/world/dumpster_n.png": "42bd81184cd263f90ffcc71bcbca8683e7ff73a196b4c5ebf8d5ef3093aa94fe",
+      "assets/generated/painted/sprite/world/dumpster_s.png": "d797e54d92f89da92a8889a808b752d2ade3ca977146d9375eaee24910b71ad5",
+      "assets/generated/painted/sprite/world/dumpster.tres": "2b03ed7d967500c347ae8577c64dfd5683f87a756347fe9622e8fae0dcac9552"
+    }
+  },
+  {
+    "id": "sprite.world.mailbox",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One domestic metal mailbox. Narrow vertical pill-like rectangular steel top, long axis vertical (height 1.65 times width), rounded corners. Single tiny folded burnt orange signal flag on right edge. A few rust chips, a seam, and two rivets. No post, no front face, just the roof straight from the zenith. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/sprites/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.65,
+    "sha256": {
+      "assets/generated/painted/sprite/world/mailbox.png": "93f45a34d967d2dabf4ea1e077fa7390fc793a9f1ebca7768c72ac9eadb17aad",
+      "assets/generated/painted/sprite/world/mailbox_n.png": "30e5d88ac9a42bd7993a9b564427b19006714476df91840626010b13783468e7",
+      "assets/generated/painted/sprite/world/mailbox_s.png": "6364880cc051617d95c40d7919844892a764c65cd169218abad7c71fc4eae0b1",
+      "assets/generated/painted/sprite/world/mailbox.tres": "1f2283bead12e1b642cec1fc11333be8f8051276a5f56feb7b344b6e09522a41"
+    }
+  },
+  {
+    "id": "sprite.world.trash_bag",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One tightly tied, almost circular, lumpy, charcoal black plastic garbage sack viewed from the knot above. Distinct short grey tie on the top in the centre and broad folds radiating out in all directions with subtle slate glints. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/sprites/world/trash_bag.png"
+    ],
+    "allow": [],
+    "shine": 0.3,
+    "cutoff": 144,
+    "sha256": {
+      "assets/generated/painted/sprite/world/trash_bag.png": "6245746cc5dfd1c9f9d41545212eaa698299f58585019b866bbf82216c54a43c",
+      "assets/generated/painted/sprite/world/trash_bag_n.png": "2f839c8546abd7c45569c5c37feff45fc813e760b1a22dcea3d039c3ad4e166f",
+      "assets/generated/painted/sprite/world/trash_bag_s.png": "5beff794da0db5a0dbbfbfa5cbcd90d241f48f0bcbb27ec052676d1775e81ea1",
+      "assets/generated/painted/sprite/world/trash_bag.tres": "9b701ac28825ea96e97fa23191cc63e7ab5f3a210a338a218dde38afd8cdf462"
+    }
+  },
+  {
+    "id": "tile.millrace.asphalt",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a seamless perfectly square opaque tile, filled all the way to ALL FOUR EDGES with road surface. Dusty cool charcoal-grey asphalt #4b4c4d with fine chips and just a few very thin, dark wandering cracks. Four metres seen directly overhead. Subdued, slightly damp. Uniform tonal balance. No markings, no objects, no plants, no vignette. At least 1024x1024. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/world/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.2,
+    "sha256": {
+      "assets/generated/painted/tile/millrace/asphalt.png": "dfd9bb4ebe6612c08a4af07bcaeca8bfaa62e1c5858e0f867033099289dede78",
+      "assets/generated/painted/tile/millrace/asphalt_n.png": "852a3b78d6b446536af451d6dd5eef28d7acec31e093bce7addb2d6fb984a0e0",
+      "assets/generated/painted/tile/millrace/asphalt_s.png": "2da81201221846940cbce19bdda2d5793d0907af1e72d1a2de67c0d259f5d0df",
+      "assets/generated/painted/tile/millrace/asphalt.tres": "e7ef883707614700b97261b8303e33d34b128c94d6d408705e2002070126a0c9"
+    }
+  },
+  {
+    "id": "icon.items.canned_food",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE small upright cylinder of canned food straight from the FRONT, with two silver rims, a pull ring and a faded reddish-brown paper label bearing ONLY a simple ochre bean illustration. Match silhouette of the last icon and use a soft highlight upper left. Slightly battered, cel-painted. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/icons/items/canned_food.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/canned_food.png": "96b5dc364086261441575cc2292880bab555feeb5c9d90876a561b9152d6d910"
+    }
+  },
+  {
+    "id": "sprite.world.car_sedan",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A battered long four-door sedan with a brick red roof and hood, dark smoky blue-grey cracked glass, painted a muted oxidized iron red #884f40, fine rust, warm grey scraped corners, a single broken wiper. Roof plan view. Crisp readable contours. Wide horizontal landscape format 1792x900, car fills 94 percent of image width. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/sprites/world/car_sedan.png"
+    ],
+    "allow": [],
+    "margin": 8,
+    "grain": 6,
+    "shine": 0.65,
+    "sha256": {
+      "assets/generated/painted/sprite/world/car_sedan.png": "e2d1a8b53aca1173d28d93882536a39129fe2be392e335cd5179623e526a3caf",
+      "assets/generated/painted/sprite/world/car_sedan_n.png": "a2bb32e8f429619213f3ca026ce9fd1ae4652562b7224f99ce030fe71e5d9b20",
+      "assets/generated/painted/sprite/world/car_sedan_s.png": "1b9283d40264828c83e64e78a6802eb60429d5fd768b911d5ce3c1d5a2ae1a40",
+      "assets/generated/painted/sprite/world/car_sedan.tres": "10daa39c6d9883e8d9dec5260a6429ddaee21ed73a964ea4e5503a1a0798105b"
+    }
+  },
+  {
+    "id": "sprite.world.tree_pine",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One large dark pine crown looking straight down the tree trunk at radiant clusters of green needles, rough tapered branches, asymmetrical, cold deep forest greens, lichen. Gaps between branch tips. Fill 92% of a square composition 1280x1280 with the tree. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/sprites/world/tree_pine.png"
+    ],
+    "allow": [],
+    "margin": 8,
+    "grain": 6,
+    "shine": 0.06,
+    "sha256": {
+      "assets/generated/painted/sprite/world/tree_pine.png": "fdafc2681feb9b6f44ed57c90c32ace64a17184d376e5df9ebf7ac589e8c5432",
+      "assets/generated/painted/sprite/world/tree_pine_n.png": "0619c8df302711a29be28be76c3d8198a032bbdde7d096bf151fba5eb9873c57",
+      "assets/generated/painted/sprite/world/tree_pine_s.png": "58c0aaf99f7f6bd2b42045565dfccee703b8bff2019b81897d9c7e4e97a0270e",
+      "assets/generated/painted/sprite/world/tree_pine.tres": "3021c3342b15ca209b2cd4bd9908c46492a791de831d3b8bc93fa088ddbaa341"
+    }
+  },
+  {
+    "id": "sprite.world.lamp_post",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single slender iron streetlight, as in the last reference a small circular flange with bolts on the LEFT, one THIN horizontal straight support arm, ending in a narrow oval-headed grey steel lamp on RIGHT. Looking down on top of fixture. Rust and oxidized grey paint on metal. Wide landscape. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/sprites/world/lamp_post.png"
+    ],
+    "allow": [],
+    "margin": 14,
+    "grain": 6,
+    "shine": 0.65,
+    "offset": [
+      22,
+      30
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/world/lamp_post.png": "745c2be02a413481c6b56358103653627d2db879d2e1d44964e98ba5d76f8c22",
+      "assets/generated/painted/sprite/world/lamp_post_n.png": "5120db323036c20526c8707f68af0969b1756f933cff32cd5230651749d0ea54",
+      "assets/generated/painted/sprite/world/lamp_post_s.png": "caab6771fffd999ae957ef9885c12ad565539b42725f52d691e40bdf39e0ed09",
+      "assets/generated/painted/sprite/world/lamp_post.tres": "8e9a45ee156678b0a065190e97b7ebb523d3f3a0db045d86a85c4beb57a95a92"
+    }
+  },
+  {
+    "id": "sprite.world.fence_wood",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Looking straight DOWN at only the skinny exposed upper edge of a 4 metre run of old cedar picket fence. A HORIZONTAL strip 16 times wider than tall showing top cut ends only. Weathered grey brown tops of 32 thin wooden pickets nailed to one beam. Three square post tops on left right and middle. Very wide landscape composition filling 95% width. Absolutely no visible front face. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/sprites/world/fence_wood.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 6,
+    "shine": 0.1,
+    "sha256": {
+      "assets/generated/painted/sprite/world/fence_wood.png": "8ac6c35c41e105390f973418df11b6090ed9c9ffffde7c87e23fe9363f12cfc7",
+      "assets/generated/painted/sprite/world/fence_wood_n.png": "a576a05cbf2e7282259c419847fa7288e92747ee4a67f7db4b30326c1d6452fd",
+      "assets/generated/painted/sprite/world/fence_wood_s.png": "eeaf8c22a1e0be5a182b74164dd45e4b58789a3618406265658eb8d0fb1c44e8",
+      "assets/generated/painted/sprite/world/fence_wood.tres": "12e9530a1c6b84354feb8299cce8d07cf85252853a90e505b6537e6e8cbfa6f4"
+    }
+  },
+  {
+    "id": "tile.millrace.grass",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND exception. A seamless opaque perfectly square tile entirely filled to all four edges with a carpet of tangled meadow grass, muted olive and faded ochre, patches of umber loam, sparse fallen leaves. Four metres. Even tone. No object, no vignette. 1254x1254. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/millrace/grass.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/tile/millrace/grass.png": "a31a93443b9e1ce11cf4d1132d47211bc83ef19004e9e6c278a3659e394825dd",
+      "assets/generated/painted/tile/millrace/grass_n.png": "ea3b02a5bb5230baad3a476d4420c71e3303d2744fff1f2a63251995cc10e517",
+      "assets/generated/painted/tile/millrace/grass_s.png": "8e26c84589b9fdb756ab4a9bef8577f3f3c3509162f2a1fe3e5c25bbf20b225f",
+      "assets/generated/painted/tile/millrace/grass.tres": "2c51fcd04f8d3013e93563c7692ed218d382323581f216a5465a50820843f42e"
+    }
+  },
+  {
+    "id": "tile.millrace.concrete",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND exception. A seamless opaque perfectly square texture tile filled to all four edges with exactly FOUR rows and FOUR columns of battered concrete sidewalk slabs. Muted weathered warm medium-grey. Hairline seams and spare chips and moss. Even value across whole picture. No objects, no vignette. 1254x1254. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/millrace/concrete.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/tile/millrace/concrete.png": "17b3cc9609955c5717e08c3f6607da83d42a66e8aa82d937d0201e93ebcbf06c",
+      "assets/generated/painted/tile/millrace/concrete_n.png": "8f2a5ebb4747f4936bbe55c1e9dc525378159da987c7e93ff6fb71797d6e6e4e",
+      "assets/generated/painted/tile/millrace/concrete_s.png": "aebc4d55d9a1082833e2dc9764435fbecbd607893a04b032d4c13534e5f96f1e",
+      "assets/generated/painted/tile/millrace/concrete.tres": "8311777a551e48d854dccd91a0089195b508a821681a6c1cc82c2ed0e868ce83"
+    }
+  },
+  {
+    "id": "icon.items.water_bottle",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An inventory icon of a battered clear plastic bottle of water, powder blue paper band and dull blue cap. Upright as in last reference, cool grey edges. Single item inventory illustration with upper left soft diffuse light and cool highlights. Keep all highlights silver blue, avoid beige. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/icons/items/water_bottle.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/water_bottle.png": "4b8de8145975f28acd9597b65392699f1459049259f7ebb11e9e7014c2e24ec2"
+    }
+  },
+  {
+    "id": "icon.items.bandage",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An inventory icon of one tightly rolled spiral gauze bandage with short end unspooled sideways to right bearing a muted green medical cross. Cool blue-grey linen, no cream, no ivory. Single item inventory illustration with upper left soft diffuse light and cool highlights. Keep all highlights silver blue, avoid beige. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/icons/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/bandage.png": "0d14ff5959657bf58867768893790921a475299f3811f91634df67dbf4ae3477"
+    }
+  },
+  {
+    "id": "icon.items.battery",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An inventory icon of two worn small alkaline batteries touching side by side, burnt orange copper and dark graphite with dull silver terminals, blank casings without any symbols. Single item inventory illustration with upper left soft diffuse light and cool highlights. Keep all highlights silver blue, avoid beige. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/icons/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/battery.png": "893e06f2d8f7bdd469e0a0c0c5eaefccc73ad1ed85fd91bcb3552fd744356fa0"
+    }
+  },
+  {
+    "id": "icon.items.fire_axe",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An inventory icon of one firefighting axe at a 45 degree diagonal with aged hickory handle bottom left to broad worn burnt orange steel blade upper right. Single item inventory illustration with upper left soft diffuse light and cool highlights. Keep all highlights silver blue, avoid beige. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/icons/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/fire_axe.png": "fff95d4e38be264d9ddb8eb32ef15bc7aa3877d417e22d4118d3b6fdf2a969e4"
+    }
+  },
+  {
+    "id": "icon.items.claw_hammer",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An inventory icon of one claw hammer, blue-black steel with pale cool grey edge and warm honey-brown wood grip, diagonal from bottom left to upper right. Single item inventory illustration with upper left soft diffuse light and cool highlights. Keep all highlights silver blue, avoid beige. No lettering, no logos, no marks of identity, never pure white or saturated red or violet. Use hand-brushed grain and worn edges from the first reference, match the last reference in overall shape. A single asset only. No cast shadow, no outline outside the object.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/icons/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/claw_hammer.png": "6f65fec3969d8e8c6800de072d229d949a505822b29698109135aa9020d98b8a"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_calloway",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2026-12-31",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation, 2048 by 2560 pixels high resolution. One head and shoulders, looking slightly to the right. Entire bust silhouette fades out to transparency at bottom of chest. Air space on all sides. Ines Calloway, a letter carrier in a fictional isolated river town. Late fifties, deep warm brown skin, strong nose and weathered cheeks, SHORT wiry SILVER CURLS, full brows. Reserved expression with a faint glint of humour in observant eyes. Steel blue light reflecting from the river on her left temple, old ochre canvas postal satchel strap crossing a battered grey-green jacket with visible weathered brass buckle, a scarf of faded brick. Strong dry gouache strokes, blocks of light and dark, rough black ink contour. Like the reference game's hand painted workwear and fabrics. Do not copy any actual person. No emblems, hat, logos, letters, text, frame or scenery. Cool grey highlights only, avoid beige or ivory.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_calloway.png": "afd46249b292c218950dc5d09a43ea1e315f8a6545b7dd19150bb13ac90b574a"
+    }
+  }
+]

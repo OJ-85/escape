@@ -1,0 +1,467 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.dumpster",
+    "path": "assets/generated/painted/sprite/world/dumpster.tres",
+    "size": [
+      272,
+      176
+    ],
+    "pivot": [
+      136,
+      88
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.dumpster.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/dumpster.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.dumpster.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/dumpster_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.dumpster.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/dumpster_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.mailbox",
+    "path": "assets/generated/painted/sprite/world/mailbox.tres",
+    "size": [
+      64,
+      80
+    ],
+    "pivot": [
+      32,
+      40
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.mailbox.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/mailbox.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.mailbox.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/mailbox_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.mailbox.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/mailbox_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.trash_bag",
+    "path": "assets/generated/painted/sprite/world/trash_bag.tres",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.trash_bag.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/trash_bag.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.trash_bag.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/trash_bag_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.trash_bag.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/trash_bag_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.asphalt",
+    "path": "assets/generated/painted/tile/millrace/asphalt.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.asphalt.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/asphalt.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.asphalt.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/asphalt_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.asphalt.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/asphalt_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "icon.items.canned_food",
+    "path": "assets/generated/painted/icon/items/canned_food.png",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.car_sedan",
+    "path": "assets/generated/painted/sprite/world/car_sedan.tres",
+    "size": [
+      608,
+      272
+    ],
+    "pivot": [
+      304,
+      136
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_sedan.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_sedan.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.car_sedan.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/car_sedan_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_sedan.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_sedan_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.tree_pine",
+    "path": "assets/generated/painted/sprite/world/tree_pine.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      256,
+      256
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.tree_pine.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/tree_pine.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.tree_pine.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/tree_pine_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.tree_pine.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/tree_pine_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.lamp_post",
+    "path": "assets/generated/painted/sprite/world/lamp_post.tres",
+    "size": [
+      256,
+      96
+    ],
+    "pivot": [
+      40,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.lamp_post.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/lamp_post.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.lamp_post.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/lamp_post_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.lamp_post.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/lamp_post_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.fence_wood",
+    "path": "assets/generated/painted/sprite/world/fence_wood.tres",
+    "size": [
+      512,
+      48
+    ],
+    "pivot": [
+      256,
+      24
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.fence_wood.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/fence_wood.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.fence_wood.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/fence_wood_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.fence_wood.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/fence_wood_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.grass",
+    "path": "assets/generated/painted/tile/millrace/grass.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.grass.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/grass.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.grass.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/grass_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.grass.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/grass_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.concrete",
+    "path": "assets/generated/painted/tile/millrace/concrete.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.concrete.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/concrete.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.concrete.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/concrete_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.concrete.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/concrete_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "icon.items.water_bottle",
+    "path": "assets/generated/painted/icon/items/water_bottle.png",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "icon.items.bandage",
+    "path": "assets/generated/painted/icon/items/bandage.png",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "icon.items.battery",
+    "path": "assets/generated/painted/icon/items/battery.png",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "icon.items.fire_axe",
+    "path": "assets/generated/painted/icon/items/fire_axe.png",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "icon.items.claw_hammer",
+    "path": "assets/generated/painted/icon/items/claw_hammer.png",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.portraits.act1_calloway",
+    "path": "assets/generated/painted/sprite/portraits/act1_calloway.png",
+    "size": [
+      768,
+      960
+    ],
+    "pivot": [
+      384,
+      480
+    ],
+    "type": "sprite"
+  }
+]

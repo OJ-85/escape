@@ -201,7 +201,6 @@ def baseball_bat(c):
     c.finish(outline=0.6)
 
 
-@icon("items.claw_hammer", turn=-45, zoom=1.35)
 @sprite("weapons.claw_hammer", 88, 48, pivot=(20, 24))
 def claw_hammer(c):
     c.paint(segment(c.x, c.y, -38, 0, 26, 0, 4.2), p.WOOD, lift=5, bevel=4, grain=0.3)
@@ -219,7 +218,6 @@ def kitchen_knife(c):
     c.finish(outline=0.6)
 
 
-@icon("items.fire_axe", turn=-45, zoom=1.05, shift=(-4, -4))
 @sprite("weapons.fire_axe", 136, 56, pivot=(26, 28))
 def fire_axe(c):
     c.paint(segment(c.x, c.y, -62, 0, 60, 0, 4.4), p.WOOD, lift=6, bevel=4, grain=0.3)

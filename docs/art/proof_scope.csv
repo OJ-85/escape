@@ -1,0 +1,573 @@
+scope,rig,clip,item,mode,seconds,frames,cumulative_frames,current_puppet_clip
+Current pack,player,idle,ART-10,loop,4,48,48,yes
+Current pack,husk,idle,ART-16,loop,3.5,42,90,yes
+Current pack,player,walk,ART-10,gait,1.0,24,114,yes
+Current pack,husk,walk,ART-16,gait,1.3,32,146,yes
+Current pack,husk,attack,ART-16,strike,0.8,21,167,yes
+Current pack,husk,chase,ART-16,gait,0.7,17,184,yes
+Current pack,player,stagger,ART-10,once,0.5,13,197,yes
+Current pack,husk,stagger,ART-16,once,0.5,13,210,yes
+Current pack,player,dead,ART-14,hold,1.0,25,235,yes
+Current pack,husk,dead,ART-16,hold,0.9,23,258,yes
+Current pack,player,run,ART-10,gait,0.6,15,273,yes
+Current pack,player,attack_light,ART-11,strike,0.45,12,285,yes
+Current pack,player,aim,ART-12,loop,2,48,333,yes
+Current pack,husk,dead_back,ART-16,hold,0.9,23,356,no
+Current pack,husk,run,ART-16,gait,0.7,17,373,yes
+Current pack,player,dead_back,ART-14,hold,1.0,25,398,no
+Current pack,player,attack_heavy,ART-11,strike,0.8,21,419,yes
+Current pack,player,shove,ART-11,strike,0.4,11,430,yes
+Current pack,player,start,ART-10,once,0.2,6,436,no
+Current pack,player,stop,ART-10,once,0.3,9,445,no
+Current pack,player,turn_fast,ART-10,once,0.25,7,452,no
+Current pack,player,dodge,ART-10,once,0.45,12,464,no
+Current pack,player,vault,ART-13,once,0.45,12,476,no
+Current pack,player,jump,ART-13,once,0.5,13,489,no
+Current pack,player,climb,ART-13,gait,0.8,20,509,no
+Current pack,husk,climb,ART-16,gait,1.0,24,533,no
+Current pack,player,mantle,ART-13,once,0.6,16,549,no
+Current pack,player,grapple,ART-13,once,0.8,21,570,no
+Current pack,player,guard,ART-11,loop,1.2,29,599,no
+Current pack,player,crouch,ART-10,loop,3,72,671,yes
+Desktop expansion,player,crouch_walk,ART-10,gait,1.1,27,698,no
+Desktop expansion,player,fire_pistol,ART-12,strike,0.25,7,705,no
+Desktop expansion,player,reload_pistol,ART-12,once,1.6,40,745,no
+Desktop expansion,husk,wake,ART-16,once,0.9,23,768,no
+Desktop expansion,husk,sleep,ART-16,loop,5,120,888,yes
+Desktop expansion,player,sleep,ART-14,loop,5,120,1008,no
+Desktop expansion,husk,attack_b,ART-16,strike,0.9,23,1031,no
+Desktop expansion,husk,notice,ART-16,once,0.5,13,1044,no
+Desktop expansion,husk,search,ART-16,loop,2.6,63,1107,yes
+Desktop expansion,player,search,ART-14,loop,1.6,39,1146,no
+Desktop expansion,player,stagger_back,ART-10,once,0.5,13,1159,no
+Desktop expansion,husk,stagger_back,ART-16,once,0.5,13,1172,no
+Desktop expansion,sprinter,idle,ART-17,loop,3.5,42,1214,yes
+Desktop expansion,crawler,idle,ART-18,loop,3.5,42,1256,yes
+Desktop expansion,shrieker,idle,ART-19,loop,3.5,42,1298,yes
+Desktop expansion,den_mother,idle,ART-20,loop,3.5,42,1340,yes
+Desktop expansion,human,idle,ART-21,loop,4,48,1388,yes
+Desktop expansion,sprinter,walk,ART-17,gait,1.3,32,1420,yes
+Desktop expansion,crawler,walk,ART-18,gait,1.3,32,1452,yes
+Desktop expansion,shrieker,walk,ART-19,gait,1.3,32,1484,yes
+Desktop expansion,den_mother,walk,ART-20,gait,1.3,32,1516,yes
+Desktop expansion,human,walk,ART-21,gait,1.05,26,1542,yes
+Desktop expansion,sprinter,attack,ART-17,strike,0.8,21,1563,yes
+Desktop expansion,crawler,attack,ART-18,strike,0.8,21,1584,yes
+Desktop expansion,shrieker,attack,ART-19,strike,0.8,21,1605,yes
+Desktop expansion,den_mother,attack,ART-20,strike,0.8,21,1626,yes
+Desktop expansion,sprinter,chase,ART-17,gait,0.7,17,1643,yes
+Desktop expansion,crawler,chase,ART-18,gait,0.7,17,1660,yes
+Desktop expansion,shrieker,chase,ART-19,gait,0.7,17,1677,yes
+Desktop expansion,den_mother,chase,ART-20,gait,0.7,17,1694,yes
+Desktop expansion,sprinter,stagger,ART-17,once,0.5,13,1707,yes
+Desktop expansion,crawler,stagger,ART-18,once,0.5,13,1720,yes
+Desktop expansion,shrieker,stagger,ART-19,once,0.5,13,1733,yes
+Desktop expansion,den_mother,stagger,ART-20,once,0.5,13,1746,yes
+Desktop expansion,human,stagger,ART-21,once,0.5,13,1759,yes
+Desktop expansion,sprinter,dead,ART-17,hold,0.9,23,1782,yes
+Desktop expansion,crawler,dead,ART-18,hold,0.9,23,1805,yes
+Desktop expansion,shrieker,dead,ART-19,hold,0.9,23,1828,yes
+Desktop expansion,den_mother,dead,ART-20,hold,0.9,23,1851,yes
+Desktop expansion,human,dead,ART-21,hold,0.9,23,1874,yes
+Desktop expansion,sprinter,run,ART-17,gait,0.7,17,1891,yes
+Desktop expansion,crawler,run,ART-18,gait,0.7,17,1908,yes
+Desktop expansion,shrieker,run,ART-19,gait,0.7,17,1925,yes
+Desktop expansion,den_mother,run,ART-20,gait,0.7,17,1942,yes
+Desktop expansion,human,run,ART-21,gait,0.65,16,1958,yes
+Desktop expansion,human,attack_light,ART-21,strike,0.5,13,1971,yes
+Desktop expansion,human,aim,ART-21,loop,2,48,2019,yes
+Desktop expansion,sprinter,dead_back,ART-17,hold,0.9,23,2042,no
+Desktop expansion,crawler,dead_back,ART-18,hold,0.9,23,2065,no
+Desktop expansion,shrieker,dead_back,ART-19,hold,0.9,23,2088,no
+Desktop expansion,den_mother,dead_back,ART-20,hold,0.9,23,2111,no
+Desktop expansion,human,dead_back,ART-21,hold,0.9,23,2134,no
+Desktop expansion,human,attack_heavy,ART-21,strike,0.8,21,2155,yes
+Desktop expansion,human,shove,ART-21,strike,0.4,11,2166,yes
+Desktop expansion,sprinter,vault,ART-17,once,0.45,12,2178,no
+Desktop expansion,human,vault,ART-23,once,0.5,13,2191,no
+Desktop expansion,sprinter,climb,ART-17,gait,1.0,24,2215,no
+Desktop expansion,shrieker,climb,ART-19,gait,1.0,24,2239,no
+Desktop expansion,human,climb,ART-23,gait,0.8,20,2259,no
+Desktop expansion,human,guard,ART-23,loop,5,120,2379,no
+Desktop expansion,human,crouch,ART-21,loop,3,72,2451,yes
+Desktop expansion,human,crouch_walk,ART-21,gait,1.1,27,2478,no
+Desktop expansion,human,fire_pistol,ART-21,strike,0.25,7,2485,no
+Desktop expansion,human,reload_pistol,ART-21,once,1.6,40,2525,no
+Desktop expansion,sprinter,wake,ART-17,once,0.9,23,2548,no
+Desktop expansion,crawler,wake,ART-18,once,0.9,23,2571,no
+Desktop expansion,shrieker,wake,ART-19,once,0.9,23,2594,no
+Desktop expansion,den_mother,wake,ART-20,once,0.9,23,2617,no
+Desktop expansion,sprinter,sleep,ART-17,loop,5,120,2737,yes
+Desktop expansion,crawler,sleep,ART-18,loop,5,120,2857,yes
+Desktop expansion,shrieker,sleep,ART-19,loop,5,120,2977,yes
+Desktop expansion,den_mother,sleep,ART-20,loop,5,120,3097,yes
+Desktop expansion,human,sleep,ART-23,loop,5,120,3217,no
+Desktop expansion,sprinter,attack_b,ART-17,strike,0.9,23,3240,no
+Desktop expansion,crawler,attack_b,ART-18,strike,0.9,23,3263,no
+Desktop expansion,shrieker,attack_b,ART-19,strike,0.9,23,3286,no
+Deferred,den_mother,attack_b,ART-20,strike,0.9,23,3309,no
+Deferred,sprinter,notice,ART-17,once,0.5,13,3322,no
+Deferred,crawler,notice,ART-18,once,0.5,13,3335,no
+Deferred,shrieker,notice,ART-19,once,0.5,13,3348,no
+Deferred,den_mother,notice,ART-20,once,0.5,13,3361,no
+Deferred,human,notice,ART-21,once,0.5,13,3374,no
+Deferred,sprinter,search,ART-17,loop,2.6,63,3437,yes
+Deferred,crawler,search,ART-18,loop,2.6,63,3500,yes
+Deferred,shrieker,search,ART-19,loop,2.6,63,3563,yes
+Deferred,den_mother,search,ART-20,loop,2.6,63,3626,yes
+Deferred,human,search,ART-21,loop,2.6,63,3689,no
+Deferred,sprinter,stagger_back,ART-17,once,0.5,13,3702,no
+Deferred,crawler,stagger_back,ART-18,once,0.5,13,3715,no
+Deferred,shrieker,stagger_back,ART-19,once,0.5,13,3728,no
+Deferred,den_mother,stagger_back,ART-20,once,0.5,13,3741,no
+Deferred,human,stagger_back,ART-21,once,0.5,13,3754,no
+Deferred,player,backhand,ART-11,strike,0.5,13,3767,yes
+Deferred,player,overhead,ART-11,strike,0.85,22,3789,yes
+Deferred,player,stab,ART-11,strike,0.4,11,3800,yes
+Deferred,player,thrust,ART-11,strike,0.5,13,3813,yes
+Deferred,player,lunge,ART-11,strike,0.7,18,3831,yes
+Deferred,player,block,ART-11,loop,1.5,36,3867,yes
+Deferred,husk,crawl,ART-16,gait,1.4,34,3901,yes
+Deferred,player,idle_tired,ART-10,loop,1.6,39,3940,no
+Deferred,player,jog,ART-10,gait,0.75,18,3958,no
+Deferred,player,charge_hold,ART-11,loop,0.8,20,3978,no
+Deferred,player,block_hit,ART-11,once,0.25,7,3985,no
+Deferred,player,parry,ART-11,once,0.3,9,3994,no
+Deferred,player,miss_recover,ART-11,once,0.45,12,4006,no
+Deferred,player,draw,ART-11,once,0.3,9,4015,no
+Deferred,player,stow,ART-11,once,0.3,9,4024,no
+Deferred,player,aim_long,ART-12,loop,2,48,4072,no
+Deferred,player,fire_shotgun,ART-12,strike,0.5,13,4085,no
+Deferred,player,fire_rifle,ART-12,strike,0.35,10,4095,no
+Deferred,player,fire_crossbow,ART-12,strike,0.4,11,4106,no
+Deferred,player,fire_flare,ART-12,strike,0.4,11,4117,no
+Deferred,player,reload_shotgun,ART-12,loop,0.6,15,4132,no
+Deferred,player,pump_shotgun,ART-12,once,0.4,11,4143,no
+Deferred,player,reload_rifle,ART-12,once,2.0,49,4192,no
+Deferred,player,reload_crossbow,ART-12,once,2.2,54,4246,no
+Deferred,player,reload_flare,ART-12,once,1.4,35,4281,no
+Deferred,player,clear_jam,ART-12,once,1.0,25,4306,no
+Deferred,player,gun_club,ART-12,strike,0.5,13,4319,no
+Deferred,player,throw_ready,ART-12,loop,1.2,29,4348,no
+Deferred,player,throw,ART-12,strike,0.45,12,4360,no
+Deferred,player,vault_slow,ART-13,once,0.8,21,4381,no
+Deferred,player,window,ART-13,once,0.7,18,4399,no
+Deferred,player,land,ART-13,once,0.25,7,4406,no
+Deferred,player,land_hard,ART-13,once,0.6,16,4422,no
+Deferred,player,slide,ART-13,once,0.6,16,4438,no
+Deferred,player,drop,ART-13,once,0.35,10,4448,no
+Deferred,player,zip,ART-13,loop,1.0,24,4472,no
+Deferred,player,slip,ART-13,once,0.5,13,4485,no
+Deferred,player,pick_up,ART-14,once,0.4,11,4496,no
+Deferred,player,open_door,ART-14,once,0.35,10,4506,no
+Deferred,player,kick_door,ART-14,strike,0.6,16,4522,no
+Deferred,player,lockpick,ART-14,loop,2.0,48,4570,no
+Deferred,player,barricade,ART-14,loop,0.9,22,4592,no
+Deferred,player,pry,ART-14,loop,1.0,24,4616,no
+Deferred,player,craft,ART-14,loop,1.6,39,4655,no
+Deferred,player,repair,ART-14,loop,1.4,34,4689,no
+Deferred,player,bandage,ART-14,once,2.0,49,4738,no
+Deferred,player,inject,ART-14,once,1.0,25,4763,no
+Deferred,player,swallow,ART-14,once,0.8,21,4784,no
+Deferred,player,eat,ART-14,once,1.6,40,4824,no
+Deferred,player,torch_on,ART-14,once,0.25,7,4831,no
+Deferred,player,radio,ART-14,loop,2.4,58,4889,no
+Deferred,player,read,ART-14,loop,3,72,4961,no
+Deferred,player,lie_down,ART-14,once,1.2,30,4991,no
+Deferred,player,get_up,ART-14,once,1.4,35,5026,no
+Deferred,player,sit,ART-14,loop,4,96,5122,no
+Deferred,player,warm_hands,ART-14,loop,3,72,5194,no
+Deferred,player,steer,ART-14,loop,2,48,5242,no
+Deferred,player,limp,ART-14,gait,1.1,27,5269,no
+Deferred,player,hurt_idle,ART-14,loop,2.4,58,5327,no
+Deferred,player,cough,ART-14,once,0.9,23,5350,no
+Deferred,player,turning,ART-14,loop,1.8,44,5394,no
+Deferred,player,change,ART-14,once,3.0,73,5467,no
+Deferred,player,knocked_down,ART-14,once,0.7,18,5485,no
+Deferred,player,rise,ART-14,once,0.9,23,5508,no
+Deferred,player,takedown,ART-15,paired,1.1,28,5536,no
+Deferred,player,takedown_blunt,ART-15,paired,1.1,28,5564,no
+Deferred,player,takedown_sleeper,ART-15,paired,0.9,23,5587,no
+Deferred,player,takedown_drop,ART-15,paired,0.7,18,5605,no
+Deferred,player,gripped,ART-15,loop,0.8,20,5625,no
+Deferred,player,break_free,ART-15,once,0.5,13,5638,no
+Deferred,player,rescue,ART-15,paired,1.5,37,5675,no
+Deferred,husk,taken_behind,ART-15,paired,1.1,28,5703,no
+Deferred,husk,taken_sleeper,ART-15,paired,0.9,23,5726,no
+Deferred,husk,taken_drop,ART-15,paired,0.7,18,5744,no
+Deferred,husk,idle_b,ART-16,once,2.5,61,5805,no
+Deferred,husk,miss,ART-16,once,0.5,13,5818,no
+Deferred,husk,door,ART-16,strike,0.9,23,5841,no
+Deferred,husk,knocked_down,ART-16,once,0.7,18,5859,no
+Deferred,husk,rise,ART-16,once,1.0,25,5884,no
+Deferred,husk,dead_blast,ART-16,hold,0.7,18,5902,no
+Deferred,husk,feed,ART-16,loop,2.2,53,5955,no
+Deferred,husk,window,ART-16,once,1.0,25,5980,no
+Deferred,husk,arm_lost,ART-16,loop,2.5,60,6040,no
+Deferred,husk,burn,ART-16,loop,0.8,20,6060,no
+Deferred,husk,shamble,ART-16,gait,1.6,39,6099,no
+Deferred,husk,reach,ART-16,loop,1.5,36,6135,no
+Deferred,sprinter,crawl,ART-17,gait,1.4,34,6169,yes
+Deferred,shrieker,crawl,ART-19,gait,1.4,34,6203,yes
+Deferred,shrieker,special,ART-19,strike,1.4,35,6238,yes
+Deferred,den_mother,special,ART-20,gait,0.6,15,6253,yes
+Deferred,human,block,ART-21,loop,1.5,36,6289,yes
+Deferred,human,surrender,ART-21,loop,3,72,6361,yes
+Deferred,human,chant,ART-21,loop,3,72,6433,yes
+Deferred,sprinter,taken_behind,ART-15,paired,1.1,28,6461,no
+Deferred,sprinter,taken_sleeper,ART-15,paired,0.9,23,6484,no
+Deferred,sprinter,taken_drop,ART-15,paired,0.7,18,6502,no
+Deferred,human,taken_behind,ART-15,paired,1.1,28,6530,no
+Deferred,human,taken_drop,ART-15,paired,0.7,18,6548,no
+Deferred,sprinter,idle_b,ART-17,once,2.5,61,6609,no
+Deferred,sprinter,miss,ART-17,once,0.5,13,6622,no
+Deferred,sprinter,door,ART-17,strike,0.9,23,6645,no
+Deferred,sprinter,knocked_down,ART-17,once,0.7,18,6663,no
+Deferred,sprinter,rise,ART-17,once,1.0,25,6688,no
+Deferred,sprinter,dead_blast,ART-17,hold,0.7,18,6706,no
+Deferred,sprinter,feed,ART-17,loop,2.2,53,6759,no
+Deferred,sprinter,window,ART-17,once,1.0,25,6784,no
+Deferred,sprinter,arm_lost,ART-17,loop,2.5,60,6844,no
+Deferred,sprinter,burn,ART-17,loop,0.8,20,6864,no
+Deferred,sprinter,leap,ART-17,strike,0.6,16,6880,no
+Deferred,sprinter,skid,ART-17,once,0.35,10,6890,no
+Deferred,crawler,idle_b,ART-18,once,2.5,61,6951,no
+Deferred,crawler,miss,ART-18,once,0.5,13,6964,no
+Deferred,crawler,door,ART-18,strike,0.9,23,6987,no
+Deferred,crawler,knocked_down,ART-18,once,0.7,18,7005,no
+Deferred,crawler,rise,ART-18,once,1.0,25,7030,no
+Deferred,crawler,dead_blast,ART-18,hold,0.7,18,7048,no
+Deferred,crawler,hidden,ART-18,loop,4,96,7144,no
+Deferred,crawler,grab,ART-18,strike,0.35,10,7154,no
+Deferred,crawler,grip,ART-18,loop,0.8,20,7174,no
+Deferred,crawler,thrown_off,ART-18,once,0.5,13,7187,no
+Deferred,shrieker,idle_b,ART-19,once,2.5,61,7248,no
+Deferred,shrieker,miss,ART-19,once,0.5,13,7261,no
+Deferred,shrieker,door,ART-19,strike,0.9,23,7284,no
+Deferred,shrieker,knocked_down,ART-19,once,0.7,18,7302,no
+Deferred,shrieker,rise,ART-19,once,1.0,25,7327,no
+Deferred,shrieker,dead_blast,ART-19,hold,0.7,18,7345,no
+Deferred,shrieker,breath,ART-19,once,1.0,25,7370,no
+Deferred,shrieker,retreat,ART-19,gait,0.8,20,7390,no
+Deferred,den_mother,idle_b,ART-20,once,2.5,61,7451,no
+Deferred,den_mother,miss,ART-20,once,0.5,13,7464,no
+Deferred,den_mother,door,ART-20,strike,0.9,23,7487,no
+Deferred,den_mother,knocked_down,ART-20,once,0.7,18,7505,no
+Deferred,den_mother,rise,ART-20,once,1.0,25,7530,no
+Deferred,den_mother,dead_blast,ART-20,hold,0.7,18,7548,no
+Deferred,den_mother,intro,ART-20,once,4.0,97,7645,no
+Deferred,den_mother,charge_ready,ART-20,once,0.9,23,7668,no
+Deferred,den_mother,wall_hit,ART-20,once,1.0,25,7693,no
+Deferred,den_mother,dazed,ART-20,loop,1.6,39,7732,no
+Deferred,den_mother,smash_breaker,ART-20,strike,1.2,30,7762,no
+Deferred,den_mother,brood_call,ART-20,once,1.6,40,7802,no
+Deferred,den_mother,tear_wiring,ART-20,once,2.4,59,7861,no
+Deferred,den_mother,split,ART-20,loop,1.4,34,7895,no
+Deferred,den_mother,death_scene,ART-20,hold,6.0,145,8040,no
+Deferred,den_mother,brood_birth,ART-20,once,1.5,37,8077,no
+Deferred,human,idle_b,ART-21,once,3,73,8150,no
+Deferred,human,patrol,ART-21,gait,1.15,28,8178,no
+Deferred,human,aim_long,ART-21,loop,2,48,8226,no
+Deferred,human,fire_rifle,ART-21,strike,0.2,6,8232,no
+Deferred,human,reload_rifle,ART-21,once,2.0,49,8281,no
+Deferred,human,stab,ART-21,strike,0.45,12,8293,no
+Deferred,human,cover_in,ART-21,once,0.4,11,8304,no
+Deferred,human,cover_peek,ART-21,once,0.6,16,8320,no
+Deferred,human,signal,ART-21,once,0.9,23,8343,no
+Deferred,human,knocked_down,ART-21,once,0.7,18,8361,no
+Deferred,human,rise,ART-21,once,0.9,23,8384,no
+Deferred,human,flee,ART-21,gait,0.6,15,8399,no
+Deferred,human,call,ART-21,once,1.4,35,8434,no
+Deferred,human,talk,ART-23,loop,3,72,8506,no
+Deferred,human,talk_heated,ART-23,loop,2.4,58,8564,no
+Deferred,human,listen,ART-23,loop,4,96,8660,no
+Deferred,human,nod,ART-23,once,0.8,21,8681,no
+Deferred,human,shake_head,ART-23,once,0.9,23,8704,no
+Deferred,human,hand_over,ART-23,paired,1.2,30,8734,no
+Deferred,human,wave,ART-23,once,1.0,25,8759,no
+Deferred,human,beckon,ART-23,once,1.0,25,8784,no
+Deferred,human,sit,ART-23,loop,5,120,8904,no
+Deferred,human,sit_floor,ART-23,loop,5,120,9024,no
+Deferred,human,sit_talk,ART-23,loop,3,72,9096,no
+Deferred,human,lean,ART-23,loop,5,120,9216,no
+Deferred,human,work_bench,ART-23,loop,2,48,9264,no
+Deferred,human,hammer,ART-23,loop,0.9,22,9286,no
+Deferred,human,weld,ART-23,loop,2,48,9334,no
+Deferred,human,cook,ART-23,loop,2.4,58,9392,no
+Deferred,human,sweep,ART-23,loop,1.8,44,9436,no
+Deferred,human,carry,ART-23,gait,1.2,29,9465,no
+Deferred,human,push,ART-23,gait,1.2,29,9494,no
+Deferred,human,tend,ART-23,loop,2.4,58,9552,no
+Deferred,human,wounded,ART-23,loop,3,72,9624,no
+Deferred,human,write,ART-23,loop,3,72,9696,no
+Deferred,human,radio,ART-23,loop,3,72,9768,no
+Deferred,human,warm_hands,ART-23,loop,3,72,9840,no
+Deferred,human,fish,ART-23,loop,4,96,9936,no
+Deferred,human,dig,ART-23,loop,1.8,44,9980,no
+Deferred,human,pray,ART-23,loop,4,96,10076,no
+Deferred,human,grieve,ART-23,loop,4,96,10172,no
+Deferred,human,cower,ART-23,loop,1.2,29,10201,no
+Deferred,human,steer,ART-23,loop,2,48,10249,no
+Deferred,human,knock,ART-23,once,1.2,30,10279,no
+Deferred,human,zip,ART-23,loop,1,24,10303,no
+Deferred,lurker,idle,ART-60,loop,3.5,42,10345,yes
+Deferred,spitter,idle,ART-60,loop,3.5,42,10387,yes
+Deferred,bloater,idle,ART-61,loop,3.5,42,10429,yes
+Deferred,brute,idle,ART-61,loop,3.5,42,10471,yes
+Deferred,nightjar,idle,ART-62,loop,3.5,42,10513,yes
+Deferred,roost_alpha,idle,ART-62,loop,3.5,42,10555,yes
+Deferred,caller,idle,ART-63,loop,3.5,42,10597,yes
+Deferred,cantor,idle,ART-63,loop,3.5,42,10639,yes
+Deferred,foreman,idle,ART-65,loop,3.5,42,10681,yes
+Deferred,deep_choir,idle,ART-66,loop,3.5,42,10723,yes
+Deferred,lurker,walk,ART-60,gait,1.3,32,10755,yes
+Deferred,spitter,walk,ART-60,gait,1.3,32,10787,yes
+Deferred,bloater,walk,ART-61,gait,1.3,32,10819,yes
+Deferred,brute,walk,ART-61,gait,1.3,32,10851,yes
+Deferred,nightjar,walk,ART-62,gait,1.3,32,10883,yes
+Deferred,roost_alpha,walk,ART-62,gait,1.3,32,10915,yes
+Deferred,caller,walk,ART-63,gait,1.3,32,10947,yes
+Deferred,cantor,walk,ART-63,gait,1.3,32,10979,yes
+Deferred,foreman,walk,ART-65,gait,1.3,32,11011,yes
+Deferred,deep_choir,walk,ART-66,gait,1.3,32,11043,yes
+Deferred,lurker,attack,ART-60,strike,0.8,21,11064,yes
+Deferred,spitter,attack,ART-60,strike,0.8,21,11085,yes
+Deferred,bloater,attack,ART-61,strike,0.8,21,11106,yes
+Deferred,brute,attack,ART-61,strike,0.8,21,11127,yes
+Deferred,nightjar,attack,ART-62,strike,0.8,21,11148,yes
+Deferred,roost_alpha,attack,ART-62,strike,0.8,21,11169,yes
+Deferred,caller,attack,ART-63,strike,0.8,21,11190,yes
+Deferred,cantor,attack,ART-63,strike,0.8,21,11211,yes
+Deferred,foreman,attack,ART-65,strike,0.8,21,11232,yes
+Deferred,deep_choir,attack,ART-66,strike,0.8,21,11253,yes
+Deferred,lurker,chase,ART-60,gait,0.7,17,11270,yes
+Deferred,spitter,chase,ART-60,gait,0.7,17,11287,yes
+Deferred,bloater,chase,ART-61,gait,0.7,17,11304,yes
+Deferred,brute,chase,ART-61,gait,0.7,17,11321,yes
+Deferred,nightjar,chase,ART-62,gait,0.7,17,11338,yes
+Deferred,roost_alpha,chase,ART-62,gait,0.7,17,11355,yes
+Deferred,caller,chase,ART-63,gait,0.7,17,11372,yes
+Deferred,cantor,chase,ART-63,gait,0.7,17,11389,yes
+Deferred,foreman,chase,ART-65,gait,0.7,17,11406,yes
+Deferred,deep_choir,chase,ART-66,gait,0.7,17,11423,yes
+Deferred,lurker,stagger,ART-60,once,0.5,13,11436,yes
+Deferred,spitter,stagger,ART-60,once,0.5,13,11449,yes
+Deferred,bloater,stagger,ART-61,once,0.5,13,11462,yes
+Deferred,brute,stagger,ART-61,once,0.5,13,11475,yes
+Deferred,nightjar,stagger,ART-62,once,0.5,13,11488,yes
+Deferred,roost_alpha,stagger,ART-62,once,0.5,13,11501,yes
+Deferred,caller,stagger,ART-63,once,0.5,13,11514,yes
+Deferred,cantor,stagger,ART-63,once,0.5,13,11527,yes
+Deferred,foreman,stagger,ART-65,once,0.5,13,11540,yes
+Deferred,deep_choir,stagger,ART-66,once,0.5,13,11553,yes
+Deferred,lurker,dead,ART-60,hold,0.9,23,11576,yes
+Deferred,spitter,dead,ART-60,hold,0.9,23,11599,yes
+Deferred,bloater,dead,ART-61,hold,0.9,23,11622,yes
+Deferred,brute,dead,ART-61,hold,0.9,23,11645,yes
+Deferred,nightjar,dead,ART-62,hold,0.9,23,11668,yes
+Deferred,roost_alpha,dead,ART-62,hold,0.9,23,11691,yes
+Deferred,caller,dead,ART-63,hold,0.9,23,11714,yes
+Deferred,cantor,dead,ART-63,hold,0.9,23,11737,yes
+Deferred,foreman,dead,ART-65,hold,0.9,23,11760,yes
+Deferred,deep_choir,dead,ART-66,hold,0.9,23,11783,yes
+Deferred,lurker,run,ART-60,gait,0.7,17,11800,yes
+Deferred,spitter,run,ART-60,gait,0.7,17,11817,yes
+Deferred,bloater,run,ART-61,gait,0.7,17,11834,yes
+Deferred,brute,run,ART-61,gait,0.7,17,11851,yes
+Deferred,nightjar,run,ART-62,gait,0.7,17,11868,yes
+Deferred,roost_alpha,run,ART-62,gait,0.7,17,11885,yes
+Deferred,caller,run,ART-63,gait,0.7,17,11902,yes
+Deferred,cantor,run,ART-63,gait,0.7,17,11919,yes
+Deferred,foreman,run,ART-65,gait,0.7,17,11936,yes
+Deferred,deep_choir,run,ART-66,gait,0.7,17,11953,yes
+Deferred,lurker,dead_back,ART-60,hold,0.9,23,11976,no
+Deferred,spitter,dead_back,ART-60,hold,0.9,23,11999,no
+Deferred,bloater,dead_back,ART-61,hold,0.9,23,12022,no
+Deferred,brute,dead_back,ART-61,hold,0.9,23,12045,no
+Deferred,nightjar,dead_back,ART-62,hold,0.9,23,12068,no
+Deferred,roost_alpha,dead_back,ART-62,hold,0.9,23,12091,no
+Deferred,caller,dead_back,ART-63,hold,0.9,23,12114,no
+Deferred,cantor,dead_back,ART-63,hold,0.9,23,12137,no
+Deferred,foreman,dead_back,ART-65,hold,0.9,23,12160,no
+Deferred,deep_choir,dead_back,ART-66,hold,0.9,23,12183,no
+Deferred,spitter,climb,ART-60,gait,1.0,24,12207,no
+Deferred,nightjar,climb,ART-62,gait,0.6,15,12222,no
+Deferred,lurker,wake,ART-60,once,0.9,23,12245,no
+Deferred,spitter,wake,ART-60,once,0.9,23,12268,no
+Deferred,bloater,wake,ART-61,once,0.9,23,12291,no
+Deferred,brute,wake,ART-61,once,0.9,23,12314,no
+Deferred,nightjar,wake,ART-62,once,0.9,23,12337,no
+Deferred,roost_alpha,wake,ART-62,once,0.9,23,12360,no
+Deferred,caller,wake,ART-63,once,0.9,23,12383,no
+Deferred,cantor,wake,ART-63,once,0.9,23,12406,no
+Deferred,foreman,wake,ART-65,once,0.9,23,12429,no
+Deferred,deep_choir,wake,ART-66,once,0.9,23,12452,no
+Deferred,lurker,sleep,ART-60,loop,5,120,12572,yes
+Deferred,spitter,sleep,ART-60,loop,5,120,12692,yes
+Deferred,bloater,sleep,ART-61,loop,5,120,12812,yes
+Deferred,brute,sleep,ART-61,loop,5,120,12932,yes
+Deferred,nightjar,sleep,ART-62,loop,5,120,13052,yes
+Deferred,roost_alpha,sleep,ART-62,loop,5,120,13172,yes
+Deferred,caller,sleep,ART-63,loop,5,120,13292,yes
+Deferred,cantor,sleep,ART-63,loop,5,120,13412,yes
+Deferred,foreman,sleep,ART-65,loop,5,120,13532,yes
+Deferred,deep_choir,sleep,ART-66,loop,5,120,13652,yes
+Deferred,lurker,attack_b,ART-60,strike,0.9,23,13675,no
+Deferred,spitter,attack_b,ART-60,strike,0.9,23,13698,no
+Deferred,bloater,attack_b,ART-61,strike,0.9,23,13721,no
+Deferred,brute,attack_b,ART-61,strike,0.9,23,13744,no
+Deferred,nightjar,attack_b,ART-62,strike,0.9,23,13767,no
+Deferred,roost_alpha,attack_b,ART-62,strike,0.9,23,13790,no
+Deferred,caller,attack_b,ART-63,strike,0.9,23,13813,no
+Deferred,cantor,attack_b,ART-63,strike,0.9,23,13836,no
+Deferred,foreman,attack_b,ART-65,strike,0.9,23,13859,no
+Deferred,deep_choir,attack_b,ART-66,strike,0.9,23,13882,no
+Deferred,lurker,notice,ART-60,once,0.5,13,13895,no
+Deferred,spitter,notice,ART-60,once,0.5,13,13908,no
+Deferred,bloater,notice,ART-61,once,0.5,13,13921,no
+Deferred,brute,notice,ART-61,once,0.5,13,13934,no
+Deferred,nightjar,notice,ART-62,once,0.5,13,13947,no
+Deferred,roost_alpha,notice,ART-62,once,0.5,13,13960,no
+Deferred,caller,notice,ART-63,once,0.5,13,13973,no
+Deferred,cantor,notice,ART-63,once,0.5,13,13986,no
+Deferred,foreman,notice,ART-65,once,0.5,13,13999,no
+Deferred,deep_choir,notice,ART-66,once,0.5,13,14012,no
+Deferred,lurker,search,ART-60,loop,2.6,63,14075,yes
+Deferred,spitter,search,ART-60,loop,2.6,63,14138,yes
+Deferred,bloater,search,ART-61,loop,2.6,63,14201,yes
+Deferred,brute,search,ART-61,loop,2.6,63,14264,yes
+Deferred,nightjar,search,ART-62,loop,2.6,63,14327,yes
+Deferred,roost_alpha,search,ART-62,loop,2.6,63,14390,yes
+Deferred,caller,search,ART-63,loop,2.6,63,14453,yes
+Deferred,cantor,search,ART-63,loop,2.6,63,14516,yes
+Deferred,foreman,search,ART-65,loop,2.6,63,14579,yes
+Deferred,deep_choir,search,ART-66,loop,2.6,63,14642,yes
+Deferred,lurker,stagger_back,ART-60,once,0.5,13,14655,no
+Deferred,spitter,stagger_back,ART-60,once,0.5,13,14668,no
+Deferred,bloater,stagger_back,ART-61,once,0.5,13,14681,no
+Deferred,brute,stagger_back,ART-61,once,0.5,13,14694,no
+Deferred,nightjar,stagger_back,ART-62,once,0.5,13,14707,no
+Deferred,roost_alpha,stagger_back,ART-62,once,0.5,13,14720,no
+Deferred,caller,stagger_back,ART-63,once,0.5,13,14733,no
+Deferred,cantor,stagger_back,ART-63,once,0.5,13,14746,no
+Deferred,foreman,stagger_back,ART-65,once,0.5,13,14759,no
+Deferred,deep_choir,stagger_back,ART-66,once,0.5,13,14772,no
+Deferred,spitter,crawl,ART-60,gait,1.4,34,14806,yes
+Deferred,spitter,special,ART-60,strike,1.1,28,14834,yes
+Deferred,bloater,crawl,ART-61,gait,1.6,39,14873,yes
+Deferred,bloater,special,ART-61,once,1.6,40,14913,yes
+Deferred,brute,special,ART-61,gait,0.55,14,14927,yes
+Deferred,roost_alpha,cry,ART-62,once,0.9,23,14950,yes
+Deferred,lurker,idle_b,ART-60,once,2.5,61,15011,no
+Deferred,lurker,miss,ART-60,once,0.5,13,15024,no
+Deferred,lurker,door,ART-60,strike,0.9,23,15047,no
+Deferred,lurker,knocked_down,ART-60,once,0.7,18,15065,no
+Deferred,lurker,rise,ART-60,once,1.0,25,15090,no
+Deferred,lurker,dead_blast,ART-60,hold,0.7,18,15108,no
+Deferred,lurker,cling,ART-60,loop,4,96,15204,no
+Deferred,lurker,drop,ART-60,strike,0.4,11,15215,no
+Deferred,lurker,fall_stunned,ART-60,once,0.8,21,15236,no
+Deferred,lurker,grip,ART-60,loop,0.8,20,15256,no
+Deferred,lurker,climb_away,ART-60,once,0.8,21,15277,no
+Deferred,spitter,idle_b,ART-60,once,2.5,61,15338,no
+Deferred,spitter,miss,ART-60,once,0.5,13,15351,no
+Deferred,spitter,door,ART-60,strike,0.9,23,15374,no
+Deferred,spitter,knocked_down,ART-60,once,0.7,18,15392,no
+Deferred,spitter,rise,ART-60,once,1.0,25,15417,no
+Deferred,spitter,dead_blast,ART-60,hold,0.7,18,15435,no
+Deferred,spitter,spit_door,ART-60,strike,1.1,28,15463,no
+Deferred,spitter,retreat,ART-60,gait,0.9,22,15485,no
+Deferred,bloater,idle_b,ART-61,once,2.5,61,15546,no
+Deferred,bloater,miss,ART-61,once,0.5,13,15559,no
+Deferred,bloater,door,ART-61,strike,0.9,23,15582,no
+Deferred,bloater,knocked_down,ART-61,once,0.7,18,15600,no
+Deferred,bloater,rise,ART-61,once,1.0,25,15625,no
+Deferred,bloater,dead_blast,ART-61,hold,0.7,18,15643,no
+Deferred,bloater,burst,ART-61,hold,0.6,16,15659,no
+Deferred,brute,idle_b,ART-61,once,2.5,61,15720,no
+Deferred,brute,miss,ART-61,once,0.5,13,15733,no
+Deferred,brute,door,ART-61,strike,0.9,23,15756,no
+Deferred,brute,knocked_down,ART-61,once,0.7,18,15774,no
+Deferred,brute,rise,ART-61,once,1.0,25,15799,no
+Deferred,brute,dead_blast,ART-61,hold,0.7,18,15817,no
+Deferred,brute,charge_ready,ART-61,once,1.0,25,15842,no
+Deferred,brute,wall_hit,ART-61,once,1.0,25,15867,no
+Deferred,brute,stunned,ART-61,loop,1.6,39,15906,no
+Deferred,brute,break_through,ART-61,strike,0.6,16,15922,no
+Deferred,brute,plate_loss,ART-61,once,0.8,21,15943,no
+Deferred,nightjar,idle_b,ART-62,once,2.5,61,16004,no
+Deferred,nightjar,miss,ART-62,once,0.5,13,16017,no
+Deferred,nightjar,door,ART-62,strike,0.9,23,16040,no
+Deferred,nightjar,knocked_down,ART-62,once,0.7,18,16058,no
+Deferred,nightjar,rise,ART-62,once,1.0,25,16083,no
+Deferred,nightjar,dead_blast,ART-62,hold,0.7,18,16101,no
+Deferred,nightjar,leap,ART-62,strike,0.7,18,16119,no
+Deferred,nightjar,perch,ART-62,loop,4,96,16215,no
+Deferred,nightjar,burnt,ART-62,once,0.9,23,16238,no
+Deferred,nightjar,call,ART-62,once,1.2,30,16268,no
+Deferred,nightjar,pack_circle,ART-62,gait,0.8,20,16288,no
+Deferred,roost_alpha,idle_b,ART-62,once,2.5,61,16349,no
+Deferred,roost_alpha,miss,ART-62,once,0.5,13,16362,no
+Deferred,roost_alpha,door,ART-62,strike,0.9,23,16385,no
+Deferred,roost_alpha,knocked_down,ART-62,once,0.7,18,16403,no
+Deferred,roost_alpha,rise,ART-62,once,1.0,25,16428,no
+Deferred,roost_alpha,dead_blast,ART-62,hold,0.7,18,16446,no
+Deferred,roost_alpha,intro,ART-62,once,4.0,97,16543,no
+Deferred,roost_alpha,pounce_ready,ART-62,once,0.8,21,16564,no
+Deferred,roost_alpha,pounce,ART-62,strike,0.9,23,16587,no
+Deferred,roost_alpha,pounce_twice,ART-62,strike,0.7,18,16605,no
+Deferred,roost_alpha,airborne,ART-62,loop,0.5,12,16617,no
+Deferred,roost_alpha,tear_cable,ART-62,strike,1.0,25,16642,no
+Deferred,roost_alpha,dazed,ART-62,loop,1.6,39,16681,no
+Deferred,roost_alpha,yearling_call,ART-62,once,1.4,35,16716,no
+Deferred,roost_alpha,death_scene,ART-62,hold,6.0,145,16861,no
+Deferred,caller,idle_b,ART-63,once,2.5,61,16922,no
+Deferred,caller,miss,ART-63,once,0.5,13,16935,no
+Deferred,caller,door,ART-63,strike,0.9,23,16958,no
+Deferred,caller,knocked_down,ART-63,once,0.7,18,16976,no
+Deferred,caller,rise,ART-63,once,1.0,25,17001,no
+Deferred,caller,dead_blast,ART-63,hold,0.7,18,17019,no
+Deferred,caller,lure,ART-63,loop,4,96,17115,no
+Deferred,caller,knock,ART-63,once,1.2,30,17145,no
+Deferred,caller,special,ART-63,strike,0.8,21,17166,no
+Deferred,caller,feign,ART-63,loop,3,72,17238,no
+Deferred,cantor,idle_b,ART-63,once,2.5,61,17299,no
+Deferred,cantor,miss,ART-63,once,0.5,13,17312,no
+Deferred,cantor,door,ART-63,strike,0.9,23,17335,no
+Deferred,cantor,knocked_down,ART-63,once,0.7,18,17353,no
+Deferred,cantor,rise,ART-63,once,1.0,25,17378,no
+Deferred,cantor,dead_blast,ART-63,hold,0.7,18,17396,no
+Deferred,cantor,breath,ART-63,once,1.0,25,17421,no
+Deferred,cantor,special,ART-63,loop,2.4,58,17479,no
+Deferred,cantor,hush,ART-63,once,0.6,16,17495,no
+Deferred,cantor,retreat,ART-63,gait,0.9,22,17517,no
+Deferred,cantor,tear_loose,ART-63,once,1.4,35,17552,no
+Deferred,foreman,idle_b,ART-65,once,2.5,61,17613,no
+Deferred,foreman,miss,ART-65,once,0.5,13,17626,no
+Deferred,foreman,door,ART-65,strike,0.9,23,17649,no
+Deferred,foreman,knocked_down,ART-65,once,0.7,18,17667,no
+Deferred,foreman,rise,ART-65,once,1.0,25,17692,no
+Deferred,foreman,dead_blast,ART-65,hold,0.7,18,17710,no
+Deferred,foreman,intro,ART-65,once,4.0,97,17807,no
+Deferred,foreman,slam_ready,ART-65,once,0.9,23,17830,no
+Deferred,foreman,slam,ART-65,strike,1.0,25,17855,no
+Deferred,foreman,turn_valve,ART-65,strike,1.0,25,17880,no
+Deferred,foreman,cracked,ART-65,loop,1.6,39,17919,no
+Deferred,foreman,plate_falls,ART-65,once,2.0,49,17968,no
+Deferred,foreman,hunt,ART-65,gait,0.6,15,17983,no
+Deferred,foreman,winded,ART-65,loop,1.4,34,18017,no
+Deferred,foreman,tear_cable,ART-65,once,1.2,30,18047,no
+Deferred,foreman,death_scene,ART-65,hold,6.0,145,18192,no
+Deferred,deep_choir,idle_b,ART-66,once,2.5,61,18253,no
+Deferred,deep_choir,miss,ART-66,once,0.5,13,18266,no
+Deferred,deep_choir,door,ART-66,strike,0.9,23,18289,no
+Deferred,deep_choir,knocked_down,ART-66,once,0.7,18,18307,no
+Deferred,deep_choir,rise,ART-66,once,1.0,25,18332,no
+Deferred,deep_choir,dead_blast,ART-66,hold,0.7,18,18350,no
+Deferred,deep_choir,intro,ART-66,once,5.0,121,18471,no
+Deferred,deep_choir,song,ART-66,loop,3.0,72,18543,no
+Deferred,deep_choir,special,ART-66,strike,2.0,49,18592,no
+Deferred,deep_choir,silenced,ART-66,loop,1.4,34,18626,no
+Deferred,deep_choir,listen,ART-66,loop,3,72,18698,no
+Deferred,deep_choir,voice_lost,ART-66,once,1.2,30,18728,no
+Deferred,deep_choir,death_scene,ART-66,hold,7.0,169,18897,no

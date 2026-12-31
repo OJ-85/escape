@@ -135,3 +135,14 @@ func test_half_size_keeps_pivot_and_world_extent() -> void:
 	var normal := ArtRigDef.new()
 	normal.frames = "sheet.rigs.worker"
 	assert_eq(normal.sheet_id(&"idle", "head", "", true), &"sheet.rigs.worker.idle.head_web")
+
+
+func test_first_frame_of_a_cut_eases_the_hand_then_reaches_the_new_pose() -> void:
+	for rate: float in [24.0, 60.0]:
+		var rig := _rig()
+		var hand := rig.socket(&"hand_r")
+		var before := hand.position
+		rig._film.display(&"aim", 0.33, &"idle", 0.0, 0.0, Vector2.ZERO, 1.0 / rate)
+		assert_lt(hand.position.distance_to(before), Units.m(.06))
+		rig._film.display(&"aim", 0.33, &"idle", 0.0, 0.0, Vector2.ZERO, .15)
+		assert_almost_eq(hand.position.x, Units.m(.5), .01)

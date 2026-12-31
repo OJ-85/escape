@@ -72,19 +72,7 @@ class Worker:
         self.volume("body", chest - Z * 0.17, (0.14, 0.21, 0.28), p.SKIN, 4)
         self.volume("body", chest - Z * 0.16, (0.19, 0.26, 0.32), p.JACKET,
                     rotation=Quaternion(Z, twist), box=True)
-        self.volume("body", back, (0.12, 0.20, 0.26), p.CLOTH_GREEN, box=True)
-        self.volume("body", back + Z * 0.248, (0.111, 0.184, 0.035), p.CLOTH_GREEN, box=True)
-        for side in (-1, 1):
-            buckle = back + Y * side * 0.104 + Z * 0.277
-            self.volume("body", buckle, (0.116, 0.023, 0.015), p.LEATHER, box=True)
-            self.volume("body", buckle + X * 0.047, (0.024, 0.028, 0.021), p.STEEL, 0, box=True)
-        strap = self.strap.follow(sway * 0.05 - drive * 0.46, dt)
-        cable = back + Vector((-0.013 + strap * 0.4, -0.119, 0.319))
-        for i in range(16):
-            turn = Quaternion(Z, i * tau / 16)
-            self.volume("body", cable + turn @ (X * 0.074), (0.023, 0.032, 0.019),
-                        p.PAINT_YELLOW, 2, turn)
-        self.volume("body", cable + Y * 0.074, (0.019, 0.028, 0.024), p.RUBBER, box=True)
+        strap = self.pack(back, sway, drive, dt)
         for sign, side in ((1, "l"), (-1, "r")):
             shoulder = chest + Quaternion(Z, twist) @ (Y * sign * 0.25)
             self.bone("body", back + Y * sign * 0.14, shoulder + Z * 0.06, 0.035, p.LEATHER)
@@ -125,6 +113,26 @@ class Worker:
             self.bone("body", hand, hand + palm @ Vector((0.065, -sign * 0.07, 0.01)), 0.023, p.SKIN, 4)
             joints["hand_" + side] = socket(hand, angle)
             joints["elbow_" + side] = socket(elbow)
+        self.helmet(head)
+        return joints
+
+    def pack(self, back: Vector, sway: float, drive: float, dt: float) -> float:
+        self.volume("body", back, (0.12, 0.20, 0.26), p.CLOTH_GREEN, box=True)
+        self.volume("body", back + Z * 0.248, (0.111, 0.184, 0.035), p.CLOTH_GREEN, box=True)
+        for side in (-1, 1):
+            buckle = back + Y * side * 0.104 + Z * 0.277
+            self.volume("body", buckle, (0.116, 0.023, 0.015), p.LEATHER, box=True)
+            self.volume("body", buckle + X * 0.047, (0.024, 0.028, 0.021), p.STEEL, 0, box=True)
+        strap = self.strap.follow(sway * 0.05 - drive * 0.46, dt)
+        cable = back + Vector((-0.013 + strap * 0.4, -0.119, 0.319))
+        for i in range(16):
+            turn = Quaternion(Z, i * tau / 16)
+            self.volume("body", cable + turn @ (X * 0.074), (0.023, 0.032, 0.019),
+                        p.PAINT_YELLOW, 2, turn)
+        self.volume("body", cable + Y * 0.074, (0.019, 0.028, 0.024), p.RUBBER, box=True)
+        return strap
+
+    def helmet(self, head: Vector) -> None:
         self.volume("head", head, (0.135, 0.116, 0.16), p.SKIN, 4)
         self.volume("head", head - X * 0.045, (0.128, 0.123, 0.139), p.LEATHER, 3)
         self.volume("head", head + Z * 0.052, (0.182, 0.17, 0.06), p.JACKET_DARK, 2)
@@ -134,7 +142,6 @@ class Worker:
             self.volume("head", head + Vector((0, side * 0.069, 0.179)), (0.113, 0.013, 0.014), p.JACKET, 2)
         self.volume("head", head + Vector((0.17, 0, 0.15)), (0.047, 0.055, 0.04), p.STEEL_DARK, 0, box=True)
         self.volume("head", head + Vector((0.211, 0, 0.15)), (0.011, 0.04, 0.033), p.REFLECTOR, 7, shine=82)
-        return joints
 
 
 class Machine:

@@ -1,6 +1,6 @@
 # The Calder reference book
 
-Use one sheet and an accepted neighbour from [the old sets](../../style/sheets/) for each new painting. Check it against the three street views below. The designs are proposals for the [first review](../backlog.md#art-07--gate-the-proof). See [Named people](people.md) for portrait and costume continuity.
+Use one sheet and an accepted neighbour from [the old sets](../../style/sheets/) for each new painting. Check it against the three street views below. Olli reviewed these designs with the [approved street proof](../../features/art_proof.md). See [Named people](people.md) for portrait and costume continuity.
 
 | Day | Close | Night |
 | --- | --- | --- |
