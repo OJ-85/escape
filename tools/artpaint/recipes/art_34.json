@@ -1,0 +1,557 @@
+[
+  {
+    "id": "sprite.world.armchair",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square, worn tobacco leather club chair. Back along upper edge, round rolled arms, deep seat with button and discarded folded newspaper with blank pages. Only the top surfaces seen. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/rose.png"
+    ],
+    "allow": [],
+    "shine": 0.13,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/armchair.png": "16398cc587bd29e6696b9f51a32f5361dc8c7048a3bd86d5867377fe9abe010e",
+      "assets/generated/painted/sprite/world/armchair_n.png": "9d2653d0e8f767e6a64d2dbff1aa89c0f9c0c5e9575cb9bb15493edad494cca5",
+      "assets/generated/painted/sprite/world/armchair_s.png": "b6d3ab42aac25a4f4833752afbfc5825b357e3404eadc26302ec792948f95783",
+      "assets/generated/painted/sprite/world/armchair.tres": "c406abc0966d38f8473979a7056ae7ddd247b9aca1fa4094c6f9d2fb173581a1"
+    }
+  },
+  {
+    "id": "sprite.world.armchair_sewing",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square, faded petrol blue corduroy club chair, wooden arm rests, back along upper edge. Mustard ball of yarn with two bamboo knitting needles and trailing yarn loop on cushion. Only the top surfaces seen. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/rose.png"
+    ],
+    "allow": [],
+    "shine": 0.09,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/armchair_sewing.png": "65589cd41a27e7491e12db80f7f12e146abe668f87f1ae0b196dc0895e31f457",
+      "assets/generated/painted/sprite/world/armchair_sewing_n.png": "f3784d682f37815671c32ac83c6649938126b4ee803c93e332bb9a770d9ced7d",
+      "assets/generated/painted/sprite/world/armchair_sewing_s.png": "2973aa109744a9febae4a652ad4862091f4b22684a519a07ff1009a7d852a3b3",
+      "assets/generated/painted/sprite/world/armchair_sewing.tres": "cbbab1fb5160e5a172b95fcde98f400a3f9514ae5a9ea17763c1fa2f885e4473"
+    }
+  },
+  {
+    "id": "sprite.world.bathtub",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape, chipped enamel white bathtub matching first reference. Grimy green mildew and rusty plughole, short taps at right edge. Width 2.08 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.37,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bathtub.png": "819d35870f0461b42b257e133cefa71be71f9602bc1cae2f743f418a177e8b47",
+      "assets/generated/painted/sprite/world/bathtub_n.png": "3e81b46465c73f69266f51fd98bd66aa6174c8fde2014b32893239597c1bf704",
+      "assets/generated/painted/sprite/world/bathtub_s.png": "f9faceaa4112ca4037584d8226cafa6c6290f73c838f0cd3d517293c2a3bc876",
+      "assets/generated/painted/sprite/world/bathtub.tres": "9bc9402ba7ecee5430bf3c1f74efd1cc601e79629b362b8647fe91feee6d382b"
+    }
+  },
+  {
+    "id": "sprite.world.bed_reader",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Single hastily vacated bed in a slim wooden frame. Head at left, crumpled straw pinstripe pillow, open book, dusty blue sheet kicked in a heap towards right footboard. Width 1.84 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/rose.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bed_reader.png": "68790dc6fd1f774aea4ed83dc7f5480c6b64de1d4d108cae5d9758afe91b6a7b",
+      "assets/generated/painted/sprite/world/bed_reader_n.png": "fe4ac642f698edfece7081a8b2d8ad25860587c93a112a9bc044256b76f578a3",
+      "assets/generated/painted/sprite/world/bed_reader_s.png": "f274f28327c149a7ff47396f87d7c6d1d06eb6b86e67d1a149d5dac49b34bca8",
+      "assets/generated/painted/sprite/world/bed_reader.tres": "8c30947f8b4678cc3f56705517098117ae882993eb389871fb89d80cefacbaba"
+    }
+  },
+  {
+    "id": "sprite.world.bed_sewing",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One old brass framed single bed, head to left. Bone linen pillow at left and unruly hand-stitched scallop quilt of ochre and rust diamond patches dragged half off to right. Width 1.84 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/rose.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bed_sewing.png": "2e125dc9622d08a2b97e4cf778ca798ec4cccf7031eea44f2fc80a0801c79c27",
+      "assets/generated/painted/sprite/world/bed_sewing_n.png": "2699c89a12160c32885e63dcd4ea21b9ebb1bc527be0f5a68c7ce33006c23416",
+      "assets/generated/painted/sprite/world/bed_sewing_s.png": "fb8f78eb289c72f6644876e39c1ff2f131811295c1be153aae6ae6a6d54653ac",
+      "assets/generated/painted/sprite/world/bed_sewing.tres": "68f763bda2c4bc654ba8387f0a90ebc4d3c9c439d2fea6a796300b2b88945c6a"
+    }
+  },
+  {
+    "id": "sprite.world.bookcase",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Extra wide landscape. Overhead plan of one open topped wooden bookcase packed tight with old books of dusty blue, brown, mustard, moss. Tops of book pages as parallel lines, gaps, one book lying flat. Width 3.3 times height. No lettering. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.09,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bookcase.png": "200860d2c0a8f0ac86d186bd59331195effd947ac139a61d21c446e76fcabec9",
+      "assets/generated/painted/sprite/world/bookcase_n.png": "53cacd0795daa7f22d34ce891fe4ddf29920f6d02d020eec233f9011891c30c2",
+      "assets/generated/painted/sprite/world/bookcase_s.png": "0001783085d943f31a7a106fe3dfa6ece78fbcf528ff2fc6419d8d316ebb67b8",
+      "assets/generated/painted/sprite/world/bookcase.tres": "6d57990adeb945d59c968009fa52b43566fe5291ad28f9ab297a216132d51380"
+    }
+  },
+  {
+    "id": "sprite.world.bookcase_sewing",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Extra wide landscape. One uncovered top shelf of bookcase full of rolls of coloured fabric in grungy ochre, slate and green, folded fabric at one end. Rectangular oak frame. Width 3.3 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bookcase_sewing.png": "fe0a31a97684b7ad75bc78225ee5335446e7587e045afd39f364a549ff3ed55b",
+      "assets/generated/painted/sprite/world/bookcase_sewing_n.png": "6616e6e182fa2511aa55a28943725a70f32055d745144179f3e8ed62ea4708d3",
+      "assets/generated/painted/sprite/world/bookcase_sewing_s.png": "dd631a2cd0bce3c3ffa2bf3c2498d91eb8d55efcf84123b3104b48bc3043625a",
+      "assets/generated/painted/sprite/world/bookcase_sewing.tres": "26083d4843428c41a3c49478ac1ee957c0fc32b0a7d3b252858ed801ade56db5"
+    }
+  },
+  {
+    "id": "sprite.world.breaker_box",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Flat face of a battered steel electrical breaker box with open switch panel, two rows of black rocker switches and a small ochre toggle. Width 1.5 times height. Absolutely no marks or lettering. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.32,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/breaker_box.png": "2ca458e90bbf2e44c093cd2999bde015fc77508389bc94b3b6db8d0b1bdf4599",
+      "assets/generated/painted/sprite/world/breaker_box_n.png": "eb9ee59b89bc6ed683dd6e99992cf5b168c06134d80007c761cee49de45dfe81",
+      "assets/generated/painted/sprite/world/breaker_box_s.png": "fd1dc599bbba1471a13cb3b311781c3d9e0625bf0ad5e6c31127d9866658dcb8",
+      "assets/generated/painted/sprite/world/breaker_box.tres": "3dc82346e71508073a9c81db7c94ff9a8a800626253f89be263dc07ffc670f93"
+    }
+  },
+  {
+    "id": "sprite.world.counter",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Long grimy ivory enamel kitchenette worktop, rusty square sink and tap left, empty cutting board in middle, four black circular hob burners on right. Width 2.96 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.28,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/counter.png": "fe542a84265a6fca0a84d3aa87c9c47661aaca1e9d2603c7adf00b80be13aa8f",
+      "assets/generated/painted/sprite/world/counter_n.png": "bf3ddc1e5dfba845ccf4901638aca2d2a8f93d99b3819ca30c6a9bc7f1593788",
+      "assets/generated/painted/sprite/world/counter_s.png": "dd3459ff45bb450980b0a1f90f6af0995361c425230dcba2acd51df7fdde164a",
+      "assets/generated/painted/sprite/world/counter.tres": "2a576f09aa5af08f57f8869b7310315c7bb366c7a3b0d1d997c2e1293e5bcb63"
+    }
+  },
+  {
+    "id": "sprite.world.nightstand",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square oak bedside table top. One faded closed ochre book with reading spectacles abandoned diagonally on top. No text. Overhead plan view, zero side, just the square top. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.1,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/nightstand.png": "4460183f7a3b98508b07929c1e48e2987ac04e1ddd9ae2e55fe6438de9e54745",
+      "assets/generated/painted/sprite/world/nightstand_n.png": "cbc7b0e8531d1ccaecd27830ad1246192b712858e7650617987dedb0fc9295f0",
+      "assets/generated/painted/sprite/world/nightstand_s.png": "3fd8b7471a4b5092fc4d418b5af907d0257b3f151d46bee8b3754db5a41ea4bb",
+      "assets/generated/painted/sprite/world/nightstand.tres": "da53656297e95d75d1a81522b2b172d6945404ce9a833a25907fd9adecae2eb0"
+    }
+  },
+  {
+    "id": "sprite.world.nightstand_sewing",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square chipped blue painted bedside table top. Dusty lace doily, oval pincushion and huge brass thimble on it. Direct overhead view, zero side, just top. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/nightstand_sewing.png": "b51ea8962d773bdf8afdaf718ac3002a4d7d887a3b4d3f1e87afe0d8f9a17680",
+      "assets/generated/painted/sprite/world/nightstand_sewing_n.png": "2adc9a395fd9adf2175fec49b90313e7534cd0e7a9a49ecb738b948008f2e96f",
+      "assets/generated/painted/sprite/world/nightstand_sewing_s.png": "cf44b47deccfc340a705cdc12c3f74e0ed2a9dcb4b94d2fb9615046670ba57d3",
+      "assets/generated/painted/sprite/world/nightstand_sewing.tres": "38440ac35dfa51b81383126c73d022fc04e770a25ea8999fc75f0927b98b8698"
+    }
+  },
+  {
+    "id": "sprite.world.rug",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Rectangular threadbare woven rug. Faded rust, dark brown and mustard; three large golden diamond floral medallions. Worn border with missing fringe. Width 1.52 times height. Fill frame. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/rose.png"
+    ],
+    "allow": [],
+    "shine": 0.03,
+    "cutoff": 88,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rug.png": "fd9656380cbae1cde65d678ea252cb97b831cea8270f1d5f9229c7683fbc7695",
+      "assets/generated/painted/sprite/world/rug_n.png": "b30fabc2b979d2dc11002d66f81050ec1fd441bba40c3ad220d5ef02af89f454",
+      "assets/generated/painted/sprite/world/rug_s.png": "f57a524abc8e94fb35d5862683104421a10981527d214b9522c342cd252f5e47",
+      "assets/generated/painted/sprite/world/rug.tres": "f8d82d8abde27f1e15c6a309eb1504ae557066423823a04a1815fb038b93eb38"
+    }
+  },
+  {
+    "id": "sprite.world.rug_blue",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Rectangular fraying rug, slate blue and cream concentric geometric fretwork borders around a single large stepped octagonal blue motif. Torn corner. Width 1.52 times height. Fill frame. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/rose.png"
+    ],
+    "allow": [],
+    "shine": 0.03,
+    "cutoff": 88,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rug_blue.png": "5900b14ff67bd45b80415654717bc442789b6ce261f9fbc54c8336b618e6c759",
+      "assets/generated/painted/sprite/world/rug_blue_n.png": "d44155864d42dfcb09aa3b5afaf1f3ceb46c9312441eda9a08b0a6657230bb83",
+      "assets/generated/painted/sprite/world/rug_blue_s.png": "ae329a4e827c17b49e93b219a98d920140ff12bb6a91865ae7140c2bfb8eb486",
+      "assets/generated/painted/sprite/world/rug_blue.tres": "4cced7412f0a26d94a14733a8c5597e91894d8d6533d87e2229e5675f93697c6"
+    }
+  },
+  {
+    "id": "sprite.world.shelf",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Extra wide landscape. Long narrow simple plank shelf, small cluster of empty black jars on left, dusty rings in middle and folded rag on right. Width 3.55 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/shelf.png": "f3d5668ce60a1ead69c4d648e59c366f93bebe6106e117e983aa43551581cbc0",
+      "assets/generated/painted/sprite/world/shelf_n.png": "2fbbb979f64fcedf4c0a153e4f8dc392f301012ed72b429ef5f04d9a4e2ec46a",
+      "assets/generated/painted/sprite/world/shelf_s.png": "3c06db86ec6e2e9434490a7a63707718f4c59e52cc802d03909ce1af35605c76",
+      "assets/generated/painted/sprite/world/shelf.tres": "64721bd940cc329749b30f5cac082e42e4ffd768e8310b6a8ba6161230c63eba"
+    }
+  },
+  {
+    "id": "sprite.world.sink",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One small cracked offwhite porcelain basin with plug hole, green soap sliver, rusty faucet on upper rim. Width 1.17 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.39,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/sink.png": "78d00d7082c36a347834cbc8b4daf73009935ed555e09348996c8f07cfc4ffcc",
+      "assets/generated/painted/sprite/world/sink_n.png": "93f46d2b793588f14a6b8e94ad4f9bdf6c4fb2deaa3fafaf88c9dccdc6a47373",
+      "assets/generated/painted/sprite/world/sink_s.png": "6a013d1e1f49d8e3451bee66c057e83eebc9bddb03fe6fb04195850097292ee2",
+      "assets/generated/painted/sprite/world/sink.tres": "337a2497b4d8a957efdf178e0bc050e99c5dacadc555df3e3b8e1e3f9f4fdec5"
+    }
+  },
+  {
+    "id": "sprite.world.sink_sewing",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One square domestic steel kitchen sink with rounded corners. A soaked blue rag over right rim. Curved brass tap top centre. Width 1.17 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.54,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/sink_sewing.png": "276c7b70fcf1adeed97eb56bea7068a5e7cca5efb024d281a82f1c38a006bc2f",
+      "assets/generated/painted/sprite/world/sink_sewing_n.png": "3821a51ea9fc6ea5c38c245c9d4c2a8f2dcfdb01e4280b14a529701b47f094bc",
+      "assets/generated/painted/sprite/world/sink_sewing_s.png": "15a0651ed9e150b68933592dc16b81b835a64d183ab1f2cd42ed42dc2aa39d18",
+      "assets/generated/painted/sprite/world/sink_sewing.tres": "29923d4363e75bb5846b94e1581e02a148a6e6fc378be39f5fc9f9f6fce9f1ca"
+    }
+  },
+  {
+    "id": "sprite.world.sofa",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One torn brown leather two seat couch matching first reference. Back along upper edge. Cream stuffing leaks on right cushion and a paperback folded face down on left. Width 2.25 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/rose.png"
+    ],
+    "allow": [],
+    "shine": 0.13,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/sofa.png": "23444b14da556960cef64fc0a2b1b9bf90ef6a637d12ac6183c172f4c70013fe",
+      "assets/generated/painted/sprite/world/sofa_n.png": "cbaa5ad9dc4897722100c824a63b7122b3854a582a09a025e47b716c8493b80c",
+      "assets/generated/painted/sprite/world/sofa_s.png": "6bfbad25edcbfa7e17f2e906d15f6d9af4cb98be0580204a378b72fe21b7bd3e",
+      "assets/generated/painted/sprite/world/sofa.tres": "4fa5f5717609d7af794a1557045517474afe9fe74b0a7e2192b38bd5d49eb62e"
+    }
+  },
+  {
+    "id": "sprite.world.sofa_sewing",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One sagging faded petrol blue corduroy couch with wood trim, back along upper edge. Large ochre patchwork quilt and dangling wool spilling over left cushion. Width 2.25 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/rose.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/sofa_sewing.png": "c2c9751cc1fc1d5b87807994b9b3eec39f94cd68e40b4eaecc99437aee0fcbbe",
+      "assets/generated/painted/sprite/world/sofa_sewing_n.png": "78fab8873cc81444656cf76d2336e9f5fb6eaa1243ea0ff4581f7c2cff39e247",
+      "assets/generated/painted/sprite/world/sofa_sewing_s.png": "e069496865489b7ceb38dc9f005c719aafc40d0f4e23aa87f07879a583b35d60",
+      "assets/generated/painted/sprite/world/sofa_sewing.tres": "9184720130703938f4ee4c1df8b2ee2dbcec72d20f4fac071db9b5f9a71a3c44"
+    }
+  },
+  {
+    "id": "sprite.world.suitcase",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Tarnished leather suitcase left hastily shut, scuffed ochre shell, two dark straps with brass hardware, small corner of shirt sticking out on right. Handle at bottom. Width 1.15 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/suitcase.png": "d45874bf7e6adb40fd2209c9c523e1daa2ef3d7c9e7381bca192613a267d4fe3",
+      "assets/generated/painted/sprite/world/suitcase_n.png": "ffba8b45215822065c07b40137cd003e706b92e62ddf88821dbf93dd907887e3",
+      "assets/generated/painted/sprite/world/suitcase_s.png": "5b5b39490378e8a1b3634c4d6a7960ccc464c0b1502193db54f4ce87ff7aa381",
+      "assets/generated/painted/sprite/world/suitcase.tres": "1e410815eae5b69f941a080fbc6e509d5246baea2c1dd95428b8bfb3bb00dc38"
+    }
+  },
+  {
+    "id": "sprite.world.table_kitchen",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape, battered warm kitchen table top. Width 1.68 times height. Remains of breakfast for one, enamel plate with cutlery and bread crumbs, stained tin coffee mug, blank folded map. Uncovered plank top. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/table_kitchen.png": "8d2625024e2af44000417ca317dc437a1579f754554627f0084c859a223ef5fa",
+      "assets/generated/painted/sprite/world/table_kitchen_n.png": "8371d8eca9d1edb8924ea76a0389acd19df9e9f9cd9d76a5488919429cad752c",
+      "assets/generated/painted/sprite/world/table_kitchen_s.png": "23533d87693d119cfc8cb3ee15f853717098b31fa002203b3351b151c000f37e",
+      "assets/generated/painted/sprite/world/table_kitchen.tres": "e1539a4f1ea599657fb1e8829e0ae7128dec6cd22a72c687474464a623704263"
+    }
+  },
+  {
+    "id": "sprite.world.table_kitchen_sewing",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Battered pale wood kitchen tabletop used for tailoring. Large triangular scrap of muted petrol blue cloth half cut up and large open brass scissors, spool of ochre thread on upper left. Width 1.68 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.16,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/table_kitchen_sewing.png": "9dad720ac7047f99388d0adf8cdb55b48dd6603cfdb05975c96355d2618e5991",
+      "assets/generated/painted/sprite/world/table_kitchen_sewing_n.png": "5256154884355c9f0a4a12891ee5af08de3fafbba1879376d819c0e895935057",
+      "assets/generated/painted/sprite/world/table_kitchen_sewing_s.png": "e17ce39020e128ba7e6d0a4e7037d99895b825d0b484a4f2f1b3ae290dfc4712",
+      "assets/generated/painted/sprite/world/table_kitchen_sewing.tres": "a132d925c686880128fe3df877855fdf14405543fc0249e91c255c43a1159559"
+    }
+  },
+  {
+    "id": "sprite.world.television",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Exact plan view of boxy charcoal CRT television. Wide smoked glass edge at bottom, tapering back, ventilation slits on black plastic top and pair of thin folded rabbit ear aerials across top surface. No front or screen visible. Width 1.88 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.29,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/television.png": "3f06c7f5c2d1d3e89112272407845c52c1bb4d9feb72774c946aca4d71caa21e",
+      "assets/generated/painted/sprite/world/television_n.png": "c340af670a179e6db5fb742d9f1a152b33fbb57e1947b7b70d80b0ad24597547",
+      "assets/generated/painted/sprite/world/television_s.png": "4b5d79fe08649f88ea98977ff6d1750b8574e44532770287fa63c738716c1049",
+      "assets/generated/painted/sprite/world/television.tres": "70813d3820c2b120773f3a6d0e810416f1d6622437d3e9e90e5fcc3c71f3f096"
+    }
+  },
+  {
+    "id": "sprite.world.television_broken",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Cracked flat panel television lying on its back. Face up black blue grey glass with starburst at right, narrow battered silver bezel. No stand. Width 1.88 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.47,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/television_broken.png": "b0241f6aee922a0bf6054f6a9ec0f1a72e7bc33355442e3b163b649267853f65",
+      "assets/generated/painted/sprite/world/television_broken_n.png": "024e6fbd5b2430f478b027d58f5ae7b2b8feb90786871549f7d21efff32cc5dd",
+      "assets/generated/painted/sprite/world/television_broken_s.png": "c010d4e6ebf91ac8e8ba11122d5291bd595a56b43828324c2504b12b27c55dcc",
+      "assets/generated/painted/sprite/world/television_broken.tres": "6166208098c03b553ab74819a83512b50c7343493101ac2feb5be4403a704952"
+    }
+  },
+  {
+    "id": "sprite.world.wardrobe",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Just the top of an old large double wardrobe. Panelled dark oak top with decorative cornice on lower edge and two tiny brass handles protruding at lower center. A folded dusty olive blanket lies on top at left. Width 2.38 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/wardrobe.png": "60bd4732066aa77cc1c18cd18da6fdc3200b93c2158217a4ea0452c019115f31",
+      "assets/generated/painted/sprite/world/wardrobe_n.png": "3c46d3414d6857ba4c2178162049dbce897ac6e4c6208bd7fc3c8c1b49d4253d",
+      "assets/generated/painted/sprite/world/wardrobe_s.png": "e195e666ac1f5dfd0da583df76f848714c6d626fae4813989181c7a8b3c20fd0",
+      "assets/generated/painted/sprite/world/wardrobe.tres": "1490b5a6a4318b943eeccc8bc8571df203e80fecc30734ad9817e8cc95903839"
+    }
+  },
+  {
+    "id": "sprite.world.toilet",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Portrait. One low tankless porcelain toilet bowl as a PERFECT PLAN VIEW precisely 90 degree vertical camera orthographic. Oval cracked cream open seat ring with dark green water visible inside, two tiny brass hinge studs flush at upper edge. Absolutely NO tank or lid, no sides, only the oval top. Width 0.73 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.3,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/toilet.png": "dc55339e101bf43aea1a657880d8a2f6ec28be9c68fc19687394e84e94f532b1",
+      "assets/generated/painted/sprite/world/toilet_n.png": "6e35a0accea9f25bd1dd6bf1f8832f626f12b0eaf743ff132f866555ed53636a",
+      "assets/generated/painted/sprite/world/toilet_s.png": "7081807f0277064a9c5ade0d3f8d9a184abd398da3358086b313b0464553f7a7",
+      "assets/generated/painted/sprite/world/toilet.tres": "832e3e1d35fae40e2511068b1e39eef47d8a99d561d5a70011cd13129a75a117"
+    }
+  },
+  {
+    "id": "sprite.world.chair",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square, bird's-eye wooden chair seat with the thin curved back rail running VERTICALLY along the LEFT EDGE of the square. Person sitting here would look east. Three broad horizontal planks of golden pine, battered and split. Only visible parts are the flat wood seat and on left the narrow dark wooden rail running north to south. No legs or vertical sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/pew.png"
+    ],
+    "allow": [],
+    "shine": 0.1,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/chair.png": "0723ccdb1b2e5d5898eaabdd2619509b67c36d0e0fa5b603ddef1c2c19bbcc8e",
+      "assets/generated/painted/sprite/world/chair_n.png": "13d4a19f4919fbf8f47bd8e1eb34aa806511fbb42a7cf421cc6282f0045556ec",
+      "assets/generated/painted/sprite/world/chair_s.png": "03901021822e436f5d47a22004d3dd0e6d73b8ea58371fbdcda237837ca39a16",
+      "assets/generated/painted/sprite/world/chair.tres": "67a64593888b3473c25bb6e4e490a3bea1de6a603a467e538547c712238ebd58"
+    }
+  },
+  {
+    "id": "sprite.world.fridge",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square plan of pale worn sea green enamel refrigerator top with the door strip and curved chrome handle running VERTICALLY on its RIGHT EDGE ONLY, extending from north to south. One tin can and dirty rings on top. No front or side surface, perfectly square silhouette. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/home.jpg",
+      "assets/generated/painted/sprite/millrace/triage.png"
+    ],
+    "allow": [],
+    "shine": 0.34,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/fridge.png": "567087fe84bf5203bdc7117215398187d614ec4ab079ab7a9aabcdc5ae5385fb",
+      "assets/generated/painted/sprite/world/fridge_n.png": "9927b4f72b264d9abce5ea5d3c76a100fb1a4c819f7ef6d55f4ae4dc209c29f8",
+      "assets/generated/painted/sprite/world/fridge_s.png": "8ccae5e03cab7c1058bb76996d82a871089f8f528fbdf46ca906d1a87c20bcd1",
+      "assets/generated/painted/sprite/world/fridge.tres": "49b1be9c506fd02854bcd12d155255cc0e9e622f9c210817f0963041f6147569"
+    }
+  }
+]

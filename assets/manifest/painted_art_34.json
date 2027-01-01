@@ -1,0 +1,974 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.armchair",
+    "path": "assets/generated/painted/sprite/world/armchair.tres",
+    "size": [
+      144,
+      144
+    ],
+    "pivot": [
+      72,
+      72
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.armchair.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/armchair.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.armchair.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/armchair_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.armchair.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/armchair_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.armchair_sewing",
+    "path": "assets/generated/painted/sprite/world/armchair_sewing.tres",
+    "size": [
+      144,
+      144
+    ],
+    "pivot": [
+      72,
+      72
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.armchair_sewing.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/armchair_sewing.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.armchair_sewing.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/armchair_sewing_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.armchair_sewing.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/armchair_sewing_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.bathtub",
+    "path": "assets/generated/painted/sprite/world/bathtub.tres",
+    "size": [
+      256,
+      128
+    ],
+    "pivot": [
+      128,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bathtub.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bathtub.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.bathtub.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/bathtub_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bathtub.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bathtub_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.bed_reader",
+    "path": "assets/generated/painted/sprite/world/bed_reader.tres",
+    "size": [
+      272,
+      152
+    ],
+    "pivot": [
+      136,
+      76
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bed_reader.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bed_reader.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.bed_reader.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/bed_reader_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bed_reader.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bed_reader_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.bed_sewing",
+    "path": "assets/generated/painted/sprite/world/bed_sewing.tres",
+    "size": [
+      272,
+      152
+    ],
+    "pivot": [
+      136,
+      76
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bed_sewing.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bed_sewing.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.bed_sewing.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/bed_sewing_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bed_sewing.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bed_sewing_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.bookcase",
+    "path": "assets/generated/painted/sprite/world/bookcase.tres",
+    "size": [
+      256,
+      80
+    ],
+    "pivot": [
+      128,
+      40
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bookcase.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bookcase.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.bookcase.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/bookcase_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bookcase.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bookcase_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.bookcase_sewing",
+    "path": "assets/generated/painted/sprite/world/bookcase_sewing.tres",
+    "size": [
+      256,
+      80
+    ],
+    "pivot": [
+      128,
+      40
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bookcase_sewing.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bookcase_sewing.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.bookcase_sewing.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/bookcase_sewing_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bookcase_sewing.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bookcase_sewing_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.breaker_box",
+    "path": "assets/generated/painted/sprite/world/breaker_box.tres",
+    "size": [
+      96,
+      64
+    ],
+    "pivot": [
+      48,
+      32
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.breaker_box.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/breaker_box.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.breaker_box.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/breaker_box_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.breaker_box.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/breaker_box_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.counter",
+    "path": "assets/generated/painted/sprite/world/counter.tres",
+    "size": [
+      272,
+      96
+    ],
+    "pivot": [
+      136,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.counter.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/counter.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.counter.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/counter_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.counter.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/counter_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.nightstand",
+    "path": "assets/generated/painted/sprite/world/nightstand.tres",
+    "size": [
+      80,
+      80
+    ],
+    "pivot": [
+      40,
+      40
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.nightstand.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/nightstand.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.nightstand.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/nightstand_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.nightstand.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/nightstand_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.nightstand_sewing",
+    "path": "assets/generated/painted/sprite/world/nightstand_sewing.tres",
+    "size": [
+      80,
+      80
+    ],
+    "pivot": [
+      40,
+      40
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.nightstand_sewing.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/nightstand_sewing.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.nightstand_sewing.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/nightstand_sewing_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.nightstand_sewing.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/nightstand_sewing_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.rug",
+    "path": "assets/generated/painted/sprite/world/rug.tres",
+    "size": [
+      384,
+      256
+    ],
+    "pivot": [
+      192,
+      128
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rug.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rug.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.rug.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/rug_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rug.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rug_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.rug_blue",
+    "path": "assets/generated/painted/sprite/world/rug_blue.tres",
+    "size": [
+      384,
+      256
+    ],
+    "pivot": [
+      192,
+      128
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rug_blue.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rug_blue.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.rug_blue.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/rug_blue_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rug_blue.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rug_blue_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.shelf",
+    "path": "assets/generated/painted/sprite/world/shelf.tres",
+    "size": [
+      272,
+      80
+    ],
+    "pivot": [
+      136,
+      40
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.shelf.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/shelf.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.shelf.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/shelf_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.shelf.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/shelf_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.sink",
+    "path": "assets/generated/painted/sprite/world/sink.tres",
+    "size": [
+      112,
+      96
+    ],
+    "pivot": [
+      56,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sink.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sink.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.sink.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/sink_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sink.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sink_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.sink_sewing",
+    "path": "assets/generated/painted/sprite/world/sink_sewing.tres",
+    "size": [
+      112,
+      96
+    ],
+    "pivot": [
+      56,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sink_sewing.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sink_sewing.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.sink_sewing.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/sink_sewing_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sink_sewing.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sink_sewing_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.sofa",
+    "path": "assets/generated/painted/sprite/world/sofa.tres",
+    "size": [
+      272,
+      128
+    ],
+    "pivot": [
+      136,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sofa.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sofa.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.sofa.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/sofa_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sofa.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sofa_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.sofa_sewing",
+    "path": "assets/generated/painted/sprite/world/sofa_sewing.tres",
+    "size": [
+      272,
+      128
+    ],
+    "pivot": [
+      136,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sofa_sewing.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sofa_sewing.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.sofa_sewing.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/sofa_sewing_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sofa_sewing.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sofa_sewing_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.suitcase",
+    "path": "assets/generated/painted/sprite/world/suitcase.tres",
+    "size": [
+      128,
+      112
+    ],
+    "pivot": [
+      64,
+      56
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.suitcase.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/suitcase.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.suitcase.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/suitcase_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.suitcase.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/suitcase_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.table_kitchen",
+    "path": "assets/generated/painted/sprite/world/table_kitchen.tres",
+    "size": [
+      208,
+      128
+    ],
+    "pivot": [
+      104,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.table_kitchen.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/table_kitchen.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.table_kitchen.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/table_kitchen_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.table_kitchen.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/table_kitchen_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.table_kitchen_sewing",
+    "path": "assets/generated/painted/sprite/world/table_kitchen_sewing.tres",
+    "size": [
+      208,
+      128
+    ],
+    "pivot": [
+      104,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.table_kitchen_sewing.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/table_kitchen_sewing.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.table_kitchen_sewing.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/table_kitchen_sewing_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.table_kitchen_sewing.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/table_kitchen_sewing_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.television",
+    "path": "assets/generated/painted/sprite/world/television.tres",
+    "size": [
+      176,
+      96
+    ],
+    "pivot": [
+      88,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.television.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/television.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.television.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/television_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.television.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/television_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.television_broken",
+    "path": "assets/generated/painted/sprite/world/television_broken.tres",
+    "size": [
+      176,
+      96
+    ],
+    "pivot": [
+      88,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.television_broken.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/television_broken.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.television_broken.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/television_broken_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.television_broken.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/television_broken_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.wardrobe",
+    "path": "assets/generated/painted/sprite/world/wardrobe.tres",
+    "size": [
+      256,
+      112
+    ],
+    "pivot": [
+      128,
+      56
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.wardrobe.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/wardrobe.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.wardrobe.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/wardrobe_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.wardrobe.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/wardrobe_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.toilet",
+    "path": "assets/generated/painted/sprite/world/toilet.tres",
+    "size": [
+      96,
+      128
+    ],
+    "pivot": [
+      48,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.toilet.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/toilet.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.toilet.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/toilet_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.toilet.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/toilet_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.chair",
+    "path": "assets/generated/painted/sprite/world/chair.tres",
+    "size": [
+      80,
+      80
+    ],
+    "pivot": [
+      40,
+      40
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.chair.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/chair.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.chair.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/chair_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.chair.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/chair_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.fridge",
+    "path": "assets/generated/painted/sprite/world/fridge.tres",
+    "size": [
+      112,
+      112
+    ],
+    "pivot": [
+      56,
+      56
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.fridge.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/fridge.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.fridge.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/fridge_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.fridge.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/fridge_s.png"
+  }
+]
