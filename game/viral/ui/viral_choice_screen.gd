@@ -2,9 +2,9 @@ class_name ViralChoiceScreen
 extends UiScreen
 ## Three mutations side by side, of which the player picks one.
 
-const CARD_SIZE: Vector2 = Vector2(360.0, 200.0)
-const CARD_MARGIN: int = 28
-const GAP: int = 28
+const CARD_SIZE: Vector2 = Vector2(346.0, 285.0)
+const CARD_MARGIN: int = 18
+const GAP: int = 18
 const SHADE: float = 0.78
 
 var has_chosen: bool = false
@@ -52,13 +52,25 @@ func _card(mutation: ViralMutationDef) -> Button:
 	var margins: MarginContainer = UiKit.margins(CARD_MARGIN, CARD_MARGIN)
 	margins.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	card.add_child(margins)
-	var lines: VBoxContainer = UiKit.column(14)
+	var lines: VBoxContainer = UiKit.column(8)
 	lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margins.add_child(lines)
-	lines.add_child(UiKit.label(mutation.name_key, UiKit.SECTION))
+	var hand := stamp(mutation.id, 100)
+	lines.add_child(hand)
+	var title := UiKit.label(mutation.name_key, UiKit.SECTION)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	lines.add_child(title)
+	card.accessibility_name = tr(mutation.name_key)
+	card.accessibility_description = tr(mutation.desc_key)
 	var words: Label = UiKit.label(mutation.desc_key)
 	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lines.add_child(words)
+	margins.minimum_size_changed.connect(
+		func() -> void:
+			card.custom_minimum_size.y = maxf(CARD_SIZE.y, margins.get_combined_minimum_size().y)
+	)
 	return card
 
 
@@ -66,3 +78,13 @@ func _pick(mutation: ViralMutationDef) -> void:
 	_viral.choose(mutation)
 	has_chosen = true
 	close()
+
+
+static func stamp(id: StringName, width: float) -> TextureRect:
+	var picture := TextureRect.new()
+	picture.texture = Assets.texture(StringName(String(id).replace("mutation.", "icon.mutations.")))
+	picture.custom_minimum_size = Vector2.ONE * width
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return picture
