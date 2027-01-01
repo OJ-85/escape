@@ -11,7 +11,8 @@ c tile asset=tile.world.concrete
 l tile asset=tile.world.floor_lino
 R room size=15x9 daylight=0.4
 A room size=7x7 daylight=0.15
-t prop asset=sprite.world.bed physics=low
+t prop asset=sprite.world.bed_reader physics=low
+a prop asset=sprite.world.bed_sewing physics=low
 C container kind=locker loot=loot.common.bedroom
 K container kind=crate loot=loot.common.bathroom
 F container kind=fridge loot=loot.common.kitchen
@@ -40,8 +41,9 @@ N prop asset=sprite.world.leaves_small angle=200
 Y prop asset=sprite.world.leaves_small
 B prop asset=sprite.world.pickup physics=low angle=90
 D prop asset=sprite.world.rug_blue
-G prop asset=sprite.world.television physics=low angle=180
+G prop asset=sprite.world.television_broken physics=low angle=180
 H prop asset=sprite.world.nightstand physics=low
+d prop asset=sprite.world.nightstand_sewing physics=low
 O prop asset=sprite.world.sink physics=low
 P prop asset=sprite.world.armchair physics=low angle=90
 Q prop asset=sprite.world.table physics=low
@@ -57,8 +59,8 @@ gggggggggggggggggggggIIIgggggggg
 ggggggnggeggggmggggggISIgggegggg
 gggggggggggggggggggggIIIgggggggg
 gggg####=#######=####gNggggggggg
-gIgg#RHwwwCw#wHwwwwC#gggggggggYg
-gIgg#wwtwwww#wwtwwww#########ggg
+gIgg#RHwwwCw#wdwwwwC#gggggggggYg
+gIgg#wwtwwww#wwawwww#########ggg
 grgg=wwwwwww#wwwwwzw#AUcccVc#ggg
 gIgg#wwwwwww#Kwwwwww#ccccccc#ggg
 gIgg####+#######+####ccccccb#ggg

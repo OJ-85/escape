@@ -12,8 +12,11 @@ R room size=10x11 daylight=0.35
 C container kind=fridge loot=loot.common.kitchen
 K container kind=shelf loot=loot.common.kitchen
 t prop asset=sprite.world.table_kitchen physics=low
+d prop asset=sprite.world.table_kitchen_sewing physics=low
 k prop asset=sprite.world.sofa physics=low
-b prop asset=sprite.world.bed physics=low
+j prop asset=sprite.world.sofa_sewing physics=low
+b prop asset=sprite.world.bed_reader physics=low
+a prop asset=sprite.world.bed_sewing physics=low
 F container kind=locker loot=loot.common.bedroom
 c tile asset=tile.world.concrete
 L light colour=#ffd9a0 radius_m=6
@@ -37,11 +40,15 @@ f prop asset=sprite.world.leaves_small angle=200
 e prop asset=sprite.world.leaves_small
 ^ link to=roof kind=pipe
 A prop asset=sprite.world.sink physics=low
+o prop asset=sprite.world.sink_sewing physics=low
 B prop asset=sprite.world.television physics=low angle=180
+u prop asset=sprite.world.television_broken physics=low angle=180
 D prop asset=sprite.world.nightstand physics=low
+v prop asset=sprite.world.nightstand_sewing physics=low
 G prop asset=sprite.world.rug_blue
 H tile asset=tile.world.floor_wood physics=low
 I prop asset=sprite.world.bookcase physics=low
+S prop asset=sprite.world.bookcase_sewing physics=low
 M prop asset=sprite.world.rug
 O prop asset=sprite.world.pickup physics=low angle=90
 P prop asset=sprite.world.picnic_table physics=low
@@ -55,17 +62,17 @@ ggggggggggggggggggggQggggggggggggg
 gggggggggggggfgsggggggrgqgggeggggg
 gggggggggggggggggggggggggggggggggg
 gggg#####=######ggg#####=######ggg
-gggg#RlKlAlllll#ggg#RlKlAlllll#ggg
-gggg#Clllllltll#gmg#Clllllltll#ggg
+gggg#RlKlAlllll#ggg#RlKlolllll#ggg
+gggg#Clllllltll#gmg#Clllllldll#ggg
 ggrg#llllllllll#ggg#llllllllll#ggg
 gggg#lllzllllll#ggg#llllhlllll#ggg
 ggg^#llllllllll#ggg#llllllllll#ggg
 gggg#######+####ggg#######+####ggg
-gggg#HIHwwwwwwF#ggg#HIHwwwwwwF#ggg
-gggg#wwkGwwwDww#gNg#wwkMwwwDww#ggg
-gggg#wwwwLwwwww#ggg#wwwwwwzwww#ggg
-ggng#wwwwwwwwbw#ggg#wwwwiwwwbw#ggg
-gggg#wwBwwwwwww#ggg#JwBwwwwwww#ggg
+gggg#HIHwwwwwwF#ggg#HSHwwwwwwF#ggg
+gggg#wwkwwwwDww#gNg#wwjwwwwvww#ggg
+gggg#wwwwLGwwww#ggg#wwwwwMzwww#ggg
+ggng#wwwwwwwwbw#ggg#wwwwiwwwaw#ggg
+gggg#wwBwwwwwww#ggg#Jwuwwwwwww#ggg
 gggg##=##+###=##ggg##=##+###=##ggg
 gggggggggccgggggggggggggccgggggggg
 ggggnggggccgggggggggggggccgggggggg
