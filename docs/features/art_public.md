@@ -23,3 +23,13 @@ Each group shares one canvas size and pivot. The cart and standard shelf have a 
 ![Dusk, point lights and grey memory](../../tools/artpaint/public_light.jpg)
 
 The steel tubes on the beds and baskets catch the light even with the floor in shadow. At dusk, the rim and the net of the hoop are easiest to pick out against the pale gym floor. The reference row sits outside the beams.
+
+## Millrace rooms
+
+![School, clinic and shop before placement on the left and after on the right](../../tools/artpaint/classrooms.jpg)
+
+At the west end of the school the chairs are still at the desks. In the next room somebody put every chair up for cleaning. Farther east, four desks have tipped over in one room and six have been stripped in the last. The school infirmary has a bed packed for storage.
+
+In the west ward of the clinic one bed still has sheets, one holds a stack of bedding and the third is down to its straps. A bed in the other ward has fallen over. The first shop has all four shelf states in one view.
+
+The comparisons use zoom 1 at noon. Camera positions in metres are (17.5, 13.5), (10.5, 9.5) and (11.5, 10.5). The compiled scenes differ only in 23 prop asset names. The original positions, angles, navigation, collision and search points stay in place.

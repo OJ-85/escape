@@ -65,6 +65,8 @@ e prop asset=sprite.world.lamp_post physics=low angle=270
 { prop asset=sprite.world.drain
 ^ link to=roof kind=pipe
 d prop asset=sprite.world.gondola physics=low
+t prop asset=sprite.world.gondola_stacked physics=low
+y prop asset=sprite.world.gondola_tipped physics=low
 g prop asset=sprite.world.gondola_empty physics=low
 u prop asset=sprite.world.clothes_rack physics=low
 v tile asset=tile.world.floor_carpet
@@ -99,10 +101,10 @@ aaaa###+################################S###aaaa##################+############a
 aaaa#RlllllllClCllKl#AvUvvvvvv#BlVlVllVllll#aaaa#Dwwwwwwwww#AC2M22222#IllllllQ#aaa
 aaaa#Fllllllllllllll#vvvvhvvvv#lllllllllllO#aaaa#Ywwwwwwwww#22Β222Β22#llllllll#aaa
 aaaa#lllllllllllllll#vvvvvvvvv#llllllllllll#ajaa#wwwwwwwwww#2k3k3k222#llllllll#aaa
-aaaa#lTdTlllllTdTllK#vuvvvvuvv#lTgTlllTgTll#a&aa#w0g0ww0g0w#222222222#ll1lllll#aaa
+aaaa#lTtTlllllTdTllK#vuvvvvuvv#lTgTlllTgTll#a&aa#w0g0ww0g0w#222222222#ll1lllll#aaa
 aaaa#llllzllllllllll#vvvvvvvvv#lllllhllllll#ajaa#wwwwwwwwww#22222x222#llllllll#aaa
 aaaa#lllllllllllllll#vvvvvvvvv#llllllllllll#aaaa#wwwwwwwwww#222222222#lqllllll#^aa
-aaa^#lTdTlllllTdTllC#vuvvvvuvv#lTgTlllTgTll#aaaa#w0g0wwwwww#22b222b22#llllT1ll#aaa
+aaa^#lTgTlllllTyTllC#vuvvvvuvv#lTgTlllTgTll#aaaa#w0g0wwwwww#22b222b22#llllT1ll#aaa
 aaaa#lllllllllllllll#vvvvvvvvv#llllllllllll#aa*a#wwwwwwwhww#2222i2222#lllpΓlll#aaa
 aaaa#lllT4Tlllllllll+vvvvvvvvv#llllllllllll#aaaa#wwwwwwwwww#222222222#llllTlll#aaa
 aaaa#lClklllT4Tlhlll#JvvvvvvvJ#lllllillkllN#a:aa#wwwwwLwwwW#22b282o22#Xlllllll#aaa
