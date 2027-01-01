@@ -113,3 +113,82 @@ func test_litter_stays_near_its_cell_and_gusts_are_stronger_in_rain() -> void:
 	assert_eq(lifted.size(), 2)
 	assert_gt(calm, 0.0)
 	assert_gt(storm, calm * 2.0)
+
+
+func test_fan_is_still_outside_the_view_and_does_not_show_through_walls() -> void:
+	var chunk := _chunk(["air_conditioner"])
+	var fan: StreetDetail = life._details[chunk][0]
+	life.advance(0.125, VIEW, 0.0, null)
+	assert_true(fan.visible)
+	var phase := fan._time
+	life.advance(0.125, Rect2(100, 100, 512, 512), 0.0, null)
+	assert_false(fan.visible)
+	assert_eq(fan._time, phase)
+	life.advance(0.125, VIEW, 0.0, SightField.new())
+	assert_false(fan.visible)
+	assert_eq(fan._time, phase)
+	life.advance(0.125, VIEW, 0.0, null)
+	assert_gt(fan._time, phase)
+	life.forget(chunk)
+	assert_false(life._details.has(chunk))
+
+
+func test_crows_and_rats_flee_in_silence_only_on_approach() -> void:
+	watch_signals(Events.senses)
+	for prop: String in ["car_burnt_olive", "trash_bag"]:
+		var sprite := Assets.sprite(StringName("sprite.world." + prop))
+		add_child_autofree(sprite)
+		sprite.position = Vector2(150, 160)
+		var animal := StreetDetail.new(sprite, StreetDetail.choose(prop, 0))
+		animal.step(0.2, 0.2, Vector2.DOWN, 0.0, Vector2.ZERO, 100.0)
+		assert_eq(animal.global_position, sprite.position)
+		for i: int in 8:
+			animal.step(
+				0.2, 0.4 + i * 0.2, Vector2.DOWN, 0.0, sprite.position - Vector2(70, 0), 100.0
+			)
+			if i == 0:
+				assert_gt(animal.global_position.x, sprite.position.x)
+				assert_true(animal.visible)
+		assert_false(animal.visible)
+		assert_eq(animal.get_child_count(), 0)
+	assert_signal_not_emitted(Events.senses, "noise_emitted")
+
+
+func test_idle_view_moves_for_ten_seconds_and_dust_is_cut_by_sight() -> void:
+	var actor := Node2D.new()
+	actor.add_to_group(Groups.PLAYER)
+	actor.position = Vector2(128, 256)
+	add_child_autofree(actor)
+	var prev := PackedVector2Array()
+	for i: int in 20:
+		life.advance(0.5, VIEW, 0.0, null)
+		assert_gt(life._air.dust.size(), 0)
+		assert_ne(life._air.dust, prev)
+		prev = life._air.dust.duplicate()
+	life.advance(0.1, VIEW, 0.0, SightField.new())
+	assert_true(life._air.dust.is_empty())
+	var torch := TorchLight.new()
+	actor.add_child(torch)
+	torch.enabled = true
+	life.advance(0.1, VIEW, 0.0, null)
+	var far := 0
+	for p: Vector2 in life._air.dust:
+		if p.distance_to(actor.position) > 50:
+			assert_gt(torch.strength_at(p), 0.0)
+			far += 1
+	assert_gt(far, 0)
+
+
+func test_losing_power_removes_the_swarm() -> void:
+	var lamp := preload("res://game/fx/lighting/map_light.tscn").instantiate() as MapLight
+	lamp.marker = MapMarker.new()
+	lamp.marker.level = Layers.Level.BELOW
+	lamp.position = Vector2(256, 256)
+	add_child_autofree(lamp)
+	life.advance(0.1, VIEW, 0.0, null)
+	assert_eq(life._air.gnats.size(), 5)
+	life.advance(0.1, VIEW, 0.0, SightField.new())
+	assert_true(life._air.gnats.is_empty())
+	lamp.has_power = false
+	life.advance(0.1, VIEW, 0.0, null)
+	assert_true(life._air.gnats.is_empty())
