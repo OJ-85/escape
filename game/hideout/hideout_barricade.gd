@@ -15,6 +15,8 @@ var host: MapThing = null
 var hideout_id: StringName = &""
 var is_built: bool = false
 
+var _boards: BoardsLook = BoardsLook.new()
+
 ## Whether whoever stands here can pay for a repair.
 var _has_wood: bool = false
 var _has_side: bool = false
@@ -56,9 +58,6 @@ func _ready() -> void:
 	_health.died.connect(_on_broken)
 	_interactable.condition = _can_be_worked_on
 	_interactable.interacted.connect(work)
-	var sprite: Sprite2D = Assets.sprite(&"sprite.world.barricade")
-	sprite.light_mask = Layers.light_bit(LevelBody.level_of(self))
-	_visual.add_child(sprite)
 	LevelBody.follow(self, _apply_level)
 	if host != null:
 		host.interactable.condition = _host_can_be_used
@@ -101,7 +100,7 @@ func save_state() -> Dictionary:
 func load_state(state: Dictionary) -> void:
 	is_built = state["built"] as bool
 	_health.health = state["health"] as float
-	_refresh()
+	_refresh(false)
 
 
 func _build(inventory: InventoryComponent) -> void:
@@ -213,13 +212,13 @@ func _on_broken(_info: DamageInfo) -> void:
 	_refresh()
 
 
-func _refresh() -> void:
+func _refresh(animate: bool = true) -> void:
 	if not is_node_ready():
 		return
 	_shape.set_deferred(&"disabled", not is_built)
 	_hurtbox.enabled = is_built
 	_shadow.visible = is_built
-	_visual.visible = is_built
+	_boards.pose(_visual, is_built, _health.health / _health.max_health, animate)
 	var wear: float = 1.0 - _health.health / _health.max_health
 	_visual.modulate = Color.WHITE.lerp(Color(0.5, 0.42, 0.38), wear)
 	var task: String = "build"
@@ -234,6 +233,7 @@ func _refresh() -> void:
 
 func _apply_level(level: Layers.Level) -> void:
 	_shadow.occluder_light_mask = Layers.light_bit(level)
+	_visual.light_mask = Layers.light_bit(level)
 
 
 func _is_occupied() -> bool:

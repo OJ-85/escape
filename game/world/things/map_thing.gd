@@ -14,6 +14,7 @@ func map_setup(from: MapMarker) -> void:
 
 
 func _ready() -> void:
+	visual.light_mask = Layers.light_bit(LevelBody.level_of(self))
 	interactable.interacted.connect(_on_interacted)
 	LevelBody.follow(self, _apply_level)
 	_refresh()
