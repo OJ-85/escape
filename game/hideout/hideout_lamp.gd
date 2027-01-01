@@ -9,12 +9,15 @@ var is_on: bool = false
 ## Gives no light until somebody mends it.
 var is_broken: bool = false
 
+@onready var _tube := HideoutIndicators.new(HideoutIndicators.Kind.TUBE)
+
 @onready var _light: WorldLight = $Light
 @onready var _switch: Interactable = $Switch
 
 
 func _ready() -> void:
 	super()
+	add_child(_tube)
 	var tuning: TuningTable = Content.tuning(&"hideout")
 	_light.radius_m = tuning.number("lamp.radius_m")
 	_light.brightness = tuning.number("lamp.brightness")
@@ -25,8 +28,9 @@ func _ready() -> void:
 	_process(0.0)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_light.enabled = is_on and home().power.feeds(load_id())
+	_tube.feed(delta, _light.enabled)
 	_switch.prompt_key = &"hideout.lamp.off" if is_on else &"hideout.lamp.on"
 	if is_broken:
 		_switch.prompt_key = &"hideout.lamp.mend"

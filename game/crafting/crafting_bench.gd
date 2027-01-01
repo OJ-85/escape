@@ -21,6 +21,7 @@ const SIZES: Dictionary[StringName, Vector2] = {
 	CraftingStation.STOVE: Vector2(28, 24),
 }
 
+var _flame: HideoutIndicators
 var _id: StringName = &""
 var _kind: StringName = CraftingStation.WORKBENCH
 ## What the map gives. The player may have added tiers since.
@@ -43,6 +44,9 @@ func _ready() -> void:
 	var sprite: Sprite2D = Assets.sprite(SPRITES[_kind])
 	sprite.light_mask = Layers.light_bit(LevelBody.level_of(self))
 	add_child(sprite)
+	if _kind == CraftingStation.STOVE:
+		_flame = HideoutIndicators.new(HideoutIndicators.Kind.STOVE)
+		add_child(_flame)
 	_shape($Shape as CollisionShape2D, SIZES[_kind])
 	_shape($Interactable/Shape as CollisionShape2D, SIZES[_kind] + Vector2.ONE * 24.0)
 	_interactable.condition = _is_ours
@@ -51,10 +55,19 @@ func _ready() -> void:
 	_interactable.interacted.connect(_on_interacted)
 
 
-func _process(_delta: float) -> void:
-	_interactable.prompt_key = (
-		PROMPTS[_kind] if station().tray.is_empty() else &"crafting.tray.take"
-	)
+func _process(delta: float) -> void:
+	var bench := station()
+	if _flame != null:
+		var power := CraftingSystem.current(get_tree()).power_of(bench)
+		_flame.feed(
+			delta,
+			(
+				not bench.jobs.is_empty()
+				and bench.pause_minutes <= 0.
+				and bench.standstill(power) == &""
+			)
+		)
+	_interactable.prompt_key = (PROMPTS[_kind] if bench.tray.is_empty() else &"crafting.tray.take")
 
 
 func station() -> CraftingStation:

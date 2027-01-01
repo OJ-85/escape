@@ -19,7 +19,7 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
-	var sprite: Sprite2D = Assets.sprite(&"sprite.world.container_crate")
+	var sprite: Sprite2D = Assets.sprite(&"sprite.world.stash")
 	sprite.light_mask = Layers.light_bit(LevelBody.level_of(self))
 	add_child(sprite)
 	($Interactable as Interactable).condition = _is_ours
