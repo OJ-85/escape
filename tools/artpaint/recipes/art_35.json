@@ -1,0 +1,696 @@
+[
+  {
+    "id": "sprite.world.basketball_hoop",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Plan view from above a basketball hoop. A slim horizontal steel mounting boom from LEFT with a small mounting plate at its left end. At its right end the narrow white edge of the backboard runs VERTICALLY like a long skinny plank, reaching from top to bottom. To the RIGHT of that a circular rust orange steel hoop with frayed offwhite net attached, centre transparent. Backboard seen ON EDGE as a white line, no painted markings. Assembly as wide as it is high. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/fridge.png"
+    ],
+    "allow": [],
+    "shine": 0.24,
+    "cutoff": 144,
+    "margin": 30,
+    "offset": [
+      35,
+      30
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/world/basketball_hoop.png": "7d87991aa2e99347e02285a7e7e1581658caef50e91821cd6628d81e8e89e30b",
+      "assets/generated/painted/sprite/world/basketball_hoop_n.png": "2113986fc4b551392aa70386f11c43bf76d7136a1cc527ea3389ff9a866e2b8f",
+      "assets/generated/painted/sprite/world/basketball_hoop_s.png": "9b8ba454a0adf72d9c9f37c4be4091f89771c9ad1481dbbfe7995165550d7b46",
+      "assets/generated/painted/sprite/world/basketball_hoop.tres": "1884f498ff51606199cfed370d408df3158770cabcdad65bfde7e21b2067378e"
+    }
+  },
+  {
+    "id": "sprite.world.bench",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Very wide horizontal. Top view a simple old park bench, three parallel horizontal slats of flaky honey stained wood with round rusty bolt heads and two narrow iron end brackets. Width 4.12 times height, no legs. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/shelf.png"
+    ],
+    "allow": [],
+    "shine": 0.13,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bench.png": "d3a42e79ef69623f153269daad1e4a5249bf11c3e2d73bd4cfe20da0d70e9e10",
+      "assets/generated/painted/sprite/world/bench_n.png": "6983452877ee6380c1275bed1ed1f2eb19bf7e5c75cdc1d739026f2ae9b7d6df",
+      "assets/generated/painted/sprite/world/bench_s.png": "2ecc4ba52ca73eaf414f0c6df07acd68eeaa7feaceb612c43c34f9585c5c1ec8",
+      "assets/generated/painted/sprite/world/bench.tres": "c817b6830cc15bbf23084f1e5c5243760ca2d23760ba05e935e96bb0f40c63c6"
+    }
+  },
+  {
+    "id": "sprite.world.bench_metal",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Very wide horizontal. Plan of one train station bench. Dented perforated silver steel seating with thin charcoal dividers, two metal armrests curving over the ends. Width 4.12 times height. No legs or feet. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/fridge.png"
+    ],
+    "allow": [],
+    "shine": 0.37,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bench_metal.png": "fc94b27cf4a3dc7246a085198d0300156d63053c874f9044cac13c9d4e029565",
+      "assets/generated/painted/sprite/world/bench_metal_n.png": "acd9bf39b1f2118da02a97b9c1e17602d25299c5e87d77c4195aec59d31fd0b7",
+      "assets/generated/painted/sprite/world/bench_metal_s.png": "baca607ba56543244c1a4452ba5d57a366f59123edd2a86a0a34d418290b07c6",
+      "assets/generated/painted/sprite/world/bench_metal.tres": "35bd4ade15bf8cbb4184316f935115b7f8feb933fa2c93a413f170a4f5890cf2"
+    }
+  },
+  {
+    "id": "sprite.world.bleachers",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One rectangular bank of folded gym stands seen directly from above. Four parallel rows of battered pale honey wooden seats, punctuated with steel rivets, alternating with dark inset steel grating footboards. Missing end of one seat. Width 1.84 times height, fill the frame. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/chair.png"
+    ],
+    "allow": [],
+    "shine": 0.21,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bleachers.png": "05e9e010e730aed900a784a34ce77bfc2a7d1e91bfb42004356ba89e84496049",
+      "assets/generated/painted/sprite/world/bleachers_n.png": "7afb6165765e83b72c68e65895ed1c0e153bc81953be7f8e64216bc3cd3b1d0c",
+      "assets/generated/painted/sprite/world/bleachers_s.png": "449e78eb662345b692c595fa5231d01e3a97d4be380f940acb6884f4508d7416",
+      "assets/generated/painted/sprite/world/bleachers.tres": "97116b1b11c006457c05c691c00b13a87664996334613ed3150368c6bddcfc79"
+    }
+  },
+  {
+    "id": "sprite.world.body_bag",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Single closed black rubber mortuary bag. No visible contents. Soft lumpy long thin tapered shape with thin horizontal metal zip all the way down the middle, tiny ochre tag at right. Width 3.8 times height. No blood. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/armchair_sewing.png"
+    ],
+    "allow": [],
+    "shine": 0.3,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/body_bag.png": "21c12b8b47e15aebfe1055906aad1c855bd445c08367a6ffab28a1d464623fdb",
+      "assets/generated/painted/sprite/world/body_bag_n.png": "952b72ac584661a1dafe39392be28faef3c70ac4f1372aa2a78b7f105195272f",
+      "assets/generated/painted/sprite/world/body_bag_s.png": "1c9b72047d7065a53eeeae701b81b3c713c94394869f90d2c7052b297c52dd1b",
+      "assets/generated/painted/sprite/world/body_bag.tres": "3993189c7391b7061d3a150b5efcbaaa1a78135e0d616d91b946fc7452e253d0"
+    }
+  },
+  {
+    "id": "sprite.world.chalkboard",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Very wide landscape. Overhead plan of the NARROW UPPER EDGE of a chalkboard. Extra long dark green strip between wooden rails above a slim horizontal chalk tray holding two white chalk stubs at far left and an eraser far right. Middle half uninterrupted. Extremely long at least seven times as wide as high. No writing. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/shelf.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/chalkboard.png": "3e46ab03eeca6f86171c942610217bd29dcb9dcdf33da73f002f06495745f489",
+      "assets/generated/painted/sprite/world/chalkboard_n.png": "d9c957fc512a6265102a6aae302d7422d76258f32348c2db05be930088d25dc2",
+      "assets/generated/painted/sprite/world/chalkboard_s.png": "63158e5871978ea0cf581062706c3a7b5dce06c7b83c094b6f626d1564bc0ab9",
+      "assets/generated/painted/sprite/world/chalkboard.tres": "7e2346de4af1328617932614fce7704e8f474a7ac3ec5615ee972e33661c0069"
+    }
+  },
+  {
+    "id": "sprite.world.checkout",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One supermarket checkout terminal unit. Long black grooved conveyor belt on left, scratched scanner glass at centre, bulky chipped ivory register with blank keys at right, empty change drawer pulled out a little towards bottom edge. Width 2.28 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/counter.png"
+    ],
+    "allow": [],
+    "shine": 0.28,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/checkout.png": "327e5dc25be6cce56ba49026936434e7a1d86c7309c17dd8a072d4b490f26d08",
+      "assets/generated/painted/sprite/world/checkout_n.png": "00dc5167ba184eac96b13819ddf0caa9c2cc4d7159e4d6fd2ff1e9781983d26f",
+      "assets/generated/painted/sprite/world/checkout_s.png": "7fb2411ad51f1d466a1c176f9846128ff7d2909d539ca67e970376f6e3c8d9a6",
+      "assets/generated/painted/sprite/world/checkout.tres": "9aa6a691059453be9140eccde1ae93aefc69e407fd97daf303fc75364cb00aaf"
+    }
+  },
+  {
+    "id": "sprite.world.clothes_rack",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One horizontal metal clothes rail loaded with a row of faded coats on hangers, seen vertically from above as overlapping narrow strips of ochre, slate blue, olive and tobacco shoulders. One empty space. Ends with metal feet. Width 2.48 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/armchair_sewing.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/clothes_rack.png": "11b9156ec4704fb4c0f418274fe937da196239109d0907355db967badea5bf6b",
+      "assets/generated/painted/sprite/world/clothes_rack_n.png": "c3e0ab7333656050eef92e68fbc7e6df1f1b4c0dc33d542beefd8673173e75e3",
+      "assets/generated/painted/sprite/world/clothes_rack_s.png": "ff22c51a04500aac4f8cf90dda7edc0b3f4914a3197ebcffffb85946fb9f494b",
+      "assets/generated/painted/sprite/world/clothes_rack.tres": "52c3ab55ae611e6f4cb61d3948dc394cc686290441bc53a41af83c34b675d271"
+    }
+  },
+  {
+    "id": "sprite.world.desk",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One battered dark oak teacher desk top, dead computer thin horizontal monitor edge near back, keyboard with blank keycaps, faded green coffee mug, loose blank papers, no writing. Width 1.9 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/table_kitchen.png"
+    ],
+    "allow": [],
+    "shine": 0.18,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/desk.png": "ad8e652fdd54dade6f8fec7db1dd9ed11568d300cd7bd07381503f0b07cb84f2",
+      "assets/generated/painted/sprite/world/desk_n.png": "b825be2ca1440b84f92a91c495c4a5dbd59befed67fec34fccc4013241e51e47",
+      "assets/generated/painted/sprite/world/desk_s.png": "2aea801a50cb8fb7b366eb664bbaff04099cd64198aca525663e550fbaa3ba35",
+      "assets/generated/painted/sprite/world/desk.tres": "755da82df2ee7acfba1352bf4b4bef74fae0401268185ba1dc3579731ddf6a21"
+    }
+  },
+  {
+    "id": "sprite.world.filing_cabinets",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide landscape. Bank of four dented light grey metal filing cabinets. Four dusty top panels with rust spots, slim steel pulls below the bottom edge. One small cluster of blank brown folders on left. No drawers or front visible, only roof panels. Width 3.4 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/counter.png"
+    ],
+    "allow": [],
+    "shine": 0.29,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/filing_cabinets.png": "a53811fb79090f0ba384188f427952bfaaa49fc95d22db924d708bc5489119c9",
+      "assets/generated/painted/sprite/world/filing_cabinets_n.png": "b732cc31eb28fa5945232896f096fb64be4da48ad142e0ca8c83b41b0c57e482",
+      "assets/generated/painted/sprite/world/filing_cabinets_s.png": "496f421388990a823b6bc05623e2bf5f00ebfd8e42a5195b3efce635a418a4e7",
+      "assets/generated/painted/sprite/world/filing_cabinets.tres": "a41de161e00833678ab6d1e37541450758f64c2131e4dfae8c3aeea319514d8d"
+    }
+  },
+  {
+    "id": "sprite.world.gondola",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide horizontal. One long rectangular supermarket double-sided steel shelving unit. Horizontal central spine and two rows of dusty trays, sparsely stocked, a few tins and small unmarked olive, cream and rust packages on both sides, many gaps. Tops only. Width 3 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/shelf.png"
+    ],
+    "allow": [],
+    "shine": 0.26,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/gondola.png": "fef3b481f28c8c59af8db9801a5ce316581c6017a01d5ab39bfff9afea20d9c9",
+      "assets/generated/painted/sprite/world/gondola_n.png": "8f9eac2162d6e9052f01698019354d5a1746739706111ad1c658cdcbb68f28f6",
+      "assets/generated/painted/sprite/world/gondola_s.png": "a9c926b3d3d3df01b25608bd841d7666c8b7cbd4801d62ee406f957f35f1631a",
+      "assets/generated/painted/sprite/world/gondola.tres": "cba659c23788671579cb58a48bdc8c21c1450de04edda5dbdac2f0212bb4dc78"
+    }
+  },
+  {
+    "id": "sprite.world.gondola_empty",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide horizontal. Rectangular double sided supermarket shelf rusting, completely looted. Thin steel horizontal central spine and two parallel rows of long bare perforated dark grey trays. Dusty rings where cans stood, just one dented can at right. Width 3 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/shelf.png"
+    ],
+    "allow": [],
+    "shine": 0.25,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/gondola_empty.png": "bc6281264ff955245a82aaf6699002c09063bc955de59b1061e21d4720131c2d",
+      "assets/generated/painted/sprite/world/gondola_empty_n.png": "fbf247ef57e2035708cdf0f6e7146f56ce042e5bedd8216784ded4ccf2505e87",
+      "assets/generated/painted/sprite/world/gondola_empty_s.png": "67a5fb252c51c23ceabba289fe490ff17c877fc28091f0300e25c07f45e7c549",
+      "assets/generated/painted/sprite/world/gondola_empty.tres": "dc35235217dca25dfe5ac060a0aec09f811bb3990180b115911c6583d662c190"
+    }
+  },
+  {
+    "id": "sprite.world.gondola_stacked",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide horizontal. One double-sided supermarket shelf packed solid with stock, central steel spine horizontally divides two rows of closely packed sealed cartons, clusters of olive tins, plain ochre boxes. All textless. Width 3 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/shelf.png"
+    ],
+    "allow": [],
+    "shine": 0.19,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/gondola_stacked.png": "578f046aeeef2ab823ee8954b3dea66715336a7754bbe9b3adc19cfcfa83fd37",
+      "assets/generated/painted/sprite/world/gondola_stacked_n.png": "01f9e5647dbeca1d397e6fbaac2fc2845436064b16c81ea759f6ec8eda486c3b",
+      "assets/generated/painted/sprite/world/gondola_stacked_s.png": "0a8dada1097f95ff3ec0f51506f3525d9ab3da8e9c5b0dd7cd0abf2120fb6dae",
+      "assets/generated/painted/sprite/world/gondola_stacked.tres": "d4c645c34854a20004f8171f33f04fc847b109838e849824f51ad008687b6908"
+    }
+  },
+  {
+    "id": "sprite.world.gondola_tipped",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide horizontal. One steel supermarket shelf lying on its side exposing bent struts, diagonally buckled dark slotted ribbed back panel, a few tins and tipped cartons caught along one edge. Width 3 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/fridge.png"
+    ],
+    "allow": [],
+    "shine": 0.27,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/gondola_tipped.png": "d50df9dc9699f0ac142496ceeed999caab1bb575d6f610e5022d067549877d29",
+      "assets/generated/painted/sprite/world/gondola_tipped_n.png": "f22e1a77d6550d3533e48fc4db4f7abc1cfb15e9c5b2cd8977ec28e5b34d2028",
+      "assets/generated/painted/sprite/world/gondola_tipped_s.png": "3e8a6f3372973df2d68616540eebb9e5e068e86e55779e7c55094d515f4cd580",
+      "assets/generated/painted/sprite/world/gondola_tipped.tres": "a66982bbc9d08108509586a4bb92a3bfb1b72a968f577a2dbc7c75aafda9aba8"
+    }
+  },
+  {
+    "id": "sprite.world.gym_mat",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One worn rectangular faded slate blue vinyl gym landing mat, worn taped corners, long seam across middle, small splits disclose dull foam. Width 1.96 times height. Entire mat only. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/armchair_sewing.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 88,
+    "lift": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/gym_mat.png": "d4acc3c83553d9b48de8f2d9d4c251d72a3e841d2e6404278d78fe151fd04717",
+      "assets/generated/painted/sprite/world/gym_mat_n.png": "305217431e11ad5f82a711f436c38f60e76aa0a84d107709eaaefac9f372abee",
+      "assets/generated/painted/sprite/world/gym_mat_s.png": "b9e8afd4683dae623780b3fbfe3eccaf30c375626208396f0d5ab0d4c313eff5",
+      "assets/generated/painted/sprite/world/gym_mat.tres": "3e8d71b8a95f4dfdefe8b8fe1773d89c9df6ef6b188e9ad7f5f60e305169d745"
+    }
+  },
+  {
+    "id": "sprite.world.hospital_bed",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One hospital bed as on left of first reference. Chipped cream tubular steel frame and side rails, stained crumpled pillow at left and rumpled blue hospital blanket on right. Width 2.12 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/bed_reader.png"
+    ],
+    "allow": [],
+    "shine": 0.17,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/hospital_bed.png": "f9606351f20e758c4d008d1aac29518c6b497573b1de07b4387ef63f299d6e81",
+      "assets/generated/painted/sprite/world/hospital_bed_n.png": "41716ac8b10d284b22cd46c19628ff4d79e46022e22c81d00dec842929858906",
+      "assets/generated/painted/sprite/world/hospital_bed_s.png": "a0574d0b87df231ca25d128efeaea2c737679704cd505db50397efb3034cae04",
+      "assets/generated/painted/sprite/world/hospital_bed.tres": "a46126b7fcffe97209d78286517e7128c890c2d8c540a278f65847818ca27bba"
+    }
+  },
+  {
+    "id": "sprite.world.hospital_bed_looted",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Bare hospital bed stripped even of mattress. Only the empty chipped cream tubular metal frame like first reference with metal crossbars running vertically, several missing, large open TRANSPARENT gaps. No sheets, pillows or fabric. Width 2.12 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/counter.png"
+    ],
+    "allow": [],
+    "shine": 0.29,
+    "cutoff": 150,
+    "sha256": {
+      "assets/generated/painted/sprite/world/hospital_bed_looted.png": "567109c671c46f87b495055616b5ad06c6e979919118f059f8d2bdf6e60154af",
+      "assets/generated/painted/sprite/world/hospital_bed_looted_n.png": "6a259a8d62a79e32646f3974641251e805919107bdc15933f4f369f21482bf74",
+      "assets/generated/painted/sprite/world/hospital_bed_looted_s.png": "e35ce48092f802e703281bf0756bed4d2996b842c2b879475e073a6f73ee2c26",
+      "assets/generated/painted/sprite/world/hospital_bed_looted.tres": "704b11d88f71916193d48e34da3653423bf042d5a7d6eb9aae08e944736a8182"
+    }
+  },
+  {
+    "id": "sprite.world.hospital_bed_stacked",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One hospital gurney like left of first reference being used to stack bedding. On its metal frame lie three tidy piles of folded blankets in blue grey, cream, and olive fastened with brown straps. Width 2.12 times height. No pillow. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/bed_reader.png"
+    ],
+    "allow": [],
+    "shine": 0.13,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/hospital_bed_stacked.png": "82dd5ac2a78c157661078d33680ff819bb43fe854865cb5763f14634dd5aac8f",
+      "assets/generated/painted/sprite/world/hospital_bed_stacked_n.png": "6c5a243ec1a0b1dfbeb7006904e8b89040a8ffb23a3cde768d69191ac2698505",
+      "assets/generated/painted/sprite/world/hospital_bed_stacked_s.png": "b9fb8b41984970229fa254765ad66809731cd96fd66ec18f173c13a2977f33dc",
+      "assets/generated/painted/sprite/world/hospital_bed_stacked.tres": "44b1beeec2edfc687e202f08523c1dad938e93a30059c9b513536a6c00d25d9e"
+    }
+  },
+  {
+    "id": "sprite.world.hospital_bed_tipped",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Overturned hospital bed, exact plan of the UNDERSIDE. Four small caster wheels near corners, crossed rusty scissor lift struts, hydraulic lever on a pale blue chipped rectangular metal chassis with one bent safety rail. No sheets or pillow. Width 2.12 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/fridge.png"
+    ],
+    "allow": [],
+    "shine": 0.36,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/hospital_bed_tipped.png": "b89834e33dbeb5ccb99adb104c31b3c8d6a42f3665a58b4ff8d8143a9fb42233",
+      "assets/generated/painted/sprite/world/hospital_bed_tipped_n.png": "45bd08053249f7d3ab2ea07253edfea2d36b74c95d83d2c1ea45f4d5aa048720",
+      "assets/generated/painted/sprite/world/hospital_bed_tipped_s.png": "6e9d864bae2fbe5a6c69dd26a193d228be89c6c16c5fe4ede7a82d7c182b2848",
+      "assets/generated/painted/sprite/world/hospital_bed_tipped.tres": "6076d74e3c92122a4ccdd4f5ac9562ac0b78d4d6805a33ae551c618e92a1bf0d"
+    }
+  },
+  {
+    "id": "sprite.world.locker_row",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide horizontal. A row of four battered desaturated navy blue school lockers seen from above. Just four square steel top panels side by side, vertical seams. Small latch knobs along lower edge with one skinny door projecting down diagonally, seen edge-on. Width 3.45 times combined height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/fridge.png"
+    ],
+    "allow": [],
+    "shine": 0.29,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/locker_row.png": "ecff8c996ce904b258318555435f6821907224953856203deceee7b730ee9d5f",
+      "assets/generated/painted/sprite/world/locker_row_n.png": "3e281d6d2ec4148e0678e46d374505d58fa8245a28a371ea8ec974b2a78f32af",
+      "assets/generated/painted/sprite/world/locker_row_s.png": "9adb276252691634d40ea01b8c682893608b69f9269d2afa71d3ebb98abaede9",
+      "assets/generated/painted/sprite/world/locker_row.tres": "4dc2455b21ecbd0bb202c0fd81b916e3e055ee6db1bf69e1975cf075530cb14c"
+    }
+  },
+  {
+    "id": "sprite.world.mattress",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One bare dirty button tufted cream striped mattress without frame or sheets, water stains and one torn corner with escaping fibres. Width two times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/bed_reader.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 88,
+    "lift": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/mattress.png": "d9995f1a9691d75cf9626a99f85a16a3bab3adbddcc7cb457c61966557e7c74f",
+      "assets/generated/painted/sprite/world/mattress_n.png": "bffd2c1c3926645aa2372906746bba60891d64116644bc1dab7c680dd7b2d378",
+      "assets/generated/painted/sprite/world/mattress_s.png": "c3f0968501a141736ccb9ab338000432fa8a2453897b5471030fee11e517ab7d",
+      "assets/generated/painted/sprite/world/mattress.tres": "7c53df073c8af883397160e2839c14dff47250a6661edfa58c6bd2bf5e2f355d"
+    }
+  },
+  {
+    "id": "sprite.world.medical_cart",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. One small hospital cart top. Battered stainless steel shallow tray with raised edges and a closed white first aid box with one clearly GREEN plus on left. Three dusty amber glass bottle tops at right. No red. Width 1.24 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/counter.png"
+    ],
+    "allow": [],
+    "shine": 0.42,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/medical_cart.png": "9a640448f31f527d970ce50bb09ba27c83e223909cbb48911570ce30174584f2",
+      "assets/generated/painted/sprite/world/medical_cart_n.png": "10b0073797985919dab615dd42344dd684eff08100ecc173e7e0d43b8c74fa55",
+      "assets/generated/painted/sprite/world/medical_cart_s.png": "aef02bc436863b66e38884d400129e9576d8f6a48fb340b2af2acfa2af95cc0d",
+      "assets/generated/painted/sprite/world/medical_cart.tres": "5ded5657aeb12b3603778f01e15f81d7b4c6d2d35331f65d8603fd41ebb0011d"
+    }
+  },
+  {
+    "id": "sprite.world.office_chair",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square. Single old charcoal swivel chair with torn padded vinyl cushion, five black caster spokes peeking out, no arms. Curved backrest along BOTTOM of image. Only the seat and the top edge of the back. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/armchair_sewing.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/office_chair.png": "48945b333b40d72d17cf1dc6d6d0a75493b944bec5379aac5fd8052e60bdcc23",
+      "assets/generated/painted/sprite/world/office_chair_n.png": "985e85fda7afa83264763ecdd9872211656efdda484c1c3911393df78803d75e",
+      "assets/generated/painted/sprite/world/office_chair_s.png": "5e6377e64d6ced689bb0536d679ee88eb192088ed397b9f7f0dff5a00b34820e",
+      "assets/generated/painted/sprite/world/office_chair.tres": "559265de8b5d367f3d03e266fe9f40b409a329f8b794999594e7013563af8a0f"
+    }
+  },
+  {
+    "id": "sprite.world.pallet",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square. One worn weathered timber warehouse pallet, six parallel horizontal slats with small gaps and visible nail heads, one split corner. No boxes on it. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/chair.png"
+    ],
+    "allow": [],
+    "shine": 0.1,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/pallet.png": "a49dfa17aa4037806f82804d2135df30452d3f79d999ecf6e9fb3b5619cf85a3",
+      "assets/generated/painted/sprite/world/pallet_n.png": "543da10f1d384b4df81be62e804f149568da01e9c5c116bbef6f0f807b1af5f9",
+      "assets/generated/painted/sprite/world/pallet_s.png": "cbd70bd6171f7c1c53d44aa3edf0072389dc38a4f23659453fa2e18865a34dc4",
+      "assets/generated/painted/sprite/world/pallet.tres": "4d42e5157a1b343cdb53cf19ec2899ba02ae6a6680be0587eee3018c8f90a781"
+    }
+  },
+  {
+    "id": "sprite.world.pallet_boxes",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square. One wooden shipping pallet loaded with battered brown cardboard packages under faded olive cargo straps like the middle object of first reference. Flat plan only. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/table_kitchen.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/pallet_boxes.png": "4a71dafce840cbb9b6d02d335e221a91298b33a0be15c42015f46432fdf1fc29",
+      "assets/generated/painted/sprite/world/pallet_boxes_n.png": "3d1e10e57bb98cff49550845dbf9ee87b3eb6fb6c52a2b7a212cdee96fe38a12",
+      "assets/generated/painted/sprite/world/pallet_boxes_s.png": "bbb73be87d9d7275358d7b08ff8356fcaaba93484adfcdd974729bad7fcdd4e9",
+      "assets/generated/painted/sprite/world/pallet_boxes.tres": "1eda91f793e3939e9e88e32dbcf729205cddf0eddb0068c1baa37f63fa49226f"
+    }
+  },
+  {
+    "id": "sprite.world.school_desk",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Portrait. Single old school desk and original matching chair as one workstation. Desk top is landscape rectangle of scuffed blond plywood, blue plastic chair centred directly BELOW desk. Blank offwhite exercise book and one green pencil askew on right half. No letters, marks or lines. Combined width 0.86 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/table_kitchen.png"
+    ],
+    "allow": [],
+    "shine": 0.13,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/school_desk.png": "f6dc96971b0eb639513f2d99ee6421e04dae8e10a283ab5bfea27f7290aad596",
+      "assets/generated/painted/sprite/world/school_desk_n.png": "40cc959739632766d8bfd7b90bf71fc43f0c696f21e8b871de01c36a58cdefac",
+      "assets/generated/painted/sprite/world/school_desk_s.png": "bb61424809565a9ec293da95fd84454069bb87f821a0e71c9248ca0e63061d5b",
+      "assets/generated/painted/sprite/world/school_desk.tres": "894d5d62b815b023b4e52a5331dea87ffe2d6dd39f95c3934c198891e5a709c4"
+    }
+  },
+  {
+    "id": "sprite.world.school_desk_looted",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Portrait. One stripped school desk, a battered rectangular beige desktop with large jagged piece missing on right edge and gaping pencil tray, chair taken away. Empty metal storage tray pulled half out below top. No stationery whatsoever. Overall width equal height. Plan, precise parallel lines, only surfaces visible from directly above. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/chair.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/school_desk_looted.png": "f29468211bf7f52df123dac8e8940582f6bce5d750cc0aed5d12c4e36cc88a41",
+      "assets/generated/painted/sprite/world/school_desk_looted_n.png": "796cf33583d08b79a00c650a8e3d29e89c7486e266e82c9f9119359a2f6511ad",
+      "assets/generated/painted/sprite/world/school_desk_looted_s.png": "e4dc99f0aa630704ffc891571a01031984a721a9e9297410cfa128c0d81e1e03",
+      "assets/generated/painted/sprite/world/school_desk_looted.tres": "818cbe52a62f16b9824c67672b3bcc140d013aff191c077358c441c887fe88b4"
+    }
+  },
+  {
+    "id": "sprite.world.school_desk_stacked",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Portrait. Single pupil desk of scuffed light maple with a blue chair stacked upside down on its top, showing underside with crossbars and four round steel leg ends at corners. Closed rectangular top-down silhouette. Width 0.94 times height. No loose furniture. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/chair.png"
+    ],
+    "allow": [],
+    "shine": 0.18,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/school_desk_stacked.png": "5da6293cc2e20f0a3918ca73abea88f0713a9dd9685968feeb0890a3427d45a4",
+      "assets/generated/painted/sprite/world/school_desk_stacked_n.png": "b7891fe77490dbba953c33fac212bf3091662c3275aef696e6b93ca0372bda97",
+      "assets/generated/painted/sprite/world/school_desk_stacked_s.png": "5c96abe885acf4ef183c1ee0b42297b7a7db1b9b64fcb5c75f2241ba0397cb16",
+      "assets/generated/painted/sprite/world/school_desk_stacked.tres": "daf9e2fc030382143a5d0614f6fd2475e30069af06012083338b0a4fa0620884"
+    }
+  },
+  {
+    "id": "sprite.world.school_desk_tipped",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Portrait. One school desk and blue chair unit completely upside down. Underside of landscape plywood top above with bent tubular frame, four black rubber foot plugs, one snapped off. Upside-down matching blue chair displaced below it at a 30 degree angle. Width about .9 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/chair.png"
+    ],
+    "allow": [],
+    "shine": 0.16,
+    "cutoff": 88,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/school_desk_tipped.png": "cc8b96933a5da899781f9f660c916afd9b0e41eaac3f5e63c218d3e6c980e982",
+      "assets/generated/painted/sprite/world/school_desk_tipped_n.png": "8c948899336cd27ba27bdf1ecfe95f3ab838544084cfc356388161caf983b27c",
+      "assets/generated/painted/sprite/world/school_desk_tipped_s.png": "359b046b339e8f8aa1d4cc9c8754323820fcdfdf6fe95e71e22cff929debc6eb",
+      "assets/generated/painted/sprite/world/school_desk_tipped.tres": "a2bd846cd6f7cca016add75964190d91b62e09574c5dd177ce8292efa7a28545"
+    }
+  },
+  {
+    "id": "sprite.world.shopping_cart",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. A single battered grocery trolley like object on right of first reference. Dull orange handle bar at LEFT, tapering metal basket extending right, rusty steel wire grid, grid spaces truly transparent. Empty. Width 1.66 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/counter.png"
+    ],
+    "allow": [],
+    "shine": 0.3,
+    "cutoff": 150,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/shopping_cart.png": "b58ec83683d49fd8012cec0044f81d67ab2c5f480c7daf416aaf6595e5cf043b",
+      "assets/generated/painted/sprite/world/shopping_cart_n.png": "57ce1cd98e0d3d3b7c16324bfb0bd9b58f2a6a2a2f1486ba05e30c55958f94bf",
+      "assets/generated/painted/sprite/world/shopping_cart_s.png": "72d7ce10d9c743c1ab7f1205da8e8fa14d99b68963f60d5fd541c01e5d6dadd1",
+      "assets/generated/painted/sprite/world/shopping_cart.tres": "9c545da7739e1fdb42ed382a325e9e92dce935c861c6e74cc1c819499fd72634"
+    }
+  },
+  {
+    "id": "sprite.world.ticket_machine",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Ticket vending machine seen from above, worn ochre steel top, rectangular black grille of vents across the centre, slim black ticket slot and chrome coin return on bottom edge. No sides, only the flat top and upper lip of control panel. Width 1.15 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/fridge.png"
+    ],
+    "allow": [],
+    "shine": 0.32,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/ticket_machine.png": "6dd614cd02be9003df0ad6d23008af90f800523d11591fd6ff29f4482dbc7b3e",
+      "assets/generated/painted/sprite/world/ticket_machine_n.png": "5e40bec224089abc1dec3fb350b479d80f2be534732c1546da1c9d76d7c340d4",
+      "assets/generated/painted/sprite/world/ticket_machine_s.png": "ae3d0767acac6c37425a46efae0bb38913898bfd98764e55398c702265e3cc3f",
+      "assets/generated/painted/sprite/world/ticket_machine.tres": "096985fdf491c6afff8e19a17189e774c944b41cc4e6d9fc5773d1d8736fbc92"
+    }
+  },
+  {
+    "id": "sprite.world.turnstile",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square. A train station ticket gate. Two separate long parallel horizontal steel bars across the top and bottom, a black rectangular card reader at left of each. One three-spoke steel turnstile arm on a pivot attached to the lower bar blocks the empty transparent lane between them. Completely transparent in the middle between the metal elements. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/counter.png"
+    ],
+    "allow": [],
+    "shine": 0.38,
+    "cutoff": 150,
+    "sha256": {
+      "assets/generated/painted/sprite/world/turnstile.png": "9cbe6202e205e7becf9760ef79b457ede092d01ce79b15f1c944f189b9d33c8b",
+      "assets/generated/painted/sprite/world/turnstile_n.png": "c38f3528a7f8943678c2bc0826b7ed5996a388196a6d944094fe9524f8c0b19f",
+      "assets/generated/painted/sprite/world/turnstile_s.png": "c71beb12e6188813873b09e92fff26a9ae1afb0c94da952d4f3f1298fc6b8677",
+      "assets/generated/painted/sprite/world/turnstile.tres": "4bbdadb8f9839cb9be6bf56697ea1437d7a0d0044f9745bb827c63cf91fc83dc"
+    }
+  },
+  {
+    "id": "sprite.world.vending_machine",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape. Dented teal enamel vending machine TOP PANEL ONLY. Large dark cooling grille with a circular fan below on the left and heavy vents on right. Black narrow strip at bottom. Width 1.15 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/fridge.png"
+    ],
+    "allow": [],
+    "shine": 0.31,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/vending_machine.png": "956cb5fd39197384d88fb82c27137a2be898c4d8932515d3a14fcc1d808a19ac",
+      "assets/generated/painted/sprite/world/vending_machine_n.png": "3a9bfae05381bfb5b139653ec6b5f54c9b373a0bd5787b276e2102e0769bdce8",
+      "assets/generated/painted/sprite/world/vending_machine_s.png": "a4c242045e44bd2c72591b644986fb724233d53676597ad33f18b24dff2f67ec",
+      "assets/generated/painted/sprite/world/vending_machine.tres": "6f27dd24284b2f8965ef345c9beadf6dd03f94942a3034394d3d173d4f2e15c2"
+    }
+  },
+  {
+    "id": "sprite.world.washing_machine",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square. Worn square ivory top-loading washing machine. Round dark smoky porthole in lid in centre. Narrow control panel with three circular knobs across TOP edge. Rusted seam and corner. Just top. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/sprite/world/fridge.png"
+    ],
+    "allow": [],
+    "shine": 0.34,
+    "cutoff": 88,
+    "sha256": {
+      "assets/generated/painted/sprite/world/washing_machine.png": "8eea7a89d56ff0f57ebffbcae0e00b0a0457f2d7a732ef1b0ea6573c1d8f44a9",
+      "assets/generated/painted/sprite/world/washing_machine_n.png": "3ff642b9699d3e5aa41201391c57d01aa1ff47ea625e5d485e9bfbe256761328",
+      "assets/generated/painted/sprite/world/washing_machine_s.png": "2730505755927c29fb7e03837685337d73b6573b96f1d516523faf588e0ff3f9",
+      "assets/generated/painted/sprite/world/washing_machine.tres": "872f8bc8f27b71f4269cddf2f6c595f3c37498d093ce8192bbb0184e8ddf634f"
+    }
+  }
+]

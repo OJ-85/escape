@@ -32,7 +32,6 @@ def _goods(c, width: float, depth: float, count: int, full: float = 0.7):
             c.paint(box(c.x, c.y, x, y, step * 0.8, depth, 1.5), tone, lift=7, bevel=3, grain=0.2)
 
 
-@sprite("world.school_desk", 112, 128)
 def school_desk(c):
     """A desk and its chair, for one pupil."""
     c.paint(box(c.x, c.y, 0, 34, 46, 40, 8), p.CLOTH_BLUE, lift=7, bevel=6, grain=0.2, shine=0.2)
@@ -44,7 +43,6 @@ def school_desk(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.desk", 224, 128)
 def desk(c):
     """An office or teacher's desk with a dead computer."""
     c.paint(box(c.x, c.y, 0, 0, 200, 96, 3), p.WOOD, lift=15, bevel=4, grain=0.3)
@@ -61,7 +59,6 @@ def desk(c):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("world.office_chair", 96, 96)
 def office_chair(c):
     for angle in range(0, 360, 72):
         x, y = turned(c.x, c.y, angle)
@@ -72,8 +69,6 @@ def office_chair(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.locker_row", 272, 88, colour=p.CLOTH_BLUE)
-@sprite("world.filing_cabinets", 272, 88, colour=p.PLASTER)
 def locker_row(c, colour):
     """Two metres of steel cupboards. One door hangs open."""
     c.paint(box(c.x, c.y, 0, -4, 256, 62, 2), colour, lift=20, bevel=3, grain=0.2, shine=0.4)
@@ -89,7 +84,6 @@ def locker_row(c, colour):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("world.chalkboard", 384, 48)
 def chalkboard(c):
     """On a wall, seen from above: the frame, the ledge and the chalk on it."""
     c.paint(box(c.x, c.y, 0, -4, 368, 16, 2), p.WOOD, lift=12, bevel=3, grain=0.3)
@@ -100,7 +94,6 @@ def chalkboard(c):
     c.finish(shadow=0.6, reach=4)
 
 
-@sprite("world.bleachers", 512, 288)
 def bleachers(c):
     """Four rows of seats that rise away from the floor."""
     c.paint(box(c.x, c.y, 0, 0, 494, 266, 2), p.INK, lift=2)
@@ -115,7 +108,6 @@ def bleachers(c):
     c.finish(shadow=0.75, reach=8)
 
 
-@sprite("world.basketball_hoop", 256, 160, pivot=(40, 80))
 def hoop(c):
     x = c.x + 88
     c.paint(segment(x, c.y, 0, 0, 70, 0, 7), p.STEEL_DARK, lift=10, bevel=5, shine=0.4)
@@ -127,8 +119,6 @@ def hoop(c):
     c.finish(shadow=0.45, reach=5)
 
 
-@sprite("world.gym_mat", 272, 144, colour=p.CLOTH_BLUE)
-@sprite("world.mattress", 272, 144, colour=p.LINEN)
 def mat(c, colour):
     pad = c.rough(box(c.x, c.y, 0, 0, 250, 122, 8), 1.5, 30)
     c.paint(pad, colour, lift=9, bevel=9, grain=0.22)
@@ -142,8 +132,6 @@ def mat(c, colour):
     c.finish(shadow=0.6, reach=6)
 
 
-@sprite("world.bench", 288, 80, colour=p.WOOD)
-@sprite("world.bench_metal", 288, 80, colour=p.STEEL)
 def bench(c, colour):
     for x in (-100, 100):
         c.paint(box(c.x, c.y, x, 0, 12, 62, 2), p.STEEL_DARK, lift=5, bevel=3, shine=0.4)
@@ -157,8 +145,6 @@ def bench(c, colour):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.gondola", 400, 144, full=0.45)
-@sprite("world.gondola_empty", 400, 144, full=0.08)
 def gondola(c, full):
     """Supermarket shelving with goods on both sides."""
     c.paint(box(c.x, c.y, 0, 0, 380, 122, 2), p.STEEL, lift=8, bevel=3, grain=0.2, shine=0.25)
@@ -173,7 +159,6 @@ def gondola(c, full):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.checkout", 336, 160)
 def checkout(c):
     c.paint(box(c.x, c.y, 0, -14, 312, 92, 4), p.PLASTER, lift=15, bevel=4, grain=0.2, shine=0.2)
     c.paint(box(c.x, c.y, -58, -20, 184, 52, 2), p.RUBBER, lift=-3, bevel=2, grain=0.2, shine=0.2)
@@ -188,7 +173,6 @@ def checkout(c):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.shopping_cart", 128, 96)
 def shopping_cart(c):
     basket = polygon(c.x, c.y, [(-46, -30), (46, -22), (46, 22), (-46, 30)])
     c.paint(basket, p.INK, lift=2, cover=0.55)
@@ -200,8 +184,6 @@ def shopping_cart(c):
     c.finish(shadow=0.55, reach=5)
 
 
-@sprite("world.vending_machine", 144, 128, colour=p.CAR_TEAL)
-@sprite("world.ticket_machine", 144, 128, colour=p.HAZARD)
 def vending(c, colour):
     c.paint(box(c.x, c.y, 0, -4, 118, 94, 4), colour, lift=26, bevel=6, grain=0.2, shine=0.4)
     c.paint(box(c.x, c.y, 0, -12, 92, 54, 3), p.STEEL_DARK, lift=2, bevel=3, grain=0.2)
@@ -214,7 +196,6 @@ def vending(c, colour):
     c.finish(shadow=0.8, reach=6)
 
 
-@sprite("world.clothes_rack", 240, 112)
 def clothes_rack(c):
     for x in (-104, 104):
         c.paint(segment(c.x, c.y, x, -42, x, 42, 4), p.STEEL_DARK, lift=4, bevel=3, shine=0.4)
@@ -230,7 +211,6 @@ def clothes_rack(c):
     c.finish(shadow=0.65, reach=5)
 
 
-@sprite("world.washing_machine", 112, 112)
 def washer(c):
     c.paint(box(c.x, c.y, 0, -2, 86, 84, 4), p.LINEN, lift=20, bevel=5, grain=0.1, shine=0.4)
     c.paint(box(c.x, c.y, 0, -34, 78, 14, 2), p.PLASTER, lift=5, bevel=3)
@@ -242,8 +222,6 @@ def washer(c):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("world.pallet", 160, 160, load=False)
-@sprite("world.pallet_boxes", 160, 160, load=True)
 def pallet(c, load):
     for x in (-58, 0, 58):
         c.paint(box(c.x, c.y, x, 0, 13, 136, 1), p.WOOD_DARK, lift=4, bevel=2, grain=0.3)
@@ -259,7 +237,6 @@ def pallet(c, load):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("world.hospital_bed", 288, 144)
 def hospital_bed(c):
     for x in (-124, 124):
         c.paint(box(c.x, c.y, x, 0, 10, 110, 4), p.STEEL, lift=18, bevel=4, shine=0.7)
@@ -275,7 +252,6 @@ def hospital_bed(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.medical_cart", 112, 96)
 def medical_cart(c):
     """Bottles and a tray. The cross is green: a red one on white is a protected emblem."""
     c.paint(box(c.x, c.y, 0, 0, 88, 64, 5), p.STEEL, lift=14, bevel=4, grain=0.15, shine=0.6)
@@ -289,7 +265,6 @@ def medical_cart(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.body_bag", 272, 112)
 def body_bag(c):
     u = c.x + (c.noise(80, 2) - 0.5) * 10
     shape = np.minimum(ellipse(u, c.y, 20, 0, 106, 34), ellipse(u, c.y, -76, 0, 40, 26))
@@ -301,7 +276,6 @@ def body_bag(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.turnstile", 144, 144)
 def turnstile(c):
     for y in (-56, 56):
         c.paint(box(c.x, c.y, 0, y, 128, 26, 6), p.STEEL, lift=20, bevel=6, grain=0.2, shine=0.5)
