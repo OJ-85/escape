@@ -64,3 +64,17 @@ Counts range from 2 to 32. The two samples per final pixel rule still applies. T
 ![Old roofs on the left and painted trial on the right, with the player for scale](../../tools/artpaint/panels.jpg)
 
 In this Godot trial the school bus repeats the strip [491, 1053) three times. The railway carriage and water tank use the examples above. The broad ring around the tank has a step at each join where one handrail overlaps the next.
+
+## Painted scenery in the browser
+
+The ART-34 web build reached 23.64 MB above the ART-07 baseline. The [web scenery tool](../../tools/artpaint/web_scenery.py) removes the highest resolution from the colour, normal and shine maps referenced by painted CanvasTextures. It keeps the original logical dimensions, including the odd widths in Millrace, and reuses the remaining compressed mip levels. Desktop imports, portraits, icons and animation sheets keep their existing settings.
+
+Run `python3 tools/artpaint/web_scenery.py build/web/index.pck` once on a fresh Web export before the pack check and compression. The tool reads Godot 4.8 WebP textures. It checks the header, level count and WebP record boundaries before replacing the pack. If the engine changes format, recheck the layout and compare the two exports in Godot before updating the tool. A second pass on an already reduced pack fails.
+
+At e346a4d8, a comparison of the exported packs after the music split found 483 changed textures among 11,027 entries. The compressed download fell by 12,999,698 bytes. All 366 locations passed the pack check. Godot loaded every affected texture with the original logical size and half the stored dimensions, rounded down. The portrait kept its original resolution.
+
+![Full and reduced web packs at normal zoom](../../tools/artpaint/web_scale.jpg)
+
+These views come from the web packs running in Godot with software OpenGL. The day, dusk, point light and memory captures at 32 pixels per metre matched pixel for pixel. At triple zoom, the reduced pack softens the floor grain and blanket stitching. In the full daylight capture at triple zoom the root mean square difference was 1.41% of the channel range. The images here are crops of those comparisons. These measurements do not cover browser loading time or hardware differences.
+
+![Full and reduced web packs at triple zoom](../../tools/artpaint/web_close.jpg)
