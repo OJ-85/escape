@@ -242,6 +242,16 @@ def stores(v, key):
             a = i * tau / 8
             v(26 * cos(a), 26 * sin(a), 28, 11, 5, p.STEEL, i * 45, shine=50)
         handle(v, 0, 0)
+    elif key == "bin_round":
+        v(0, 0, 6, 98, 98, p.STEEL, round=True, shine=45)
+        v(0, 0, 12, 89, 89, p.CLOTH_GREEN, round=True)
+        v(0, 0, 18, 80, 80, p.INK, round=True)
+    elif key == "safe_inside":
+        v(0, 0, 7, 99, 94, p.TAR)
+        v(0, 0, 12, 93, 88, p.STEEL, shine=48)
+        v(0, 0, 17, 78, 76, p.INK)
+        for y in [-24, 24]:
+            v(-42, y, 27, 13, 22, p.STEEL, shine=51)
     elif key == "bin_inside":
         v(0, 0, 7, 96, 92, p.WOOD_DARK)
         v(0, 0, 13, 85, 81, p.INK)
@@ -352,6 +362,8 @@ def build(v, key):
         "cabinet_leaf",
         "goods",
         "bin_inside",
+        "bin_round",
+        "safe_inside",
     ):
         stores(v, key)
     else:
