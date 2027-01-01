@@ -8,6 +8,7 @@ var _shadow: Sprite2D
 var _size: Vector2
 var _shade: Color
 var _move: TraversalMove
+var _link: TraversalLink
 var _share: float
 var _scraped: bool
 var _chips: Vector2
@@ -45,6 +46,9 @@ func begin(move: TraversalMove, pose: StringName, tired: bool) -> void:
 	_rig.set_stance(&"")
 	_rig.velocity = Vector2.ZERO
 	if move.kind == TraversalMove.CLIMB:
+		_link = TraversalLink.nearest(get_tree(), move.to, move.level_from, 1.)
+		if _link != null:
+			_link.start_climb()
 		# A pipe can change floors without any horizontal travel. Drive one cycle
 		# by rung distance instead of deriving it from the player's XY position.
 		_rig.set_only_gait(pose)
@@ -79,6 +83,8 @@ func step(share: float, swell: float) -> void:
 	_rig.set_stance(&"")
 	_rig.advance((share - _share) * _move.seconds)
 	_share = share
+	if is_instance_valid(_link):
+		_link.climb(share)
 	if (
 		not _scraped
 		and share >= .32
@@ -93,6 +99,9 @@ func step(share: float, swell: float) -> void:
 func end(interrupted: bool) -> void:
 	var move := _move
 	_move = null
+	if is_instance_valid(_link):
+		_link.release_climb()
+	_link = null
 	_rig.scale = Vector2.ONE
 	_rig.position = Vector2.ZERO
 	_rig.velocity = Vector2.ZERO

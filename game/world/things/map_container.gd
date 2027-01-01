@@ -6,6 +6,8 @@ extends MapThing
 ## Has been searched before.
 var is_opened: bool = false
 
+var _look: StorageLook = StorageLook.new()
+
 
 func _ready() -> void:
 	interactable.hold_seconds = tuning().number("container.search_seconds")
@@ -28,13 +30,15 @@ func save_state() -> Dictionary:
 
 func load_state(state: Dictionary) -> void:
 	is_opened = state["opened"] as bool
+	_refresh()
 
 
 func _on_interacted(actor: Node) -> void:
 	is_opened = true
+	_look.pose(self, false, false, false, true)
 	Events.items.container_opened.emit(actor, self)
 
 
 func _refresh() -> void:
-	var own: StringName = StringName("sprite.world.container_%s" % kind())
-	show_sprite(own if Assets.has(own) else &"sprite.world.container")
+	if is_node_ready():
+		_look.pose(self, false, not is_opened, false, false)

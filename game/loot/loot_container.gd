@@ -113,7 +113,7 @@ func load_state(state: Dictionary) -> void:
 	is_locked = state.get("locked", false) as bool
 	if state.has("items"):
 		_storage.load_state(state["items"] as Dictionary)
-	_refresh_search()
+	_refresh_search(false)
 
 
 func _on_interacted(actor: Node) -> void:
@@ -153,9 +153,10 @@ func _seconds_to_search() -> float:
 	return _search_seconds * Content.tuning(&"loot").number("search.pace")
 
 
-func _refresh_search() -> void:
+func _refresh_search(animate: bool = true) -> void:
 	var searching: bool = needs_search() and not is_locked
 	set_physics_process(searching)
+	_look.pose(self, is_locked, searching, _storage.grid.is_empty(), animate)
 	if is_locked:
 		interactable.hold_seconds = 0.0
 		interactable.prompt_key = LOCKED
