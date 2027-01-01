@@ -1,0 +1,146 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.joins.gutter",
+    "path": "assets/generated/painted/tile/joins/gutter.tres",
+    "size": [
+      256,
+      256
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.joins.gutter.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/joins/gutter.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.joins.gutter.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/joins/gutter_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.joins.gutter.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/joins/gutter_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.joins.kerb",
+    "path": "assets/generated/painted/tile/joins/kerb.tres",
+    "size": [
+      256,
+      256
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.joins.kerb.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/joins/kerb.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.joins.kerb.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/joins/kerb_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.joins.kerb.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/joins/kerb_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.joins.silt",
+    "path": "assets/generated/painted/tile/joins/silt.tres",
+    "size": [
+      256,
+      256
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.joins.silt.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/joins/silt.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.joins.silt.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/joins/silt_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.joins.silt.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/joins/silt_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.joins.tufts",
+    "path": "assets/generated/painted/tile/joins/tufts.tres",
+    "size": [
+      256,
+      256
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.joins.tufts.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/joins/tufts.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.joins.tufts.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/joins/tufts_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.joins.tufts.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/joins/tufts_s.png"
+  }
+]

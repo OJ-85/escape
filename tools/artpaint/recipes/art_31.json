@@ -1,0 +1,82 @@
+[
+  {
+    "id": "tile.joins.gutter",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field two metres wide by two high. Puddled gutter material, worn cracked asphalt with many irregular blue-grey rain puddles and streaks of dark oily water in shallow depressions. A few wet spots connected by trickles. Sharp narrow pale dull grey edges on the dark blue-grey puddles. A few ochre leaves matted into the worn tarmac and the smallest pieces of pale gravel. No drains or grates. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.62,
+    "grain": 5,
+    "sha256": {
+      "assets/generated/painted/tile/joins/gutter.png": "84fda05afeaa59cbe9052677adf34d44fee3b613c8e1b460230073a39c1914b8",
+      "assets/generated/painted/tile/joins/gutter_n.png": "908c5375db065e02d33e85403b34c1ffe9217b66e9a9cd7eebe845cc9735a097",
+      "assets/generated/painted/tile/joins/gutter_s.png": "deb47cfc43ff04cc58c6debc767ed1de5fd33214546dfef8eaf131c19e2e77c3",
+      "assets/generated/painted/tile/joins/gutter.tres": "920a0d20618eacb94703ef9ccd5fa118fa0a08528c7fff439bd700f5c3fc8cd2"
+    }
+  },
+  {
+    "id": "tile.joins.kerb",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field two metres wide by two high. Broken weathered concrete road kerb material. Dense pale warm chipped concrete cap stone fragments amid darker fine concrete dust. Countless angular thumb-sized off-white chips around cracked bigger pieces of pale concrete, pock marks and sporadic old yellow paint speckles. Many interlocking fragments, without any direction, some are broken square pieces of kerb 15 cm across. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "grain": 5,
+    "sha256": {
+      "assets/generated/painted/tile/joins/kerb.png": "9c3bfe0c94a209c6708968ce6a213e491d0c757ff5150d75a341c80fd5597e74",
+      "assets/generated/painted/tile/joins/kerb_n.png": "82a3fca3e25ce371ea9ee6981869148eda5e66980e1ed7d23aee31aca145e00a",
+      "assets/generated/painted/tile/joins/kerb_s.png": "d74ad11e47498257591da3ca78abe7620d2f6429c9a2c3d5b26ea9298ac79d94",
+      "assets/generated/painted/tile/joins/kerb.tres": "50afefc279db466e023762bf7fd82ec2d0172c88361252210da00e0d52543fdb"
+    }
+  },
+  {
+    "id": "tile.joins.silt",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field two metres wide by two high. Rain-washed river margin silty sandy mud, dull umber dirt with pale ochre rounded little stones and thin organic broken ripple marks, tiny orange flecks of tree bark and frayed dark brown twigs washed onto the bank. Tiny scattered dark wet muddy gravel and patches of still damp sand. No water or grass. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.32,
+    "grain": 5,
+    "sha256": {
+      "assets/generated/painted/tile/joins/silt.png": "ac4bbdd66a7142095404b35cd6d99de43fa5574e9cfa53a5017e6c669aacdc07",
+      "assets/generated/painted/tile/joins/silt_n.png": "5ba3a4382a8db3ecf9283cc97a1dbd721387c27a0be71d3f10ab3adbc678c928",
+      "assets/generated/painted/tile/joins/silt_s.png": "5a94b5c4854bbe37270740008f23ffe06f12e77ea670558f468ce404679cf3b8",
+      "assets/generated/painted/tile/joins/silt.tres": "0ea891d8bb4f0347f74692d6af2d99f828021db243de091d0297198ffcab30d7"
+    }
+  },
+  {
+    "id": "tile.joins.tufts",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field two metres wide by two high. Small separate tufts of dry straw, curled blades of green and pale yellow grass, low vetch and scattered three-leaf clover all growing in dark dull army green soil. Individual fine blades of grass and tips sharply outlined, groups of many tiny grass tufts as seen along the edge where a patch of lawn creeps out over grey slabs. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "grain": 5,
+    "sha256": {
+      "assets/generated/painted/tile/joins/tufts.png": "ad1b81866208aa3b316e451baba14c1f37cc97e7124badbe416eebc02ab834ab",
+      "assets/generated/painted/tile/joins/tufts_n.png": "27e582d859e894a51cba4b23220404623e52b2709ac43961e2a4ed0c4ccdbc8e",
+      "assets/generated/painted/tile/joins/tufts_s.png": "cf106a3ccb3d1f9b665a9795c4c9d4990055995e96e23f8edaf6280390f3ca33",
+      "assets/generated/painted/tile/joins/tufts.tres": "f4d7750177e7dff50e76e03b543e527dc06de56428c213ec2b4f2de85b4ff2bf"
+    }
+  }
+]
