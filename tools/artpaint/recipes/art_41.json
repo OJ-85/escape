@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sprite.fx.particle_chip",
+    "kind": "particle",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One rough angular chip of fractured pale stone, chalky bright flake with a nicked jagged edge, roughly as wide as tall. The upper face has hairline cracks, speckles and gradations of off-white. Only a single small particle, painted in luminous pale ivory with pearl-grey brush flecks for use as a colourable greyscale alpha mask. No colour, no background. Shape and paint texture only. References are for the brushwork and edge treatment, no objects or splashes from the references. Fill the image with this single large mark, leaving a slim transparent border, no shadow.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/fx/blood_splat_3.png"
+    ],
+    "allow": [
+      "bone"
+    ],
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/particle_chip.png": "3b8c9d737443d9516e5969c320876a2090f000bf140205a44c7e8882febb725f"
+    }
+  },
+  {
+    "id": "sprite.fx.particle_drop",
+    "kind": "particle",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One thick white wet droplet moving down the page, pear shape with plump ROUND head at the BOTTOM, tapered into one narrow elongated fine point straight up at TOP. Height twice its width. Glint on its rim and subtle dragged brush lines on tail, no other droplets. Only a single small particle, painted in luminous pale ivory with pearl-grey brush flecks for use as a colourable greyscale alpha mask. No colour, no background. Shape and paint texture only. References are for the brushwork and edge treatment, no objects or splashes from the references. Fill the image with this single large mark, leaving a slim transparent border, no shadow.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/fx/blood_splat_3.png"
+    ],
+    "allow": [
+      "bone"
+    ],
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/particle_drop.png": "b5f225710961d3d5f4935dd597ea9dee489236186d1ea879c927f08a032e7ccb"
+    }
+  },
+  {
+    "id": "sprite.fx.particle_soft",
+    "kind": "particle",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single circular little billow of white smoky dust. A soft edged brush dab with feathery curls. Bright white opaque round centre fading into semi-transparent misty frayed edge. No outline at all on this particular effect. Top down wisp with no stem. Only a single small particle, painted in luminous pale ivory with pearl-grey brush flecks for use as a colourable greyscale alpha mask. No colour, no background. Shape and paint texture only. References are for the brushwork and edge treatment, no objects or splashes from the references. Fill the image with this single large mark, leaving a slim transparent border, no shadow.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/fx/blood_splat_3.png"
+    ],
+    "allow": [
+      "bone"
+    ],
+    "margin": 1,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/particle_soft.png": "2181d9555232c687c6cce08bfa6852f33ce94dfb4186e60a64a7279dfe0ed938"
+    }
+  },
+  {
+    "id": "sprite.fx.particle_spark",
+    "kind": "particle",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Exactly ONE slender glowing pale streak of a white-hot spark on a vertical axis, like a tall thin white paint swipe with a bright tip at the BOTTOM trailing off to a hair-thin pointed tail at the TOP. About nine times as long as wide. No star, no scattered dots, no outline. Only a single small particle, painted in luminous pale ivory with pearl-grey brush flecks for use as a colourable greyscale alpha mask. No colour, no background. Shape and paint texture only. References are for the brushwork and edge treatment, no objects or splashes from the references. Fill the image with this single large mark, leaving a slim transparent border, no shadow.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/fx/blood_splat_3.png"
+    ],
+    "allow": [
+      "bone"
+    ],
+    "margin": 2,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/particle_spark.png": "d061bc3f14bd8c6b5b555204aab503a80b8fa8e40dea2b9d8efaa9d0dc439c6a"
+    }
+  }
+]

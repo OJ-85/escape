@@ -241,3 +241,25 @@ func test_each_gun_is_heard_as_far_as_its_noise_reaches(
 	assert_true(await _heard_at(item, radius * 0.7), "%s inside its radius" % item)
 	sandbox.free()
 	assert_false(await _heard_at(item, radius * 1.1), "%s outside its radius" % item)
+
+
+func test_eight_pellets_leave_eight_marks_but_only_one_spent_case() -> void:
+	await open_sandbox("weapons/range")
+	sandbox.player.global_position = Vector2(-200, 120)
+	await _aim("shotgun")
+	var host := sandbox.world.level_container(Layers.Level.STREET)
+	var effects := sandbox.world.find_children("*", "ArtEffects", true, false)[0] as ArtEffects
+	var before := effects.decal_count()
+	var barrel := WeaponTracer.barrel(sandbox.player, &"weapon.shotgun", Vector2.INF)
+	assert_true(barrel.is_finite())
+	await press(&"attack_light")
+	var cases := host.find_children("*", "ShotPicture", false, false)
+	assert_eq(cases.size(), 1)
+	if cases.size() == 1:
+		assert_lt((cases[0] as ShotPicture).position.distance_to(barrel), 4.0)
+	assert_eq(effects.decal_count() - before, 8)
+	for mark: Sprite2D in effects._decals:
+		assert_gt(mark.z_index, MapChunk.TOP_Z)
+		assert_between(mark.position.x, -109., -106.)
+	await seconds(2.0)
+	assert_true(host.find_children("*", "ShotPicture", false, false).is_empty())

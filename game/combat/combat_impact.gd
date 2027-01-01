@@ -17,10 +17,11 @@ static func was_blocked(info: DamageInfo) -> bool:
 ## Call it after the hit has been dealt. Hit-stop and shake only come when the player is in it.
 static func show(attacker: Node, target: Node, info: DamageInfo, hit_stop_seconds: float) -> void:
 	var blocked: bool = was_blocked(info)
+	var steel := not blocked and _is_steel(target)
 	var sound: String = "hit_%s" % info.type
 	if blocked:
 		sound = "block"
-	elif _is_steel(target):
+	elif steel:
 		sound = "hit_steel"
 	elif SOUNDS.has(info.type):
 		sound = SOUNDS[info.type]
@@ -29,7 +30,18 @@ static func show(attacker: Node, target: Node, info: DamageInfo, hit_stop_second
 	Services.audio.play_at(StringName("sfx.combat." + sound), info.position, info.level)
 	var effect: StringName = &"fx.combat.block" if blocked else &"fx.combat.hit"
 	Events.fx.effect_requested.emit(
-		effect, info.position, info.level, {"direction": info.direction, "type": info.type}
+		effect,
+		info.position,
+		info.level,
+		{
+			"direction": info.direction,
+			"type": info.type,
+			"target": target,
+			"limb": info.limb,
+			"steel": steel,
+			"parried": info.meta.has(CombatDamage.META_PARRIED),
+			"harmless": info.amount <= 0.0
+		}
 	)
 	if _is_player(target) or _is_player(attacker):
 		var weight: float = 1.0
