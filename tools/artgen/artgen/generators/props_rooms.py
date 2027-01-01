@@ -8,7 +8,6 @@ from ..registry import sprite
 from ..shapes import box, circle, ellipse, segment, turned
 
 
-@sprite("world.toilet", 96, 128)
 def toilet(c):
     c.paint(box(c.x, c.y, 0, -40, 66, 28, 5), p.PAINT, lift=18, bevel=5, grain=0.1, shine=0.6)
     c.paint(ellipse(c.x, c.y, 0, 10, 28, 38), p.PAINT, lift=12, bevel=6, grain=0.1, shine=0.6)
@@ -18,7 +17,6 @@ def toilet(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.bathtub", 256, 128)
 def bathtub(c):
     c.paint(box(c.x, c.y, 0, 0, 232, 100, 14), p.PAINT, lift=16, bevel=6, grain=0.1, shine=0.6)
     basin = box(c.x, c.y, -4, 0, 196, 72, 26)
@@ -30,7 +28,6 @@ def bathtub(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.sink", 112, 96)
 def sink(c):
     c.paint(box(c.x, c.y, 0, 0, 88, 66, 10), p.PAINT, lift=15, bevel=5, grain=0.1, shine=0.6)
     c.paint(ellipse(c.x, c.y, 0, 5, 32, 21), p.LINEN, lift=-9, bevel=9, shine=0.6)
@@ -40,8 +37,6 @@ def sink(c):
     c.finish(shadow=0.65, reach=5)
 
 
-@sprite("world.wardrobe", 256, 112, colour=p.WOOD)
-@sprite("world.bookcase", 256, 80, colour=p.WOOD_DARK)
 def wardrobe(c, colour):
     depth = c.height - 24
     c.paint(box(c.x, c.y, 0, 0, 236, depth, 2), colour, lift=24, bevel=4, grain=0.35)
@@ -60,7 +55,6 @@ def wardrobe(c, colour):
     c.finish(shadow=0.75, reach=5)
 
 
-@sprite("world.armchair", 144, 144)
 def armchair(c):
     cloth = p.CLOTH_BROWN
     c.paint(box(c.x, c.y, 0, 4, 116, 108, 16), cloth, lift=12, bevel=12, grain=0.25)
@@ -73,7 +67,6 @@ def armchair(c):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("world.television", 176, 96)
 def television(c):
     """An old set on its stand. The screen faces down the picture."""
     c.paint(box(c.x, c.y, 0, 0, 152, 62, 3), p.WOOD_DARK, lift=10, bevel=3, grain=0.35)
@@ -86,7 +79,6 @@ def television(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.nightstand", 80, 80)
 def nightstand(c):
     c.paint(box(c.x, c.y, 0, 0, 58, 54, 2), p.WOOD, lift=13, bevel=3, grain=0.35)
     c.paint(circle(c.x, c.y, -4, -5, 16), p.LINEN, lift=16, bevel=12, grain=0.15)
@@ -95,8 +87,6 @@ def nightstand(c):
     c.finish(shadow=0.7, reach=4)
 
 
-@sprite("world.rug", 384, 256, colour=p.RUST, band=p.LINEN)
-@sprite("world.rug_blue", 384, 256, colour=p.CLOTH_BLUE, band=p.PAINT_YELLOW)
 def rug(c, colour, band):
     whole = c.rough(box(c.x, c.y, 0, 0, 352, 226, 2), 1.5, 26)
     c.paint(whole, colour, lift=3, bevel=3, grain=0.25)
@@ -111,7 +101,6 @@ def rug(c, colour, band):
     c.finish(outline=0.3)
 
 
-@sprite("world.suitcase", 128, 112)
 def suitcase(c):
     """Packed, dropped and never picked up again."""
     u, v = turned(c.x, c.y, 11)
@@ -124,7 +113,6 @@ def suitcase(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.breaker_box", 96, 64)
 def breaker_box(c):
     c.paint(box(c.x, c.y, 0, -8, 72, 30, 2), p.STEEL, lift=16, bevel=3, grain=0.2, shine=0.4)
     c.paint(box(c.x, c.y, 0, 9, 60, 6, 1), p.STEEL_DARK, lift=2, bevel=1)

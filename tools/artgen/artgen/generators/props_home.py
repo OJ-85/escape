@@ -20,7 +20,6 @@ def _planks(c, width, height, count, colour, lift):
     c.shade(0.86 + grain * 0.28)
 
 
-@sprite("world.sofa", 272, 128)
 def sofa(c):
     c.paint(box(c.x, c.y, 0, 0, 248, 104, 12), p.CLOTH_BROWN, lift=8, bevel=8, grain=0.25)
     c.paint(box(c.x, c.y, 0, -38, 248, 28, 11), p.CLOTH_BROWN, lift=9, bevel=12, grain=0.25)
@@ -48,7 +47,6 @@ def bed(c):
     c.finish(shadow=0.7, reach=7)
 
 
-@sprite("world.table_kitchen", 208, 128)
 def table(c):
     _planks(c, 188, 106, 5, p.WOOD, 12)
     c.paint(circle(c.x, c.y, -48, -16, 15), p.LINEN, lift=2, bevel=4, shine=0.4)
@@ -61,14 +59,12 @@ def table(c):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.chair", 80, 80)
 def chair(c):
     _planks(c, 50, 50, 3, p.WOOD, 7)
     c.paint(box(c.x, c.y, -27, 0, 9, 56, 3), p.WOOD_DARK, lift=9, bevel=4, grain=0.3)
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.shelf", 272, 80)
 def shelf(c):
     """Shop or cellar shelving, mostly looted."""
     c.paint(box(c.x, c.y, 0, 0, 256, 60, 2), p.STEEL, lift=10, bevel=3, grain=0.25, shine=0.25)
@@ -86,7 +82,6 @@ def shelf(c):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.fridge", 112, 112)
 def fridge(c):
     c.paint(box(c.x, c.y, -3, 0, 82, 88, 6), p.LINEN, lift=22, bevel=7, grain=0.1, shine=0.5)
     c.carve(np.abs(c.x - 28), 2.5, 0.5, 1.6)
@@ -96,7 +91,6 @@ def fridge(c):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.counter", 272, 96)
 def counter(c):
     """A kitchen run with a sink and a stove."""
     c.paint(box(c.x, c.y, 0, 0, 256, 78, 3), p.PLASTER, lift=14, bevel=4, grain=0.15, shine=0.3)
