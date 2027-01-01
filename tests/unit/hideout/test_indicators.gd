@@ -30,3 +30,24 @@ func test_a_cold_tube_reaches_full_brightness_and_cools_quickly() -> void:
 	tube.feed(.2, false)
 	assert_eq(tube.warmth, 0.)
 	tube.free()
+
+
+func test_reserve_matches_the_generator_with_no_load_and_during_a_cut() -> void:
+	var panel := HideoutPanel.new()
+	add_child_autofree(panel)
+	var home := HideoutState.new(&"firehouse")
+	home.power.add_fuel(home.power.tank_l() * .101)
+	home.power.switch(true)
+	panel._display(home)
+	assert_true(panel._powered)
+	assert_false(panel._reserve())
+	home.power.fuel_l = home.power.tank_l() * HideoutIndicators.RESERVE
+	panel._display(home)
+	assert_true(panel._reserve())
+	assert_eq(panel._load.value, 0.)
+	home.power.cut(5.)
+	panel._display(home)
+	assert_false(panel._powered)
+	assert_false(panel._reserve())
+	assert_eq(panel._load.value, 0.)
+	assert_almost_eq(panel._fuel.value, .1, .0001)
