@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,7 @@ from PIL import Image, ImageDraw
 
 from paint import FOLDER, MANIFEST, RECIPES, ROOT, check, inspect_image, install, settings
 from surface import crop, maps, panels, repeat
+import web_scenery as web
 
 
 class PaintTest(unittest.TestCase):
@@ -176,3 +178,78 @@ class PaintTest(unittest.TestCase):
     def test_refuses_an_existing_owner(self) -> None:
         with self.assertRaisesRegex(ValueError, "still belongs"):
             install(self.root, "art_07", self.source, self.recipe)
+
+
+class WebSceneryTest(unittest.TestCase):
+    def setUp(self) -> None:
+        self.folder = "assets/generated/painted/sprite/world/"
+        self.files = {}
+        material = b'[gd_resource type="CanvasTexture"]\n'
+        for part in ("bed", "bed_n", "bed_s", "unused"):
+            path = self.folder + part + ".png"
+            if part != "unused":
+                material += f'[ext_resource path="res://{path}"]\n'.encode()
+            target = f".godot/imported/{part}.ctex"
+            self.files[path + ".import"] = f'path="res://{target}"'.encode()
+            self.files[target] = self.texture()
+        self.files[self.folder + "bed.tres"] = material
+        self.files["assets/generated/painted/sprite/portraits/a.png.import"] = b""
+
+    @staticmethod
+    def texture() -> bytes:
+        # Distinct dummy payloads with the same framing as Godot's WebP levels.
+        header = web.HEADER.pack(b"GST2", 1, 7, 4, web.WEBP, 7, 4, 2, 5)
+        return header + b"".join(struct.pack("<I4sI4sI", 16, b"RIFF", 8, b"WEBP", i)
+                                 for i in range(3))
+
+    def test_artwork_keeps_its_size_and_remaining_levels(self) -> None:
+        data = self.texture()
+        reduced = web.half(data)
+        self.assertEqual(web.HEADER.unpack_from(reduced), (b"GST2", 1, 7, 4, 2, 3, 2, 1, 5))
+        self.assertEqual(reduced[web.HEADER.size:], data[web.HEADER.size + 20:])
+        with self.assertRaisesRegex(ValueError, "already reduced"):
+            web.half(reduced)
+
+    def test_refuses_a_broken_chain_or_unknown_format(self) -> None:
+        data = self.texture()
+        for bad in (data[:40], data[:60], data[:-1], data + b"x",
+                    data.replace(b"WEBP", b"XXXX"), data.replace(b"GST2", b"GST3")):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                web.half(bad)
+
+    def test_only_follows_painted_materials(self) -> None:
+        self.assertEqual(web.scenery(self.files), {
+            ".godot/imported/bed.ctex", ".godot/imported/bed_n.ctex", ".godot/imported/bed_s.ctex",
+        })
+        del self.files[".godot/imported/bed_n.ctex"]
+        with self.assertRaisesRegex(ValueError, "bed_n"):
+            web.scenery(self.files)
+
+    def test_failed_conversion_keeps_original_pack(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            pack = Path(folder) / "game.pck"
+            self.files[".godot/imported/bed_s.ctex"] = b"broken"
+            head = struct.pack("<4sI12xI", b"GDPC", 4, 2) + bytes(88)
+            original = web.write(head, [(k, v, bytes(16), 0) for k, v in self.files.items()])
+            pack.write_bytes(original)
+            with self.assertRaisesRegex(ValueError, "bed_s"):
+                web.reduce_pack(pack)
+            self.assertEqual(pack.read_bytes(), original)
+
+    def test_pack_replaces_only_the_three_imports_and_refreshes_digests(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            pack = Path(folder) / "game.pck"
+            head = struct.pack("<4sI12xI", b"GDPC", 4, 2) + bytes(88)
+            entries = [(k, v, bytes(16), 0) for k, v in self.files.items()]
+            pack.write_bytes(web.write(head, entries))
+            web.reduce_pack(pack)
+            after = web.read(pack.read_bytes())
+            self.assertEqual(len(entries), len(after))
+            for before, saved in zip(entries, after, strict=True):
+                name, data, digest, flags = saved
+                if name in web.scenery(self.files):
+                    self.assertEqual(data, web.half(before[1]))
+                    self.assertEqual(digest, hashlib.md5(data, usedforsecurity=False).digest())
+                    self.assertEqual(flags, before[3])
+                else:
+                    self.assertEqual(saved, before)
