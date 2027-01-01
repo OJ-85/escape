@@ -187,8 +187,6 @@ def stove(c):
     c.finish(outline=0.6, shadow=0.7, reach=4)
 
 
-@sprite("items.crate", 128, 128)
-@sprite("world.container_crate", 128, 128)
 def crate(c):
     c.paint(box(c.x, c.y, 0, 0, 106, 106, 3), p.WOOD, lift=10, bevel=4, grain=0.3)
     for x in range(-39, 40, 26):

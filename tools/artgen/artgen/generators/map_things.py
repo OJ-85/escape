@@ -12,8 +12,6 @@ CARD = rgb("8c6f4e")
 CANVAS_BAG = rgb("66603f")
 
 
-@sprite("world.door", 144, 128, pivot=(8, 64), colour=p.WOOD)
-@sprite("world.door_metal", 144, 128, pivot=(8, 64), colour=p.STEEL)
 def door(c, colour):
     """Closed, and the hinge is the pivot. Thicker than a real one, so that it reads at a glance."""
     metal = colour is p.STEEL
@@ -32,7 +30,6 @@ def door(c, colour):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.door_broken", 144, 128, pivot=(8, 64))
 def door_broken(c):
     """Splinters round an open way."""
     c.paint(circle(c.x, c.y, -62, 0, 7), p.STEEL_DARK, lift=10, bevel=5, shine=0.5)
@@ -56,8 +53,6 @@ def door_broken(c):
     c.finish(shadow=0.55, reach=4)
 
 
-@sprite("world.window", 128, 128, smashed=False)
-@sprite("world.window_smashed", 128, 128, smashed=True)
 def window(c, smashed):
     """Fills a cell of wall and looks the same from every side, because walls run both ways."""
     c.paint(box(c.x, c.y, 0, 0, 128, 128, 0), p.PLASTER, lift=5, bevel=3, grain=0.2)
@@ -85,7 +80,6 @@ def window(c, smashed):
     c.finish(outline=0.3)
 
 
-@sprite("world.container", 128, 128)
 def cardboard(c):
     """A box somebody packed and left."""
     c.paint(box(c.x, c.y, 0, 0, 80, 78, 2), CARD, lift=16, bevel=4, grain=0.2)
@@ -100,7 +94,6 @@ def cardboard(c):
     c.finish(shadow=0.75, reach=5)
 
 
-@sprite("world.container_shelf", 128, 128)
 def container_shelf(c):
     c.paint(box(c.x, c.y, 0, 0, 114, 62, 2), p.STEEL, lift=14, bevel=3, grain=0.25, shine=0.3)
     c.paint(box(c.x, c.y, 0, 0, 102, 50, 1), p.STEEL_DARK, lift=-6, bevel=2, grain=0.3)
@@ -115,8 +108,6 @@ def container_shelf(c):
     c.finish(shadow=0.75, reach=5)
 
 
-@sprite("world.container_fridge", 128, 128, colour=p.LINEN)
-@sprite("world.container_locker", 128, 128, colour=p.CLOTH_BLUE)
 def container_cabinet(c, colour):
     c.paint(box(c.x, c.y, -2, 0, 88, 92, 6), colour, lift=22, bevel=7, grain=0.1, shine=0.5)
     c.carve(np.abs(c.y - 30), 2.5, 0.55, 1.6)
@@ -131,7 +122,6 @@ def container_cabinet(c, colour):
     c.finish(shadow=0.75, reach=5)
 
 
-@sprite("world.table", 128, 128)
 def table(c):
     for index in range(4):
         tone = p.WOOD if index % 2 else p.WOOD_PALE
@@ -142,7 +132,6 @@ def table(c):
     c.finish(shadow=0.75, reach=5)
 
 
-@sprite("world.link_ladder", 128, 128)
 def ladder(c):
     for x in (-26, 26):
         c.paint(segment(c.x, c.y, x, -60, x, 60, 5.5), p.STEEL, lift=12, bevel=5, grain=0.2, shine=0.5)
@@ -152,7 +141,6 @@ def ladder(c):
     c.finish(shadow=0.8, reach=4)
 
 
-@sprite("world.link_stairs", 128, 128)
 def stairs(c):
     """Eight steps that get darker toward the bottom."""
     c.paint(box(c.x, c.y, 0, 0, 124, 126, 1), p.INK)
@@ -166,7 +154,6 @@ def stairs(c):
     c.finish(shadow=0.6, reach=3)
 
 
-@sprite("world.link_hatch", 128, 128)
 def hatch(c):
     c.paint(box(c.x, c.y, 0, 0, 108, 108, 4), p.STEEL_DARK, lift=5, bevel=4, grain=0.2, shine=0.3)
     c.paint(box(c.x, c.y, 0, 0, 92, 92, 3), p.STEEL, lift=6, bevel=4, grain=0.25, shine=0.45)
@@ -179,7 +166,6 @@ def hatch(c):
     c.finish(shadow=0.6, reach=4)
 
 
-@sprite("progression.backpack", 128, 128)
 def backpack(c):
     """The pack a dead player left. It stands out by its shape, not by a colour of its own."""
     for side in (-1, 1):

@@ -150,7 +150,6 @@ def uv_lamp(c):
     c.finish(shadow=0.6, reach=6)
 
 
-@sprite("world.door_wood", 136, 32, pivot=(4, 16))
 def door_wood(c):
     """One metre wide. The pivot is the hinge."""
     c.paint(box(c.x, c.y, 0, 0, 128, 13, 2), p.WOOD, lift=10, bevel=4, grain=0.3)
@@ -159,7 +158,6 @@ def door_wood(c):
     c.finish(shadow=0.6, reach=5)
 
 
-@sprite("world.window_frame", 128, 48)
 def window(c):
     """A smashed window in a wall of one cell. It fits a wall 48 pixels thick."""
     c.paint(box(c.x, c.y, 0, 0, 128, 40, 0), p.WOOD_PALE, lift=5, bevel=3, grain=0.3)
@@ -173,7 +171,6 @@ def window(c):
     c.finish(outline=0.2)
 
 
-@sprite("world.barricade", 144, 64)
 def barricade(c):
     """Boards nailed across an opening."""
     for y, angle, tone in ((-9, 5, p.WOOD), (10, -7, p.WOOD_PALE), (0, 16, p.WOOD_DARK)):
