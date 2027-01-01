@@ -51,3 +51,16 @@ Optional `tone` sets the mean RGB in 8-bit values before the relief pass. With a
 ![Thirty by seventeen metres in Godot, old at top left and three trial crops at top right, then two lamp positions](../../tools/artpaint/shared.jpg)
 
 The trial used three horizontal cuts at x = 0, 256 and 512. The 512 px colour and 256 px normal and shine maps agree exactly with the corresponding borders of the first crop. The second painting omits the long cracks that gave away a repeated patch even with seamless edges.
+
+## Large roofs
+
+Use one of these options on a prop after choosing the crop. Coordinates are pixels in that crop. Keep a little transparent room around the painting. The importer cleans the alpha, repeats the paint at full source resolution and then fits the result. Lighting maps are calculated across the finished joins.
+
+- `"panel": [440, 1334, 3]` repeats the strip from x = 440 up to but excluding 1334 three times in total. Both ends appear once. Pick a pair of similar seams on a ribbed roof.
+- `"sector": [83, 555, 9]` places nine copies around (83, 555) at 40 degree intervals. Paint the wedge slightly wider so that its edges overlap, then inspect the hub and the rim.
+
+Counts range from 2 to 32. The two samples per final pixel rule still applies. These options work for structures with repeating parts. If the surface needs distinct details throughout, use a larger source.
+
+![Old roofs on the left and painted trial on the right, with the player for scale](../../tools/artpaint/panels.jpg)
+
+In this Godot trial the school bus repeats the strip [491, 1053) three times. The railway carriage and water tank use the examples above. The broad ring around the tank has a step at each join where one handrail overlaps the next.
