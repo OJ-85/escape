@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sprite.fx.weather_noise",
+    "type": "sprite",
+    "path": "assets/generated/rendered/weather/weather_noise.png",
+    "size": [
+      256,
+      256
+    ],
+    "pivot": [
+      128,
+      128
+    ],
+    "origin": "generated",
+    "licence": "project"
+  }
+]

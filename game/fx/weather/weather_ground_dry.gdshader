@@ -12,7 +12,7 @@ void vertex() {
 
 void fragment() {
 	vec4 lies = ground_patches(texture(noise, world / 61.0).r, texture(noise, world.yx / 23.0 + 0.37).r);
-	COLOR = vec4(lies.rgb, lies.a * open_sky(world));
+	COLOR = stream(vec4(lies.rgb, lies.a * open_sky(world)), world);
 }
 
 void light() {
