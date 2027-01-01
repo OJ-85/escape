@@ -22,12 +22,12 @@ Godot rendered the same six routes at 1280 × 800 with 140% UI scale. The earlie
 
 | Route | Earlier height | New height |
 | --- | ---: | ---: |
-| Sample culvert | 1008 | 455 |
-| Paper | 978 | 471 |
-| Under | 1614 | 739 |
-| Signal | 1592 | 750 |
-| River | 1192 | 597 |
-| Air | 1739 | 793 |
+| Sample culvert | 1008 | 467 |
+| Paper | 978 | 481 |
+| Under | 1614 | 755 |
+| Signal | 1592 | 768 |
+| River | 1192 | 611 |
+| Air | 1739 | 809 |
 
 All six still use the same number of focus moves. The four faction entries fit in the log together. These checks cover wrapping, navigation and scroll distance. Human reading times and a physical handheld remain untested.
 

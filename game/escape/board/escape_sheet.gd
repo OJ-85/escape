@@ -9,7 +9,7 @@ const DONE: String = "✓"
 const OPEN: String = "–"
 const MARK_WIDTH: float = 28.0
 
-var _lines: VBoxContainer = UiKit.column(12)
+var _lines: VBoxContainer = UiKit.column(14)
 var _scroll := UiPageScreen.scroll_list(_lines)
 
 
