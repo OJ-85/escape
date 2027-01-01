@@ -1,8 +1,0 @@
-[
-  {"id": "sprite.world.bush", "type": "sprite", "path": "assets/generated/sprites/world/bush.tres", "size": [192, 192], "pivot": [96, 96], "origin": "generated", "licence": "project"},
-  {"id": "other.world.bush.colour", "type": "other", "path": "assets/generated/sprites/world/bush.png", "origin": "generated", "licence": "project"},
-  {"id": "normal.world.bush", "type": "normal", "path": "assets/generated/sprites/world/bush_n.png", "origin": "generated", "licence": "project"},
-  {"id": "sprite.world.tree_dead", "type": "sprite", "path": "assets/generated/sprites/world/tree_dead.tres", "size": [512, 512], "pivot": [256, 256], "origin": "generated", "licence": "project"},
-  {"id": "other.world.tree_dead.colour", "type": "other", "path": "assets/generated/sprites/world/tree_dead.png", "origin": "generated", "licence": "project"},
-  {"id": "normal.world.tree_dead", "type": "normal", "path": "assets/generated/sprites/world/tree_dead_n.png", "origin": "generated", "licence": "project"}
-]

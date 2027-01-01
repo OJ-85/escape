@@ -229,14 +229,12 @@ def _crown(c, radius: float, colours, clumps: int, size: float):
         c.paint(clump, tone, lift=5 + t * 7, bevel=size * 0.5, grain=0.4)
 
 
-@sprite("world.tree_leafy", 512, 512)
 def tree_leafy(c):
     _crown(c, 170, [LEAF, p.GRASS, LEAF, p.GRASS_DRY], 58, 56)
     c.shade(0.85 + (c.noise(7, 3) - 0.5) * 0.9)
     c.finish(shadow=0.7, reach=12)
 
 
-@sprite("world.hedge", 512, 128)
 def hedge(c):
     """Four metres that join end to end."""
     body = c.rough(np.abs(c.y) - 46, 9, 26)
@@ -263,7 +261,6 @@ def tree_pine(c):
     c.finish(shadow=0.7, reach=12)
 
 
-@sprite("world.log", 384, 96)
 def log(c):
     trunk = c.rough(box(c.x, c.y, 0, 0, 348, 58, 14), 3, 30)
     c.paint(trunk, p.WOOD_DARK, lift=22, bevel=28, grain=0.4)
@@ -273,8 +270,6 @@ def log(c):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.rock", 192, 160, squash=1.0)
-@sprite("world.rock_flat", 192, 160, squash=0.7)
 def rock(c, squash):
     body = c.rough(ellipse(c.x, c.y, 0, 2, 78, 62 * squash), 9, 50)
     c.paint(body, p.CONCRETE, lift=26, bevel=30, grain=0.3)
