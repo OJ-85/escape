@@ -1,0 +1,779 @@
+[
+  {
+    "id": "sprite.weapons.baseball_bat",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of slim honey ash wood baseball bat with a narrow grip knob on left, one band of dirty white cloth tape, smooth broad bulb end on right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/baseball_bat.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/baseball_bat.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.18,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/baseball_bat.png": "a130316e32b0d6deb60193cd5dd8128bee5515d4cb7a681cff097e2bf06d98e5",
+      "assets/generated/painted/sprite/weapons/baseball_bat_n.png": "b25bd4f5b4539f3d13b1035719eece7e2f8a9fb7a8684c904f10ff2ac623ed2f",
+      "assets/generated/painted/sprite/weapons/baseball_bat_s.png": "fd09a1469aae1a7282e907a16350b07cf9fefe9d0a3a0979beef5fa3f7b4fc5a",
+      "assets/generated/painted/sprite/weapons/baseball_bat.tres": "35522b9a87809692bfeb44191e6b9de2e0205abf92b4e539ec8c3a96f4526054"
+    }
+  },
+  {
+    "id": "sprite.weapons.boar_spear",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of long boar spear, slim wooden pole, silver leaf-shaped tip on right, stop bar and linen bindings, leather grip a third of way from left. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/boar_spear.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/boar_spear.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/boar_spear.png": "3578324dd8fc13803e01738aad353bfd02b3e19f10620637e7dc1b1d8fa31cf0",
+      "assets/generated/painted/sprite/weapons/boar_spear_n.png": "b4656b024ed11621eb707a34b15756a4ea16f58cc4626aaf73a2b7b45f79c20c",
+      "assets/generated/painted/sprite/weapons/boar_spear_s.png": "c9ca81f6983d428c8dc92e99020f6c1a5e642ee5ed2f60f9fe2cbf3ad8b602c0",
+      "assets/generated/painted/sprite/weapons/boar_spear.tres": "04248114c823c1602b8719ad3b1ee6abb883b8f2acf346782fe0a363496604e7"
+    }
+  },
+  {
+    "id": "sprite.weapons.claw_hammer",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of small claw hammer, oak handle with polished scuffs, dark grey steel head on right with claw pointing up and round striking face pointing down. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/claw_hammer.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "offset": [
+      2,
+      5
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/claw_hammer.png": "68d7f0dbc5958f5f93d9f917e322ca694cfd6fbc9401f74171a25d44e42de527",
+      "assets/generated/painted/sprite/weapons/claw_hammer_n.png": "570bcfe327fa36ab9740defed3f59fdc5840fd68c0ebb119b6b4e7ab2934520b",
+      "assets/generated/painted/sprite/weapons/claw_hammer_s.png": "64a07e25cf37d3b2e3d239b225c0a422acc88e68bfb45f77868eb77c2e3bee25",
+      "assets/generated/painted/sprite/weapons/claw_hammer.tres": "144aa74b2d619b2d8f16e38b2b1907726ce36d23af20d1e3bf9ae2334f0920df"
+    }
+  },
+  {
+    "id": "sprite.weapons.combat_knife",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of field knife with olive cord-bound handle on left, short steel crossguard, one dark silver blade with a serrated back and light cutting edge. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/combat_knife.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/combat_knife.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/combat_knife.png": "70ac3d3773d5749c3fc3bdd3d86cf73f855dad62a957ad812a0a1a1fc45dd85d",
+      "assets/generated/painted/sprite/weapons/combat_knife_n.png": "e2fbc2bb94912b219738f6c32750f335a1f526eff0221bca44612e40801c352d",
+      "assets/generated/painted/sprite/weapons/combat_knife_s.png": "87f02b21dfecf9bfa2efa15ee956a4713c2eef39bee33885d9839e2fecc10019",
+      "assets/generated/painted/sprite/weapons/combat_knife.tres": "33718716a608de2a091db68ea89722bffde3d9f727ca0c42a0088c15fa7d53c9"
+    }
+  },
+  {
+    "id": "sprite.weapons.crowbar",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of worn iron crowbar, rusty red-brown enamel, flattened silver foot at left and curved hooked end pointing down at right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/crowbar.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/crowbar.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "offset": [
+      2,
+      10
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/crowbar.png": "9f005efac9986ca996188fd0c23fbc34ea953fa08124d8c541c1e7ddc79bb212",
+      "assets/generated/painted/sprite/weapons/crowbar_n.png": "6a03b82f97cf54da49ad31115f29b7025733d6b99016be19dcbc5c92fc7728a2",
+      "assets/generated/painted/sprite/weapons/crowbar_s.png": "69062a70b0979a948ff16c6f18d683dbec2cf6358edf9b65c7af82cd3cfa3390",
+      "assets/generated/painted/sprite/weapons/crowbar.tres": "cdc1ff4d13dd1ce5a39143f961a12ff8e1e2e479c7ede2cbc29133710d90f54a"
+    }
+  },
+  {
+    "id": "sprite.weapons.fire_axe",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of fireman's axe resting flat, battered wooden handle, faded orange fire axe head at right with silver cutting edge facing down and short pick facing up. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/fire_axe.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "offset": [
+      2,
+      12
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/fire_axe.png": "86ac947745a56230bd6d9a1e5af0ea14f00e354d7714b1579dc16d75f651baeb",
+      "assets/generated/painted/sprite/weapons/fire_axe_n.png": "d63c9080475b1a9a2d86dc63b97b1cb8b0ebf004dc5a362aea03edaba53edd76",
+      "assets/generated/painted/sprite/weapons/fire_axe_s.png": "965d03c8b007b4f6be2f7065da365acd283140e76f0c535ec9dcdc927a09fcf0",
+      "assets/generated/painted/sprite/weapons/fire_axe.tres": "3293019299dd9923474d151cdbbbb7d57cce2045e1e4e1cc9646e37c0be89ae8"
+    }
+  },
+  {
+    "id": "sprite.weapons.flare_gun",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of top surface only of a stubby orange maritime flare pistol directly overhead looking straight at the top ridge. Orange tube with metal collars. Grip hidden underneath. No side view, no visible trigger. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/weapons/flare_gun.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/flare_gun.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/flare_gun.png": "d221bd2c0c95b31aa168872729d2bccb1673108df8914a89e826da3a08dd5d87",
+      "assets/generated/painted/sprite/weapons/flare_gun_n.png": "42c5014c840540b6783cfd7fb2746086a88318c11b06ab264d91ced53edcc278",
+      "assets/generated/painted/sprite/weapons/flare_gun_s.png": "743cb751604d15b1c9c47be4e32e353734fd832528e9bc73fb42fa418ed84bb3",
+      "assets/generated/painted/sprite/weapons/flare_gun.tres": "6d30c465679e114ac1c7fcc55a887d2dd15d0096f69ed0fe3992dc408abfa812"
+    }
+  },
+  {
+    "id": "sprite.weapons.frying_pan",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of scratched black cast iron frying pan, loop end on handle left and worn silver rim of round pan at right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/frying_pan.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/frying_pan.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/frying_pan.png": "a3a83680573397a56ecbc2690e48b4247e5764f2407ab17995bf4e93984edf13",
+      "assets/generated/painted/sprite/weapons/frying_pan_n.png": "e9934ff878e1cf6f7dc3b16d8442ab41175942d033b00a1e42c6bca41944a34e",
+      "assets/generated/painted/sprite/weapons/frying_pan_s.png": "550f1e16b9613a50d4f16c860c601c5b008c6b989197d5a35dfbc1b0366df2aa",
+      "assets/generated/painted/sprite/weapons/frying_pan.tres": "edc94c20c4a717ca75be4f5de0342e5f8630a895dc4e772255e7ced549e70c51"
+    }
+  },
+  {
+    "id": "sprite.weapons.halligan_bar",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of steel rescue halligan bar, forked foot on left, rust brown grip, adze blade and pick at right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/halligan_bar.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/halligan_bar.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "offset": [
+      2,
+      3
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/halligan_bar.png": "e6bc1758964495c55a1cb23d1ad5993f0e009195e6b5ef6821d02cea8fab9b73",
+      "assets/generated/painted/sprite/weapons/halligan_bar_n.png": "ea74a53f7f8e36c0d8d5619f7a6d3989fdec193aa35af2984327cf6ec9ed0216",
+      "assets/generated/painted/sprite/weapons/halligan_bar_s.png": "2d7816f029cde4b631fcfad487903218eb1484ccc48bb63b0001b7f082ddceab",
+      "assets/generated/painted/sprite/weapons/halligan_bar.tres": "6b5e77d79d021b811cd61a947989330f6e6e994c9ee076c53ce4f08d5bbf5703"
+    }
+  },
+  {
+    "id": "sprite.weapons.hockey_stick",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of thin pale wooden hockey stick, long horizontal straight shaft, only right end bends toward bottom at 45 degrees with short black tape blade. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/hockey_stick.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/hockey_stick.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.18,
+    "cutoff": 65,
+    "offset": [
+      2,
+      10
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/hockey_stick.png": "137be2212d38eeccdc04ade525f8f6645a3e9464a94666543150c09ee85a49ea",
+      "assets/generated/painted/sprite/weapons/hockey_stick_n.png": "7a84fd12f855c412547a86885d9bbc425f29ab53600cb8245d06a4af09af72ef",
+      "assets/generated/painted/sprite/weapons/hockey_stick_s.png": "e4dfd2ab5a38c3287d514aea6bc6d950fbe7a4e7477eb601a429c55f0f586eca",
+      "assets/generated/painted/sprite/weapons/hockey_stick.tres": "a654bff1f1183330fe606b96d60236a7ec33d28463c1f7eabe3f9379348105f9"
+    }
+  },
+  {
+    "id": "sprite.weapons.hunting_knife",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of short hunting knife with cream antler handle at left, brass finger guard, gently curving broad bright steel blade pointing directly right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/hunting_knife.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/hunting_knife.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/hunting_knife.png": "ddec7d52f8dbb649dd9ae3f84df21bba58d62bea7eca5bf8ef9d5d576546bfad",
+      "assets/generated/painted/sprite/weapons/hunting_knife_n.png": "cf618309fec9b5322ebc72135d52ed2b3bad1dded1717a5b7ef338bef15139b1",
+      "assets/generated/painted/sprite/weapons/hunting_knife_s.png": "3a94740644c57295c2b46f06813a03f53f601de6cb7af82b4d08bd2db20b66fa",
+      "assets/generated/painted/sprite/weapons/hunting_knife.tres": "59f9387ac66981b86a928d00ca7a3fd385fb5c9d2189e523c9e64a338663231a"
+    }
+  },
+  {
+    "id": "sprite.weapons.kitchen_knife",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of kitchen chef knife flat on its side, walnut handle with three rivets and slim triangular long silver blade point to the right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/kitchen_knife.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/kitchen_knife.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "offset": [
+      2,
+      6
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/kitchen_knife.png": "22a3a0aef453bc4d18fc86daacf81ed3ab83d3af7838542a6328c7daec878d25",
+      "assets/generated/painted/sprite/weapons/kitchen_knife_n.png": "384c69d5744ebda496c896f980139991a37888c676ca5f676c60bf97996eeb24",
+      "assets/generated/painted/sprite/weapons/kitchen_knife_s.png": "9e1d71e423560ed76ddd9ef7ae5e7c926a079e375763eb4402098e9dab09b977",
+      "assets/generated/painted/sprite/weapons/kitchen_knife.tres": "c4e27ba073f7fadfc36db65bd6d2a168913b09a6a6200ad790e15c4a0b77dacb"
+    }
+  },
+  {
+    "id": "sprite.weapons.meat_cleaver",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of meat cleaver laid flat, riveted oak grip and rectangular silver steel blade with hole near top right corner, cutting edge along bottom. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/meat_cleaver.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/meat_cleaver.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/meat_cleaver.png": "8b3c5e3e77ef559a20932103ac64b0982784c2a263a7b9ed4e558a01f9584109",
+      "assets/generated/painted/sprite/weapons/meat_cleaver_n.png": "095d5b811a995c38411d9a44104486b1a6d8b0f15428b8a20549a33c996b40b5",
+      "assets/generated/painted/sprite/weapons/meat_cleaver_s.png": "1f474f036bab9eb2d4f7af1437d50f6cd90a557231684d4c54d2e592b8200265",
+      "assets/generated/painted/sprite/weapons/meat_cleaver.tres": "ef2bcfb51962de295352f181e28618c2825094678bf07a08993f1a99ef249ad2"
+    }
+  },
+  {
+    "id": "sprite.weapons.pipe",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of straight rusty thick iron pipe, dark brown leather grip at left, wider iron threaded socket coupling at right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/pipe_wrench.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/pipe.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/pipe.png": "9d6d22ef1dcebeeae49081d7c2c160ac77633c4c527df602a0630832be0e34a7",
+      "assets/generated/painted/sprite/weapons/pipe_n.png": "ab5b691c1edc3d97be984a96c7e9a7e52d7e442bfbf37c8ce230afbaa0d40aa0",
+      "assets/generated/painted/sprite/weapons/pipe_s.png": "402ec4d5e2b77bff1a780e772e5012ab26d6dceba3fcf936c05228ce13ef0648",
+      "assets/generated/painted/sprite/weapons/pipe.tres": "bcfa69d52492afac3eaca8d0263332666f67139f9262adeffef3c57d782005a6"
+    }
+  },
+  {
+    "id": "sprite.weapons.pipe_wrench",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of long orange painted pipe wrench, straight narrow iron handle and adjustable hooked jaw at right facing down. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/pipe_wrench.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/pipe_wrench.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/pipe_wrench.png": "d149ff7ba5b2a70693bdcfb804acff1fdcdf6bc3b35cc5d5a62414e9e20d074f",
+      "assets/generated/painted/sprite/weapons/pipe_wrench_n.png": "3911a9d88acd9a795f4cb2bc2aeb55d7bcc0b4b6fb207a51c9d35a915859367d",
+      "assets/generated/painted/sprite/weapons/pipe_wrench_s.png": "6516ada14c7d11b0c3479380e40751831b6bfbc988251dfe157a8347d18e34ac",
+      "assets/generated/painted/sprite/weapons/pipe_wrench.tres": "3f84c2e3bdd3eee6f3430861af38e5f28025c0f1df53b98622f192a57e040348"
+    }
+  },
+  {
+    "id": "sprite.weapons.pitchfork",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of hay fork with long thin ash wooden shaft and four curved iron tines facing straight right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/pitchfork.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/pitchfork.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "offset": [
+      2,
+      8
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/pitchfork.png": "99545e901058759663dcd8f7a48d82d261bafd734828d4c76ae59c1cfadb883f",
+      "assets/generated/painted/sprite/weapons/pitchfork_n.png": "afafbf99b59d4665cca07de0793f5d46414ec86d24a0089d07a88b478cdba02a",
+      "assets/generated/painted/sprite/weapons/pitchfork_s.png": "22c14e20a36d9914b8180e4691c2255a386d6ee5bb674374b488a70c659df304",
+      "assets/generated/painted/sprite/weapons/pitchfork.tres": "42430d2a89bf4f9520ac04c5538c6297a20b0cfbe0a649f147ecc1e61cd78039"
+    }
+  },
+  {
+    "id": "sprite.weapons.rebar_maul",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of concrete mallet, rusted spiral iron rebar handle with rope grip on left, chipped square of grey concrete on right with ends of iron bars protruding. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/rebar_maul.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/rebar_maul.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "offset": [
+      2,
+      8
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/rebar_maul.png": "f09c52c9072dcc81a32fc0e23441078351533dcf3a22611e2cd09a9126d7c03b",
+      "assets/generated/painted/sprite/weapons/rebar_maul_n.png": "79b40138b532359602c9886009e1fe583903841727457300c741260d8728840e",
+      "assets/generated/painted/sprite/weapons/rebar_maul_s.png": "1c25403bad375d33654e6b234e4348ddafbae500acde4486b3aa4ef1918b1f91",
+      "assets/generated/painted/sprite/weapons/rebar_maul.tres": "c46a9b6402d51b421d6311239f1414ce806645574579cf97c716933078a5ecb0"
+    }
+  },
+  {
+    "id": "sprite.weapons.sabre",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of old cavalry saber laid flat, thin graceful silvery blade curving up slightly towards right, oval brass basket around short black handle. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/sabre.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/sabre.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/sabre.png": "32a6444d6c717f4af733b1c63c3207c3c49b94b54c32f599e963e0769cc12ba5",
+      "assets/generated/painted/sprite/weapons/sabre_n.png": "b614ad86fc730cbf2e8fc0d275987c356a5e4bd527f44fd1d1f3d8f444b0b18f",
+      "assets/generated/painted/sprite/weapons/sabre_s.png": "b7759118102873b55dc828d204964d5ba524d5e364bd8023a350f44f0dc8072b",
+      "assets/generated/painted/sprite/weapons/sabre.tres": "2c09cdc63f850e1320f53891177b3c0648ff195a03d17bd55b9f76367f9266eb"
+    }
+  },
+  {
+    "id": "sprite.weapons.saw_axe",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of thin wooden bat held on the left with a circular saw disk fixed flat on right end with rusted central bolt. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/saw_axe.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/saw_axe.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/saw_axe.png": "931559e88c18a87271ff4abe9b082980300cba1ed90620656c1b28eed6b6277d",
+      "assets/generated/painted/sprite/weapons/saw_axe_n.png": "c7655be224cdaacac7168cb1e1d5505be148badb80e92f1e23fe5acbe0cf5a97",
+      "assets/generated/painted/sprite/weapons/saw_axe_s.png": "4b909cee5eba8b605820b90fd5e5f45365f31699b527f4eef21d1b2efef21061",
+      "assets/generated/painted/sprite/weapons/saw_axe.tres": "dd621a378487a7670684b286a5ed1607f7ef72133274b091e3634db98953dbe5"
+    }
+  },
+  {
+    "id": "sprite.weapons.screwdriver",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of slim flat head screwdriver, amber fluted handle left, thin long steel shaft with flat tip right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/screwdriver.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/screwdriver.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/screwdriver.png": "33b3aff19435ba9d1fab12d8816f6e0aacdd6658b643502f5fe991b8ec7c69c6",
+      "assets/generated/painted/sprite/weapons/screwdriver_n.png": "84ad750bb2765ef8bf261aecd77ea3379789b6b17170320f9b94b45b6d3af1ce",
+      "assets/generated/painted/sprite/weapons/screwdriver_s.png": "9189ab1bb89754d46f48727c69a7200c6b8e30e4405eccdcc38960a0a3a1a20b",
+      "assets/generated/painted/sprite/weapons/screwdriver.tres": "7f25ec28582e85e4caa52af139b3b578f507d268304e1d4895e81080eb201a0d"
+    }
+  },
+  {
+    "id": "sprite.weapons.sign_glaive",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of long perforated thin metal pole with brown leather wrap and a jagged green scrap of road sign in a pointed diamond at right like a spear. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/sign_glaive.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/sign_glaive.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "offset": [
+      2,
+      8
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/sign_glaive.png": "baa5646eec9eeccb9b186efa6d46a178932dcbd06593ab46617167734dd10c41",
+      "assets/generated/painted/sprite/weapons/sign_glaive_n.png": "df38e292e73e2439030c74ecb1472fe0ecc9db3a2a4a9943bc399833c5910087",
+      "assets/generated/painted/sprite/weapons/sign_glaive_s.png": "1b178a25a39aba7e5cd348ffe57b07b474b914618cee1eeba7e63fdd61b1a541",
+      "assets/generated/painted/sprite/weapons/sign_glaive.tres": "05b3110618788b008fd57fd2b84c508e4ad9cd65aff0a86d73de0327ea967ac7"
+    }
+  },
+  {
+    "id": "sprite.weapons.sledgehammer",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of long pale ash wood handle, dark forged steel sledgehammer head at right with silver ends. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/sledgehammer.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/sledgehammer.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/sledgehammer.png": "39ea10b0f6185089f85f9c0ccabc870d749a7e9346725a7e38b38e9eb5cb6a64",
+      "assets/generated/painted/sprite/weapons/sledgehammer_n.png": "42b6a7551bc8b2fd2b3a3526360df4539f11eddd1e62d4344e7c4410b3284858",
+      "assets/generated/painted/sprite/weapons/sledgehammer_s.png": "b3ada34fac97a2c7ba3e5e82033276dbb416e62397d5fdd15a12dea165b03f93",
+      "assets/generated/painted/sprite/weapons/sledgehammer.tres": "eab90feb5e75007dfbabb1b029f1f5c818f858d64585900f3db1c9b46caa2d70"
+    }
+  },
+  {
+    "id": "sprite.weapons.table_leg",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of single old carved walnut furniture leg turned on lathe, narrows at left foot and has a splintered square end on right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/table_leg.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/table_leg.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.18,
+    "cutoff": 65,
+    "offset": [
+      2,
+      3
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/table_leg.png": "a69dbc2004741700a73acb0bfcdd3454677f00bcb8a0641023fbde7832104bbe",
+      "assets/generated/painted/sprite/weapons/table_leg_n.png": "1d97a13810895a98e415c5f77a0ae36947208161f93d664ef6fe0f22017e0e80",
+      "assets/generated/painted/sprite/weapons/table_leg_s.png": "de415083099a4fbae1fca178cb253342dc763c08e24bb72ca7802f208e8abe0b",
+      "assets/generated/painted/sprite/weapons/table_leg.tres": "032a3226572bde8645ae3f54772a267cc4573dbb9eb59b43cf6507a8a2dac970"
+    }
+  },
+  {
+    "id": "sprite.weapons.torch",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single isolated video game prop of pocket flashlight switched off, narrow dark charcoal body, tapered flaring amber ochre metal lens housing at right. The THIRD reference is the exact top view silhouette and orientation to keep. Preserve its long slim proportions. Shaft perfectly horizontal, grip on LEFT and tip on RIGHT. No slant. Match colours and design of SECOND reference but ignore its angle. Use chipped brush texture of first reference. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent landscape PNG. Show whole object, no cropping.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/torch.png",
+      "62aa3bc05cf83b5d0d1c972ada853840d8c773b2:assets/generated/sprites/weapons/torch.png"
+    ],
+    "allow": [],
+    "margin": 2,
+    "grain": 4,
+    "lift": 6,
+    "shine": 0.5,
+    "cutoff": 65,
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/torch.png": "edd3190547cc0536ab97caa38fd1bdf3763738e8bddb0970f0598458d2e41969",
+      "assets/generated/painted/sprite/weapons/torch_n.png": "f411a1d18ecd39efb89716abc2a50ead4c2a92ce61f335bc4b0e18a8ac619469",
+      "assets/generated/painted/sprite/weapons/torch_s.png": "c426f42a6ccc555a27e877accbd29d27ee17372b9873bec11b18effc4df59cf5",
+      "assets/generated/painted/sprite/weapons/torch.tres": "275f00dc29476a8327c0af9708646f5395d67f2a51d4f83fa8279cd225a4fb7f"
+    }
+  },
+  {
+    "id": "sprite.weapons.machete",
+    "kind": "prop",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "margin": 2,
+    "lift": 6,
+    "grain": 4,
+    "shine": 0.52,
+    "cutoff": 80,
+    "prompt": "art_54.py machete, overhead camera",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/machete.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/machete.png": "84dabe6fa6ab47ba0cec1b089411154797b7712147f810d3bcbd73c8d5dfc201",
+      "assets/generated/painted/sprite/weapons/machete_n.png": "f4c71d115fd8fc01aae7c627024ac0db99091cfb3787a4bd62bb803f7c813e0b",
+      "assets/generated/painted/sprite/weapons/machete_s.png": "8a969be9ad5a5e53dec78238dbb5191b78ea9f9968cdbc7e952ed75336fe399f",
+      "assets/generated/painted/sprite/weapons/machete.tres": "0e8e5df8ed2e94b7879d80477713c81b4e09c7d59f2734a619c7b09f46178ca6"
+    }
+  },
+  {
+    "id": "sprite.weapons.hatchet",
+    "kind": "prop",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "margin": 2,
+    "lift": 6,
+    "grain": 4,
+    "shine": 0.52,
+    "cutoff": 80,
+    "prompt": "art_54.py hatchet, overhead camera",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/hatchet.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/hatchet.png": "bc0b76be73db36c69af9e91c9ea71016f8b65932174f2673d1c0c883af1db291",
+      "assets/generated/painted/sprite/weapons/hatchet_n.png": "16f87f0800a333a1cfd171111a2105952beab244bbd70ca351d12ab2e234f198",
+      "assets/generated/painted/sprite/weapons/hatchet_s.png": "7c38cbadcb411ad57e71df9f4804bb2da59b1af4146294ac5358052ac0d862cd",
+      "assets/generated/painted/sprite/weapons/hatchet.tres": "f8582958f8113da36564efcfc7dc37c40be509d6cf8e2b1a16fb1df92b98070a"
+    }
+  },
+  {
+    "id": "sprite.weapons.nail_bat",
+    "kind": "prop",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "margin": 2,
+    "lift": 6,
+    "grain": 4,
+    "shine": 0.52,
+    "cutoff": 80,
+    "prompt": "art_54.py nail_bat, overhead camera",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/arsenal/nail_bat.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/nail_bat.png": "bfce3768ed4e461c13422f4b63474452c5803bac30a41ae3918670aadd1b91ea",
+      "assets/generated/painted/sprite/weapons/nail_bat_n.png": "162f255f7c9a46feabcffc8e918c50ac563c7f5c29c179fd1978cd398a94ce75",
+      "assets/generated/painted/sprite/weapons/nail_bat_s.png": "84a6888a1e6f3b01f9770f6b5b55c8aea23062cb5417ba1e223a2d3c50621b9f",
+      "assets/generated/painted/sprite/weapons/nail_bat.tres": "9d7e33bbb0fdd5c68286755d85eac601536ea655b50b9d4dea45bf5fe66b649f"
+    }
+  },
+  {
+    "id": "sprite.weapons.pistol",
+    "kind": "prop",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "margin": 2,
+    "lift": 6,
+    "grain": 4,
+    "shine": 0.52,
+    "cutoff": 80,
+    "prompt": "art_54.py pistol, overhead camera",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/weapons/pistol.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/pistol.png": "d6cf5f9db64c9e1b8f98fe4a05d3a55ee910f7b62633c3a1da8c986b1868d182",
+      "assets/generated/painted/sprite/weapons/pistol_n.png": "b9c455f40e8ec15fae8851837d962af590402f9dd35e9b37f7d5a3da0947fb6a",
+      "assets/generated/painted/sprite/weapons/pistol_s.png": "3ef5a26a54b1f0bdc5d7371be42345607086191e47bc18023629996c30732b5a",
+      "assets/generated/painted/sprite/weapons/pistol.tres": "6a1e6c86ca9958e72ff4f6f7916ac5e5600e199c9a8c20615fc68a027ca18747"
+    }
+  },
+  {
+    "id": "sprite.weapons.rifle",
+    "kind": "prop",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "margin": 2,
+    "lift": 6,
+    "grain": 4,
+    "shine": 0.52,
+    "cutoff": 80,
+    "prompt": "art_54.py rifle, overhead camera",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/weapons/rifle.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/rifle.png": "40a566b729e51e5cc4d199679f44c032e32ad0d0ca31faf03c44a4eba80a1603",
+      "assets/generated/painted/sprite/weapons/rifle_n.png": "0937970bd01fa964a574bf8d28fc912b307d453629a97b879a86f981415cd4c9",
+      "assets/generated/painted/sprite/weapons/rifle_s.png": "36518d8926ddaeb9313006aa4d9cf6f726efcb7c01ac26ff53ac8400c4e12e2b",
+      "assets/generated/painted/sprite/weapons/rifle.tres": "3a47c36637f32a7f8fd4614a022ad5bf88c0cb4a9ddf02d8b0a0e03c1d453eb7"
+    }
+  },
+  {
+    "id": "sprite.weapons.shotgun",
+    "kind": "prop",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "margin": 2,
+    "lift": 6,
+    "grain": 4,
+    "shine": 0.52,
+    "cutoff": 80,
+    "prompt": "art_54.py shotgun, overhead camera",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/weapons/shotgun.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/shotgun.png": "beecfcdc14026492c45451e5e93769f476c2e8698599955cb8b37f984a819d9d",
+      "assets/generated/painted/sprite/weapons/shotgun_n.png": "a18859010b57c2e11e2ea4ae2e4d0336347f96c179a36f14a1c497651a2f65f7",
+      "assets/generated/painted/sprite/weapons/shotgun_s.png": "9371e17cf41baf375116a5f34aabb5a76d23c68d84d9b8739ba5d8e7952a5d9a",
+      "assets/generated/painted/sprite/weapons/shotgun.tres": "dbc1c6ab67f8c41f27c237700897c7228371f371eacfae69998a59bcafcf9088"
+    }
+  },
+  {
+    "id": "sprite.weapons.crossbow",
+    "kind": "prop",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "margin": 2,
+    "lift": 6,
+    "grain": 4,
+    "shine": 0.52,
+    "cutoff": 80,
+    "prompt": "art_54.py crossbow, overhead camera",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/weapons/crossbow.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/weapons/crossbow.png": "23fe81d2570e8dc020b0dc765200228f6daa32baeb9db884c6995e5b98899ec9",
+      "assets/generated/painted/sprite/weapons/crossbow_n.png": "610d99df7618b4b1e5b5b2eb43d9c0dba737134ee4d8c49757dbe7fd688a3b80",
+      "assets/generated/painted/sprite/weapons/crossbow_s.png": "e5070e97520182e08e3dfa72eddbd6d56267721404792646f9c89d58cce7c4c0",
+      "assets/generated/painted/sprite/weapons/crossbow.tres": "0448778f53c6f9d59d0c7fd12b4f61ac4c523b275d9e05134c2799d48ac8be9b"
+    }
+  }
+]

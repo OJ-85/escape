@@ -8,6 +8,7 @@ var _hands: WeaponHands
 var _rig: ArtRig
 var _kind: StringName
 var _part: WeaponMechanism
+var _mods: WeaponMods
 var _held: Sprite2D
 var _elapsed: float = 0.0
 var _firing: bool = false
@@ -38,6 +39,10 @@ func equip() -> void:
 		_part.move(0)
 		_part.queue_free()
 	_part = null
+	if is_instance_valid(_mods):
+		_mods.hide()
+		_mods.queue_free()
+	_mods = null
 	if is_instance_valid(_held):
 		_held.hide()
 		_held.queue_free()
@@ -65,11 +70,9 @@ func _process(delta: float) -> void:
 		elif _held.visible and not _ready_to_throw and _can_gesture():
 			_ready_to_throw = true
 			_rig.play(&"throw_ready")
-	if _kind == &"":
+	if _hands.weapon == null:
 		return
-	if (_hands.is_aiming or _loading > 0) and _kind in LONG:
-		_rig.set_stance(&"aim_long")
-	if not is_instance_valid(_part):
+	if not is_instance_valid(_mods):
 		# The hand is populated by the equipment event after this listener runs.
 		var sprite := StringName(
 			String(_hands.weapon.stack.item_id).replace("item.", "sprite.weapons.")
@@ -80,8 +83,15 @@ func _process(delta: float) -> void:
 				and not child.is_queued_for_deletion()
 				and (child as Sprite2D).texture == Assets.texture(sprite)
 			):
-				_part = WeaponMechanism.new(child as Sprite2D, _kind)
+				if _kind != &"":
+					_part = WeaponMechanism.new(child as Sprite2D, _kind)
+				_mods = WeaponMods.new(child as Sprite2D, _part)
+				_mods.follow(_hands)
 				break
+	if _kind == &"":
+		return
+	if (_hands.is_aiming or _loading > 0) and _kind in LONG:
+		_rig.set_stance(&"aim_long")
 	if _loading > 0 or _firing:
 		_elapsed += delta
 	if _firing and _kind == &"shotgun" and not _pump and _elapsed >= .48:

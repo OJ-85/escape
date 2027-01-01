@@ -1,0 +1,1118 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.baseball_bat",
+    "path": "assets/generated/painted/sprite/weapons/baseball_bat.tres",
+    "size": [
+      128,
+      24
+    ],
+    "pivot": [
+      22,
+      12
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.baseball_bat.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/baseball_bat.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.baseball_bat.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/baseball_bat_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.baseball_bat.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/baseball_bat_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.boar_spear",
+    "path": "assets/generated/painted/sprite/weapons/boar_spear.tres",
+    "size": [
+      176,
+      32
+    ],
+    "pivot": [
+      60,
+      16
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.boar_spear.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/boar_spear.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.boar_spear.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/boar_spear_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.boar_spear.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/boar_spear_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.claw_hammer",
+    "path": "assets/generated/painted/sprite/weapons/claw_hammer.tres",
+    "size": [
+      88,
+      48
+    ],
+    "pivot": [
+      20,
+      24
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.claw_hammer.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/claw_hammer.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.claw_hammer.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/claw_hammer_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.claw_hammer.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/claw_hammer_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.combat_knife",
+    "path": "assets/generated/painted/sprite/weapons/combat_knife.tres",
+    "size": [
+      88,
+      24
+    ],
+    "pivot": [
+      20,
+      12
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.combat_knife.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/combat_knife.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.combat_knife.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/combat_knife_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.combat_knife.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/combat_knife_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.crowbar",
+    "path": "assets/generated/painted/sprite/weapons/crowbar.tres",
+    "size": [
+      120,
+      32
+    ],
+    "pivot": [
+      22,
+      14
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.crowbar.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/crowbar.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.crowbar.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/crowbar_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.crowbar.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/crowbar_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.fire_axe",
+    "path": "assets/generated/painted/sprite/weapons/fire_axe.tres",
+    "size": [
+      136,
+      56
+    ],
+    "pivot": [
+      26,
+      28
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.fire_axe.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/fire_axe.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.fire_axe.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/fire_axe_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.fire_axe.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/fire_axe_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.flare_gun",
+    "path": "assets/generated/painted/sprite/weapons/flare_gun.tres",
+    "size": [
+      48,
+      20
+    ],
+    "pivot": [
+      10,
+      10
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.flare_gun.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/flare_gun.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.flare_gun.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/flare_gun_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.flare_gun.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/flare_gun_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.frying_pan",
+    "path": "assets/generated/painted/sprite/weapons/frying_pan.tres",
+    "size": [
+      104,
+      52
+    ],
+    "pivot": [
+      16,
+      26
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.frying_pan.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/frying_pan.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.frying_pan.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/frying_pan_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.frying_pan.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/frying_pan_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.halligan_bar",
+    "path": "assets/generated/painted/sprite/weapons/halligan_bar.tres",
+    "size": [
+      128,
+      48
+    ],
+    "pivot": [
+      28,
+      24
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.halligan_bar.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/halligan_bar.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.halligan_bar.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/halligan_bar_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.halligan_bar.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/halligan_bar_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.hockey_stick",
+    "path": "assets/generated/painted/sprite/weapons/hockey_stick.tres",
+    "size": [
+      144,
+      40
+    ],
+    "pivot": [
+      24,
+      14
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.hockey_stick.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/hockey_stick.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.hockey_stick.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/hockey_stick_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.hockey_stick.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/hockey_stick_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.hunting_knife",
+    "path": "assets/generated/painted/sprite/weapons/hunting_knife.tres",
+    "size": [
+      84,
+      24
+    ],
+    "pivot": [
+      18,
+      12
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.hunting_knife.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/hunting_knife.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.hunting_knife.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/hunting_knife_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.hunting_knife.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/hunting_knife_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.kitchen_knife",
+    "path": "assets/generated/painted/sprite/weapons/kitchen_knife.tres",
+    "size": [
+      80,
+      20
+    ],
+    "pivot": [
+      18,
+      10
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.kitchen_knife.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/kitchen_knife.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.kitchen_knife.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/kitchen_knife_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.kitchen_knife.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/kitchen_knife_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.meat_cleaver",
+    "path": "assets/generated/painted/sprite/weapons/meat_cleaver.tres",
+    "size": [
+      84,
+      36
+    ],
+    "pivot": [
+      16,
+      14
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.meat_cleaver.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/meat_cleaver.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.meat_cleaver.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/meat_cleaver_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.meat_cleaver.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/meat_cleaver_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.pipe",
+    "path": "assets/generated/painted/sprite/weapons/pipe.tres",
+    "size": [
+      128,
+      24
+    ],
+    "pivot": [
+      22,
+      12
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.pipe.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/pipe.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.pipe.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/pipe_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.pipe.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/pipe_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.pipe_wrench",
+    "path": "assets/generated/painted/sprite/weapons/pipe_wrench.tres",
+    "size": [
+      128,
+      32
+    ],
+    "pivot": [
+      22,
+      16
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.pipe_wrench.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/pipe_wrench.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.pipe_wrench.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/pipe_wrench_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.pipe_wrench.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/pipe_wrench_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.pitchfork",
+    "path": "assets/generated/painted/sprite/weapons/pitchfork.tres",
+    "size": [
+      160,
+      44
+    ],
+    "pivot": [
+      50,
+      22
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.pitchfork.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/pitchfork.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.pitchfork.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/pitchfork_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.pitchfork.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/pitchfork_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.rebar_maul",
+    "path": "assets/generated/painted/sprite/weapons/rebar_maul.tres",
+    "size": [
+      144,
+      56
+    ],
+    "pivot": [
+      32,
+      28
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.rebar_maul.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/rebar_maul.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.rebar_maul.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/rebar_maul_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.rebar_maul.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/rebar_maul_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.sabre",
+    "path": "assets/generated/painted/sprite/weapons/sabre.tres",
+    "size": [
+      144,
+      36
+    ],
+    "pivot": [
+      22,
+      20
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.sabre.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/sabre.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.sabre.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/sabre_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.sabre.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/sabre_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.saw_axe",
+    "path": "assets/generated/painted/sprite/weapons/saw_axe.tres",
+    "size": [
+      144,
+      60
+    ],
+    "pivot": [
+      30,
+      30
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.saw_axe.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/saw_axe.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.saw_axe.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/saw_axe_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.saw_axe.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/saw_axe_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.screwdriver",
+    "path": "assets/generated/painted/sprite/weapons/screwdriver.tres",
+    "size": [
+      72,
+      20
+    ],
+    "pivot": [
+      16,
+      10
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.screwdriver.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/screwdriver.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.screwdriver.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/screwdriver_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.screwdriver.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/screwdriver_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.sign_glaive",
+    "path": "assets/generated/painted/sprite/weapons/sign_glaive.tres",
+    "size": [
+      176,
+      48
+    ],
+    "pivot": [
+      64,
+      24
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.sign_glaive.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/sign_glaive.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.sign_glaive.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/sign_glaive_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.sign_glaive.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/sign_glaive_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.sledgehammer",
+    "path": "assets/generated/painted/sprite/weapons/sledgehammer.tres",
+    "size": [
+      144,
+      52
+    ],
+    "pivot": [
+      30,
+      26
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.sledgehammer.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/sledgehammer.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.sledgehammer.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/sledgehammer_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.sledgehammer.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/sledgehammer_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.table_leg",
+    "path": "assets/generated/painted/sprite/weapons/table_leg.tres",
+    "size": [
+      112,
+      24
+    ],
+    "pivot": [
+      20,
+      12
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.table_leg.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/table_leg.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.table_leg.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/table_leg_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.table_leg.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/table_leg_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.torch",
+    "path": "assets/generated/painted/sprite/weapons/torch.tres",
+    "size": [
+      64,
+      24
+    ],
+    "pivot": [
+      18,
+      12
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.torch.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/torch.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.torch.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/torch_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.torch.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/torch_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.machete",
+    "path": "assets/generated/painted/sprite/weapons/machete.tres",
+    "size": [
+      120,
+      28
+    ],
+    "pivot": [
+      20,
+      14
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.machete.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/machete.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.machete.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/machete_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.machete.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/machete_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.hatchet",
+    "path": "assets/generated/painted/sprite/weapons/hatchet.tres",
+    "size": [
+      88,
+      44
+    ],
+    "pivot": [
+      18,
+      20
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.hatchet.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/hatchet.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.hatchet.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/hatchet_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.hatchet.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/hatchet_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.nail_bat",
+    "path": "assets/generated/painted/sprite/weapons/nail_bat.tres",
+    "size": [
+      128,
+      36
+    ],
+    "pivot": [
+      22,
+      18
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.nail_bat.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/nail_bat.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.nail_bat.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/nail_bat_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.nail_bat.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/nail_bat_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.pistol",
+    "path": "assets/generated/painted/sprite/weapons/pistol.tres",
+    "size": [
+      44,
+      16
+    ],
+    "pivot": [
+      8,
+      8
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.pistol.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/pistol.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.pistol.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/pistol_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.pistol.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/pistol_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.rifle",
+    "path": "assets/generated/painted/sprite/weapons/rifle.tres",
+    "size": [
+      144,
+      20
+    ],
+    "pivot": [
+      42,
+      10
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.rifle.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/rifle.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.rifle.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/rifle_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.rifle.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/rifle_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.shotgun",
+    "path": "assets/generated/painted/sprite/weapons/shotgun.tres",
+    "size": [
+      128,
+      20
+    ],
+    "pivot": [
+      40,
+      10
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.shotgun.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/shotgun.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.shotgun.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/shotgun_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.shotgun.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/shotgun_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.weapons.crossbow",
+    "path": "assets/generated/painted/sprite/weapons/crossbow.tres",
+    "size": [
+      112,
+      96
+    ],
+    "pivot": [
+      24,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.crossbow.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/crossbow.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.weapons.crossbow.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/weapons/crossbow_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.weapons.crossbow.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/weapons/crossbow_s.png"
+  }
+]
