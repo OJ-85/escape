@@ -1,5 +1,5 @@
 [
-  {"id": "item.evidence_orders", "name_key": "main.item.orders.name", "desc_key": "main.item.orders.desc", "icon": "icon.items.electronics", "category": "quest", "tags": ["evidence"]},
-  {"id": "item.evidence_ledger", "name_key": "main.item.ledger.name", "desc_key": "main.item.ledger.desc", "icon": "icon.items.cloth", "category": "quest", "tags": ["evidence"]},
-  {"id": "item.evidence_tape", "name_key": "main.item.tape.name", "desc_key": "main.item.tape.desc", "icon": "icon.items.electronics", "category": "quest", "tags": ["evidence"]}
+  {"id": "item.evidence_orders", "name_key": "main.item.orders.name", "desc_key": "main.item.orders.desc", "icon": "icon.own.evidence_orders", "category": "quest", "tags": ["evidence"]},
+  {"id": "item.evidence_ledger", "name_key": "main.item.ledger.name", "desc_key": "main.item.ledger.desc", "icon": "icon.own.evidence_ledger", "category": "quest", "tags": ["evidence"]},
+  {"id": "item.evidence_tape", "name_key": "main.item.tape.name", "desc_key": "main.item.tape.desc", "icon": "icon.own.evidence_tape", "category": "quest", "tags": ["evidence"]}
 ]
