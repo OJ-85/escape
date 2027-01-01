@@ -536,6 +536,9 @@ sprite.infected.acid_glob,ART-42,existing,64,64,32,32,
 sprite.fx.weather_noise,ART-43,existing,256,256,128,128,
 sprite.fx.light_cone,ART-44,existing,1024,1024,512,512,
 sprite.fx.light_round,ART-44,existing,512,512,256,256,
+sprite.fx.light_window,ART-44,new,256,256,128,128,projected light
+sprite.fx.light_slats,ART-44,new,256,256,128,128,projected light
+sprite.fx.light_cage,ART-44,new,256,256,128,128,projected light
 sprite.fx.shadow_body,ART-44,existing,128,128,64,64,
 icon.air.aviation_fuel,ART-52,existing,128,128,64,64,
 icon.air.avionics,ART-52,existing,128,128,64,64,

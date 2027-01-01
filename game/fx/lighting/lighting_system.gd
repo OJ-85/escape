@@ -10,6 +10,7 @@ signal weather_changed(fog: float, rain: float)
 const PRESENTED_GROUP: StringName = &"senses_presented"
 const SHADOWS: StringName = &"setting.video.shadows"
 const LOW: String = "low"
+const SHADOW_LIMIT := 12
 
 ## Off means that light and sight are still measured, but the picture is left alone.
 var presented: bool = true
@@ -40,6 +41,18 @@ func _ready() -> void:
 	add_child(_modulate)
 	add_child(_sun)
 	add_child(_shadows)
+	if presented and DisplayServer.get_name() != "headless":
+		var events := Events.domain(&"world_map") as WorldMapEvents
+		events.chunk_loaded.connect(_shade)
+		var world := get_parent() as WorldRoot
+		if world != null:
+			for level: Layers.Level in [Layers.Level.STREET, Layers.Level.BELOW, Layers.Level.ROOF]:
+				world.level_container(level).child_entered_tree.connect(GroundShade.fitting)
+		var streamer := WorldStreamer.current(get_tree())
+		if streamer != null:
+			for chunk: MapChunk in streamer.chunks():
+				if chunk.is_built:
+					_shade(chunk)
 	# After everything that moves lights or the clock this frame.
 	process_priority = 50
 	process_physics_priority = 50
@@ -108,20 +121,29 @@ func weather_scale(section: String, suffix: String = "scale") -> float:
 	return lerpf(1.0, in_fog, fog) * lerpf(1.0, in_rain, rain)
 
 
+func _shade(chunk: MapChunk) -> void:
+	GroundShade.watch(chunk)
+
+
 ## Lights nearest to the middle of the screen keep their shadows.
 func _limit_shadows() -> void:
-	var lights: Array[WorldLight] = []
+	var lights: Array[PointLight2D] = []
 	for node: Node in get_tree().get_nodes_in_group(Groups.LIGHT_SOURCE):
-		var light: WorldLight = node as WorldLight
-		if light != null and light.enabled and light.casts_shadow:
-			lights.append(light)
+		# Flashes that expose a target also join LIGHT_SOURCE, as plain PointLight2Ds.
+		var light := node as PointLight2D
+		if light == null:
+			continue
+		if not light.enabled or (light is WorldLight and not (light as WorldLight).casts_shadow):
+			light.shadow_enabled = false
+			continue
+		lights.append(light)
 	var quality: String = shadow_quality()
-	var allowed: int = _tuning.integer("lights.max_shadows.%s" % quality)
+	var allowed := mini(SHADOW_LIMIT, _tuning.integer("lights.max_shadows.%s" % quality))
 	if lights.size() > allowed:
 		var view: Transform2D = get_canvas_transform().affine_inverse()
 		var centre: Vector2 = view * get_viewport_rect().get_center()
 		lights.sort_custom(
-			func(a: WorldLight, b: WorldLight) -> bool:
+			func(a: PointLight2D, b: PointLight2D) -> bool:
 				return _distance_to_edge(a, centre) < _distance_to_edge(b, centre)
 		)
 	for index: int in lights.size():
@@ -143,5 +165,10 @@ func _exposure_on(level: Layers.Level) -> float:
 	return AmbientLight.exposure(_below) if level == Layers.Level.BELOW else _sky_exposure
 
 
-func _distance_to_edge(light: WorldLight, point: Vector2) -> float:
-	return light.global_position.distance_to(point) - Units.m(light.radius_m)
+func _distance_to_edge(light: PointLight2D, point: Vector2) -> float:
+	var radius := 0.
+	if light is WorldLight:
+		radius = Units.m((light as WorldLight).radius_m)
+	elif light.texture != null:
+		radius = light.texture.get_width() * light.texture_scale * .5
+	return light.global_position.distance_to(point) - radius

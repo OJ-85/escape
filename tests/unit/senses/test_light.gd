@@ -171,3 +171,62 @@ func test_the_picture_of_a_light_is_the_rule() -> void:
 				var value: int = roundi(LightShape.strength(offset, half_angle, 0.1) * 255.0)
 				wrong += 0 if image.get_pixel(x, y).r8 == value else 1
 		assert_eq(wrong, 0, "%d degrees" % roundi(degrees))
+
+
+func test_flashes_and_lamps_draw_from_the_same_shadow_budget() -> void:
+	for i: int in 14:
+		_lamp(Vector2(90 * i, 0))
+	for i: int in 15:
+		var flash := PointLight2D.new()
+		flash.texture = Assets.texture(&"sprite.fx.light_round")
+		flash.position = Vector2(i * 5, 100)
+		flash.shadow_enabled = true
+		flash.add_to_group(Groups.LIGHT_SOURCE)
+		_world.add_child(flash)
+	for quality: String in ["low", "medium", "high"]:
+		Settings.set_value(LightingSystem.SHADOWS, quality)
+		await wait_process_frames(2)
+		var count := 0
+		for node: Node in get_tree().get_nodes_in_group(Groups.LIGHT_SOURCE):
+			if (node as PointLight2D).shadow_enabled:
+				count += 1
+		assert_eq(count, Content.tuning(&"senses").integer("lights.max_shadows." + quality))
+		assert_lte(count, 12)
+	Settings.reset_to_default(LightingSystem.SHADOWS)
+
+
+func test_patterns_retain_the_radius_and_sensor_curve() -> void:
+	var lamp := _lamp(Vector2.ZERO)
+	for mask: StringName in [
+		&"sprite.fx.light_window", &"sprite.fx.light_slats", &"sprite.fx.light_cage"
+	]:
+		lamp.fixture = mask
+		lamp.refresh()
+		assert_eq(lamp.texture, Assets.texture(mask))
+		assert_almost_eq(lamp.texture.get_width() * lamp.texture_scale, Units.m(10.), .01)
+		assert_almost_eq(lamp.strength_at(Vector2(80, 0)), .5, .001)
+		assert_eq(lamp.strength_at(Vector2(160, 0)), 0.)
+
+
+func test_a_contact_shadow_stays_with_a_replaced_or_hidden_panel() -> void:
+	var visual := Node2D.new()
+	_world.add_child(visual)
+	GroundShade.track(visual)
+	var panel := ThingMotion.part(visual, &"sprite.world.container")
+	GroundShade.track(visual)
+	assert_eq(panel.get_child_count(), 1)
+	var footprint := panel.get_child(0) as GroundShade
+	assert_true(footprint.show_behind_parent)
+	panel.hide()
+	assert_false(footprint.is_visible_in_tree())
+	panel.free()
+	assert_false(is_instance_valid(footprint))
+	assert_false(GroundShade.casts("sprite.world.puddle_2"))
+	assert_true(GroundShade.casts("sprite.world.car_sedan_olive"))
+
+
+func test_a_street_comes_on_in_stages() -> void:
+	assert_true(MapLight.burns_at(21.8, 0.0))
+	assert_false(MapLight.burns_at(21.8, 1.0))
+	assert_true(MapLight.burns_at(23., 1.0))
+	assert_false(MapLight.burns_at(12., .5))

@@ -47,7 +47,12 @@ static func by_clock() -> PostGrade:
 	# Day and night are long, so they only turn in their last tenth.
 	var is_long: bool = phase == GameClock.DAY or phase == GameClock.NIGHT
 	var share: float = smoothstep(0.9 if is_long else 0.3, 1.0, GameClock.phase_progress())
-	return tuned(phase).blend(tuned(next[phase]), share)
+	var result := tuned(phase).blend(tuned(next[phase]), share)
+	# Cool the sunlit edges at first light and warm them in the afternoon.
+	# This continuous curve crosses midnight without a step or a change to exposure.
+	var warmth := sin((GameClock.hour() - 12.0) * TAU / 24.0)
+	result.highlights *= Vector3.ONE + Vector3(.026, -.007, -.032) * warmth
+	return result
 
 
 ## The same look with the tone of a region over it, from `post.regions`. The tones change colour

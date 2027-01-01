@@ -1,0 +1,92 @@
+[
+  {
+    "id": "sprite.fx.light_cone",
+    "type": "sprite",
+    "path": "assets/generated/rendered/lighting/light_cone.png",
+    "size": [
+      1024,
+      1024
+    ],
+    "pivot": [
+      512,
+      512
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.fx.light_round",
+    "type": "sprite",
+    "path": "assets/generated/rendered/lighting/light_round.png",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      256,
+      256
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.fx.light_window",
+    "type": "sprite",
+    "path": "assets/generated/rendered/lighting/light_window.png",
+    "size": [
+      256,
+      256
+    ],
+    "pivot": [
+      128,
+      128
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.fx.light_slats",
+    "type": "sprite",
+    "path": "assets/generated/rendered/lighting/light_slats.png",
+    "size": [
+      256,
+      256
+    ],
+    "pivot": [
+      128,
+      128
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.fx.light_cage",
+    "type": "sprite",
+    "path": "assets/generated/rendered/lighting/light_cage.png",
+    "size": [
+      256,
+      256
+    ],
+    "pivot": [
+      128,
+      128
+    ],
+    "origin": "generated",
+    "licence": "project"
+  },
+  {
+    "id": "sprite.fx.shadow_body",
+    "type": "sprite",
+    "path": "assets/generated/rendered/lighting/shadow_body.png",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "origin": "generated",
+    "licence": "project"
+  }
+]

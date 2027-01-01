@@ -38,9 +38,14 @@ func _ready() -> void:
 	carrier = Components.entity_of(self)
 	position.x = Units.m(tuning.number("torch.offset_m"))
 	color = COLOUR
+	# Use the measured glass only for the cone it was rendered for.
+	if is_equal_approx(cone_degrees, 64.) and is_equal_approx(edge_degrees, 18.):
+		fixture = &"sprite.fx.light_cone"
 	enabled = false
 	super()
 	_add_glow(tuning)
+	if DisplayServer.get_name() != "headless":
+		add_child(TorchShaft.new())
 
 
 func _physics_process(_delta: float) -> void:
