@@ -165,7 +165,6 @@ def sprinter_head(c):
 
 
 
-@sprite("weapons.pipe", 128, 24, pivot=(22, 12))
 def pipe(c):
     c.paint(segment(c.x, c.y, -56, 0, 50, 0, 4.4), p.STEEL, lift=6, bevel=4, grain=0.3, shine=0.6)
     c.paint(box(c.x, c.y, 50, 0, 14, 15, 3), p.STEEL_DARK, lift=5, bevel=4, shine=0.5)
@@ -175,7 +174,6 @@ def pipe(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.pipe_wrench", 128, 32, pivot=(22, 16))
 def pipe_wrench(c):
     c.paint(segment(c.x, c.y, -56, 0, 36, 0, 4.8), p.STEEL, lift=6, bevel=4, grain=0.3, shine=0.6)
     c.paint(box(c.x, c.y, 46, -4, 24, 14, 3), p.STEEL_DARK, lift=6, bevel=4, shine=0.5)
@@ -185,7 +183,6 @@ def pipe_wrench(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.baseball_bat", 128, 24, pivot=(22, 12))
 def baseball_bat(c):
     c.paint(segment(c.x, c.y, -50, 0, 50, 0, 3.2, 8.4), p.WOOD, lift=9, bevel=7, grain=0.3, shine=0.3)
     c.paint(segment(c.x, c.y, -54, 0, -30, 0, 4.0), p.LEATHER, lift=2, bevel=3, grain=0.3)
@@ -193,7 +190,6 @@ def baseball_bat(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.claw_hammer", 88, 48, pivot=(20, 24))
 def claw_hammer(c):
     c.paint(segment(c.x, c.y, -38, 0, 26, 0, 4.2), p.WOOD, lift=5, bevel=4, grain=0.3)
     c.paint(box(c.x, c.y, 28, 4, 10, 26, 3), p.STEEL, lift=7, bevel=4, shine=0.6)
@@ -201,7 +197,6 @@ def claw_hammer(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.kitchen_knife", 80, 20, pivot=(18, 10))
 def kitchen_knife(c):
     c.paint(polygon(c.x, c.y, [(-12, -4), (24, -5), (37, 3), (30, 5), (-12, 5)]), p.STEEL, lift=3,
             bevel=5, shine=0.9)
@@ -209,7 +204,6 @@ def kitchen_knife(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.fire_axe", 136, 56, pivot=(26, 28))
 def fire_axe(c):
     c.paint(segment(c.x, c.y, -62, 0, 60, 0, 4.4), p.WOOD, lift=6, bevel=4, grain=0.3)
     c.paint(polygon(c.x, c.y, [(38, -6), (32, 24), (64, 24), (58, -6), (54, -18), (44, -16)]),
@@ -219,7 +213,6 @@ def fire_axe(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.torch", 64, 24, pivot=(18, 12))
 def torch(c):
     c.paint(segment(c.x, c.y, -24, 0, 10, 0, 4.4), p.STEEL_DARK, lift=6, bevel=4, shine=0.6)
     c.paint(segment(c.x, c.y, 12, 0, 22, 0, 5.4, 7.4), p.HAZARD, lift=6, bevel=5, shine=0.4)

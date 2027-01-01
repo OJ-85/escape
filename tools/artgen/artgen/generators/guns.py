@@ -18,7 +18,6 @@ def _wood(c, distance, lift=6, bevel=4):
     c.paint(distance, p.WOOD, lift=lift, bevel=bevel, grain=0.35, shine=0.3)
 
 
-@sprite("weapons.pistol", 44, 16, pivot=(8, 8))
 def pistol_above(c):
     c.paint(box(c.x, c.y, 2, 0, 36, 9, 2), BLUED, lift=6, bevel=3, grain=0.15, shine=0.7)
     c.paint(box(c.x, c.y, -13, 0, 10, 7, 2), p.INK, lift=2, bevel=2)
@@ -26,7 +25,6 @@ def pistol_above(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.flare_gun", 48, 20, pivot=(10, 10))
 def flare_gun_above(c):
     c.paint(box(c.x, c.y, 3, 0, 36, 13, 4), SIGNAL, lift=8, bevel=5, grain=0.15, shine=0.4)
     c.paint(box(c.x, c.y, 19, 0, 5, 15, 2), p.STEEL_DARK, lift=5, bevel=2, shine=0.6)
@@ -34,7 +32,6 @@ def flare_gun_above(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.shotgun", 128, 20, pivot=(40, 10))
 def shotgun_above(c):
     _wood(c, segment(c.x, c.y, -58, 0, -28, 0, 6.4, 4.6))
     c.paint(segment(c.x, c.y, -24, 0, 58, 0, 4.0), BLUED, lift=6, bevel=3, grain=0.2, shine=0.7)
@@ -43,7 +40,6 @@ def shotgun_above(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.rifle", 144, 20, pivot=(42, 10))
 def rifle_above(c):
     _wood(c, segment(c.x, c.y, -66, 0, -30, 0, 6.0, 4.4))
     c.paint(segment(c.x, c.y, -10, 0, 68, 0, 2.6), BLUED, lift=5, bevel=2, grain=0.2, shine=0.7)
@@ -54,7 +50,6 @@ def rifle_above(c):
     c.finish(outline=0.6)
 
 
-@sprite("weapons.crossbow", 112, 96, pivot=(24, 48))
 def crossbow_above(c):
     for side in (-1, 1):
         limb = segment(c.x, c.y, 34, side * 3, 20, side * 40, 4, 2)
