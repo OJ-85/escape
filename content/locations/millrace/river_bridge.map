@@ -6,6 +6,7 @@
 @tags landmark crossing
 
 @legend
+Ω prop asset=sprite.millrace.toll
 g tile asset=tile.world.grass
 a tile asset=tile.world.asphalt
 c tile asset=tile.world.concrete
@@ -84,7 +85,7 @@ aaaaaaaaaaaaaaaaaMMMMMahaaaMMMMMakMaaaaa
 EaAaaaaaaaaaaxaaaaaaaaaaaaaaaaaaaaaaWaaa
 aaaabaaabaaabaaabaaabaaabaaabaaabkaauXaa
 aDaaaaaaaaaaMaaaaaaaaaaaMMMMMaazaaaaaaaa
-aaaaaaaaaMaaPaaaaaaaaaaaMMGMMMaaaaMa0aaa
+aaaaaaaaaMaaPaaaaaaaΩaaaMMGMMMaaaaMa0aaa
 aaaaaaaaasaaMaaaMtMaaazaMMMMMPjaaasaaaaa
 aaaaaaaaaMaaaaaaaaaaaaaaaaaaaMSaaaMaaaaa
 ccccccccccccccccccccccccccccccmccccccccc

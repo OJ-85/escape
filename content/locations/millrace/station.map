@@ -6,6 +6,7 @@
 @tags landmark den rail
 
 @legend
+Ω prop asset=sprite.millrace.platform
 c tile asset=tile.world.concrete
 v tile asset=tile.world.ballast
 t prop asset=sprite.world.rail_track
@@ -119,7 +120,7 @@ vvtvvvtv#Cllllllllllllllllz#Ξ+lllllllllllllllllK#vtv#llllllllllllllll#tvvvtvvvt
 vvvvvvvv#llllllllllllllllll#v#lldllldllllllldlll#vvv###=##=#+=##=##=##vvvvvvvvvvvvvv
 vvvvvvvv###=##=##=+#=##=####v###=##=##=+#=##=####vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv
 cccccccccccccQ3QcccccccccccccQ3QcccccccccccccccccccQ3Qccccccccc8cccccQ3Qcccccccccccc
-cccccccccccccccccccccccccccΛcc(ccccccbccccccccqcccccZccccccccccccccccccccccccccccccc
+cccccccccccccccccccccccccccΛcc(ccccccbccccΩcccqcccccZccccccccccccccccccccccccccccccc
 ccccccccccccpcicccccccccccccccccccccΟcΠcccccMccccΚccccccccccccccccccccccccpccccc(ccc
 EcccccccccccccccccccccccccccccccccccccccccbcccccccccccccccccccccccccXccccccccccccccc
 cccccccccccccccccccc#################=###++###=#################ccccccccccccbccccbcc

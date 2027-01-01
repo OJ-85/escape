@@ -3,7 +3,6 @@
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import sprite, tile
 from ..shapes import box, circle, segment
 from .ground import _base
 
@@ -11,7 +10,6 @@ LEAF = rgb("454b30")
 WATER = rgb("2c3a3a")
 
 
-@sprite("millrace.pew", 272, 72)
 def pew(c):
     """A church pew seen from above, facing up."""
     c.paint(box(c.x, c.y, 0, -6, 252, 34, 3), p.WOOD, lift=10, bevel=3, grain=0.35, shine=0.2)
@@ -24,7 +22,6 @@ def pew(c):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("millrace.gravestone", 112, 160)
 def gravestone(c):
     """A headstone at the top and the sunken ground in front of it."""
     earth = c.rough(box(c.x, c.y, 0, 14, 74, 104, 14), 7, 18)
@@ -38,7 +35,6 @@ def gravestone(c):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("millrace.pump", 432, 144)
 def pump(c):
     """An island with two petrol pumps and a bin between them."""
     c.paint(box(c.x, c.y, 0, 0, 410, 100, 40), p.CONCRETE, lift=6, bevel=5, grain=0.35)
@@ -57,7 +53,6 @@ def pump(c):
     c.finish(shadow=0.8, reach=7)
 
 
-@tile("millrace.hedge")
 def hedge(c):
     """Leaves from edge to edge, high enough to hide in."""
     _base(c, LEAF, 0.4)
@@ -69,7 +64,6 @@ def hedge(c):
     c.finish()
 
 
-@tile("millrace.water")
 def water(c):
     """Slow brown river water with weed and foam."""
     _base(c, WATER, 0.05)

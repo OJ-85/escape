@@ -5,6 +5,7 @@
 @tags den medical
 
 @legend
+Ω prop asset=sprite.millrace.triage
 g tile asset=tile.world.grass
 a tile asset=tile.world.asphalt
 l tile asset=tile.world.floor_clinic
@@ -80,7 +81,7 @@ gggg#####+########+########+####gngg
 gggg#Alllllllllllllll#lllllllKl#gggg
 gggg#lltTtlllllllldll#lClTWTlll#gggg
 gggg#lllllllllllLllll#cllblllll#gggg
-gggg=llllllllllllllll+lllllllll+gggE
+gggg=llllllllΩlllllll+lllllllll+gggE
 gggg#llllllllllllllll#lllllllll#gggg
 ggYg#lkllkllllllklzkl#llllzllll#gggg
 gggg#llllllllllllllll#lllllllll#gggg

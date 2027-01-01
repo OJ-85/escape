@@ -1,0 +1,542 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.dirt",
+    "path": "assets/generated/painted/tile/millrace/dirt.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.dirt.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/dirt.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.dirt.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/dirt_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.dirt.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/dirt_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.floor",
+    "path": "assets/generated/painted/tile/millrace/floor.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.floor.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/floor.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.floor.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/floor_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.floor.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/floor_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.gravestone",
+    "path": "assets/generated/painted/sprite/millrace/gravestone.tres",
+    "size": [
+      112,
+      160
+    ],
+    "pivot": [
+      56,
+      80
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.gravestone.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/gravestone.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.gravestone.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/gravestone_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.gravestone.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/gravestone_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.hedge",
+    "path": "assets/generated/painted/tile/millrace/hedge.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.hedge.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/hedge.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.hedge.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/hedge_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.hedge.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/hedge_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.hopscotch",
+    "path": "assets/generated/painted/sprite/millrace/hopscotch.tres",
+    "size": [
+      480,
+      180
+    ],
+    "pivot": [
+      240,
+      90
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.hopscotch.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/hopscotch.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.hopscotch.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/hopscotch_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.hopscotch.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/hopscotch_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.pew",
+    "path": "assets/generated/painted/sprite/millrace/pew.tres",
+    "size": [
+      272,
+      72
+    ],
+    "pivot": [
+      136,
+      36
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.pew.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/pew.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.pew.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/pew_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.pew.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/pew_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.pump",
+    "path": "assets/generated/painted/sprite/millrace/pump.tres",
+    "size": [
+      432,
+      144
+    ],
+    "pivot": [
+      216,
+      72
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.pump.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/pump.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.pump.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/pump_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.pump.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/pump_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.roof",
+    "path": "assets/generated/painted/tile/millrace/roof.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.roof.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/roof.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.roof.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/roof_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.roof.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/roof_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.triage",
+    "path": "assets/generated/painted/sprite/millrace/triage.tres",
+    "size": [
+      344,
+      344
+    ],
+    "pivot": [
+      172,
+      172
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.triage.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/triage.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.triage.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/triage_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.triage.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/triage_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.wall",
+    "path": "assets/generated/painted/tile/millrace/wall.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.wall.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/wall.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.wall.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/wall_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.wall.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/wall_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.millrace.water",
+    "path": "assets/generated/painted/tile/millrace/water.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.water.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/water.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.millrace.water.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/millrace/water_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.millrace.water.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/millrace/water_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.platform",
+    "path": "assets/generated/painted/sprite/millrace/platform.tres",
+    "size": [
+      480,
+      152
+    ],
+    "pivot": [
+      240,
+      76
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.platform.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/platform.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.platform.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/platform_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.platform.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/platform_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.rose",
+    "path": "assets/generated/painted/sprite/millrace/rose.tres",
+    "size": [
+      360,
+      360
+    ],
+    "pivot": [
+      180,
+      180
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.rose.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/rose.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.rose.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/rose_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.rose.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/rose_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.sunburst",
+    "path": "assets/generated/painted/sprite/millrace/sunburst.tres",
+    "size": [
+      478,
+      478
+    ],
+    "pivot": [
+      239,
+      239
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.sunburst.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/sunburst.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.sunburst.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/sunburst_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.sunburst.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/sunburst_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.toll",
+    "path": "assets/generated/painted/sprite/millrace/toll.tres",
+    "size": [
+      432,
+      224
+    ],
+    "pivot": [
+      216,
+      112
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.toll.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/toll.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.toll.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/toll_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.toll.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/toll_s.png"
+  }
+]

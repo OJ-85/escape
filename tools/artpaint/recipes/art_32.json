@@ -1,0 +1,356 @@
+[
+  {
+    "id": "tile.millrace.dirt",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field four metres wide by four high. Millrace river town dirt. Brown warm umber bare earth footpath surface, trodden dry silt, small dust-softened irregular stony patches with tiny quartz pebbles, very occasional little dark ochre curled oak leaf. Very sparse debris with no piles or clusters. No path edges or footprints. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.1,
+    "tone": [
+      98,
+      80,
+      56
+    ],
+    "contrast": 0.82,
+    "grain": 6,
+    "sha256": {
+      "assets/generated/painted/tile/millrace/dirt.png": "1af90ec6282c153e96eaa2bbf4f9d8bb557230c51950e25b9d1f3e9c71e265eb",
+      "assets/generated/painted/tile/millrace/dirt_n.png": "ec4bcf06c744f18e7b321dc9a306989ca4b00cda4171a0df1c6efd0b43ad95e2",
+      "assets/generated/painted/tile/millrace/dirt_s.png": "8e897448189e55087e66db9b76b7a7d6160394353fd2032d88ac566f2b419795",
+      "assets/generated/painted/tile/millrace/dirt.tres": "e936794c13267543e062590fb1ae58e048a6221cc6a13fc5647807ba020d0b84"
+    }
+  },
+  {
+    "id": "tile.millrace.floor",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field four metres wide by four high. The scuffed pale warm creamy grey floor of an old midcentury mill town. Plain small square mottled beige and light warm grey cloudy linoleum tiles on a regular orthogonal grid exactly eight by eight tiles. Gentle colour variation. Very faint narrow grey seams and small chips. Surface worn from foot traffic. No objects, no design. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.17,
+    "tone": [
+      115,
+      111,
+      100
+    ],
+    "contrast": 0.9,
+    "grain": 6,
+    "sha256": {
+      "assets/generated/painted/tile/millrace/floor.png": "774f97fe779008e40b4a21202d03a536a5b0924728bc60821e6e20f5914e906b",
+      "assets/generated/painted/tile/millrace/floor_n.png": "e6d1334c0f242b25999e1be3cb3aaca8308dae7e43c8302b14740d4029d54774",
+      "assets/generated/painted/tile/millrace/floor_s.png": "3191f210d0b1a6192a0a54ae68fef6cdca684c54cfe8d68e187286400a6fedfa",
+      "assets/generated/painted/tile/millrace/floor.tres": "97379fc6cb3d2ad49e9dc1643aaaaa9d7d0e632ca6d0480ad2dd01bda947c748"
+    }
+  },
+  {
+    "id": "sprite.millrace.gravestone",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A small old grave plot from directly overhead, based on the left object in the first reference, but make the long grave VERTICAL. Head at TOP, foot at bottom. A thin horizontal cap of weathered grey limestone across the very top, below it an uneven oblong patch of sunken umber earth and short blades of brown grass. The whole grave including the stone has a ratio 2 wide to 3 tall. No symbols, inscriptions or flowers. No body. Portrait format. Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/sprite/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.2,
+    "cutoff": 187,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/gravestone.png": "e0a79ee42621d826fdc16718879971d9e7b11aab8de3bd99436d7aedf21d8bf4",
+      "assets/generated/painted/sprite/millrace/gravestone_n.png": "9e7e587c9bf4ae75c669c6c2bb4270d99367dfcd353fe24d47448c13471fe15a",
+      "assets/generated/painted/sprite/millrace/gravestone_s.png": "0e2b58df82fd671957104f5260a8b46ad50e01a41dec84830cb6110403c39d82",
+      "assets/generated/painted/sprite/millrace/gravestone.tres": "d1b92c437f7abf623eeccdbce721258c2b05a37d480e501c97ed75b79b75b678"
+    }
+  },
+  {
+    "id": "tile.millrace.hedge",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field four metres wide by four high. Dense top canopy of a four-metre square clipped suburban privet hedge. Many many tiny crisp oval leaf clusters in quiet olive green across the whole field, flecks of yellow tips, occasional thin bare broken twigs. Shadows only within the dense vegetation. No ground or grass anywhere, no spaces, no margins. A tactile thicket. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "tone": [
+      62,
+      71,
+      41
+    ],
+    "contrast": 0.93,
+    "grain": 12,
+    "sha256": {
+      "assets/generated/painted/tile/millrace/hedge.png": "edfd516fb33f38ecab6f25366da5035ccf00a9cc9b54141f3408f9f8c2c42201",
+      "assets/generated/painted/tile/millrace/hedge_n.png": "e873a1c41ef93f1a783abc751bb03adee6325a864b8c07a8adf3d4e3c2462039",
+      "assets/generated/painted/tile/millrace/hedge_s.png": "1e6717a94a5d412f84f885cf68ddefaad471ee3a28c78bcfebfa4d85d674bc49",
+      "assets/generated/painted/tile/millrace/hedge.tres": "4801c80c171db89b477e2359af8873b91df17a4e63243c5ed8cc41b5b926056d"
+    }
+  },
+  {
+    "id": "sprite.millrace.hopscotch",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape, horizontally oriented playground HOPSCOTCH chalk drawing, length three times its width. Soft thick irregular sky blue and butter yellow chalk lines with faded white highlights and a few small chalk stars. Seven empty linked squares, some doubled side by side, with a round sun doodle at the right end. NO letters or numbers! Completely flat chipped chalk markings only. Outline squares on transparency, no ground or surrounding frame. The pavement underneath will be added by the game. Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/world/fence_wood.png"
+    ],
+    "allow": [],
+    "shine": 0.03,
+    "cutoff": 55,
+    "lift": 0,
+    "grain": 2,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/hopscotch.png": "41dc10577812312dd42a5050c735ba725a6754ada966581094f5994e201fe7d9",
+      "assets/generated/painted/sprite/millrace/hopscotch_n.png": "e2f3f1b13f7fae22546fbb45f60f6fc0cf87304220d937e38a4cb8f4ca480a66",
+      "assets/generated/painted/sprite/millrace/hopscotch_s.png": "055368f8ff1b56c619e146dc94d961d3f4fd235bc35cf81470f6e3d448e6f338",
+      "assets/generated/painted/sprite/millrace/hopscotch.tres": "493dafd93738db0bd03590b45238b3915b72fda7e2c44a96639dfa22e7d546e3"
+    }
+  },
+  {
+    "id": "sprite.millrace.pew",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Paint one old oak church pew, a long slim bench viewed straight down, matching the middle object of the Millrace study. Horizontally aligned, 4.6 times as wide as deep. Seat faces the top of the image. Back edge along the bottom. Dark worn walnut ends and a single long golden-brown rubbed seat. Two small chipped areas. Do not show the front edge or legs. Landscape format. Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/sprite/world/fence_wood.png"
+    ],
+    "allow": [],
+    "shine": 0.2,
+    "cutoff": 55,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/pew.png": "2c7227964dfb97e21ac95765aad8c825422d747d7ff83109d98ce4bad8b69344",
+      "assets/generated/painted/sprite/millrace/pew_n.png": "fa5efe63afee7faba651b4f0f5920c9d7124989fae0c553b1b816f919e831c65",
+      "assets/generated/painted/sprite/millrace/pew_s.png": "1ac7b0236cf5de3b65fc5df2431d7e1f855b0aa847028efde221a45de1ed458d",
+      "assets/generated/painted/sprite/millrace/pew.tres": "47d975376f779342f105a8e63a53e0dc519c3d8f84607407c8b19cb4762517a0"
+    }
+  },
+  {
+    "id": "sprite.millrace.pump",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape composition. One old petrol station island with TWO petrol pumps. A long narrow rounded pale grey concrete pad, four times wider than tall across the frame. On left and right ends, the worn flat cream metal top panels of two identical vintage rectangular petrol pumps with faded rusty red borders and dark fuel hoses looped close against the sides. Like the reference at right. Between them in the middle a single small circular black waste bin. Only the TOP PANELS visible in plan, no screens or legs! Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.4,
+    "cutoff": 55,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/pump.png": "6727c73fb16d04229987350cda29aca0a95fca22b5fd0deea01d570e67b256aa",
+      "assets/generated/painted/sprite/millrace/pump_n.png": "af92f9f3b5946649f97279849d5189e4a7bf4a5d94b4f452074e88f17d64f8fc",
+      "assets/generated/painted/sprite/millrace/pump_s.png": "ea05c96da8dd95a9b52e351c52d9c18cdc66259091f3ddac4e2182f156536659",
+      "assets/generated/painted/sprite/millrace/pump.tres": "188b1235c99c03c69b6ca6527d92284c5e53a0f32393667dea65a1ad5dc3ef0b"
+    }
+  },
+  {
+    "id": "tile.millrace.roof",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field four metres wide by four high. Flat roof of an old brick mill. Deep graphite grey asphalt tar paper with a subtle brown-green cast. Four equally spaced thin horizontal lap seams across. Occasional thin near-black streaks of old tar along the seams, a few restrained small weathered patches, subtle scattered rust flecks. No upstands, edges, hatches, fittings or lights. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/world/roof_tar.png"
+    ],
+    "allow": [],
+    "shine": 0.27,
+    "tone": [
+      58,
+      57,
+      54
+    ],
+    "contrast": 0.96,
+    "grain": 6,
+    "sha256": {
+      "assets/generated/painted/tile/millrace/roof.png": "be0c4e7f07e9b660ec1daeee7d3c8931980aabf6a0c623a93746f43eb81322a4",
+      "assets/generated/painted/tile/millrace/roof_n.png": "e5b2e454f53b59897881ebbe6ad52899c9031730c3c27732da5a8571a7d2bcb1",
+      "assets/generated/painted/tile/millrace/roof_s.png": "6f5a7534f7a46eaeae4449e77801afa870115caf7ad9e072503c683b2fb1e1d9",
+      "assets/generated/painted/tile/millrace/roof.tres": "d86de738a5bf4f8fc990374fea485e54b0eeb2aaf999c6c7a0d89c032101d42e"
+    }
+  },
+  {
+    "id": "sprite.millrace.triage",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square image 1024x1024. A single round flat worn urgent care entrance floor medallion. Large simple faded emerald GREEN medical plus cross taking up the central 70% of a circle of old ivory vinyl, a deep green circular border. Thin worn concentric band. Scuffed through to grey in places, weathered by shoes. The cross must be green. Absolutely NO red. Isolate on transparency, opaque inside circle only. Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 55,
+    "lift": 0,
+    "grain": 2,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/triage.png": "2fe47a91cab476574a347684bee3918b652435cd0a63fd370ac1f7886df7a2f7",
+      "assets/generated/painted/sprite/millrace/triage_n.png": "6de1baf4049544283f79ba9fa92ab6b39c40ff4c47e6df64082821905ef79921",
+      "assets/generated/painted/sprite/millrace/triage_s.png": "7b359d9d66a3c6b10ed12eaaf5e55a065fd51e3291e39c106b90a986256e1388",
+      "assets/generated/painted/sprite/millrace/triage.tres": "6a0ec9f8dfd117b5b657bb343ff3161918cd5ad8fde50d93e4ef14f9d4d97937"
+    }
+  },
+  {
+    "id": "tile.millrace.wall",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field four metres wide by four high. Millrace old mill brickwork top surface cap seen from straight above. Exactly sixteen horizontal courses by eight dark oxblood bricks wide. Thin dark warm charcoal mortar. Dark faded burnt terracotta, subtle rough worn chipped edges, very faint sun-bleached ochre dust, hints of wet moss at the joints. No centre of interest. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/world/wall_brick.png"
+    ],
+    "allow": [],
+    "shine": 0.09,
+    "tone": [
+      66,
+      45,
+      36
+    ],
+    "contrast": 0.94,
+    "grain": 6,
+    "sha256": {
+      "assets/generated/painted/tile/millrace/wall.png": "8cc805c4d512df158a50da6fc6a1545ed291792633c0c38ea14e32f3a5f2c5e2",
+      "assets/generated/painted/tile/millrace/wall_n.png": "9c9d97ebd292e7634a3a57634e68ebfdb2562eb0c36a08fab603dbd1a9cbf647",
+      "assets/generated/painted/tile/millrace/wall_s.png": "ad73202b2fba4eb44888fc57a8d8c38fc6a9f9c6d5a704bf64ad4475c57043d0",
+      "assets/generated/painted/tile/millrace/wall.tres": "2c4ecd6e521034065159e3c29959505015abd22cc8b14b0a4fe665a37f022e15"
+    }
+  },
+  {
+    "id": "tile.millrace.water",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Square 1024 by 1024 pixels. A single uniform field four metres wide by four high. Extremely slow, deep dark, murky brown-green river water of a post-industrial creek. Nearly flat, glistening cool charcoal slate-teal #2c3a3a with very faint broken small horizontal ripples and occasional thin pale blue-green ripple edges. No lighting direction, no reflections of objects, no sky or sun glare, no plants, no stones, no shore or whirlpools. Make it look like dark water, zoom in on the square of water in the last reference. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/sprites/millrace/water.png"
+    ],
+    "allow": [],
+    "shine": 0.7,
+    "tone": [
+      42,
+      58,
+      58
+    ],
+    "contrast": 0.92,
+    "grain": 12,
+    "sha256": {
+      "assets/generated/painted/tile/millrace/water.png": "b56eaa8def0d1aa34b069ef49d8bfd3770068ddd6f3369bac73fa8315127335c",
+      "assets/generated/painted/tile/millrace/water_n.png": "d829dd02dc0f7cba5cea0eb9f7411b90d047a55cc1acf4e2e108483cb5a9379b",
+      "assets/generated/painted/tile/millrace/water_s.png": "0bdeed49f001ab522766186c6568c9c80dc06f98251d4dd50f57838b5e3f1a1c",
+      "assets/generated/painted/tile/millrace/water.tres": "f6141800644771d530b98c4faed9b7f2b445d43d9acbf7798b660dd14f7b1307"
+    }
+  },
+  {
+    "id": "sprite.millrace.platform",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape format. Paint one long horizontal strip of faded ochre yellow tactile paving made of six square tiles in a row, worn anti-slip studs with dark grit in the joints. Middle two squares are instead one deep slate-blue rectangle with a very simple faded ivory train pictogram like a commuter train seen from the front with two windows, two little circles for lights and two short rails below. Worn platform marking for a disused railway station. Flat surface with irregular chipped edges. Very wide and low, strictly horizontal, no surrounding ground. Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.17,
+    "cutoff": 55,
+    "lift": 0,
+    "grain": 2,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/platform.png": "b2ecdb6810855322faccc8c4f321bceb1a24588c7e92a34bfc0e09d146c4d9c5",
+      "assets/generated/painted/sprite/millrace/platform_n.png": "94cecd7dcf91e950a831871a0d42f3d9d840e587657aba74bbcde49465d35fae",
+      "assets/generated/painted/sprite/millrace/platform_s.png": "f7d551da55e991e9898adcb338d10556f50e53ae3af2130967dcf0d5c298171c",
+      "assets/generated/painted/sprite/millrace/platform.tres": "5fe678dcde7f422090c46a9a978f43b119d8f7b79c5059f2d937488d9ad1efd3"
+    }
+  },
+  {
+    "id": "sprite.millrace.rose",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single circular and flat small woven church rug featuring an elegant eight-petal Gothic rose window motif in a muted dusty blue, faded burgundy, antiqued golden ochre and charcoal. Large simple rose window designed with a ring of eight pointed lancet-shaped petals radiating around a small ochre quatrefoil. Frayed fabric around the edges of the circle. Flat soft textile surface, slightly threadbare with bits of the pattern worn away, worn short tassels. Square composition. Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.06,
+    "cutoff": 55,
+    "lift": 0,
+    "grain": 2,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/rose.png": "affd9ede5bfbeeffc849a0a81425dc504c76beca7f867e23e1731bc4e1717617",
+      "assets/generated/painted/sprite/millrace/rose_n.png": "8efb6e184ba1bd24e419c3abba2fba8cfe96c023edfafdda7e41591439429cb7",
+      "assets/generated/painted/sprite/millrace/rose_s.png": "ddd91e11652b58b0ae7bc6282f03402abfb36ae9097668a8720db3dee184ed08",
+      "assets/generated/painted/sprite/millrace/rose.tres": "9e28263138cf94f813ca115a2ea961d1ae310c75577f2d381dc36d3f62c55536"
+    }
+  },
+  {
+    "id": "sprite.millrace.sunburst",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square composition, single flat Plaza pavement decal, retro mid-century faded teal and ochre sunburst eight point star motif painted on a flat circular chipped old cream and turquoise tile inlay, 1950s shopping mall. Opaque disk with detailed cracks and speckle, transparent outside. Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.17,
+    "cutoff": 55,
+    "lift": 0,
+    "grain": 2,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/sunburst.png": "5e05a0f90cbb83e5c7aab772502a34767f68b88508743e947b2368675a82aa9b",
+      "assets/generated/painted/sprite/millrace/sunburst_n.png": "84c1e9180b82e5d85f401bf1342bbb50ec7621894eaba33a9fea408d829d7c0f",
+      "assets/generated/painted/sprite/millrace/sunburst_s.png": "1a0cbb0db8b55a42e68316ac50cb824e219370ba2d346ce71b76caa2b363082f",
+      "assets/generated/painted/sprite/millrace/sunburst.tres": "0e86a2c67cdaf33bdf9a737c53275a44e1229fc8da049cc933157afad00ca19d"
+    }
+  },
+  {
+    "id": "sprite.millrace.toll",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape format. A single flat street stencil, three large faded ochre yellow and worn cream painted chevrons >>> aligned horizontally pointing right, worn by tyres, a few flecks of paint missing. Road approach old toll crossing, retro metal road studs along top edge. Paint only, no background. Entire shape width twice height. Show only this one object. Keep a small clear transparent margin all around. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.09,
+    "cutoff": 55,
+    "lift": 0,
+    "grain": 2,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/toll.png": "1f88ef6992c7fc22149b3f67b2e91a9352b5320a4d435437bf6bc8985ddbeeef",
+      "assets/generated/painted/sprite/millrace/toll_n.png": "b5fb573446a646c82b797c5f8236598ca71654c598373545455a182e51e326f3",
+      "assets/generated/painted/sprite/millrace/toll_s.png": "5ff6eedebfe4a67b1d60acff77ca08fdb4762511f22d8b7263a35218b6875719",
+      "assets/generated/painted/sprite/millrace/toll.tres": "4caf3826021dca88efa709659b9890f48779524c0dd5ef7be41d217af767e095"
+    }
+  }
+]
