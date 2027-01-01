@@ -1,0 +1,1190 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.air_conditioner",
+    "path": "assets/generated/painted/sprite/world/air_conditioner.tres",
+    "size": [
+      208,
+      176
+    ],
+    "pivot": [
+      104,
+      88
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.air_conditioner.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/air_conditioner.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.air_conditioner.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/air_conditioner_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.air_conditioner.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/air_conditioner_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.ambulance",
+    "path": "assets/generated/painted/sprite/world/ambulance.tres",
+    "size": [
+      704,
+      304
+    ],
+    "pivot": [
+      352,
+      152
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.ambulance.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/ambulance.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.ambulance.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/ambulance_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.ambulance.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/ambulance_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.barrier",
+    "path": "assets/generated/painted/sprite/world/barrier.tres",
+    "size": [
+      288,
+      80
+    ],
+    "pivot": [
+      144,
+      40
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.barrier.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/barrier.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.barrier.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/barrier_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.barrier.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/barrier_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.bus_shelter",
+    "path": "assets/generated/painted/sprite/world/bus_shelter.tres",
+    "size": [
+      448,
+      208
+    ],
+    "pivot": [
+      224,
+      104
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bus_shelter.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bus_shelter.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.bus_shelter.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/bus_shelter_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bus_shelter.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bus_shelter_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.car_burnt",
+    "path": "assets/generated/painted/sprite/world/car_burnt.tres",
+    "size": [
+      608,
+      272
+    ],
+    "pivot": [
+      304,
+      136
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_burnt.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_burnt.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.car_burnt.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/car_burnt_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_burnt.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_burnt_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.car_burnt_cream",
+    "path": "assets/generated/painted/sprite/world/car_burnt_cream.tres",
+    "size": [
+      608,
+      272
+    ],
+    "pivot": [
+      304,
+      136
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_burnt_cream.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_burnt_cream.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.car_burnt_cream.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/car_burnt_cream_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_burnt_cream.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_burnt_cream_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.car_burnt_olive",
+    "path": "assets/generated/painted/sprite/world/car_burnt_olive.tres",
+    "size": [
+      608,
+      272
+    ],
+    "pivot": [
+      304,
+      136
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_burnt_olive.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_burnt_olive.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.car_burnt_olive.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/car_burnt_olive_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_burnt_olive.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_burnt_olive_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.car_burnt_teal",
+    "path": "assets/generated/painted/sprite/world/car_burnt_teal.tres",
+    "size": [
+      608,
+      272
+    ],
+    "pivot": [
+      304,
+      136
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_burnt_teal.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_burnt_teal.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.car_burnt_teal.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/car_burnt_teal_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_burnt_teal.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_burnt_teal_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.car_sedan_cream",
+    "path": "assets/generated/painted/sprite/world/car_sedan_cream.tres",
+    "size": [
+      608,
+      272
+    ],
+    "pivot": [
+      304,
+      136
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_sedan_cream.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_sedan_cream.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.car_sedan_cream.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/car_sedan_cream_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_sedan_cream.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_sedan_cream_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.car_sedan_olive",
+    "path": "assets/generated/painted/sprite/world/car_sedan_olive.tres",
+    "size": [
+      608,
+      272
+    ],
+    "pivot": [
+      304,
+      136
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_sedan_olive.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_sedan_olive.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.car_sedan_olive.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/car_sedan_olive_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_sedan_olive.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_sedan_olive_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.car_sedan_teal",
+    "path": "assets/generated/painted/sprite/world/car_sedan_teal.tres",
+    "size": [
+      608,
+      272
+    ],
+    "pivot": [
+      304,
+      136
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_sedan_teal.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_sedan_teal.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.car_sedan_teal.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/car_sedan_teal_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.car_sedan_teal.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/car_sedan_teal_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.floodlight",
+    "path": "assets/generated/painted/sprite/world/floodlight.tres",
+    "size": [
+      160,
+      160
+    ],
+    "pivot": [
+      80,
+      80
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.floodlight.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/floodlight.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.floodlight.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/floodlight_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.floodlight.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/floodlight_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.phone_booth",
+    "path": "assets/generated/painted/sprite/world/phone_booth.tres",
+    "size": [
+      144,
+      144
+    ],
+    "pivot": [
+      72,
+      72
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.phone_booth.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/phone_booth.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.phone_booth.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/phone_booth_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.phone_booth.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/phone_booth_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.pickup",
+    "path": "assets/generated/painted/sprite/world/pickup.tres",
+    "size": [
+      656,
+      288
+    ],
+    "pivot": [
+      328,
+      144
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.pickup.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/pickup.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.pickup.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/pickup_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.pickup.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/pickup_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.rail_track",
+    "path": "assets/generated/painted/sprite/world/rail_track.tres",
+    "size": [
+      512,
+      256
+    ],
+    "pivot": [
+      256,
+      128
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rail_track.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rail_track.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.rail_track.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/rail_track_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rail_track.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rail_track_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.roof_vent",
+    "path": "assets/generated/painted/sprite/world/roof_vent.tres",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.roof_vent.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/roof_vent.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.roof_vent.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/roof_vent_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.roof_vent.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/roof_vent_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.sandbags",
+    "path": "assets/generated/painted/sprite/world/sandbags.tres",
+    "size": [
+      288,
+      112
+    ],
+    "pivot": [
+      144,
+      56
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sandbags.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sandbags.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.sandbags.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/sandbags_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.sandbags.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/sandbags_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.school_bus",
+    "path": "assets/generated/painted/sprite/world/school_bus.tres",
+    "size": [
+      1344,
+      384
+    ],
+    "pivot": [
+      672,
+      192
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.school_bus.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/school_bus.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.school_bus.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/school_bus_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.school_bus.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/school_bus_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.skylight",
+    "path": "assets/generated/painted/sprite/world/skylight.tres",
+    "size": [
+      272,
+      208
+    ],
+    "pivot": [
+      136,
+      104
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.skylight.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/skylight.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.skylight.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/skylight_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.skylight.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/skylight_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.train_car",
+    "path": "assets/generated/painted/sprite/world/train_car.tres",
+    "size": [
+      1792,
+      448
+    ],
+    "pivot": [
+      896,
+      224
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.train_car.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/train_car.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.train_car.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/train_car_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.train_car.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/train_car_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.van",
+    "path": "assets/generated/painted/sprite/world/van.tres",
+    "size": [
+      704,
+      304
+    ],
+    "pivot": [
+      352,
+      152
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.van.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/van.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.van.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/van_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.van.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/van_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.water_tank",
+    "path": "assets/generated/painted/sprite/world/water_tank.tres",
+    "size": [
+      1408,
+      1408
+    ],
+    "pivot": [
+      704,
+      704
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.water_tank.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/water_tank.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.water_tank.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/water_tank_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.water_tank.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/water_tank_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.barrel",
+    "path": "assets/generated/painted/sprite/world/barrel.tres",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.barrel.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/barrel.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.barrel.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/barrel_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.barrel.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/barrel_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.barrel_blue",
+    "path": "assets/generated/painted/sprite/world/barrel_blue.tres",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.barrel_blue.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/barrel_blue.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.barrel_blue.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/barrel_blue_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.barrel_blue.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/barrel_blue_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.hydrant",
+    "path": "assets/generated/painted/sprite/world/hydrant.tres",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.hydrant.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/hydrant.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.hydrant.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/hydrant_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.hydrant.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/hydrant_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.tyre",
+    "path": "assets/generated/painted/sprite/world/tyre.tres",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.tyre.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/tyre.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.tyre.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/tyre_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.tyre.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/tyre_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.barbecue",
+    "path": "assets/generated/painted/sprite/world/barbecue.tres",
+    "size": [
+      128,
+      128
+    ],
+    "pivot": [
+      64,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.barbecue.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/barbecue.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.barbecue.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/barbecue_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.barbecue.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/barbecue_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.picnic_table",
+    "path": "assets/generated/painted/sprite/world/picnic_table.tres",
+    "size": [
+      288,
+      256
+    ],
+    "pivot": [
+      144,
+      128
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.picnic_table.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/picnic_table.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.picnic_table.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/picnic_table_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.picnic_table.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/picnic_table_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.playground_slide",
+    "path": "assets/generated/painted/sprite/world/playground_slide.tres",
+    "size": [
+      416,
+      128
+    ],
+    "pivot": [
+      208,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.playground_slide.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/playground_slide.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.playground_slide.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/playground_slide_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.playground_slide.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/playground_slide_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.swing_set",
+    "path": "assets/generated/painted/sprite/world/swing_set.tres",
+    "size": [
+      448,
+      256
+    ],
+    "pivot": [
+      224,
+      128
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.swing_set.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/swing_set.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.swing_set.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/swing_set_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.swing_set.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/swing_set_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.traffic_cone",
+    "path": "assets/generated/painted/sprite/world/traffic_cone.tres",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.traffic_cone.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/traffic_cone.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.traffic_cone.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/traffic_cone_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.traffic_cone.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/traffic_cone_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.fence_chain",
+    "path": "assets/generated/painted/sprite/world/fence_chain.tres",
+    "size": [
+      512,
+      32
+    ],
+    "pivot": [
+      256,
+      16
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.fence_chain.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/fence_chain.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.fence_chain.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/fence_chain_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.fence_chain.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/fence_chain_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.fence_picket",
+    "path": "assets/generated/painted/sprite/world/fence_picket.tres",
+    "size": [
+      512,
+      48
+    ],
+    "pivot": [
+      256,
+      24
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.fence_picket.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/fence_picket.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.fence_picket.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/fence_picket_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.fence_picket.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/fence_picket_s.png"
+  }
+]

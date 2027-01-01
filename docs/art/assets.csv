@@ -299,6 +299,11 @@ sprite.world.barrel,ART-33,existing,96,96,48,48,
 sprite.world.barrel_blue,ART-33,existing,96,96,48,48,
 sprite.world.barrier,ART-33,existing,288,80,144,40,
 sprite.world.bus_shelter,ART-33,existing,448,208,224,104,
+sprite.world.car_burnt_cream,ART-33,new,608,272,304,136,matching sedan
+sprite.world.car_burnt_olive,ART-33,new,608,272,304,136,matching sedan
+sprite.world.car_burnt_teal,ART-33,new,608,272,304,136,matching sedan
+sprite.world.car_sedan_olive,ART-33,new,608,272,304,136,matching sedan
+sprite.world.car_sedan_teal,ART-33,new,608,272,304,136,matching sedan
 sprite.world.car_burnt,ART-33,existing,608,272,304,136,
 sprite.world.car_sedan,ART-33,existing,608,272,304,136,
 sprite.world.car_sedan_cream,ART-33,existing,608,272,304,136,

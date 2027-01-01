@@ -1,0 +1,709 @@
+[
+  {
+    "id": "sprite.world.air_conditioner",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One rectangular off-white air conditioner condenser unit from above. Rusty over its top surface. A circular black fan with five broad steel blades and protecting wire grille slightly left of centre, a slim bank of vents along right, screw heads at corners. No lettering. Unit 1.2 times as wide as tall. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.29,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/air_conditioner.png": "6334349db3744551490756bc91ad3b6294d668097fcbf39ff554699f4ef00eeb",
+      "assets/generated/painted/sprite/world/air_conditioner_n.png": "6d49f730bc7865e8db06b3e67ee19f769fa54cf18d8318b5c9a0d2c17b709c13",
+      "assets/generated/painted/sprite/world/air_conditioner_s.png": "fdf2bec1acc677f28b88a171ef8ce091729f0a5b58e58e4741ee8e5d197c48fc",
+      "assets/generated/painted/sprite/world/air_conditioner.tres": "62a2cccb7ba231c8ecee8247d129438e8ad555c1e68127a8937210dd85dc8c0a"
+    }
+  },
+  {
+    "id": "sprite.world.ambulance",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape 2.4:1. Fill almost the entire width. An old ivory AMBULANCE truck with one large faded dark GREEN medical plus painted on the broad flat roof, no other markings. Narrow worn ochre side stripe inset along long edges, a metal vent, frosted blue-grey light bar, black windscreen and wipers, dented cream hood and dull headlamps to RIGHT. Rust freckles. See the roof only, entire vehicle including mirrors. No red. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.43,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/ambulance.png": "4194ceccb8a5ad71d67c3622a0dade1569852809235dfd4fea025c468ad86f52",
+      "assets/generated/painted/sprite/world/ambulance_n.png": "27b2680a82f00b84fca2bd13e0f67c16e0dd9fdf787b0dacf5ebcada40b339f6",
+      "assets/generated/painted/sprite/world/ambulance_s.png": "c2f33b6ce145eeb2089fa22cc8103446bec891a7a6f614dcaf6dd1a202081d09",
+      "assets/generated/painted/sprite/world/ambulance.tres": "2ebf72b941575862d15e55be571772cdd02c5ebed7f586aba2847f71db257a80"
+    }
+  },
+  {
+    "id": "sprite.world.barrier",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single horizontal metal portable construction site roadblock, with worn dirty cream and safety orange diagonal stripes alternating on its long flat top board. Two short dark feet visible at 90 degrees, one near each end. Extremely wide 3.6:1, nearly fill width, entire object length about 3.6 times total width including feet. Strict overhead, like a capital H lying on its side. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/fence_wood.png"
+    ],
+    "allow": [],
+    "shine": 0.23,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/barrier.png": "31365f4398cc8bb8e26a28c6d46d7a97e5c35f7520f378d06d41866e723b4c78",
+      "assets/generated/painted/sprite/world/barrier_n.png": "e2ce5242c3ce4158e0e5b616e16327eea95eb78f36dff1cb0777762832d1984e",
+      "assets/generated/painted/sprite/world/barrier_s.png": "5fdbdfa9e0a9a1df3a6794a02dab79cb581e52b65c092d33627f5f982fb0ab73",
+      "assets/generated/painted/sprite/world/barrier.tres": "04c1e343ef4d5ffd5b692b27ef7b4fe9409a7e9f92d3f0c83bfeac406fa598b5"
+    }
+  },
+  {
+    "id": "sprite.world.bus_shelter",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape 2.2:1, one rectangular roof of a city bus shelter from above. Four dirty frosted blue-grey cracked glass roof panels in a straight row left to right, one with a jagged transparent hole. Corroded pale steel frame. Beneath the glass, a faint wooden bench visible through the glazing. Only the flat canopy itself, horizontal long edge, top view, no sides, no posts. Nearly fill the frame. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.59,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bus_shelter.png": "f5fa05801f7ece1ab40a70fea1731e8a1696b2747f923051b47f970ffbe1b8a6",
+      "assets/generated/painted/sprite/world/bus_shelter_n.png": "d61553757e9b27fbb6465f39654de086d7caaafecabd9fc13f1a094387ab1b26",
+      "assets/generated/painted/sprite/world/bus_shelter_s.png": "14c4a5c5a1eca434c0c21e1fd8cd6e24240b1b88ac6bf60769aaf596a2adc4fe",
+      "assets/generated/painted/sprite/world/bus_shelter.tres": "08f4970abcc5ce82fcf29edd9102c923372c6853ea9babd3da54125ad704f5b2"
+    }
+  },
+  {
+    "id": "sprite.world.car_burnt",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape ratio 2.3:1. This is a variation on the sedan in the second reference. Keep its silhouette, wing mirrors and scale exactly, nose facing RIGHT. One four-door 1980s sedan, faded faded rusty cinnamon brown all over. The car is a severely burned out wreck with half its original faded rusty cinnamon brown color remaining as telltale paint patches on the trunk, sides and bumpers, OUTER shape mostly intact. Roof collapsed inward, black soot, glass gone, dark ripped seats and oxidized crumpled metal exposed. No active fire or smoke. Occupy 95 percent width. No visible sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/car_burnt.png": "1015047295870e24dd52d8232d4391b2a81826f02130034758521ed623dbae5d",
+      "assets/generated/painted/sprite/world/car_burnt_n.png": "d8311ab76c979e5f0493fbb19b3e8508b27af9ab33f0f01d933edc5fc0544c8a",
+      "assets/generated/painted/sprite/world/car_burnt_s.png": "8279be33a62782c9216f00f919f4fa03c4f3086668265bc3731aaea0a8159037",
+      "assets/generated/painted/sprite/world/car_burnt.tres": "36bceb6b2b2df62f7072327d86b0ee35d2fcd782e1f7c945588c007199c4d7e8"
+    }
+  },
+  {
+    "id": "sprite.world.car_burnt_cream",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape ratio 2.3:1. This is a variation on the sedan in the second reference. Keep its silhouette, wing mirrors and scale exactly, nose facing RIGHT. One four-door 1980s sedan, faded pale dirty vanilla cream all over. The car is a severely burned out wreck with half its original pale dirty vanilla cream color remaining as telltale paint patches on the trunk, sides and bumpers, OUTER shape mostly intact. Roof collapsed inward, black soot, glass gone, dark ripped seats and oxidized crumpled metal exposed. No active fire or smoke. Occupy 95 percent width. No visible sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/car_burnt_cream.png": "669f227b372743e0fe2e46c7e6a76c97e5c31f7a7c9f93bdc9651088f4614b17",
+      "assets/generated/painted/sprite/world/car_burnt_cream_n.png": "f66d8e9758da707b37869b52cdcf011ee8181e24cb81765e22e8145bfd74fff7",
+      "assets/generated/painted/sprite/world/car_burnt_cream_s.png": "ec6601d73757cba00ef396c1b5decca76761c8edd9e3871fe448abb508827230",
+      "assets/generated/painted/sprite/world/car_burnt_cream.tres": "f6d03f228cd9bf22634aa86a794aa5fd33a5117454d79a6fa6e57f4176a2bd2f"
+    }
+  },
+  {
+    "id": "sprite.world.car_burnt_olive",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape ratio 2.3:1. This is a variation on the sedan in the second reference. Keep its silhouette, wing mirrors and scale exactly, nose facing RIGHT. One four-door 1980s sedan, faded military olive green all over. The car is a severely burned out wreck with half its original military olive green color remaining as telltale paint patches on the trunk, sides and bumpers, OUTER shape mostly intact. Roof collapsed inward, black soot, glass gone, dark ripped seats and oxidized crumpled metal exposed. No active fire or smoke. Occupy 95 percent width. No visible sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/car_burnt_olive.png": "84681c08e8330ba45b95927c39a073bd275b34d0582513b7c60bba611a48a07a",
+      "assets/generated/painted/sprite/world/car_burnt_olive_n.png": "1a346fbfc08e795670129d2da41831d131f44e2a8115861af9891d4855e27ea9",
+      "assets/generated/painted/sprite/world/car_burnt_olive_s.png": "0e97388b89b5176ce53a807bd790baf469c2ac8637bab7f1e802ad3201791f62",
+      "assets/generated/painted/sprite/world/car_burnt_olive.tres": "cd7e7900137d5832addadaf464fd8fa07e14181d8e1477d713f009b6a5090fca"
+    }
+  },
+  {
+    "id": "sprite.world.car_burnt_teal",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape ratio 2.3:1. This is a variation on the sedan in the second reference. Keep its silhouette, wing mirrors and scale exactly, nose facing RIGHT. One four-door 1980s sedan, faded ocean teal all over. The car is a severely burned out wreck with half its original ocean teal color remaining as telltale paint patches on the trunk, sides and bumpers, OUTER shape mostly intact. Roof collapsed inward, black soot, glass gone, dark ripped seats and oxidized crumpled metal exposed. No active fire or smoke. Occupy 95 percent width. No visible sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/car_burnt_teal.png": "82b7be3cb5e2b0b30ab38b3f1fda6e01d4be16dfebdd5d1889368b0614dc331b",
+      "assets/generated/painted/sprite/world/car_burnt_teal_n.png": "9adb52b246dfbce7fa9c00ac54bf5391c8048fc6096e114142f92c505aa78f15",
+      "assets/generated/painted/sprite/world/car_burnt_teal_s.png": "ca0a60636af6fc38c1266db955e5053027f7e071f43cc634d3e6adae89bc374b",
+      "assets/generated/painted/sprite/world/car_burnt_teal.tres": "130b987caf6aa9be3bd2c32ba3e129a84a4a5dc52627304fcb20562689b53102"
+    }
+  },
+  {
+    "id": "sprite.world.car_sedan_cream",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape ratio 2.3:1. This is a variation on the sedan in the second reference. Keep its silhouette, wing mirrors and scale exactly, nose facing RIGHT. One four-door 1980s sedan, faded pale dirty vanilla cream all over. Weathered but intact shape with long scratches, a cracked windscreen with two wipers and rust spots. Occupy 95 percent width. No visible sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.41,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/car_sedan_cream.png": "9b5b64420ff8dad1916fe263e8d8ed5e5e84c9a7536d718633f0c87d41913770",
+      "assets/generated/painted/sprite/world/car_sedan_cream_n.png": "8ba272a920fc895651148dd35c2dff8578298252f525b842e6d8f15829db38ea",
+      "assets/generated/painted/sprite/world/car_sedan_cream_s.png": "fff9f8482191bd0040dbd21f04a561fb19d23ccab83fc541353e6ebd439c83cc",
+      "assets/generated/painted/sprite/world/car_sedan_cream.tres": "b5b1d07e067bd2b38296a6ab3403ef0ca086bc7d905aa7792b26266ece6df321"
+    }
+  },
+  {
+    "id": "sprite.world.car_sedan_olive",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape ratio 2.3:1. This is a variation on the sedan in the second reference. Keep its silhouette, wing mirrors and scale exactly, nose facing RIGHT. One four-door 1980s sedan, faded military olive green all over. Weathered but intact shape with long scratches, a cracked windscreen with two wipers and rust spots. Occupy 95 percent width. No visible sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.41,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/car_sedan_olive.png": "4303ae30b3d653a25623fe5d9a08b61bf685fae6c8671b2cb2deec7a009b30ae",
+      "assets/generated/painted/sprite/world/car_sedan_olive_n.png": "a2621a7b2421d6ac28f0ae366e16e370acf64a7536f3b4a943bf5b8cf16eee5c",
+      "assets/generated/painted/sprite/world/car_sedan_olive_s.png": "355f6773f0157bee0084848a4d9160ce007c4d68fb57628d3a633ae0355f5303",
+      "assets/generated/painted/sprite/world/car_sedan_olive.tres": "5f1d81f741b566c65e4aea9e277f91ada7ab41768e07f317f68a2fe4354e2cb0"
+    }
+  },
+  {
+    "id": "sprite.world.car_sedan_teal",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape ratio 2.3:1. This is a variation on the sedan in the second reference. Keep its silhouette, wing mirrors and scale exactly, nose facing RIGHT. One four-door 1980s sedan, faded ocean teal all over. Weathered but intact shape with long scratches, a cracked windscreen with two wipers and rust spots. Occupy 95 percent width. No visible sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.41,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/car_sedan_teal.png": "055905aad981b942af09b298524c25a6effbf8ecd85944ef133b1a0f631845ec",
+      "assets/generated/painted/sprite/world/car_sedan_teal_n.png": "e900d006dfbbfbebbce3f2f26a12879cbc051a1b2d0c9f5b2506fdf278bfb201",
+      "assets/generated/painted/sprite/world/car_sedan_teal_s.png": "887d3b9fdd88e45d9f59e18292c501e7207b7540209a4d50725f472d80d23006",
+      "assets/generated/painted/sprite/world/car_sedan_teal.tres": "732c4fe5c14a98f1c85a74241f3b17125e24bd9892f48eb08cd72c41a20cc02b"
+    }
+  },
+  {
+    "id": "sprite.world.floodlight",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One portable construction site work lamp. Straight overhead view of a pair of rectangular charcoal black finned metal lamp housings, one above the other pointing right, attached to a splayed Y-shaped 3 foot yellow tripod base with visible feet. Thin off-white lens strips along RIGHT edges only. Lamps switched OFF. No light cones or glow. Square composition. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/lamp_post.png"
+    ],
+    "allow": [],
+    "shine": 0.36,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/floodlight.png": "0ab60dc49785bbb85b27aa948313247d39602c3d2854525a56d9b05b208522eb",
+      "assets/generated/painted/sprite/world/floodlight_n.png": "8e9a5476603cbaa7b490674f3336054070e2ee69053c6c38d1116410decb6ca5",
+      "assets/generated/painted/sprite/world/floodlight_s.png": "c31a091e3af002f7f43d633a880359071015545c0a6a4e54d3bcbb8411158afb",
+      "assets/generated/painted/sprite/world/floodlight.tres": "b7cc15cd834393709f794eebfd7329579fe9a0996c028eecf01794084d833c1d"
+    }
+  },
+  {
+    "id": "sprite.world.phone_booth",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Square, looking straight down on only the flat square roof of a telephone kiosk, worn teal metal rim with rust, four dirty dark blue-grey glass panes in a two by two arrangement inside divided by two teal metal strips. Subtle crack in one pane. No walls, only square top. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.47,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/phone_booth.png": "2361116233441046efd4f0f4773e34ef2a1ec6b9f4d0fec9bf9b535a8cc90439",
+      "assets/generated/painted/sprite/world/phone_booth_n.png": "cf9127a9197baaa06a6289614dcac19035aba0af89ccac6fb0ad1a4d84b12009",
+      "assets/generated/painted/sprite/world/phone_booth_s.png": "d92c7c8ce7b16ec9bcb8013bd1af4bca3b3cab9b1573f9c0c31511a2bfd1f11e",
+      "assets/generated/painted/sprite/world/phone_booth.tres": "1db900e5834047be4ad6cd98aa0ef607c7c019921289a4e2307ec37e7c0fe36a"
+    }
+  },
+  {
+    "id": "sprite.world.pickup",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape 2.4:1. One weather-beaten faded sage green pickup truck, facing right, roof of cab and cracked dusty black glass over right half, broad dented green hood on right, open pickup bed of grey junk metal ribs and a black spare wheel on left. Narrow chrome trim on bumpers. Fill 96% width, wide cab, no visible sides. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.34,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/pickup.png": "6f1a2699f626c13b0d2d267d3c96b305ab3c5f695bf0871b41f361d8563817c1",
+      "assets/generated/painted/sprite/world/pickup_n.png": "860cd20e6fffbf330fb990879c3a4384596492e8b26cfe0265aebbeefa84c800",
+      "assets/generated/painted/sprite/world/pickup_s.png": "4763d67520afdfb0c968caf43ee18d7bf431d33e48b5dc6736ef4dbf14225182",
+      "assets/generated/painted/sprite/world/pickup.tres": "70efc23680cc3fb72f3ea666031d5df40238fd7ca71da51340cbc89656fe2b94"
+    }
+  },
+  {
+    "id": "sprite.world.rail_track",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape format. A SHORT broad segment of rail track, horizontal. Four very long chunky wooden railroad ties stand vertically across the image from very top to very bottom, spikes hammered into old wood. Two separate rusted metal train rails, one across the very top and another across the very bottom, running horizontally left to right, perfectly parallel. Transparent gaps. The two rails must be as widely separated as possible. Total silhouette forms a wide ladder shape filling the picture, with the rails separated by 70% of picture height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.23,
+    "cutoff": 70,
+    "margin": 2,
+    "lift": 3,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rail_track.png": "48b3bae5f927f8e5b3c925093e6a345c8a6e773ce9ea25b2fc2b6a1141c17642",
+      "assets/generated/painted/sprite/world/rail_track_n.png": "92a23633fe6b23f6a704164cefb4bdc25bda46be57cdbe3151b0ffe5b8c90c59",
+      "assets/generated/painted/sprite/world/rail_track_s.png": "29c1ae406cc768b8a00ab681787ad680cce7f1d1bac7615ba258680ddf9da84f",
+      "assets/generated/painted/sprite/world/rail_track.tres": "27f12e9398d2928339a63b81ccad2e2a3d8b960f85cf99731f3601411fb81e5e"
+    }
+  },
+  {
+    "id": "sprite.world.roof_vent",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Perfect circle. Only the top disk of a round sheet-metal roof extractor vent from directly overhead. Twelve deeply cut radial slanted air slits like a turbine, silvery zinc, small round centre boss. Isolated round silhouette, fine rust and warm metal edges. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/lamp_post.png"
+    ],
+    "allow": [],
+    "shine": 0.4,
+    "cutoff": 70,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/roof_vent.png": "8f43049b07a0d2430ee27dbba4f84d76e91fd0e410bd37c943a0ac9039da88dc",
+      "assets/generated/painted/sprite/world/roof_vent_n.png": "d32fee4ab6dbc505b617b1f3a47d5e783ae473ccf9d8087299db14908ee16582",
+      "assets/generated/painted/sprite/world/roof_vent_s.png": "01eb107578cd4d23e31b7df4132fdff1ddbd83afd8caf1aa003051e913108aef",
+      "assets/generated/painted/sprite/world/roof_vent.tres": "bbd9454bba6d6c15bb832231b53391cbce2265773d62a2e266a40e6dfbb5d268"
+    }
+  },
+  {
+    "id": "sprite.world.sandbags",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Horizontal wide landscape, exactly one barricade of khaki sacking filled with sand, two rows of three or four closely packed military canvas sacks with stitched ends seen vertically from above. A low cover obstacle 2.6 times as long as it is wide. Mud and a few small leaked crumbs of sand. No symbols or labels. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/trash_bag.png"
+    ],
+    "allow": [],
+    "shine": 0.06,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/sandbags.png": "ce3b2bb47b36a5002bf30e6cfa888031b6a65b7311fa3ec15566d8f61ae6e543",
+      "assets/generated/painted/sprite/world/sandbags_n.png": "b445655e1d1f79e82615cdac33061afe9d106a2e96249ad751523b3c13961317",
+      "assets/generated/painted/sprite/world/sandbags_s.png": "a23e972b8d1af1af629e1b12e19128577eb29685f9c12159da47f3db9fc8488a",
+      "assets/generated/painted/sprite/world/sandbags.tres": "036ce69495770296fd55e47b9b39e9ce3840e6c3a3ad132d575fe6bd4d99896d"
+    }
+  },
+  {
+    "id": "sprite.world.school_bus",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide landscape 2.5:1. One short American flat-nose SCHOOL BUS in dirty ochre school yellow with black metal trim. Front facing RIGHT. Flat overhead view: no side windows, no visible sides or tires, only roof, top of windshield and hood at far right, and battered wing mirrors sticking out above and below at far right. Long solid yellow horizontal roof made of many joined flat ribbed sheet metal panels, two very small rectangular cream emergency hatches and faint rust. Parallel black stripes along each long edge of the roof. A very plain roof in the middle to allow for extension. Fill width to within 3 percent each end. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.32,
+    "cutoff": 70,
+    "panel": [
+      491,
+      1053,
+      3
+    ],
+    "margin": 9,
+    "sha256": {
+      "assets/generated/painted/sprite/world/school_bus.png": "cf2a756e264e6651600d4ef9e7761379aea1bfd121826d1f03e741c85d6d6ba8",
+      "assets/generated/painted/sprite/world/school_bus_n.png": "90bfbc23649cbbff8c491d55816ab728607e15910c609539e0f2de192d8cfb5f",
+      "assets/generated/painted/sprite/world/school_bus_s.png": "3980f4c932868b58749e63cbdd9040f4b524a1718ec731207e69d77123a88dd7",
+      "assets/generated/painted/sprite/world/school_bus.tres": "f0ba35734fa96a5442a2ba959104ed18bf6186752d5552acd1d019369e122445"
+    }
+  },
+  {
+    "id": "sprite.world.skylight",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Only a rectangular roof skylight. Three vertical panes of dirty dark blue-grey smoky tinted glass side by side in a wide silver galvanized metal frame with rusty screws. A small jagged dark hole in right pane with radiating cracks. Width 1.35 times height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.66,
+    "cutoff": 70,
+    "lift": 3,
+    "sha256": {
+      "assets/generated/painted/sprite/world/skylight.png": "6a79db4d9e2866d10baaf5bd3b217394d3785bfbfc2ae00f1720dcb173a6ba89",
+      "assets/generated/painted/sprite/world/skylight_n.png": "96115bd04a28058dfdd037df6c7a85adffd38caaf81b6e4cdd2becde74c29588",
+      "assets/generated/painted/sprite/world/skylight_s.png": "4c2da188568217ae5f6c0b89d2742b28ea35da3a489292f54870a2513341d923",
+      "assets/generated/painted/sprite/world/skylight.tres": "b322465b38ce19f97d4e0075e60ef189e99e519d51196943abcb1f5c54600445"
+    }
+  },
+  {
+    "id": "sprite.world.train_car",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide landscape 2:1 aspect ratio. One short broad rectangular roof of a derelict commuter rail carriage horizontal, sheet metal tarnished aluminium grey with thin oxidised teal stripes inset along the two long sides. Weathered spotlight-grey ribbed zinc horizontal metal roof with parallel vertical seams, one black rectangular louvered fan bank centered, flaking paint. Short couplings at each end. Only a narrow glimpse of the side rails along the two long edges. No side windows, no sides, no wheels, only the flat TOP of the box and machinery seen from space exactly. Rectangular metal top fills 96 percent of width and 93 percent of height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.39,
+    "cutoff": 70,
+    "panel": [
+      440,
+      1334,
+      3
+    ],
+    "margin": 12,
+    "sha256": {
+      "assets/generated/painted/sprite/world/train_car.png": "0d6e48083e1353aa84edfe9fae20a0c0543f0eb181ca1398e3313de0af02d64a",
+      "assets/generated/painted/sprite/world/train_car_n.png": "38c8abf90e8f4d0716e78088f03554d6c4fae4025e8ceb913f89dabe80b273e0",
+      "assets/generated/painted/sprite/world/train_car_s.png": "b6c914e1d6d210ce6fe0929c3c3066ed824b5bf814901858af0973b620c76119",
+      "assets/generated/painted/sprite/world/train_car.tres": "f62ca6656f02fa4f21ca47e2ce9823667cfa3ee16c742d0a806bbb1793d64bc0"
+    }
+  },
+  {
+    "id": "sprite.world.van",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape ratio 2.4:1. Fill almost the entire width. A 1980s long, boxy off-white panel VAN with a rectangular ribbed metal roof full of rust speckles, snapped bars of an empty rack, front windscreen black and shattered and narrow dirty blue bonnet facing RIGHT. Two wing mirrors. See only the roof and the windscreen, no visible walls. No plus or marks. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/car_sedan.png"
+    ],
+    "allow": [],
+    "shine": 0.33,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/van.png": "34aa93b92b014a48eb3cb6d376959829f2dc622dfdc0d2d3a6c9f6352c261b85",
+      "assets/generated/painted/sprite/world/van_n.png": "f31f093d249ef0b96d7e8fa1e97e182f2e6aeae058152e6489bf27d27c39dd33",
+      "assets/generated/painted/sprite/world/van_s.png": "728801980f400f562ac98f0cbe55f388dda4db2d002434fa02da9df612c0f1a2",
+      "assets/generated/painted/sprite/world/van.tres": "e81744a33b069731af7777da4d58cde21d6005c5c6b64fa625cf159361da552b"
+    }
+  },
+  {
+    "id": "sprite.world.water_tank",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide landscape format. One single 45 degree pie slice of the steel metal ROOF of a giant water tank, as if cut from a circular pizza into eight identical wedges. The point is at far left, the curved outside edge at the right. The straight top and bottom edges extend diagonally from the left point to the round part and form exactly 45 degrees total at the left vertex. Symmetrical along a horizontal axis through that point. The roof is built of large worn teal-blue steel sheet panels, ring seams, bolt heads, weathered orange-brown rust freckles. A broad curved outer rim of gunmetal steel rings on the right, with a bright metal handrail. It will be duplicated around a central axis so this must be ONLY ONE EIGHTH of the circle. Flat graphic. Width 1.32 times its height. Fill frame to within two percent all around. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.37,
+    "cutoff": 70,
+    "sector": [
+      83,
+      555,
+      9
+    ],
+    "margin": 41,
+    "grain": 6,
+    "lift": 20,
+    "sha256": {
+      "assets/generated/painted/sprite/world/water_tank.png": "93424ff76a60b16cba991fbf2090a00419b3f962b96dc82c8280d9c09202ed6d",
+      "assets/generated/painted/sprite/world/water_tank_n.png": "afde1ba8f3f83bc53417310ce86eb849e44b76ad9ca57e73045c4b1076688b16",
+      "assets/generated/painted/sprite/world/water_tank_s.png": "e5315efb215b49018cb669f2388945aa3be30052dbdd820396a0b00eb002143e",
+      "assets/generated/painted/sprite/world/water_tank.tres": "06d7fccb93b2273340883b7924b9c9036cb8aa9535b6422c605ef25ee7a52a7a"
+    }
+  },
+  {
+    "id": "sprite.world.barrel",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Round weathered oil drum lid from directly overhead. Perfect circle, dull rusty orange brown lacquered steel top with chipped rim and two small bung caps of different size on opposite sides. No side visible at all. No hazard symbols. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.36,
+    "cutoff": 170,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/barrel.png": "458d1ab3aff383f5fa0d311f3bc1ce47db469f6e325f551abe06664dc9edfb10",
+      "assets/generated/painted/sprite/world/barrel_n.png": "8b2e2eb65ba7a03e2cc8ff301349cd8028bd39da584cf0c3efa2b7ab172a27eb",
+      "assets/generated/painted/sprite/world/barrel_s.png": "390adfe83dfd009f7226947df663d72af351129caecdee7dfff4edd2ea241bcb",
+      "assets/generated/painted/sprite/world/barrel.tres": "ece66a3414b9a6842a1edde89a5e3a1c60a747700755f71a694da0c7c831842c"
+    }
+  },
+  {
+    "id": "sprite.world.barrel_blue",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Round faded deep denim-blue oil drum lid from directly overhead. Perfect circle, scratched blue painted steel top with crimped rusty rim and two metal bung caps of different size on opposite sides. No side visible at all. No hazard symbols. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.36,
+    "cutoff": 170,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/barrel_blue.png": "6345b563b43ee70c0318f1c988406b21eb0c6d25993dc05d29f45f82f0057f54",
+      "assets/generated/painted/sprite/world/barrel_blue_n.png": "638a17b5023f223acca2977c48015d51f5e822ae91073fe7b7cbf96d7d46fbe5",
+      "assets/generated/painted/sprite/world/barrel_blue_s.png": "9653452ff66cb9b9111202ba6cadde1bc80c4437ab0b997522d76b928c8a5d0d",
+      "assets/generated/painted/sprite/world/barrel_blue.tres": "bb884bb12167c6e3ca4620697a3f517f622474a91139a76d669edebb4906f1cc"
+    }
+  },
+  {
+    "id": "sprite.world.hydrant",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Top view looking vertically down at round rusty ochre orange fire hydrant cap with a square bolt on top and two short thick brass hose connectors extending symmetrically to the left and right, dark brass short curled chain. Round compact shape. Square composition. Only the top cap and hose outlets, no visible body. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.3,
+    "cutoff": 70,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/hydrant.png": "db5e014cab3ae6dc23c36014505e8dea05ec886f85205ca796a42087ee937684",
+      "assets/generated/painted/sprite/world/hydrant_n.png": "cf5249f4de694d88d3b7e9e06a58fec6084b39ee65570542e9e1e1688ce9510b",
+      "assets/generated/painted/sprite/world/hydrant_s.png": "2af944b10bd014a4c9ee92e4f09d97a5faf992f404659ecac5612e7b2a8aa422",
+      "assets/generated/painted/sprite/world/hydrant.tres": "e2f15fd3d7b5523e25e7725a8ca999db7de9b37d39b80449ea311f67886699e6"
+    }
+  },
+  {
+    "id": "sprite.world.tyre",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One round worn black rubber tyre laying flat without rim. Perfect circle, worn grooves in charcoal sidewall, caked mud. Transparent hole all the way through. Exactly straight above. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/trash_bag.png"
+    ],
+    "allow": [],
+    "shine": 0.06,
+    "cutoff": 170,
+    "margin": 4,
+    "lift": 3,
+    "sha256": {
+      "assets/generated/painted/sprite/world/tyre.png": "8f85abb2bcb13af258737cade74ad7accbf4a16994a822cb192952fb4ffeb16f",
+      "assets/generated/painted/sprite/world/tyre_n.png": "d314dcd5aa2daf627f2147219a56e61e9b315dfbb3fb48ca17022630174352d8",
+      "assets/generated/painted/sprite/world/tyre_s.png": "06e1ad5ed65b616f106768d28511688ce3387d7e75781e0980881a3dc6c78de3",
+      "assets/generated/painted/sprite/world/tyre.tres": "121067e6884211629a7ab720cb1ae426ae88b69e34ccf518aa22d0a6b55e9a50"
+    }
+  },
+  {
+    "id": "sprite.world.barbecue",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Only the top of a round black kettle charcoal barbecue, uncovered, top shows a round wire grate with parallel blackened and rusting steel grill bars, grey spent charcoals underneath. No food, no flame, no lid. Circular plan form. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/trash_bag.png"
+    ],
+    "allow": [],
+    "shine": 0.18,
+    "cutoff": 70,
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/barbecue.png": "3cbec784938a1e0dc429646a02c054b29ec083a26da353e41ad476404045a71e",
+      "assets/generated/painted/sprite/world/barbecue_n.png": "a3aecc56497fa4be143f77a3a764dfd865472531459576a8d121bfaa57ddf321",
+      "assets/generated/painted/sprite/world/barbecue_s.png": "08771dfa95bef6364f41563160467c96dc978ffbafc716e28c4a6ad524719d03",
+      "assets/generated/painted/sprite/world/barbecue.tres": "4fb04ba1dfe50f7d3931efa27e3b52a13a661e01a157e5cc39bc750b465e07bc"
+    }
+  },
+  {
+    "id": "sprite.world.picnic_table",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Rectangular picnic table with two long benches, five parallel weathered old wooden planks running horizontally left to right, exactly one long slat bench above, another below. Brown greying wood, tarnished metal bolts. Transparent gap, two struts tie the benches to the table. Around 1.2 times as wide as high overall. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/fence_wood.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/picnic_table.png": "4f70aa6d328352fd5a75a5b61728475e13aa8d47f4b8d1dea9df71b12570e401",
+      "assets/generated/painted/sprite/world/picnic_table_n.png": "aba9b89964d8194022e49880bfa64b2889d071e4f8d38dbc2029b40a04d66908",
+      "assets/generated/painted/sprite/world/picnic_table_s.png": "259ad337e3a62707e9f4d1fe12d09e377fe0ad9bb843bc351793c519869d2db9",
+      "assets/generated/painted/sprite/world/picnic_table.tres": "e404a2e4922f1e6fce55fe1be2c266f647570f15bdce9380259b6390d39b7966"
+    }
+  },
+  {
+    "id": "sprite.world.playground_slide",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide format 3:1. One simple playground slide seen looking straight down exactly from overhead: a straight long worn teal green recessed metal chute directed horizontally to the RIGHT with two rails of faded mustard along its long edges. A few dark metal ladder rungs extend to the left with transparent gap. Only top of chute and rungs. No side views. Total length over three times the width. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/fence_wood.png"
+    ],
+    "allow": [],
+    "shine": 0.28,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/playground_slide.png": "d8409f05e04890c8e429f7bf5daa43820f30b2bc4dcfb6add11840708d41031d",
+      "assets/generated/painted/sprite/world/playground_slide_n.png": "c66088f326ae8d56ac4d3ea5d757ce4ceae161856309ca513d2b2a4b15dc377a",
+      "assets/generated/painted/sprite/world/playground_slide_s.png": "b0506b03af77d7fa84bb72756163be56cc2a5ce006d8971a7d3ef5ba2cb8f7c9",
+      "assets/generated/painted/sprite/world/playground_slide.tres": "d0a68d85e9a7605943481e99693e0cb51cad96e8d537571a333f7547085e955f"
+    }
+  },
+  {
+    "id": "sprite.world.swing_set",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide format. One playground two seat swing set viewed looking DOWN directly overhead. A single horizontal long slightly rusty blue pipe crossbar going from left edge to right. At both ends it rests on one perpendicular mustard metal tube each, forming a capital H lying on its side. A pair of narrow black swing seats hangs just below the main pipe held with thin chains. Transparent gaps. The total shape should be 1.75 times wider than tall. Do not depict in side profile, no front or side view. Rust and wear. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/lamp_post.png"
+    ],
+    "allow": [],
+    "shine": 0.26,
+    "cutoff": 70,
+    "sha256": {
+      "assets/generated/painted/sprite/world/swing_set.png": "75513c4a75126c475248a20fe2a0be066037db92a0b619da1d138c10143bb55b",
+      "assets/generated/painted/sprite/world/swing_set_n.png": "915f85e8bda6f81b48326e6c4d4cd2c2bb1db21f8f88f5b8e3fd227151b6a1a2",
+      "assets/generated/painted/sprite/world/swing_set_s.png": "ccd4bf76926f4ac92a2f7abd2176da1ecd491bc393af52ad4718d2d0a393d65f",
+      "assets/generated/painted/sprite/world/swing_set.tres": "90c6d8844928e0198dbe83fe7a0d8954489cb0dce8547d3070553a7d1433b9ea"
+    }
+  },
+  {
+    "id": "sprite.world.traffic_cone",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A weathered safety orange and cream reflective traffic cone viewed vertically down directly onto its top: perfect concentric rusty-orange, ivory and orange rings and a dark round central hole, on a dark square rubber base with rounded corners. Like a bullseye on black square. Only circular top opening visible. Do not depict in profile. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/mailbox.png"
+    ],
+    "allow": [],
+    "shine": 0.1,
+    "cutoff": 170,
+    "margin": 4,
+    "lift": 3,
+    "sha256": {
+      "assets/generated/painted/sprite/world/traffic_cone.png": "31d07fb4edbb723cd0c0b467476376d75522b8f6516a0600e700437ec895fb74",
+      "assets/generated/painted/sprite/world/traffic_cone_n.png": "c8c8567658a7ec96ba3f4575282400325c8a90cd440906d5aa11bd03b9697384",
+      "assets/generated/painted/sprite/world/traffic_cone_s.png": "49a3b9438071b62b6fe44b3215e26c967e67f7fc701618020afb47a25d879dd5",
+      "assets/generated/painted/sprite/world/traffic_cone.tres": "7552d9a61c472ff128a2751132ebfa1abf8fefc80a70ecc46f1ad7d763705f34"
+    }
+  },
+  {
+    "id": "sprite.world.fence_chain",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Ultra-thin, long horizontal length of rusted chainlink fence from strictly overhead. Wide format, stretch to the full image width. Just one very thin straight galvanized gray steel top tube with some wire and twists below, three very small flat circular post caps seen from above at left, middle and right. Like the wooden fence in the last reference in proportions (length 20 x depth!). Thin straight line running parallel to horizontal edges, no visible vertical surfaces. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/fence_wood.png"
+    ],
+    "allow": [],
+    "shine": 0.37,
+    "cutoff": 70,
+    "margin": 2,
+    "crop": [
+      0,
+      0,
+      1112,
+      724
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/world/fence_chain.png": "6c1e7a63f2d2c32d21fe29325005a1b5ada4fae71dd4795bca518fa6ead97f38",
+      "assets/generated/painted/sprite/world/fence_chain_n.png": "0093035db16caa8f14c49609db42241f725be030d2f3f6815e07542d5605de01",
+      "assets/generated/painted/sprite/world/fence_chain_s.png": "957feafadd62c723cfad15e291a68395b2315852422637f4e84ba4c8f6f2cbb3",
+      "assets/generated/painted/sprite/world/fence_chain.tres": "859b7a784b2aee21ea22d03f325c5fb2ea795673c31ff82f330da3a39664219c"
+    }
+  },
+  {
+    "id": "sprite.world.fence_picket",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Very wide format, single long horizontal run of broken, chalky cream painted wooden picket fence. Extremely slender line twenty times as long as it is thick. Seen from the sky, reveal only a long thin dark wood horizontal plank with many tiny off-white square end grain caps spaced along it. Nothing standing up. Like the second reference, weather-beaten white paint. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/fence_wood.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "cutoff": 70,
+    "margin": 2,
+    "crop": [
+      0,
+      0,
+      1117,
+      724
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/world/fence_picket.png": "38413312c23cc89403de5fff41bef1ed5bf136b3c78b448d530315f724b6a00e",
+      "assets/generated/painted/sprite/world/fence_picket_n.png": "21085f8109880ed8613fc17c728717ed03949f2b345ff622106986b38b814296",
+      "assets/generated/painted/sprite/world/fence_picket_s.png": "85663d276e1a92637d7374b9e09e93e42cd14a6d9174db6acb0cb3c3be2b4e6c",
+      "assets/generated/painted/sprite/world/fence_picket.tres": "15bb30223e24c4de368066f206649062a6deb89745758184fad183e2af34f391"
+    }
+  }
+]
