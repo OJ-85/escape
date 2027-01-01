@@ -2,7 +2,7 @@
   {
     "id": "tile.millrace.wall",
     "type": "tile",
-    "path": "assets/generated/sprites/world/wall_brick.tres",
+    "path": "assets/generated/painted/tile/world/wall_brick.tres",
     "size": [
       512,
       512
@@ -17,7 +17,7 @@
   {
     "id": "tile.millrace.floor",
     "type": "tile",
-    "path": "assets/generated/sprites/world/concrete.tres",
+    "path": "assets/generated/painted/tile/world/concrete.tres",
     "size": [
       512,
       512
@@ -32,7 +32,7 @@
   {
     "id": "tile.millrace.roof",
     "type": "tile",
-    "path": "assets/generated/sprites/world/roof_tar.tres",
+    "path": "assets/generated/painted/tile/world/roof_tar.tres",
     "size": [
       512,
       512

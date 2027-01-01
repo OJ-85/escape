@@ -200,40 +200,76 @@ sprite.people.survivor_head,ART-22,existing,64,64,32,32,
 sprite.people.survivor_leg,ART-22,existing,64,32,14,16,
 sprite.people.survivor_torso,ART-22,existing,80,112,40,56,
 tile.world.asphalt,ART-30,existing,512,512,0,0,
+tile.world.asphalt_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.ballast,ART-30,existing,512,512,0,0,
+tile.world.ballast_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.concrete,ART-30,existing,512,512,0,0,
+tile.world.concrete_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.dirt,ART-30,existing,512,512,0,0,
+tile.world.dirt_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.edge,ART-30,existing,512,512,0,0,
+tile.world.edge_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor,ART-30,existing,512,512,0,0,
+tile.world.floor_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor_carpet,ART-30,existing,512,512,0,0,
+tile.world.floor_carpet_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor_carpet_green,ART-30,existing,512,512,0,0,
+tile.world.floor_carpet_green_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor_clinic,ART-30,existing,512,512,0,0,
+tile.world.floor_clinic_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor_grate,ART-30,existing,512,512,0,0,
+tile.world.floor_grate_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor_gym,ART-30,existing,512,512,0,0,
+tile.world.floor_gym_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor_lino,ART-30,existing,512,512,0,0,
+tile.world.floor_lino_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor_school,ART-30,existing,512,512,0,0,
+tile.world.floor_school_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.floor_wood,ART-30,existing,512,512,0,0,
+tile.world.floor_wood_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.forest,ART-30,existing,512,512,0,0,
+tile.world.forest_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.grass,ART-30,existing,512,512,0,0,
+tile.world.grass_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.gravel,ART-30,existing,512,512,0,0,
+tile.world.gravel_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.growth,ART-30,existing,512,512,0,0,
+tile.world.growth_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.mud,ART-30,existing,512,512,0,0,
+tile.world.mud_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.obstacle,ART-30,existing,512,512,0,0,
+tile.world.obstacle_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.parking,ART-30,existing,512,512,0,0,
+tile.world.parking_b,ART-30,new,512,512,0,0,shared edge variant
+tile.world.parking_c,ART-30,new,512,512,0,0,shared edge variant
 tile.world.roof,ART-30,existing,512,512,0,0,
+tile.world.roof_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.roof_metal,ART-30,existing,512,512,0,0,
+tile.world.roof_metal_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.roof_shingle,ART-30,existing,512,512,0,0,
+tile.world.roof_shingle_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.roof_tar,ART-30,existing,512,512,0,0,
+tile.world.roof_tar_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.tunnel,ART-30,existing,512,512,0,0,
+tile.world.tunnel_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.wall,ART-30,existing,512,512,0,0,
+tile.world.wall_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.wall_block,ART-30,existing,512,512,0,0,
+tile.world.wall_block_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.wall_brick,ART-30,existing,512,512,0,0,
+tile.world.wall_brick_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.wall_metal,ART-30,existing,512,512,0,0,
+tile.world.wall_metal_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.wall_plaster,ART-30,existing,512,512,0,0,
+tile.world.wall_plaster_b,ART-30,new,512,512,0,0,shared edge variant
 tile.world.wall_wood,ART-30,existing,512,512,0,0,
+tile.world.wall_wood_b,ART-30,new,512,512,0,0,shared edge variant
 tile.worldgen.floor,ART-30,existing,512,512,0,0,
+tile.worldgen.floor_b,ART-30,new,512,512,0,0,shared edge variant
 tile.worldgen.roof,ART-30,existing,512,512,0,0,
+tile.worldgen.roof_b,ART-30,new,512,512,0,0,shared edge variant
 tile.worldgen.wall,ART-30,existing,512,512,0,0,
+tile.worldgen.wall_b,ART-30,new,512,512,0,0,shared edge variant
 sprite.millrace.gravestone,ART-32,existing,112,160,56,80,
 sprite.millrace.pew,ART-32,existing,272,72,136,36,
 sprite.millrace.pump,ART-32,existing,432,144,216,72,

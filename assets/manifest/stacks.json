@@ -2,7 +2,7 @@
   {
     "id": "tile.stacks.wall",
     "type": "tile",
-    "path": "assets/generated/sprites/world/wall_metal.tres",
+    "path": "assets/generated/painted/tile/world/wall_metal.tres",
     "size": [
       512,
       512
@@ -17,7 +17,7 @@
   {
     "id": "tile.stacks.floor",
     "type": "tile",
-    "path": "assets/generated/sprites/world/concrete.tres",
+    "path": "assets/generated/painted/tile/world/concrete.tres",
     "size": [
       512,
       512
@@ -32,7 +32,7 @@
   {
     "id": "tile.stacks.roof",
     "type": "tile",
-    "path": "assets/generated/sprites/world/roof_metal.tres",
+    "path": "assets/generated/painted/tile/world/roof_metal.tres",
     "size": [
       512,
       512

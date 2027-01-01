@@ -1,0 +1,2431 @@
+[
+  {
+    "id": "tile.world.asphalt",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Cool faded slate-grey #4b4c4d city road surface, compacted fine dark asphalt with sporadic worn aggregate showing silvery flecks. Very subtle areas of fine crazing and dull rubber scuffs disappear into the tarmac. No long cracks, lane markings or sharp lines. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.24,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      70,
+      73,
+      76
+    ],
+    "contrast": 0.68,
+    "sha256": {
+      "assets/generated/painted/tile/world/asphalt.png": "b438326621f0367a12a5ad0d5a19215ca572c86cc998c74a93ba3dbc27175fa0",
+      "assets/generated/painted/tile/world/asphalt_n.png": "029039236bdfb69e7268ff3c776e33c35b503d17a4e1cdcaccb90b510a8e4b82",
+      "assets/generated/painted/tile/world/asphalt_s.png": "fbcfd621697831b8b14319341873171ca8c1848119d272d2ee24e866b67d0166",
+      "assets/generated/painted/tile/world/asphalt.tres": "3218d9c2580d70170333c3fdba3ac26a7b338b4c0bda7e3333e70693d35ddf3a"
+    }
+  },
+  {
+    "id": "tile.world.asphalt_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Cool faded slate-grey #4b4c4d city road surface, compacted fine dark asphalt with sporadic worn aggregate showing silvery flecks. Very subtle areas of fine crazing and dull rubber scuffs disappear into the tarmac. No long cracks, lane markings or sharp lines. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.24,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      70,
+      73,
+      76
+    ],
+    "contrast": 0.68,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/asphalt_b.png": "64e30c962cac1cd501e445ab122390bd2e5c8c863d69f47be5bd25573d0c63e5",
+      "assets/generated/painted/tile/world/asphalt_b_n.png": "0a18180ca5aa5a21cf83d70d077e3662280e0b686abb5f96ca6bb6480315d192",
+      "assets/generated/painted/tile/world/asphalt_b_s.png": "5b406553cf1a313424bf265c4a6d67d2d0f39cad867d22356301ae94f89622d3",
+      "assets/generated/painted/tile/world/asphalt_b.tres": "3ebc7c73e9e211bd08ce4c5126d7043ca77df0d5f2b3f661775accdfdcc855ec"
+    }
+  },
+  {
+    "id": "tile.world.concrete",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A sidewalk of large square poured concrete slabs in warm grey #7d7a70, isolated flecks of grit, subtle scuffing and tiny moss in thin joints. Strict regular grid SIX columns by FOUR rows with every slab exactly square, perfectly horizontal and vertical joints exactly parallel to the canvas axes. Hairline joints only. Each slab a metre across. Narrow chipped seams at all canvas edges. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      114,
+      111,
+      102
+    ],
+    "contrast": 0.78,
+    "sha256": {
+      "assets/generated/painted/tile/world/concrete.png": "c1d9e4621eec0a9b5c161d7efe704b7ba2cb43c9113dec48cde3fd54f686533d",
+      "assets/generated/painted/tile/world/concrete_n.png": "b3197553b273cddb295689511825171cf629aa205d42ce0cd2c30f32d9fa10cb",
+      "assets/generated/painted/tile/world/concrete_s.png": "d8d11fa082f30856e1105f3944efdc1d417d814b0211d3e3f7f0cf67ee1dbcc7",
+      "assets/generated/painted/tile/world/concrete.tres": "9cd0c7d85f3b9a4f673f7b1a36cefbfba355f20e59e1a355927c486ee3b58bed"
+    }
+  },
+  {
+    "id": "tile.world.concrete_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A sidewalk of large square poured concrete slabs in warm grey #7d7a70, isolated flecks of grit, subtle scuffing and tiny moss in thin joints. Strict regular grid SIX columns by FOUR rows with every slab exactly square, perfectly horizontal and vertical joints exactly parallel to the canvas axes. Hairline joints only. Each slab a metre across. Narrow chipped seams at all canvas edges. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      114,
+      111,
+      102
+    ],
+    "contrast": 0.78,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/concrete_b.png": "a9777fbe8e73be89ab4eaf2a0449058fe64578497baca06c1d9095f3f49a1b59",
+      "assets/generated/painted/tile/world/concrete_b_n.png": "a07391b7bb698da18870a74ca3ea8a924319b77b9c89b12d63a05b3611e8b86b",
+      "assets/generated/painted/tile/world/concrete_b_s.png": "ed76a744ae3f562185516e65a022e68ee8ed2786602c057a55220f85953cae99",
+      "assets/generated/painted/tile/world/concrete_b.tres": "1cd35fe0508d6bd4f2a50a3a53689501c8adc76fb816dd12fb53ce6280fcde47"
+    }
+  },
+  {
+    "id": "tile.world.dirt",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A trampled earthen footpath surface of warm umber #5c4d3c, thin baked crust, shallow scuffs, compacted bare earth with very small crushed pale pebbles, isolated dry straw fragments, no growing grass, no footprints, no distinct tracks, no border. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      90,
+      76,
+      62
+    ],
+    "contrast": 0.89,
+    "sha256": {
+      "assets/generated/painted/tile/world/dirt.png": "9d1d4a2dae96d0fd1e17bd05b8385a4fb998f31099b475d783615630fe674bf7",
+      "assets/generated/painted/tile/world/dirt_n.png": "60156368220dd653a912c2db8ca15daf666184cebe7098e75603cfbca56e2ae0",
+      "assets/generated/painted/tile/world/dirt_s.png": "f314ab606ca50a1f620c8011bc0bf58edd7a8cf9329167e149a37c707cce8f5b",
+      "assets/generated/painted/tile/world/dirt.tres": "31199648ffeacfbb5a1bd7cdcb476e3babf9c92e3a6dd3ce0cbe56306dbb0b0e"
+    }
+  },
+  {
+    "id": "tile.world.dirt_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A trampled earthen footpath surface of warm umber #5c4d3c, thin baked crust, shallow scuffs, compacted bare earth with very small crushed pale pebbles, isolated dry straw fragments, no growing grass, no footprints, no distinct tracks, no border. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      90,
+      76,
+      62
+    ],
+    "contrast": 0.89,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/dirt_b.png": "cb53e703cfcc4c91e428a524cafc15822675df2af662f353c84a4f488a20e604",
+      "assets/generated/painted/tile/world/dirt_b_n.png": "82b3a0904a62ed3094d1b0dc5d89cfac200cc4537e184dc5099e86e1c3045f82",
+      "assets/generated/painted/tile/world/dirt_b_s.png": "8c08512f5f7062b286e83fa2a6ac9f902818c96056a7112d38867d435a557523",
+      "assets/generated/painted/tile/world/dirt_b.tres": "816cbd9a94dc8c7a741085af2c5306f38bed0619478f0e986ca47ed90c478799"
+    }
+  },
+  {
+    "id": "tile.world.edge",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A roof parapet coping pattern: SIX columns by FOUR rows of perfectly aligned square pale limestone caps, each exactly one metre square. Chipped narrow bevel around a subtly inset rectangular top on every cap, shallow thin dark joints, dusty pale grey, a whisper of green moss. Joints strictly horizontal and vertical, even at canvas edges. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.16,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      122,
+      116,
+      102
+    ],
+    "contrast": 0.9,
+    "sha256": {
+      "assets/generated/painted/tile/world/edge.png": "2f71f9cc0a22186d4525130596f794232ffa4e82f2b7bf3757bec62fcb183e3f",
+      "assets/generated/painted/tile/world/edge_n.png": "91e0bb1d777c15cde51265d48c54501874921f349031ff4570e380079292de93",
+      "assets/generated/painted/tile/world/edge_s.png": "e7ad465523059bb90264a90a05a1cfd85054d958c2a2c2a3456cde435076168b",
+      "assets/generated/painted/tile/world/edge.tres": "e3b9fa58516aa9c347d82b73c25d02b08c48c55a9e682ef35589034302e8d351"
+    }
+  },
+  {
+    "id": "tile.world.edge_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A roof parapet coping pattern: SIX columns by FOUR rows of perfectly aligned square pale limestone caps, each exactly one metre square. Chipped narrow bevel around a subtly inset rectangular top on every cap, shallow thin dark joints, dusty pale grey, a whisper of green moss. Joints strictly horizontal and vertical, even at canvas edges. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.16,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      122,
+      116,
+      102
+    ],
+    "contrast": 0.9,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/edge_b.png": "fc684b66b5e9d89e29f77583946d9aff900e7a831c6fd0651c8bc45f6abc4f46",
+      "assets/generated/painted/tile/world/edge_b_n.png": "c00e5e3985a50d13b68b0f4040f0a28d0025d34a3999f18996159d154b905b7b",
+      "assets/generated/painted/tile/world/edge_b_s.png": "161228b21c8204ecfb7c762cd64f33b46bcac4bb7b867e4c8c9f4700bc41e848",
+      "assets/generated/painted/tile/world/edge_b.tres": "9542b8a655ad6abf1bfe0fe7305d76f75c8d5f3f1ab34784a364ebaf5c00aa14"
+    }
+  },
+  {
+    "id": "tile.world.floor",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Plain indoor poured concrete screed, dusty warm grey. Soft trowel strokes, worn stippling, a few tiny nicks in the finish and faint grime. Unbroken industrial concrete with no seams, joints, strong marks, plants or cracks. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      112,
+      110,
+      101
+    ],
+    "contrast": 0.84,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor.png": "977263637e9c8777ec0834b81f45fed83b1a102ebe6803714728c02fc119544b",
+      "assets/generated/painted/tile/world/floor_n.png": "324bb0c015f6064b51e7b183dd8d1a435bc6b1763c9bc1540df61beca6c806ee",
+      "assets/generated/painted/tile/world/floor_s.png": "63855cf0d09241d6cc558d0b62756f2ee5052b9c73b5ab2108c379295332907f",
+      "assets/generated/painted/tile/world/floor.tres": "2d0e6ebd475345fd05b86b8496d5d33ce34f92f131b19078e59b74ad259f0ec0"
+    }
+  },
+  {
+    "id": "tile.world.floor_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Plain indoor poured concrete screed, dusty warm grey. Soft trowel strokes, worn stippling, a few tiny nicks in the finish and faint grime. Unbroken industrial concrete with no seams, joints, strong marks, plants or cracks. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      112,
+      110,
+      101
+    ],
+    "contrast": 0.84,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_b.png": "4936f76422df782a4aaae2de91f6e33e05ee5c8bb836c5eb5054ddb93cef4c20",
+      "assets/generated/painted/tile/world/floor_b_n.png": "e426b99c565bdef3a5b50279a2ee2c6456bac2b9e1f709f32a59db9064210018",
+      "assets/generated/painted/tile/world/floor_b_s.png": "30589c56c22cad03b701145b70dd7fa3696a0c439a5465367ac3195e4ca3daf4",
+      "assets/generated/painted/tile/world/floor_b.tres": "9c4033d0a31f2d52d468423a6698474590eb88b6ae75e6e13f241a0364cc8794"
+    }
+  },
+  {
+    "id": "tile.world.floor_carpet",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Faded brownish charcoal commercial indoor carpet. Close tight parallel ribs in the weave running horizontally, worn flat in soft irregular places. A few faint bleach marks and discoloured flecks. Dry dusty house floor. Completely continuous, no cuts, panels, seams or stones. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.025,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      83,
+      77,
+      73
+    ],
+    "contrast": 0.78,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_carpet.png": "e73ce1b537220b840488053bb6a2ffe41744b3df3719023cf7fcc02c55c46242",
+      "assets/generated/painted/tile/world/floor_carpet_n.png": "c86b55f98c7ead3cdef33b3651be5cbd4f602fe3b821b20efa930e7e6adbd9be",
+      "assets/generated/painted/tile/world/floor_carpet_s.png": "63f102bdabb7e1201f22ae58f4544903c7c26343c395c2b9ef2ac01dc1aa5887",
+      "assets/generated/painted/tile/world/floor_carpet.tres": "7eb03025ec0d2486da1e5cea509bcfc9339004d395c8830111c7ee5316b4f4d9"
+    }
+  },
+  {
+    "id": "tile.world.floor_carpet_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Faded brownish charcoal commercial indoor carpet. Close tight parallel ribs in the weave running horizontally, worn flat in soft irregular places. A few faint bleach marks and discoloured flecks. Dry dusty house floor. Completely continuous, no cuts, panels, seams or stones. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.025,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      83,
+      77,
+      73
+    ],
+    "contrast": 0.78,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_carpet_b.png": "04fa30d91f45e02c2d3ba8a51d4c4b9da724d8863be5eb139305f079fe876b8c",
+      "assets/generated/painted/tile/world/floor_carpet_b_n.png": "bced5b83cb46d0e35dc4f7bbe325fb1bc9f1c9c8ff1d2d05353c862315e18d51",
+      "assets/generated/painted/tile/world/floor_carpet_b_s.png": "73df1764d1b9c0677301008bbca810959d948f9423193d9375a9c8040d32e8ec",
+      "assets/generated/painted/tile/world/floor_carpet_b.tres": "06ff43bcaa53a70228b213e05cf1e046e5988f59abcc537a48b9c838bd751a98"
+    }
+  },
+  {
+    "id": "tile.world.floor_carpet_green",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Dull forest green woven institutional wall-to-wall carpet, flecked with faded flax thread, slightly flattened and matted with use. Fine herringbone texture with subtle soft patches of discolouration. Continuous, no seams, loose threads, stones or cracks. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.025,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      88,
+      93,
+      76
+    ],
+    "contrast": 0.83,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_carpet_green.png": "abb8251b857c078b9642bcd34b91975b01012a20ac4cb9aaf95414295ce9ff03",
+      "assets/generated/painted/tile/world/floor_carpet_green_n.png": "981f8522c0b9b303320acc7817294d485c738ec90ca2b34dfa1d4c14a4d6e103",
+      "assets/generated/painted/tile/world/floor_carpet_green_s.png": "e68dd486efa1baed6f42bfd441d1847f24b3711464d468eec0b96727d7ef62f3",
+      "assets/generated/painted/tile/world/floor_carpet_green.tres": "96599402e34336ae0e78eb2875f6571238c71e000efbe9066620b69776c6e483"
+    }
+  },
+  {
+    "id": "tile.world.floor_carpet_green_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Dull forest green woven institutional wall-to-wall carpet, flecked with faded flax thread, slightly flattened and matted with use. Fine herringbone texture with subtle soft patches of discolouration. Continuous, no seams, loose threads, stones or cracks. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.025,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      88,
+      93,
+      76
+    ],
+    "contrast": 0.83,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_carpet_green_b.png": "a44ff2afdaae1c9dbaa91c0b4b72aa161d3a3f6db24ae7486cf97724b8c90aea",
+      "assets/generated/painted/tile/world/floor_carpet_green_b_n.png": "58176dc04911b9f61f555ca1b96672a4a5d46670bc4fa0f2399114a32609a6c1",
+      "assets/generated/painted/tile/world/floor_carpet_green_b_s.png": "414f24e52e9158844dad6443cc265b5976550a44b143a910421d0a7d3185ca76",
+      "assets/generated/painted/tile/world/floor_carpet_green_b.tres": "9157131906a923c49a484a7139d7c451a773122c22bf9d5383cf52861b4db8f3"
+    }
+  },
+  {
+    "id": "tile.world.floor_clinic",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. An institutional clinic floor of plain warm ivory-grey worn vinyl squares. TWELVE columns by EIGHT rows of equal tiles, each 50 centimetres square. Hairline straight pale grey joints. Smooth cloudy surfaces, faint scratches, tiny heel scuffs. All tiles are pale and a similar colour. No moss, cracks, stone or large dirt patches. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.26,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      132,
+      129,
+      117
+    ],
+    "contrast": 0.95,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_clinic.png": "bdca9607234cc14669eb00afce08c14d76bdd6234b741e22c02870e74178584f",
+      "assets/generated/painted/tile/world/floor_clinic_n.png": "54b9ef57d4d18d2984ab97b38af8579b2b782f835bcde9fd670611a131e006f9",
+      "assets/generated/painted/tile/world/floor_clinic_s.png": "7582609cde1d9ee727dabca74e8371b675b70b9a60d585d7daab79aa53910df8",
+      "assets/generated/painted/tile/world/floor_clinic.tres": "bdcab5e63d9bcd81431b65e8697909a00a1283604de1f4d07c21d54c056710c3"
+    }
+  },
+  {
+    "id": "tile.world.floor_clinic_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. An institutional clinic floor of plain warm ivory-grey worn vinyl squares. TWELVE columns by EIGHT rows of equal tiles, each 50 centimetres square. Hairline straight pale grey joints. Smooth cloudy surfaces, faint scratches, tiny heel scuffs. All tiles are pale and a similar colour. No moss, cracks, stone or large dirt patches. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.26,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      132,
+      129,
+      117
+    ],
+    "contrast": 0.95,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_clinic_b.png": "a1642fe4ac6d4bfd57bdd6affd0a603b637de51896db8279ea2a638459f14aad",
+      "assets/generated/painted/tile/world/floor_clinic_b_n.png": "40e5d247108685014ea9b966ea2268930858d3aea9b450f7808d372e2ad8d4d0",
+      "assets/generated/painted/tile/world/floor_clinic_b_s.png": "6ccd5b16b77a4d6483d91d31ad6d96808bba91cfcc523ee6928cf431c31c1a2c",
+      "assets/generated/painted/tile/world/floor_clinic_b.tres": "fee345c8e473ba8216e41b4630926700db47679b4a6aa8c1fe60b26b520ac463"
+    }
+  },
+  {
+    "id": "tile.world.floor_gym",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Gymnasium interior floor of faded warm maple varnished hardwood narrow horizontal planks across the full width, very fine parallel seams. Thirty-two narrow horizontal courses of floorboards. Staggered joints, subtle curls of maple grain and faint rubber sole marks. Unmarked, absolutely NO sports court lines. No stone or tile. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.32,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      124,
+      105,
+      82
+    ],
+    "contrast": 0.89,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_gym.png": "10b24f56977d42f8dab26319f5d2298b48c0bbc949067597ac140db852875b6c",
+      "assets/generated/painted/tile/world/floor_gym_n.png": "2850048518c9f9f3ef2adb9cabf40fe974dc60ee76791e68df03281f450119a1",
+      "assets/generated/painted/tile/world/floor_gym_s.png": "0ba18a2553c23668c4319ed00ca9a4d9ae69202632fd01acb973b553a98b284d",
+      "assets/generated/painted/tile/world/floor_gym.tres": "0f9287c6b1a88bce97cd11a7ee248c601cf9f8799fb3eb745b4916367eda9e31"
+    }
+  },
+  {
+    "id": "tile.world.floor_gym_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Gymnasium interior floor of faded warm maple varnished hardwood narrow horizontal planks across the full width, very fine parallel seams. Thirty-two narrow horizontal courses of floorboards. Staggered joints, subtle curls of maple grain and faint rubber sole marks. Unmarked, absolutely NO sports court lines. No stone or tile. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.32,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      124,
+      105,
+      82
+    ],
+    "contrast": 0.89,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_gym_b.png": "4021e2b65b60e8ef4ea986b65e3c3a23ba4f57c2783f8e06bec7782230857e16",
+      "assets/generated/painted/tile/world/floor_gym_b_n.png": "d82dd65a92d5851f4c85f175651bede10bd1c14a27a42e6c22e6d6b1b0eef55c",
+      "assets/generated/painted/tile/world/floor_gym_b_s.png": "ba22a4c025cbd2ee2ecdb2c3cbbba7dd555b139a90b7e88e7cd8c683c64c366d",
+      "assets/generated/painted/tile/world/floor_gym_b.tres": "d6acf81e18b9a86d4678585461897c78d6abb86a59a3daad8adf07d25cb897db"
+    }
+  },
+  {
+    "id": "tile.world.floor_lino",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Perfectly even checkerboard linoleum floor in two muted colours of old khaki and dark desaturated olive. Strict TWELVE columns by EIGHT rows of 50cm squares, alternating exactly in every direction like a chessboard. Straight fine joints. Faint scuffs, wax and wispy marble streaks on each. No moss or concrete. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.17,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      109,
+      109,
+      91
+    ],
+    "contrast": 0.58,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_lino.png": "2b62d1cfdc30ab7fb889d741d12a2c7ac1b9ebf880667f95b145a01259d8f3c2",
+      "assets/generated/painted/tile/world/floor_lino_n.png": "dabd5aca642a8d75cad9db1a9458243e6aa4945db32635498e8db949bab76f2b",
+      "assets/generated/painted/tile/world/floor_lino_s.png": "26d01968e4cc4fd4a282fea34c049f87411c323b6e5608304a70314a66917708",
+      "assets/generated/painted/tile/world/floor_lino.tres": "300a6c4e5abd84eddc3ccfcfb7a33f03cbb435a99af29aea5db04c5fd4fa1f11"
+    }
+  },
+  {
+    "id": "tile.world.floor_lino_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Perfectly even checkerboard linoleum floor in two muted colours of old khaki and dark desaturated olive. Strict TWELVE columns by EIGHT rows of 50cm squares, alternating exactly in every direction like a chessboard. Straight fine joints. Faint scuffs, wax and wispy marble streaks on each. No moss or concrete. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.17,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      109,
+      109,
+      91
+    ],
+    "contrast": 0.58,
+    "grain": 4,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_lino_b.png": "79d6a553a0396681f8cd216ada878181346bf1c23a747d038db953e6483fa7f3",
+      "assets/generated/painted/tile/world/floor_lino_b_n.png": "bc5237d4c38baedf525f1af9ae7892903d72ceb1bc737cf1f295fcf25db882a6",
+      "assets/generated/painted/tile/world/floor_lino_b_s.png": "8cfacd643684e4f8a15bdca6be502fae4cd71bcc1315e6ac30a79e4f869befa5",
+      "assets/generated/painted/tile/world/floor_lino_b.tres": "357d655c9a10439a608b50cb246beeb36c3578ca14ade2ab12f653860ab358d2"
+    }
+  },
+  {
+    "id": "tile.world.floor_school",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A faded jade green old school hallway linoleum floor, TWELVE columns by EIGHT rows of equal squares with straight very fine seams. Mostly muted dull green-sage mottled with darker sage, about one square in six muted old beige as if replaced. Tiny flecks of old grease, worn vinyl and subtle boot scuffs. No moss or concrete. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.19,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      84,
+      98,
+      89
+    ],
+    "contrast": 0.7,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_school.png": "09f3784ed8d6ffda614885f7cb9c9025959f5d99b5b480d9e7c29681772fa0a2",
+      "assets/generated/painted/tile/world/floor_school_n.png": "79a4d460479114dc23c3a86eba58183d855e948dab04677198e0cc414be4bce2",
+      "assets/generated/painted/tile/world/floor_school_s.png": "1ca55531cd16b65a52856b1d7a62e2f0a67a9d6e8eedafdc44ede7765f8ad127",
+      "assets/generated/painted/tile/world/floor_school.tres": "dba0baa792b8d0d2acaf5e5e595f55f8df71592ebf2fa4b1547c3299bfef3d1b"
+    }
+  },
+  {
+    "id": "tile.world.floor_school_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A faded jade green old school hallway linoleum floor, TWELVE columns by EIGHT rows of equal squares with straight very fine seams. Mostly muted dull green-sage mottled with darker sage, about one square in six muted old beige as if replaced. Tiny flecks of old grease, worn vinyl and subtle boot scuffs. No moss or concrete. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.19,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      84,
+      98,
+      89
+    ],
+    "contrast": 0.7,
+    "grain": 4,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_school_b.png": "b4162076abf178d04d376634358a4927c296535139e9a3c5518eb0b0aaa401b2",
+      "assets/generated/painted/tile/world/floor_school_b_n.png": "d25baedbb2602b083cea05ffb560485fe03f5644d73b9dc053460661dcd7c464",
+      "assets/generated/painted/tile/world/floor_school_b_s.png": "c3bb3de17486ccf729a1d7c5c2431c94682c0accfb4a4576af78ff2f3c103320",
+      "assets/generated/painted/tile/world/floor_school_b.tres": "ab5499630b7965a7bfcfff322a5ae714035566e3435fb0e9aa2f9768bf4d0fec"
+    }
+  },
+  {
+    "id": "tile.world.floor_wood",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A continuous domestic floor of narrow old chestnut floorboards. Exactly sixteen horizontal courses of wooden boards laid lengthwise left to right with staggered end joints, quarter metre wide. Splintering varnish, irregular tiny nail heads, fine honey streaks and worn shoe scuffs. Use the wood grain on the material sheet. No grit or concrete. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.19,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      113,
+      93,
+      71
+    ],
+    "contrast": 0.75,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_wood.png": "b9cb1a6c0ff665eaa94dc091fe333cc6f3111016463555a04cd08eedda48d077",
+      "assets/generated/painted/tile/world/floor_wood_n.png": "aae5c6c145e5eb922920fd21f070310e7f306c696ef94e7da65da409060e169b",
+      "assets/generated/painted/tile/world/floor_wood_s.png": "a7fbde5eb3c3e925fdd3bcc0938aa749a31464dabca22747c0aa94845bc307c3",
+      "assets/generated/painted/tile/world/floor_wood.tres": "0398027dd74f3cc639c0998ecf6a3179ac36c8f925c9d99de2e4c82adcc9dbcb"
+    }
+  },
+  {
+    "id": "tile.world.floor_wood_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A continuous domestic floor of narrow old chestnut floorboards. Exactly sixteen horizontal courses of wooden boards laid lengthwise left to right with staggered end joints, quarter metre wide. Splintering varnish, irregular tiny nail heads, fine honey streaks and worn shoe scuffs. Use the wood grain on the material sheet. No grit or concrete. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.19,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      113,
+      93,
+      71
+    ],
+    "contrast": 0.75,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_wood_b.png": "74ad66a90b2d92e1c2ed39ff83aa5f2570ca0a8f41cdaae25f7d9ae81d4dfe19",
+      "assets/generated/painted/tile/world/floor_wood_b_n.png": "2b9a591f5e42297d721ea72c60b451b9457d836524424d0dbfefd5fc1921844f",
+      "assets/generated/painted/tile/world/floor_wood_b_s.png": "13bfa788c143fe34a30abbae50c38d584be0006878a11e2e915b8e5f6a504599",
+      "assets/generated/painted/tile/world/floor_wood_b.tres": "582878e0348a673a0185b8701d10887818f5198cd24488e36a0f7bf12858aa5f"
+    }
+  },
+  {
+    "id": "tile.world.gravel",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Pale warm grey #77726a crushed gravel lane. Tightly compacted tiny rounded limestone chips of different pale buff, flint and slate shades, occasional patches of warm dust among the pebbles. Stones no bigger than two centimetres. No cracks or markings. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      102,
+      100,
+      92
+    ],
+    "contrast": 0.73,
+    "sha256": {
+      "assets/generated/painted/tile/world/gravel.png": "26199199436d7ab356d153bb0f26c50e91bfbd2bd8d29fdc915e636f4ce0ac09",
+      "assets/generated/painted/tile/world/gravel_n.png": "302d9fd9f65c7beae70644eea1c6dc2d6c719de6016290c501bed2e2c8b7531c",
+      "assets/generated/painted/tile/world/gravel_s.png": "b5f0cafd0050642af4e33ae57a0942850192597fe5007f5bd8d04917afd50e61",
+      "assets/generated/painted/tile/world/gravel.tres": "58d35a7d7f79877cda36f949351983d2b87963d1f765a07ee1b658cee5cfbee7"
+    }
+  },
+  {
+    "id": "tile.world.gravel_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Pale warm grey #77726a crushed gravel lane. Tightly compacted tiny rounded limestone chips of different pale buff, flint and slate shades, occasional patches of warm dust among the pebbles. Stones no bigger than two centimetres. No cracks or markings. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      102,
+      100,
+      92
+    ],
+    "contrast": 0.73,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/gravel_b.png": "792fd0220affa92e365416c23c15f6f2f0f515cb0214f326fee222a03a8a2957",
+      "assets/generated/painted/tile/world/gravel_b_n.png": "a95e956b4ebea8cc0181e461638c6f67692848f26f6204cce33c71a8ce746800",
+      "assets/generated/painted/tile/world/gravel_b_s.png": "21c0256d2cf40772fefa43935f0121dd97a6bb7a8f38e335bbff737dba2c477d",
+      "assets/generated/painted/tile/world/gravel_b.tres": "605a96ab31931002c2c8350647bfb24d5feb42203152d4ef4a162eb92d1072ce"
+    }
+  },
+  {
+    "id": "tile.world.obstacle",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Top surface of continuous closely-packed small canvas sandbags running in horizontal rows of staggered sandbag tops like brickwork. Each filled sack is a soft rounded rectangle in dull dirty tan, a frayed dark stitched lip on one end and a tight seam at the other. Coarse woven burlap, creased canvas. Twelve bags per row and sixteen rows. No loose ends, no surroundings. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.06,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      92,
+      84,
+      66
+    ],
+    "contrast": 0.77,
+    "sha256": {
+      "assets/generated/painted/tile/world/obstacle.png": "8e06e604e35feb82d292db046d59997c32d0d9d0390af7f0f12904826f444836",
+      "assets/generated/painted/tile/world/obstacle_n.png": "fcceae510ca76fdf54dd70801a0765824ee8b86b0d910ef86ff7eb0d9b06092c",
+      "assets/generated/painted/tile/world/obstacle_s.png": "1f8d9fcb8cb0e6be6cacab127e2f52a76ddf60dfa8b94fcf3e857854ce832b62",
+      "assets/generated/painted/tile/world/obstacle.tres": "a7667cd47961180f277db629c3d20560a2fdacd134aff9c97be93e80783c9985"
+    }
+  },
+  {
+    "id": "tile.world.obstacle_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Top surface of continuous closely-packed small canvas sandbags running in horizontal rows of staggered sandbag tops like brickwork. Each filled sack is a soft rounded rectangle in dull dirty tan, a frayed dark stitched lip on one end and a tight seam at the other. Coarse woven burlap, creased canvas. Twelve bags per row and sixteen rows. No loose ends, no surroundings. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.06,
+    "crop": [
+      462,
+      0,
+      1486,
+      1024
+    ],
+    "tone": [
+      92,
+      84,
+      66
+    ],
+    "contrast": 0.77,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/obstacle_b.png": "0efac97caae6b679ec136cf45c7a3aff3d4ea7b2f4bb618ebb1de094423e0a38",
+      "assets/generated/painted/tile/world/obstacle_b_n.png": "069005ccb219dafe661946d273be7ac4ca2d31b0aa8bbfd52a186e2765a6a089",
+      "assets/generated/painted/tile/world/obstacle_b_s.png": "e4872146d4c4f08b57101970f575115e533b1045e6a75cba2603a5f4eae2c5f4",
+      "assets/generated/painted/tile/world/obstacle_b.tres": "c40e896fb1f414d13e99fa7be755adcab388ceb59b3a0d11178f53c69ffa16fe"
+    }
+  },
+  {
+    "id": "tile.world.parking",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Paint a parking lot made of VERY FINE dense smooth weathered grey asphalt, unbroken intact fine tarmac with subtle worn grey areas. A quiet background wash with granular brushwork and tiny stones directly embedded in a uniformly mottled warm-grey charcoal field. Entirely unmarked. Strictly NO cracks or lines of any kind whatsoever, NO stripes, no plants, no cars, no stains. Ignore the cracks and large stones in the reference, use only its medium warm-grey colour. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.18,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      77,
+      76,
+      76
+    ],
+    "contrast": 0.53,
+    "sha256": {
+      "assets/generated/painted/tile/world/parking.png": "cb68ed6a0268ed4b18c3276ccb08045a0ede5765de6db134d19dcd1f4c682abe",
+      "assets/generated/painted/tile/world/parking_n.png": "1a8be091b38b4e98fe5353c95642172297f3fc09518ef1b9e10d13ecbf3665d9",
+      "assets/generated/painted/tile/world/parking_s.png": "811f9c79db027911931f6364310a9e00d4d676969a6581d08d979988aa71ca19",
+      "assets/generated/painted/tile/world/parking.tres": "9c7685403d45c72206082310e5e0c8820879fdde822be1b621744bf814ab7927"
+    }
+  },
+  {
+    "id": "tile.world.parking_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Paint a parking lot made of VERY FINE dense smooth weathered grey asphalt, unbroken intact fine tarmac with subtle worn grey areas. A quiet background wash with granular brushwork and tiny stones directly embedded in a uniformly mottled warm-grey charcoal field. Entirely unmarked. Strictly NO cracks or lines of any kind whatsoever, NO stripes, no plants, no cars, no stains. Ignore the cracks and large stones in the reference, use only its medium warm-grey colour. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.18,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      77,
+      76,
+      76
+    ],
+    "contrast": 0.53,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/parking_b.png": "6de9e66598e69900ee33028eb45e2f1de82854247e0f47dbcbe269045a1efd87",
+      "assets/generated/painted/tile/world/parking_b_n.png": "477e932ee8c46cc51fac454d8e2c440af619f9b60992503468e79f162edbdded",
+      "assets/generated/painted/tile/world/parking_b_s.png": "ea935913f188881dc7555d2a81ab7362266edd6b5a33f11a6ad295911009dd0b",
+      "assets/generated/painted/tile/world/parking_b.tres": "72266d18b7217f676e8870781de044532a3544040f2e5e2421aaa37f55c12e75"
+    }
+  },
+  {
+    "id": "tile.world.parking_c",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Paint a parking lot made of VERY FINE dense smooth weathered grey asphalt, unbroken intact fine tarmac with subtle worn grey areas. A quiet background wash with granular brushwork and tiny stones directly embedded in a uniformly mottled warm-grey charcoal field. Entirely unmarked. Strictly NO cracks or lines of any kind whatsoever, NO stripes, no plants, no cars, no stains. Ignore the cracks and large stones in the reference, use only its medium warm-grey colour. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.18,
+    "crop": [
+      256,
+      0,
+      1280,
+      1024
+    ],
+    "tone": [
+      77,
+      76,
+      76
+    ],
+    "contrast": 0.53,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/parking_c.png": "be1d9f602e33c7e4ca73cd5a869a8c678cf34aad29d2a5c00f4f6c1f27568980",
+      "assets/generated/painted/tile/world/parking_c_n.png": "1601c25d2df95873977b1bdd0c82a894f70cc2684c7723405531d5c5d5b38605",
+      "assets/generated/painted/tile/world/parking_c_s.png": "499f0dd4fe2ff68da8564ebe8c14bf0def780e2da7973cd76771e1a80f10760a",
+      "assets/generated/painted/tile/world/parking_c.tres": "77048e26bd3fdcb918fdfaa6e7879f3d76a0f37bb782a7c3441ed2d54a318455"
+    }
+  },
+  {
+    "id": "tile.world.roof",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Weathered flat building roof, close packed tiny pale roofing pebbles, scattered evenly across a bed of charcoal grey waterproofing tar. Slightly more tar in places, no geometric pattern, no large cracks, no vegetation or paint. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.16,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      76,
+      74,
+      72
+    ],
+    "contrast": 0.8,
+    "sha256": {
+      "assets/generated/painted/tile/world/roof.png": "46c5ef26cf62daac290c3ef4f1e447b8b4323d1d3d705754c1b52925f4c5487d",
+      "assets/generated/painted/tile/world/roof_n.png": "ec8fc2f8377b2bf5e9481d60b7272765d9d36ddd8d2ab8baeb2efff2ce575f46",
+      "assets/generated/painted/tile/world/roof_s.png": "bbf97865c1c761d44abbe788641c25d721d1ad8da0e9dbf55ce85f3864e74865",
+      "assets/generated/painted/tile/world/roof.tres": "096cd39904ec2491c971dd5d553aff9826b3ff01e974fb462934e1e7365bb899"
+    }
+  },
+  {
+    "id": "tile.world.roof_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Weathered flat building roof, close packed tiny pale roofing pebbles, scattered evenly across a bed of charcoal grey waterproofing tar. Slightly more tar in places, no geometric pattern, no large cracks, no vegetation or paint. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.16,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      76,
+      74,
+      72
+    ],
+    "contrast": 0.8,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/roof_b.png": "a359e491e00431e9d83240e127095f99476738eb82c231b7721526bbb5d5a149",
+      "assets/generated/painted/tile/world/roof_b_n.png": "b7a0f947445a6b01e46bc0e05aad868eaab7edca5b8c4c25e3c8cd1b9b2ec916",
+      "assets/generated/painted/tile/world/roof_b_s.png": "f8979dc77f49d47a5ad6ea1223fd35285c4bee7ca9d2349f5ab30f0e33cb2ca8",
+      "assets/generated/painted/tile/world/roof_b.tres": "c6f9bdd12bfebbfe880554d2eef7a889393477602fb6ba274b720aa4d198a7da"
+    }
+  },
+  {
+    "id": "tile.world.roof_metal",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Galvanised blue-grey standing seam metal roofing. Exactly 12 long parallel narrow raised silver-grey seams vertically from top to bottom at half metre intervals. Straight grey metal strips of equal width with worn paint, thin oxidised marks and irregular islands of faded brown rust. No geometric grid, cracks, shadows or slopes. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.55,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      86,
+      85,
+      84
+    ],
+    "contrast": 0.82,
+    "sha256": {
+      "assets/generated/painted/tile/world/roof_metal.png": "9e53f1ceae2ff3040ebad86020ebae7a92cbf365a0be58f98cc02f378b023b22",
+      "assets/generated/painted/tile/world/roof_metal_n.png": "73ba6c2425e468240cd982104ba9b3695f4673f302d92085441a840919eb4588",
+      "assets/generated/painted/tile/world/roof_metal_s.png": "aa2d51ad37139956e289034f284c33587473bf2be6f793567b6104f9912989c8",
+      "assets/generated/painted/tile/world/roof_metal.tres": "d27dfb1e465a0d0095bb666bc9bdcf28f0ba66ed63855d493e9acd8b882e518b"
+    }
+  },
+  {
+    "id": "tile.world.roof_metal_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Galvanised blue-grey standing seam metal roofing. Exactly 12 long parallel narrow raised silver-grey seams vertically from top to bottom at half metre intervals. Straight grey metal strips of equal width with worn paint, thin oxidised marks and irregular islands of faded brown rust. No geometric grid, cracks, shadows or slopes. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.55,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      86,
+      85,
+      84
+    ],
+    "contrast": 0.82,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/roof_metal_b.png": "a9839f2f4d65f3e410f609bc6883d712dde016c4e8ed5e1a78545923a2b88c98",
+      "assets/generated/painted/tile/world/roof_metal_b_n.png": "813ea031553d2fd25eeefdeb563d94a96112ba03dafd1dbf1de43c07edb01be2",
+      "assets/generated/painted/tile/world/roof_metal_b_s.png": "24ff638613ab62654027ca8ae5ff23dcde279bdacf4834aea7477abb7364aed0",
+      "assets/generated/painted/tile/world/roof_metal_b.tres": "44195c855ef439c70489e67377dd674d8d87fdc4e85467e84c6a90bb83df7b92"
+    }
+  },
+  {
+    "id": "tile.world.roof_shingle",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A roof covered in closely spaced small weathered rectangular mineral asphalt shingles. Horizontal staggered courses of thin, overlapping square-cut shingle tabs, 16 horizontal rows and 24 tabs across. Sooty grey-brown, slightly worn speckled faces, powdery rust and dried dull moss on isolated tabs. No large damage or objects. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      69,
+      65,
+      60
+    ],
+    "contrast": 0.75,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/tile/world/roof_shingle.png": "ff3bd412ea1ea34affe9e2cd7ab0e668d00e2d77bc1fa521e530ce9cd67c9496",
+      "assets/generated/painted/tile/world/roof_shingle_n.png": "a1617289273624e43cd29be494167b9407050d80f3fe1aa4d17f7bed0c896803",
+      "assets/generated/painted/tile/world/roof_shingle_s.png": "face41a3b9494b8d6ed4febd0efe8b4e340292ebc20265b6e09ac78a7273179d",
+      "assets/generated/painted/tile/world/roof_shingle.tres": "fe56ebdec5b97ef5c639472487c14b418c44f795037d80dd94f91d71522c2b58"
+    }
+  },
+  {
+    "id": "tile.world.roof_shingle_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A roof covered in closely spaced small weathered rectangular mineral asphalt shingles. Horizontal staggered courses of thin, overlapping square-cut shingle tabs, 16 horizontal rows and 24 tabs across. Sooty grey-brown, slightly worn speckled faces, powdery rust and dried dull moss on isolated tabs. No large damage or objects. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      69,
+      65,
+      60
+    ],
+    "contrast": 0.75,
+    "grain": 4,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/roof_shingle_b.png": "fa67cde73719b38f5b6d2e51adb76f46cd236ae36ebed248c8e8b9ce31a2393a",
+      "assets/generated/painted/tile/world/roof_shingle_b_n.png": "5205769fef04671ce4feac0d4aa94da32407d2583832a154f5be6101d6f9de66",
+      "assets/generated/painted/tile/world/roof_shingle_b_s.png": "5558d5d2f97cec8a12f8ba4e0afadba7a0288aecc56e68a5b5203db07e6b5b44",
+      "assets/generated/painted/tile/world/roof_shingle_b.tres": "f12ed4255eb5f4b7abd00078c8de6031bd096433ed246a7059ea75807fcd0610"
+    }
+  },
+  {
+    "id": "tile.world.roof_tar",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Worn dark charcoal bituminous roofing felt in horizontal courses. Four gently wavering thin straight tarred lap joints exactly parallel to the long axis of the image. Slight oxidised green tinge and subtle irregular tar stains. No shingles, gravel, stones, strong cracks, projections or vegetation. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.25,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      56,
+      55,
+      57
+    ],
+    "contrast": 0.83,
+    "sha256": {
+      "assets/generated/painted/tile/world/roof_tar.png": "bcb23d95a0728d515590f809096b8acbb3a56141d828b2275e2b27798c794f65",
+      "assets/generated/painted/tile/world/roof_tar_n.png": "521c239f57006a615eb1c7abde0ab098adec9ad539ac8e76fe5fdef8b6f80303",
+      "assets/generated/painted/tile/world/roof_tar_s.png": "b084fe905a723970d33ee46c8344621ef224dc2949fefae8dc959c624a1dfc1d",
+      "assets/generated/painted/tile/world/roof_tar.tres": "3aed312603543ed6bae212ce2655b66e071fe0dc4e1e7d8ccd81fd43075087c0"
+    }
+  },
+  {
+    "id": "tile.world.roof_tar_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Worn dark charcoal bituminous roofing felt in horizontal courses. Four gently wavering thin straight tarred lap joints exactly parallel to the long axis of the image. Slight oxidised green tinge and subtle irregular tar stains. No shingles, gravel, stones, strong cracks, projections or vegetation. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.25,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      56,
+      55,
+      57
+    ],
+    "contrast": 0.83,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/roof_tar_b.png": "4647f947a4e29c4f3de4285ba2ada69d4e75c8b86daa760761d14183988b6857",
+      "assets/generated/painted/tile/world/roof_tar_b_n.png": "14077448347718779527b25230ab6c0eb817c9b733187f1a83775c2fd3827a7e",
+      "assets/generated/painted/tile/world/roof_tar_b_s.png": "97ee2e7a7d32e962ec98d740d6e2e6b16e0f01d3b66f95ad75399940390927b7",
+      "assets/generated/painted/tile/world/roof_tar_b.tres": "7ddb13aad154aff8e5496ae49f7414097463d8873633b2173819312aea32d7bd"
+    }
+  },
+  {
+    "id": "tile.world.wall",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Wall top material viewed straight down, flat dark grey cast concrete. Continuous grid of SIX by FOUR square cap blocks across, thin worn chipped rims, subtle pitted aggregate and a few small form tie holes. Broken-up edge chips reveal darker grey grit. No pavement moss or grass. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      58,
+      57,
+      53
+    ],
+    "contrast": 0.81,
+    "sha256": {
+      "assets/generated/painted/tile/world/wall.png": "cdec8e509f65d752ab288ac47ff6ad46212f3b1962a324ae82651f1fb407dff6",
+      "assets/generated/painted/tile/world/wall_n.png": "aa4bca4abad660829a06c2c1c89c15a2e41b6aaa5a6b53ee1b9ed74293ea9b2a",
+      "assets/generated/painted/tile/world/wall_s.png": "a3f6e76a1ee3f14e2f4dce00781fc7bdcb9e577609cf77c5a674cefdc7c98bca",
+      "assets/generated/painted/tile/world/wall.tres": "cb7980a4eaaa7d880dc6523ac6a7fdf2984501d059d07569960bc2f091a60e09"
+    }
+  },
+  {
+    "id": "tile.world.wall_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Wall top material viewed straight down, flat dark grey cast concrete. Continuous grid of SIX by FOUR square cap blocks across, thin worn chipped rims, subtle pitted aggregate and a few small form tie holes. Broken-up edge chips reveal darker grey grit. No pavement moss or grass. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      58,
+      57,
+      53
+    ],
+    "contrast": 0.81,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_b.png": "00e9de8c6ee90fc3ecbd03572bc5e7ca828e57bb7375abb5d7e35987bf16dc5c",
+      "assets/generated/painted/tile/world/wall_b_n.png": "dc2ee1dff669706a9d0fd7d0a2435c70e338c15a07907dfe32e020e76684af18",
+      "assets/generated/painted/tile/world/wall_b_s.png": "21196863a110b57491f74d41603f80ce9c5afed5b1179acf0376ffa5e75a43ad",
+      "assets/generated/painted/tile/world/wall_b.tres": "5b581e02ace30a76f0a2cf2eebd2f91936abd638161a465baca9b60b082dc043"
+    }
+  },
+  {
+    "id": "tile.world.wall_block",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A plane of flat weathered concrete wall cap blocks, staggered grey rectangular cinder blocks in regular thin dark mortar. Twelve horizontal blocks per course and sixteen horizontal courses. Dry flat cement grey, softly crumbled top edges, many tiny pinholes visible, no grass, no large damage or holes. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      64,
+      62,
+      55
+    ],
+    "contrast": 0.62,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_block.png": "8df4f29434a5563a21fd19b44dedec39727f5e68c4f5caf7a66f26bc05fe86ce",
+      "assets/generated/painted/tile/world/wall_block_n.png": "2208e31122b1415c750f5b1d6f97e1776be86cc6c3bd5ab97a2abb1b8a9ff1c2",
+      "assets/generated/painted/tile/world/wall_block_s.png": "3b6814350c3a3025c8e043ddbe36d54c2ca63cdbcd4c1d052019ae4bf6dc9776",
+      "assets/generated/painted/tile/world/wall_block.tres": "19ed52c0c9d0c7daf203fd96b7b99238154b98ef384b2ba755da914c7700281a"
+    }
+  },
+  {
+    "id": "tile.world.wall_block_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A plane of flat weathered concrete wall cap blocks, staggered grey rectangular cinder blocks in regular thin dark mortar. Twelve horizontal blocks per course and sixteen horizontal courses. Dry flat cement grey, softly crumbled top edges, many tiny pinholes visible, no grass, no large damage or holes. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "crop": [
+      460,
+      0,
+      1484,
+      1024
+    ],
+    "tone": [
+      64,
+      62,
+      55
+    ],
+    "contrast": 0.62,
+    "grain": 4,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_block_b.png": "6de0db2866b6efac1bed3f22bc3f29e0b2ed3d6ed211307abaaa1c448e4cf954",
+      "assets/generated/painted/tile/world/wall_block_b_n.png": "2d35bb414510f688208386afc5f8456517fb90a0cdf81c1cebccaeea4cfbb032",
+      "assets/generated/painted/tile/world/wall_block_b_s.png": "eab168d1658f40324b2fc0d048ab2f59a03d996a37f8568c9f4483606bd2236c",
+      "assets/generated/painted/tile/world/wall_block_b.tres": "040f27d9576272feb92e8e6444f165172a33158386a2da0ec42e949f89ffcec8"
+    }
+  },
+  {
+    "id": "tile.world.wall_brick",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Top surface of a deep burnt umber #7a4c3b fired clay brick wall. Tightly fitted weathered 2:1 small brick tops in straight staggered horizontal rows. Aim for 24 bricks across and 32 rows, no perspective. Each upper rim has worn chips, dark earth mortar lines, rare soot and lime flecks. Flat unlit finish. No pavement moss or plants. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.06,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      63,
+      41,
+      33
+    ],
+    "contrast": 0.63,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_brick.png": "3c8dfa3897e54a36c0e640417eddad22cd51f86bab5ee5b78aab941083c19e65",
+      "assets/generated/painted/tile/world/wall_brick_n.png": "e9eaff5ddb01e0e5c7be05897bd65911181b8077e17d74dd60b3fa992efb3257",
+      "assets/generated/painted/tile/world/wall_brick_s.png": "97f2036e81d3f2bac149894f39330b38c00de38447ca21f46890028fa7d17b3c",
+      "assets/generated/painted/tile/world/wall_brick.tres": "a377fe54c9f733b2708b54bf9980459b1a08dccc982508680255cd707a41caf0"
+    }
+  },
+  {
+    "id": "tile.world.wall_brick_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Top surface of a deep burnt umber #7a4c3b fired clay brick wall. Tightly fitted weathered 2:1 small brick tops in straight staggered horizontal rows. Aim for 24 bricks across and 32 rows, no perspective. Each upper rim has worn chips, dark earth mortar lines, rare soot and lime flecks. Flat unlit finish. No pavement moss or plants. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.06,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      63,
+      41,
+      33
+    ],
+    "contrast": 0.63,
+    "grain": 4,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_brick_b.png": "d6569bc0d3bb88a35429a445e5ea9898781cda6930cf2bdf658d7f5e180584d2",
+      "assets/generated/painted/tile/world/wall_brick_b_n.png": "27bbd6784e27d773eb91819d265737c58d12eedffda1ef7bd195b9b2b6d47909",
+      "assets/generated/painted/tile/world/wall_brick_b_s.png": "0de841c613565725ee911e5d692a0baca7fb96b37f551b337e5e94350ef48d05",
+      "assets/generated/painted/tile/world/wall_brick_b.tres": "38fdc2ebd32aa5f1d83a57f6c51bff630a5c8f30c54bd5ae5c3986acf0131644"
+    }
+  },
+  {
+    "id": "tile.world.wall_metal",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Worn cut tops of a metal industrial wall. A continuous field of regular narrow vertical folded corrugations like steel ribbing. Top surfaces only. Dark storm blue steel #44484b, chipped pale metal seams and warm freckles of rust, exposed screws along the many worn folded edges. No concrete, no cracks or plant life. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.49,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      61,
+      60,
+      58
+    ],
+    "contrast": 0.68,
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_metal.png": "07f6dbb242531e4b92b56b9897c2a5a36f64ed28ac3a1c9c3afc43a523a395da",
+      "assets/generated/painted/tile/world/wall_metal_n.png": "76aa598fe054576f6647aa7bb806f145db4485998e794c424bebb955a721ec79",
+      "assets/generated/painted/tile/world/wall_metal_s.png": "ce38060c30d00eeec989bc65e52abf6d3cd3ac7c7b2c58af6876ee0d8e692caa",
+      "assets/generated/painted/tile/world/wall_metal.tres": "cb11d812a8932139f4d50a52bc23edcd904b70e93d45879206d3f0c81a60bc65"
+    }
+  },
+  {
+    "id": "tile.world.wall_metal_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Worn cut tops of a metal industrial wall. A continuous field of regular narrow vertical folded corrugations like steel ribbing. Top surfaces only. Dark storm blue steel #44484b, chipped pale metal seams and warm freckles of rust, exposed screws along the many worn folded edges. No concrete, no cracks or plant life. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.49,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      61,
+      60,
+      58
+    ],
+    "contrast": 0.68,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_metal_b.png": "1c12c7340df79d7098911676ff3b31c5846eeb9a9d1aecafa9124c4c18742ac7",
+      "assets/generated/painted/tile/world/wall_metal_b_n.png": "65321bae24fdcfd8d8ca76ccaea6c5c528a4caa133e7e71a5cf478fc5e39f1cd",
+      "assets/generated/painted/tile/world/wall_metal_b_s.png": "d4115274d3f22a7806601e7c95a544ffdceec3ae1064a9c9f8382397e43fe9a4",
+      "assets/generated/painted/tile/world/wall_metal_b.tres": "a96e071beee064b281ef23101cfb725e382d000b17fc96140bfbec8bb272fa0c"
+    }
+  },
+  {
+    "id": "tile.world.wall_plaster",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Weathered plaster wall cap tops in a strict SIX by FOUR grid of pale dirty putty grey squared segments. Very fine almost invisible seams. Thin flakes of lime washed plaster lifting along top edges and remnants of worn cream paint, a few hints of darker clay substrate in chips. No moss, cracks, plants or regular stone grain. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.05,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      76,
+      72,
+      61
+    ],
+    "contrast": 0.79,
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_plaster.png": "1e82f6b226353a13ebffd91bda0ab77e2104cb4f5a5ccbbb6b94c931d21fc1ca",
+      "assets/generated/painted/tile/world/wall_plaster_n.png": "72fa9d2b76e10642b161b559de7738374f14bfab5d6152d1b2447279a91aee36",
+      "assets/generated/painted/tile/world/wall_plaster_s.png": "ab6e8de8e39caa564e02266e4729e364085622601924517bd6349feeab3e85c6",
+      "assets/generated/painted/tile/world/wall_plaster.tres": "a25ab949ae5f6af5cb971988012c971f4f7b259c0231bf924251852def5a377b"
+    }
+  },
+  {
+    "id": "tile.world.wall_plaster_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Weathered plaster wall cap tops in a strict SIX by FOUR grid of pale dirty putty grey squared segments. Very fine almost invisible seams. Thin flakes of lime washed plaster lifting along top edges and remnants of worn cream paint, a few hints of darker clay substrate in chips. No moss, cracks, plants or regular stone grain. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.05,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      76,
+      72,
+      61
+    ],
+    "contrast": 0.79,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_plaster_b.png": "117c608d45da9c0d5330b3127b586e94cb03df5e4595e3338c9abf441bc8a82b",
+      "assets/generated/painted/tile/world/wall_plaster_b_n.png": "aac2a5459bd09829f7a5af9d516d042b498b67320718fc5dca8f49b25c5e4b4e",
+      "assets/generated/painted/tile/world/wall_plaster_b_s.png": "97df7fc36ccb12feb32c8c3177e70e499cee8b3a638e420c7671530620819946",
+      "assets/generated/painted/tile/world/wall_plaster_b.tres": "064e1ce747bfa06e262dadc6da2a6b81dd0019e657d909fdc5ac5ea7ca5f2a9c"
+    }
+  },
+  {
+    "id": "tile.world.wall_wood",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Exposed tops of a dark timber frame wall. Long tightly spaced warm umber wooden beams lying horizontally in sixteen horizontal courses, chipped and splintering edges highlighted in dull faded grain. Tiny dark nail heads and knots at uneven intervals. No ground or vegetation, timber only. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      64,
+      51,
+      39
+    ],
+    "contrast": 0.8,
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_wood.png": "93685fe109b91ba95fd58beeb47195acd58d6269e13df347c04cac38dfa16576",
+      "assets/generated/painted/tile/world/wall_wood_n.png": "5c6cfc470702c265244a57f83f3a26686d0911b676be0a3dc81b48f28605a58b",
+      "assets/generated/painted/tile/world/wall_wood_s.png": "921b2545094a0080ba0eeda6e195238676eedd6385a3edf0b85f5c1f988c525d",
+      "assets/generated/painted/tile/world/wall_wood.tres": "60b798d060b75f5cb9db70caa3cf8d500e744f87b080ef1562d21abfebe3d768"
+    }
+  },
+  {
+    "id": "tile.world.wall_wood_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Exposed tops of a dark timber frame wall. Long tightly spaced warm umber wooden beams lying horizontally in sixteen horizontal courses, chipped and splintering edges highlighted in dull faded grain. Tiny dark nail heads and knots at uneven intervals. No ground or vegetation, timber only. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      64,
+      51,
+      39
+    ],
+    "contrast": 0.8,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/wall_wood_b.png": "3a8ce21580344251a673ec533e3854ba9d0471e8d371dc1053a485ca989d5856",
+      "assets/generated/painted/tile/world/wall_wood_b_n.png": "92e5cf64df351cfed98a7b827ea7a6b601338cca52a0fcec66505eec26d69292",
+      "assets/generated/painted/tile/world/wall_wood_b_s.png": "707702e789997e9a35f85d8827650aaec8a03f960421b4994482be55e84920b9",
+      "assets/generated/painted/tile/world/wall_wood_b.tres": "61b5bfc7978cbf68d956408d9761df9ba21aded67eb81ed952a2337037314b19"
+    }
+  },
+  {
+    "id": "tile.worldgen.floor",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Abandoned utility building's industrial floor, a plane of cast square aggregate concrete panels with sparse paired dark small bolt holes, warm weathered light grey with dusty rub marks and faded scratches. A strict SIX by FOUR square grid. Soft chipped rims, subtle even wear. No moss or grass. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      118,
+      115,
+      106
+    ],
+    "contrast": 0.76,
+    "sha256": {
+      "assets/generated/painted/tile/worldgen/floor.png": "dd757170468167b7b3550751c41af01359afbf4b04c61e120e7709ffd9727396",
+      "assets/generated/painted/tile/worldgen/floor_n.png": "3323581541c27e5740003494a153529a4575de4e6383f3be40a66bc69ebabf9c",
+      "assets/generated/painted/tile/worldgen/floor_s.png": "ae85fc1f7522e71ee211416d2cd19aefc1d9eeb62d191a159513ff426458795c",
+      "assets/generated/painted/tile/worldgen/floor.tres": "5720df0da452d646c00b0919e580564c4725451da8b4a60de0e58ec5957ce968"
+    }
+  },
+  {
+    "id": "tile.worldgen.floor_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Abandoned utility building's industrial floor, a plane of cast square aggregate concrete panels with sparse paired dark small bolt holes, warm weathered light grey with dusty rub marks and faded scratches. A strict SIX by FOUR square grid. Soft chipped rims, subtle even wear. No moss or grass. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      118,
+      115,
+      106
+    ],
+    "contrast": 0.76,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/worldgen/floor_b.png": "3aeb21d02b0a1f21253f146907d9c09b4797b1eebb3796ffd99eec9b68ddd958",
+      "assets/generated/painted/tile/worldgen/floor_b_n.png": "bfee884043da229c78df95c550a10c1847a47c6f5a5b66b1c9fd6668be7925f1",
+      "assets/generated/painted/tile/worldgen/floor_b_s.png": "a1619f41b05f2fde054b3b143f4040145953ad1dfa5093938b8fac15b69026d3",
+      "assets/generated/painted/tile/worldgen/floor_b.tres": "9f39394567ae5c81f278724b280c7f2980db0daa08485c6bb400ade484eec563"
+    }
+  },
+  {
+    "id": "tile.worldgen.roof",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. An old waterproof flat roof, tar paper felt laid in eight wide vertical strips. Tight nearly black seams, rubbed out patches of dark slate waterproofing and faint traces of bitumen along the straight worn seams, no gravel, strong marks, plants or cracks. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.27,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      57,
+      56,
+      59
+    ],
+    "contrast": 0.8,
+    "sha256": {
+      "assets/generated/painted/tile/worldgen/roof.png": "dc9db2c8edce9361431517df08721018522c79f2c92647a7132bc9d3a50556bb",
+      "assets/generated/painted/tile/worldgen/roof_n.png": "261305a729f1cc009292b842f14a874fbed2625a89c6c34c426c12ee8fba167d",
+      "assets/generated/painted/tile/worldgen/roof_s.png": "d18cd8a53a53f099caa359e0476e6d432bde9e881dd4b3696bfe38b391f10454",
+      "assets/generated/painted/tile/worldgen/roof.tres": "66af94351eaccd09faaff85f85ddc0b59f9bef5c731455c8202426458e0404d7"
+    }
+  },
+  {
+    "id": "tile.worldgen.roof_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. An old waterproof flat roof, tar paper felt laid in eight wide vertical strips. Tight nearly black seams, rubbed out patches of dark slate waterproofing and faint traces of bitumen along the straight worn seams, no gravel, strong marks, plants or cracks. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.27,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      57,
+      56,
+      59
+    ],
+    "contrast": 0.8,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/worldgen/roof_b.png": "9d042c2f0e0e92ff932db6143a96cc9dad0ec90068a8d7745bb27c9021a6d978",
+      "assets/generated/painted/tile/worldgen/roof_b_n.png": "d20dce43ea25ef8bc4f8225cde36e0593cc85412f5d100baedb2866735df7a44",
+      "assets/generated/painted/tile/worldgen/roof_b_s.png": "4d4af0c7e956961b6a5d7e4411daa61c2089e0b30ca8aa4bc233d3052f09588e",
+      "assets/generated/painted/tile/worldgen/roof_b.tres": "152dbea53c6a14cda040e8139fd64acc4d5360deca224cfda653aa737b305064"
+    }
+  },
+  {
+    "id": "tile.worldgen.wall",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Flat brick wall capping made from dark brown fired engineering bricks laid in horizontal running bond. Worn narrow chipped top edges with crumbled mortar joints, a mix of warm deep russet brown and soot-darkened umber tops. Aim for twelve bricks per row and sixteen staggered horizontal rows. No moss, cracks or vegetation. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.09,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      58,
+      43,
+      38
+    ],
+    "contrast": 0.68,
+    "sha256": {
+      "assets/generated/painted/tile/worldgen/wall.png": "a39e167c421fd77fbda5c70bee3d034ec60e57a23d7e9dcea2da64ab2c37e2a2",
+      "assets/generated/painted/tile/worldgen/wall_n.png": "a24c12763716561cd0e9ff03401a62b59e033fe691da6eff4909fcd7deb9475e",
+      "assets/generated/painted/tile/worldgen/wall_s.png": "7d208a034492e75dac0df0175d34f9455a7fe164e4196b0aaeca83381b75a9b1",
+      "assets/generated/painted/tile/worldgen/wall.tres": "6c77117b881c963991a07d0eb6591bb86b3ad9e198e7e9aedf4e428b011b6aa4"
+    }
+  },
+  {
+    "id": "tile.worldgen.wall_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Flat brick wall capping made from dark brown fired engineering bricks laid in horizontal running bond. Worn narrow chipped top edges with crumbled mortar joints, a mix of warm deep russet brown and soot-darkened umber tops. Aim for twelve bricks per row and sixteen staggered horizontal rows. No moss, cracks or vegetation. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.09,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      58,
+      43,
+      38
+    ],
+    "contrast": 0.68,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/worldgen/wall_b.png": "a0a77aeac85c6ba64dd1927a857ef87da30139795c56b4c54ec35d86f321f53b",
+      "assets/generated/painted/tile/worldgen/wall_b_n.png": "36c41c418eff0d34ea1a8b2f88cfa9f924f8ac94bdcc75b72524ed1f1e583086",
+      "assets/generated/painted/tile/worldgen/wall_b_s.png": "7653e6f464caf2b7b4ace9a68d84ca8915f9255c0e4f339568e263a2a037085c",
+      "assets/generated/painted/tile/worldgen/wall_b.tres": "737da49331fc9c51a27c1d66f9315e2312fbac948748f1aec6ed5d5163d5ac06"
+    }
+  },
+  {
+    "id": "tile.world.ballast",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Angular track ballast of a disused railway, six to ten centimetre broken sharp brown-grey stones, weathered with fine warm brown iron filings and dark oil residue. Show the faces of the fractured stones packed closely together with darker crevices. No tracks, rails, sleepers or cracks. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.16,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      86,
+      77,
+      70
+    ],
+    "contrast": 0.46,
+    "sha256": {
+      "assets/generated/painted/tile/world/ballast.png": "dc9e70b3ff7d2004897e645d883e031b0b1f3e8022020d2c4d3dbff2b47b89c3",
+      "assets/generated/painted/tile/world/ballast_n.png": "28c7c67968caf241c5919fae1b1fa1c1e6710b2b2d5f415415fa69f037d22ebd",
+      "assets/generated/painted/tile/world/ballast_s.png": "2120dfb3c5e0e81a1b96a51a8f244ed790241c71620b349669bcc03a01d6c461",
+      "assets/generated/painted/tile/world/ballast.tres": "976dc38d7709460b39e649d4998379cb55c40fa9782b180e084c3296a59e84a5"
+    }
+  },
+  {
+    "id": "tile.world.ballast_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Angular track ballast of a disused railway, six to ten centimetre broken sharp brown-grey stones, weathered with fine warm brown iron filings and dark oil residue. Show the faces of the fractured stones packed closely together with darker crevices. No tracks, rails, sleepers or cracks. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.16,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      86,
+      77,
+      70
+    ],
+    "contrast": 0.46,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/ballast_b.png": "98cb871a059eb73bc93bdb6a9b8d547d2a0c09603576df90dc2ebf9bf46d9de3",
+      "assets/generated/painted/tile/world/ballast_b_n.png": "dbb29919c16c82b7c3dbcad41a7ca8bde5dd70c3b73c18df829cddc18480c882",
+      "assets/generated/painted/tile/world/ballast_b_s.png": "6937d475a90bacb0f9d3f66b3208d618db99f7c69b574dfee7b4f68cc6ba6641",
+      "assets/generated/painted/tile/world/ballast_b.tres": "54c57928350d32ba3153c8af91215a6ddbc462abd012b78fb8a6113123b24e6e"
+    }
+  },
+  {
+    "id": "tile.world.floor_grate",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Galvanised steel catwalk floor grating. Dense regular grid of thin horizontal and vertical steel bars intersecting at right angles, narrow square dark holes between, flat darkness in these cells, no depth. Aim for 48 small holes across and 32 holes down, matte dull iron flecked with small areas of brown surface rust. No rails, wires or frame. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.35,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      84,
+      83,
+      83
+    ],
+    "contrast": 0.47,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_grate.png": "55737a553c40f48d5acf9a9815e8cdbfc53dcd2cd18d011533241ea0f801085d",
+      "assets/generated/painted/tile/world/floor_grate_n.png": "b6a9e27c2dd737bdd7de18a65c77607a51d48c5c6917b1f0cafbd167a4b4f8f6",
+      "assets/generated/painted/tile/world/floor_grate_s.png": "64f1c94351564d2dc05b61908181ae5488df19227a731998d4bba418caaa8c32",
+      "assets/generated/painted/tile/world/floor_grate.tres": "1a18ba14b5b3f46240fedf0b37c8c8195d0c0db576481d4c08e15797c98e6fb9"
+    }
+  },
+  {
+    "id": "tile.world.floor_grate_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Galvanised steel catwalk floor grating. Dense regular grid of thin horizontal and vertical steel bars intersecting at right angles, narrow square dark holes between, flat darkness in these cells, no depth. Aim for 48 small holes across and 32 holes down, matte dull iron flecked with small areas of brown surface rust. No rails, wires or frame. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/asphalt.png"
+    ],
+    "allow": [],
+    "shine": 0.35,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      84,
+      83,
+      83
+    ],
+    "contrast": 0.47,
+    "grain": 4,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/floor_grate_b.png": "4f3ebd1f9d9ace5c84e52fb754fe1955081d4750c2f8bb3756a252563268f680",
+      "assets/generated/painted/tile/world/floor_grate_b_n.png": "7eb59c992515392e11eda0c6b8af948cd41d917bf6607b31f69fe6a575795ce6",
+      "assets/generated/painted/tile/world/floor_grate_b_s.png": "7c9513a57d88de68fe5a2c15510cc5114c30dd275ff8b89253ce22b4533fd1e8",
+      "assets/generated/painted/tile/world/floor_grate_b.tres": "2d8308a97e4cff6ea1cf1e10223bae71ace3c9e1b9aec22030c0837e0def31b7"
+    }
+  },
+  {
+    "id": "tile.world.forest",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A forest floor seen under the trees, cool rich brown leaf mould and pine duff, damp small clusters of dark olive moss, rusted brittle brown leaves with veins and many scattered thin pine needles, very few tiny twig ends, avoid any large roots or focal points. No trees, no shrubs. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      87,
+      76,
+      61
+    ],
+    "contrast": 0.54,
+    "sha256": {
+      "assets/generated/painted/tile/world/forest.png": "61b04c3561ca828b18175b1bcfc591050d53dbb4d20f0a89730a983be9e0ca0d",
+      "assets/generated/painted/tile/world/forest_n.png": "e8d6af5536c55e976ef0fadaaad15774718355c471cd9bea3b8729071cf63274",
+      "assets/generated/painted/tile/world/forest_s.png": "6f3c7f9f31fb0d9117e34584ece23ae2d719f67ebd2437ad15f0c91cc62f6baf",
+      "assets/generated/painted/tile/world/forest.tres": "f46b439713a8798f2bb7a27d83169fefdff4d1a2398c86e7a71d203849201e0f"
+    }
+  },
+  {
+    "id": "tile.world.forest_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A forest floor seen under the trees, cool rich brown leaf mould and pine duff, damp small clusters of dark olive moss, rusted brittle brown leaves with veins and many scattered thin pine needles, very few tiny twig ends, avoid any large roots or focal points. No trees, no shrubs. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.11,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      87,
+      76,
+      61
+    ],
+    "contrast": 0.54,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/forest_b.png": "8f240a4087d36c9e20657b239380c7caf349835272a89dd7766ad0c6698e4c76",
+      "assets/generated/painted/tile/world/forest_b_n.png": "13f85664721a11048ee423eed21d55b2c296e42cbf3e2489694b300bf44acdec",
+      "assets/generated/painted/tile/world/forest_b_s.png": "a7a3c12e0cd13a90cc3812a219845a1530d9e8d8234293c6c65d726f9a0e5481",
+      "assets/generated/painted/tile/world/forest_b.tres": "1eb53a15f3035bbb2c40d35d0fb42ca21f4247a720bc12419c1095295d7fc017"
+    }
+  },
+  {
+    "id": "tile.world.grass",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. An abandoned suburban lawn, continuous low olive #646142 short blades of brown-green grass interrupted by small open patches of ochre dried grass and slight hints of earth. Fine clusters splayed in every direction. Dense green life growing amongst straw. No large plants, no path, very few fallen leaves. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      84,
+      84,
+      53
+    ],
+    "contrast": 0.59,
+    "sha256": {
+      "assets/generated/painted/tile/world/grass.png": "0f4376737736c2cb5b37306a8560f907b6895c993562f3c6641f0b335650d799",
+      "assets/generated/painted/tile/world/grass_n.png": "18e9bc948eba45a8cc04646bb828fe6d48b45867e909970e9511a7d404aaed8e",
+      "assets/generated/painted/tile/world/grass_s.png": "44dce74d979bdc3f473ff4e4dcc11c6bdbf94de3f3bfd35d3bbc3dc84bf68343",
+      "assets/generated/painted/tile/world/grass.tres": "c7074dcdf8e791ce0a0a31b9e6a6ce71d164627700cc51d4377b8b13a8e9c922"
+    }
+  },
+  {
+    "id": "tile.world.grass_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. An abandoned suburban lawn, continuous low olive #646142 short blades of brown-green grass interrupted by small open patches of ochre dried grass and slight hints of earth. Fine clusters splayed in every direction. Dense green life growing amongst straw. No large plants, no path, very few fallen leaves. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      84,
+      84,
+      53
+    ],
+    "contrast": 0.59,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/grass_b.png": "33b1810b8b5702669e02bdd9808f7894493d6992d88add8e6a5b8a8013f536f1",
+      "assets/generated/painted/tile/world/grass_b_n.png": "112a6362fbc332c1f27d3ecafc3744d6812f19aadd5281e276a9832c5dcf0cca",
+      "assets/generated/painted/tile/world/grass_b_s.png": "48f1d86151f6f00a7617bedc2ad8514e297b5f9f75cde9dc3d9fd6f9cf575372",
+      "assets/generated/painted/tile/world/grass_b.tres": "983debe798429ce786788da3f5f8a667bb6209df8c06a8fc4d90725d4cb3d003"
+    }
+  },
+  {
+    "id": "tile.world.growth",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Dense interlocking meadow weeds seen overhead, long branching stems, dull sage nettle leaves and weedy seed heads. Overgrown cold olive-green vegetation, detailed overlapping crowns of plants flattened by weather. Leaves of varying sizes, small dry tips, almost no visible ground. No flowers, no trees or paths. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      89,
+      92,
+      62
+    ],
+    "contrast": 0.45,
+    "sha256": {
+      "assets/generated/painted/tile/world/growth.png": "86cc5e481c12532ef952f86c11dfacd8e9d49b0e8149902386bb4f761a21bc84",
+      "assets/generated/painted/tile/world/growth_n.png": "a08a5ad335259905838150845b646fdf51d9c1fff2773a83201610138ab8f921",
+      "assets/generated/painted/tile/world/growth_s.png": "ce5e495b9da9fd1e69e3879493fdfd34589ebbf90260fc3d601391e225849c9c",
+      "assets/generated/painted/tile/world/growth.tres": "40a96eeb572f8b89389738b2359dd381fe26005df5ce6cc4134b414c4890f6f3"
+    }
+  },
+  {
+    "id": "tile.world.growth_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Dense interlocking meadow weeds seen overhead, long branching stems, dull sage nettle leaves and weedy seed heads. Overgrown cold olive-green vegetation, detailed overlapping crowns of plants flattened by weather. Leaves of varying sizes, small dry tips, almost no visible ground. No flowers, no trees or paths. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.12,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      89,
+      92,
+      62
+    ],
+    "contrast": 0.45,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/growth_b.png": "04ce7fa75516b18b0fedae5fd2f99438e5757dee224ea283c2e043e4e4138a3a",
+      "assets/generated/painted/tile/world/growth_b_n.png": "a6edaae0ce31dd2b499a5aa6b3889c58d1fb9f6abd02f21ffb1e4343db93407f",
+      "assets/generated/painted/tile/world/growth_b_s.png": "f7b75a3a1e252c8ca92ba14f5b475c891373c5a68e9195ca3d3645229009c3cb",
+      "assets/generated/painted/tile/world/growth_b.tres": "0c9649277a74639220f3dd90638e0133b1e9d8b06ac8dcc58914b2a5d31576ae"
+    }
+  },
+  {
+    "id": "tile.world.mud",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Wet brown-grey #4d4036 churned silt with tiny clay ridges, irregular thin shallow wet channels, a few damp flecks of straw sunk into the surface, occasional smooth spots of flat cooler muddy water. No bright reflections, no prints, no grass, no large patches. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.62,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      86,
+      77,
+      65
+    ],
+    "contrast": 0.66,
+    "sha256": {
+      "assets/generated/painted/tile/world/mud.png": "d8ca23db21a142e85a1d21233ff997590ed96b7f35b9b471252ab9a5f7e5cefe",
+      "assets/generated/painted/tile/world/mud_n.png": "d4e98fb91268939c65e5265a119f18a8703a4b09fa213b3c702e8fe7ff9cfd8c",
+      "assets/generated/painted/tile/world/mud_s.png": "af27b0ba20b5e0eef885f3ed7c9628d439cc10cced646e5d836cdfdba5c72854",
+      "assets/generated/painted/tile/world/mud.tres": "5dcd2436100f0cdd74d69e4fc06447052b6846896deeb98ab60d6ad13d019809"
+    }
+  },
+  {
+    "id": "tile.world.mud_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. Wet brown-grey #4d4036 churned silt with tiny clay ridges, irregular thin shallow wet channels, a few damp flecks of straw sunk into the surface, occasional smooth spots of flat cooler muddy water. No bright reflections, no prints, no grass, no large patches. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/grass.png"
+    ],
+    "allow": [],
+    "shine": 0.62,
+    "crop": [
+      512,
+      0,
+      1536,
+      1024
+    ],
+    "tone": [
+      86,
+      77,
+      65
+    ],
+    "contrast": 0.66,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/mud_b.png": "b0cc0afcc54e89834e4ddf6c261a65bf7490a0a1088ca7c867da97f0ff5ad596",
+      "assets/generated/painted/tile/world/mud_b_n.png": "05a5882faf02c3f5f6a44444924a45f01ca27c26cb876ece52ee1b1eaeff2f4b",
+      "assets/generated/painted/tile/world/mud_b_s.png": "f9a757167f30f2975af746b93dd82cbc36afcc6a70806d6f76bd43281a8ff357",
+      "assets/generated/painted/tile/world/mud_b.tres": "f7101ed31ae6447660bf918a742b5ce64455d47eaa7522f6ad65f39419579e02"
+    }
+  },
+  {
+    "id": "tile.world.tunnel",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A tunnel pavement of small dark wet silt-covered blue-grey basalt setts laid in a regular staggered brick bond. Twelve short horizontal rectangular cobbles per row in sixteen horizontal rows. Round worn edges, silt collecting in the tight dark joints, occasional darker wet stone, water as subtle colour changes only. No vegetation. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.51,
+    "crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "tone": [
+      78,
+      79,
+      78
+    ],
+    "contrast": 0.51,
+    "sha256": {
+      "assets/generated/painted/tile/world/tunnel.png": "6072f66d0e15a29ea611d450a4ad7569b9b0c31e96882b5f4e48a47d4f85c60e",
+      "assets/generated/painted/tile/world/tunnel_n.png": "82ead8809d8170f728077a3e8e1801d1a405bce24c7a45398fe66abee11ecdcf",
+      "assets/generated/painted/tile/world/tunnel_s.png": "4109564ae53d107135e3da5f935a20d6a6f91e60cafeb255275196523fcc1e72",
+      "assets/generated/painted/tile/world/tunnel.tres": "8ecdd94b1b59078524bd21cc6bb0d047d6182fd6cec52eb3d6c20c13a42c0196"
+    }
+  },
+  {
+    "id": "tile.world.tunnel_b",
+    "kind": "ground",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. GROUND TEXTURE exception to centre and transparency: a continuous opaque seamless surface covering the full canvas edge to edge. Landscape 1536 by 1024 pixels. A single uniform field six metres wide by four high. A tunnel pavement of small dark wet silt-covered blue-grey basalt setts laid in a regular staggered brick bond. Twelve short horizontal rectangular cobbles per row in sixteen horizontal rows. Round worn edges, silt collecting in the tight dark joints, occasional darker wet stone, water as subtle colour changes only. No vegetation. Restrained low contrast. No direction to the light, no cast shadows, no outline around the image, no vignette. No objects, letters, logos, people or marks of identity. Never pure white or saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style and scale. No panels, no borders.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/tile/millrace/concrete.png"
+    ],
+    "allow": [],
+    "shine": 0.51,
+    "crop": [
+      460,
+      0,
+      1484,
+      1024
+    ],
+    "tone": [
+      78,
+      79,
+      78
+    ],
+    "contrast": 0.51,
+    "edge_crop": [
+      0,
+      0,
+      1024,
+      1024
+    ],
+    "sha256": {
+      "assets/generated/painted/tile/world/tunnel_b.png": "b519b0bad4571e13a0f026a6df9360f30fcd433cf27d6042edaa8f02521b9492",
+      "assets/generated/painted/tile/world/tunnel_b_n.png": "eb2258e362bc2ddafe0decef3ac5b88fd3d62011c34a3c3373a73e94b9707ffc",
+      "assets/generated/painted/tile/world/tunnel_b_s.png": "9b75f1d4916989f32fbebcef3d6392885f256e95be113e1b1850bcef6a97f95a",
+      "assets/generated/painted/tile/world/tunnel_b.tres": "c503e6eef42242b48f45f459965d7e89e60b4e984809687659fa592a08ead7f0"
+    }
+  }
+]

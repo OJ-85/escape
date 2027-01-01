@@ -4,7 +4,6 @@ import numpy as np
 
 from .. import palette as p
 from ..noise import smooth
-from ..registry import tile
 from ..shapes import box, segment
 
 
@@ -68,7 +67,6 @@ def soil(c, colour, stones, more, wet=0.0):
     c.grime(0.35, 80)
 
 
-@tile("world.asphalt")
 def asphalt(c):
     _base(c, p.ASPHALT, 0.34)
     near, _, tag = c.cells(6.0)
@@ -83,7 +81,6 @@ def asphalt(c):
     c.finish()
 
 
-@tile("world.concrete")
 def concrete(c):
     """Pavement slabs of one metre."""
     _base(c, p.CONCRETE, 0.26)
@@ -100,14 +97,12 @@ def concrete(c):
     c.finish()
 
 
-@tile("world.dirt")
 def dirt(c):
     """Trodden earth. Its stones have many sizes and lie in drifts, so that they form no pattern."""
     soil(c, p.DIRT, p.GRAVEL, 0.72)
     c.finish()
 
 
-@tile("world.grass")
 def grass(c):
     """Dying lawn: many short blades over soil, some of them still green."""
     _base(c, p.DIRT, 0.5)
@@ -135,7 +130,6 @@ def grass(c):
     c.finish()
 
 
-@tile("world.gravel")
 def gravel(c):
     _base(c, p.GRAVEL, 0.3)
     near, second, tag = c.cells(8.5)
@@ -146,7 +140,6 @@ def gravel(c):
     c.finish()
 
 
-@tile("world.roof_tar")
 def roof_tar(c):
     """Flat roof: felt sheets with patched seams and standing damp."""
     _base(c, p.TAR, 0.35)
@@ -163,7 +156,6 @@ def roof_tar(c):
     c.finish()
 
 
-@tile("world.floor_wood")
 def floor_wood(c):
     """Boards 16 centimetres wide, worn and gapped."""
     _base(c, p.WOOD, 0.22)
@@ -181,7 +173,6 @@ def floor_wood(c):
     c.finish()
 
 
-@tile("world.floor_lino")
 def floor_lino(c):
     """A kitchen or shop floor in two faded colours."""
     _base(c, p.LINO, 0.16)
@@ -201,8 +192,6 @@ def floor_lino(c):
     c.finish()
 
 
-@tile("world.wall_brick", colour=p.BRICK, pale=0.10)
-@tile("world.wall_block", colour=p.PLASTER, pale=0.0)
 def wall(c, colour, pale):
     """The cut top of a wall, seen from above. Dark, so that rooms read at a glance."""
     _base(c, colour, 0.35)
