@@ -13,6 +13,7 @@ from pathlib import Path
 LATER = {"brennock", "buffer", "coldwater", "stacks", "stacks_jobs", "main", "main_story"}
 LATER |= {"under", "paper", "signal", "river", "air", "under_gallery", "samples"}
 LATER |= {"brennock_finds", "buffer_finds", "coldwater_finds", "stacks_finds"}
+LATER |= {"loading_" + region for region in ("brennock", "stacks", "coldwater", "buffer")}
 LATER |= {"dahl", "imani", "kit", "rusk", "thole"}
 LATER |= {"strand", "seat", "heists", "aftermath"}
 # Steam does not want achievements in a demo.

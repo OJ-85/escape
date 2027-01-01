@@ -9,6 +9,11 @@ const BACKGROUND: Color = Color(0.03, 0.033, 0.036)
 const BAR: Color = Color(0.79, 0.64, 0.35)
 const TITLE_SIZE: int = 40
 
+var _journey := UiBackdropJourney.new()
+var _region: StringName
+var _picture := TextureRect.new()
+var _place := Label.new()
+var _checked := false
 var _page: Control = Control.new()
 var _bar: ColorRect = ColorRect.new()
 
@@ -24,6 +29,21 @@ func _ready() -> void:
 	background.color = BACKGROUND
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_page.add_child(background)
+	_picture.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_page.add_child(_picture)
+	_place.anchor_right = 1.
+	_place.anchor_top = .62
+	_place.anchor_bottom = .72
+	_place.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_place.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_place.add_theme_font_size_override(&"font_size", 32)
+	_place.add_theme_color_override(&"font_color", BAR)
+	_page.add_child(_place)
+	_show_region(UiBackdropJourney.FIRST)
+	(Events.domain(&"regions") as RegionEvents).region_entered.connect(_entered)
 
 	var texts: VBoxContainer = VBoxContainer.new()
 	texts.set_anchors_and_offsets_preset(
@@ -48,7 +68,27 @@ func _ready() -> void:
 	(Services.other(&"flow") as FlowService).loading_progressed.connect(set_progress)
 
 
+func _entered(id: StringName) -> void:
+	_journey.arrive(id)
+	_show_region(_journey.known(id, false))
+
+
+func _show_region(id: StringName) -> void:
+	if _region == id:
+		return
+	_region = id
+	_picture.texture = Assets.texture(UiBackdropJourney.picture(id))
+	_place.text = RegionDef.find(id).name_key
+
+
 func set_progress(ratio: float) -> void:
+	# The previous scene goes away before the save is read. Do not select
+	# its picture when loading an unrelated slot.
+	if not _checked:
+		var region := RegionService.current()
+		if region != null and region.region_id != &"":
+			_checked = true
+			_show_region(_journey.known(region.region_id, region.arriving_by != &""))
 	_bar.anchor_right = maxf(_bar.anchor_right, ratio)
 
 

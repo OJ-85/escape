@@ -1,0 +1,299 @@
+[
+  {
+    "id": "sprite.screens.logo",
+    "kind": "picture",
+    "tool": "Codex image generation, ImageMagick, ART-03",
+    "date": "2027-01-01",
+    "allow": [],
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "tests/golden/art/street_night.png"
+    ],
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated long flat horizontal rectangular embossed municipal warning sign, completely blank. Worn matte near-black petrol blue steel field, rounded corners, double faded amber pinstripe border with a small battered bolt in each corner. Short chipped yellow and black hazard stripes only on far left edge. Interior completely empty for the game's own lettering. Wide 3:1 ratio. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Transparent PNG, subject fills frame. Absolutely no ground plane, background, or cast shadow.",
+    "layout": [
+      {
+        "layer": "sign",
+        "x": 962,
+        "y": 406,
+        "cut": ""
+      }
+    ],
+    "canvas": "4096x1536",
+    "finish": "sRGB, saturation 65%, clamp each colour channel to 195. ART-03 fit at half size",
+    "sha256": {
+      "assets/generated/painted/sprite/screens/logo.png": "939b8b962a5d982c96be82088aeb626e12acdeab89baf9d05feee62f135cb0ac"
+    }
+  },
+  {
+    "id": "sprite.screens.death",
+    "kind": "picture",
+    "tool": "Codex image generation, ImageMagick, ART-03",
+    "date": "2027-01-01",
+    "allow": [],
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "tests/golden/art/street_night.png"
+    ],
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated overturned battered ochre hard hat of a lost line worker, dented with broken lamp still giving off a dim amber light, lying on the side in a small dark puddle of rainwater, broken bit of cable tangled in the mud. The helmet has a thick headlamp strap. No person, no body, no gore. Poignant emblem of loss, extreme close-up. Landscape 4:3. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Transparent PNG, subject fills frame. Absolutely no ground plane, background, or cast shadow.",
+    "layout": [
+      {
+        "layer": "death",
+        "x": 4920,
+        "y": 1620,
+        "cut": ""
+      }
+    ],
+    "canvas": "7680x4320",
+    "finish": "sRGB, saturation 65%, clamp each colour channel to 195. ART-03 fit at half size",
+    "sha256": {
+      "assets/generated/painted/sprite/screens/death.png": "2979f4e0ef0fa06f4b36e37cdb358f60ee4ef66cc0b06304840036c86ca82458"
+    }
+  },
+  {
+    "id": "sprite.screens.main_menu",
+    "kind": "picture",
+    "tool": "Codex image generation, ImageMagick, ART-03",
+    "date": "2027-01-01",
+    "allow": [],
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "tests/golden/art/street_night.png",
+      "docs/art/reference/buffer.jpg"
+    ],
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated slim adult hooded stranded survivor in profile silhouetted against the dark, both hands reaching to climb a high chain link fence riddled with barbed wire. Slim backpack and tattered rain poncho, soaked and desperate, one foot trying to find purchase. A single vertical panel of fence around the survivor with an iron post on the right, silver wire. The survivor is central and full length, clinging to the wire. Almost black silhouette, narrow ochre edge light down the side. Tall portrait 2:3. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Transparent PNG, subject fills frame. Absolutely no ground plane, background, or cast shadow.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated gaunt tall steel watchtower on long thin cross-braced legs, viewed straight on like a silhouette. Cabin with dark flat roof near the top and a band of glowing dim amber windows, antenna, one pale lit searchlight at the centre of its roof (no beam), guard rail, cables and ladder down. Very tall 1:2.4 portrait. No fence or wall, no people. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Transparent PNG, subject fills frame. Absolutely no ground plane, background, or cast shadow.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated length of grim containment wall, front elevation completely flat head on, eight brutalist panels side by side, no angle, bottom half in near black, steel uprights and rain dark concrete, cracked with rust streaks, topped with straight coils of razor wire highlighted by moonlight. No gates, no towers. Wall extends all the way to both sides of the frame. Ultra wide landscape, aspect ratio 3:1. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Transparent PNG, subject fills frame. Absolutely no ground plane, background, or cast shadow.",
+    "layout": [
+      {
+        "layer": "wire",
+        "x": 24,
+        "y": 24,
+        "cut": ""
+      },
+      {
+        "layer": "tower",
+        "x": 3720,
+        "y": 1370,
+        "cut": ""
+      },
+      {
+        "layer": "tower",
+        "x": 6164,
+        "y": 1740,
+        "cut": "-resize 76%"
+      },
+      {
+        "layer": "wall",
+        "x": -220,
+        "y": 2680,
+        "cut": ""
+      },
+      {
+        "layer": "wall",
+        "x": 1890,
+        "y": 2680,
+        "cut": ""
+      },
+      {
+        "layer": "wall",
+        "x": 4000,
+        "y": 2680,
+        "cut": ""
+      },
+      {
+        "layer": "wall",
+        "x": 6110,
+        "y": 2680,
+        "cut": ""
+      }
+    ],
+    "canvas": "7680x4320",
+    "finish": "sRGB, saturation 65%, clamp each colour channel to 165. ART-03 fit at half size",
+    "sha256": {
+      "assets/generated/painted/sprite/screens/main_menu.png": "140ef1ef480f21fcfcf4fdc927606ef633a43dd5d5276ae0e5c3c97ce563a18a"
+    }
+  },
+  {
+    "id": "sprite.screens.loading_millrace",
+    "kind": "picture",
+    "tool": "Codex image generation, ImageMagick, ART-03",
+    "date": "2027-01-01",
+    "allow": [],
+    "references": [
+      "docs/art/reference/millrace.jpg",
+      "tests/golden/art/street_night.png"
+    ],
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of the peeling rust enamel of an old petrol pump under a tiny awning. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of cobbled high street of an abandoned small mill town, a squat stone church with a pointed narrow steeple in the mist. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single lit distant window of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of a row of old lichen-encrusted upright gravestones below a wet chestnut tree. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.",
+    "layout": [
+      {
+        "layer": "millrace0",
+        "x": 2113,
+        "y": 1120,
+        "cut": ""
+      },
+      {
+        "layer": "millrace1",
+        "x": 3279,
+        "y": 1010,
+        "cut": ""
+      },
+      {
+        "layer": "millrace2",
+        "x": 4445,
+        "y": 1120,
+        "cut": ""
+      }
+    ],
+    "canvas": "7680x4320",
+    "finish": "sRGB, saturation 65%, clamp each colour channel to 165. ART-03 fit at half size",
+    "sha256": {
+      "assets/generated/painted/sprite/screens/loading_millrace.png": "dd35ee4b8e9bb5a0a27117a4bc690403edc2427c6234431df2f412eaabb382b6"
+    }
+  },
+  {
+    "id": "sprite.screens.loading_brennock",
+    "kind": "picture",
+    "tool": "Codex image generation, ImageMagick, ART-03",
+    "date": "2027-01-01",
+    "allow": [],
+    "references": [
+      "docs/art/reference/brennock.jpg",
+      "tests/golden/art/street_night.png"
+    ],
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of a cracked factory roof skylight with rusty red iron frames. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of deserted city high street at blue hour, a tall old brick hotel and a water tank perched on a roof. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single lit distant window of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of a closed striped market stall with a sagging torn canvas awning. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.",
+    "layout": [
+      {
+        "layer": "brennock0",
+        "x": 2113,
+        "y": 1120,
+        "cut": ""
+      },
+      {
+        "layer": "brennock1",
+        "x": 3279,
+        "y": 1010,
+        "cut": ""
+      },
+      {
+        "layer": "brennock2",
+        "x": 4445,
+        "y": 1120,
+        "cut": ""
+      }
+    ],
+    "canvas": "7680x4320",
+    "finish": "sRGB, saturation 65%, clamp each colour channel to 165. ART-03 fit at half size",
+    "sha256": {
+      "assets/generated/painted/sprite/screens/loading_brennock.png": "43f71fc62c9eff7188a022aa39fa6a59068ad5861294d821195aa571d6de296d"
+    }
+  },
+  {
+    "id": "sprite.screens.loading_coldwater",
+    "kind": "picture",
+    "tool": "Codex image generation, ImageMagick, ART-03",
+    "date": "2027-01-01",
+    "allow": [],
+    "references": [
+      "docs/art/reference/coldwater.jpg",
+      "tests/golden/art/street_night.png"
+    ],
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of a rust-red farm tractor parked amongst dry corn. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of a lumber mill by a dark lake, edged with tall conifers and a low mountain ridge. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single lit distant window of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of stacked fir logs dripping with moss, circular cut ends prominent. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.",
+    "layout": [
+      {
+        "layer": "coldwater0",
+        "x": 2113,
+        "y": 1120,
+        "cut": ""
+      },
+      {
+        "layer": "coldwater1",
+        "x": 3279,
+        "y": 1010,
+        "cut": ""
+      },
+      {
+        "layer": "coldwater2",
+        "x": 4445,
+        "y": 1120,
+        "cut": ""
+      }
+    ],
+    "canvas": "7680x4320",
+    "finish": "sRGB, saturation 65%, clamp each colour channel to 165. ART-03 fit at half size",
+    "sha256": {
+      "assets/generated/painted/sprite/screens/loading_coldwater.png": "0bfad172afd54fe601306cdc1a670ac30683ce5ada8aabf556dd436209f16818"
+    }
+  },
+  {
+    "id": "sprite.screens.loading_stacks",
+    "kind": "picture",
+    "tool": "Codex image generation, ImageMagick, ART-03",
+    "date": "2027-01-01",
+    "allow": [],
+    "references": [
+      "docs/art/reference/stacks.jpg",
+      "tests/golden/art/street_night.png"
+    ],
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of a tall wooden cable spool with thick copper wire in close-up. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of industrial riverfront cranes and a tall pair of power station chimneys in mist. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single lit distant window of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of the bow of a little rusty green skiff tied up with a rope beside a blue shipping container. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.",
+    "layout": [
+      {
+        "layer": "stacks0",
+        "x": 2113,
+        "y": 1120,
+        "cut": ""
+      },
+      {
+        "layer": "stacks1",
+        "x": 3279,
+        "y": 1010,
+        "cut": ""
+      },
+      {
+        "layer": "stacks2",
+        "x": 4445,
+        "y": 1120,
+        "cut": ""
+      }
+    ],
+    "canvas": "7680x4320",
+    "finish": "sRGB, saturation 65%, clamp each colour channel to 165. ART-03 fit at half size",
+    "sha256": {
+      "assets/generated/painted/sprite/screens/loading_stacks.png": "10065c7db80d0942b68bd34f4d1e51e0629d0ee23e5f5eac6ab7ea36503f0656"
+    }
+  },
+  {
+    "id": "sprite.screens.loading_buffer",
+    "kind": "picture",
+    "tool": "Codex image generation, ImageMagick, ART-03",
+    "date": "2027-01-01",
+    "allow": [],
+    "references": [
+      "docs/art/reference/buffer.jpg",
+      "tests/golden/art/street_night.png"
+    ],
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of abandoned army green canvas-covered cargo truck. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of a remote empty quarantine checkpoint with two floodlights and a concrete wall shrouded in mist. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single lit distant window of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.\n\nOrthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. For this job this describes the general world art style only. Make a separate story illustration viewed straight ON at eye level, a single piece of cinematic night key art. Do not copy any game UI or references' layouts. Paint one isolated vertical cinematic portrait-format illustration of close up of a chunky striped road barricade and rolls of loose wire on wet tarmac. No characters, no people, no readable signs, no letters anywhere. A very atmospheric post-evacuation street scene. The subject fills this tall upright image. A single small reflection of tungsten light at the heart. Soft layers of mist and slate blue, deep shadow on all edges. One upright near-square frame, 4:5 aspect, no margins or border. Match the weathered gouache dry-brush wear and colors of the material in the references, not their camera. Strong graphic shape, expressive ink hatching, very dark blue charcoal shadows and small highlights of pale ice blue, sparing dim rusty ochre. Deep night, rain slicked. No text, letters, insignia, logos, branding, vivid red, purple or bright white. Borderless seamless scenic art, fully opaque. Fill canvas.",
+    "layout": [
+      {
+        "layer": "buffer0",
+        "x": 2113,
+        "y": 1120,
+        "cut": ""
+      },
+      {
+        "layer": "buffer1",
+        "x": 3279,
+        "y": 1010,
+        "cut": ""
+      },
+      {
+        "layer": "buffer2",
+        "x": 4445,
+        "y": 1120,
+        "cut": ""
+      }
+    ],
+    "canvas": "7680x4320",
+    "finish": "sRGB, saturation 65%, clamp each colour channel to 165. ART-03 fit at half size",
+    "sha256": {
+      "assets/generated/painted/sprite/screens/loading_buffer.png": "9b762f21bb355b269880c6e0e8666b4c45359e5346ef754cff78c586d83499f2"
+    }
+  }
+]

@@ -25,7 +25,7 @@ func _build() -> void:
 	content.add_child(margins)
 	var column: VBoxContainer = UiKit.column(0)
 	margins.add_child(column)
-	column.add_child(UiKit.label("ui.title", UiKit.TITLE))
+	column.add_child(UiBackdrop.title())
 	column.add_child(UiKit.label("ui.tagline", UiKit.SECTION))
 	var space: Control = Control.new()
 	space.size_flags_vertical = Control.SIZE_EXPAND_FILL
