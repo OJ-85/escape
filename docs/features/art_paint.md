@@ -78,3 +78,9 @@ At e346a4d8, a comparison of the exported packs after the music split found 483 
 These views come from the web packs running in Godot with software OpenGL. The day, dusk, point light and memory captures at 32 pixels per metre matched pixel for pixel. At triple zoom, the reduced pack softens the floor grain and blanket stitching. In the full daylight capture at triple zoom the root mean square difference was 1.41% of the channel range. The images here are crops of those comparisons. These measurements do not cover browser loading time or hardware differences.
 
 ![Full and reduced web packs at triple zoom](../../tools/artpaint/web_close.jpg)
+
+## Tintable particles
+
+![Godot comparison on asphalt of chips, drops, smoke and sparks](../../tools/artpaint/masks.jpg)
+
+The upper pair of rows shows the previous masks and the lower pair shows the ART-41 trial, each enlarged and small. Both use the same Godot tints. Use kind `particle` for `sprite.fx.particle_*` only. It follows the transparent cutout path and preserves soft edges without a baked outline, floor shadow, normal map or shine. Keep the pointed tail at the top for particles which aim along local Y.

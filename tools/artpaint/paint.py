@@ -42,7 +42,9 @@ def describe(recipe: Recipe, rows: dict[str, dict]) -> list[dict]:
         raise ValueError(f"{name}: unknown reserved colour")
     prefix = {"tile": "ground", "icon": "icon", "sprite": "prop"}
     required = prefix[name.split(".")[0]]
-    if name.startswith("sprite.portraits."):
+    if name.startswith("sprite.fx.particle_"):
+        required = "particle"
+    elif name.startswith("sprite.portraits."):
         required = "portrait"
     elif name.startswith(("sprite.story.", "sprite.plates.", "sprite.screens.")):
         required = "picture"
@@ -77,7 +79,7 @@ def inspect_image(recipe: Recipe, data: bytes, size: list[int]) -> None:
             raise ValueError("wrong dimensions or format")
         rgba = np.array(im.convert("RGBA"))
     alpha = rgba[..., 3]
-    if recipe["kind"] in ("prop", "icon") or (recipe["kind"] == "portrait" and "margin" in recipe):
+    if recipe["kind"] in ("prop", "icon", "particle") or (recipe["kind"] == "portrait" and "margin" in recipe):
         border = np.concatenate((alpha[0], alpha[-1], alpha[:, 0], alpha[:, -1]))
         if np.count_nonzero(border == 0) < len(border) // 2 or not np.any(alpha >= 240):
             raise ValueError("needs true transparency and a visible subject")
