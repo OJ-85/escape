@@ -1,0 +1,163 @@
+[
+  {
+    "id": "sprite.world.bush",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Round irregular dense low blackberry bush with dark leathery oval broadleaf clusters, glaucous desaturated jade-green foliage and a few thin brown shoots. A shrub only. Not a pine tree. No ground. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tree_pine.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 116,
+    "margin": 7,
+    "lift": 14,
+    "grain": 8,
+    "sha256": {
+      "assets/generated/painted/sprite/world/bush.png": "c64af6d6ac9bdacf34a9eba5bd7eddf704c6e530dab14c8a152194c36b218348",
+      "assets/generated/painted/sprite/world/bush_n.png": "2a171baf110de6e569ee82ed2a1cf2cddb897d3d800eb69edb3cc1dd420bd102",
+      "assets/generated/painted/sprite/world/bush_s.png": "1852a2aaace6f26a93f6f48e7a3aafc34e074fa02e8af98eaf426ab807e55f2e",
+      "assets/generated/painted/sprite/world/bush.tres": "a885bf59eda42fb4b0a62c99171be292dcad3f8fe825a91ed7d58e7ad8c0d715"
+    }
+  },
+  {
+    "id": "sprite.world.hedge",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A very wide horizontal rectangular clipped garden hedge, approx four times as wide as tall. Untidy worn boxwood in dark muted olive green and sage. Small oval broadleaf clusters, a few brown dry tips and broken patches. Clearly squared edges. No ground, no pines. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tree_pine.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 116,
+    "margin": 4,
+    "lift": 14,
+    "grain": 8,
+    "sha256": {
+      "assets/generated/painted/sprite/world/hedge.png": "0c102d2d67a0ebde93ef882c96c1237040037f4965b1b2828a17d8c26974d53b",
+      "assets/generated/painted/sprite/world/hedge_n.png": "e154babf29891d406ff2b6d7d2c3443be33e18925457f6d5ebb3a223f6e0857a",
+      "assets/generated/painted/sprite/world/hedge_s.png": "19e18696044fb0a0b573cb14a1a0af9645832b6b6fb7cdad2c3898f61591d868",
+      "assets/generated/painted/sprite/world/hedge.tres": "de1290fab650a4fe65d1eedcb1ebe09eebbdb20afb711f145dcd4a372eadbb59"
+    }
+  },
+  {
+    "id": "sprite.world.log",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A fallen weathered grey-brown tree log, one straight horizontal cylinder in landscape orientation four times longer than thick, cut off both ends. Two snapped twigs touching the side. Peeling bark, mossy patches. No foliage, no needles, no ground. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tree_pine.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 116,
+    "margin": 4,
+    "lift": 14,
+    "grain": 8,
+    "sha256": {
+      "assets/generated/painted/sprite/world/log.png": "6456e89f84d539ae17b39d6c305fd37c508c2eef7f8fd61f8171ec08f128397a",
+      "assets/generated/painted/sprite/world/log_n.png": "b03e021dc70075384e208c71cc831913f8432c1b2b140897eac12e113990343c",
+      "assets/generated/painted/sprite/world/log_s.png": "d0204fe505774500cedcb1279311603b981313eedf38d8c6b6b4b7927fe59c09",
+      "assets/generated/painted/sprite/world/log.tres": "a13f723aaca29bd8790bdba08c700bbdc70c90e56ffa293846dd60684e0f71d8"
+    }
+  },
+  {
+    "id": "sprite.world.rock",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One single large irregular dark blue-grey granite boulder with weathered fractured upper surface, moss, pale ochre lichen and a thin quartz vein. A single stone, no debris, no other objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 116,
+    "margin": 7,
+    "lift": 14,
+    "grain": 8,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rock.png": "b445df992761c0267daca869a5bec0a33f3f1931986fbec466aabdbc40e520a9",
+      "assets/generated/painted/sprite/world/rock_n.png": "cad83548ea41f9d72a9b1440616e1736adbde6cabef752a4b41ca93ed32a9e6d",
+      "assets/generated/painted/sprite/world/rock_s.png": "410d8bb6a2855877b2bc2fb56ba96d860054349a4bfab840e9b80744f6864a13",
+      "assets/generated/painted/sprite/world/rock.tres": "c8dd1b96a7fa1b2601fe44627ac0786802d2c2e899a2e6aaeec68ba1c9544502"
+    }
+  },
+  {
+    "id": "sprite.world.rock_flat",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One single squat flat slab of light brown-grey fieldstone weathered with small lichen clusters. Wide rounded irregular silhouette with two dark cracks. No debris or extra objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 116,
+    "margin": 7,
+    "lift": 14,
+    "grain": 8,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rock_flat.png": "7de0a91e842ead926ab7628c790d216b3d1adb9b68f2146f2312aa76931c1103",
+      "assets/generated/painted/sprite/world/rock_flat_n.png": "6f20b28a99417b0c0ce6a6c1000ac4a9a66a61c0494e14c2239b2c9116fec941",
+      "assets/generated/painted/sprite/world/rock_flat_s.png": "263d0fa5b52dca0e8192c2bd42c347bc5fd2bd350d2429f7ca0edb6193b216c7",
+      "assets/generated/painted/sprite/world/rock_flat.tres": "1ad52a013bf48a00a59905e09a4a2051989f349e6b0e9fd7ecb7d5de2c1fda73"
+    }
+  },
+  {
+    "id": "sprite.world.tree_dead",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A whole bare dead tree crown, thick charcoal oak trunk end exactly at the centre, irregular twisting branches radiating out to the very tips in every direction. NO leaves or needles. Grey brown rough bare bark, a few pale snapped ends. A direct plan view, square image, filling frame, diameter more than 1100 pixels, entire tree uncut. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tree_pine.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 90,
+    "margin": 11,
+    "lift": 11,
+    "grain": 6,
+    "sha256": {
+      "assets/generated/painted/sprite/world/tree_dead.png": "4c9bd1b46d82d1e685ace8b3528cb52bfe4c3796dc07f15c30c61d2cfa14261b",
+      "assets/generated/painted/sprite/world/tree_dead_n.png": "148d85a68ac3043843cf7482585f591a3132a29a161e0a262d412559efb32fe6",
+      "assets/generated/painted/sprite/world/tree_dead_s.png": "86068d80582937f2a4b7d28c5cd199d73a624970368d903adff785a2e04c7b7b",
+      "assets/generated/painted/sprite/world/tree_dead.tres": "a7c127b0c00096e433a775dc9d4198673b2b93e0e8e0420ec5ac31247d1e7026"
+    }
+  },
+  {
+    "id": "sprite.world.tree_leafy",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An entire wide irregular summer oak tree canopy viewed from directly overhead, clusters of small broad leaves in muted olive and sage green, some damaged yellowing leaves. Some dark brown branches visible between large leafy lobes, gaps to transparent. No pine needles, no conifers. Full circular footprint, diameter over 1100 pixels in square image. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tree_pine.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 90,
+    "margin": 11,
+    "lift": 11,
+    "grain": 6,
+    "sha256": {
+      "assets/generated/painted/sprite/world/tree_leafy.png": "e69bb29a53d4f51c328ee6b19a103720c58362814661e788748e83cb357a1b61",
+      "assets/generated/painted/sprite/world/tree_leafy_n.png": "694656e2d0236d37f3bd0a15fe5af0ec4c38d05d3fdff669fb1b238cce2b2432",
+      "assets/generated/painted/sprite/world/tree_leafy_s.png": "9a56b3e9c801e912a8aef07fdcd9d8c40f78b7ce5c518dff789ff847e36e25f9",
+      "assets/generated/painted/sprite/world/tree_leafy.tres": "962b14fcd5464ddf73ae56d444824e161b356a2409c141adbb427d7c9522faeb"
+    }
+  }
+]

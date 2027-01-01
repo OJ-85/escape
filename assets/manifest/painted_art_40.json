@@ -1,0 +1,254 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.bush",
+    "path": "assets/generated/painted/sprite/world/bush.tres",
+    "size": [
+      192,
+      192
+    ],
+    "pivot": [
+      96,
+      96
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bush.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bush.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.bush.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/bush_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.bush.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/bush_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.hedge",
+    "path": "assets/generated/painted/sprite/world/hedge.tres",
+    "size": [
+      512,
+      128
+    ],
+    "pivot": [
+      256,
+      64
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.hedge.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/hedge.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.hedge.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/hedge_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.hedge.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/hedge_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.log",
+    "path": "assets/generated/painted/sprite/world/log.tres",
+    "size": [
+      384,
+      96
+    ],
+    "pivot": [
+      192,
+      48
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.log.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/log.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.log.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/log_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.log.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/log_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.rock",
+    "path": "assets/generated/painted/sprite/world/rock.tres",
+    "size": [
+      192,
+      160
+    ],
+    "pivot": [
+      96,
+      80
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rock.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rock.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.rock.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/rock_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rock.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rock_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.rock_flat",
+    "path": "assets/generated/painted/sprite/world/rock_flat.tres",
+    "size": [
+      192,
+      160
+    ],
+    "pivot": [
+      96,
+      80
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rock_flat.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rock_flat.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.rock_flat.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/rock_flat_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.rock_flat.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/rock_flat_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.tree_dead",
+    "path": "assets/generated/painted/sprite/world/tree_dead.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      256,
+      256
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.tree_dead.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/tree_dead.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.tree_dead.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/tree_dead_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.tree_dead.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/tree_dead_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.world.tree_leafy",
+    "path": "assets/generated/painted/sprite/world/tree_leafy.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      256,
+      256
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.tree_leafy.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/tree_leafy.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.world.tree_leafy.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/world/tree_leafy_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.world.tree_leafy.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/world/tree_leafy_s.png"
+  }
+]

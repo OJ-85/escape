@@ -192,7 +192,6 @@ def _branches(c, random, x, y, dx, dy, thick, depth):
         _branches(c, random, ex, ey, ndx * size, ndy * size, thick * 0.68, depth - 1)
 
 
-@sprite("world.tree_dead", 512, 512, depth=4)
 def tree_dead(c, depth):
     """Bare crown. It is drawn above characters, on the roof side of the street level."""
     random = c.random()
@@ -203,7 +202,6 @@ def tree_dead(c, depth):
     c.finish(outline=0.3)
 
 
-@sprite("world.bush", 192, 192)
 def bush(c):
     random = c.random()
     tones = [p.GRASS, p.GRASS_DRY, p.WOOD_DARK, p.GRASS]
