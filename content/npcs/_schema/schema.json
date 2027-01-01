@@ -19,6 +19,11 @@
       "type": "string",
       "x-text": true
     },
+    "portrait": {
+      "type": "string",
+      "pattern": "^sprite\\.portraits\\.[a-z0-9_]+$",
+      "x-asset": true
+    },
     "faction": {
       "type": "string",
       "x-ref": "factions"

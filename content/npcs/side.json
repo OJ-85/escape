@@ -1,14 +1,14 @@
 [
   {"id": "npc.side.nobody", "name_key": "side.nobody.name", "look": "survivor", "colour": "#a08c78"},
   {
-    "id": "npc.side.voice",
+    "id": "npc.side.voice", "portrait": "sprite.portraits.stranger",
     "name_key": "side.voice.name",
     "look": "survivor",
     "colour": "#a08c78",
     "barks": ["side.voice.bark_1"]
   },
   {
-    "id": "npc.side.ines",
+    "id": "npc.side.ines", "portrait": "sprite.portraits.side_ines",
     "occupation": "grieve",
     "name_key": "side.ines.name",
     "look": "teacher",
@@ -16,7 +16,7 @@
     "barks": ["side.ines.bark_1"]
   },
   {
-    "id": "npc.side.garrick",
+    "id": "npc.side.garrick", "portrait": "sprite.portraits.side_garrick",
     "occupation": "dig",
     "name_key": "side.garrick.name",
     "look": "orchard",
@@ -26,7 +26,7 @@
     "essential": true
   },
   {
-    "id": "npc.side.lorne",
+    "id": "npc.side.lorne", "portrait": "sprite.portraits.side_lorne",
     "occupation": "guard",
     "name_key": "side.lorne.name",
     "look": "clerk",

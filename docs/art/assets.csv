@@ -869,11 +869,23 @@ sprite.screens.loading_stacks,ART-56,new,3840,2160,1920,1080,
 sprite.screens.logo,ART-56,new,2048,768,1024,384,
 sprite.screens.main_menu,ART-56,new,3840,2160,1920,1080,
 sprite.portraits.act1_calloway,ART-57,new,768,960,384,480,Ines Calloway (npc.act1.calloway)
+sprite.portraits.act1_calloway_afraid,ART-57,new,768,960,384,480,Ines Calloway (npc.act1.calloway) afraid
+sprite.portraits.act1_calloway_angry,ART-57,new,768,960,384,480,Ines Calloway (npc.act1.calloway) angry
 sprite.portraits.act1_dunn,ART-57,new,768,960,384,480,Walter Dunn (npc.act1.dunn)
+sprite.portraits.act1_dunn_afraid,ART-57,new,768,960,384,480,Walter Dunn (npc.act1.dunn) afraid
+sprite.portraits.act1_dunn_angry,ART-57,new,768,960,384,480,Walter Dunn (npc.act1.dunn) angry
 sprite.portraits.act1_haddad,ART-57,new,768,960,384,480,Noor Haddad (npc.act1.haddad)
+sprite.portraits.act1_haddad_afraid,ART-57,new,768,960,384,480,Noor Haddad (npc.act1.haddad) afraid
+sprite.portraits.act1_haddad_angry,ART-57,new,768,960,384,480,Noor Haddad (npc.act1.haddad) angry
 sprite.portraits.act1_marsh,ART-57,new,768,960,384,480,Lyle Marsh (npc.act1.marsh)
+sprite.portraits.act1_marsh_afraid,ART-57,new,768,960,384,480,Lyle Marsh (npc.act1.marsh) afraid
+sprite.portraits.act1_marsh_angry,ART-57,new,768,960,384,480,Lyle Marsh (npc.act1.marsh) angry
 sprite.portraits.companions_teo,ART-57,new,768,960,384,480,Teo Lasko (npc.companions.teo)
+sprite.portraits.companions_teo_afraid,ART-57,new,768,960,384,480,Teo Lasko (npc.companions.teo) afraid
+sprite.portraits.companions_teo_angry,ART-57,new,768,960,384,480,Teo Lasko (npc.companions.teo) angry
 sprite.portraits.millrace_pruitt,ART-57,new,768,960,384,480,Ada Pruitt (npc.millrace.pruitt)
+sprite.portraits.millrace_pruitt_afraid,ART-57,new,768,960,384,480,Ada Pruitt (npc.millrace.pruitt) afraid
+sprite.portraits.millrace_pruitt_angry,ART-57,new,768,960,384,480,Ada Pruitt (npc.millrace.pruitt) angry
 sprite.portraits.player,ART-57,new,768,960,384,480,"the player, helmet lamp, face in shadow"
 sprite.portraits.radio,ART-57,new,768,960,384,480,"a radio, for voices that are only heard"
 sprite.portraits.side_garrick,ART-57,new,768,960,384,480,Garrick Bell (npc.side.garrick)

@@ -3,6 +3,7 @@ extends ContentDef
 ## Someone who can be spoken with, from content/npcs. See docs/features/npc.md.
 
 var name_key: StringName = &""
+var portrait: StringName = &""
 var faction: StringName = &""
 var rig: StringName = &"rig.player"
 ## The clothes, see ArtRig.wear. `colour` tints them.

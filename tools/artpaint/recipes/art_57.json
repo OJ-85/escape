@@ -1,0 +1,484 @@
+[
+  {
+    "id": "sprite.portraits.act1_haddad",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Noor Haddad, a tired woman nurse in her early forties, olive skin, deep set dark eyes, a dark navy headscarf covering all her hair and a soft grey scrub collar, teal work jacket and medical bag strap. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_haddad.png": "0fda90d9a31a0a888e7a7f6d9a5269fc89926abb38883a3c36e6626fe1213b0b"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_marsh",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Lyle Marsh, a long faced custodian, about fifty, narrow sandy moustache, receding reddish hair, pale ruddy skin, grey work shirt with keys hanging from a breast pocket. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "before_fit": [
+      "-modulate",
+      "100,78,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "3%",
+      "-evaluate",
+      "min",
+      "75%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_marsh.png": "6702c63dc51e6334e3eec81959fb4b04f53ff5b86970f6e42aced7b59f268c5c"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_dunn",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Walter Dunn, a burly sixty-five-year-old radio repairman with pale weathered freckled skin, a broad nose, balding crown, heavy grey sideburns, squinting intently, his faded navy blue pullover with small solder holes and a pencil behind his ear. No hat or eyewear. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_dunn.png": "3070c906b2d781ec4107e1daf034f76afd49e414000a74dc470f480a14fe9428"
+    }
+  },
+  {
+    "id": "sprite.portraits.companions_teo",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Teo Lasko, a bus mechanic, early thirties, dark black curls falling over forehead, tan skin and dark eyebrows, crooked mouth, faded school district blue work jacket with pale piping, black shop rag tucked in pocket. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/companions_teo.png": "16d990e8e5c5e083e63e29b0ec0de1879b632472ca663a17dd0f227d104e168f"
+    }
+  },
+  {
+    "id": "sprite.portraits.millrace_pruitt",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Ada Pruitt, parish food bank manager, sixty, deep umber skin, generous round cheeks, tight pepper grey curls and linen apron dusted with flour and chalk over a muted burgundy blouse. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/millrace_pruitt.png": "9c72241418885d62bf99b00f5a575031c9b222b4a05eead58ed45514fc7a956b"
+    }
+  },
+  {
+    "id": "sprite.portraits.side_garrick",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Garrick Bell, dark chestnut hair, light brown skin, heavy muscular broad shoulders, a cleft chin, slight stubble, brown checked overshirt and scratched brown leather field coat. Late thirties, looks stubborn. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/side_garrick.png": "317e9de249c6af0eb920669b6a9d9ad2ca5655149b6ec53720bccf03483c2d31"
+    }
+  },
+  {
+    "id": "sprite.portraits.side_ines",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Rosalie, a dressmaker in her late forties, light warm skin, a short jet black bob tucked behind one ear, tired with grief. A dark worn russet cloth jacket with a measuring tape looped in a pocket. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "before_fit": [
+      "-modulate",
+      "100,78,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "3%",
+      "-evaluate",
+      "min",
+      "75%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/side_ines.png": "8883fe6a25bbfa8116ac546409e4fd020c0b536b83b0016f5677a1e32b37c7f0"
+    }
+  },
+  {
+    "id": "sprite.portraits.side_lorne",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Lorne Bell, dark chestnut hair, light brown skin, lanky narrow shoulders, same cleft chin as his brother Garrick, clean shaven and thinner with slightly longer hair, in a faded blue checked overshirt. Mid thirties. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "before_fit": [
+      "-modulate",
+      "100,78,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "3%",
+      "-evaluate",
+      "min",
+      "75%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/side_lorne.png": "ea58912c15bd17801b0edb7317d5894a50782e71a1f7e94c5b837363a513629d"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_calloway_afraid",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Ines Calloway. Keep her silver curls, warm dark brown skin, scarf and canvas satchel. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look afraid, eyes wide in alarm, worried raised inner brows and parted lips. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_calloway_afraid.png": "87a20e856f04b8eccab1bf452f338dc46ee11fdd39a4180d76f34e07371ed28f"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_dunn_angry",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Walter Dunn, a burly sixty-five-year-old radio repairman with pale weathered freckled skin, a broad nose, balding crown, heavy grey sideburns, squinting intently, his faded navy blue pullover with small solder holes and a pencil behind his ear. No hat or eyewear. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look angry, deeply furrowed drawn-together brows, tightened jaw, angry mouth, restrained frustration. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_dunn.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_dunn_angry.png": "831a29056ccece840f920020785feabb52722e22589caba7c2e7b1bef6510ca6"
+    }
+  },
+  {
+    "id": "sprite.portraits.player",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. The faceless adult player, a utility line worker. A golden ochre scuffed hard hat and lit helmet headlamp and ochre rain gear with reel of cable behind the shoulder, goggles. Entire face lost in completely opaque dark shadow below the brim. No features visible. As in the crew sheet. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "before_fit": [
+      "-modulate",
+      "100,78,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "3%",
+      "-evaluate",
+      "min",
+      "75%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/player.png": "e382f774c51e9266fc25b226cb2e54eec79b40195b3805be386104f4923118e1"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_calloway_angry",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Ines Calloway. Keep her silver curls, warm dark brown skin, scarf and canvas satchel. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look angry, deeply furrowed drawn-together brows, tightened jaw, angry mouth, restrained frustration. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_calloway_angry.png": "107a370e7fd95ba17f7bf6da699cca2bca11bdef65b208789b4007e2e856f3b1"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_haddad_afraid",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Noor Haddad, a tired woman nurse in her early forties, olive skin, deep set dark eyes, a dark navy headscarf covering all her hair and a soft grey scrub collar, teal work jacket and medical bag strap. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look afraid, eyes wide in alarm, worried raised inner brows and parted lips. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_haddad.png"
+    ],
+    "allow": [],
+    "margin": 146,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_haddad_afraid.png": "b7ded8d276781dd2a59efab3301973a2752fc0efd1eec24ac611de4573960a6f"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_haddad_angry",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Noor Haddad, a tired woman nurse in her early forties, olive skin, deep set dark eyes, a dark navy headscarf covering all her hair and a soft grey scrub collar, teal work jacket and medical bag strap. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look angry, deeply furrowed drawn-together brows, tightened jaw, angry mouth, restrained frustration. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_haddad.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_haddad_angry.png": "8b028f15862089f475596580dde0d82f5491b4a3a1fd7b6ef08ac6c6d60c327c"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_marsh_angry",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Lyle Marsh, a long faced custodian, about fifty, narrow sandy moustache, receding reddish hair, pale ruddy skin, grey work shirt with keys hanging from a breast pocket. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look angry, deeply furrowed drawn-together brows, tightened jaw, angry mouth, restrained frustration. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_marsh.png"
+    ],
+    "allow": [],
+    "margin": 146,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_marsh_angry.png": "ab456de3c4ec875b05fb42edad56c120d0c3d56741047aac507aa75a8cb8c0d2"
+    }
+  },
+  {
+    "id": "sprite.portraits.radio",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. A single worn black field radio receiver, portable walkie talkie with short aerial, tiny amber signal lamp and speaker grille, glints along scratched metal. Very tactile, at a slight angle facing right. Object only, no humans, no hands. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_calloway.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "before_fit": [
+      "-modulate",
+      "100,78,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "3%",
+      "-evaluate",
+      "min",
+      "75%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/radio.png": "e38c19d629fda1ad9a835ba4029581c44087582ec67ae878deb7cd0cfa87327e"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_dunn_afraid",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Walter Dunn, a burly sixty-five-year-old radio repairman with pale weathered freckled skin, a broad nose, balding crown, heavy grey sideburns, squinting intently, his faded navy blue pullover with small solder holes and a pencil behind his ear. No hat or eyewear. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look afraid, eyes wide in alarm, worried raised inner brows and parted lips. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_dunn.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_dunn_afraid.png": "8c4aeffb49cae83a7e15cb269c50960732675ef3ccc07d31adc5e2f9b49dba4f"
+    }
+  },
+  {
+    "id": "sprite.portraits.act1_marsh_afraid",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Lyle Marsh, a long faced custodian, about fifty, narrow sandy moustache, receding reddish hair, pale ruddy skin, grey work shirt with keys hanging from a breast pocket. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look afraid, eyes wide in alarm, worried raised inner brows and parted lips. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/act1_marsh.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "before_fit": [
+      "-modulate",
+      "100,78,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "3%",
+      "-evaluate",
+      "min",
+      "75%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/act1_marsh_afraid.png": "0b19b454b9103a37fcaa3ce4cdb66a61f8ecefaef02731caec162a6aa67f4d6f"
+    }
+  },
+  {
+    "id": "sprite.portraits.companions_teo_afraid",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Teo Lasko, a bus mechanic, early thirties, dark black curls falling over forehead, tan skin and dark eyebrows, crooked mouth, faded school district blue work jacket with pale piping, black shop rag tucked in pocket. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look afraid, eyes wide in alarm, worried raised inner brows and parted lips. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/companions_teo.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/companions_teo_afraid.png": "a47b05ebd13cd4525d72107e65818368542eb30b3717b7397ae96e57ae82ed7c"
+    }
+  },
+  {
+    "id": "sprite.portraits.companions_teo_angry",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Teo Lasko, a bus mechanic, early thirties, dark black curls falling over forehead, tan skin and dark eyebrows, crooked mouth, faded school district blue work jacket with pale piping, black shop rag tucked in pocket. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look angry, deeply furrowed drawn-together brows, tightened jaw, angry mouth, restrained frustration. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/companions_teo.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/companions_teo_angry.png": "a92ecc2726af237686e510eb5312e71edb87d0532b637f950fd27e5211773309"
+    }
+  },
+  {
+    "id": "sprite.portraits.millrace_pruitt_afraid",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Ada Pruitt, parish food bank manager, sixty, deep umber skin, generous round cheeks, tight pepper grey curls and linen apron dusted with flour and chalk over a muted burgundy blouse. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look afraid, eyes wide in alarm, worried raised inner brows and parted lips. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/millrace_pruitt.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/millrace_pruitt_afraid.png": "fc9757e5135519b4beb57186e853174930553e3dc620056bd3b66464ceb42dad"
+    }
+  },
+  {
+    "id": "sprite.portraits.millrace_pruitt_angry",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. Ada Pruitt, parish food bank manager, sixty, deep umber skin, generous round cheeks, tight pepper grey curls and linen apron dusted with flour and chalk over a muted burgundy blouse. Edit the LAST portrait only, keep absolutely identical pose, gaze direction, age, features, complexion, hair, lighting, clothing and framing. Change only the face to look angry, deeply furrowed drawn-together brows, tightened jaw, angry mouth, restrained frustration. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/millrace_pruitt.png"
+    ],
+    "allow": [],
+    "margin": 135,
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/millrace_pruitt_angry.png": "cec3ad2af4fac161a841c1d2d4e1259191c0f09fbabe7dccb54d19a6ec367421"
+    }
+  },
+  {
+    "id": "sprite.portraits.stranger",
+    "kind": "portrait",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Dialogue portrait exception to camera: portrait of an invented character at eye level as if painted on a flat card directly underneath the overhead camera. 4:5 portrait orientation. Exactly one isolated chest-up bust looking slightly right with the bottom fading into transparency in dry brush strokes at the chest. Transparent PNG. A darkness behind a locked wooden door with chain raised. A narrow crack of light at the edge outlines the vague SOLID BLACK shadow of a head and shoulders behind the door, no face nor eyes nor skin whatsoever, absolutely anonymous. Subject is the damaged rusted door chain with the unrecognizable dark human silhouette in the gloom behind it. Entirely in deep black silhouette. No radio. High contrast chiaroscuro.. Calm and attentive. The last reference shows just the style. Entirely different person or object. Fill the image with the subject without clipping shoulders or hair. Match the last painting's expressive worn ink edges, granular painterly gouache texture, realistic anatomy, dry-brush highlights and warm key light from the upper right. No text, symbols, logo, pure red, violet, or ivory white. No backdrop, no sheet, no drop shadow.",
+    "references": [
+      "docs/art/reference/crew.jpg",
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/sprite/portraits/radio.png"
+    ],
+    "allow": [],
+    "margin": 128,
+    "before_fit": [
+      "-modulate",
+      "100,78,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "3%",
+      "-evaluate",
+      "min",
+      "75%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/portraits/stranger.png": "febe3a449bb25c44a3652fb1d337d8a898cf04d662662cab73afa2ebb5d669b4"
+    }
+  }
+]
