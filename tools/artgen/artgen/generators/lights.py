@@ -1,10 +1,9 @@
-"""Light shapes for PointLight2D, and the small particles. None of them are lit themselves."""
+"""Light shapes for PointLight2D. None of them are lit themselves."""
 
 import numpy as np
 
 from ..noise import smooth
 from ..registry import sprite
-from ..shapes import circle, segment
 
 
 @sprite("fx.light_round", 512, 512, lit=False)
@@ -30,29 +29,3 @@ def light_cone(c):
     c.alpha[:] = 1.0
     beam = spread * (0.45 + 0.55 * hot) * ring * fall * (0.30 + 0.70 * fall) * near
     c.colour[:] = np.clip(beam + glow, 0.0, 1.0)[..., None]
-
-
-@sprite("fx.particle_soft", 64, 64, lit=False)
-def particle_soft(c):
-    fall = np.clip(1.0 - np.sqrt(c.x**2 + c.y**2) / 31, 0.0, 1.0)
-    c.colour[:] = 1.0
-    c.alpha = smooth(fall) * (0.6 + 0.4 * c.noise(16, 3))
-
-
-@sprite("fx.particle_drop", 32, 32, lit=False)
-def particle_drop(c):
-    """Particles that fly point down, because the engine turns the y axis along their path."""
-    c.colour[:] = 1.0
-    c.alpha = np.clip(0.5 - segment(c.x, c.y, 0, -7, 0, 5, 1.5, 5.0) / 1.5, 0.0, 1.0)
-
-
-@sprite("fx.particle_spark", 16, 64, lit=False)
-def particle_spark(c):
-    c.colour[:] = 1.0
-    c.alpha = np.clip(0.5 - segment(c.x, c.y, 0, -26, 0, 26, 0.6, 2.6) / 3.0, 0.0, 1.0)
-
-
-@sprite("fx.particle_chip", 32, 32, lit=False)
-def particle_chip(c):
-    c.colour[:] = 1.0
-    c.alpha = np.clip(0.5 - c.rough(circle(c.x, c.y, 0, 0, 7), 5, 9), 0.0, 1.0)

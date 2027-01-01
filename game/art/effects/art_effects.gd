@@ -38,12 +38,97 @@ func show_effect(id: StringName, at: Vector2, level: Layers.Level, params: Dicti
 	var def: ArtEffectDef = Content.registry(&"effects").get_def(id) as ArtEffectDef
 	var host: Node2D = world.level_container(level)
 	var direction: Vector2 = params.get("direction", Vector2.ZERO)
+	# CombatFeedback already placed the parry at the weapon hand.
+	if params.get("parried", false):
+		return
+	var barrel: Vector2 = params.get("barrel", at)
+	var gun: StringName = params.get("gun", &"")
+	if id in [&"fx.weapons.muzzle", &"fx.weapons.muzzle_big"] and gun != &"":
+		if _bursts < _tuning.integer("effects.burst_limit"):
+			var shot := ShotPicture.new(gun, direction, level)
+			shot.position = barrel
+			_track(host, shot)
+	if id == &"fx.weapons.wall" and gun != &"":
+		# A door receives its own contact from CombatImpact and can swing away.
+		if params.get("breakable", false):
+			return
+		_hole(host, at, level, direction, gun)
+	var surface := ImpactCast.pick(get_tree(), id, at, level, params)
+	var struck := params.get("target") as Node2D
+	if is_instance_valid(struck):
+		var body := CombatBody.of(struck)
+		if body != null and body.is_staggered():
+			_contact(host, struck.global_position, level, &"stagger", direction)
+	if not surface.is_empty():
+		var bleeds := surface in [&"flesh", &"bone"]
+		if bleeds and params.get("harmless", false):
+			return
+		if bleeds and direction.is_zero_approx():
+			# One bearing for both the falling bead and the wet mark.
+			direction = Vector2.from_angle(_random.randf() * TAU)
+		_contact(host, at, level, surface, direction)
+		if not bleeds and surface not in [&"parry", &"block"]:
+			return
 	for burst: Dictionary in def.bursts:
-		_add_burst(burst, host, at, level, direction)
+		_add_burst(burst, host, barrel, level, direction)
 	if not def.decal.is_empty():
-		_add_decal(def.decal, host, at, level, direction, params.get("scale", 1.0) as float)
+		_add_decal(
+			def.decal,
+			host,
+			at,
+			level,
+			direction,
+			params.get("scale", 1.0) as float,
+			id == &"fx.combat.hit"
+		)
 	if not def.flash.is_empty():
 		_add_flash(def.flash, host, at, level)
+
+
+func _contact(
+	host: Node2D, at: Vector2, level: Layers.Level, surface: StringName, direction: Vector2
+) -> void:
+	if _bursts >= _tuning.integer("effects.burst_limit"):
+		return
+	var strip := ImpactFrames.new(surface, direction, level)
+	strip.position = at
+	_track(host, strip)
+
+
+func _track(host: Node2D, strip: Node2D) -> void:
+	_bursts += 1
+	strip.tree_exited.connect(func() -> void: _bursts -= 1)
+	host.add_child(strip)
+
+
+func _hole(
+	host: Node2D, at: Vector2, level: Layers.Level, normal: Vector2, gun: StringName
+) -> void:
+	var size := 5.
+	match gun:
+		&"weapon.rifle":
+			size = 6.5
+		&"weapon.shotgun":
+			size = 3.6
+		&"weapon.crossbow":
+			size = 4.
+	var spot := Assets.sprite(&"sprite.fx.particle_chip")
+	spot.position = at - normal * 0.8
+	spot.rotation = normal.angle()
+	spot.self_modulate = Color("211914")
+	spot.light_mask = Layers.light_bit(level)
+	spot.z_index = 1
+	spot.scale = (
+		Vector2(0.62 if gun == &"weapon.crossbow" else 1., 1.) * size / spot.texture.get_width()
+	)
+	var lip := Assets.sprite(&"sprite.fx.particle_chip")
+	lip.scale = Vector2.ONE * 1.35
+	lip.show_behind_parent = true
+	lip.self_modulate = Color("a59880")
+	lip.light_mask = spot.light_mask
+	spot.add_child(lip)
+	host.add_child(spot)
+	_keep(spot)
 
 
 func decal_count() -> int:
@@ -94,6 +179,7 @@ func _add_burst(
 	particles.particle_flag_align_y = data.get("aligned", false)
 	if data.get("glows", false):
 		particles.material = _glow
+		particles.modulate.a = AccessFlash.amount()
 	particles.light_mask = Layers.light_bit(level)
 	particles.z_index = PARTICLE_Z
 	particles.position = at
@@ -110,7 +196,8 @@ func _add_decal(
 	at: Vector2,
 	level: Layers.Level,
 	direction: Vector2,
-	factor: float
+	factor: float,
+	landing: bool
 ) -> void:
 	var sprites: Array = data["sprites"]
 	var picked: String = sprites[_random.randi() % sprites.size()]
@@ -127,7 +214,10 @@ func _add_decal(
 	decal.light_mask = Layers.light_bit(level)
 	decal.scale = full
 	host.add_child(decal)
-	_decals.append(decal)
+	_keep(decal)
+	if landing:
+		decal.hide()
+		decal.create_tween().tween_interval(ImpactFrames.LAND).finished.connect(decal.show)
 	var grow: float = data.get("grow_seconds", 0.0)
 	if grow > 0.0:
 		decal.scale = full * 0.2
@@ -135,6 +225,10 @@ func _add_decal(
 		tween.tween_property(decal, ^"scale", full, grow).set_ease(Tween.EASE_OUT).set_trans(
 			Tween.TRANS_QUAD
 		)
+
+
+func _keep(decal: Sprite2D) -> void:
+	_decals.append(decal)
 	if _decals.size() > _tuning.integer("effects.decal_limit"):
 		_fade(_decals.pop_front())
 

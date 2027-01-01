@@ -110,11 +110,16 @@ func _fly(
 				break
 		if not thing is Hurtbox:
 			end = at
-			var back: Dictionary = {"direction": found["normal"]}
+			var back: Dictionary = {
+				"direction": found["normal"],
+				"gun": def.id,
+				"breakable": box != null and hits.has(target)
+			}
 			Events.fx.effect_requested.emit(&"fx.weapons.wall", at, level, back)
 			break
 	_leave_round(def, end - direction * 4.0, level)
-	WeaponTracer.trace(self, from + direction * _muzzle(), end, level)
+	var tip := WeaponTracer.barrel(Components.entity_of(self), def.id, from + direction * _muzzle())
+	WeaponTracer.trace(self, tip, end, level, def.id)
 
 
 func _add_hit(
@@ -167,7 +172,16 @@ func _announce(def: WeaponDef, direction: Vector2, weapon: WeaponStack) -> void:
 	var is_muffled: bool = weapon != null and weapon.scale_of(&"noise_scale") < MUFFLED_BELOW
 	Services.audio.play_at(&"sfx.weapon.muffled" if is_muffled else def.sound, muzzle, level)
 	if def.effect != &"":
-		Events.fx.effect_requested.emit(def.effect, muzzle, level, {"direction": direction})
+		Events.fx.effect_requested.emit(
+			def.effect,
+			muzzle,
+			level,
+			{
+				"direction": direction,
+				"gun": def.id,
+				"barrel": WeaponTracer.barrel(entity, def.id, muzzle)
+			}
+		)
 	if def.shake > 0.0 and entity.is_in_group(Groups.PLAYER):
 		Events.fx.shake_requested.emit(def.shake, WeaponStack.tuning().number("shake_seconds"))
 		Events.fx.kick_requested.emit(-direction, def.shake)

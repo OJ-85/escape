@@ -1,0 +1,62 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.fx.particle_chip",
+    "path": "assets/generated/painted/sprite/fx/particle_chip.png",
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      16,
+      16
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.fx.particle_drop",
+    "path": "assets/generated/painted/sprite/fx/particle_drop.png",
+    "size": [
+      32,
+      32
+    ],
+    "pivot": [
+      16,
+      16
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.fx.particle_soft",
+    "path": "assets/generated/painted/sprite/fx/particle_soft.png",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.fx.particle_spark",
+    "path": "assets/generated/painted/sprite/fx/particle_spark.png",
+    "size": [
+      16,
+      64
+    ],
+    "pivot": [
+      8,
+      32
+    ],
+    "type": "sprite"
+  }
+]
