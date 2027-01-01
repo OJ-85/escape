@@ -8,7 +8,8 @@ uniform float pallor = 0.0;
 uniform float lift = 0.0;
 uniform float glare = 0.0;
 uniform float closing = 0.0;
-uniform float seconds = 0.0;
+uniform float phase = 0.0;
+uniform float pulse = 0.0;
 
 const vec3 BONE = vec3(0.86, 0.84, 0.74);
 
@@ -29,33 +30,57 @@ float noise(vec2 at) {
 	);
 }
 
-// Thin lines where the noise passes its middle, bent by a second noise.
-float threads(vec2 at, float width) {
-	vec2 bent = at + (vec2(noise(at * 1.7), noise(at * 1.7 + 41.0)) - 0.5) * 1.4;
-	float ridge = abs(noise(bent) - 0.5);
-	return 1.0 - smoothstep(0.0, width, ridge);
+// One branching vessel per section of the border. Distance is in screen heights.
+// The stem stays anchored while new length appears at the tip.
+float vessel(float edge, float along, float seed, float beat) {
+	float tile = floor(along * 5.0);
+	float root = hash(vec2(tile, seed));
+	float length = (.045 + .155 * veins) * (.31 + .69 * root);
+	float growth = (1.0 + .045 * beat) * length;
+	float t = edge / growth;
+	float x = (fract(along * 5.0) - .32 - .36 * hash(vec2(seed, tile))) * .2;
+	float offset = seed + tile * 37.0;
+	x += (noise(vec2(edge * 23.0, offset)) - .5) * .047;
+	x += (noise(vec2(edge * 104.0, offset)) - .5) * .009;
+	x += (root - .5) * edge * .28;
+	float radius = (.0008 + .0034 * veins) * (1.0 - smoothstep(.0, 1.0, t));
+	radius *= (.64 + .5 * root) * (1.0 + .2 * beat);
+	float trunk = abs(x) - radius;
+	float side = mix(-1., 1., step(.5, hash(vec2(offset, 11.0))));
+	float fork = (edge - length * .31);
+	float twig = (edge - length * .57);
+	float branch = abs(x - side * fork * .53) - radius * .62;
+	float spur = abs(x + side * twig * .71) - radius * .5;
+	float d = min(trunk, min(max(-fork, branch), max(-twig, spur)));
+	return (1.0 - smoothstep(-.0008, .0011, d)) * (1.0 - smoothstep(.73, 1.0, t));
 }
 
 void fragment() {
-	float ratio = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
-	vec2 centred = (SCREEN_UV - 0.5) * vec2(ratio, 1.0);
-	float out_from_middle = length((SCREEN_UV - 0.5) * vec2(1.0, 0.9)) * 2.0;
-	float beat = 0.5 + 0.5 * sin(seconds * 2.1);
+	vec2 rim = min(SCREEN_UV, 1.0 - SCREEN_UV);
+	float aspect = SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x;
+	float edge = min(rim.x * aspect, rim.y);
+	float periphery = 1.0 - smoothstep(.02, .29, edge);
+	float beat = 1.0 - smoothstep(.0, .13, abs(phase - .18));
+	beat += .52 * (1.0 - smoothstep(.0, .16, abs(phase - .44)));
+	beat *= pulse;
 
 	vec3 colour = texture(screen, SCREEN_UV).rgb;
-	float light = dot(colour, vec3(0.299, 0.587, 0.114));
-	// Dark parts gain the most, as if the eyes had opened further.
-	colour += colour * lift * 1.4 * (1.0 - smoothstep(0.0, 0.5, light));
-	vec3 pale = light * BONE * 1.12;
-	colour = mix(colour, pale, pallor * mix(0.45, 0.95, smoothstep(0.2, 1.0, out_from_middle)));
-	colour = mix(colour, vec3(1.0, 0.98, 0.9), glare * smoothstep(0.12, 0.75, light) * 0.62);
-
-	float start = mix(1.05, 0.5, veins) - beat * 0.04 * veins;
-	float reach = smoothstep(start, start + 0.5, out_from_middle);
-	float lines = max(threads(centred * 5.0, 0.035), threads(centred * 11.0 + 7.0, 0.05) * 0.6);
-	colour = mix(colour, BONE * (0.55 + 0.15 * beat), lines * reach * veins * 0.75);
-
-	float edge = smoothstep(1.25 - closing * 0.75, 1.55 - closing * 0.4, out_from_middle);
-	colour = mix(colour, BONE * 0.62, edge * closing);
+	float light = dot(colour, vec3(.299, .587, .114));
+	colour += colour * lift * 1.4 * (1.0 - smoothstep(.0, .5, light));
+	// Preserve the night vision gain through the last stage of pallor.
+	float lifted = dot(colour, vec3(.299, .587, .114));
+	colour = mix(colour, lifted * BONE * 1.18, pallor * mix(.65, 1.0, periphery));
+	colour = mix(colour, vec3(1., .98, .9), glare * smoothstep(.12, .75, light) * .46);
+	if (veins > .001 && edge < .29) {
+		float stem = vessel(rim.x * aspect, SCREEN_UV.y, mix(28., 81., step(.5, SCREEN_UV.x)), beat);
+		float crown = vessel(rim.y, SCREEN_UV.x * aspect, mix(213., 7., step(.5, SCREEN_UV.y)), beat);
+		float threads = max(stem, crown);
+		float depth = smoothstep(.0, .13, edge);
+		vec3 bruise = vec3(.23, .102, .11);
+		float band = 1.0 - smoothstep(.0, .08 + .15 * closing, edge);
+		colour = mix(colour, bruise * (.45 + light), band * (.25 * veins + .4 * closing + .08 * beat * veins));
+		colour = mix(colour, mix(bruise, BONE, .36 + .31 * closing + .21 * depth + .12 * beat),
+			threads * smoothstep(.0, .22, veins) * (.48 + .45 * veins));
+	}
 	COLOR = vec4(colour, 1.0);
 }

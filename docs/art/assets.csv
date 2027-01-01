@@ -540,6 +540,11 @@ sprite.fx.light_window,ART-44,new,256,256,128,128,projected light
 sprite.fx.light_slats,ART-44,new,256,256,128,128,projected light
 sprite.fx.light_cage,ART-44,new,256,256,128,128,projected light
 sprite.fx.shadow_body,ART-44,existing,128,128,64,64,
+sprite.viral.gauntlet,ART-45,new,64,40,32,20,attuned
+sprite.viral.knuckles,ART-45,new,64,40,32,20,kin
+sprite.viral.claws,ART-45,new,64,40,32,20,turning
+sprite.viral.hood,ART-45,new,80,72,40,36,turning
+sprite.viral.split,ART-45,new,80,72,40,36,lost
 icon.air.aviation_fuel,ART-52,existing,128,128,64,64,
 icon.air.avionics,ART-52,existing,128,128,64,64,
 icon.air.fouled_fuel,ART-52,existing,128,128,64,64,

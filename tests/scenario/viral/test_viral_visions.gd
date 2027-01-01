@@ -114,3 +114,17 @@ func test_a_choice_never_opens_while_hunted() -> void:
 	HealthComponent.of(sandbox.player).invulnerable = true
 	await seconds(6.0)
 	assert_null(_layer().screen)
+
+
+func test_only_the_picture_of_a_phantom_hesitates() -> void:
+	await _open(60.)
+	var phantom := _visions.show_phantom()
+	assert_not_null(phantom)
+	var rig := phantom.get_child(0) as ArtRig
+	assert_eq(rig._only_gait, &"walk")
+	await seconds(1.02)
+	assert_lt(rig.position.x, -Units.m(.12))
+	assert_lt(rig.rotation, -.25)
+	await seconds(.44)
+	assert_almost_eq(rig.position.x, 0., .01)
+	assert_false(phantom.is_in_group(Groups.INFECTED))

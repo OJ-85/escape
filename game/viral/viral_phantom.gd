@@ -6,6 +6,7 @@ extends Node2D
 const VISUAL: PackedScene = preload("res://game/art/rig/husk_rig.tscn")
 const GROUP: StringName = &"viral_phantoms"
 
+var _figure: ArtRig
 var _age: float = 0.0
 var _shown: float = 0.0
 var _is_leaving: bool = false
@@ -24,9 +25,12 @@ func _ready() -> void:
 	z_index = Layers.z_for(_level)
 	z_as_relative = false
 	modulate.a = 0.0
-	var visual: Node2D = VISUAL.instantiate() as Node2D
-	add_child(visual)
-	for part: Node in visual.find_children("*", "CanvasItem", true, false):
+	_figure = VISUAL.instantiate() as ArtRig
+	add_child(_figure)
+	# The catch-up step crosses the shamble threshold twice. A single gait
+	# keeps the same clothes and advances the feet by the distance travelled.
+	_figure.set_only_gait(&"walk")
+	for part: Node in _figure.find_children("*", "CanvasItem", true, false):
 		(part as CanvasItem).light_mask = Layers.light_bit(_level)
 
 
@@ -58,6 +62,12 @@ func _drift(player: Node2D, delta: float) -> void:
 	var step: Vector2 = direction * Units.m(_tuning.number("visions.phantom_walk_mps")) * delta
 	if ViralVisions.is_open_ground(self, global_position + step, _level):
 		global_position += step
+	# The feet check, the shoulders turn too late, then both catch up on the
+	# second step. Only the picture lags. The apparition still vanishes on cue.
+	var phase := fmod(_age, 2.4)
+	var hitch := smoothstep(.7, 1.04, phase) * (1. - smoothstep(1.09, 1.36, phase))
+	_figure.position = Vector2(Units.m(-.15 * hitch), Units.m(.026 * sin(phase * TAU / 2.4)))
+	_figure.rotation = -.31 * hitch + .13 * sin(phase * TAU / 1.2)
 
 
 ## Hidden outside the player's sight like every creature, or it would give itself away.

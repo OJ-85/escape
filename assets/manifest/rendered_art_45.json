@@ -1,0 +1,22 @@
+[
+  {"id": "sprite.viral.gauntlet", "type": "sprite", "path": "assets/generated/rendered/viral/gauntlet.tres", "origin": "generated", "licence": "project", "size": [64, 40], "pivot": [32, 20]},
+  {"id": "other.viral.gauntlet.colour", "type": "other", "path": "assets/generated/rendered/viral/gauntlet.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.viral.gauntlet", "type": "normal", "path": "assets/generated/rendered/viral/gauntlet_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.viral.gauntlet.shine", "type": "other", "path": "assets/generated/rendered/viral/gauntlet_s.png", "origin": "generated", "licence": "project"},
+  {"id": "sprite.viral.knuckles", "type": "sprite", "path": "assets/generated/rendered/viral/knuckles.tres", "origin": "generated", "licence": "project", "size": [64, 40], "pivot": [32, 20]},
+  {"id": "other.viral.knuckles.colour", "type": "other", "path": "assets/generated/rendered/viral/knuckles.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.viral.knuckles", "type": "normal", "path": "assets/generated/rendered/viral/knuckles_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.viral.knuckles.shine", "type": "other", "path": "assets/generated/rendered/viral/knuckles_s.png", "origin": "generated", "licence": "project"},
+  {"id": "sprite.viral.claws", "type": "sprite", "path": "assets/generated/rendered/viral/claws.tres", "origin": "generated", "licence": "project", "size": [64, 40], "pivot": [32, 20]},
+  {"id": "other.viral.claws.colour", "type": "other", "path": "assets/generated/rendered/viral/claws.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.viral.claws", "type": "normal", "path": "assets/generated/rendered/viral/claws_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.viral.claws.shine", "type": "other", "path": "assets/generated/rendered/viral/claws_s.png", "origin": "generated", "licence": "project"},
+  {"id": "sprite.viral.hood", "type": "sprite", "path": "assets/generated/rendered/viral/hood.tres", "origin": "generated", "licence": "project", "size": [80, 72], "pivot": [40, 36]},
+  {"id": "other.viral.hood.colour", "type": "other", "path": "assets/generated/rendered/viral/hood.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.viral.hood", "type": "normal", "path": "assets/generated/rendered/viral/hood_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.viral.hood.shine", "type": "other", "path": "assets/generated/rendered/viral/hood_s.png", "origin": "generated", "licence": "project"},
+  {"id": "sprite.viral.split", "type": "sprite", "path": "assets/generated/rendered/viral/split.tres", "origin": "generated", "licence": "project", "size": [80, 72], "pivot": [40, 36]},
+  {"id": "other.viral.split.colour", "type": "other", "path": "assets/generated/rendered/viral/split.png", "origin": "generated", "licence": "project"},
+  {"id": "normal.viral.split", "type": "normal", "path": "assets/generated/rendered/viral/split_n.png", "origin": "generated", "licence": "project"},
+  {"id": "other.viral.split.shine", "type": "other", "path": "assets/generated/rendered/viral/split_s.png", "origin": "generated", "licence": "project"}
+]
