@@ -270,6 +270,10 @@ tile.worldgen.roof,ART-30,existing,512,512,0,0,
 tile.worldgen.roof_b,ART-30,new,512,512,0,0,shared edge variant
 tile.worldgen.wall,ART-30,existing,512,512,0,0,
 tile.worldgen.wall_b,ART-30,new,512,512,0,0,shared edge variant
+tile.joins.gutter,ART-31,new,256,256,0,0,transition material
+tile.joins.kerb,ART-31,new,256,256,0,0,transition material
+tile.joins.silt,ART-31,new,256,256,0,0,transition material
+tile.joins.tufts,ART-31,new,256,256,0,0,transition material
 sprite.millrace.gravestone,ART-32,existing,112,160,56,80,
 sprite.millrace.pew,ART-32,existing,272,72,136,36,
 sprite.millrace.pump,ART-32,existing,432,144,216,72,

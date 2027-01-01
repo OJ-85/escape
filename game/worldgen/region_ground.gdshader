@@ -19,6 +19,15 @@ uniform sampler2DArray colours : source_color, filter_linear_mipmap, repeat_enab
 uniform sampler2DArray slopes : hint_normal, filter_linear_mipmap, repeat_enable;
 // Its ground, the ground of its pavement, how wide that is, and 1 when its edge was built.
 uniform vec4 roads[8];
+// First layer, number of matching cuts and kind (RegionGroundLook.Surface).
+uniform vec3 surfaces[24];
+uniform float join_start;
+uniform float salt;
+const float FLOOR = 64.0;
+const float GRASS = 1.0;
+const float WATER = 2.0;
+const float STREET = 3.0;
+const float SLABS = 4.0;
 uniform vec2 size;
 uniform vec2 corner;
 
@@ -47,7 +56,7 @@ float noise(vec2 p) {
 
 float ground_of(ivec2 cell, float own) {
 	float found = floor(texelFetch(cells, clamp(cell, ivec2(0), ivec2(size) - 1), 0).r * 255.0 + 0.5);
-	// Floors and walls are not this shader's to draw, so they count as more of the same.
+	// Missing cells and walls blend as the near side. Floors have a separate threshold.
 	return found < 0.5 ? own : found;
 }
 
@@ -86,6 +95,10 @@ void strongest(vec2 p, float own, out float first, out float second, out float s
 	share = next / (best + next);
 }
 
+vec3 surface(float ground) {
+	return surfaces[clamp(int(mod(ground, BUILT)) - 1, 0, 23)];
+}
+
 // One patch of a ground. Slabs only move by whole metres, but what grew is also turned.
 void sample_ground(
 	vec2 p, float lod, float ground, float number, out vec3 colour, out vec3 slope
@@ -95,17 +108,43 @@ void sample_ground(
 	float angle = (1.0 - is_built) * hash(vec2(number, 21.0)) * 6.283;
 	vec2 way = vec2(cos(angle), sin(angle));
 	mat2 turn = mat2(way, vec2(-way.y, way.x));
-	vec3 uv = vec3((turn * p + shift) / PERIOD, ground - is_built * BUILT - 1.0);
+	vec2 tile = (turn * p + shift) / PERIOD;
+	vec3 info = surface(ground);
+	float cut = floor(hash(floor(tile) + salt) * info.y);
+	vec3 uv = vec3(tile, info.x + cut);
 	colour = textureLod(colours, uv, lod).rgb;
 	slope = textureLod(slopes, uv, lod).rgb;
 	slope.xy = (slope.xy - 0.5) * turn + 0.5;
+}
+
+// The four join paintings use a two-metre repeat. The brush marks themselves break
+// up the line at the outer edge. Wet grit collects on the street side of a kerb.
+void edge_paint(vec2 p, float lod, float a, float b, float share, float stain,
+				inout vec3 colour, inout vec3 slope) {
+	if (share < 0.001) {
+		return;
+	}
+	bool kerb = a == SLABS || b == SLABS || b == FLOOR;
+	bool grass = a == GRASS || b == GRASS;
+	bool wet = a == STREET && stain > 0.39;
+	float join = (a == WATER || b == WATER) ? 1.0 :
+			grass ? 0.0 : wet ? 3.0 : kerb ? 2.0 : 1.0;
+	vec3 uv = vec3(p * 0.5 + 0.18 * stain, join_start + join);
+	vec3 paint = textureLod(colours, uv, lod + 1.0).rgb;
+	vec3 relief = textureLod(slopes, uv, lod + 1.0).rgb;
+	float marks = clamp(paint.g * 2.5, 0.0, 1.0);
+	float width = (join == 2.0 ? 0.14 : 0.32) * (0.45 + marks + 0.4 * stain);
+	float ink = smoothstep(max(0.5 - width, 0.01), 0.5, share);
+	float opacity = ink * (0.43 + 0.42 * marks);
+	colour = mix(colour, paint, opacity);
+	slope = mix(slope, relief, opacity);
 }
 
 void fragment() {
 	vec4 cell = texelFetch(cells, clamp(ivec2(floor(at)), ivec2(0), ivec2(size) - 1), 0);
 	float own = floor(cell.r * 255.0 + 0.5);
 	int road = int(cell.a * 255.0 + 0.5) - 1;
-	if (own < 0.5) {
+	if (own < 0.5 || own == FLOOR) {
 		discard;
 	}
 	float first;
@@ -116,8 +155,18 @@ void fragment() {
 	// Kerbs were laid straight.
 	bool is_straight = texelFetch(cells, clamp(ivec2(floor(at - 0.5)), ivec2(0), ivec2(size) - 1), 0).g > 0.5;
 	strongest(is_straight ? at : at + wander * 0.9, own, first, second, share);
-	float soft = is_straight ? 0.03 : 0.16;
+	// Never draw a walkable surface over a floor or turn a floor into a road.
+	bool threshold = first == FLOOR || second == FLOOR;
+	if (first == FLOOR) {
+		first = own;
+		share = 0.5;
+	}
+	if (threshold) {
+		second = first;
+	}
+	float soft = is_straight ? 0.04 : 0.19;
 	float over = smoothstep(0.5 - soft, 0.5, share) * 0.5;
+	float neighbour = threshold ? FLOOR : surface(second).z;
 	if (road >= 0) {
 		vec4 look = roads[road];
 		float edge = FAR * 2.0 * (textureLod(edges, at / size, 0.0).b - 0.5);
@@ -126,14 +175,20 @@ void fragment() {
 		float inner = look.z > 0.0 ? edge : outer;
 		if (inner < 0.0) {
 			first = look.x + 1.0 + BUILT;
+			neighbour = look.z > 0.0 ? SLABS : neighbour;
 			over = 0.0;
 			share = look.z > 0.0 ? 0.5 * smoothstep(-0.5, 0.0, inner) : 0.0;
 		} else if (outer < 0.0) {
 			first = look.y + 1.0 + BUILT;
+			neighbour = inner < -outer ? STREET : surface(own).z;
 			over = 0.0;
-			share = 0.5 * (1.0 - smoothstep(0.0, 0.12, inner));
+			share = 0.5 * (1.0 - smoothstep(0.0, 0.36, min(inner, -outer)));
 		} else {
-			share = max(share, 0.5 * (1.0 - smoothstep(0.0, 0.35, outer)));
+			float outside = 0.5 * (1.0 - smoothstep(0.0, 0.45, outer));
+			if (outside > share) {
+				neighbour = look.z > 0.0 ? SLABS : STREET;
+				share = outside;
+			}
 		}
 	}
 
@@ -163,8 +218,12 @@ void fragment() {
 	colour = mix(colour, other_colour, part);
 	slope = mix(slope, other_slope, part);
 	// Wide stains, so that no two streets have the same grey.
-	float stain = noise(at * 0.045) * 0.6 + noise(at * 0.17 + 31.0) * 0.4;
-	colour *= 0.88 + 0.24 * stain;
+	float stain = noise(at * 0.045 + salt) * 0.6 + noise(at * 0.17 + 31.0) * 0.4;
+	// A washed patch crosses several four-metre squares without changing at a chunk.
+	float wear = smoothstep(0.52, 0.78, stain + 0.10 * wander.y);
+	colour *= 0.89 + 0.22 * stain;
+	colour = mix(colour, vec3(0.22, 0.18, 0.13), wear * 0.22);
+	edge_paint(at, lod, surface(first).z, neighbour, share, stain, colour, slope);
 	// Dirt gathers where two grounds meet.
 	colour *= 1.0 - 0.22 * smoothstep(0.25, 0.5, share);
 	COLOR = vec4(colour, 1.0) * COLOR;

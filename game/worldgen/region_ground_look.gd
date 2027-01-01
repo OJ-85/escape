@@ -7,6 +7,8 @@ extends RefCounted
 ## The material reads two things: a picture with one pixel per cell, which says what lies there,
 ## and all ground textures stacked in one array.
 
+enum Surface { SOIL, GRASS, WATER, STREET, SLABS }
+
 const SHADER: Shader = preload("res://game/worldgen/region_ground.gdshader")
 ## Pictures per ground, so that the pixel can say 0 for "not mine".
 const LARGEST: int = 24
@@ -14,6 +16,13 @@ const LARGEST: int = 24
 const MOST_ROADS: int = 8
 ## As in the shader. More than LARGEST.
 const BUILT: int = 32
+
+## Floor cells are drawn by the level below, but leave a threshold on this side.
+const FLOOR: int = 64
+## Keep the order used by edge_paint in the shader.
+const JOINS: Array[String] = [
+	"tile.joins.tufts", "tile.joins.silt", "tile.joins.kerb", "tile.joins.gutter"
+]
 
 static var _stacks: Dictionary[String, Array] = {}
 
@@ -32,13 +41,50 @@ static func of(fill: RegionFill) -> Material:
 	material.set_shader_parameter(&"size", Vector2(fill.size))
 	material.set_shader_parameter(&"corner", fill.plan.def.corner() / Units.PER_METRE)
 	material.set_shader_parameter(&"roads", _road_looks(fill.plan.def, names))
-	var key: String = ",".join(names)
+	var layers: PackedStringArray = []
+	var surfaces: PackedVector3Array = _layout(names, layers)
+	material.set_shader_parameter(&"surfaces", surfaces)
+	material.set_shader_parameter(&"join_start", float(layers.size()))
+	material.set_shader_parameter(&"salt", float(hash(Rng.run_seed) % 1024))
+	layers.append_array(PackedStringArray(JOINS))
+	var key: String = ",".join(layers)
 	if not _stacks.has(key):
 		_stacks.clear()
-		_stacks[key] = [_stack(names, false), _stack(names, true)]
+		# Keep each resource alive through both uploads. Loading it once per channel
+		# otherwise decompresses every picture, normal and shine map twice.
+		var tiles: Array[CanvasTexture] = []
+		for asset: String in names:
+			tiles.append_array(MapTiles.load_cuts(StringName(asset)))
+		for join: String in JOINS:
+			tiles.append(Assets.texture(StringName(join)) as CanvasTexture)
+		_stacks[key] = [_stack(tiles, false), _stack(tiles, true)]
 	material.set_shader_parameter(&"colours", _stacks[key][0])
 	material.set_shader_parameter(&"slopes", _stacks[key][1])
 	return material
+
+
+## Keep the cell numbers stable as a material gains extra cuts.
+static func _layout(names: PackedStringArray, layers: PackedStringArray) -> PackedVector3Array:
+	var result: PackedVector3Array = []
+	for id: String in names:
+		var cuts: PackedStringArray = MapTiles.variants(StringName(id))
+		result.append(Vector3(layers.size(), cuts.size(), _surface(id)))
+		layers.append_array(cuts)
+	result.resize(LARGEST)
+	return result
+
+
+static func _surface(id: String) -> Surface:
+	match id.get_slice(".", 2):
+		"grass", "forest", "fern", "corn", "stubble", "growth":
+			return Surface.GRASS
+		"water":
+			return Surface.WATER
+		"parking", "asphalt":
+			return Surface.STREET
+		"concrete", "edge":
+			return Surface.SLABS
+	return Surface.SOIL
 
 
 ## Red is the number of the ground plus one, and BUILT more for what people have built. Green is
@@ -51,10 +97,14 @@ static func _picture(fill: RegionFill, names: PackedStringArray) -> Image:
 	var reds: PackedByteArray = []
 	for asset: String in fill.paint_names:
 		var is_drawn: bool = asset in fill.palette or asset in rough or asset in built
-		if is_drawn and names.size() < LARGEST:
-			names.append(asset)
-		var number: int = names.size() + (BUILT if asset in built else 0)
-		reds.append(number if is_drawn else 0)
+		if is_drawn and (names.has(asset) or names.size() < LARGEST):
+			if not names.has(asset):
+				names.append(asset)
+			reds.append(names.find(asset) + 1 + (BUILT if asset in built else 0))
+		elif asset.get_slice(".", 2).begins_with("floor"):
+			reds.append(FLOOR)
+		else:
+			reds.append(0)
 	var drawing: RegionDrawing = fill.plan.drawing
 	var looks: PackedByteArray = []
 	if drawing != null:
@@ -118,17 +168,17 @@ static func _road_looks(def: RegionDef, names: PackedStringArray) -> PackedVecto
 	return result
 
 
-static func _stack(names: PackedStringArray, is_slope: bool) -> Texture2DArray:
+static func _stack(tiles: Array[CanvasTexture], is_slope: bool) -> Texture2DArray:
 	var images: Array[Image] = []
-	for asset: String in names:
-		var lit: CanvasTexture = Assets.texture(StringName(asset)) as CanvasTexture
+	for lit: CanvasTexture in tiles:
 		var image: Image = (lit.normal_texture if is_slope else lit.diffuse_texture).get_image()
 		if image.is_compressed():
 			image.decompress()
 		image.convert(Image.FORMAT_RGB8)
 		if not images.is_empty() and image.get_size() != images[0].get_size():
 			image.resize(images[0].get_width(), images[0].get_height())
-		image.generate_mipmaps()
+		if not image.has_mipmaps():
+			image.generate_mipmaps()
 		images.append(image)
 	var stack: Texture2DArray = Texture2DArray.new()
 	stack.create_from_images(images)
