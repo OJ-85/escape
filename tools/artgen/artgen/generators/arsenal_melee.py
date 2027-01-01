@@ -1,21 +1,20 @@
-"""Melee weapons of the full set. One drawing from above serves the hand and the inventory."""
+"""Melee weapons held in the hand, seen from above."""
 
 import numpy as np
 
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import icon, sprite
+from ..registry import sprite
 from ..shapes import box, circle, ellipse, polygon, segment
 
 SIGN = rgb("4f6652")
 
 
-def weapon(name, width, height, pivot, zoom=1.0, shift=(0, 0)):
-    """The grip is the pivot of the held picture. The one in the inventory stands on a slant."""
+def weapon(name, width, height, pivot):
+    """The grip is the pivot of the held picture."""
 
     def register(draw):
-        icon(f"arsenal.{name}", turn=-45, zoom=zoom, shift=shift)(draw)
         return sprite(f"weapons.{name}", width, height, pivot=pivot)(draw)
 
     return register
@@ -47,7 +46,7 @@ def _rust(c, amount):
 # --- Tier 1: what lies around
 
 
-@weapon("screwdriver", 72, 20, (16, 10), zoom=1.6)
+@weapon("screwdriver", 72, 20, (16, 10))
 def screwdriver(c):
     c.paint(segment(c.x, c.y, -8, 0, 27, 0, 1.8), p.STEEL, lift=5, bevel=2, shine=0.9)
     c.paint(polygon(c.x, c.y, [(25, -2), (33, -3), (33, 3), (25, 2)]), p.STEEL, lift=4, bevel=2, shine=0.9)
@@ -57,7 +56,7 @@ def screwdriver(c):
     c.finish(outline=0.6)
 
 
-@weapon("frying_pan", 104, 52, (16, 26), zoom=1.25, shift=(-3, 3))
+@weapon("frying_pan", 104, 52, (16, 26))
 def frying_pan(c):
     c.paint(segment(c.x, c.y, -44, 0, 6, 0, 4.2, 3.4), p.STEEL_DARK, lift=5, bevel=3, grain=0.2, shine=0.4)
     c.paint(circle(c.x, c.y, 25, 0, 23), p.STEEL_DARK, lift=9, bevel=4, grain=0.25, shine=0.5)
@@ -67,7 +66,7 @@ def frying_pan(c):
     c.finish(outline=0.6)
 
 
-@weapon("table_leg", 112, 24, (20, 12), zoom=1.2)
+@weapon("table_leg", 112, 24, (20, 12))
 def table_leg(c):
     c.paint(segment(c.x, c.y, -50, 0, 26, 0, 3.6, 6.4), p.WOOD_DARK, lift=7, bevel=6, grain=0.3, shine=0.3)
     for x, radius in ((-6, 6), (4, 7.6), (14, 6.6)):
@@ -77,7 +76,7 @@ def table_leg(c):
     c.finish(outline=0.6)
 
 
-@weapon("hockey_stick", 144, 40, (24, 14), zoom=0.98, shift=(-6, -4))
+@weapon("hockey_stick", 144, 40, (24, 14))
 def hockey_stick(c):
     c.paint(segment(c.x, c.y, -66, -6, 48, -6, 3.6), p.WOOD_PALE, lift=6, bevel=3, grain=0.3)
     c.paint(segment(c.x, c.y, 48, -6, 63, 13, 4, 5), p.WOOD_PALE, lift=6, bevel=4, grain=0.3)
@@ -91,7 +90,7 @@ def hockey_stick(c):
 # --- Tier 2: proper tools
 
 
-@weapon("crowbar", 120, 32, (22, 14), zoom=1.15, shift=(-2, -2))
+@weapon("crowbar", 120, 32, (22, 14))
 def crowbar(c):
     c.paint(segment(c.x, c.y, -52, -2, 42, -2, 4), p.CAR_TEAL, lift=6, bevel=4, grain=0.3, shine=0.5)
     c.paint(segment(c.x, c.y, 42, -2, 53, 4, 4, 3.6), p.CAR_TEAL, lift=6, bevel=4, grain=0.3, shine=0.5)
@@ -102,7 +101,7 @@ def crowbar(c):
     c.finish(outline=0.6)
 
 
-@weapon("hatchet", 88, 44, (18, 20), zoom=1.35, shift=(-3, -3))
+@weapon("hatchet", 88, 44, (18, 20))
 def hatchet(c):
     _shaft(c, -40, 34, 3.8, p.WOOD_PALE)
     head = [(20, -9), (35, -9), (37, 4), (42, 19), (18, 19), (23, 4)]
@@ -111,7 +110,7 @@ def hatchet(c):
     c.finish(outline=0.6)
 
 
-@weapon("nail_bat", 128, 36, (22, 18), zoom=1.1)
+@weapon("nail_bat", 128, 36, (22, 18))
 def nail_bat(c):
     for x, side, lean in ((22, -1, -2), (30, 1, 3), (38, -1, 2), (46, 1, -1), (53, -1, 3), (14, 1, 0)):
         c.paint(segment(c.x, c.y, x, side * 3, x + lean, side * 15, 1.5, 0.8), p.STEEL, lift=4, bevel=1, shine=0.9)
@@ -123,7 +122,7 @@ def nail_bat(c):
     c.finish(outline=0.6)
 
 
-@weapon("hunting_knife", 84, 24, (18, 12), zoom=1.45)
+@weapon("hunting_knife", 84, 24, (18, 12))
 def hunting_knife(c):
     points = [(-8, -4), (18, -5), (24, -3), (38, -4), (28, 5), (-8, 5)]
     _blade(c, points, (-8, 4.4, 28, 4.4))
@@ -136,7 +135,7 @@ def hunting_knife(c):
 # --- Tier 3: made for heavy work
 
 
-@weapon("machete", 120, 28, (20, 14), zoom=1.15)
+@weapon("machete", 120, 28, (20, 14))
 def machete(c):
     points = [(-26, -5), (38, -7), (52, -9), (57, -1), (48, 9), (30, 6), (-26, 5)]
     _blade(c, points, (-24, 5, 47, 8))
@@ -147,7 +146,7 @@ def machete(c):
     c.finish(outline=0.6)
 
 
-@weapon("sledgehammer", 144, 52, (30, 26), zoom=1.0, shift=(-3, 3))
+@weapon("sledgehammer", 144, 52, (30, 26))
 def sledgehammer(c):
     _shaft(c, -66, 54, 4.4)
     c.paint(box(c.x, c.y, 52, 0, 22, 44, 4), p.STEEL_DARK, lift=13, bevel=6, grain=0.25, shine=0.5)
@@ -159,7 +158,7 @@ def sledgehammer(c):
     c.finish(outline=0.6)
 
 
-@weapon("pitchfork", 160, 44, (50, 22), zoom=0.88)
+@weapon("pitchfork", 160, 44, (50, 22))
 def pitchfork(c):
     _shaft(c, -74, 34, 3.6, p.WOOD_PALE)
     c.paint(segment(c.x, c.y, 28, 0, 40, 0, 4.4), p.STEEL_DARK, lift=5, bevel=3, shine=0.6)
@@ -170,7 +169,7 @@ def pitchfork(c):
     c.finish(outline=0.6)
 
 
-@weapon("meat_cleaver", 84, 36, (16, 14), zoom=1.4, shift=(-1, -1))
+@weapon("meat_cleaver", 84, 36, (16, 14))
 def meat_cleaver(c):
     points = [(-12, -8), (38, -8), (39, 13), (-8, 13), (-12, 4)]
     _blade(c, points, (-8, 12.4, 39, 12.4))
@@ -180,7 +179,7 @@ def meat_cleaver(c):
     c.finish(outline=0.6)
 
 
-@weapon("boar_spear", 176, 32, (60, 16), zoom=0.82)
+@weapon("boar_spear", 176, 32, (60, 16))
 def boar_spear(c):
     _shaft(c, -84, 48, 3.6, p.WOOD_DARK)
     c.paint(segment(c.x, c.y, 44, -11, 44, 11, 2.2), p.STEEL_DARK, lift=5, bevel=2, shine=0.7)
@@ -195,7 +194,7 @@ def boar_spear(c):
 # --- Tier 4: made with care, or taken from people who had the best
 
 
-@weapon("halligan_bar", 128, 48, (28, 24), zoom=1.08, shift=(-3, 3))
+@weapon("halligan_bar", 128, 48, (28, 24))
 def halligan_bar(c):
     _shaft(c, -58, 46, 4.4, p.STEEL)
     c.paint(polygon(c.x, c.y, [(38, -5), (50, -5), (47, -22), (41, -22)]), p.STEEL_DARK, lift=7, bevel=4, shine=0.7)
@@ -207,7 +206,7 @@ def halligan_bar(c):
     c.finish(outline=0.6)
 
 
-@weapon("combat_knife", 88, 24, (20, 12), zoom=1.42)
+@weapon("combat_knife", 88, 24, (20, 12))
 def combat_knife(c):
     black = rgb("33373a")
     _blade(c, [(-8, -5), (26, -5), (41, 0), (28, 5), (-8, 5)], (-6, 4.4, 28, 4.4), black)
@@ -218,7 +217,7 @@ def combat_knife(c):
     c.finish(outline=0.6)
 
 
-@weapon("saw_axe", 144, 60, (30, 30), zoom=0.98, shift=(-5, 5))
+@weapon("saw_axe", 144, 60, (30, 30))
 def saw_axe(c):
     _shaft(c, -66, 58, 4.4, p.WOOD_DARK)
     angle = np.arctan2(c.y, c.x - 46)
@@ -233,7 +232,7 @@ def saw_axe(c):
     c.finish(outline=0.6)
 
 
-@weapon("rebar_maul", 144, 56, (32, 28), zoom=0.98, shift=(-4, 4))
+@weapon("rebar_maul", 144, 56, (32, 28))
 def rebar_maul(c):
     c.paint(segment(c.x, c.y, -66, 0, 40, 0, 4), p.RUST, lift=6, bevel=4, grain=0.3, shine=0.3)
     for x in range(-34, 26, 6):
@@ -249,7 +248,7 @@ def rebar_maul(c):
     c.finish(outline=0.6)
 
 
-@weapon("sabre", 144, 36, (22, 20), zoom=0.98)
+@weapon("sabre", 144, 36, (22, 20))
 def sabre(c):
     points = [(-44, -1), (0, -5), (40, -5), (69, 5), (40, 1), (0, 1), (-44, 5)]
     _blade(c, points, (-40, 4, 40, 0.6), p.REFLECTOR)
@@ -260,7 +259,7 @@ def sabre(c):
     c.finish(outline=0.6)
 
 
-@weapon("sign_glaive", 176, 48, (64, 24), zoom=0.82, shift=(-3, 3))
+@weapon("sign_glaive", 176, 48, (64, 24))
 def sign_glaive(c):
     _shaft(c, -84, 46, 4, p.STEEL)
     for x in range(-78, 24, 9):

@@ -5,7 +5,6 @@ import numpy as np
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import icon
 from ..shapes import box, circle, ellipse, polygon, segment, turned
 
 FIRST_AID = rgb("4c7355")
@@ -39,7 +38,6 @@ def _rag(c, distance, colour):
 # --- Materials
 
 
-@icon("items.scrap")
 def scrap(c):
     plate = c.rough(polygon(c.x, c.y, [(-44, 6), (-20, -34), (22, -26), (10, 24)]), 1.5, 9)
     c.paint(plate, p.STEEL, lift=6, bevel=3, grain=0.35, shine=0.6)
@@ -54,7 +52,6 @@ def scrap(c):
     c.finish(outline=0.5)
 
 
-@icon("items.wood", turn=-28)
 def wood(c):
     for x, y, length in ((4, -24, 88), (-6, 0, 98), (2, 24, 84)):
         plank = c.rough(box(c.x, c.y, x, y, length, 20, 1), 0.9, 7)
@@ -66,7 +63,6 @@ def wood(c):
     c.finish(outline=0.5)
 
 
-@icon("items.cloth")
 def cloth(c):
     for index, colour in enumerate((p.CLOTH_BLUE, p.LINEN, p.BRICK)):
         fold = c.rough(box(c.x, c.y, index * 3 - 3, 22 - index * 19, 84 - index * 6, 23, 9), 1.5, 14)
@@ -75,7 +71,6 @@ def cloth(c):
     c.finish(outline=0.5)
 
 
-@icon("items.chemicals")
 def chemicals(c):
     _cylinder(c, -20, 10, 36, 62, p.LINEN, grain=0.12, shine=0.3)
     c.paint(box(c.x, c.y, -20, -28, 18, 14, 2), p.HAZARD, lift=9, bevel=7)
@@ -89,7 +84,6 @@ def chemicals(c):
     c.finish(outline=0.5)
 
 
-@icon("items.electronics", turn=-12)
 def electronics(c):
     board = rgb("47604a")
     c.paint(box(c.x, c.y, 0, 0, 88, 66, 3), board, lift=5, bevel=2, grain=0.15)
@@ -108,7 +102,6 @@ def electronics(c):
     c.finish(outline=0.5)
 
 
-@icon("items.tape")
 def tape(c):
     c.paint(polygon(c.x, c.y, [(0, 22), (48, 26), (50, 38), (0, 40)]), p.STEEL, lift=4, bevel=2, grain=0.1, shine=0.4)
     roll = np.maximum(ellipse(c.x, c.y, -6, 0, 42, 40), -ellipse(c.x, c.y, -6, 0, 20, 19))
@@ -119,7 +112,6 @@ def tape(c):
     c.finish(outline=0.5)
 
 
-@icon("items.blades", turn=-24)
 def blades(c):
     for y, end in ((-24, 44), (2, 50), (28, 38)):
         blade = polygon(c.x, c.y, [(-46, y - 9), (end - 14, y - 9), (end, y + 8), (-46, y + 8)])
@@ -130,7 +122,6 @@ def blades(c):
     c.finish(outline=0.5)
 
 
-@icon("items.fuel")
 def fuel(c):
     red = rgb("8f3b2a")
     can = polygon(c.x, c.y, [(-34, -22), (14, -22), (32, -8), (32, 42), (-34, 42)]) - 4
@@ -145,7 +136,6 @@ def fuel(c):
     c.finish(outline=0.5)
 
 
-@icon("items.bloom")
 def bloom(c):
     """What grows in the dens: a pale flower with a wet red heart."""
     for ax, ay, bx, by in ((0, 10, -10, 52), (0, 10, 16, 50)):
@@ -175,7 +165,6 @@ def bandage(c):
     c.finish(outline=0.5)
 
 
-@icon("items.first_aid_kit")
 def first_aid_kit(c):
     c.paint(np.abs(box(c.x, c.y, 0, -34, 34, 20, 6)) - 3, p.INK, lift=6, bevel=3)
     c.paint(box(c.x, c.y, 0, 6, 96, 66, 8), FIRST_AID, lift=15, bevel=8, grain=0.18, shine=0.3)
@@ -188,7 +177,6 @@ def first_aid_kit(c):
     c.finish(outline=0.5)
 
 
-@icon("items.painkillers")
 def painkillers(c):
     _cylinder(c, -8, 12, 46, 62, p.HAZARD, grain=0.08, shine=0.8)
     c.paint(box(c.x, c.y, -8, 14, 46, 32, 1), p.LINEN, lift=1, bevel=1, grain=0.1)
@@ -202,7 +190,6 @@ def painkillers(c):
     c.finish(outline=0.5)
 
 
-@icon("items.splint", turn=-42)
 def splint(c):
     for y in (-12, 12):
         c.paint(box(c.x, c.y, 0, y, 104, 14, 4), p.WOOD_PALE, lift=8, bevel=4, grain=0.35)
@@ -213,7 +200,6 @@ def splint(c):
     c.finish(outline=0.5)
 
 
-@icon("items.suppressant", turn=-45)
 def suppressant(c):
     c.paint(segment(c.x, c.y, 34, 0, 60, 0, 1.3, 0.8), p.REFLECTOR, lift=3, bevel=1, shine=1.0)
     c.paint(box(c.x, c.y, 30, 0, 12, 12, 2), p.LINEN, lift=8, bevel=5)
@@ -227,7 +213,6 @@ def suppressant(c):
     c.finish(outline=0.5)
 
 
-@icon("viral.filter")
 def respirator_filter(c):
     c.paint(circle(c.x, c.y, 0, 0, 46), p.CLOTH_GREEN, lift=20, bevel=9, grain=0.15, shine=0.3)
     c.paint(circle(c.x, c.y, 0, 0, 35), p.STEEL_DARK, lift=-5, bevel=3, shine=0.4)
@@ -250,7 +235,6 @@ def _can(c, y, height, colour, wide=62):
         c.paint(box(c.x, c.y, 0, at, wide + 3, 5, 2), p.STEEL, lift=wide * 0.34, bevel=wide * 0.4, shine=0.9)
 
 
-@icon("viral.tainted_rations", label=rgb("6d6a4a"), bad=True)
 def canned_food(c, label, bad):
     _can(c, 8, 72, FOOD_CAN)
     c.paint(box(c.x, c.y, 0, 10, 62, 44), label, lift=1, grain=0.15)
@@ -280,7 +264,6 @@ def water_bottle(c):
     c.finish(outline=0.45)
 
 
-@icon("items.energy_drink")
 def energy_drink(c):
     _can(c, 4, 90, p.INK, 46)
     bolt = [(8, -30), (-13, 8), (-1, 8), (-8, 38), (14, -4), (2, -4)]
@@ -289,7 +272,6 @@ def energy_drink(c):
     c.finish(outline=0.5)
 
 
-@icon("crafting.hot_meal")
 def hot_meal(c):
     c.paint(ellipse(c.x, c.y, 0, 8, 52, 38), p.STEEL_DARK, lift=14, bevel=9, grain=0.2, shine=0.6)
     c.paint(ellipse(c.x, c.y, 0, 5, 43, 29), rgb("7a4a28"), lift=-4, bevel=4, grain=0.25, shine=0.7)
@@ -300,7 +282,6 @@ def hot_meal(c):
     c.finish(outline=0.5)
 
 
-@icon("crafting.pine_tea")
 def pine_tea(c):
     _ring(c, 40, 10, 17, 5, p.STEEL, grain=0.2, shine=0.6)
     _cylinder(c, 0, 14, 72, 66, p.STEEL, grain=0.2, shine=0.6)
@@ -321,7 +302,6 @@ def _bottle_shape(c, y=0):
     return np.minimum(box(c.x, c.y, 0, 18 + y, 46, 64, 8), neck)
 
 
-@icon("items.bottle", turn=18)
 def bottle(c):
     c.paint(_bottle_shape(c), rgb("4e6249"), lift=15, bevel=17, shine=1.0)
     c.paint(box(c.x, c.y, 0, 22, 45, 28), p.PAINT, lift=1, grain=0.2)
@@ -330,7 +310,6 @@ def bottle(c):
     c.finish(outline=0.5)
 
 
-@icon("items.petrol_bomb")
 def petrol_bomb(c):
     c.paint(_bottle_shape(c, 8), BOTTLE, lift=15, bevel=17, shine=1.0)
     c.tint(smooth((c.y - 8) / 6) * np.clip(-box(c.x, c.y, 0, 26, 40, 58, 8) / 2, 0, 1), FLAME, 0.4)
@@ -342,7 +321,6 @@ def petrol_bomb(c):
     c.finish(outline=0.45)
 
 
-@icon("items.firecrackers", turn=-20)
 def firecrackers(c):
     c.paint(c.rough(segment(c.x, c.y, -50, -26, 48, -20, 1.8), 1.5, 14), p.LINEN, lift=5, bevel=2)
     for index in range(6):
@@ -357,7 +335,6 @@ def firecrackers(c):
 # --- Tools and gear
 
 
-@icon("items.lockpick", turn=-45)
 def lockpick(c):
     for y, hook in ((-14, 9), (2, -7), (18, 12)):
         c.paint(box(c.x, c.y, -34, y, 40, 8, 2), p.STEEL_DARK, lift=5, bevel=3, grain=0.15, shine=0.6)
@@ -378,7 +355,6 @@ def battery(c):
     c.finish(outline=0.5)
 
 
-@icon("items.respirator")
 def respirator(c):
     for side in (-1, 1):
         strap = segment(c.x, c.y, side * 24, -18, side * 48, -44, 4.5, 3.5)
@@ -396,7 +372,6 @@ def respirator(c):
     c.finish(outline=0.5)
 
 
-@icon("items.padded_jacket")
 def padded_jacket(c):
     for side in (-1, 1):
         sleeve = segment(c.x, c.y, side * 26, -26, side * 46, 24, 13, 10)
@@ -414,7 +389,6 @@ def padded_jacket(c):
     c.finish(outline=0.5)
 
 
-@icon("items.grapple_line")
 def grapple_line(c):
     for radius in (34, 26, 18):
         _ring(c, -8, 14, radius, 4.4, p.WOOD_PALE, grain=0.35)
@@ -428,8 +402,6 @@ def grapple_line(c):
     c.finish(outline=0.5)
 
 
-@icon("items.shop_key", turn=-45, shift=(5, -7), tag=p.BRICK, metal=p.PAINT_YELLOW)
-@icon("items.gate_key", turn=-45, shift=(5, -7), tag=p.STEEL_DARK, metal=p.STEEL, teeth=3, wide=1.35)
 def key(c, tag, metal, teeth=2, wide=1.0):
     _ring(c, -44, 0, 13, 2.2, p.STEEL, shine=0.8)
     c.paint(box(c.x, c.y, -48, 26, 22, 34, 3), tag, lift=5, bevel=3, grain=0.15)
@@ -443,7 +415,6 @@ def key(c, tag, metal, teeth=2, wide=1.0):
     c.finish(outline=0.5)
 
 
-@icon("crafting.blueprint")
 def blueprint(c):
     blue = rgb("4a6478")
     c.paint(polygon(c.x, c.y, [(-46, -34), (42, -40), (48, 34), (-42, 40)]), blue, lift=4, bevel=2, grain=0.12)
@@ -462,7 +433,6 @@ def blueprint(c):
 # --- Weapon mods
 
 
-@icon("weapons.shock_coil", turn=-30)
 def shock_coil(c):
     c.paint(segment(c.x, c.y, -48, 0, 48, 0, 8), p.STEEL_DARK, lift=9, bevel=7, shine=0.5)
     for x in range(-30, 33, 9):
@@ -473,7 +443,6 @@ def shock_coil(c):
     c.finish(outline=0.5)
 
 
-@icon("weapons.burn_wrap", turn=-30)
 def burn_wrap(c):
     c.paint(segment(c.x, c.y, -52, 0, 52, 0, 7), p.WOOD, lift=8, bevel=6, grain=0.3)
     for x in range(-22, 34, 10):
@@ -485,7 +454,6 @@ def burn_wrap(c):
     c.finish(outline=0.45)
 
 
-@icon("weapons.serrated_edge", turn=-35)
 def serrated_edge(c):
     c.paint(box(c.x, c.y, 0, -8, 100, 20, 2), p.STEEL, lift=6, bevel=3, grain=0.2, shine=0.8)
     for x in range(-45, 46, 10):
@@ -497,7 +465,6 @@ def serrated_edge(c):
     c.finish(outline=0.5)
 
 
-@icon("weapons.uv_strip", turn=-35)
 def uv_strip(c):
     c.paint(box(c.x, c.y, 0, 0, 102, 26, 5), p.STEEL_DARK, lift=8, bevel=4, grain=0.12, shine=0.4)
     for x in range(-38, 39, 19):

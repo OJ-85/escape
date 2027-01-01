@@ -5,13 +5,11 @@ import numpy as np
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import icon
 from ..shapes import box, circle, ellipse, polygon, segment
 
 NIGHT = rgb("6f9a4c")
 
 
-@icon("arsenal.riot_helmet")
 def riot_helmet(c):
     c.paint(ellipse(c.x, c.y, 0, -10, 42, 40), p.CLOTH_BLUE, lift=20, bevel=22, grain=0.1, shine=0.5)
     c.paint(box(c.x, c.y, 0, 24, 70, 22, 9), p.INK, lift=8, bevel=7, grain=0.15)
@@ -26,7 +24,6 @@ def riot_helmet(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.night_goggles")
 def night_goggles(c):
     strap = np.maximum(np.abs(ellipse(c.x, c.y, 0, -8, 50, 30)) - 5, c.y + 2)
     c.paint(strap, p.CLOTH_GREEN, lift=5, bevel=4, grain=0.3)
@@ -40,7 +37,6 @@ def night_goggles(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.kevlar_vest")
 def kevlar_vest(c):
     body = polygon(c.x, c.y, [(-34, -26), (-22, -46), (-12, -46), (-9, -28), (9, -28), (12, -46), (22, -46), (34, -26), (31, 42), (-31, 42)]) - 3
     c.paint(body, p.STEEL_DARK, lift=15, bevel=9, grain=0.25)
@@ -55,7 +51,6 @@ def kevlar_vest(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.ghillie_cloak")
 def ghillie_cloak(c):
     body = polygon(c.x, c.y, [(-14, -44), (14, -44), (34, -8), (42, 40), (-42, 40), (-34, -8)]) - 4
     c.paint(c.rough(body, 9, 7), p.CLOTH_GREEN, lift=12, bevel=12, grain=0.4)
@@ -70,7 +65,6 @@ def ghillie_cloak(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.handler_jacket")
 def handler_jacket(c):
     for side in (-1, 1):
         sleeve = segment(c.x, c.y, side * 28, -24, side * 44, 26, 16, 15)
@@ -91,7 +85,6 @@ def handler_jacket(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.binoculars")
 def binoculars(c):
     c.paint(np.maximum(np.abs(ellipse(c.x, c.y, 0, -26, 40, 22)) - 2.2, c.y + 26), p.LEATHER, lift=4, bevel=2)
     for side in (-1, 1):
@@ -105,7 +98,6 @@ def binoculars(c):
     c.finish(outline=0.55)
 
 
-@icon("arsenal.lock_gun", turn=-15)
 def lock_gun(c):
     c.paint(segment(c.x, c.y, 22, -18, 58, -18, 2.2, 1.2), p.STEEL, lift=5, bevel=2, shine=0.9)
     c.paint(segment(c.x, c.y, 8, 0, 24, 38, 9, 8), p.STEEL, lift=9, bevel=6, grain=0.2, shine=0.6)
@@ -121,7 +113,6 @@ def lock_gun(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.multitool")
 def multitool(c):
     for side in (-1, 1):
         c.paint(segment(c.x, c.y, side * 4, -10, side * 26, 42, 8, 7), p.STEEL, lift=10, bevel=5, grain=0.2, shine=0.7)
@@ -137,7 +128,6 @@ def multitool(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.headlamp")
 def headlamp(c):
     c.paint(np.abs(ellipse(c.x, c.y, 0, -4, 48, 34)) - 6, p.CLOTH_BLUE, lift=6, bevel=4, grain=0.3)
     c.paint(np.maximum(np.abs(ellipse(c.x, c.y, 0, -4, 48, 34)) - 1, -c.y - 60), p.REFLECTOR, lift=1, bevel=1)
@@ -150,7 +140,6 @@ def headlamp(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.uv_torch", turn=-35)
 def uv_torch(c):
     c.paint(segment(c.x, c.y, -48, 0, 16, 0, 11), p.INK, lift=12, bevel=9, grain=0.2, shine=0.4)
     for x in range(-40, 8, 8):

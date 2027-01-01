@@ -5,13 +5,12 @@ import numpy as np
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import icon, sprite
+from ..registry import sprite
 from ..shapes import box, circle, ellipse, polygon, segment, turned
 
 CORK = rgb("8a6a48")
 
 
-@icon("hideout.trap_spikes", spent=False)
 def trap_spikes(c, spent):
     """Boards with nails. Once spent, they are bent, broken and bloody."""
     for index, y in enumerate((-34, 0, 34)):
@@ -30,7 +29,6 @@ def trap_spikes(c, spent):
     c.finish(outline=0.6, shadow=0.6, reach=4)
 
 
-@icon("hideout.trap_jaws", spent=False)
 def trap_jaws(c, spent):
     for side in (-1, 1):
         c.paint(box(c.x, c.y, side * 48, 0, 26, 15, 3), p.STEEL_DARK, lift=6, bevel=3, grain=0.2, shine=0.4)
@@ -54,7 +52,6 @@ def trap_jaws(c, spent):
     c.finish(outline=0.6, shadow=0.6, reach=4)
 
 
-@icon("hideout.trap_shock")
 def trap_shock(c):
     """A rubber mat with bare copper across it, on a car battery."""
     c.paint(box(c.x, c.y, -8, 0, 96, 104, 6), p.RUBBER, lift=4, bevel=3, grain=0.25)
@@ -72,7 +69,6 @@ def trap_shock(c):
     c.finish(outline=0.6, shadow=0.5, reach=4)
 
 
-@icon("hideout.trap_fire", spent=False)
 def trap_fire(c, spent):
     """A petrol can on a tripwire between two stakes."""
     if spent:
@@ -98,7 +94,6 @@ def trap_fire(c, spent):
     c.finish(outline=0.55, shadow=0.4, reach=4)
 
 
-@icon("hideout.uv_lamp")
 def uv_lamp(c):
     c.paint(segment(c.x, c.y, 0, 46, 0, 8, 4), p.STEEL_DARK, lift=7, bevel=4, shine=0.5)
     for end in (-30, 30):

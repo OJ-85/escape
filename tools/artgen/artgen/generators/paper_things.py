@@ -4,7 +4,6 @@ import numpy as np
 
 from .. import palette as p
 from ..palette import rgb
-from ..registry import icon
 from ..shapes import box, polygon, segment, turned
 
 OVERALLS = rgb("5f7480")
@@ -14,7 +13,6 @@ BLOOD = rgb("6e1a18")
 STOPPER = rgb("8c7a3a")
 
 
-@icon("paper.uniform")
 def uniform(c):
     for side in (-1, 1):
         sleeve = segment(c.x, c.y, side * 24, -30, side * 42, 8, 10, 8)
@@ -51,22 +49,18 @@ def _sheet(c, is_stamped, is_named):
     c.finish(outline=0.5)
 
 
-@icon("paper.blank", turn=-8)
 def blank(c):
     _sheet(c, False, False)
 
 
-@icon("paper.stamped", turn=-8)
 def stamped(c):
     _sheet(c, True, False)
 
 
-@icon("paper.orders", turn=-8)
 def orders(c):
     _sheet(c, True, True)
 
 
-@icon("paper.vial", turn=28)
 def vial(c):
     tube = box(c.x, c.y, 0, 8, 26, 78, 12)
     c.paint(tube, p.GLASS, lift=11, bevel=11, shine=0.9)
