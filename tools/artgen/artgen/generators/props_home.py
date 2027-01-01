@@ -34,7 +34,6 @@ def sofa(c):
     c.finish(shadow=0.7, reach=7)
 
 
-@sprite("world.bed", 272, 152)
 def bed(c):
     c.paint(box(c.x, c.y, 0, 0, 256, 132, 4), p.WOOD_DARK, lift=5, bevel=4, grain=0.3)
     c.paint(box(c.x, c.y, 3, 0, 240, 120, 9), p.LINEN, lift=8, bevel=10, grain=0.12)
@@ -106,7 +105,6 @@ def counter(c):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.generator", 144, 112)
 def generator(c):
     c.paint(box(c.x, c.y, 0, 0, 122, 82, 7), p.STEEL_DARK, lift=6, bevel=4, shine=0.4)
     c.paint(box(c.x, c.y, -18, 0, 66, 66, 8), p.HAZARD, lift=14, bevel=14, grain=0.25, shine=0.4)
@@ -120,7 +118,6 @@ def generator(c):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.workbench", 272, 128)
 def workbench(c):
     _planks(c, 254, 104, 5, p.WOOD_PALE, 13)
     c.paint(box(c.x, c.y, -96, 30, 40, 30, 3), p.CLOTH_BLUE, lift=10, bevel=5, shine=0.5)
@@ -138,7 +135,6 @@ def workbench(c):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.uv_lamp", 80, 112)
 def uv_lamp(c):
     """A pair of tubes on a stand. Violet light in the game always means safety."""
     for y in (-34, 34):

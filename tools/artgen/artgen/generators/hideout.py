@@ -13,8 +13,6 @@ SAC = rgb("979a52")
 
 
 @icon("hideout.trap_spikes", spent=False)
-@sprite("hideout.trap_spikes", 128, 128, spent=False)
-@sprite("hideout.trap_spikes_spent", 128, 128, spent=True)
 def trap_spikes(c, spent):
     """Boards with nails. Once spent, they are bent, broken and bloody."""
     for index, y in enumerate((-34, 0, 34)):
@@ -34,8 +32,6 @@ def trap_spikes(c, spent):
 
 
 @icon("hideout.trap_jaws", spent=False)
-@sprite("hideout.trap_jaws", 128, 128, spent=False)
-@sprite("hideout.trap_jaws_spent", 128, 128, spent=True)
 def trap_jaws(c, spent):
     for side in (-1, 1):
         c.paint(box(c.x, c.y, side * 48, 0, 26, 15, 3), p.STEEL_DARK, lift=6, bevel=3, grain=0.2, shine=0.4)
@@ -60,7 +56,6 @@ def trap_jaws(c, spent):
 
 
 @icon("hideout.trap_shock")
-@sprite("hideout.trap_shock", 128, 128)
 def trap_shock(c):
     """A rubber mat with bare copper across it, on a car battery."""
     c.paint(box(c.x, c.y, -8, 0, 96, 104, 6), p.RUBBER, lift=4, bevel=3, grain=0.25)
@@ -79,8 +74,6 @@ def trap_shock(c):
 
 
 @icon("hideout.trap_fire", spent=False)
-@sprite("hideout.trap_fire", 128, 128, spent=False)
-@sprite("hideout.trap_fire_spent", 128, 128, spent=True)
 def trap_fire(c, spent):
     """A petrol can on a tripwire between two stakes."""
     if spent:
@@ -120,8 +113,6 @@ def uv_lamp(c):
     c.finish(outline=0.5)
 
 
-@sprite("hideout.board_free", 128, 128, claimed=False)
-@sprite("hideout.board_claimed", 128, 128, claimed=True)
 def claim_board(c, claimed):
     """A notice board. Whoever lives here pins up a map, notes and a lamp's worth of hope."""
     c.paint(box(c.x, c.y, 0, 0, 104, 78, 3), p.WOOD_DARK, lift=9, bevel=4, grain=0.35)
@@ -143,7 +134,6 @@ def claim_board(c, claimed):
     c.finish(outline=0.6, shadow=0.7, reach=4)
 
 
-@sprite("escape.board", 192, 128)
 def escape_board(c):
     """The plan of the whole state on one wall: the Line around it and five ways out."""
     c.paint(box(c.x, c.y, 0, 0, 172, 106, 4), p.WOOD_DARK, lift=10, bevel=4, grain=0.35)
@@ -166,7 +156,6 @@ def escape_board(c):
     c.finish(outline=0.6, shadow=0.7, reach=4)
 
 
-@sprite("crafting.stove", 128, 128)
 def stove(c):
     """A camping stove on a crate, with a pot that has seen worse."""
     c.paint(box(c.x, c.y, 0, 0, 108, 100, 5), p.STEEL_DARK, lift=12, bevel=5, grain=0.2, shine=0.4)

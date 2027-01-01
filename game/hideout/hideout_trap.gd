@@ -5,6 +5,7 @@ extends HideoutFitting
 
 var uses_left: int = 0
 
+var _coil: HideoutIndicators
 var _cooldown: float = 0.0
 
 @onready var _trigger: Area2D = $Trigger
@@ -21,6 +22,8 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(_cooldown - delta, 0.0)
 	# Saves from before traps drew power only when they go off still hold a steady load.
 	home().power.disconnect_load(load_id())
+	if _coil != null:
+		_coil.feed(delta, _cooldown <= 0. and is_ready())
 	if _cooldown > 0.0 or not is_ready():
 		return
 	for body: Node2D in _trigger.get_overlapping_bodies():
@@ -50,7 +53,9 @@ func go_off(victim: Node2D) -> void:
 		victims = _prey_within(Units.m(def.burst_m))
 	for prey: Node2D in victims:
 		_harm(prey)
-	_refresh()
+	if _coil != null:
+		_coil.arc = .24
+	_refresh(true)
 
 
 ## Makes a used trap ready again, for its material.
@@ -126,12 +131,20 @@ func _is_prey(body: Node2D) -> bool:
 	)
 
 
-func _refresh() -> void:
+func _refresh(spring: bool = false) -> void:
 	if not is_node_ready():
 		return
+	# Respawn starts with the scene's default trap and then restores its type.
+	if def.load_w > 0. and _coil == null:
+		_coil = HideoutIndicators.new(HideoutIndicators.Kind.COIL)
+		add_child(_coil)
+	elif def.load_w <= 0. and _coil != null:
+		_coil.free()
+		_coil = null
 	var is_spent: bool = def.uses > 0 and uses_left <= 0
 	_show(def.sprite_spent if is_spent else def.sprite)
 	var is_used: bool = uses_left < def.uses
+	HideoutTrapLook.refresh(_visual, def_id, is_used, spring)
 	_interactable.prompt_key = &"hideout.trap.rearm" if is_used else &"hideout.place.take_down"
 	var time: String = "rearm_seconds" if is_used else "take_down_seconds"
 	_interactable.hold_seconds = Content.tuning(&"hideout").number("place." + time)

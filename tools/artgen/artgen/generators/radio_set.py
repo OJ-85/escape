@@ -5,7 +5,6 @@ from ..registry import sprite
 from ..shapes import box, circle, segment
 
 
-@sprite("world.radio_set", 128, 112)
 def radio_set(c):
     c.paint(box(c.x, c.y, 0, 0, 104, 84, 3), p.WOOD, lift=11, bevel=3, grain=0.4)
     for x in (-26, 0, 26):
