@@ -41,3 +41,13 @@ This fits the painting to the size and pivot in [assets.csv](../art/assets.csv),
 ![Original and painted props under four lamp positions](../../tools/artpaint/lamp.jpg)
 
 For ART-03 the same Godot scene ran in two checkouts. The upper row shows the old assets and the lower row shows trial replacements under the same five IDs. The lamp moves from right to bottom to left to top. Compare the bright edge of the dumpster and the highlight over the joint between two asphalt tiles. The icon in the foreground stays unlit. These test replacements stay outside the playable game pending the proof.
+
+## Joining variations of one ground
+
+For two 512 px tiles in a 1536 by 1024 painting, give the first recipe `"crop": [0, 0, 1024, 1024]`. In the second use `"crop": [512, 0, 1536, 1024]` and `"edge_crop": [0, 0, 1024, 1024]`. The edge crop uses the same resolution and opacity checks. A 34 pixel band protects the samples used for slope and crevice filters. The following 42 pixels blend into the other area of paint. This works independently of install order. Keep the same grain, shine and colour settings on both recipes.
+
+Optional `tone` sets the mean RGB in 8-bit values before the relief pass. With a tone, `contrast` scales the differences from that mean. Use these to match the value of the previous terrain under characters. Leave both out for the original colours.
+
+![Thirty by seventeen metres in Godot, old at top left and three trial crops at top right, then two lamp positions](../../tools/artpaint/shared.jpg)
+
+The trial used three horizontal cuts at x = 0, 256 and 512. The 512 px colour and 256 px normal and shine maps agree exactly with the corresponding borders of the first crop. The second painting omits the long cracks that gave away a repeated patch even with seamless edges.

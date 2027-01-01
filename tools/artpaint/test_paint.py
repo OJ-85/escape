@@ -1,6 +1,7 @@
 """Small production-format fixtures. Never write into the game's manifest."""
 
 import hashlib
+import io
 import json
 import tempfile
 import unittest
@@ -10,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from paint import FOLDER, MANIFEST, RECIPES, ROOT, check, inspect_image, install, settings
-from surface import crop, repeat
+from surface import crop, maps, repeat
 
 
 class PaintTest(unittest.TestCase):
@@ -108,6 +109,33 @@ class PaintTest(unittest.TestCase):
         self.assertLess(tile.std(), values.std() / 4)
         for axis in (0, 1):
             self.assertLess(np.abs(tile.take(0, axis) - tile.take(-1, axis)).max(), 2)
+
+    def test_variants_keep_every_edge_in_all_three_maps(self) -> None:
+        pixels = np.random.default_rng(42).integers(50, 130, (512, 768, 3), dtype=np.uint8)
+        source = Image.fromarray(pixels)
+        base = dict(kind="ground", allow=[], crop=[0, 0, 512, 512], tone=[70, 65, 60], contrast=.9)
+        alternate = dict(base, crop=[256, 0, 768, 512], edge_crop=base["crop"])
+        first = maps(source, base, (256, 256))
+        second = maps(source, alternate, (256, 256))
+        for name in ("", "_n", "_s"):
+            a = np.asarray(Image.open(io.BytesIO(first[name])))
+            b = np.asarray(Image.open(io.BytesIO(second[name])))
+            for axis in (0, 1):
+                for i in (0, -1):
+                    np.testing.assert_array_equal(a.take(i, axis), b.take(i, axis))
+            self.assertTrue(np.any(a != b))
+
+    def test_shared_edge_rejects_bad_rim_or_tone(self) -> None:
+        source = Image.new("RGBA", (768, 512), (80, 85, 88, 255))
+        source.putpixel((750, 200), (0, 0, 0, 0))
+        recipe = dict(kind="ground", allow=[], crop=[0, 0, 512, 512])
+        for settings, reason in [
+            (dict(edge_crop=[257, 0, 768, 512]), "double resolution"),
+            (dict(edge_crop=[256, 0, 768, 512]), "ground must cover"),
+            (dict(tone=[256, 0, 0]), "RGB ground tone"),
+        ]:
+            with self.assertRaisesRegex(ValueError, reason):
+                maps(source, dict(recipe, **settings), (256, 256))
 
     def test_import_budget(self) -> None:
         self.assertIn("quality=0.96", settings("car_n.png", 110000))
