@@ -5,7 +5,7 @@ import numpy as np
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import icon, sprite
+from ..registry import sprite
 from ..shapes import box, circle, ellipse, polygon, segment
 
 BLUED = rgb("50555c")
@@ -54,7 +54,6 @@ def rifle_above(c):
     c.finish(outline=0.6)
 
 
-@icon("weapons.crossbow", turn=-45, zoom=1.0, shift=(-3, 3))
 @sprite("weapons.crossbow", 112, 96, pivot=(24, 48))
 def crossbow_above(c):
     for side in (-1, 1):
@@ -70,7 +69,6 @@ def crossbow_above(c):
 # --- Seen from the side, for the inventory
 
 
-@icon("weapons.pistol", turn=-14, zoom=1.2, shift=(0, 2))
 def pistol_side(c):
     c.paint(polygon(c.x, c.y, [(-30, -4), (-10, -4), (-15, 30), (-34, 27)]), p.LEATHER, lift=9, bevel=7,
             grain=0.3)
@@ -88,8 +86,6 @@ def pistol_side(c):
     c.finish(outline=0.55)
 
 
-@icon("weapons.shotgun", turn=-40, zoom=1.02, barrel=3.6, scope=False)
-@icon("weapons.rifle", turn=-40, zoom=1.02, barrel=2.4, scope=True)
 def long_gun_side(c, barrel, scope):
     _wood(c, polygon(c.x, c.y, [(-64, -4), (-62, 14), (-52, 14), (-26, 2), (-18, -6), (-26, -9)]), 10, 6)
     c.paint(segment(c.x, c.y, 0, -6, 64, -6, barrel), BLUED, lift=8, bevel=barrel, grain=0.2, shine=0.8)
@@ -113,7 +109,6 @@ def long_gun_side(c, barrel, scope):
     c.finish(outline=0.55)
 
 
-@icon("weapons.flare_gun", turn=-14, zoom=1.2, shift=(0, 2))
 def flare_gun_side(c):
     c.paint(polygon(c.x, c.y, [(-32, -4), (-10, -4), (-12, 30), (-34, 30)]), p.INK, lift=9, bevel=7, grain=0.3)
     c.paint(np.abs(ellipse(c.x, c.y, -1, 5, 11, 9)) - 2, SIGNAL, lift=5, bevel=2)
@@ -136,8 +131,6 @@ def _cartridge(c, x, y, length, radius, tip):
     c.paint(polygon(c.x, c.y, nose), p.RUST, lift=radius * 0.9, bevel=radius, grain=0.1, shine=0.8)
 
 
-@icon("weapons.pistol_rounds", radius=9, length=30, tip=17, places=((-26, 10), (0, 2), (26, 12)))
-@icon("weapons.rifle_rounds", radius=7.5, length=48, tip=28, places=((-24, 14), (0, 8), (24, 16)))
 def rounds(c, radius, length, tip, places):
     for x, y in places:
         _cartridge(c, x, y, length, radius, tip)
@@ -145,7 +138,6 @@ def rounds(c, radius, length, tip, places):
     c.finish(outline=0.5)
 
 
-@icon("weapons.shells")
 def shells(c):
     for x, y in ((-26, 4), (4, -4), (32, 8)):
         c.paint(box(c.x, c.y, x, y - 6, 24, 50, 3), SHELL_RED, lift=11, bevel=11, grain=0.2, shine=0.3)
@@ -156,7 +148,6 @@ def shells(c):
     c.finish(outline=0.5)
 
 
-@icon("weapons.bolts", turn=-45)
 def bolts(c):
     for y in (-20, 0, 20):
         c.paint(segment(c.x, c.y, -44, y, 40, y, 2.6), p.WOOD_PALE, lift=5, bevel=2.5, grain=0.3)
@@ -167,7 +158,6 @@ def bolts(c):
     c.finish(outline=0.5)
 
 
-@icon("weapons.flares", turn=-60)
 def flares(c):
     for y in (-22, 0, 22):
         c.paint(box(c.x, c.y, -2, y, 66, 17, 3), SIGNAL, lift=9, bevel=8, grain=0.15, shine=0.3)
@@ -181,7 +171,6 @@ def flares(c):
 # --- Bombs
 
 
-@icon("weapons.pipe_bomb", turn=-35)
 def pipe_bomb(c):
     fuse = np.abs(ellipse(c.x, c.y, 46, -14, 14, 15)) - 1.6
     c.paint(np.maximum(fuse, -c.y - 14), p.LINEN, lift=4, bevel=1.6, grain=0.3)
@@ -196,7 +185,6 @@ def pipe_bomb(c):
     c.finish(outline=0.5)
 
 
-@icon("weapons.uv_flare", turn=-50)
 def uv_flare(c):
     c.paint(box(c.x, c.y, -8, 0, 74, 24, 5), p.STEEL_DARK, lift=13, bevel=12, grain=0.2, shine=0.4)
     c.paint(box(c.x, c.y, -14, 0, 30, 25, 1), p.PAINT, lift=13, bevel=12, grain=0.15)

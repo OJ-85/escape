@@ -1,0 +1,1632 @@
+[
+  {
+    "id": "icon.air.aviation_fuel",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE upright translucent squared jerrycan of clear pale golden aircraft fuel with built in top handle, blue cap and a large blue airplane silhouette on front. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [],
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/icon/air/aviation_fuel.png": "66d6b9363ef4e1b7fbc8ed18b9191592b045a8ee4508f887c6785e679765eae6"
+    }
+  },
+  {
+    "id": "icon.air.avionics",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE short wide salvaged avionics panel with two circular dials, blue and tan attitude indicator on left, black altimeter with bright needles on right, frayed cables hanging out. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/air/avionics.png": "643f750a9bc0d48db271dfad110197cbdd29cd45012f715b25db0a19ebbef72e"
+    }
+  },
+  {
+    "id": "icon.air.fouled_fuel",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE dirty translucent squared jerrycan with top handle, crooked blue cap and rust, cloudy yellow fuel above thick black bottom sludge with many dark specks rising, streaks of dark grime dripping down front. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/air/fouled_fuel.png": "121de8fd1972270256ffd160cd6936c7192343c97e0ec578a17f0526e3c3c034"
+    }
+  },
+  {
+    "id": "icon.air.rotor_blade",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE wide helicopter rotor blade section diagonal lower left to upper right, two big round bolt holes at silver root socket, flat charcoal blade with two ochre safety stripes at tip. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/air/rotor_blade.png": "59e67c1d328eb3c37fcf2bc5a5dc95d84439f33f38ba94dc866c3eb0d31d71d2"
+    }
+  },
+  {
+    "id": "icon.arsenal.adrenaline_shot",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE yellow auto injector pen diagonal bottom left to upper right, black ridges and short silver needle. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/adrenaline_shot.png": "ab1d22f2af63eb6c2d5ce89b29356eb96548cc14c08900bf91bfe9bdaac358de"
+    }
+  },
+  {
+    "id": "icon.arsenal.barbed_wire",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE tight circular coil of tangled steel barbed wire with prominent spiky barbs and a frayed brown tail. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/barbed_wire.png": "a67a1c560639c8ba47043bc4112c9f951fccfe3343a7a4aa7540280ca4584ff2"
+    }
+  },
+  {
+    "id": "icon.arsenal.binoculars",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE pair of old dark binoculars with two large pale blue glass lenses, tan focus wheel, dangling neck strap. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/binoculars.png": "0aca0d4e6f69962d5a006466a33e1c8d9a4b4dd73fa3d9841c51ff523b214240"
+    }
+  },
+  {
+    "id": "icon.arsenal.bloom_extract",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE little corked glass flask of pitch black sap containing a pale cream mushroom bloom, drop at lip. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [
+      "bone"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/bloom_extract.png": "8ff37e2540002093881af23e8c0303a01900e339f4909a67aa79a199ea5cd82c"
+    }
+  },
+  {
+    "id": "icon.arsenal.boar_spear",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE boar spear diagonal bottom left to upper right, brown wood shaft, large leaf steel point and prominent horizontal steel crossbar under the blade. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/boar_spear.png": "2f699fa6d0a648a4129830cc5658fd0dca2944a707c76b95bcfacab898919a6d"
+    }
+  },
+  {
+    "id": "icon.arsenal.caffeine_pills",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE amber pharmacy pot with ivory lid and large charcoal lightning bolt on beige label and two small white tablets beside it. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/canned_food.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/caffeine_pills.png": "cfaeec1a44c351c7e385a8fa3a8086f1f6d807a8d2377ad0665678e5d6da74d2"
+    }
+  },
+  {
+    "id": "icon.arsenal.caustic_edge",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE blade attachment, twin parallel glass ampoules with yellow green acid clamped in a steel strip, two drips, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "margin": 5,
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/caustic_edge.png": "4e20f30b2c3f3cf44566b84bd8bfd1e332186199a2d3a64dd06f6b84a00ed0a2"
+    }
+  },
+  {
+    "id": "icon.arsenal.clotting_powder",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE olive foil sachet torn at one corner with a little pale powder spilling, beige label with large brown droplet struck through. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/clotting_powder.png": "17b60273ac1ad5e06163bfc2035a3b0fdfdac965f19dbb3fa972182011751267"
+    }
+  },
+  {
+    "id": "icon.arsenal.combat_knife",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE blackened serrated army knife with olive ribbed grip, black crossguard and silver sharpened edge diagonal point top right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/combat_knife.png": "b4013a8c912e9b59e0c4d8d035fa849e6c43e266021be40bbf68128427788f56"
+    }
+  },
+  {
+    "id": "icon.arsenal.crowbar",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE worn silver long pry bar, rust red shank, flat foot lower left, curved hooked claw upper right, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/crowbar.png": "b161e723c9e7d10c848ccc2e58c69cba320f0176eae0b00e473906b428db04ed"
+    }
+  },
+  {
+    "id": "icon.arsenal.extended_magazine",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE long slightly curved gun magazine tilted to right, bullet shows at top, wide black base and brass witness holes. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/extended_magazine.png": "a02df6043d77b20c26c46c981bf5965c99d818d100960e627f2d0cc6a75013f5"
+    }
+  },
+  {
+    "id": "icon.arsenal.frying_pan",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE old grey cast iron round skillet with dark scorched interior, bright rim, single long handle points down left, overhead. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/frying_pan.png": "89f77d686805e07d73963731c4ed123946ae992f357ab96facc65e07652e55f2"
+    }
+  },
+  {
+    "id": "icon.arsenal.ghillie_cloak",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE hooded ghillie cloak laid flat with olive leaf scraps and tan rags hanging from the shoulders, empty hood opening, no wearer. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/ghillie_cloak.png": "3f357f55cbedd92802080812bc1b651b83960256823812f377e8e849867a3795"
+    }
+  },
+  {
+    "id": "icon.arsenal.grip_tape",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE rubber black narrow grip tape partly unwound from small roll, wrapping around a wooden tool grip, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/grip_tape.png": "4372501b7ec1cef1a1d934ff9dcc717019e5e5fd3ca2dbb756dfe8b6952a6513"
+    }
+  },
+  {
+    "id": "icon.arsenal.halligan_bar",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE steel firefighter halligan bar with hefty forked claw bottom left, large spike and flat wedge at upper right, diagonally placed. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/halligan_bar.png": "bfc533897313f42eef95dc7b91b046952b69baa222e9d2adb7343233d236ca6c"
+    }
+  },
+  {
+    "id": "icon.arsenal.handler_jacket",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE thick beige padded dog handler jacket with dark straps and buckles across front, spread out empty sleeves, no wearer. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/handler_jacket.png": "2519f18d1d14e2766d0787493c735b0d8f8b310842c86d99cc073d908e7091d1"
+    }
+  },
+  {
+    "id": "icon.arsenal.hatchet",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE short camping hatchet, wide steel flared blade upper right with small flat poll and curved walnut handle ending leather grip lower left. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/hatchet.png": "414a4bca8f4afd931e3dd49d52bcb11bdf9d5a9e5a53da74788e0a120c17b00e"
+    }
+  },
+  {
+    "id": "icon.arsenal.headlamp",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE head torch, single round cream glass light with charcoal casing on a looped blue grey headband. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "margin": 5,
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/headlamp.png": "e5a617d305b9e00c33194120c0aecd803557b241a7231aa857bd5fca09291472"
+    }
+  },
+  {
+    "id": "icon.arsenal.hockey_stick",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE classic wooden L-shaped ice hockey stick, long pale straight handle bottom left running up to top right then a SHORT BLACK blade pointing to the right only, unmistakeable L profile, sky flat. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/hockey_stick.png": "4510f4ef90e297489966cfc4e89c23cb271e6146d77a6897838ee22751cf544d"
+    }
+  },
+  {
+    "id": "icon.arsenal.hunting_knife",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE large silver hunting knife clip point with brass guard and brown antler grip diagonal lower left to upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/hunting_knife.png": "6ac81da03f863fc2b1d7d9736e7dad68848685168a29b359d41703296eb784b6"
+    }
+  },
+  {
+    "id": "icon.arsenal.jerky",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE small stack of ragged strips of reddish brown dried meat with pale fibrous torn edges on kraft paper. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/canned_food.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/jerky.png": "5a56b0766a2fb6d04effd189386e62d73f8681da5de3ff82eec794968ac92a30"
+    }
+  },
+  {
+    "id": "icon.arsenal.kevlar_vest",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE front view of an empty short black kevlar vest with broad shoulder straps, rectangular beige blank patch above three pouches. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/kevlar_vest.png": "a309fb569d92d1aa63597cda2e2e3afe3b3e387c630e21cf48814f8fe36e3907"
+    }
+  },
+  {
+    "id": "icon.arsenal.laser_sight",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE small steel rail mounted laser sight, short silver block with two clamp feet and thin amber orange beam pointing right, orange ochre glass. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/laser_sight.png": "4e86e6bd3f6059f08c6b4cef2b4aca8a10b175e740470b85a1045202b1b9c9fd"
+    }
+  },
+  {
+    "id": "icon.arsenal.machete",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE wide long steel brush machete rising to chisel tip upper right, short black riveted grip lower left. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/machete.png": "625efafcec5e99889105c227b44f2bbcdf8a2b3b425b10b88ba44e8a31c4457a"
+    }
+  },
+  {
+    "id": "icon.arsenal.meat_cleaver",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE heavy wide rectangular meat cleaver with hole in top corner chipped bright edge, wooden grip lower left blade upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/meat_cleaver.png": "6f33fd2dd2e011250da440e780380b4082f95a0d3d6c3eb617f50725b5e96392"
+    }
+  },
+  {
+    "id": "icon.arsenal.moonshine",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE squat clear moonshine mason jar with metal screw lid, torn kraft label with dark crescent moon. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [],
+    "margin": 8,
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/moonshine.png": "c73b01fd5cf320eadddf3be598ac714aa843d12ff3592339049588c0f13869d5"
+    }
+  },
+  {
+    "id": "icon.arsenal.multitool",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE silver folding pliers open in a V with little tools unfolded from both handles. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/multitool.png": "b2d6dee5c0b3d6e2f7a412e1d677e707504f8a50601c99a92772555d26ba6b81"
+    }
+  },
+  {
+    "id": "icon.arsenal.night_goggles",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE pair of night vision goggles, front view, two prominent round pale green glass eyepieces, head strap. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/night_goggles.png": "8ad0911e64239dd2bf7793a17633b7cb865543499de172aa7cc5b725f97933ff"
+    }
+  },
+  {
+    "id": "icon.arsenal.pitchfork",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE hay fork, four large distinct long steel tines upper right and long oak shaft going diagonally to bottom left. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/pitchfork.png": "c0e67f644c8b9b6c627cf4d65b9a15896e4908cdc17b49e3fc3086e966fed182"
+    }
+  },
+  {
+    "id": "icon.arsenal.prophylactic",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE small silver blister pack, six round teal blue pills one missing, tilted. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/prophylactic.png": "f143dc830a0243a868c0b07f7b8ba482c4264eb330c68322c24cc6480466636b"
+    }
+  },
+  {
+    "id": "icon.arsenal.rebar_maul",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE hammer of broken rough concrete with rusty reinforcing steel protruding, rebar handle down left head up right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/rebar_maul.png": "647f4bc218db8e340065c965673ef4a94acec9f9f149ea469d124c9282f594c4"
+    }
+  },
+  {
+    "id": "icon.arsenal.riot_helmet",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE empty steel blue riot helmet with a large clear curved visor lowered, side hinges and hanging chin strap. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/riot_helmet.png": "107feef666a4fd21db46380e4ea438b154c735b6981749440b7c958e0572b561"
+    }
+  },
+  {
+    "id": "icon.arsenal.sabre",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE slender curved antique sabre, polished blade pointed top right and dark leather grip brass basket hilt bottom left. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "margin": 5,
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/sabre.png": "45b32445d8770bb6393a9d4e11b5adaa8c85bdd4a7507eed8ff0616b934edcb5"
+    }
+  },
+  {
+    "id": "icon.arsenal.screwdriver",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE flathead screwdriver, chunky amber grip bottom left long silver shaft to flat tip upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/screwdriver.png": "0e7c481c76f847ff4927e06f23f4185ead6d5807fa6b5c4d117eb8c0a099273b"
+    }
+  },
+  {
+    "id": "icon.arsenal.sign_glaive",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE spear made from green highway sign cut into broad diamond blade bearing simple white arrow, mounted on long perforated metal post diagonal lower left to upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/sign_glaive.png": "c681a948059235de08ade45cfc9074da418c73b8b45629cc1713a3505dd64196"
+    }
+  },
+  {
+    "id": "icon.arsenal.sledgehammer",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE square chunky dark steel sledgehammer head with silver end faces on long wooden handle diagonal lower left to upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/sledgehammer.png": "a8ae48089c9003eced7f2c5197e4b9add977e97f5ccfedbfab14656d43048714"
+    }
+  },
+  {
+    "id": "icon.arsenal.table_leg",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE ornate turned oak table leg, carved rings, square end with single protruding silver screw, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/table_leg.png": "0636a6e604d06d64b57bc24fa8dd45b1dc5571741aedc63e0a70207b31ca6c82"
+    }
+  },
+  {
+    "id": "icon.arsenal.trauma_kit",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE big orange medic duffel bag with black straps, green medical cross on beige patch, scissors and gauze visible. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/trauma_kit.png": "a0339b2f2b1fad0dd3bff7caaa592243f439b620a9db0156238c7eeb03c6a2f6"
+    }
+  },
+  {
+    "id": "icon.arsenal.uv_torch",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE heavy duty black flashlight with a broad flaring head and distinct violet ultraviolet glass lens pointing up right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or extraneous colour. Use violet only on UV elements. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [
+      "uv"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/uv_torch.png": "9b92cf561352d13a3316d841782b80420b09b797e296c050676f74a14f737b04"
+    }
+  },
+  {
+    "id": "icon.arsenal.weighted_head",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE pair of hefty bolted rectangular steel weights strapped around a short wood club tip, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/weighted_head.png": "b512f265d707f7bff15ee5573e5837dc84d32e1fe1970faf98a419c092aab61a"
+    }
+  },
+  {
+    "id": "icon.crafting.blueprint",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE dog-eared cyanotype blueprint with rolled left edge, faded steel blue paper, thin cream line drawing of gear and three construction lines only. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/crafting/blueprint.png": "ef737ed6d0214da061ca9ed91a9af71bbd64421ccc8e997e59f3b22d6f7cd379"
+    }
+  },
+  {
+    "id": "icon.crafting.hot_meal",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE shallow chipped bowl of steaming brown baked beans with a spoon sticking out top right, viewed from slightly overhead. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/canned_food.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/crafting/hot_meal.png": "708b45381f9566d47d0ad2fb00f95cfc1fb380fb4c291f6a6d17dca9a75762db"
+    }
+  },
+  {
+    "id": "icon.crafting.pine_tea",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE old white enamel camping mug with a chipped navy rim and handle, hot amber tea with sprig of green pine needles. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/crafting/pine_tea.png": "f1f4e2f98a8edb77313ea0250255a2a5cba5513aa91981f41d150cb648da8e79"
+    }
+  },
+  {
+    "id": "icon.hideout.trap_fire",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE game fire trap symbol, amber glass jar with orange flame silhouette beside loose coil of tripwire. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/canned_food.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/hideout/trap_fire.png": "57e284e994e8ccb202dfde5c593737c3159ef0e6014fb443123ab0a02e113acb"
+    }
+  },
+  {
+    "id": "icon.hideout.trap_jaws",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE wide open circular bear trap seen from above with two arcs of bright triangular metal teeth around central rusty pressure plate. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/hideout/trap_jaws.png": "1c671a10954e72732ce262ed3ecac9e6e235e513c86a5f93daa4738928525dcb"
+    }
+  },
+  {
+    "id": "icon.hideout.trap_shock",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE rectangular metal floor trap from above with parallel copper rods across and a prominent amber lightning bolt symbol on dark central plate. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/hideout/trap_shock.png": "6aeb905d541d174de57b67b72d5931294925781bde2d7383ce6124a6af78da74"
+    }
+  },
+  {
+    "id": "icon.hideout.trap_spikes",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE three battered brown planks side by side covered in rows of prominent pointed silver spikes. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/hideout/trap_spikes.png": "e95df1ac809ca047c2768ff380d1f68114dc306cf7ed410e6a083f303b9a0f61"
+    }
+  },
+  {
+    "id": "icon.hideout.uv_lamp",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE portable work lamp on short tripod stand with two side by side arrays of violet UV tubes. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or extraneous colour. Use violet only on UV elements. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [
+      "uv"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/hideout/uv_lamp.png": "3162a66dc136272daad210d26cae0ead5f9b880dec5e3c89caffcd959a7285e6"
+    }
+  },
+  {
+    "id": "icon.items.baseball_bat",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE plain pale wooden baseball bat diagonal knob bottom left barrel upper right, two thin brown rings. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/baseball_bat.png": "79e88601176b2912d92158bdfeba3a6a3d4908029769ff8b6da35434580f3860"
+    }
+  },
+  {
+    "id": "icon.items.blades",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE three silver utility razor blades fanned out, narrow slots, angled ends and rust flecks. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "margin": 9,
+    "sha256": {
+      "assets/generated/painted/icon/items/blades.png": "0641baa8313b9d5a8f1bb7891af147beb3d9e9ee3a03292440008f4177807706"
+    }
+  },
+  {
+    "id": "icon.items.bloom",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE bone white fleshy shelf fungus flower with wine brown seed pod at centre and dark trailing roots. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [
+      "bone"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/items/bloom.png": "e9c7f522edaf5a03f27e845358e41400dc00348c764f621ec911e10f30eec083"
+    }
+  },
+  {
+    "id": "icon.items.bottle",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE empty green glass bottle with torn blank beige label, open top tilted upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/bottle.png": "975ffde16eb9987f15d62c55d5500d139e2d3366f448f0729fd4606798252ab5"
+    }
+  },
+  {
+    "id": "icon.items.chemicals",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE pair of squat chemical containers one beige angled-neck bleach bottle with orange caution diamond and one small blue bottle. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [],
+    "margin": 5,
+    "sha256": {
+      "assets/generated/painted/icon/items/chemicals.png": "31b232d0d7021f3934bfda45a28828ff0f27d78537c8e02ffe34ee820aca7c6f"
+    }
+  },
+  {
+    "id": "icon.items.cloth",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE stack of torn folded cotton rags, faded blue, tan and rust, frayed edges stitches. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/cloth.png": "5b094ba0d0a5059095415e19ac9a5d87973aa3039b627093bf84d59b549b1fb0"
+    }
+  },
+  {
+    "id": "icon.items.electronics",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE tilted green circuit board with black chip, copper traces, silver capacitors and two loose wires. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/electronics.png": "9d7817f60268593095c99ec4745b1f4554a12b2c8a800a04fc16cb0b7df42de6"
+    }
+  },
+  {
+    "id": "icon.items.energy_drink",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE slim tall charcoal energy drink can with big yellow lightning bolt silver pull tab and silver rims. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/canned_food.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/energy_drink.png": "1ce9ee23f35631c7bb68f4901454d9597acb5e891caf2271b85500b752eb7785"
+    }
+  },
+  {
+    "id": "icon.items.firecrackers",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE string of five short brick-red paper firecrackers with mustard gold ends, hanging off a yellow string. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/canned_food.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/firecrackers.png": "d8cc06d5771a211d5b115b0785a24539231a98dc4650e6af62027f50df4ac217"
+    }
+  },
+  {
+    "id": "icon.items.first_aid_kit",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE mint green hard medicine case with top handle, silver clasps and forest green medical cross inside a large ivory circle. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/first_aid_kit.png": "60fe7adc25bcaca3b74bdfdea97b59e84ecff935e844e4e5e1be45774c38f624"
+    }
+  },
+  {
+    "id": "icon.items.fuel",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE rusty brick orange metal gasoline jerrycan with large indented X on front, black spout and handle. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/fuel.png": "0f186da938dd2707fb12ac2c21416a83ef340c53a8f09c99f08677c8eb3dffef"
+    }
+  },
+  {
+    "id": "icon.items.gate_key",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE oversized heavy silver industrial key with large angular head, square teeth, no tag, diagonal pointing upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/gate_key.png": "4e3416082483e8d3135889e4f429331fb25b9ba804af21ec56e25b06a45c52f8"
+    }
+  },
+  {
+    "id": "icon.items.grapple_line",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE coil of thick tan rope ending in a large curved silver grappling hook. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/grapple_line.png": "b8ecc64c59bfa4826e9bb9de4ae65148fa207362dc680d71beb6567a3b0e2d31"
+    }
+  },
+  {
+    "id": "icon.items.kitchen_knife",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE classic chef knife with clean broad triangular silver blade tapering to upper right, riveted dark wood grip lower left, no guard. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/kitchen_knife.png": "690558a3c2954d949a040991f06d9c75ac60dc84d300921d99f566f7aded141d"
+    }
+  },
+  {
+    "id": "icon.items.padded_jacket",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE empty zipped blue puffer jacket with horizontal padded quilting, taped sleeves, no wearer. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/padded_jacket.png": "f916c3024acbb040ec4660b36e468589f4ab89ece8c45498f9183768b09588e2"
+    }
+  },
+  {
+    "id": "icon.items.painkillers",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE orange pharmacy bottle with cream childproof cap, green cross on paper label, two oval tablets. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/painkillers.png": "91b6e6d813119536cd20d4df686236a3f5743ca2a551af2ab30aaccbe72b7be5"
+    }
+  },
+  {
+    "id": "icon.items.petrol_bomb",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE amber glass bottle with a cloth wick and single small orange flame, dark glass, slightly tilted. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/petrol_bomb.png": "734f6a1ad0753a6723f047f03b0b1f7cdc8ac4a587529180f220835c99c6cc05"
+    }
+  },
+  {
+    "id": "icon.items.pipe_wrench",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE heavy adjustable pipe wrench with silver jaws upper right and rust orange handle lower left, adjustment wheel. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/pipe_wrench.png": "196b5c68d78a0bc0262df35f0350d251f9c22a1a343a85b0f00881c7d4de0251"
+    }
+  },
+  {
+    "id": "icon.items.respirator",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE olive half face respirator mask with two prominent round filters and orange centres, black straps. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/respirator.png": "06de986c4e86011f0418c691ea10118df08e5c39f1cdb2f500fd945b01b5e19c"
+    }
+  },
+  {
+    "id": "icon.items.scrap",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE cluster of scrap metal, bent rusty steel angle bracket, large nut, silver bolt and rusty sheet. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/scrap.png": "a4f6cd97555359bb0b46975f0fc0ac02f744ad276a0fd5fcdbfade515529984f"
+    }
+  },
+  {
+    "id": "icon.items.shop_key",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE small brass shop key with round head and tied rectangular blank paper tag, points top right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/shop_key.png": "8a15b8f4f51bc5f255f81bb3ba81620f8f2dba4aa61d24ab31d4cb19cbd27b4c"
+    }
+  },
+  {
+    "id": "icon.items.splint",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE pair of parallel narrow pale wooden slats held by two brown leather straps with buckles, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/splint.png": "4e456ba542f8ae440c9f387ad6feb81fa3465f61aca55ea47cbd77b2a6eca345"
+    }
+  },
+  {
+    "id": "icon.items.suppressant",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE medical autoinjector syringe with large turquoise liquid reservoir visible in silver case, finger flanges, plunger bottom left, short needle top right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/suppressant.png": "8df4c169ff1583be6a7851d18906ee912f6cd67f975d4c4da93a3b06554a7bce"
+    }
+  },
+  {
+    "id": "icon.items.tape",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE single fat roll of silver duct tape with brown cardboard centre and loose tail. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/tape.png": "87c58766a528f06831dd65053dd75fcf48a947c9c9c69c753646ea85759b36ca"
+    }
+  },
+  {
+    "id": "icon.items.torch",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE simple straight flashlight with dark charcoal handle and orange flared cone around warm pale lens, diagonal pointing upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/torch.png": "180cfa97049db4eac4c6ff5f2517a93b402a1afddcda34b1acf9bdbced32902b"
+    }
+  },
+  {
+    "id": "icon.items.wood",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE stack of three split oak boards with visible grain, knots and splintered ends, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/items/wood.png": "b54017088fba1e540cbb4db8935b5880d8e2476ef437a145e2069f669d6c3c15"
+    }
+  },
+  {
+    "id": "icon.paper.blank",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE single cream worn document, a single charcoal bar header and three faint grey ruled lines, lower half completely blank, curled lower corner, no glyphs. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/paper/blank.png": "6e070da5ae4f2f5220455ddf84b23d70559439581b1caef32f7f82a6d8559e64"
+    }
+  },
+  {
+    "id": "icon.paper.orders",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE cream bundle of creased documents clipped together with large black binder clip, ruled lines and diagonal rust brown rectangular stamp with empty interior and a blue ink thumbprint, no glyphs. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/paper/orders.png": "3a2a18bf797d7da8abdcff43a5b0b5c4dbf3578a22ede7f18b65eb1e26851d46"
+    }
+  },
+  {
+    "id": "icon.paper.stamped",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE single cream worn document, charcoal bar header and three faint ruled lines, oversized crooked rectangular rusty stamp outline lower right, no glyphs. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/paper/stamped.png": "14508d27f483f5a91ede9568dbe027545b85fac2fbf4a1932ef5b7e8cb6075f4"
+    }
+  },
+  {
+    "id": "icon.paper.uniform",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE empty blue mechanic coveralls with ochre reflective safety bands and zipper, full length flat, no wearer. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/bandage.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/paper/uniform.png": "a937fbc35142b949b7edbec32815c4ac030d1cd29f9655aaef58873eac716b38"
+    }
+  },
+  {
+    "id": "icon.paper.vial",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE slim sealed glass sample vial of dark blood with blue cap and small blank cream label, tilted. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/water_bottle.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/paper/vial.png": "3045b7222f3d49498831b5bc4060c0f1cfe161a03bf4973bef701acd6be1f17e"
+    }
+  },
+  {
+    "id": "icon.viral.filter",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE round respirator cartridge front view with concentric olive rims and radial grey vent blades around orange hub. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "margin": 5,
+    "sha256": {
+      "assets/generated/painted/icon/viral/filter.png": "a038e7a12900e2ee46d149441849eb87d40914dbdacade0f6c95356f80156c8b"
+    }
+  },
+  {
+    "id": "icon.viral.tainted_rations",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE open tin of bad meat with pale shelf fungi and pale threads creeping out under the peeled lid. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/canned_food.png"
+    ],
+    "allow": [
+      "bone"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/viral/tainted_rations.png": "39ca031b5dd4b424cc32d8cc42e48742bb780ba4887e699ca43025beb0d50531"
+    }
+  },
+  {
+    "id": "icon.weapons.bolts",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE three parallel short crossbow bolts with chestnut fletching, bright broad steel heads, diagonal tips upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/bolts.png": "06de48dc127def0ce0d12e16b0b9b9f84d0edb5fa3c446930d3a94a3cccd6900"
+    }
+  },
+  {
+    "id": "icon.weapons.burn_wrap",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE smoldering rag wrap around a short wood grip with dark wire and bright amber flame, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "margin": 9,
+    "sha256": {
+      "assets/generated/painted/icon/weapons/burn_wrap.png": "262b8d9a7206197eaea6de1da01a8cf7ce78c6580d06a32d36ed69b7cb23d571"
+    }
+  },
+  {
+    "id": "icon.weapons.crossbow",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE simple crossbow from above with wooden stock, broad black bow limbs, taut string and central silver bolt pointing upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/crossbow.png": "b97ae621de5e0beac76c7f4999037a0c727699a3c366b36224f93e770a6528de"
+    }
+  },
+  {
+    "id": "icon.weapons.flare_gun",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE stubby orange flare pistol with short wide barrel black grip, side profile facing right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/flare_gun.png": "f5c53065d151c267abff6e3076e4602c7fc0cef9d894849510e8ba443c3d5c63"
+    }
+  },
+  {
+    "id": "icon.weapons.flares",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE three thick orange signal flare cartridges with brass bases and white stripes, side by side tilted. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/flares.png": "b2dffa68d8d8dadd05d554887be6497a899734a84ec730a64030f83b694875bb"
+    }
+  },
+  {
+    "id": "icon.weapons.pistol_rounds",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE trio of short stubby upright brass pistol cartridges with round copper tips. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/pistol_rounds.png": "1ca23d190f1a82c70dff2cea7aaa539c798db5e380c68000de77c33a90d190f0"
+    }
+  },
+  {
+    "id": "icon.weapons.rifle",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE scoped hunting rifle with prominent telescopic sight, slim long steel barrel and wooden stock diagonal pointing upper right. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/fire_axe.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/rifle.png": "284573a8e9135d690028592ae8e58eab32c0a82a770ba692bd412e992f6a847a"
+    }
+  },
+  {
+    "id": "icon.weapons.rifle_rounds",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE trio of tall skinny upright brass rifle cartridges, long pointed copper tips and narrow necks. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/rifle_rounds.png": "0d158b2611940b4e9f6217859881d7988de3c484c92d4d951547f708131f378e"
+    }
+  },
+  {
+    "id": "icon.weapons.serrated_edge",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE steel saw tooth strip attachment with two bolts and very large triangular silver teeth, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/serrated_edge.png": "5a1562dbe460fd404b3f095d72ef4ab583cdc5f04d6e1f7087e67a4063244b46"
+    }
+  },
+  {
+    "id": "icon.weapons.shock_coil",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE chunky coil of bright copper around black electrical core with two silver terminals and small spark, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/shock_coil.png": "a08646d77ad158c40ea657b5d2f8002abc18d36cab70ae251982f6ca5c1f08cf"
+    }
+  },
+  {
+    "id": "icon.weapons.uv_flare",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE short thick grey ultraviolet flare with violet cap, white band and silver pull ring hanging at base, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or extraneous colour. Use violet only on UV elements. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [
+      "uv"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/uv_flare.png": "65b72ca99793ab6bec6feaf28fc27e3c8b2d9c31c8df3e45a2fe77deb6608ce8"
+    }
+  },
+  {
+    "id": "icon.weapons.uv_strip",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE black straight narrow battery strip with five bright circular violet UV diodes and short wire, diagonal. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or extraneous colour. Use violet only on UV elements. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [
+      "uv"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/uv_strip.png": "bef1bac7af6f405da2f847d601671cd1a88c5bf5659399e2f75c0e606eadc602"
+    }
+  },
+  {
+    "id": "icon.weapons.shells",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Inventory icon exception to world camera: show ONE set of three upright sporting shotgun shells, dark burnt orange ochre and brown ribbed cylinders with flat crimped tops, chunky brass bases catching light, no red, unmarked. View the broad face directly, painted highlights from upper left, clear light edge on dark objects. Match worn brush texture of first reference and simple cel-painted style of second. Do not copy neighbor object. Large simple shapes. No external shadow, no lettering, brands, numbers, pure whites, vivid red or violet. Transparent PNG, square composition, fill canvas with narrow margin.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/battery.png"
+    ],
+    "allow": [],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/shells.png": "fa3098486118ac46c16aadd38d0ae35b45a088faa9350a5d97af8b635df96513"
+    }
+  },
+  {
+    "id": "icon.weapons.shotgun",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py shotgun, -40 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/shotgun.png": "0758831d64e1ff9c63049cef98b99526358bd10bb2a5c5b4d6f083bca4ca619f"
+    }
+  },
+  {
+    "id": "icon.weapons.pistol",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py pistol, -14 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/pistol.png": "7ab4306dfd9f06be532e27983e64fc4a76787e6dcea91442296b0c74fa2957bb"
+    }
+  },
+  {
+    "id": "icon.weapons.pipe_bomb",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py pipe_bomb, -35 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/weapons/pipe_bomb.png": "da714e230bdbec0d2117313a217e99ac2386d4109b10f59d5a574eb2dd8771de"
+    }
+  },
+  {
+    "id": "icon.items.lockpick",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py lockpick, -42 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/items/lockpick.png": "ccec403fb0ee71baa5e8fb2f0c0225bcacd12f837fa8035fa3bb50b8e6f90652"
+    }
+  },
+  {
+    "id": "icon.arsenal.lock_gun",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py lock_gun, -14 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/lock_gun.png": "a9e6bb4979685274d917df4feac3929d52a41cd1b86cba3740b62c51ef181691"
+    }
+  },
+  {
+    "id": "icon.arsenal.nail_bat",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py nail_bat, -45 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/nail_bat.png": "e4ad927f4aa4ef9b87dc3e7d72366e7987b598ee4cee25cb5480cf043b211794"
+    }
+  },
+  {
+    "id": "icon.arsenal.reinforced_core",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py reinforced_core, -28 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/reinforced_core.png": "80ca648ea3135634e3a648be4699f8b3c8855ef1ed2bdbfdb8ba18a593441e2f"
+    }
+  },
+  {
+    "id": "icon.arsenal.saw_axe",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py saw_axe, -45 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/saw_axe.png": "045953517a0f4118e50a19f6b288a104c79bad46504440f0b2800532954275b2"
+    }
+  },
+  {
+    "id": "icon.arsenal.suppressor",
+    "kind": "icon",
+    "allow": [],
+    "date": "2027-01-01",
+    "tool": "Blender Cycles",
+    "prompt": "art_52.py suppressor, -35 degrees",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/items/claw_hammer.png"
+    ],
+    "sha256": {
+      "assets/generated/painted/icon/arsenal/suppressor.png": "94257225625a626187dd08d77e9bcaf41aa6c3c0157410ff4e38635edbdef9bf"
+    }
+  }
+]

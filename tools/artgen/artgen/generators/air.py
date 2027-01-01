@@ -7,7 +7,7 @@ import numpy as np
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import icon, sprite
+from ..registry import sprite
 from ..shapes import box, circle, ellipse, polygon, segment
 
 WHITE = rgb("b9bbb2")
@@ -68,7 +68,6 @@ def rotor(c, blades):
     c.finish(shadow=0.4, reach=6)
 
 
-@icon("air.rotor_blade", turn=-35)
 def rotor_blade(c):
     c.paint(box(c.x, c.y, 8, 0, 108, 17, 4), p.INK, lift=8, bevel=6, shine=0.5)
     c.paint(box(c.x, c.y, 48, 0, 12, 17, 1), p.PAINT_YELLOW, lift=1)
@@ -80,7 +79,6 @@ def rotor_blade(c):
     c.finish(outline=0.5)
 
 
-@icon("air.avionics")
 def avionics(c):
     c.paint(box(c.x, c.y, 0, 4, 104, 74, 5), p.STEEL_DARK, lift=12, bevel=5, grain=0.2, shine=0.3)
     for x, turn in ((-26, -50), (26, 20)):
@@ -97,8 +95,6 @@ def avionics(c):
     c.finish(outline=0.5)
 
 
-@icon("air.fouled_fuel", liquid=FUEL_DIRTY, is_clean=False)
-@icon("air.aviation_fuel", liquid=FUEL_CLEAN, is_clean=True)
 def fuel_can(c, liquid, is_clean):
     c.paint(box(c.x, c.y, 0, 10, 72, 86, 8), JERRYCAN, lift=20, bevel=12, grain=0.15, shine=0.35)
     for x in (-18, 0, 18):

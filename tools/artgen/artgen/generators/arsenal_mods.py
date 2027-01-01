@@ -5,13 +5,11 @@ import numpy as np
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import icon
 from ..shapes import box, circle, ellipse, polygon, segment
 
 ACID = rgb("8a9440")
 
 
-@icon("arsenal.weighted_head", turn=-30)
 def weighted_head(c):
     c.paint(segment(c.x, c.y, -54, 0, 20, 0, 6.5), p.WOOD, lift=7, bevel=6, grain=0.3)
     c.paint(box(c.x, c.y, 26, 0, 40, 46, 9), p.STEEL_DARK, lift=16, bevel=9, grain=0.25, shine=0.5)
@@ -23,7 +21,6 @@ def weighted_head(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.grip_tape", turn=-30)
 def grip_tape(c):
     c.paint(segment(c.x, c.y, -54, -8, 54, -8, 9), p.WOOD, lift=8, bevel=7, grain=0.3)
     c.paint(segment(c.x, c.y, -44, -8, 22, -8, 11), p.INK, lift=4, bevel=7, grain=0.3)
@@ -40,7 +37,6 @@ def _rings(c, x, y, radii):
         c.tint(np.clip(1.0 - np.abs(circle(c.x, c.y, x, y, radius)), 0, 1), p.STEEL, 0.5)
 
 
-@icon("arsenal.reinforced_core", turn=-30)
 def reinforced_core(c):
     c.paint(segment(c.x, c.y, -52, 0, 52, 0, 8), p.WOOD, lift=8, bevel=7, grain=0.3)
     for y in (-10, 10):
@@ -53,7 +49,6 @@ def reinforced_core(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.barbed_wire", turn=-30)
 def barbed_wire(c):
     c.paint(segment(c.x, c.y, -54, 0, 54, 0, 8), p.WOOD_PALE, lift=8, bevel=7, grain=0.3)
     for index, x in enumerate(range(-40, 44, 13)):
@@ -66,7 +61,6 @@ def barbed_wire(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.caustic_edge", turn=-35)
 def caustic_edge(c):
     c.paint(box(c.x, c.y, 0, 14, 104, 16, 2), p.STEEL, lift=6, bevel=4, grain=0.3, shine=0.7)
     c.tint(smooth((c.y - 12) / 5 + (c.noise(9, 3) - 0.5) * 3), ACID, 0.8)
@@ -80,7 +74,6 @@ def caustic_edge(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.suppressor", turn=-35)
 def suppressor(c):
     c.paint(box(c.x, c.y, -46, 0, 16, 18, 2), p.STEEL, lift=8, bevel=7, shine=0.8)
     c.paint(box(c.x, c.y, 6, 0, 92, 32, 4), p.INK, lift=15, bevel=14, grain=0.15, shine=0.6)
@@ -92,7 +85,6 @@ def suppressor(c):
     c.finish(outline=0.4)
 
 
-@icon("arsenal.laser_sight", turn=-25)
 def laser_sight(c):
     red = rgb("c2402e")
     c.paint(box(c.x, c.y, -10, 0, 66, 30, 6), p.STEEL_DARK, lift=13, bevel=8, grain=0.15, shine=0.5)
@@ -106,7 +98,6 @@ def laser_sight(c):
     c.finish(outline=0.5)
 
 
-@icon("arsenal.extended_magazine", turn=12)
 def extended_magazine(c):
     brass = rgb("a98645")
     c.paint(segment(c.x, c.y, -12, -42, 12, -44, 6, 5), brass, lift=8, bevel=6, shine=0.9)
