@@ -14,7 +14,8 @@ const LOOKS: Array[StringName] = [&"veins", &"pallor", &"lift", &"glare", &"clos
 var _material: ShaderMaterial = ShaderMaterial.new()
 var _cover: ColorRect = ColorRect.new()
 var _shown: Dictionary[StringName, float] = {}
-var _seconds: float = 0.0
+var _dress := ViralDress.new()
+var _phase: float = 0.0
 var _tuning: TuningTable = ViralLoad.tuning()
 
 
@@ -38,8 +39,14 @@ func _ready() -> void:
 	snap()
 
 
+func _exit_tree() -> void:
+	_dress.clear()
+
+
 func _process(delta: float) -> void:
-	_seconds += delta
+	# Integrate the pulse. Multiplying elapsed play time by changing heart rate
+	# would make the pulse flash rapidly during a late change of state.
+	_phase = fposmod(_phase + delta * (.68 + .35 * strength(&"veins")), 1.)
 	_blend(delta / _tuning.number("screen.blend_seconds"))
 
 
@@ -53,8 +60,11 @@ func strength(look: StringName) -> float:
 
 
 func _blend(step: float) -> void:
-	var viral: ViralLoad = _viral()
+	var player := get_tree().get_first_node_in_group(Groups.PLAYER)
+	var viral := ViralLoad.of(player) if player != null else null
 	var state: StringName = viral.state if viral != null else ViralLoad.CLEAN
+	var rig := player.get_node_or_null(^"Visual") as ArtRig if player != null else null
+	_dress.show_on(rig, state)
 	var total: float = 0.0
 	for look: StringName in LOOKS:
 		var goal: float = _tuning.number("screen.%s.%s" % [state, look])
@@ -66,14 +76,10 @@ func _blend(step: float) -> void:
 		var seen: float = _shown[look] * (1.0 if look == HELPFUL else Settings.number(SETTING))
 		_material.set_shader_parameter(look, seen)
 		total += seen
-	_material.set_shader_parameter(&"seconds", _seconds)
+	_material.set_shader_parameter(&"phase", _phase)
+	_material.set_shader_parameter(&"pulse", 0.0 if AccessFlash.is_calm() else AccessFlash.amount())
 	# The clean player should not pay for a pass over the whole screen.
 	_cover.visible = total > 0.0
-
-
-func _viral() -> ViralLoad:
-	var player: Node = get_tree().get_first_node_in_group(Groups.PLAYER)
-	return ViralLoad.of(player) if player != null else null
 
 
 func _on_state_changed(from: StringName, to: StringName) -> void:

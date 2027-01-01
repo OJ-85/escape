@@ -253,3 +253,69 @@ func test_knitting_flesh_closes_cuts() -> void:
 	assert_true(wounds.has(CombatWounds.BLEEDING))
 	_viral.body._physics_process(1.5)
 	assert_false(wounds.has(CombatWounds.BLEEDING))
+
+
+func test_the_look_changes_in_both_directions_without_displacing_a_tool() -> void:
+	var screen := ViralScreen.new()
+	add_child_autofree(screen)
+	var rig := _player.get_node(^"Visual") as ArtRig
+	rig.hold(&"hand_r", &"sprite.weapons.crowbar")
+	var tool := rig.socket(&"hand_r").get_child(-1) as Sprite2D
+	for value: float in [0., 30., 60., 80., 100., 60., 0.]:
+		_set_load(value)
+		screen.snap()
+		var pieces := screen._dress._pieces
+		var expected := 0 if value == 0. else (3 if value >= 80. else 2)
+		assert_eq(pieces.size(), expected)
+		screen.snap()
+		rig.advance(.1)
+		assert_eq(pieces.size(), expected)
+		for piece: Sprite2D in pieces:
+			var joint := piece.get_parent() as Node2D
+			assert_true(
+				joint in [rig.socket(&"hand_l"), rig.socket(&"hand_r"), rig.socket(&"head")]
+			)
+			assert_eq(piece.global_position, joint.global_position)
+			assert_almost_eq(piece.global_scale.x, Units.ART_SCALE, .001)
+			assert_eq(piece.light_mask, rig.socket(&"head").light_mask)
+			assert_true(piece.is_visible_in_tree())
+		assert_true(tool.is_visible_in_tree() and not tool.is_queued_for_deletion())
+	assert_false(screen._cover.visible)
+
+
+func test_the_hood_follows_the_head_in_joint_and_rendered_poses() -> void:
+	var rig := _player.get_node(^"Visual") as ArtRig
+	var dress := ViralDress.new()
+	dress.show_on(rig, ViralLoad.TURNING)
+	var hood := dress._pieces[0]
+	assert_eq(hood.texture, Assets.texture(&"sprite.viral.hood"))
+	rig.paired_pose(&"warm_hands", .42)
+	assert_eq(hood.global_position, rig.socket(&"head").global_position)
+	rig.advance(.1)
+	assert_eq(hood.global_position, rig.socket(&"head").global_position)
+	dress.show_on(rig, ViralLoad.LOST)
+	assert_false(hood.visible)
+	assert_eq(dress._pieces[0].texture, Assets.texture(&"sprite.viral.split"))
+	dress.clear()
+	assert_true(dress._pieces.is_empty())
+
+
+func test_quiet_eyes_can_keep_their_night_vision_and_body_changes() -> void:
+	_set_load(100.)
+	var screen := ViralScreen.new()
+	add_child_autofree(screen)
+	Settings.set_value(AccessFlash.SETTING, .2)
+	screen.snap()
+	assert_eq(screen._material.get_shader_parameter(&"pulse") as float, 0.)
+	assert_gt(screen._material.get_shader_parameter(&"veins") as float, .99)
+	Settings.set_value(ViralScreen.SETTING, 0.)
+	screen.snap()
+	for look: StringName in ViralScreen.LOOKS:
+		var amount := screen._material.get_shader_parameter(look) as float
+		if look == ViralScreen.HELPFUL:
+			assert_gt(amount, .0)
+		else:
+			assert_eq(amount, .0)
+	assert_eq(screen._dress._pieces.size(), 3)
+	Settings.reset_to_default(ViralScreen.SETTING)
+	Settings.reset_to_default(AccessFlash.SETTING)
