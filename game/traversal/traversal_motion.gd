@@ -92,7 +92,7 @@ func step(share: float, swell: float) -> void:
 	):
 		_scraped = true
 		_scatter(_rig.socket(&"hand_l").global_position, false)
-	if _move.kind in [TraversalMove.GRAPPLE, TraversalMove.ZIPLINE]:
+	if _move.kind in [TraversalMove.GRAPPLE, TraversalMove.ZIPLINE, TraversalMove.JUMP]:
 		queue_redraw()
 
 
@@ -156,7 +156,9 @@ func _process(delta: float) -> void:
 func _draw() -> void:
 	if _move != null:
 		var hand := _rig.socket(&"hand_r").global_position
-		if _move.kind == TraversalMove.GRAPPLE:
+		if _move.kind == TraversalMove.JUMP:
+			UiGround.jump(self, _move.to, _move.to - _move.from, _share)
+		elif _move.kind == TraversalMove.GRAPPLE:
 			draw_line(hand, _move.to, Color("bead87"), 1.1, true)
 		elif _move.kind == TraversalMove.ZIPLINE:
 			var wheel := Geometry2D.get_closest_point_to_segment(hand, _move.from, _move.to)

@@ -34,6 +34,9 @@ func _draw() -> void:
 	var spread: float = deg_to_rad(_hands.weapon.def.spread_degrees) * _hands.spread_scale()
 	for side: float in [-1.0, 1.0]:
 		var direction: Vector2 = Vector2.from_angle(spread * side)
+		var notch := direction * Units.m(START_M + LENGTH_M * .6)
+		var outside := direction.rotated(PI * .5 * side) * 7.
+		UiGround.stroke(self, [notch - direction * 9., notch, notch + outside], false)
 		draw_polyline_colors(
 			[direction * Units.m(START_M), direction * Units.m(START_M + LENGTH_M)],
 			[COLOUR, Color(COLOUR, 0.0)],
@@ -50,8 +53,10 @@ func _draw_throw() -> void:
 	for index: int in range(4, points.size() - 2, 4):
 		draw_line(points[index], points[index + 2], COLOUR, 1.5, true)
 	var end: Vector2 = to_local(_hands.preview.position)
-	draw_circle(end, 3.0, COLOUR)
+	draw_circle(end, 4., UiGround.SHADE)
+	draw_circle(end, 2., UiGround.INK)
 	var def: ThrowableDef = _hands.throwable
 	var cover: float = def.blast.get("radius_m", def.zone.get("radius_m", 0.0)) as float
 	if cover > 0.0:
 		draw_circle(end, Units.m(cover), COLOUR, false, 1.0, true)
+		UiGround.rim(self, end, Units.m(cover), false, false)

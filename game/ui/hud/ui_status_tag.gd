@@ -75,10 +75,21 @@ func _draw() -> void:
 		Vector2(0.0, TAG_SIZE.y - CUT),
 		Vector2(0.0, CUT),
 	]
-	draw_colored_polygon(outline, Color(_colour(&"backdrop"), 0.82))
+	draw_colored_polygon(
+		outline, Color(_colour(&"backdrop"), 1. if Settings.is_on(UiContrast.SETTING) else .91)
+	)
 	outline.append(outline[0])
 	draw_polyline(outline, line, 2.0, true)
-	draw_circle(HOLE, 7.0, line, false, 2.0, true)
+	draw_circle(HOLE, 9.0, line, false, 2.0, true)
+	var gold := _colour(&"accent")
+	for side: float in [-1., 1.]:
+		var start := HOLE + Vector2(-13., side * 19.)
+		draw_line(start, start + Vector2(18., side * 18.), gold, 3., true)
+	if model.is_viral_load_critical():
+		draw_circle(HOLE, 5., _colour(&"infection"))
+	if model.is_health_critical():
+		draw_rect(Rect2(367, 21, 14, 4), gold)
+		draw_rect(Rect2(372, 16, 4, 14), gold)
 	draw_line(Vector2(SPLIT, 16.0), Vector2(SPLIT, TAG_SIZE.y - 16.0), line, 2.0)
 	_draw_viral_load()
 	var health_colour: Color = _colour(&"danger" if model.is_health_critical() else &"steel")
@@ -89,6 +100,8 @@ func _draw() -> void:
 	var tired: bool = model.is_stamina_critical()
 	var stamina_colour: Color = Color(_colour(&"accent"), 0.55 if tired else 1.0)
 	_draw_bar(66.0, 8.0, &"ui.tag.stamina", model.stamina, stamina_colour, 0.0)
+	if tired:
+		AccessStripes.draw_on(self, Rect2(BAR_LEFT, 86, BAR_WIDTH, 8), _colour(&"backdrop"))
 	if model.refusal > 0.0:
 		var frame: Rect2 = Rect2(BAR_LEFT, 86.0, BAR_WIDTH, 8.0).grow(4.0)
 		var warning: Color = Color(_colour(&"danger"), model.refusal)
@@ -123,6 +136,11 @@ func _draw_bar(
 		var lost: Color = _colour(&"line").lerp(_colour(&"danger"), 0.5)
 		draw_rect(Rect2(at, Vector2(BAR_WIDTH * trail, height)), lost)
 	draw_rect(Rect2(at, Vector2(BAR_WIDTH * share, height)), colour)
+	for i: int in range(1, 5):
+		var pos := at + Vector2(BAR_WIDTH * i * .2, 0)
+		draw_line(pos, pos + Vector2(0, height), _colour(&"backdrop"), 2.)
+	var tick := at + Vector2(BAR_WIDTH * share, 0)
+	draw_line(tick - Vector2(0, 2), tick + Vector2(0, height + 2), _colour(&"text"), 2.)
 
 
 func _caption(at: Vector2, key: StringName) -> void:

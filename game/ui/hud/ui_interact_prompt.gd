@@ -69,6 +69,12 @@ func _is_in_fight() -> bool:
 
 
 func _draw() -> void:
+	# The pointer keeps pointing at the target when the prompt switches sides.
+	var root := size * .5 - _side * (size * .5)
+	var wing := _side.orthogonal() * 7.
+	draw_colored_polygon(
+		[root - wing, root + wing, root - _side * 8.], get_theme_color(&"accent", &"Palette")
+	)
 	var progress: float = _hold_progress()
 	if progress > 0.0:
 		var bar: Rect2 = Rect2(0.0, size.y - BAR_HEIGHT, size.x * progress, BAR_HEIGHT)
