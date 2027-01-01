@@ -24,6 +24,7 @@ var _since_hit: float = 0.0
 var _stagger_left: float = 0.0
 var _pin_left: float = 0.0
 var _push: Vector2 = Vector2.ZERO
+var _wounds: CombatMarks
 var _health: HealthComponent = null
 
 
@@ -52,6 +53,7 @@ func _ready() -> void:
 		push_error("%s needs a HealthComponent" % get_path())
 		return
 	_health.modifiers.append(_take_hit)
+	_health.damaged.connect(_show_wound)
 	var entity: Node = Components.entity_of(self)
 	add_speed_modifier(entity, speed_multiplier)
 	# Characters that react to hits on their own leave that to this component.
@@ -142,6 +144,9 @@ func damage_multiplier() -> float:
 
 ## Clears all harm, for a respawn or a dummy that stands up again.
 func restore() -> void:
+	if is_instance_valid(_wounds):
+		_wounds.clear()
+		_wounds = null
 	_limb_damage.clear()
 	_poise_lost = 0.0
 	_push = Vector2.ZERO
@@ -162,6 +167,15 @@ func load_state(state: Dictionary) -> void:
 	var limbs: Dictionary = state["limbs"]
 	for limb: String in limbs:
 		_limb_damage[StringName(limb)] = limbs[limb] as float
+	if is_broken(CombatDamage.ARMS) or is_broken(CombatDamage.LEGS):
+		_show_wound(null)
+
+
+func _show_wound(info: DamageInfo) -> void:
+	if not is_instance_valid(_wounds):
+		_wounds = CombatMarks.attach(Components.entity_of(self))
+	if _wounds != null:
+		_wounds.update_harm(self, info)
 
 
 ## A HealthComponent modifier, so that hits without damage, such as a shove, count too.

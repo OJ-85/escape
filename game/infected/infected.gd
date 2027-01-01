@@ -296,9 +296,10 @@ func _on_damaged(info: DamageInfo) -> void:
 		stagger(def.stagger_seconds)
 
 
-func _on_died(_info: DamageInfo) -> void:
+func _on_died(info: DamageInfo) -> void:
 	play(def.sound_death)
 	set_state(State.DEAD)
+	CombatFall.start(rig(), info)
 	# The dead lie below everything that still moves.
 	_visual.z_index = -1
 	_corpse_seconds = _tuning.number("corpse_s")

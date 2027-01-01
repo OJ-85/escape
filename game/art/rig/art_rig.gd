@@ -13,10 +13,8 @@ const LOWER_SECONDS: float = 0.12
 const DROP_SECONDS: float = 0.25
 const LIT: Shader = preload("res://game/fx/lighting/creature.gdshader")
 
-## The tuning values, looked up once per frame for all rigs together.
 static var _numbers: Dictionary[StringName, float] = {}
 static var _numbers_frame: int = -1
-## One for all rigs, so that they are still drawn together.
 static var _lit: ShaderMaterial = null
 
 @export var rig_id: StringName = &""
@@ -26,6 +24,8 @@ static var _lit: ShaderMaterial = null
 var def: ArtRigDef = null
 ## Speed that is shown, in world units per second. Read from the parent's movement.
 var velocity: Vector2 = Vector2.ZERO
+var injury: Callable
+var hip_turn := 0.
 
 var _film: ArtRigFrames = null
 var _outfit: String = ""
@@ -56,11 +56,9 @@ var _action: StringName = &""
 var _action_share: float = 0.0
 ## Share that it reaches first, its strike as a rule.
 var _goal: float = 0.0
-## Seconds until then, and the seconds it takes from there to its end. When those are 0 it stays
-## there until `finish_swing`.
+## With no follow-through the action waits for `finish_swing`.
 var _until_strike: float = 0.0
 var _after_strike: float = 1.0
-## The share of the clip that takes those seconds.
 var _after_share: float = 1.0
 var _flinch: Vector2 = Vector2.ZERO
 var _flinch_speed: Vector2 = Vector2.ZERO
@@ -289,7 +287,7 @@ func advance(delta: float) -> void:
 	_clock += delta * _tempo
 	if _film != null:
 		_run_action(delta)
-		if _advance_frames(delta):
+		if not injury.is_valid() and _advance_frames(delta):
 			return
 		_undrawn = 0.0
 		_film.puppet()
@@ -300,6 +298,8 @@ func advance(delta: float) -> void:
 	_add_stances(delta)
 	_add_action(delta if _film == null else 0.0)
 	_add_physics(delta)
+	if injury.is_valid() and not is_acting():
+		injury.call(_pose)
 	_apply_pose()
 
 
@@ -383,7 +383,7 @@ func _advance_frames(delta: float) -> bool:
 	_body.rotation = 0.0
 	# A socket can be sampled between draws. Only the fade still owes this time.
 	_film.display(
-		upper, share, lower, phase, _heading if stride > 0 else 0.0, _flinch, delta + _undrawn
+		upper, share, lower, phase, _heading if stride > 0 else hip_turn, _flinch, delta + _undrawn
 	)
 	_undrawn = 0.0
 	return true
