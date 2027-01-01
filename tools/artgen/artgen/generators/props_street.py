@@ -19,8 +19,6 @@ def _panel(c, points, colour, **options):
     return distance
 
 
-@sprite("world.car_sedan_cream", 608, 272, body=p.CAR_CREAM, burnt=False)
-@sprite("world.car_burnt", 608, 272, body=p.RUST, burnt=True)
 def car(c, body, burnt):
     """An old four-door car that points right. 4.5 by 1.8 metres."""
     shine = 0.0 if burnt else 0.65
@@ -98,8 +96,6 @@ def trash_bag(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.barrel", 96, 96, colour=p.RUST)
-@sprite("world.barrel_blue", 96, 96, colour=p.CLOTH_BLUE)
 def barrel(c, colour):
     c.paint(circle(c.x, c.y, 0, 0, 37), colour, lift=20, bevel=5, grain=0.3, shine=0.3)
     c.paint(circle(c.x, c.y, 0, 0, 32), colour, lift=-4, bevel=2, grain=0.35, shine=0.25)
@@ -111,7 +107,6 @@ def barrel(c, colour):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.tyre", 96, 96)
 def tyre(c):
     ring = np.abs(np.sqrt(c.x**2 + c.y**2) - 28) - 11
     c.paint(ring, p.RUBBER, lift=10, bevel=11, grain=0.2, shine=0.15)
@@ -120,7 +115,6 @@ def tyre(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.traffic_cone", 64, 64)
 def traffic_cone(c):
     c.paint(box(c.x, c.y, 0, 0, 44, 44, 6), p.HAZARD, lift=3, bevel=4, grain=0.25)
     for radius, colour in ((16, p.HAZARD), (11.5, p.LINEN), (8, p.HAZARD), (3.5, p.INK)):
@@ -129,7 +123,6 @@ def traffic_cone(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.barrier", 288, 80)
 def barrier(c):
     """A cordon barrier of the containment authority."""
     for x in (-104, 104):
@@ -170,7 +163,6 @@ def lamp_post(c):
     c.finish(shadow=0.5, reach=5)
 
 
-@sprite("world.hydrant", 64, 64)
 def hydrant(c):
     c.paint(box(c.x, c.y, 0, 0, 46, 15, 4), p.RUST, lift=8, bevel=6, grain=0.2)
     c.paint(circle(c.x, c.y, 0, 0, 15), p.RUST, lift=14, bevel=12, grain=0.25, shine=0.2)

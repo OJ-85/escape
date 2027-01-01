@@ -23,7 +23,6 @@ def _wheels(c, xs, y: float):
             c.paint(box(c.x, c.y, x, side * y, 66, 24, 8), p.RUBBER, lift=6, bevel=5)
 
 
-@sprite("world.school_bus", 1344, 384)
 def school_bus(c):
     """Ten metres long, with roof hatches and a flat nose to the right."""
     _wheels(c, (-400, 400), 150)
@@ -45,8 +44,6 @@ def school_bus(c):
     c.finish(shadow=0.8, reach=10)
 
 
-@sprite("world.van", 704, 304, body=p.LINEN, cross=False)
-@sprite("world.ambulance", 704, 304, body=p.PAINT, cross=True)
 def van(c, body, cross):
     """The ambulance carries a green cross, because a red one is a protected emblem."""
     _wheels(c, (-210, 200), 118)
@@ -70,7 +67,6 @@ def van(c, body, cross):
     c.finish(shadow=0.75, reach=9)
 
 
-@sprite("world.pickup", 656, 288)
 def pickup(c):
     _wheels(c, (-195, 195), 108)
     c.paint(box(c.x, c.y, 0, 0, 608, 224, 30), p.CLOTH_GREEN, lift=18, bevel=16, grain=0.2, shine=0.4)
@@ -90,7 +86,6 @@ def pickup(c):
     c.finish(shadow=0.75, reach=9)
 
 
-@sprite("world.rail_track", 512, 256)
 def rail_track(c):
     """Four metres of track that join end to end."""
     for index in range(8):
@@ -105,7 +100,6 @@ def rail_track(c):
     c.finish(outline=0.3, shadow=0.35, reach=4)
 
 
-@sprite("world.train_car", 1792, 448)
 def train_car(c):
     """The roof of a commuter carriage, fourteen metres long."""
     for x in (-880, 880):
@@ -126,7 +120,6 @@ def train_car(c):
     c.finish(shadow=0.8, reach=10)
 
 
-@sprite("world.bus_shelter", 448, 208)
 def bus_shelter(c):
     for x in (-196, 196):
         c.paint(box(c.x, c.y, x, 0, 12, 168, 2), p.STEEL, lift=20, bevel=4, shine=0.5)
@@ -141,7 +134,6 @@ def bus_shelter(c):
     c.finish(outline=0.35, shadow=0.45, reach=6)
 
 
-@sprite("world.phone_booth", 144, 144)
 def phone_booth(c):
     c.paint(box(c.x, c.y, 0, 0, 116, 116, 6), p.CAR_TEAL, lift=28, bevel=8, grain=0.2, shine=0.3)
     c.paint(box(c.x, c.y, 0, 0, 84, 84, 4), p.GLASS, lift=-4, bevel=4, shine=1.0)
@@ -151,7 +143,6 @@ def phone_booth(c):
     c.finish(shadow=0.8, reach=6)
 
 
-@sprite("world.swing_set", 448, 256)
 def swing_set(c):
     for x in (-196, 196):
         for y in (-108, 108):
@@ -164,7 +155,6 @@ def swing_set(c):
     c.finish(shadow=0.5, reach=6)
 
 
-@sprite("world.playground_slide", 416, 128)
 def slide(c):
     c.paint(box(c.x, c.y, 46, 0, 284, 74, 14), p.CAR_TEAL, lift=12, bevel=6, grain=0.15, shine=0.4)
     c.paint(box(c.x, c.y, 46, 0, 272, 48, 8), p.STEEL, lift=-6, bevel=6, shine=0.8)
@@ -177,7 +167,6 @@ def slide(c):
     c.finish(shadow=0.7, reach=7)
 
 
-@sprite("world.picnic_table", 288, 256)
 def picnic_table(c):
     for x in (-80, 80):
         c.paint(box(c.x, c.y, x, 0, 13, 216, 1), p.WOOD_DARK, lift=5, bevel=3, grain=0.3)
@@ -190,7 +179,6 @@ def picnic_table(c):
     c.finish(shadow=0.7, reach=7)
 
 
-@sprite("world.barbecue", 128, 128)
 def barbecue(c):
     for angle in (30, 150, 270):
         x, y = turned(c.x, c.y, angle)
@@ -203,7 +191,6 @@ def barbecue(c):
     c.finish(shadow=0.7, reach=5)
 
 
-@sprite("world.fence_chain", 512, 32)
 def fence_chain(c):
     """Four metres of wire mesh on posts, from straight above."""
     wave = np.abs((c.x % 16) - 8) - 4
@@ -216,7 +203,6 @@ def fence_chain(c):
     c.finish(shadow=0.5, reach=4)
 
 
-@sprite("world.fence_picket", 512, 48)
 def fence_picket(c):
     tag = c.random().random_sample(32)
     c.paint(np.abs(c.y - 5) - 4, p.LINEN, lift=5, bevel=3, grain=0.25)
@@ -298,7 +284,6 @@ def rock(c, squash):
     c.finish(shadow=0.75, reach=7)
 
 
-@sprite("world.air_conditioner", 208, 176)
 def air_conditioner(c):
     c.paint(box(c.x, c.y, 0, 0, 176, 144, 5), p.PLASTER, lift=22, bevel=5, grain=0.15, shine=0.3)
     c.paint(circle(c.x, c.y, -20, 0, 58), p.INK, lift=-6, bevel=3)
@@ -314,7 +299,6 @@ def air_conditioner(c):
     c.finish(shadow=0.8, reach=7)
 
 
-@sprite("world.roof_vent", 96, 96)
 def roof_vent(c):
     c.paint(circle(c.x, c.y, 0, 0, 34), p.STEEL, lift=12, bevel=8, grain=0.15, shine=0.5)
     for index in range(12):
@@ -325,7 +309,6 @@ def roof_vent(c):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("world.skylight", 272, 208)
 def skylight(c):
     c.paint(box(c.x, c.y, 0, 0, 248, 180, 4), p.STEEL, lift=12, bevel=6, grain=0.2, shine=0.4)
     pane = box(c.x, c.y, 0, 0, 218, 150, 1)
@@ -337,7 +320,6 @@ def skylight(c):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.water_tank", 1408, 1408)
 def water_tank(c):
     """The bowl of the water tower. Its legs belong to the map."""
     x, y = c.x / 1.83, c.y / 1.83
@@ -357,7 +339,6 @@ def water_tank(c):
     c.finish(shadow=0.85, reach=14)
 
 
-@sprite("world.sandbags", 288, 112)
 def sandbags(c):
     for row, y in enumerate((18, -18, 0)):
         for index in range(5 - (row == 2)):
@@ -369,7 +350,6 @@ def sandbags(c):
     c.finish(shadow=0.75, reach=6)
 
 
-@sprite("world.floodlight", 160, 160)
 def floodlight(c):
     for angle in (90, 210, 330):
         u, v = turned(c.x, c.y, angle)
