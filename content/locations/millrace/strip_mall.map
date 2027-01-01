@@ -44,10 +44,10 @@ H container kind=crate loot=loot.common.hardware
 G container kind=crate loot=loot.millrace.roof_cache
 P container kind=crate loot=loot.common.night_cache
 j tile asset=tile.world.asphalt physics=low
-r prop asset=sprite.world.car_sedan physics=low angle=90
+r prop asset=sprite.world.car_sedan_olive physics=low angle=90
 s prop asset=sprite.world.car_burnt physics=low angle=90
 n prop asset=sprite.world.car_sedan_cream physics=low angle=90
-m prop asset=sprite.world.car_burnt physics=low
+m prop asset=sprite.world.car_burnt_olive physics=low
 Z spawn enemy=enemy.crawler state=dormant
 f spawn enemy=enemy.husk state=idle
 e prop asset=sprite.world.lamp_post physics=low angle=270

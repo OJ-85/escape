@@ -538,5 +538,41 @@
     "id": "other.painted.sprite.millrace.toll.shine",
     "type": "other",
     "path": "assets/generated/painted/sprite/millrace/toll_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.millrace.rail_end",
+    "path": "assets/generated/painted/sprite/millrace/rail_end.tres",
+    "size": [
+      640,
+      256
+    ],
+    "pivot": [
+      0,
+      128
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.rail_end.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/rail_end.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.millrace.rail_end.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/millrace/rail_end_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.millrace.rail_end.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/millrace/rail_end_s.png"
   }
 ]

@@ -50,10 +50,10 @@ H container kind=crate loot=loot.millrace.roof_cache
 G container kind=crate loot=loot.common.night_cache
 0 marker id=millrace.school.roof
 P tile asset=tile.world.asphalt physics=low
-m prop asset=sprite.world.car_sedan physics=low angle=90
-y prop asset=sprite.world.car_burnt physics=low angle=90
+m prop asset=sprite.world.car_sedan_teal physics=low angle=90
+y prop asset=sprite.world.car_burnt_cream physics=low angle=90
 e prop asset=sprite.world.car_sedan physics=low
-j prop asset=sprite.world.car_burnt physics=low
+j prop asset=sprite.world.car_burnt_teal physics=low
 ? prop asset=sprite.world.car_burnt physics=low angle=4
 Z spawn enemy=enemy.crawler state=dormant
 & spawn enemy=enemy.husk state=idle
