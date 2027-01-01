@@ -2,22 +2,29 @@ class_name EscapeSheet
 extends PanelContainer
 ## The paper on the escape board that tells about one route.
 
-const PAPER: Color = Color(0.79, 0.733, 0.584)
 const INK: Color = Color(0.13, 0.105, 0.075)
-const FADED: Color = Color(0.13, 0.105, 0.075, 0.72)
+const FADED: Color = Color(0.13, 0.105, 0.075, 0.9)
 const FOCUS: Color = Color(0.95, 0.78, 0.42)
 const DONE: String = "✓"
 const OPEN: String = "–"
 const MARK_WIDTH: float = 28.0
 
-var _lines: VBoxContainer = UiKit.column(16)
+var _lines: VBoxContainer = UiKit.column(12)
+var _scroll := UiPageScreen.scroll_list(_lines)
 
 
 ## Paper for a button, with a border that shows the focus.
-static func make_paper(button: Button) -> void:
+static func make_paper(button: Button, route: StringName) -> void:
+	var photo := photograph(route)
+	if Assets.has(photo):
+		button.icon = Assets.texture(photo)
+		button.expand_icon = true
+		button.add_theme_constant_override(&"icon_max_width", 76)
+		button.add_theme_constant_override(&"h_separation", 16)
+		button.custom_minimum_size.y = 120
 	for part: StringName in [&"normal", &"hover", &"pressed", &"disabled"]:
-		button.add_theme_stylebox_override(part, _paper(PAPER.darkened(0.12), 22))
-	var ring: StyleBoxFlat = _paper(Color.TRANSPARENT, 22)
+		button.add_theme_stylebox_override(part, clipping(22))
+	var ring := StyleBoxFlat.new()
 	ring.draw_center = false
 	ring.border_color = FOCUS
 	ring.set_border_width_all(5)
@@ -33,12 +40,13 @@ static func state_key(state: StringName) -> StringName:
 
 
 func _init() -> void:
-	add_theme_stylebox_override(&"panel", _paper(PAPER, 44))
-	var scroll: ScrollContainer = UiPageScreen.scroll_list(_lines)
-	add_child(scroll)
+	add_theme_stylebox_override(&"panel", clipping(44))
+	_scroll.add_child(UiStickScroll.new())
+	add_child(_scroll)
 
 
 func show_route(escape: EscapeSystem, def: RouteDef) -> void:
+	_scroll.scroll_vertical = 0
 	for old: Node in _lines.get_children():
 		_lines.remove_child(old)
 		old.queue_free()
@@ -79,7 +87,7 @@ func _need_line(escape: EscapeSystem, def: RouteDef, need: RouteRequirement) -> 
 		text += "  %d/%d" % [escape.packed(def.id, need), need.count]
 	words.add_child(_text(text))
 	if is_met:
-		line.modulate.a = 0.6
+		line.modulate.a = 0.78
 		return line
 	var notes: Array[String] = [Localization.text(StringName("escape.kind.%s" % need.kind))]
 	if need.hint_key != &"":
@@ -101,11 +109,17 @@ func _text(text: String, variation: StringName = &"") -> Label:
 	return label
 
 
-static func _paper(colour: Color, margin: int) -> StyleBoxFlat:
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = colour
+static func photograph(route: StringName) -> StringName:
+	if route == &"route.signal":
+		# This is the one photograph kept for the demo.
+		return &"sprite.plates.signal.photo"
+	return StringName("sprite.%s.photo" % String(route).replace("route.", "plates."))
+
+
+static func clipping(margin: int) -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = Assets.texture(&"sprite.plates.clipping")
 	style.set_content_margin_all(margin)
-	style.shadow_color = Color(0.0, 0.0, 0.0, 0.35)
-	style.shadow_size = 6
-	style.shadow_offset = Vector2(3, 5)
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		style.set_texture_margin(side, 52 if side in [SIDE_TOP, SIDE_RIGHT] else 30)
 	return style

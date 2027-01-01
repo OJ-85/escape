@@ -3,6 +3,7 @@ extends RefCounted
 ## What the player knows and has written on the map of one region.
 
 signal changed
+signal written(note: Dictionary)
 
 ## The marks a note can have, in the order in which they are offered.
 const STAMPS: Array[StringName] = [&"danger", &"loot", &"locked", &"safe", &"question"]
@@ -91,6 +92,7 @@ func add_note(cell: Vector2, stamp: StringName, text: String) -> bool:
 		return false
 	var short: String = text.strip_edges().left(tuning.integer("notes.most_letters"))
 	notes.append({"cell": cell, "stamp": stamp, "text": short})
+	written.emit(notes.back())
 	changed.emit()
 	return true
 

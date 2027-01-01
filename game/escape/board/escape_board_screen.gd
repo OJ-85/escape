@@ -4,10 +4,8 @@ extends UiPageScreen
 ## needs, what is done and who can help.
 
 const DIM: float = 0.88
-const CARD_WIDTH: float = 440.0
-const HALVES_GAP: int = 72
-const CORK: Color = Color(0.255, 0.188, 0.122)
-const FRAME: Color = Color(0.14, 0.1, 0.066)
+const CARD_WIDTH: float = 368.0
+const HALVES_GAP: int = 48
 
 var shown: StringName = &""
 
@@ -41,6 +39,22 @@ func actions() -> Array[StringName]:
 ## Presses one of them.
 func act(action: StringName) -> void:
 	(_actions.get_node(NodePath(action)) as Button).pressed.emit()
+
+
+func _build() -> void:
+	super()
+	# At large scale, give the page the space usually left at its edges.
+	content.resized.connect(_fit_paper)
+	_fit_paper()
+
+
+func _fit_paper() -> void:
+	var margins := column.get_parent() as MarginContainer
+	var small := content.size.x < 1500.
+	for side: String in ["left", "right"]:
+		margins.add_theme_constant_override("margin_" + side, 36 if small else SIDE_MARGIN)
+	for side: String in ["top", "bottom"]:
+		margins.add_theme_constant_override("margin_" + side, 24 if small else EDGE_MARGIN)
 
 
 func _body() -> Control:
@@ -95,7 +109,11 @@ func _fill() -> void:
 	else:
 		var hint: Label = UiKit.label("escape.board.empty")
 		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_cards.add_child(hint)
+		var scrap := PanelContainer.new()
+		scrap.add_theme_stylebox_override(&"panel", EscapeSheet.clipping(36))
+		hint.add_theme_color_override(&"font_color", EscapeSheet.INK)
+		scrap.add_child(hint)
+		_cards.add_child(scrap)
 
 
 func _card(def: RouteDef) -> Button:
@@ -109,7 +127,7 @@ func _card(def: RouteDef) -> Button:
 	)
 	card.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	EscapeSheet.make_paper(card)
+	EscapeSheet.make_paper(card, def.id)
 	card.focus_entered.connect(_show_route.bind(def.id))
 	card.set_meta(&"route", def.id)
 	return card
@@ -218,16 +236,23 @@ func _draw_string() -> void:
 		var pin: Vector2 = to_local * (_sheet.get_global_transform() * Vector2(30.0, 22.0))
 		pins.append(pin)
 		if plan.is_finite():
-			_string.draw_line(plan, pin, colour, 3.0, true)
+			var cord := PackedVector2Array()
+			for i: int in 17:
+				var t := i / 16.
+				cord.append(plan.lerp(pin, t) + Vector2(0, 12 * sin(PI * t)))
+			_string.draw_polyline(cord, Color("422915"), 6., true)
+			_string.draw_polyline(cord, colour, 3., true)
 	for pin: Vector2 in pins:
 		_string.draw_circle(pin + Vector2(2.0, 3.0), 8.0, Color(0.0, 0.0, 0.0, 0.35))
-		_string.draw_circle(pin, 8.0, colour)
+		_string.draw_circle(pin, 9.0, Color("442f1c"))
+		_string.draw_circle(pin, 7.0, colour)
+		_string.draw_circle(pin - Vector2(2, 2), 3., Color("f7dfb4"))
 
 
-static func _cork_style() -> StyleBoxFlat:
-	var style: StyleBoxFlat = StyleBoxFlat.new()
-	style.bg_color = CORK
-	style.border_color = FRAME
-	style.set_border_width_all(12)
+static func _cork_style() -> StyleBoxTexture:
+	var style := StyleBoxTexture.new()
+	style.texture = Assets.texture(&"sprite.plates.cork")
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		style.set_texture_margin(side, 28)
 	style.set_content_margin_all(40)
 	return style

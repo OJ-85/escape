@@ -5,25 +5,27 @@ extends PanelContainer
 
 const WIDTH: float = 420.0
 const TRACK_HEIGHT: float = 26.0
-const PIN_SIZE: Vector2 = Vector2(28.0, 10.0)
+const BARREL := 104.0
 const POINTER: float = 6.0
 const GAP: int = 14
 ## Below the middle, so that the door stays in view.
 const DOWN: float = 0.68
 
+var _lock: Texture2D
 var _track: Control = Control.new()
 var _prompt: UiPrompt = null
 var _steady: Label = UiKit.label("loot.lock.steady", UiKit.CAPTION)
 
 
 func _ready() -> void:
+	_lock = Assets.texture(&"sprite.plates.lock")
 	theme_type_variation = &"HudPanel"
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	var column: VBoxContainer = UiKit.column(GAP)
 	add_child(column)
 	column.add_child(UiKit.label("loot.lock.title", UiKit.SECTION))
-	_track.custom_minimum_size = Vector2(WIDTH, TRACK_HEIGHT + GAP + PIN_SIZE.y)
+	_track.custom_minimum_size = Vector2(WIDTH, TRACK_HEIGHT + GAP + BARREL)
 	_track.draw.connect(_draw_track)
 	column.add_child(_track)
 	_prompt = UiPrompt.create(&"interact", &"loot.lock.set")
@@ -49,13 +51,16 @@ func _draw_track() -> void:
 	if system == null or not system.is_picking():
 		return
 	var attempt: LockAttempt = system.attempt
+	_track.draw_rect(Rect2(82, 17, 300, 71), Color("100f0e"))
+	var step := 276. / attempt.pins
 	for pin: int in attempt.pins:
-		var at: Vector2 = Vector2(pin * (PIN_SIZE.x + GAP), 0.0)
-		var is_set: bool = pin < attempt.pins_set
-		_track.draw_rect(Rect2(at, PIN_SIZE), _colour(&"accent" if is_set else &"line"))
+		var pin_x := 96 + step * (pin + .5)
+		var lift := pin_lift(attempt, pin, system.is_timed() and not UiMotion.quiet())
+		_pin(pin_x, lift, pin < attempt.pins_set)
+	_track.draw_texture_rect(_lock, Rect2(0, 0, WIDTH, BARREL), false)
 	if not system.is_timed():
 		return
-	var top: float = PIN_SIZE.y + GAP
+	var top: float = BARREL + GAP
 	_track.draw_rect(Rect2(0.0, top, WIDTH, TRACK_HEIGHT), _colour(&"line"))
 	var zone: Vector2 = attempt.zone() * WIDTH
 	_track.draw_rect(Rect2(zone.x, top, zone.y - zone.x, TRACK_HEIGHT), _colour(&"accent"))
@@ -65,3 +70,35 @@ func _draw_track() -> void:
 
 func _colour(id: StringName) -> Color:
 	return get_theme_color(id, &"Palette")
+
+
+## The next pin rides the pick as it crosses the zone. Only caught pins
+## stay above the shear line. The pointer below still gives exact timing.
+static func pin_lift(attempt: LockAttempt, pin: int, move: bool) -> float:
+	if pin < attempt.pins_set:
+		return 1.
+	if pin > attempt.pins_set or not move:
+		return 0.
+	var zone := attempt.zone()
+	var centre := (zone.x + zone.y) * .5
+	return .76 * (1. - smoothstep(0., zone.y - zone.x, absf(attempt.pointer() - centre)))
+
+
+func _pin(x: float, lift: float, caught: bool) -> void:
+	var head := 53. - lift * 21.
+	var spring := PackedVector2Array()
+	for i: int in 9:
+		spring.append(Vector2(x + (-7 if i % 2 else 7), lerpf(18., head, i / 8.)))
+	_track.draw_polyline(spring, Color("968674"), 2., true)
+	var brass := _colour(&"accent") if caught else Color("968165")
+	_track.draw_rect(Rect2(x - 16, head, 32, 31), brass.darkened(.5))
+	_track.draw_rect(Rect2(x - 13, head, 22, 29), brass)
+	_track.draw_rect(Rect2(x - 9, head, 4, 29), brass.lightened(.55))
+	_track.draw_line(Vector2(x - 16, head + 5), Vector2(x + 16, head + 5), Color("42311e"), 2)
+	if caught:
+		_track.draw_polyline(
+			[Vector2(x - 9, 69), Vector2(x - 2, 76), Vector2(x + 10, 63)],
+			_colour(&"accent"),
+			3.,
+			true
+		)

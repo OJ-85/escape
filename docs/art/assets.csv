@@ -892,6 +892,17 @@ sprite.portraits.side_garrick,ART-57,new,768,960,384,480,Garrick Bell (npc.side.
 sprite.portraits.side_ines,ART-57,new,768,960,384,480,Rosalie (npc.side.ines)
 sprite.portraits.side_lorne,ART-57,new,768,960,384,480,Lorne Bell (npc.side.lorne)
 sprite.portraits.stranger,ART-57,new,768,960,384,480,"a dark figure behind a door, for voices without a face"
+sprite.plates.clipping,ART-58,new,432,288,216,144,clipping
+sprite.plates.cork,ART-58,new,640,248,320,124,cork
+sprite.plates.folds,ART-58,new,672,430,336,215,folds
+sprite.plates.lock,ART-58,new,480,122,240,61,lock
+sprite.plates.logbook,ART-58,new,768,352,384,176,logbook
+sprite.plates.air.photo,ART-58,new,180,140,90,70,air
+sprite.plates.samples.culvert.photo,ART-58,new,180,204,90,102,samples culvert
+sprite.plates.paper.photo,ART-58,new,180,178,90,89,paper
+sprite.plates.river.photo,ART-58,new,180,180,90,90,river
+sprite.plates.signal.photo,ART-58,new,180,236,90,118,signal
+sprite.plates.under.photo,ART-58,new,180,198,90,99,under
 sheet.rigs.lurker,ART-60,new,,,,,drawn frames of rig.lurker
 sheet.rigs.spitter,ART-60,new,,,,,drawn frames of rig.spitter
 sprite.infected.lurker_arm_lower,ART-60,existing,92,40,14,20,
