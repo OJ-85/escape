@@ -28,6 +28,7 @@ class Toast:
 		size_flags_horizontal = Control.SIZE_SHRINK_END
 		label = UiKit.plain_label(text)
 		add_child(label)
+		draw.connect(UiFieldPrint.stamp.bind(self, 1))
 
 	## Known only here, where the label has its font.
 	func _ready() -> void:

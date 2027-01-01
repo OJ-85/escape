@@ -13,6 +13,7 @@ var _note: Label = UiKit.label("", UiKit.CAPTION)
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_to_group(UiHudShell.CORNER)
 	custom_minimum_size = BOX
 	var lines: VBoxContainer = UiKit.column(0)
 	lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -41,10 +42,33 @@ func _draw() -> void:
 		return
 	var condition: float = _hands.weapon.condition()
 	var bar: Rect2 = Rect2(0.0, BOX.y - BAR_HEIGHT, BOX.x, BAR_HEIGHT)
+	draw_rect(bar.grow(2.), _colour(&"backdrop"))
 	draw_rect(bar, _colour(&"line"))
 	bar.position.x += bar.size.x * (1.0 - condition)
 	bar.size.x *= condition
 	draw_rect(bar, _colour(&"accent" if _is_worn() else &"steel"))
+
+	if _is_worn():
+		AccessStripes.draw_on(self, bar, _colour(&"backdrop"))
+	if _hands.weapon.def.is_gun():
+		# A cut per round for short magazines, ten divisions on longer ones.
+		var capacity := maxi(1, _hands.weapon.magazine())
+		var room := BOX.x - _rounds.get_combined_minimum_size().x - 12.
+		if room < 18.:
+			return
+		var cuts := mini(capacity, mini(10, floori(room / 7.)))
+		var ink := _colour(&"text")
+		var gap := minf(72., room) / cuts
+		for i: int in cuts:
+			var strip := Rect2(1 + i * gap, BOX.y - 25, gap - 3., 12)
+			draw_rect(strip.grow(1.), _colour(&"backdrop"))
+			var filled := i < lit_cuts(_hands.weapon.loaded(), capacity, cuts)
+			draw_rect(strip, ink, filled, -1. if filled else 1.2)
+
+
+## Keep the last round visible even when a long magazine is grouped.
+static func lit_cuts(rounds: int, capacity: int, cuts: int) -> int:
+	return clampi(ceili(float(rounds) * cuts / maxi(1, capacity)), 0, cuts)
 
 
 func _follow(player: Node2D) -> void:
@@ -66,6 +90,7 @@ func _refresh() -> void:
 		return
 	_rounds.visible = weapon.def.is_gun()
 	_rounds.text = "%d / %d" % [weapon.loaded(), _hands.reserve()]
+	_note.add_theme_color_override(&"font_color", _colour(&"text"))
 	_note.text = ""
 	if weapon.is_broken():
 		_note.text = "weapons.hud.broken"

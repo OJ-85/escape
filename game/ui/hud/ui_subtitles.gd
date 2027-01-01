@@ -71,6 +71,7 @@ func _line(speaker_key: StringName, text_key: StringName) -> Control:
 	text.pop()
 	text.add_text(spoken)
 	panel.add_child(text)
+	panel.draw.connect(UiFieldPrint.stamp.bind(panel, 2))
 	# Short lines are as wide as their text. Only long ones wrap, at the full width.
 	var limit: float = WIDTH - PADDING
 	var font: Font = get_theme_default_font()

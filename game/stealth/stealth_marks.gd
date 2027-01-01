@@ -140,10 +140,19 @@ func _draw_arc_to(
 		watcher.body.global_position, Units.m(_tuning.number("marks.ring_m"))
 	)
 	var arm: Vector2 = to_local * rim - centre
+	if arm.length_squared() < .25:
+		return
 	var half: float = deg_to_rad(_tuning.number("marks.arc_degrees"))
 	var width: float = lerpf(2.0, 6.0, watcher.awareness())
 	var from: float = arm.angle() - half
 	var colour: Color = _colour(watcher.mood(), alpha)
+	draw_arc(
+		centre, arm.length(), from, from + 2. * half, 16, Color(OUTLINE, alpha), width + 2., true
+	)
+	if watcher.is_hunting():
+		var side := arm.normalized().orthogonal() * 6.
+		var at := centre + arm
+		draw_colored_polygon([at - side, at + side, at + arm.normalized() * 10.], colour)
 	draw_arc(centre, arm.length(), from, from + 2.0 * half, 16, colour, width, true)
 
 

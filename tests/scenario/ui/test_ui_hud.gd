@@ -123,3 +123,41 @@ func test_the_clock_warns_before_dusk() -> void:
 	assert_signal_emitted_with_parameters(
 		Events.ui, "toast_requested", [&"ui.clock.warning", {"hours": hours}]
 	)
+
+
+func test_crests_attach_only_to_the_five_boss_bars() -> void:
+	await open_sandbox("ui/ui")
+	var found := 0
+	for entry: ExtensionEntry in Extensions.entries(&"hud"):
+		if entry.params.get("area", "") != "centre":
+			continue
+		var widget := _hud(String(entry.id).to_pascal_case())
+		for node: Node in widget.find_children("*", "ProgressBar", false, false):
+			var bar := node as ProgressBar
+			var has_badge := bar.draw.is_connected(UiFieldPrint._crest.bind(bar, entry.id))
+			assert_eq(has_badge, entry.id in UiFieldPrint.BOSSES, String(entry.id))
+			if has_badge:
+				found += 1
+	assert_eq(found, 5)
+
+
+func test_warnings_follow_level_changes_and_recreated_charge_marks() -> void:
+	await open_sandbox("infected/types_yard")
+	var world := WorldRoot.current(get_tree())
+	var printer := world.find_children("*", "UiGround", false, false)[0] as UiGround
+	var mark := RoostMark.new()
+	world.spawn(mark, Vector2.ZERO, Layers.Level.STREET)
+	world.change_level(mark, Layers.Level.ROOF)
+	assert_true(mark.draw.is_connected(printer._print_on.bind(mark)))
+	assert_eq(mark.draw.get_connections().size(), 1)
+	var brute := InfectedSystem.current(get_tree()).spawn(
+		&"enemy.brute", Vector2(-200, 0), Layers.Level.STREET, &"", true
+	)
+	await wait_physics_frames(3)
+	for i: int in 2:
+		var lane := brute.find_children("*", "ChargeMark", false, false)[0] as ChargeMark
+		assert_true(lane.draw.is_connected(printer._print_on.bind(lane)))
+		if i == 0:
+			brute.load_state(brute.save_state())
+			await wait_process_frames(2)
+			assert_false(is_instance_valid(lane))

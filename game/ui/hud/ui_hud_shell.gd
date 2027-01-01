@@ -65,6 +65,7 @@ func _add(entry: ExtensionEntry) -> void:
 	if area != null and control != null and control.size_flags_horizontal == Control.SIZE_FILL:
 		control.size_flags_horizontal = _side_of(area)
 	host.add_child(widget)
+	UiFieldPrint.dress(widget, entry.id)
 
 
 func _side_of(area: VBoxContainer) -> Control.SizeFlags:
