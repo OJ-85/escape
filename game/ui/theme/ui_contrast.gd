@@ -21,12 +21,17 @@ static var _panels: Dictionary[StringName, StyleBox] = {}
 static func apply(is_on: bool) -> void:
 	var theme: Theme = ThemeDB.get_project_theme()
 	var is_raised: bool = not _colours.is_empty()
-	if theme == null or is_on == is_raised:
+	if theme == null:
+		return
+	if not is_raised:
+		UiSkin.apply(theme, not is_on)
+	if is_on == is_raised:
 		return
 	if is_on:
 		_raise(theme)
 	else:
 		_restore(theme)
+		UiSkin.apply(theme, true)
 
 
 static func _raise(theme: Theme) -> void:

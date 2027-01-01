@@ -58,7 +58,7 @@ static func _range(def: SettingDef) -> Array[Control]:
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	slider.value_changed.connect(
 		func(value: float) -> void:
-			number.text = percent(value)
+			UiMotion.count(number, value)
 			Settings.set_value(def.id, value)
 	)
 	_follow(slider, def.id, slider.set_value)
