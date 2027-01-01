@@ -1,0 +1,1197 @@
+[
+  {
+    "id": "sprite.world.papers",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A cluster of five loose sheets of unprinted old office paper, two crumpled, others at random angles, a few scattered tears punched through. Irregular triangular arrangement, warm dirty grey beige, no stationery or other things. One isolated game decal, its long direction horizontal unless specified. Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/papers.png": "65cbbcf95c673a576b3cced46a6e464f20d06807d0cd039d3ac0aa3b44a273bf",
+      "assets/generated/painted/sprite/world/papers_n.png": "9df24c4fd8fb02158c318650cd121e7ba04c317c3db715d2de05c798dba4e348",
+      "assets/generated/painted/sprite/world/papers_s.png": "25c61f3b52607d6ddf341222f99e3b946c1c4c3fb0f86a0d6bb142feabfd680c",
+      "assets/generated/painted/sprite/world/papers.tres": "da1c44276b810c285227fb21d1d1e4510596adec7ec8f3d2aff4f434334bee7b"
+    }
+  },
+  {
+    "id": "sprite.world.papers_2",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Loose crumpled tan packing papers and a small grey-blue unmarked envelope, three separate overlapping torn letter-size sheets in a windblown line. One isolated game decal, its long direction horizontal unless specified. Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/papers_2.png": "78ac7da1ab79fd09f0309c4cea8dea1ddeca2ddc41840f2443e8db6832cd907b",
+      "assets/generated/painted/sprite/world/papers_2_n.png": "b94274d5c22d5adf1081ae3ac52dd83e781fbd18dff5dab1e5a2ef88be7101ed",
+      "assets/generated/painted/sprite/world/papers_2_s.png": "4f59ffc9f4b050de69a6b51a09d3d3ca86cf13b89d69785c57c7fc114e048bba",
+      "assets/generated/painted/sprite/world/papers_2.tres": "e1c0131a372a5de91f0f1d00da960a87e80bd473f2b6b7834e913d207149a4d8"
+    }
+  },
+  {
+    "id": "sprite.world.papers_3",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Three unmarked paper sheets, one square blue-grey folder worn and folded, a torn loose sheet close by and a scrap aligned diagonally to the bottom left, mottled coffee stains. One isolated game decal, its long direction horizontal unless specified. Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/papers_3.png": "f156f868154ff354838e6468661c43a36a37b846a09d7a684b1bc28db83e34d0",
+      "assets/generated/painted/sprite/world/papers_3_n.png": "7ca08d34ef5bb10489492c54937efaf8ba422acf2a088b7652b0f4c1b6f00a11",
+      "assets/generated/painted/sprite/world/papers_3_s.png": "269f13f2054f43a61d07b04d42289907f0956fb07910c6e8d7c3b927df6b783e",
+      "assets/generated/painted/sprite/world/papers_3.tres": "37b067ca2ee22ee4f1bf7c38c8588180eb9a55d1faa0bcef21b1ab05e6894756"
+    }
+  },
+  {
+    "id": "sprite.world.papers_4",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A cluster of six letter-size water-stained disintegrating sheets of dirty grey manila paper in a loose crescent, torn corner, two tiny ripped scraps. No binding. One isolated game decal, its long direction horizontal unless specified. Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/papers_4.png": "eb8e56a7bb3aab3c97b6a30719c0f4014b227e03c21bf39b3685d04383c2361b",
+      "assets/generated/painted/sprite/world/papers_4_n.png": "05014038f8109f511d3977af0adee0e92bcc405c8a433ca041452a0b9683092d",
+      "assets/generated/painted/sprite/world/papers_4_s.png": "622ca0d1b31e7a1933cbc83868364e8f6c53d9f2de821534454707ff3b7fe214",
+      "assets/generated/painted/sprite/world/papers_4.tres": "126a6a42494942a85e47c0047ba372c9e16b4cee1b72ec9499d77822016c09f3"
+    }
+  },
+  {
+    "id": "sprite.world.rubble",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A compact scatter of crumbling grey concrete debris with one exposed rebar end, tan powdered fragments, one red-brown brick corner. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rubble.png": "f94d1826cab67778a9749d16b235cdee43f4fd955989907860f30b990250ee25",
+      "assets/generated/painted/sprite/world/rubble_n.png": "ef94c8c32f00fba39d4f0ad0b4d7eeef133b7dcd9c9f72530746cb2b68c1f099",
+      "assets/generated/painted/sprite/world/rubble_s.png": "a5883d8dd18f4b03d40aa3c59679a67b22e60ba470009b32b8a2224ad0a8f87f",
+      "assets/generated/painted/sprite/world/rubble.tres": "222e9c871e2483b1e59ace53692dd0999a7c2d251f4ce4c2e7932f826c08fa30"
+    }
+  },
+  {
+    "id": "sprite.world.rubble_3",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Several large and small chunks of shattered paving with exposed rough aggregate, scattered crescent of fragments and fine gravel. Grey concrete to light tan. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rubble_3.png": "8e7bec5ee5b12c43914af22a31036c3d442ddb0d8aeb3d1ed561b1f938ff6485",
+      "assets/generated/painted/sprite/world/rubble_3_n.png": "1132ca007160bfcf8aad6c1e672def0c9da997807a3904daa10e830d985c7b9a",
+      "assets/generated/painted/sprite/world/rubble_3_s.png": "c9b8063535b5e0b6e70e22ac0d165c1286bebb7a7fdc9b5a6b954d128d9fb47d",
+      "assets/generated/painted/sprite/world/rubble_3.tres": "eb17c79c2c180f79c228f1d5ab82e90ef44a59e24ce09411b66538388fcd7e2b"
+    }
+  },
+  {
+    "id": "sprite.world.rubble_4",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Angular grey concrete chunks, smaller broken stone, dirt and a fragment of dented corrugated steel on the left. Irregular triangular cluster. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rubble_4.png": "e1b6d0152d2b4b5b07e72078f9869565ffa67d709fad9bbc8f9f773cbedb7fcc",
+      "assets/generated/painted/sprite/world/rubble_4_n.png": "f45d76f1961ee1ed970c5b21e3b9727c934472569ea73bb6c277a3feaa1b2c11",
+      "assets/generated/painted/sprite/world/rubble_4_s.png": "3c749706317409b90b966e28ed22fe8fd69d201000d9ac135b0c1b3ed4d74111",
+      "assets/generated/painted/sprite/world/rubble_4.tres": "d3a370c5a7f985220d1caa73ac6c54639582266ccbc073e4c43967671c92f569"
+    }
+  },
+  {
+    "id": "sprite.world.leaves",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A loose scatter of twenty small withered rust, khaki and dark brown maple leaves. Several gaps and individual stems. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.04,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/leaves.png": "2d0792991f33add858e26833c1f546f5b0bd6ac1db5ae3f1bfd7c48984f9c10a",
+      "assets/generated/painted/sprite/world/leaves_n.png": "48d10c89d8bca7a29199353306b0a4cc10d43ed36b1c8778bb20ff3b89fce572",
+      "assets/generated/painted/sprite/world/leaves_s.png": "1e5e817950b94ca0d4ad1244eee941f715391f5a8a017641e18a83e68b16d96c",
+      "assets/generated/painted/sprite/world/leaves.tres": "734cb5f10643eddfc67b4b3faa0903d8489ef1e89190235a9426394dfe471f9a"
+    }
+  },
+  {
+    "id": "sprite.world.leaves_2",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An irregular drift of dark desaturated olive oak leaves and small broken tan twigs. Loosely packed with lots of edges and gaps. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.04,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/leaves_2.png": "bc257c7928ddffdfa973531ea3a09a50a58628a7bd6f89c74f3e7049bdce658e",
+      "assets/generated/painted/sprite/world/leaves_2_n.png": "e6cd20f87ce078275554e7b8e5c46484f12b398ed55c3e7770dbb314a0add1b3",
+      "assets/generated/painted/sprite/world/leaves_2_s.png": "4c474d5a1004c66911b757c955e50c34533019ee84522a9fac33426fba8e9ae5",
+      "assets/generated/painted/sprite/world/leaves_2.tres": "0020bc74337fdd673a45200c55ab72eb00c30a3208e00b3069048cbdd51aaa26"
+    }
+  },
+  {
+    "id": "sprite.world.leaves_3",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A windblown arrangement of scattered dry leaves and a few thin sticks. Autumn muted brown, burnt sienna, grey and dark sage with thin yellow veins. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.04,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/leaves_3.png": "a8fb61932bad7ca3b0502ef21f800076bf8ded26a01f3121ed7b18a4aa0b5e74",
+      "assets/generated/painted/sprite/world/leaves_3_n.png": "9507b88645ba8041f894dcb15b2477adc088ed5cf1852e6ffb42062d43726fb7",
+      "assets/generated/painted/sprite/world/leaves_3_s.png": "0deec77076946f06f7c554d4668a5929383d53708b0d086a866091f512a11a86",
+      "assets/generated/painted/sprite/world/leaves_3.tres": "eaacf482f0a0c7795c0e17a0b8ae654f03e2d5150a17e43b25d9590ca9fabd86"
+    }
+  },
+  {
+    "id": "sprite.world.oil_stain",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An irregular black motor oil stain decal, thick tar centre, broken fringe with satellite drops and subtle steel-slate iridescence. No ground. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.59,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/oil_stain.png": "d84a3ed1f9cd81f96aba109d254256b44d818c9bf4cf7913dc67edae6a6a15e7",
+      "assets/generated/painted/sprite/world/oil_stain_n.png": "925d35c958ee29a47f112cfe3025262835d2f41c559051df2d07a53b76261f7f",
+      "assets/generated/painted/sprite/world/oil_stain_s.png": "f3d9f174941b59785bc988de991d2bacefdccb049a954dc2691287ca59bf2d31",
+      "assets/generated/painted/sprite/world/oil_stain.tres": "f6be69e039985c65fddbba3b2269a47c05322f646f47b715a6cd33a204c7d341"
+    }
+  },
+  {
+    "id": "sprite.world.oil_stain_3",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A flattened nearly black oil leak with dark grey surface, feathered rim and two parallel horizontal tyre tread tracks streaked through it. No ground. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.59,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/oil_stain_3.png": "30665c61a8cdd0d45655db660db331214ad1030a3d4060f280595b3b399f8d94",
+      "assets/generated/painted/sprite/world/oil_stain_3_n.png": "e0bb3c5bb1f484038bb1006d1f826a7477847c206ef9797907e346dc5509c900",
+      "assets/generated/painted/sprite/world/oil_stain_3_s.png": "99f81ba44a9b0ca756a2fa610985d83d4120b94fbabf9aebb301c4a147a879e2",
+      "assets/generated/painted/sprite/world/oil_stain_3.tres": "157c7ea6827bb2157fed4705bb78b62a41e99f7a2bf05b24c4ae4b86bd7168d3"
+    }
+  },
+  {
+    "id": "sprite.world.oil_stain_4",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An old engine oil spill, two overlapping sooty-black rough patches and a couple of broad islands of viscous tar near the left. No ground. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.59,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/oil_stain_4.png": "2bea37ea47d3fc3bd77dbca6235c934812c490944f82167bd6e1b8aa7ce226b8",
+      "assets/generated/painted/sprite/world/oil_stain_4_n.png": "8f634bbbc7c9caa8ff8e5aeb5d3d4a1f08511675ec2ef9840d60140335eaec0f",
+      "assets/generated/painted/sprite/world/oil_stain_4_s.png": "f81895afd0f43cde54583eeb431b8aeef2fd7c24d6e49fb685e85240184d6023",
+      "assets/generated/painted/sprite/world/oil_stain_4.tres": "32d6c9c7c9fffad3a26470c0a7739c498f129671b47b11c33f9ac4e4e941bd31"
+    }
+  },
+  {
+    "id": "sprite.world.puddle",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A shallow rainwater puddle on invisible asphalt. Long ragged edges with only two tiny detached drops. Mostly flat dark muted steel grey, thin blue grey ripples and subtle transparency near edges. No ground or border. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.84,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/puddle.png": "0ba0cbe32e0d0eaf1872f997e1ad1927e66891f07279e81e060ad6ab8d2bbb9f",
+      "assets/generated/painted/sprite/world/puddle_n.png": "23f8d5f848da014e78f633fa78bf08d50852eb7ea489d3eeb1247fb2a2653f93",
+      "assets/generated/painted/sprite/world/puddle_s.png": "14df4ab3911803075bd0a7f91c57e8d74f8901ee8c3bd9297c36e4d143f1c1c6",
+      "assets/generated/painted/sprite/world/puddle.tres": "9ecb9a50a125f0d37464b5c3855b236be594f10b52dd6e5be352244f826e90e3"
+    }
+  },
+  {
+    "id": "sprite.world.puddle_2",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A shallow rainwater puddle, smooth round double lobe shape, three thin concentric rain ripple rings on the right, dark desaturated grey-blue water with subtle grain fading to transparent. No ground or border. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.84,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/puddle_2.png": "ed2b505607b112ecbdac326a837e8f2373c53891e4c7bd81ca5bcf3447ba7830",
+      "assets/generated/painted/sprite/world/puddle_2_n.png": "5e25c8d82d79eff0d6c54f7d3445d41dd25444b8bc3f902776765c692b47702a",
+      "assets/generated/painted/sprite/world/puddle_2_s.png": "d1af2ac9b5a672e372f51ed49e3b079dd2ca524651b496bde167d01da70d9c33",
+      "assets/generated/painted/sprite/world/puddle_2.tres": "8840d3993993e4fa309d2d0b04f87306d8ca4b6b2f4dc249842ded274f45742b"
+    }
+  },
+  {
+    "id": "sprite.world.puddle_3",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A shallow branching narrow crooked rain puddle, dark cool grey water with barely visible pale ripples on surface and beaded edges. No ground or border. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.84,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/puddle_3.png": "1d1cbf8357771a27f7c396edab1b3caa9d3547aa835bc2058380b7cc996a6c14",
+      "assets/generated/painted/sprite/world/puddle_3_n.png": "46eadb4cd60b1c34231cd41a636dae125b18116daa11db34d189f00f5f4281c0",
+      "assets/generated/painted/sprite/world/puddle_3_s.png": "26cd373d875a19ee572cddba1b03a12cb089d7e6caf03a043de5671e99e1b575",
+      "assets/generated/painted/sprite/world/puddle_3.tres": "46fb8fca06356d7a705bf4029196a4a643c4e4d8e4d8ded6dd24253afe46afa3"
+    }
+  },
+  {
+    "id": "sprite.world.puddle_4",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An irregular patch of standing water shaped like a kidney bean, a few detached small lobes, single brown oak leaf caught midway. Dark grey water with a few cool grey small broken ripples. No ground or border. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/tyre.png"
+    ],
+    "allow": [],
+    "shine": 0.84,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/puddle_4.png": "bda8ae26a094977b7896bebd389529f963e604cf6ea25c9b52422fb47f524741",
+      "assets/generated/painted/sprite/world/puddle_4_n.png": "a2592e401f086e7c620c7507c2b486d5ddc45a005f9c0b4abc8827e8cc748565",
+      "assets/generated/painted/sprite/world/puddle_4_s.png": "3b92e431733c0bc368e2e8da5c8b1518b2fe9da337a7d3fed21a9c2af7afe291",
+      "assets/generated/painted/sprite/world/puddle_4.tres": "1443e4f42140b0a1c7ed13c638a337e2151ab63c686d3c2e9f025d562de63334"
+    }
+  },
+  {
+    "id": "sprite.world.crosswalk",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Portrait composition, ONE single vertical pedestrian crossing paint bar, an old warm off-white road paint stripe, 7 times taller than wide and perfectly straight, squared blunt ends. Worn through with chips and holes. The paint only, no road. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 100,
+    "margin": 1,
+    "lift": 0.5,
+    "grain": 1.1,
+    "sha256": {
+      "assets/generated/painted/sprite/world/crosswalk.png": "f0036ad1703def8b4f4d802bb72c009c37be4600ded2bc6ba0c9d5e1bc658f44",
+      "assets/generated/painted/sprite/world/crosswalk_n.png": "eafe59602391831ec4d1e3803855ffddc62d78cc39bec207782330c3dae9f3e0",
+      "assets/generated/painted/sprite/world/crosswalk_s.png": "7859556098400091a07b5405ef80a865a0af24dfb4f6e39403beebc18f112927",
+      "assets/generated/painted/sprite/world/crosswalk.tres": "21c697a0b8ece2ed4a98f06a6fdfa1c7a272efe3b16761d2113b09675096bd8e"
+    }
+  },
+  {
+    "id": "sprite.world.drain",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One cast iron storm drain cover, 2:1 wide horizontal rectangle with thin rusted frame, eight deep parallel vertical dark slots across the middle. Flat, chipped dark steel. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.45,
+    "cutoff": 105,
+    "margin": 2,
+    "lift": 4,
+    "grain": 12,
+    "sha256": {
+      "assets/generated/painted/sprite/world/drain.png": "75267616cf4e486f0fc9f05c53834477b4e552112e68269deaeeae740971299b",
+      "assets/generated/painted/sprite/world/drain_n.png": "c48a11db1238a8f46f28b5930ebeb2ba7fb82f7aa84e3badfd6cedac45850317",
+      "assets/generated/painted/sprite/world/drain_s.png": "01fdd34da9e44ed6be74811fb3f35ead2d875ada62302324e2b1c57eab5a4bac",
+      "assets/generated/painted/sprite/world/drain.tres": "70b5549b87402cc7d05adbeaf1111fc0c76d88a663216e5ef7ef86e2746ee387"
+    }
+  },
+  {
+    "id": "sprite.world.manhole",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A municipal circular iron manhole cover, one perfect circle of rusted cast iron, raised herringbone texture, a pair of small holes, inset surrounding ring and notches, flat, no pavement. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/barrel.png"
+    ],
+    "allow": [],
+    "shine": 0.48,
+    "cutoff": 105,
+    "margin": 2,
+    "lift": 4,
+    "grain": 12,
+    "sha256": {
+      "assets/generated/painted/sprite/world/manhole.png": "bba9edf3115c2cd7889210ce8f890886dfb8f3693f024e32b5c64271722cf14c",
+      "assets/generated/painted/sprite/world/manhole_n.png": "a4d8465d8f2a57a458e809acf2f8bf320d61cc5c819315a83244dc2f22f9b2b3",
+      "assets/generated/painted/sprite/world/manhole_s.png": "c00fc09f1a3bc30f8b0aade84973b6355327d45893e807b805d71b770ee5a08d",
+      "assets/generated/painted/sprite/world/manhole.tres": "b52457cc1d4f1d0077bfa7bc4f20a0b83a2cc4e4b6c3c494c3ecb721dd0ee680"
+    }
+  },
+  {
+    "id": "sprite.world.road_edge",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Extreme wide 3:1 landscape canvas showing a single straight horizontal long narrow line of weathered dirty ivory road paint, long horizontal stripe over 24 times wider than tall, exactly horizontal. Edges straight but chipped. Paint only with many small eroded gaps, not road. Completely square ends. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 100,
+    "margin": 1,
+    "lift": 0.5,
+    "grain": 1.1,
+    "sha256": {
+      "assets/generated/painted/sprite/world/road_edge.png": "a6f1eddf4fd024a4a30cbff2f7662dbf291e5d6e039ea7cb705d41f474e9fc5e",
+      "assets/generated/painted/sprite/world/road_edge_n.png": "c756f0200517256d18ad8121ebd9c04fe4201f3c4fb6764c874a5564e3b3a394",
+      "assets/generated/painted/sprite/world/road_edge_s.png": "434ccded3f9206f859ffa9a2ab4732e15f77058399351ef30505e33d0e774688",
+      "assets/generated/painted/sprite/world/road_edge.tres": "03815a3f87b78702881713cbf597a246acb5e509d992cf0c6b04a2917e33002b"
+    }
+  },
+  {
+    "id": "sprite.world.leaves_small",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Small scatter of just six curled dry oak leaves with muted ochres, coffee brown and old olive, stem tips and little gaps between them. Loose cluster. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/leaves.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/leaves_small.png": "5e4f6242be9900a0ab28720da1b79e807851319627dcdfdc9814105ed4012422",
+      "assets/generated/painted/sprite/world/leaves_small_n.png": "490d7e782c03642489b6843954b0a034022f5f93d47d5bfb68e09a6e0f4a7a70",
+      "assets/generated/painted/sprite/world/leaves_small_s.png": "880e539b97cfa5394945b5e8387265dbc783975d9741284657db26e1b1cc226f",
+      "assets/generated/painted/sprite/world/leaves_small.tres": "2422616beea4803d2bfa0d2e433fc60090b2a64b92a79ce8ddae556d6492204d"
+    }
+  },
+  {
+    "id": "sprite.world.road_line",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An isolated single worn yellow ochre road marking dash of old cracked road paint. One long horizontal rectangular bar with ragged chipping, ten times wider than tall, very wide canvas. No road or framing, exactly horizontal, no angle. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 100,
+    "margin": 1,
+    "lift": 0.5,
+    "grain": 1.1,
+    "sha256": {
+      "assets/generated/painted/sprite/world/road_line.png": "b7c688cc61e207012b37551d819c7940050b6eb8ffc6e78d9d60ac17434f0900",
+      "assets/generated/painted/sprite/world/road_line_n.png": "dec7b1c570c60284319ed8fe0e30fa4dfbbb7300095e8758eac8e38bc1b2a675",
+      "assets/generated/painted/sprite/world/road_line_s.png": "243113cba3ade021739930b9ab13e36ba39afbd5fb2302b74c1a18a72036bb0b",
+      "assets/generated/painted/sprite/world/road_line.tres": "3fb90bb13890a3e47f99c5ed21b5090e92bd8ebb43a377fd4939c3fc3f83081e"
+    }
+  },
+  {
+    "id": "sprite.fx.scorch",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single flat circular soot scorch mark, sooty charcoal black centre blending out to ash grey fine stipple at irregular feathered edges. Transparent through gaps. No flames and no ground. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [],
+    "shine": 0.03,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/scorch.png": "84c8f8c8b94f064f926a3fc2af280f6d88b06fab42d5be58b091a0dba9339ebc",
+      "assets/generated/painted/sprite/fx/scorch_n.png": "8731532d2b651c201550a0d7ebe4ce333da0967ed810530cdd3329c91df5c424",
+      "assets/generated/painted/sprite/fx/scorch_s.png": "80bc8910e97d50cc6da3b6b539a076f1d09af782fdc573d0c3deea79d4d62940",
+      "assets/generated/painted/sprite/fx/scorch.tres": "e039046eed3140ed3e9ffc938a067da60ddc441983c794fe901d6373db24a808"
+    }
+  },
+  {
+    "id": "sprite.world.skid",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide panoramic transparent image of a single skidmark set. Two very long parallel, almost straight black tyre rub marks from left to right with a slight curve. Each 22 times wider than high, separated by a little transparency. Fading horizontal streaks towards right end with rough edges. No ground or tires. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/skid.png": "8b7e2f4fcce1bb1390e5448d87c4be726295227c5aa9eca66bf11b0cc8991541",
+      "assets/generated/painted/sprite/world/skid_n.png": "2ab6b35ec56ddaf461bdd1f16bebd1d0f1facc60a760aaa169b38a096c797eea",
+      "assets/generated/painted/sprite/world/skid_s.png": "6534c5f8aa83b2af6f50fdf56b0626b8f2f66eefa96449610191fa93df331368",
+      "assets/generated/painted/sprite/world/skid.tres": "1b9f0c82c6beb398331d124c1e0c5fb88286731b100f1c2853863fc40a8511c6"
+    }
+  },
+  {
+    "id": "sprite.traces.barricade",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A small collapsed barricade made from four snapped old wooden planks with rough splintered ends, rusty bent nails, and a short chair leg scattered together on the ground. Horizontal footprint. No background. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.1,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/barricade.png": "407ec9fe32c8c291ae070a470f1cbad9e20aab023c22837c040aacd55a4db7b4",
+      "assets/generated/painted/sprite/traces/barricade_n.png": "38f3aace9e44ae10d9e9c7cbef775e53f8b85a1a3ba478cfad0fa2c49d1255ff",
+      "assets/generated/painted/sprite/traces/barricade_s.png": "cdc708067f3e7139966daf31f4fc20060164f45cc6dea6c48af4b8e10a8bdf07",
+      "assets/generated/painted/sprite/traces/barricade.tres": "061dd82ecc594124830f3abbfa19bf8077e583afe88bc418c8321bb44f3047ea"
+    }
+  },
+  {
+    "id": "sprite.traces.belongings",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A lost traveler's meagre belongings in one cluster. One faded olive canvas backpack lying open, one worn grey-blue scarf and a dented small metal flask that rolled a little way out. Muddy. Flat footprint. No visible writing. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.18,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/belongings.png": "e6d5d619f12771b8952c654483bc67b71de74cdb953ef5afbd8d478c1a0332be",
+      "assets/generated/painted/sprite/traces/belongings_n.png": "630f68248f67d1857e958273ab15effcf7a2818ecb37eb7ce97c7240083fbaf0",
+      "assets/generated/painted/sprite/traces/belongings_s.png": "358ced06ecabc63201055ce87efe184b017ede0f01637bf0600153f6ca603141",
+      "assets/generated/painted/sprite/traces/belongings.tres": "e9e7631270651902ae9c5879d1f572744150a055657bc0a8dab19074dfaa9dac"
+    }
+  },
+  {
+    "id": "sprite.traces.claws",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An isolated set of four long, thin parallel claw scratches slightly curved at the tips, cut gouges with dark wood interiors and pale rough splintered edges. Diagonal running up right on invisible ground. No actual claws or wood panel, open transparent gaps between scratches. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.09,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/claws.png": "803a28afc6877af261a7271fc7a34c521317e43f569714e148a4ccb1218bcbed",
+      "assets/generated/painted/sprite/traces/claws_n.png": "c0b9f6f94dd6c5274a949f3c3b369b8fe99a0b4c4268d6c03347e547536e1b15",
+      "assets/generated/painted/sprite/traces/claws_s.png": "fd15365ed25220a2d80c8ec835deaad51ff394db1e20dd45945b0db37fb6176b",
+      "assets/generated/painted/sprite/traces/claws.tres": "0f7a0dce7d5e4f237d8a603874195df0b0b8daee926489790a33a4640a1aee72"
+    }
+  },
+  {
+    "id": "sprite.traces.nest",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Strange abandoned den, a single rough oval nest-shaped heap of old shredded dark navy grey and brown jackets, dirty rags and twigs arranged around a dark trampled hollow in the middle, loose scraps, irregular edges. No people, monsters, eggs or birds. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/nest.png": "e620d70016cd5e3e3963036f6a54b1c2e5c3058832082abaa75620122a1a7eb6",
+      "assets/generated/painted/sprite/traces/nest_n.png": "74e7402625f68dafd0a6a879936f4364b206e4bf9688ff852fa0bdcfd48e579d",
+      "assets/generated/painted/sprite/traces/nest_s.png": "549faeb10b65624670265481e615deb6a837db080d33c3b6b3a6bd404cbafbd3",
+      "assets/generated/painted/sprite/traces/nest.tres": "327003cf6e37cbc1df6ac6434ce3e2eb95890a90b3ad369e955d3cd293e5997e"
+    }
+  },
+  {
+    "id": "sprite.fx.blood_drag",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A horizontal dark oxblood red streak where liquid has been dragged along a flat floor. About five times wider than tall. Irregular brushed streaks thick at the left, streaking and fading to drops at right. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.59,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/blood_drag.png": "d910c4c686bc1a2269376fc8d50c327fe8490185a70aab35d881ef6e8310e018",
+      "assets/generated/painted/sprite/fx/blood_drag_n.png": "6ee9c6bd9db703db04f0ac04aa2019c6f134554e15cfbe3f104f6c7c2171686d",
+      "assets/generated/painted/sprite/fx/blood_drag_s.png": "993658b758ff4018bf0ac5baad1630b6a0923cbe40943d7f715450b1b7c287c6",
+      "assets/generated/painted/sprite/fx/blood_drag.tres": "9f45fc5eb1043b7ac560d2eeaecfaadd32f6f175abb77682b152dbc5b37e7f77"
+    }
+  },
+  {
+    "id": "sprite.fx.blood_pool",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single wide shallow wet dark red pool. Roundish thick burgundy liquid, ragged branching edges, five small separate drops. Faint subtle wet glints. Muted deep maroon, no pale highlights. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.59,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/blood_pool.png": "7f8c16a041a997d2e6ced69072464f471493149ffec0038365a37b242028d993",
+      "assets/generated/painted/sprite/fx/blood_pool_n.png": "5f884b6f09d8104903832b64bf54634519d4f1a26e2468ce9c4da96783a6e81d",
+      "assets/generated/painted/sprite/fx/blood_pool_s.png": "15790d94f9260d3371c9d9211b7f12a47ce81398421c891f5e7d5ea5fc52df0f",
+      "assets/generated/painted/sprite/fx/blood_pool.tres": "aee588731a30b923c541d1b6ed589133cdb5372ad21cf1c13427dee5da063312"
+    }
+  },
+  {
+    "id": "sprite.fx.blood_splat_1",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An isolated small dark red blood splash with irregular spurs and round droplets sprayed toward upper right. About a third filled, the rest transparent. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.59,
+    "cutoff": 162,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/blood_splat_1.png": "1b53b583fd7dfd1c29790e9c2161762d8781589a98ebf161826246598df04f76",
+      "assets/generated/painted/sprite/fx/blood_splat_1_n.png": "33f6b01b4318e51f9cc6600373ffa4cd73184501854f2af1832bb60e24910abe",
+      "assets/generated/painted/sprite/fx/blood_splat_1_s.png": "106ff368441248402dfb917202abc0a24ea93cc7fb7321fadbe638bafe3da551",
+      "assets/generated/painted/sprite/fx/blood_splat_1.tres": "36d8cc19180b5fe496cabae13de31e603c94ed28d5f270dcb1b42486150fdd9a"
+    }
+  },
+  {
+    "id": "sprite.fx.blood_splat_2",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Two close overlapping dark red blood splatters, ragged bristled splashes and a few separate drops trailing towards the right. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.59,
+    "cutoff": 162,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/blood_splat_2.png": "60e7cf36f62809822938b316f0bfd6fb05ff31e246e920bd57acc104f1c03b9a",
+      "assets/generated/painted/sprite/fx/blood_splat_2_n.png": "22d216408376e090ddeee450a488823e00cfd6c955b8d6ee489eafdf36dba0b2",
+      "assets/generated/painted/sprite/fx/blood_splat_2_s.png": "5fad0da311f3a930e5c4d6662bd672560bb5b46ce3ed06180ee1c70e5e92184d",
+      "assets/generated/painted/sprite/fx/blood_splat_2.tres": "2161fa9a13d9604edbe571e735de4ddab38026c427532e7efe925f80519ce059"
+    }
+  },
+  {
+    "id": "sprite.fx.blood_splat_3",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A thin crescent-shaped dark red blood splash, three big drops and a dozen tiny drops to the upper right, irregular width. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.59,
+    "cutoff": 162,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/blood_splat_3.png": "c1aa2ea985a056bf22147836a3ec6e7614cb017adc1d54f0c4ef4207f18d567a",
+      "assets/generated/painted/sprite/fx/blood_splat_3_n.png": "338b7259495507cf8ab8faba7f2e5d9f29971efbf75fbda9f2c14f321dd8c6b2",
+      "assets/generated/painted/sprite/fx/blood_splat_3_s.png": "dc1268d84d932deeec6b62a79cb781f8275cb2c409d9a63628a498c8b042bbd0",
+      "assets/generated/painted/sprite/fx/blood_splat_3.tres": "bc95a0199b21f4abd6508bd637f3788d826ad01bb624a6bc44247c4b50784e6d"
+    }
+  },
+  {
+    "id": "sprite.fx.blood_splat_4",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A compact star-shaped dark maroon liquid blood splash, uneven fingers and a spray of little drops towards the right. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.59,
+    "cutoff": 162,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/fx/blood_splat_4.png": "86cd3f907a4cc5656449b111baf457f2e3edc815a78b2db88cc414400fa7e81c",
+      "assets/generated/painted/sprite/fx/blood_splat_4_n.png": "22d14139af6ef1f277fb27f3c977f38ad21feb3881ec0f87f9dfced331dae1af",
+      "assets/generated/painted/sprite/fx/blood_splat_4_s.png": "e00854567312b7cd32f5f6b7d8a7547e59071c433eb89ec4a603b04ff0de2716",
+      "assets/generated/painted/sprite/fx/blood_splat_4.tres": "ba3462f625cbd1f60ec42e5c6d648617274a77ca87a9d0a2f93c6944aaf6a065"
+    }
+  },
+  {
+    "id": "sprite.traces.pool_dry",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Irregular dark rust-brown dried bloodstain. Dark centre and crust of burnt umber, a few muted flakes, worn through in several places. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.05,
+    "cutoff": 162,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/pool_dry.png": "de9fc63cf9df1c56f2e6eb0285a41502758c877980be0ba91e1237e11a82b6d9",
+      "assets/generated/painted/sprite/traces/pool_dry_n.png": "81343117c99b3d868211c1a9340a6193f3b7f9878bfe8e8ae00c06518c3d1c69",
+      "assets/generated/painted/sprite/traces/pool_dry_s.png": "3ccedabcefab2156acc54b5472c3970ac85a8ed9d6cc432acdc38d32b37b6f4b",
+      "assets/generated/painted/sprite/traces/pool_dry.tres": "9f96d1acbd5e460d0f324a6ec78df3e353f4a655262a4f4467e31318c2aafd42"
+    }
+  },
+  {
+    "id": "sprite.traces.body_bones",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. An aged, dry museum-quality human skeleton of a single adult lying flat and partially buried in tattered dark denim clothing. Skull to right, intact ribs, one arm bent next to ribs, boots and leg bones to left. The bones are dusky tan and grey. Isolated horizontal footprint. A stylized solemn environmental story prop. Anonymous, no wounds, gore or visible injury, no blood. Exactly two arms and two legs total, correct anatomy. No other objects, no floor. Do not copy the shape or contents of the references. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/body_bag.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/body_bones.png": "917e1ec2f290084c59642678fd1c793cfc5b91d35806472c2cddfe9e2b983595",
+      "assets/generated/painted/sprite/traces/body_bones_n.png": "01a13a0d8fe254e3bce9ea15ae9becd6d22945d28e599a0f6a21661472e91d46",
+      "assets/generated/painted/sprite/traces/body_bones_s.png": "ed6c3bf55cd3d1bb32431aaa0d2ef3c5bdf140960bc8254ffc9897fbbf46b990",
+      "assets/generated/painted/sprite/traces/body_bones.tres": "0003afe7a62cd32a306d738971549d6f736a02aff8a6539c6651bef12e400866"
+    }
+  },
+  {
+    "id": "sprite.traces.body_curled",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A still fully dressed adult lying curled on their side, knees to chest, in a faded tan padded coat, old brown pants and black shoes. Brown hood pulled up hides the entire face. Both arms together over head to right. Feet point left. Compact, almost round silhouette. A stylized solemn environmental story prop. Anonymous, no wounds, gore or visible injury, no blood. Exactly two arms and two legs total, correct anatomy. No other objects, no floor. Do not copy the shape or contents of the references. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/body_bag.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/body_curled.png": "31825a3a8b5d35732023eb34635d99bdc590e8fe2828a103cabb4dc0172a4e35",
+      "assets/generated/painted/sprite/traces/body_curled_n.png": "f0aeebfb7a6178ef70c98217cfabd344e279cff4bdf589729901751cc12c1cf2",
+      "assets/generated/painted/sprite/traces/body_curled_s.png": "81e7f72bfbfaad20b5499edf2abba9057d1e953b57bdc20afb6638d79f11d399",
+      "assets/generated/painted/sprite/traces/body_curled.tres": "50d4e8be5b2f7febfa862d8cb452947ca8e1c403948be1c2ada9e77d14f46fc8"
+    }
+  },
+  {
+    "id": "sprite.traces.body_prone",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One long-abandoned fully dressed adult figure lying face down flat on the ground, prone. Head to the right, one reaching arm, other bent, legs to the left, torn moss green canvas jacket, old blue jeans, dark shoes, cap covers head. Face hidden. One arm stretching to right. We see the back. Entire figure horizontal. A stylized solemn environmental story prop. Anonymous, no wounds, gore or visible injury, no blood. Exactly two arms and two legs total, correct anatomy. No other objects, no floor. Do not copy the shape or contents of the references. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/body_bag.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/body_prone.png": "8af1f0fa8bb0a51f7066b257a62a5d6c7ca19b85604de6eb720871b1f6013f58",
+      "assets/generated/painted/sprite/traces/body_prone_n.png": "724ba5ea607e0aa00febfa03f8acf1523d7041446cd76ce3436433341c2f8fd8",
+      "assets/generated/painted/sprite/traces/body_prone_s.png": "63aa73fcc89e3e5dec37af0633600ed9706f8371c26632476a5c416eeaecb78c",
+      "assets/generated/painted/sprite/traces/body_prone.tres": "3f6735df067bf63bf57131cff6ed917f57f8975ac204455a9177cfba3431af93"
+    }
+  },
+  {
+    "id": "sprite.traces.drag",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Very long dried dark russet-brown drag streak across an invisible floor, nearly horizontal and five times as wide as tall. Dried out, cracked and patchy, thins off towards right. Faint scratch marks running parallel. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.05,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/drag.png": "d6d18de526b7d84cec5047f221b405556219999223aa213ccba8ec595e25da20",
+      "assets/generated/painted/sprite/traces/drag_n.png": "3ed95d9965a40c50d401da9bfba683f8b8f15f623bfeefbdd966276f2526cc02",
+      "assets/generated/painted/sprite/traces/drag_s.png": "24c28351ad69cc1e40b8cda2166cfc6e74b5c4cbf65e6a5ef9230a2696091e60",
+      "assets/generated/painted/sprite/traces/drag.tres": "5868c79cf78d038e787a13722cef25bd70a5b79f55b5cb50ca4645aa3ce59e16"
+    }
+  },
+  {
+    "id": "sprite.traces.hands_crawl",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Wide landscape. A trail of THREE fading palm prints in dusty red-brown dried blood, very widely spaced, with a couple small drips between them. Real human handprint anatomy, each print has four fingers and one thumb. All fingers point right. A smear below each palm where the hand slipped. Only marks, no person, no wounds, no ground. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/traces/pool_dry.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.05,
+    "cutoff": 162,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/hands_crawl.png": "bb68c35d32f0ff3a6ecb89672a2ce3936f5a3183a44dc18047280fa1964896af",
+      "assets/generated/painted/sprite/traces/hands_crawl_n.png": "542b43636a8bf2f8ea6d4b5706956b272b0dc6d21947799a4100b5720d55ac60",
+      "assets/generated/painted/sprite/traces/hands_crawl_s.png": "34b688261eef57af2fbf8e3e36949f5f9cab1349ef83d371193ab651c71367f4",
+      "assets/generated/painted/sprite/traces/hands_crawl.tres": "7d13ee389398f6d06320ac08e77a749657b322cb3f1a52363c87f2347389bc48"
+    }
+  },
+  {
+    "id": "sprite.traces.hands_door",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A cluster of two overlapping dried brownish red palm prints on an unseen door, palm and five digit marks per hand dragged down into striking streaks below. Flat smudged prints only, no actual door or person. A stylized tabletop game decal only. No person, actual body parts, injury, surroundings, objects, shadows or ground. Transparent background, no white. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.05,
+    "cutoff": 162,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/hands_door.png": "296864f1d471365f25dade9e9497970d478506b3f185e20c81dfd8885f6dea19",
+      "assets/generated/painted/sprite/traces/hands_door_n.png": "0ee468fd3fd8425e40888a3b05fddbdf323d32435e6ab7fc746a2d69ab98a2ac",
+      "assets/generated/painted/sprite/traces/hands_door_s.png": "787f07d7c4a2f4e42ada7aa4309d0d8cd4c821628d943817bd81f9b7b08f2427",
+      "assets/generated/painted/sprite/traces/hands_door.tres": "55df299d7d739800b351d7d162977f9d153a188814929799ef52ee97306d9848"
+    }
+  },
+  {
+    "id": "sprite.traces.pool_dry_small",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Specifically TWO small dried blood drips flowing into each other with a single thin finger swipe to the right. Muted burnt sienna brown and dark red ONLY. Ragged cracked edge. Very simple isolated small mark. No characters, wounds, floor or background details. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/traces/pool_dry.png"
+    ],
+    "allow": [
+      "damage"
+    ],
+    "shine": 0.05,
+    "cutoff": 162,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/pool_dry_small.png": "1610fd8717dd99559756a8ab1ce0b5e07bdb4552cdaac1fde31ed9fdf608bb52",
+      "assets/generated/painted/sprite/traces/pool_dry_small_n.png": "3edbca42da8e7847a17bc440692e971349ec10fc4b221f0a9a8ea966de454de7",
+      "assets/generated/painted/sprite/traces/pool_dry_small_s.png": "ec3bd77b2c219372a1f507ab0605094b877e4ed5666f4545b3232ba6cb0205d4",
+      "assets/generated/painted/sprite/traces/pool_dry_small.tres": "a7b69349797c40947fe5ca515b5b6449efa497daf8e0897e981cdf8aaeca4ac9"
+    }
+  },
+  {
+    "id": "sprite.traces.body_prone_wine",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One fully dressed adult lying face down on ground with outstretched hand, one leg slightly bent, black boots at left and head at right. Weathered faded wine red long coat, dark brown trousers. Seen from behind, hidden face, grey wool cap. Match exactly the arm placement from the last reference, one bent pointing upwards at top of picture and one outstretched pointing right at bottom. Two arms, one arm per shoulder, correct anatomy. Entire figure horizontal. A stylized solemn environmental story prop. Anonymous, no wounds, gore or visible injury, no blood. No other objects, no floor. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/traces/body_prone.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/body_prone_wine.png": "c3747e9672e9fa398d5b5b1fe5f1b8f36c8c6e5b65599171c730d80e41daf3f1",
+      "assets/generated/painted/sprite/traces/body_prone_wine_n.png": "d478eea27cb36550b650c2ee49eac8376e765f2025518c8efd5e2819f4d9ac08",
+      "assets/generated/painted/sprite/traces/body_prone_wine_s.png": "135b563599ae97f1343f8b49fe16011fe3d52a2cce01b2f5d555ec242f642f2c",
+      "assets/generated/painted/sprite/traces/body_prone_wine.tres": "5fba8e9c69396988e12fd1ebb556e38d258b04d4eebc3289367018512a01d704"
+    }
+  },
+  {
+    "id": "sprite.traces.body_sitting",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One fully clothed adult in dusty navy work jacket and worn grey jeans slumped in a seated posture on the ground, legs splayed forward with two muddy boots facing RIGHT. Seen directly down at the top of a dark knitted cap at the LEFT, hunched shoulders with chin to chest, face totally hidden, both arms resting on either side. A stylized solemn environmental story prop. Anonymous, no wounds, gore or visible injury, no blood. Exactly two arms and two legs total, correct anatomy. No other objects, no floor. Do not copy the shape or contents of the references. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/body_bag.png"
+    ],
+    "allow": [],
+    "shine": 0.08,
+    "cutoff": 162,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/traces/body_sitting.png": "668731c060880fff406c6b9b007af56ec14f55692e6c8d2c49fd3b7a02423a4e",
+      "assets/generated/painted/sprite/traces/body_sitting_n.png": "1c4afd100c426349229d508cd00142dbfaae7ccf20427be8f0c1ecd12756f62b",
+      "assets/generated/painted/sprite/traces/body_sitting_s.png": "2c0ef0c0183f0f0ab4a7d86110b0c728c65d63063f0cef569cd73a98a4030b84",
+      "assets/generated/painted/sprite/traces/body_sitting.tres": "c55397bb6db767cd4a49a1ac32666e38ab95958533a36f333894e42b90b824ee"
+    }
+  },
+  {
+    "id": "sprite.world.leaves_4",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A loose scatter of small pointed dry leaves, ten tawny and olive birch leaves in different directions. Some overlapping, some scattered. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/leaves.png"
+    ],
+    "allow": [],
+    "shine": 0.04,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/leaves_4.png": "34204c628ecb0f9bca8f86ba5b453ed97430721bf8c8737a068eaf39fdc20d37",
+      "assets/generated/painted/sprite/world/leaves_4_n.png": "661ce4009d61f6f13dfa080dec6caaf4b50ad60b2df7a55fdb384cabccc22c00",
+      "assets/generated/painted/sprite/world/leaves_4_s.png": "372485120edbdb5b85f75fc18815050e90ffbe71fa8132ca2d03b0ee0d054b50",
+      "assets/generated/painted/sprite/world/leaves_4.tres": "9125c15bccbebd43e5b08574332f3f496354214a83c21831d3a0e5294a1a7e15"
+    }
+  },
+  {
+    "id": "sprite.world.leaves_small_2",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A cluster of five loose small brown maple leaves and a bent twig. No other items, no ground or tires. Roughly circular composition. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/leaves.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/leaves_small_2.png": "d8ca3a4e3c8bb24505368b8f4364e567a7628c936d777751571d1bbd754403f2",
+      "assets/generated/painted/sprite/world/leaves_small_2_n.png": "30a86ad382bf2e1605e561bb81e509d5818f8103b036a016c834201616d1d9c1",
+      "assets/generated/painted/sprite/world/leaves_small_2_s.png": "dc63e46410106ebe91b3832637e2490fe89aaab94067db13ad3b18133faa51fe",
+      "assets/generated/painted/sprite/world/leaves_small_2.tres": "0d5667b0e4102614b83aab0dbada74b8fb5b46050fb384d5043293cfe62034ed"
+    }
+  },
+  {
+    "id": "sprite.world.leaves_small_3",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A loose scatter of six tiny golden willow leaves, a twig and speckled fragments. No other items, no ground or tires. Roughly circular composition. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/leaves.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/leaves_small_3.png": "5c8952cd3f620585da387585f5a320bc6db01f332918981ce8f8e670a1fb37a0",
+      "assets/generated/painted/sprite/world/leaves_small_3_n.png": "6690ccc7d568ed0c30be51488691bfdd707aae8c46711ffa166f2044c551ec15",
+      "assets/generated/painted/sprite/world/leaves_small_3_s.png": "1ad5ef46769299744f9901b82fd553dd64ab3ab5c11e4d586907a738dfc406af",
+      "assets/generated/painted/sprite/world/leaves_small_3.tres": "7856209bab4d36420f2283f19e87bbe5af50d58de286fcf841abfaee758e7f2c"
+    }
+  },
+  {
+    "id": "sprite.world.leaves_small_4",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A windblown rusty brown cluster of four curled oak leaves in different directions. No other items, no ground or tires. Roughly circular composition. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/leaves.png"
+    ],
+    "allow": [],
+    "shine": 0.07,
+    "cutoff": 155,
+    "margin": 7,
+    "lift": 2,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/world/leaves_small_4.png": "b5928a86c29f12973490bbc3f30ae24e6074ff0480c2cc61be6f7de212f958db",
+      "assets/generated/painted/sprite/world/leaves_small_4_n.png": "766b1bddfd7cf66d1b9ffb55e58ef739e23620f4349d65ca00bfc5b9321f4dae",
+      "assets/generated/painted/sprite/world/leaves_small_4_s.png": "7c6abb4e0ace846da6d2288ac9abfff34c25debbf49a08198bf0d30eb48ee2f9",
+      "assets/generated/painted/sprite/world/leaves_small_4.tres": "dbf38cb1ca48a5a89a93be4ec350b3d73249749a94783b5df8f674b4c2c1541c"
+    }
+  },
+  {
+    "id": "sprite.world.oil_stain_2",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A black to very dark umber motor oil stain with five separated smaller drops in a diagonal trail. Ragged torn margins. No ground. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/oil_stain.png"
+    ],
+    "allow": [],
+    "shine": 0.59,
+    "cutoff": 39,
+    "margin": 2,
+    "lift": 0.9,
+    "grain": 1.5,
+    "sha256": {
+      "assets/generated/painted/sprite/world/oil_stain_2.png": "875c71b34d3140a02b20bd6f641968b86087b8c08aa534f632c5d4f21c5e28ec",
+      "assets/generated/painted/sprite/world/oil_stain_2_n.png": "a403199f0ef764a79d9435df2227f84647f3e6c36cdddf0638486798c7b9cf49",
+      "assets/generated/painted/sprite/world/oil_stain_2_s.png": "c330b1a87d1f30d5bd4926a99a39d737930e0665ebf9c2691de12978c2ef3d85",
+      "assets/generated/painted/sprite/world/oil_stain_2.tres": "56b70371dfcf9f254e4a4795a6417c12aa7765e7fb85e11133111216d5bbade7"
+    }
+  },
+  {
+    "id": "sprite.world.rubble_2",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A sparse circular scatter of broken pale brown bricks, sharp chips of worn grey stone and a short splinter of rotten timber. Square composition with a roughly circular footprint, clustered near centre. No glow or drop shadow. Full transparency between individual pieces. Only this mark or object by itself. Never include the reference objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/rubble.png"
+    ],
+    "allow": [],
+    "shine": 0.14,
+    "cutoff": 105,
+    "margin": 8,
+    "lift": 11,
+    "grain": 7,
+    "sha256": {
+      "assets/generated/painted/sprite/world/rubble_2.png": "6cb1e666cd4d148a8620ec99274496372eb66c6c984490008f23d29c1e3925ef",
+      "assets/generated/painted/sprite/world/rubble_2_n.png": "696858752c62a5d3e8434ed3c56b32431541b6a8bd5a72606e49c58bc22f8bad",
+      "assets/generated/painted/sprite/world/rubble_2_s.png": "fdfe66f6c35d02f8372226c8b524910c6f3f1416ce0c54d8d707d91d07294f8a",
+      "assets/generated/painted/sprite/world/rubble_2.tres": "02b749d1a24d302b903596596494fc61f2c8c0476e94372b305387314f1ffd77"
+    }
+  }
+]

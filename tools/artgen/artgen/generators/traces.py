@@ -76,8 +76,6 @@ def _aged(c):
     c.finish(outline=0.55)
 
 
-@sprite("traces.body_prone", 288, 192, jacket="green", trouser=p.DENIM)
-@sprite("traces.body_prone_wine", 288, 192, jacket="wine", trouser=rgb("4a4338"))
 def body_prone(c, jacket, trouser):
     """Face down with one arm out, a few steps short of a door."""
     _limb(c, [(-34, -12), (-72, -20), (-106, -13)], 12, 8, trouser)
@@ -95,7 +93,6 @@ def body_prone(c, jacket, trouser):
     _aged(c)
 
 
-@sprite("traces.body_curled", 208, 176)
 def body_curled(c):
     """On the side, knees drawn up, arms around the head."""
     trouser = rgb("565047")
@@ -113,7 +110,6 @@ def body_curled(c):
     _aged(c)
 
 
-@sprite("traces.body_sitting", 208, 144)
 def body_sitting(c):
     """Back against a wall on the left, legs out, chin on the chest."""
     trouser = rgb("3c4048")
@@ -132,7 +128,6 @@ def body_sitting(c):
     _aged(c)
 
 
-@sprite("traces.body_bones", 256, 144)
 def body_bones(c):
     """Picked clean, and pulled apart by whatever did it."""
     bone = rgb("a59c86")
@@ -158,7 +153,6 @@ def body_bones(c):
     _aged(c)
 
 
-@sprite("traces.drag", 512, 128)
 def drag(c):
     """Somebody was pulled along on their back, and held on for a while."""
     across = c.y + (c.noise(120, 2) - 0.5) * 26
@@ -178,8 +172,6 @@ def drag(c):
     c.finish(outline=0.0)
 
 
-@sprite("traces.pool_dry", 224, 192, size=66)
-@sprite("traces.pool_dry_small", 128, 112, size=30)
 def pool(c, size):
     _stain(c, ellipse(c.x, c.y, 0, 0, size, size * 0.8), 0.78, size * 0.10)
     random = c.random()
@@ -202,7 +194,6 @@ def _print(c, x, y, angle, smear, amount):
     _under(c, np.array(DRY)[None, None, :] * np.ones((*c.alpha.shape, 1)), mark * amount)
 
 
-@sprite("traces.hands_door", 160, 128)
 def hands_door(c):
     """On the step of a door that nobody opened."""
     for x, y, angle, smear in ((14, -28, 6, 30), (30, 8, -12, 52), (-4, 36, 10, 20), (46, -10, 2, 0), (40, 34, -20, 36)):
@@ -210,7 +201,6 @@ def hands_door(c):
     c.finish(outline=0.0)
 
 
-@sprite("traces.hands_crawl", 384, 96)
 def hands_crawl(c):
     """Left, right, left, and then no more."""
     for index in range(6):
@@ -222,7 +212,6 @@ def hands_crawl(c):
     c.finish(outline=0.0)
 
 
-@sprite("traces.nest", 256, 224)
 def nest(c):
     """Bedding, coats and hair, trodden into a ring. Something still sleeps here by day."""
     random = c.random()
@@ -250,7 +239,6 @@ def nest(c):
     c.finish(outline=0.5)
 
 
-@sprite("traces.barricade", 288, 192)
 def barricade(c):
     """Boards that were nailed over a door, on the left, and burst out into the street."""
     random = c.random()
@@ -274,7 +262,6 @@ def barricade(c):
     c.finish(outline=0.55)
 
 
-@sprite("traces.belongings", 224, 176)
 def belongings(c):
     """A suitcase that came open while somebody ran."""
     px, py = turned(c.x + 34, c.y + 14, 18)
@@ -296,7 +283,6 @@ def belongings(c):
     c.finish(outline=0.55)
 
 
-@sprite("traces.claws", 192, 128)
 def claws(c):
     """Four fingers, again and again, in the same place."""
     random = c.random()
