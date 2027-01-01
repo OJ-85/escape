@@ -5,3 +5,5 @@
 [PR #289](https://github.com/OJ-85/escape/pull/289) adds a nineteenth row for the station pivot using the ART-33 track, and places the extra car variants at the school and plaza. [Map comparison](../../features/art_street.md#millrace-placements).
 
 [PR #291](https://github.com/OJ-85/escape/pull/291) places [the household variants](../../features/art_homes.md#millrace-homes) at Alder, Birch, Cedar, Dogwood and the duplex.
+
+[PR #295](https://github.com/OJ-85/escape/pull/295) places [the public building variants](../../features/art_public.md#millrace-rooms) in the school, clinic and strip mall.

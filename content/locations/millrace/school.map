@@ -14,7 +14,13 @@ l tile asset=tile.world.floor_lino
 w tile asset=tile.world.floor_gym
 R room size=11x10 daylight=0.35
 t prop asset=sprite.world.school_desk physics=low angle=9
+α prop asset=sprite.world.school_desk_stacked physics=low angle=9
+γ prop asset=sprite.world.school_desk_tipped physics=low angle=9
+ε prop asset=sprite.world.school_desk_looted physics=low angle=9
 k prop asset=sprite.world.school_desk physics=low
+β prop asset=sprite.world.school_desk_stacked physics=low
+δ prop asset=sprite.world.school_desk_tipped physics=low
+ζ prop asset=sprite.world.school_desk_looted physics=low
 b prop asset=sprite.world.papers
 o prop asset=sprite.world.table_kitchen physics=low
 A room size=10x10 daylight=0.35
@@ -38,6 +44,7 @@ r prop asset=sprite.world.chair angle=270
 O container kind=locker loot=loot.millrace.nurse
 W container kind=safe loot=loot.millrace.principal
 s prop asset=sprite.world.hospital_bed physics=low
+η prop asset=sprite.world.hospital_bed_stacked physics=low
 Y tile asset=tile.world.roof_tar physics=solid
 Q room size=4x4 daylight=0.02
 X den
@@ -119,11 +126,11 @@ ggggg####=###=#######=###=#######=###=#######=###=###ggggggggggggggggggggggg{ggg
 ggggg#RdCdd1ddddd#Rdddd1ddddC#Rdddd1ddddd#Addd1ddddd#ggggggg|ggggg|ggggggggggggggggggg
 g|ggg#dddddodd2dd#dd2ddoddddd#dddddodd2dd#dd2ddodddd#ggggggggggggggggggggggggggggggggg
 ggggg#ddddddddddd#ddddddddddd#ddddddddddd#dddddddddd#gggggggggggggggggggggggggggggg}gg
-ggggg#ddtddbddtdd#ddkddtddbdd#ddtddkddtdd#ddkddtddkd##############################gggg
+ggggg#ddtddbddtdd#ddβddαddbdd#ddγddkddtdd#ddkddεddζd##############################gggg
 ggggg#ddddddddddd#ddddddddddd#ddddddddddd#dddddddddd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg=ddkddbddkdd#ddtddkddbdd#ddkddtddkdd#ddtddkddtd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg=ddkddbddkdd#ddαddβddbdd#ddδddγddkdd#ddtddζddεd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggg$g#ddddddddddd#ddddddddddd#ddddddddddd#dddddddddd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
-ggggg#ddtdzbddtdd#ddkddtddbdd#ddtddkddtdd#ddkdhtddkd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
+ggggg#ddtdzbddtdd#ddβddαddbdd#ddtddkddγdd#ddζdhtddζd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg#ddddddddddd#ddddddddddd#ddddddddddd#dddddddddd#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg#ddddddddddd#ddddddddddd#ddddzdddddK#dddddddddF#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg######+###########+###########+##########+###########YYYYYYYYYYYYYYYYYYYYYYY#gggg
@@ -143,7 +150,7 @@ ggggg#lloTollloTollloTolloTolll#lllllllll#uuuuuuuuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYY
 ggggg#lllllllllllllllllllllllll#llllllill#uusuuuxuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg#lllllllllllllllllllllllll#lllllllll+uuuuuuuuuu#YYYYYYYYYYYYYYYYYYYYYYYYYYYY#gggg
 ggggg#llllllblllllllllzllllllll#lllllllll#uuΑuuuuuuu##############################gggg
-ggggg#lUlllllllllllllllllllllLl#lllllllll#uusuuuΒuLu#ggggggggggggggggggggggggggggggggg
+ggggg#lUlllllllllllllllllllllLl#lllllllll#uuηuuuΒuLu#ggggggggggggggggggggggggggggggggg
 ggggg#llllllllllllllllllllT6Tll#lVllllllN#uuuuuuuuuu#ggggggggggggggggggggggggggggggggg
 gg}gg#####=#######++######=#########+##########=#####gggggggggggggggggggggggggggggg|gg
 gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg

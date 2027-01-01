@@ -21,6 +21,9 @@ z spawn enemy=enemy.husk state=dormant
 b prop asset=sprite.world.desk physics=low
 D den
 o prop asset=sprite.world.hospital_bed physics=low
+3 prop asset=sprite.world.hospital_bed_stacked physics=low
+4 prop asset=sprite.world.hospital_bed_tipped physics=low
+5 prop asset=sprite.world.hospital_bed_looted physics=low
 F container kind=shelf loot=loot.common.pharmacy
 J container kind=locker loot=loot.common.pharmacy
 U container kind=safe loot=loot.millrace.clinic
@@ -69,11 +72,11 @@ gggggggggggggggggggggggggggggggggggg
 ggfg############################gYgg
 gggg#RllPllGlJ#VlTWTlll#FlPllll#gggg
 gggg#lllllllll#lllillll#lllllll#gggg
-gggg#llollloll#llllllll#llollol#gggg
+gggg#ll3llloll#llllllll#llollol#gggg
 gggg#lllllllll#llllllll#llllHll#g2gg
 gggg#llllillll#llDlllll#llllzll#gggg
-gggg#llollllll+llllplll#lllllll#gggg
-gggg#lllllllll#llllllll#llollll#gggg
+gggg#ll5llllll+llllplll#lllllll#gggg
+gggg#lllllllll#llllllll#ll4llll#gggg
 gggg#lllzlllll#l0llllll#lllllll#gggg
 gggg#Fllllllll#lllllllU#llhillN#gggg
 gggg#lllllllll#llllllll#lllllll#gggg
