@@ -41,3 +41,13 @@ The pairs below show the puppet above the baked worker. Read the blow first, the
 The same pipeline moving a door, a generator and a turret through every sample.
 
 ![Moving prop fixtures](../../tools/artrender/props.jpg)
+
+## Wide props
+
+The [rigid part studio](../../tools/artrender/things/studio.py) takes the largest width or height assigned to the item in the art list and leaves four clear pixels on each side for the camera. Small props keep the original 192 pixel exposure. Each part still has to fit inside its own canvas at 128 pixels per metre.
+
+Run the wide bed and clipped model checks from the project root after preparing the Blender environment.
+
+```sh
+PYTHONPATH=tools/artgen:tools/artrender .tools/artrender/bin/python tools/artrender/things/test_studio.py
+```

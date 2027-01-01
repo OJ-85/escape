@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parents[3]
 
 
 class Studio:
-    def __init__(self, path):
-        camera.SIDE = 192
+    def __init__(self, path: Path, side: int = 192):
+        camera.SIDE = side
         self.camera = camera.Camera(["prop"], path)
 
     def __call__(
@@ -87,10 +87,14 @@ def render(item, group, build):
         hashes[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
 
     with TemporaryDirectory() as work, (ROOT / "docs/art/assets.csv").open() as stream:
-        studio = Studio(Path(work) / "shot.exr")
-        for key, owner, _, width, height, px, py, *rest in csv.reader(stream):
-            if owner != f"ART-{item}":
-                continue
+        rows = [row for row in csv.reader(stream) if row[1] == f"ART-{item}"]
+        if not rows:
+            raise ValueError(f"No props assigned to ART-{item}")
+        # Keep the original framing for small props. Wide furnishings need a
+        # larger exposure with a clear rim for the camera's depth pass.
+        extent = max(max(int(row[3]), int(row[4])) for row in rows)
+        studio = Studio(Path(work) / "shot.exr", max(192, extent + 8))
+        for key, _, _, width, height, px, py, *rest in rows:
             name = key.split(".")[-1]
             build(studio, name)
             w, h = int(width), int(height)
