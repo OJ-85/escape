@@ -99,6 +99,28 @@ def repeat(rgb: np.ndarray) -> np.ndarray:
     return rgb
 
 
+def ground_colour(rgba: np.ndarray, recipe: Recipe) -> np.ndarray:
+    if np.any(rgba[..., 3] != 255):
+        raise ValueError("ground must cover the tile")
+    rgb = repeat(rgba[..., :3].astype(float))
+    if "tone" not in recipe:
+        return rgb
+    target = np.asarray(recipe["tone"], dtype=float)
+    contrast = float(recipe.get("contrast", 1))
+    if target.shape != (3,) or not np.all((0 <= target) & (target <= 255)) or not 0 < contrast <= 2:
+        raise ValueError("expected an RGB ground tone and contrast in (0, 2]")
+    return (target + (rgb - rgb.mean(axis=(0, 1))) * contrast).clip(0, 255)
+
+
+def shared_edges(edge: np.ndarray, centre: np.ndarray) -> np.ndarray:
+    # Keep a band wide enough for all three relief blurs plus the normal stencil.
+    y, x = np.indices(edge.shape[:2])
+    h, w = x.shape
+    distance = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y))
+    blend = noise.smooth((distance - 34) / 42)[..., None]
+    return edge + blend * (centre - edge)
+
+
 def maps(source: Image.Image, recipe: Recipe, size: tuple[int, int]) -> dict[str, bytes]:
     rgba = np.array(crop(source, recipe, size))
     if recipe["kind"] not in ("ground", "prop"):
@@ -110,9 +132,12 @@ def maps(source: Image.Image, recipe: Recipe, size: tuple[int, int]) -> dict[str
     canvas.alpha = rgba[..., 3] / 255
     rgb = rgba[..., :3].astype(float)
     if ground:
-        if np.any(canvas.alpha < 1):
-            raise ValueError("ground must cover the tile")
-        rgb = repeat(rgb)
+        rgb = ground_colour(rgba, recipe)
+        if "edge_crop" in recipe:
+            if min(size) < 160:
+                raise ValueError("shared edges need at least 160 pixels")
+            rim = crop(source, dict(recipe, crop=recipe["edge_crop"]), size)
+            rgb = shared_edges(ground_colour(np.asarray(rim), recipe), rgb)
     canvas.colour = rgb / 255
     light = canvas.colour.mean(axis=2)
     height = noise.blur(light, 1, ground) - noise.blur(light, 5, ground)
