@@ -12,6 +12,7 @@ from pathlib import Path
 # A file belongs to a later act when a part of its path, without the extension, is one of these.
 LATER = {"brennock", "buffer", "coldwater", "stacks", "stacks_jobs", "main", "main_story"}
 LATER |= {"under", "paper", "signal", "river", "air", "under_gallery", "samples"}
+LATER |= {"brennock_finds", "buffer_finds", "coldwater_finds", "stacks_finds"}
 LATER |= {"dahl", "imani", "kit", "rusk", "thole"}
 LATER |= {"strand", "seat", "heists", "aftermath"}
 # Steam does not want achievements in a demo.
@@ -187,7 +188,10 @@ def cut_assets(root: Path, used: set[str]) -> int:
         needed = {picture_of(entry) for entry in entries if is_named(entry["id"], used)}
         left = []
         for entry in entries:
-            if picture_of(entry) in needed or not is_later(Path(entry["path"])):
+            # Item-specific icons share a folder across acts. Keep only the ones
+            # named by the surviving items, including evidence pulled into act one.
+            own_icon = entry["id"].startswith("icon.own.")
+            if picture_of(entry) in needed or (not own_icon and not is_later(Path(entry["path"]))):
                 left.append(entry)
                 continue
             for file in (root / entry["path"], root / (entry["path"] + ".import")):
