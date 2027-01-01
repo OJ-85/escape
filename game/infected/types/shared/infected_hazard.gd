@@ -70,32 +70,6 @@ func _touch(_box: Hurtbox, _seconds: float) -> void:
 	pass
 
 
-func _add_cloud(colour: Color, count: int, size_m: float, life: float, order: int) -> void:
-	var cloud: CPUParticles2D = CPUParticles2D.new()
-	cloud.texture = Assets.texture(&"sprite.fx.particle_soft")
-	cloud.amount = count
-	cloud.lifetime = life
-	cloud.lifetime_randomness = 0.4
-	# Always the same cloud, so that pictures of it can be compared.
-	cloud.use_fixed_seed = true
-	cloud.seed = count
-	cloud.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
-	cloud.emission_sphere_radius = Units.m(radius_m) * 0.8
-	cloud.gravity = Vector2.ZERO
-	cloud.spread = 180.0
-	cloud.initial_velocity_max = Units.m(0.25)
-	var size: float = Units.m(size_m) / cloud.texture.get_height()
-	cloud.scale_amount_min = size * 0.6
-	cloud.scale_amount_max = size * 1.3
-	var ramp: Gradient = Gradient.new()
-	ramp.offsets = [0.0, 0.3, 1.0]
-	ramp.colors = [Color(colour, 0.0), colour, Color(colour, 0.0)]
-	cloud.color_ramp = ramp
-	cloud.z_index = order
-	cloud.light_mask = Layers.light_bit(LevelBody.level_of(self))
-	add_child(cloud)
-
-
 func _is_walled_off(box: Hurtbox, level: Layers.Level) -> bool:
 	var query: PhysicsRayQueryParameters2D = PhysicsRayQueryParameters2D.create(
 		global_position, box.global_position, Layers.bit(Layers.Category.SOLID, level)

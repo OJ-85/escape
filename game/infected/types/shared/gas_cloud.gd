@@ -34,8 +34,7 @@ static func is_protected(entity: Node) -> bool:
 
 func _ready() -> void:
 	_voice = Services.audio.play_on(&"sfx.infected.gas", self)
-	_add_cloud(Color(0.62, 0.62, 0.3, 0.34), 46, 2.2, 3.2, 44)
-	_add_cloud(Color(0.42, 0.44, 0.22, 0.4), 26, 1.5, 2.4, DRAW_ORDER)
+	add_child(HazardPatch.new(HazardPatch.Kind.GAS, radius_m, LevelBody.level_of(self)))
 
 
 func _touch(box: Hurtbox, seconds: float) -> void:

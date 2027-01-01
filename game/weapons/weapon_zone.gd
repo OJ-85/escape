@@ -5,8 +5,6 @@ extends Node2D
 
 const DAMAGE_SECONDS: float = 0.5
 const EFFECT_SECONDS: float = 0.1
-const DRAW_ORDER: int = 15
-const FLAME_SPEED_MPS: float = 0.6
 const FADE_SECONDS: float = 1.0
 
 var _data: Dictionary = {}
@@ -37,8 +35,12 @@ func _ready() -> void:
 		_voice = Services.audio.play_on(StringName(_data["sound"] as String), self)
 	if _data.has("light"):
 		_add_light(_data["light"] as Dictionary)
-	for cloud: Dictionary in _data.get("flames", []):
-		_add_flames(cloud)
+	if _data.has("flames"):
+		var radius_m: float = _data["radius_m"]
+		var kind := HazardPatch.Kind.PETROL if radius_m > 1.0 else HazardPatch.Kind.FLARE
+		if _data["type"] == "uv":
+			kind = HazardPatch.Kind.UV
+		add_child(HazardPatch.new(kind, radius_m, LevelBody.level_of(self)))
 
 
 func _physics_process(delta: float) -> void:
@@ -88,31 +90,3 @@ func _add_light(data: Dictionary) -> void:
 	_light.flicker = data.get("flicker", 0.0) as float
 	_light.color = Color.html(data["colour"] as String)
 	add_child(_light)
-
-
-func _add_flames(data: Dictionary) -> void:
-	var cloud: CPUParticles2D = CPUParticles2D.new()
-	cloud.texture = Assets.texture(&"sprite.fx.particle_soft")
-	cloud.amount = data["count"] as int
-	cloud.lifetime = data["seconds"] as float
-	cloud.lifetime_randomness = 0.5
-	cloud.preprocess = cloud.lifetime
-	cloud.emission_shape = CPUParticles2D.EMISSION_SHAPE_SPHERE
-	cloud.emission_sphere_radius = Units.m(_data.get("radius_m", 0.0) as float) * 0.85
-	cloud.gravity = Vector2.ZERO
-	cloud.spread = 180.0
-	cloud.initial_velocity_max = Units.m(FLAME_SPEED_MPS)
-	var size: float = Units.m(data["size_m"] as float) / cloud.texture.get_height()
-	cloud.scale_amount_min = size * 0.5
-	cloud.scale_amount_max = size * 1.2
-	var colour: Color = Color(Color.html(data["colour"] as String), data["opacity"] as float)
-	var ramp: Gradient = Gradient.new()
-	ramp.offsets = [0.0, 0.25, 1.0]
-	ramp.colors = [Color(colour, 0.0), colour, Color(colour, 0.0)]
-	cloud.color_ramp = ramp
-	var glow: CanvasItemMaterial = CanvasItemMaterial.new()
-	glow.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	glow.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	cloud.material = glow
-	cloud.z_index = DRAW_ORDER
-	add_child(cloud)

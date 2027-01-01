@@ -17,6 +17,9 @@ static func hurt(
 	edge: float,
 	thrower: Node
 ) -> void:
+	# Instant fire blasts carry their own radius. Continuous fire ticks only carry an amount.
+	if damage.has("radius_m") and damage["type"] == DamageInfo.FIRE:
+		HazardPatch.flash(near, at, level, radius_m)
 	for box: Hurtbox in _boxes(near, at, level, Units.m(radius_m)):
 		var target: Node = Components.entity_of(box)
 		var type: StringName = StringName(damage["type"] as String)

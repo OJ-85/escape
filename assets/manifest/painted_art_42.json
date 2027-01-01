@@ -1,0 +1,38 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.infected.acid_glob",
+    "path": "assets/generated/painted/sprite/infected/acid_glob.tres",
+    "size": [
+      64,
+      64
+    ],
+    "pivot": [
+      32,
+      32
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.infected.acid_glob.colour",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/infected/acid_glob.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.sprite.infected.acid_glob.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/sprite/infected/acid_glob_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.sprite.infected.acid_glob.shine",
+    "type": "other",
+    "path": "assets/generated/painted/sprite/infected/acid_glob_s.png"
+  }
+]

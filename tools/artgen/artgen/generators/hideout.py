@@ -9,7 +9,6 @@ from ..registry import icon, sprite
 from ..shapes import box, circle, ellipse, polygon, segment, turned
 
 CORK = rgb("8a6a48")
-SAC = rgb("979a52")
 
 
 @icon("hideout.trap_spikes", spent=False)
@@ -189,11 +188,3 @@ def crate(c):
             c.paint(circle(c.x, c.y, x, y, 3), p.STEEL_DARK, lift=3, bevel=2, shine=0.7)
     c.grime(0.45, 30)
     c.finish(outline=0.6, shadow=0.7, reach=4)
-
-
-@sprite("infected.acid_glob", 64, 64)
-def acid_glob(c):
-    for x, y, radius in ((4, 0, 17), (-13, 5, 10), (-22, -3, 6), (11, -12, 6)):
-        c.paint(c.rough(circle(c.x, c.y, x, y, radius), 1.4, 8), SAC, lift=radius * 0.8, bevel=radius, shine=1.0)
-    c.tint(smooth(1.2 - circle(c.x, c.y, 6, -2, 0) / 13), rgb("d3d98a"), 0.8)
-    c.finish(outline=0.4)
