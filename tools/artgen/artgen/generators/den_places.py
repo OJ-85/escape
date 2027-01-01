@@ -12,7 +12,6 @@ from .dens import SINEW, WET, _around, _Vessels
 SHEET = (0.74, 0.72, 0.66)
 
 
-@sprite("dens.plug", 176, 176)
 def plug(c):
     """One clump of what closes a passage. Clumps overlap, so each has frayed ends."""
     random = c.random()
@@ -33,7 +32,6 @@ def plug(c):
     c.finish(outline=0.7, shadow=0.8, reach=8)
 
 
-@sprite("dens.shaft", 192, 192)
 def shaft(c):
     """A hole broken through the floor. The far side of the dark has an edge of light."""
     rim = c.rough(ellipse(c.x, c.y, 0, 0, 84, 78), 11, 26)
@@ -49,7 +47,6 @@ def shaft(c):
     c.finish(outline=0.6, shadow=0.5)
 
 
-@sprite("dens.landing", 192, 192)
 def landing(c):
     """Below a hole: what fell down with the floor."""
     random = c.random()
@@ -66,7 +63,6 @@ def landing(c):
     c.finish(outline=0.6, shadow=0.7)
 
 
-@sprite("dens.linen", 320, 256)
 def linen(c):
     """What came down the laundry chute for a week, and nobody took away."""
     random = c.random()
@@ -84,7 +80,6 @@ def linen(c):
     c.finish(outline=0.6, shadow=0.8, reach=10)
 
 
-@sprite("dens.sheet", 128, 96)
 def sheet(c):
     """A bed sheet on a line, seen from above: mostly its folds."""
     c.paint(segment(c.x, c.y, -64, 0, 64, 0, 1.4), p.STEEL_DARK, lift=20, bevel=2)
@@ -96,7 +91,6 @@ def sheet(c):
     c.finish(outline=0.55, shadow=0.9, reach=12)
 
 
-@sprite("dens.yellow_hat", 48, 48)
 def yellow_hat(c):
     """A pump man's hard hat."""
     c.paint(ellipse(c.x, c.y, 2, 0, 19, 15), p.HAZARD, lift=9, bevel=9, grain=0.2, shine=0.5)
@@ -107,7 +101,6 @@ def yellow_hat(c):
     c.finish(outline=0.7, shadow=0.7)
 
 
-@sprite("dens.boiler", 288, 176)
 def boiler(c):
     """The boiler of an old house, on its side: the drum, its hoops, the fire door and the pipes."""
     for x in (-66, 0, 66):

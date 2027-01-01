@@ -120,3 +120,4 @@ func _grow() -> void:
 			clump.scale *= random.randf_range(1.15, 1.4)
 			clump.light_mask = Layers.light_bit(level())
 			_growth.add_child(clump)
+			DenTissue.attach(clump, DenTissue.Kind.PLUG, level())

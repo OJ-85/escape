@@ -410,6 +410,8 @@ func _check_after_death() -> void:
 
 ## A hideout above or beside a den stays closed until the den is quiet.
 func _on_chunk_loaded(chunk: MapChunk) -> void:
+	if chunk.location == _location:
+		DenTissue.dress(chunk)
 	for den: DenDef in Content.registry(&"dens").all():
 		if den.unlocks_hideout != &"" and den.unlocks_hideout == chunk.location.location_id:
 			for node: Node in chunk.get_children():
