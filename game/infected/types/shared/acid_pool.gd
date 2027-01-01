@@ -18,8 +18,7 @@ static func spill(tree: SceneTree, at: Vector2, level: Layers.Level) -> AcidPool
 
 func _ready() -> void:
 	_voice = Services.audio.play_on(&"sfx.infected.acid", self)
-	_add_cloud(Color(0.66, 0.74, 0.2, 0.75), 26, 0.9, 1.6, -8)
-	_add_cloud(Color(0.8, 0.84, 0.55, 0.28), 10, 0.8, 1.1, DRAW_ORDER)
+	add_child(HazardPatch.new(HazardPatch.Kind.ACID, radius_m, LevelBody.level_of(self)))
 
 
 func _touch(box: Hurtbox, seconds: float) -> void:
@@ -33,7 +32,12 @@ func _touch(box: Hurtbox, seconds: float) -> void:
 	var info: DamageInfo = DamageInfo.create(amount, DamageInfo.ACID, null, &"infected")
 	info.level = LevelBody.level_of(self)
 	info.position = box.global_position
-	if box.receive(info) and not is_structure:
+	if not box.receive(info):
+		return
+	var fumes := HazardFumes.new(HazardPatch.Kind.ACID, 22.0, info.level, true)
+	fumes.position = to_local(info.position).limit_length(Units.m(reach_m()))
+	add_child(fumes)
+	if not is_structure:
 		corrode(target, _tuning.number("acid.wear_per_second") * seconds)
 
 

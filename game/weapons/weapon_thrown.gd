@@ -73,7 +73,10 @@ func _physics_process(delta: float) -> void:
 	global_position = _flight.position
 	LevelBody.of(self).level = _flight.level
 	_picture.scale = _size * (1.0 + GROWTH * maxf(_flight.height_over_floor(), 0.0))
-	_picture.rotation += SPIN * delta
+	if def.id == &"throwable.acid_glob":
+		_picture.rotation = before.direction_to(_flight.position).angle()
+	else:
+		_picture.rotation += SPIN * delta
 	_fuse = def.fuse_seconds
 	if def.bursts_on_contact and (struck or _flight.is_blocked):
 		_burst()

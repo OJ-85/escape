@@ -1,0 +1,25 @@
+[
+  {
+    "id": "sprite.infected.acid_glob",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single compact glossy wobbling globule of viscous yellow-green acid in flight. One round, wet blob with a short tail streaking left and a pair of clinging smaller droplets connected to it. Its skin is thin olive and the bright interior is a froth of mustard-lime bubbles. Make this tiny projectile readable at 12 pixels. No person, no face, no monster or other objects. One isolated game decal,  Fill canvas, leave only narrow empty padding. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, logos, violet, or vivid saturated colours. Neutral dark edge. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/infected.jpg",
+      "assets/generated/painted/sprite/world/puddle.png"
+    ],
+    "allow": [],
+    "shine": 0.82,
+    "cutoff": 116,
+    "margin": 3,
+    "lift": 14,
+    "grain": 8,
+    "sha256": {
+      "assets/generated/painted/sprite/infected/acid_glob.png": "ccb956c491fa011de1c335cb708df93f8ae17752fc3a7852c52c4e4068798cbc",
+      "assets/generated/painted/sprite/infected/acid_glob_n.png": "6fc9a6fb3f3529f25b95fc6ac35a7f70604364771664a693cf4689f944da9f7c",
+      "assets/generated/painted/sprite/infected/acid_glob_s.png": "1dbd03f416a32f5ed09729063ba6b859ddb3115e2ed69725e0016deb24c97a6c",
+      "assets/generated/painted/sprite/infected/acid_glob.tres": "fa92316bcca3687f3c7a77d0bcb6dafb0cdb7a111af8ca42d99b04833be9d7db"
+    }
+  }
+]
