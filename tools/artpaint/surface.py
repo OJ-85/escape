@@ -96,7 +96,7 @@ def crop(source: Image.Image, recipe: Recipe, size: tuple[int, int]) -> Image.Im
         alpha = im.getchannel("A").filter(ImageFilter.MedianFilter(3))
         im.putalpha(alpha.point(lambda v: 0 if v < recipe.get("cutoff", 12) else v))
         im = panels(im, recipe)
-    if recipe["kind"] in ("prop", "icon") or (recipe["kind"] == "portrait" and "margin" in recipe):
+    if recipe["kind"] in ("prop", "icon", "particle") or (recipe["kind"] == "portrait" and "margin" in recipe):
         if im.getchannel("A").getextrema()[0] != 0 or not im.getbbox():
             raise ValueError("cutout needs a transparent background and visible paint")
         im = im.crop(im.getbbox())

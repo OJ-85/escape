@@ -35,6 +35,30 @@ class PaintTest(unittest.TestCase):
         im.save(self.source)
         install(self.root, "art_33", self.source, self.recipe)
 
+    def test_particle_preserves_soft_alpha_without_prop_lighting(self) -> None:
+        recipe = dict(self.recipe, id="sprite.fx.particle_soft", kind="particle", margin=1)
+        im = Image.new("RGBA", (256, 256))
+        paint = ImageDraw.Draw(im)
+        paint.ellipse((4, 4, 250, 250), (96, 95, 98, 97))
+        paint.ellipse((90, 90, 166, 166), (90, 92, 96, 255))
+        im.save(self.source)
+        install(self.root, "art_41", self.source, recipe)
+        check(self.root)
+        base = self.root / FOLDER / "sprite/fx/particle_soft"
+        self.assertFalse(base.with_suffix(".tres").exists())
+        with Image.open(base.with_suffix(".png")) as out:
+            self.assertEqual(out.size, (64, 64))
+            self.assertEqual(out.getpixel((32, 12))[3], 97)
+            self.assertEqual(out.getpixel((32, 0))[3], 0)
+
+    def test_particle_requires_cutout_and_cannot_replace_a_prop(self) -> None:
+        recipe = dict(self.recipe, kind="particle")
+        with self.assertRaisesRegex(ValueError, "incompatible kind"):
+            install(self.root, "art_33", self.source, recipe)
+        opaque = Image.new("RGBA", (256, 256), "white")
+        with self.assertRaisesRegex(ValueError, "transparent background"):
+            maps(opaque, recipe, (32, 32))
+
     def test_panel_repeats_between_unchanged_ends(self) -> None:
         source = Image.new("RGBA", (4, 8))
         for x in range(4):
