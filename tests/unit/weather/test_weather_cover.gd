@@ -30,3 +30,39 @@ func test_every_ground_named_is_drawn_somewhere() -> void:
 	)
 	for tile: String in Content.tuning(&"weather").table("puddles")["none_on"]:
 		assert_has(tiles, tile)
+
+
+func test_water_has_flow_but_gravel_and_the_bridge_have_none() -> void:
+	var names: PackedStringArray = [
+		"tile.millrace.water", "tile.world.gravel", "tile.world.asphalt"
+	]
+	var picture := WeatherCover.new()._drains_of(_chunk(names, ["010", "222", "0.0"]))
+	assert_almost_eq(picture.get_pixel(0, 0).b, .25, .005)
+	assert_eq(picture.get_pixel(0, 0).g, 1.0, "the river cannot collect puddles")
+	assert_eq(picture.get_pixel(1, 0).b, 0.0, "no current on gravel")
+	assert_eq(picture.get_pixel(2, 1).b, 0.0, "dry crossing")
+	assert_eq(picture.get_pixel(1, 2).b, 0.0, "missing tile")
+
+
+func test_current_follows_the_nearest_reach_including_flipped_plans() -> void:
+	var paths: Array[Dictionary] = [
+		{"at": PackedVector2Array([Vector2(12, 1), Vector2(12, 1), Vector2(12, 32)])},
+		{"at": PackedVector2Array([Vector2(1, 17), Vector2(28, 17)])}
+	]
+	assert_eq(WeatherCover.flow_near(Vector2(15, 4), paths), 0.25)
+	assert_eq(WeatherCover.flow_near(Vector2(25, 18), paths), 0.75)
+	for entry: Dictionary in paths:
+		var line: PackedVector2Array = entry["at"]
+		line.reverse()
+		entry["at"] = line
+	assert_eq(WeatherCover.flow_near(Vector2(15, 4), paths), 0.5)
+	assert_eq(WeatherCover.flow_near(Vector2(25, 18), paths), 1.0)
+
+
+func test_eaves_send_the_drip_past_the_wall_but_leave_the_sky_open() -> void:
+	var chunk := _chunk(["tile.world.asphalt", "wall"], ["000"])
+	chunk.part.top = [".1."]
+	var picture := WeatherCover.new()._drains_of(chunk)
+	assert_between(picture.get_pixel(1, 0).r, 0.25, 0.49)
+	assert_eq(picture.get_pixel(1, 0).g, 1.0)
+	assert_eq(picture.get_pixel(2, 0).r, 0.0)

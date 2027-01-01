@@ -6,6 +6,7 @@ uniform sampler2D cover : repeat_disable, filter_nearest;
 uniform vec2 cover_corner = vec2(0.0);
 uniform float per_metre = 32.0;
 uniform float seconds = 0.0;
+uniform vec2 river_shift = vec2(0.0);
 uniform float fog = 0.0;
 uniform float rain = 0.0;
 uniform float ash = 0.0;
@@ -53,4 +54,32 @@ vec4 ground_patches(float broad, float middle) {
 	float patches = (broad + middle - 1.0) * 1.7;
 	vec4 lies = vec4(0.05, 0.045, 0.035, clamp(-patches, 0.0, 1.0) * 0.32);
 	return over(lies, vec3(0.60, 0.56, 0.47), clamp(patches, 0.0, 1.0) * 0.15);
+}
+
+#include "res://game/fx/weather/current.gdshaderinc"
+
+float channel(vec2 at) {
+	return textureLod(cover,(at-cover_corner)/vec2(textureSize(cover,0)),0.0).b;
+}
+
+vec4 stream(vec4 ground, vec2 at) {
+	float course = channel(at);
+	if (course < 0.1) {
+		return ground;
+	}
+	vec2 along = course < 0.6 ? vec2(0.0,course < 0.4 ? 1.0 : -1.0)
+	                          : vec2(course < 0.9 ? 1.0 : -1.0,0.0);
+	// The border can cross a chunk. Test the cells in the shared cover image.
+	vec2 f = fract(at);
+	vec2 side = step(vec2(0.5),f)*2.0-1.0;
+	vec2 weight = abs(f-0.5);
+	float beside = step(0.1,channel(at + vec2(side.x,0.0)));
+	float across = step(0.1,channel(at + vec2(0.0,side.y)));
+	float corner = step(0.1,channel(at + side));
+	float share = mix(mix(1.0,beside,weight.x),mix(across,corner,weight.x),weight.y);
+	float tide = textureLod(noise,at*0.19 + seconds*0.012,0.0).g;
+	float bank = 1.0-smoothstep(0.05,0.35,abs(share-0.59 + (tide-0.5)*0.45));
+	bool route = course < 0.2;
+	vec4 flow = current(route ? at-river_shift : at,route ? vec2(1.0,0.0) : along,bank,route ? 0.0 : 0.61);
+	return over(ground,flow.rgb,flow.a);
 }

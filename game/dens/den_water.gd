@@ -15,6 +15,9 @@ var _player: PlayerController = null
 var _last: Vector2 = Vector2.INF
 var _waded: float = 0.0
 var _depth: float = 1.0
+var _flow := ShaderMaterial.new()
+var _elapsed := 0.0
+var _last_step := -1.0
 
 
 func map_setup(from: MapMarker) -> void:
@@ -30,6 +33,10 @@ func _ready() -> void:
 	_pool.z_index = Layers.z_for(level()) - 14
 	_pool.z_as_relative = false
 	_pool.light_mask = Layers.light_bit(level())
+	_flow.shader = preload("res://game/fx/weather/pool.gdshader")
+	_flow.set_shader_parameter(&"noise", Assets.texture(WeatherLayer.NOISE))
+	_flow.set_shader_parameter(&"per_metre", Units.PER_METRE)
+	_pool.material = _flow
 	_pool.draw.connect(_draw_pool)
 	add_child(_pool)
 	_depth = 0.0 if _is_drained() else 1.0
@@ -45,6 +52,10 @@ func _physics_process(delta: float) -> void:
 		_depth = move_toward(_depth, 0.0, delta / number("water.drain_seconds"))
 	_pool.modulate.a = _depth
 	_pool.visible = _depth > 0.0
+	if _pool.visible:
+		_elapsed += delta
+		_flow.set_shader_parameter(&"seconds", _elapsed)
+		_flow.set_shader_parameter(&"age", _elapsed - _last_step)
 	_follow_player()
 	if _player == null or not covers(_player.global_position):
 		_last = Vector2.INF
@@ -67,6 +78,8 @@ func covers(point: Vector2) -> bool:
 
 ## Whoever goes slowly makes no waves.
 func _splash() -> void:
+	_last_step = _elapsed
+	_flow.set_shader_parameter(&"foot", _player.global_position / Units.PER_METRE)
 	var speed: float = Units.to_metres(_player.velocity.length())
 	var noise: NoiseEmitter = NoiseEmitter.of(_player)
 	var before: float = noise.radius_scale

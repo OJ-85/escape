@@ -19,6 +19,7 @@ var _cover: WeatherCover = WeatherCover.new()
 var _held: Variant = null
 var _is_settled: bool = false
 var _seconds: float = 0.0
+var _river_shift := Vector2.ZERO
 ## The sky that was worked out last, and for which region and minute.
 var _sky: Vector3 = Vector3.ZERO
 var _sky_region: StringName = &""
@@ -47,6 +48,12 @@ func _physics_process(delta: float) -> void:
 	var lighting: LightingSystem = LightingSystem.current(get_tree())
 	if lighting == null:
 		return
+	# The escape route has real currents, including cross waves and a still practice area.
+	var run := RiverRun.current(get_tree())
+	if run != null and run.is_open() and is_instance_valid(run.boat):
+		_river_shift += run.boat.current * delta / Units.PER_METRE
+	else:
+		_river_shift = Vector2.ZERO
 	var wanted: Variant = _wanted()
 	if wanted == null:
 		ash = move_toward(ash, 0.0, _tuning.number("change_per_second") * delta)
@@ -100,6 +107,7 @@ func draw_now(lighting: LightingSystem) -> void:
 		&"cover": _cover.texture,
 		&"cover_corner": _cover.corner_m,
 		&"seconds": _seconds,
+		&"river_shift": _river_shift,
 		&"fog": lighting.fog,
 		&"rain": lighting.rain,
 		&"ash": ash,

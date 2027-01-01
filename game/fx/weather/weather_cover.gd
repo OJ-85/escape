@@ -1,8 +1,8 @@
 class_name WeatherCover
 extends RefCounted
 ## Where there is a roof overhead: a small picture around the camera with one pixel per metre,
-## red under a roof. Rooms are cut from whole metres, so this is exact. Green is ground on which
-## no puddle stands, such as gravel.
+## red under a roof and partly red at a wall. Green marks surfaces where puddles cannot
+## collect. Blue records a river and the direction in which it runs.
 
 const SIDE: int = 128
 ## The picture moves in steps, so that walking does not redraw it all the time.
@@ -14,7 +14,7 @@ var texture: ImageTexture = null
 ## The metre that the first pixel stands for.
 var corner_m: Vector2 = Vector2.ZERO
 
-var _image: Image = Image.create_empty(SIDE, SIDE, false, Image.FORMAT_RG8)
+var _image: Image = Image.create_empty(SIDE, SIDE, false, Image.FORMAT_RGBA8)
 var _shown: Array = []
 var _looked_at: Array = []
 var _look_again_at: int = 0
@@ -88,17 +88,69 @@ func _drains_of(chunk: MapChunk) -> Image:
 	var swallowing: Array = Content.tuning(&"weather").table("puddles")["none_on"]
 	var tiles: MapTiles = MapTiles.of(chunk.location.region())
 	var dry: Array[bool] = []
+	var river: Array[bool] = []
 	for tile: String in part.palette:
-		dry.append(String(tiles.asset_id(tile)).get_slice(".", 2) in swallowing)
+		var surface := String(tiles.asset_id(tile)).get_slice(".", 2)
+		dry.append(surface in swallowing)
+		river.append(surface == "water")
 	_drains[part] = null
-	if not dry.has(true):
+	if not dry.has(true) and not river.has(true) and part.top.is_empty():
 		return null
 	var side: int = MapPart.CELLS
-	var image: Image = Image.create_empty(side, side, false, Image.FORMAT_RG8)
+	var image: Image = Image.create_empty(side, side, false, Image.FORMAT_RGBA8)
+	var flow := _direction(chunk) if river.has(true) else 0.0
 	for y: int in part.ground.size():
 		for x: int in part.ground[y].length():
+			# The wall is one cell beyond the room. Drips land beside its outer face.
+			if (
+				y < part.top.size()
+				and x < part.top[y].length()
+				and part.top[y].unicode_at(x) != MapPart.NO_TILE
+			):
+				image.set_pixel(x, y, Color(0.4, 1.0, 0.0))
+				continue
 			var code: int = part.ground[y].unicode_at(x)
-			if code != MapPart.NO_TILE and dry[code - MapPart.FIRST_TILE]:
+			if code == MapPart.NO_TILE:
+				continue
+			if river[code - MapPart.FIRST_TILE]:
+				image.set_pixel(x, y, Color(0.0, 1.0, flow))
+			elif dry[code - MapPart.FIRST_TILE]:
 				image.set_pixel(x, y, Color.GREEN)
 	_drains[part] = image
 	return image
+
+
+## The closest reach to the middle of this chunk, including a mirrored plan.
+static func _direction(chunk: MapChunk) -> float:
+	if chunk.location.region() == "river":
+		return 0.125  # Uses the boat current supplied by WeatherSystem.
+	if not chunk.is_inside_tree():
+		return 0.25
+	var play := RegionPlay.current(chunk.get_tree())
+	if play == null or play.plan == null or play.plan.drawing == null:
+		return 0.25
+	var at := (chunk.global_position - play.plan.def.corner()) / Units.PER_METRE
+	return flow_near(at + Vector2.ONE * (MapPart.CELLS * 0.5), play.plan.drawing.waters)
+
+
+static func flow_near(at: Vector2, paths: Array[Dictionary]) -> float:
+	var nearest := INF
+	var flow := 0.25
+	for path: Dictionary in paths:
+		var points: PackedVector2Array = path["at"]
+		for i: int in range(1, points.size()):
+			var start := points[i - 1]
+			var end := points[i]
+			if start.is_equal_approx(end):
+				continue
+			var sample_point := Geometry2D.get_closest_point_to_segment(at, start, end)
+			var away := at.distance_squared_to(sample_point)
+			if away >= nearest:
+				continue
+			nearest = away
+			var along := end - start
+			if absf(along.x) > absf(along.y):
+				flow = 0.75 if along.x > 0 else 1.0
+			else:
+				flow = 0.25 if along.y > 0 else 0.5
+	return flow

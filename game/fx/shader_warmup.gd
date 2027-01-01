@@ -12,6 +12,7 @@ const SHADERS: Array[Shader] = [
 	preload("res://game/fx/lighting/sight_memory.gdshader"),
 	preload("res://game/fx/lighting/sky_shadows.gdshader"),
 	preload("res://game/fx/post/post.gdshader"),
+	preload("res://game/fx/weather/pool.gdshader"),
 	preload("res://game/fx/weather/weather_air.gdshader"),
 	preload("res://game/fx/weather/weather_ground.gdshader"),
 	preload("res://game/fx/weather/weather_ground_dry.gdshader"),
