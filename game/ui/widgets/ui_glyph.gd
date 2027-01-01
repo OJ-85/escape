@@ -34,8 +34,9 @@ const KEY_NAMES: Dictionary[Key, String] = {
 	KEY_DOWN: "↓",
 }
 ## Labels by position: bottom, right, left, top. PlayStation has shapes instead.
+const DECK := &"deck"
 const FACE_LETTERS: Dictionary[StringName, String] = {
-	UiService.XBOX: "ABXY", UiService.NINTENDO: "BAYX"
+	UiService.XBOX: "ABXY", UiService.NINTENDO: "BAYX", DECK: "ABXY"
 }
 ## Text keys of the PlayStation shapes, in the same order.
 const SHAPES: Array[StringName] = [
@@ -43,6 +44,7 @@ const SHAPES: Array[StringName] = [
 ]
 ## Left shoulder, right shoulder, left trigger, right trigger.
 const SHOULDERS: Dictionary[StringName, Array] = {
+	DECK: ["L1", "R1", "L2", "R2"],
 	UiService.XBOX: ["LB", "RB", "LT", "RT"],
 	UiService.PLAYSTATION: ["L1", "R1", "L2", "R2"],
 	UiService.NINTENDO: ["L", "R", "ZL", "ZR"],
@@ -131,7 +133,17 @@ func _update() -> void:
 	_event = null
 	if InputMap.has_action(action):
 		_event = UiBindings.event_for(action, device as UiBindings.Device)
-	_family = UiService.current().glyph_family()
+	var service := UiService.current()
+	_family = service.glyph_family()
+	# Steam Input can report the built-in controls as a generic Xbox pad.
+	if (
+		_family == UiService.XBOX
+		and Settings.value(UiService.GLYPHS) == "auto"
+		and Services.platform.is_handheld()
+	):
+		var device_name := Services.platform.gamepad_name(service.joy).to_lower()
+		if device_name.is_empty() or "steam" in device_name:
+			_family = DECK
 	var can_tap: bool = UiService.is_touch and fixed_device < 0 and not get_parent() is UiPrompt
 	mouse_filter = Control.MOUSE_FILTER_STOP if can_tap else Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(_width(), _height())
@@ -206,7 +218,13 @@ func _draw() -> void:
 func _draw_button(button: JoyButton, ink: Color) -> void:
 	match button:
 		JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y:
-			_draw_disc(ink)
+			var surface := ink
+			if not Settings.is_on(UiContrast.SETTING):
+				if _family == UiService.XBOX:
+					surface = [Color("9bc47c"), Color("ee9380"), Color("89bbdd"), Color("f6d280")][button]
+				elif _family == DECK:
+					surface = Color("98c7de")
+			_draw_disc(surface)
 			if _family == UiService.PLAYSTATION:
 				_draw_shape(button, ink)
 			else:
@@ -230,16 +248,26 @@ func _draw_button(button: JoyButton, ink: Color) -> void:
 
 func _draw_plate(area: Rect2, radius: int, ink: Color) -> void:
 	var plate: StyleBoxFlat = StyleBoxFlat.new()
-	plate.bg_color = Color(ink, FILL_ALPHA)
+	var cap := not _event is InputEventMouseButton
+	plate.bg_color = Color("21282a") if cap else Color(ink, FILL_ALPHA)
+	if cap and Settings.is_on(UiContrast.SETTING):
+		plate.bg_color = Color.BLACK
 	plate.border_color = ink
 	plate.set_border_width_all(int(LINE))
+	if cap:
+		plate.border_width_bottom = 4
+		plate.border_color = ink
 	plate.set_corner_radius_all(radius)
 	draw_style_box(plate, area)
 
 
 func _draw_disc(ink: Color) -> void:
 	var radius: float = size.y / 2.0 - LINE
-	draw_circle(size / 2.0, radius, Color(ink, FILL_ALPHA), true, -1.0, true)
+	draw_circle(size / 2.0, radius, Color("101214"), true, -1., true)
+	if not Settings.is_on(UiContrast.SETTING):
+		draw_arc(size / 2., radius - 2., .3, PI - .3, 18, Color(ink, .55), 2., true)
+		if _family == DECK:
+			draw_arc(size / 2., radius - 3., -2.1, -1.04, 12, ink, 2., true)
 	draw_circle(size / 2.0, radius, ink, false, LINE, true)
 
 

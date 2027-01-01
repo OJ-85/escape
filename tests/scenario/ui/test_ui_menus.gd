@@ -347,3 +347,38 @@ func test_pause_menu_stops_and_resumes_the_game() -> void:
 	await _button(JOY_BUTTON_START)
 	await seconds(0.1)
 	assert_eq(GameFlow.state, GameFlow.State.PLAYING, "start also closes it")
+
+
+func test_close_during_open_returns_focus_before_the_picture_has_gone() -> void:
+	await _open_gallery()
+	var home := _gallery.menu.screen
+	var previous := _focused_text()
+	var question := UiConfirm.create(&"ui.saves.replace", &"ui.saves.replace_text")
+	home.push(question)
+	await wait_process_frames(2)
+	assert_eq(_focused_text(), "ui.close")
+	question.close()
+	# The main menu rebuilds its buttons when it resumes.
+	assert_true(home.content.is_ancestor_of(_focused()))
+	assert_eq(_focused_text(), previous)
+	assert_false(question.is_active())
+	assert_eq(home.top(), home)
+	await wait_process_frames(11)
+	assert_false(is_instance_valid(question))
+	assert_eq(home.content.modulate.a, 1.)
+
+
+func test_intro_and_calibration_fit_the_handheld_at_large_scale() -> void:
+	for page: UiScreen in [OpeningScreen.new(), UiBrightnessScreen.new()]:
+		var host := Control.new()
+		# Same 1080-unit canvas as the golden harness at 1280 by 800.
+		host.size = Vector2(1728, 1080) / 1.4
+		add_child_autofree(host)
+		host.add_child(page)
+		await wait_process_frames(6)
+		for node: Node in page.content.find_children("*", "Control", true, false):
+			if node is Label or node is Button:
+				var box := (node as Control).get_global_rect()
+				assert_lte(box.end.x, host.size.x + 1., str(node.name))
+				assert_lte(box.end.y, host.size.y + 1., str(node.name))
+		host.hide()
