@@ -1,26 +1,41 @@
 class_name QuestJournal
-extends HBoxContainer
+extends MarginContainer
 ## The journal: quests, what the factions think, and what was said on the radio. A page of the
 ## pause menu, and the body of the screen that the journal button opens.
 
-const LIST_WIDTH: float = 460.0
+const LIST_WIDTH: float = 396.0
 const GAP: int = 48
 
+var _cover := Assets.texture(&"sprite.plates.logbook")
+var _pages := UiKit.row(GAP)
 var _list: VBoxContainer = UiKit.column(4)
 var _detail: VBoxContainer = UiKit.column(14)
 
 
 func _ready() -> void:
-	add_theme_constant_override(&"separation", GAP)
+	for side: String in ["left", "top", "right", "bottom"]:
+		add_theme_constant_override("margin_" + side, 32)
+	add_child(_pages)
 	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var left: ScrollContainer = UiPageScreen.scroll_list(_list)
 	left.custom_minimum_size.x = LIST_WIDTH
-	add_child(left)
+	_pages.add_child(left)
 	var right: ScrollContainer = UiPageScreen.scroll_list(_detail)
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	right.add_child(UiStickScroll.new())
-	add_child(right)
+	_pages.add_child(right)
 	_fill_list()
+
+
+func _draw() -> void:
+	# Keep the binding in the gutter, even on a narrow pause page.
+	var spine := _cover.get_width() * .5
+	var seam := LIST_WIDTH + 32 + GAP * .5
+	var page := Vector2(spine, _cover.get_height())
+	draw_texture_rect_region(_cover, Rect2(0, 0, seam, size.y), Rect2(Vector2.ZERO, page))
+	draw_texture_rect_region(
+		_cover, Rect2(seam, 0, size.x - seam, size.y), Rect2(Vector2(spine, 0), page)
+	)
 
 
 func _fill_list() -> void:
@@ -42,6 +57,11 @@ func _fill_list() -> void:
 		_add_entry(note.params["title_key"] as String, _show_note.bind(note))
 	_add_entry("quests.journal.factions", _show_factions)
 	_add_entry("quests.journal.radio", _show_radio)
+	var bag := QuestObjective.inventory()
+	if bag:
+		for item: ItemDef in Content.items.all():
+			if is_document(item) and bag.count_of(item.id) > 0:
+				_add_entry(item.name_key, _show_document.bind(item))
 	if not over.is_empty():
 		_list.add_child(UiKit.label("quests.journal.over", UiKit.SECTION))
 	for id: StringName in over:
@@ -87,8 +107,22 @@ func _show_quest(id: StringName) -> void:
 	_detail.add_child(UiKit.label(def.title_key, UiKit.STRONG))
 	if def.faction != &"":
 		var faction: FactionDef = Content.registry(&"factions").get_def(def.faction) as FactionDef
-		_detail.add_child(UiKit.label(faction.name_key, UiKit.CAPTION))
-	_add_text(Localization.text(def.summary_key))
+		var byline := UiKit.row(12)
+		byline.add_child(_badge(faction))
+		byline.add_child(UiKit.label(faction.name_key, UiKit.CAPTION))
+		_detail.add_child(byline)
+	if (
+		id
+		in [
+			&"quest.act1.job_letters",
+			&"quest.buffer.job_letters",
+			&"quest.side.locker_31",
+			&"quest.side.dead_letters"
+		]
+	):
+		_clipping(def.summary_key)
+	else:
+		_add_text(Localization.text(def.summary_key))
 	if progress.state != QuestLog.ACTIVE:
 		_add_text(Localization.text(StringName("quests.state.%s" % progress.state)))
 		return
@@ -117,6 +151,7 @@ func _show_factions() -> void:
 		var faction: FactionDef = def as FactionDef
 		var standing: String = "factions.standing.%s" % factions.standing(faction.id)
 		var line: HBoxContainer = UiKit.row(16)
+		line.add_child(_badge(faction))
 		line.add_child(UiKit.label(faction.name_key, UiKit.STRONG))
 		line.add_child(UiKit.label(standing, UiKit.SECTION))
 		_detail.add_child(line)
@@ -150,3 +185,51 @@ func _add_text(text: String) -> void:
 	var label: Label = UiKit.plain_label(text)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.add_child(label)
+
+
+static func is_document(item: ItemDef) -> bool:
+	return item.has_tag(&"evidence") or item.id in [&"item.courier_bag", &"item.paper_orders"]
+
+
+func _badge(faction: FactionDef) -> TextureRect:
+	var seal := TextureRect.new()
+	seal.texture = Assets.texture(
+		StringName(String(faction.id).replace("faction.", "icon.factions."))
+	)
+	seal.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	seal.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	seal.custom_minimum_size = Vector2(42, 42)
+	seal.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return seal
+
+
+func _show_document(item: ItemDef) -> void:
+	_clear()
+	_detail.add_child(UiKit.label(item.name_key, UiKit.STRONG))
+	_clipping(item.desc_key, item.icon)
+
+
+func _clipping(key: StringName, icon: StringName = &"") -> void:
+	var note := PanelContainer.new()
+	var paper := StyleBoxTexture.new()
+	paper.texture = Assets.texture(&"sprite.plates.clipping")
+	for side: Side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		paper.set_texture_margin(side, 50 if side in [SIDE_TOP, SIDE_RIGHT] else 28)
+	paper.set_content_margin_all(32)
+	paper.set_content_margin(SIDE_RIGHT, 56)
+	note.add_theme_stylebox_override(&"panel", paper)
+	var row := UiKit.row(18)
+	note.add_child(row)
+	if icon != &"":
+		var picture := TextureRect.new()
+		picture.texture = Assets.texture(icon)
+		picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		picture.custom_minimum_size = Vector2(76, 76)
+		row.add_child(picture)
+	var words := UiKit.label(key)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.add_theme_color_override(&"font_color", Color("261c11"))
+	row.add_child(words)
+	_detail.add_child(note)

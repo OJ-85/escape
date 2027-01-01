@@ -5,6 +5,7 @@ uniform vec2 cells = vec2(100.0);
 uniform vec4 paper : source_color = vec4(0.8, 0.74, 0.6, 1.0);
 uniform vec4 stain : source_color = vec4(0.45, 0.33, 0.2, 1.0);
 uniform bool is_veil = false;
+uniform sampler2D pulp : source_color, filter_linear_mipmap, repeat_disable;
 uniform sampler2D explored : filter_linear, repeat_disable;
 
 const vec2 FOLDS = vec2(4.0, 3.0);
@@ -42,6 +43,7 @@ void fragment() {
 	vec2 rim = min(UV, 1.0 - UV) * cells;
 	float worn = exp(-min(rim.x, rim.y) * 0.22) * (0.5 + cloud(p * 0.2));
 	colour = mix(colour, stain.rgb, clamp(blot * 0.16 + worn * 0.55, 0.0, 0.7));
+	colour = mix(colour, texture(pulp, UV).rgb, 0.66);
 	float alpha = 1.0;
 	if (is_veil) {
 		float seen = texture(explored, UV).r + (cloud(p * 0.45) - 0.5) * 0.7;

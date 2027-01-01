@@ -68,6 +68,7 @@ func _add_paper(is_veil: bool) -> ShaderMaterial:
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var look: ShaderMaterial = ShaderMaterial.new()
 	look.shader = PAPER
+	look.set_shader_parameter(&"pulp", Assets.texture(&"sprite.plates.folds"))
 	look.set_shader_parameter(&"cells", rect.size)
 	look.set_shader_parameter(&"paper", _colour(&"paper"))
 	look.set_shader_parameter(&"stain", _colour(&"stain"))

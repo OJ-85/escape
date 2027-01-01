@@ -35,6 +35,8 @@ var _pressed_at: Vector2 = Vector2.INF
 var _is_dragging: bool = false
 ## The keys have moved the map, so its middle is the spot that is meant. With a mouse it is
 ## the pointer.
+var _fresh: Dictionary = {}
+var _stroke := 1.
 var _is_steered: bool = false
 
 
@@ -62,6 +64,7 @@ func _init() -> void:
 func _ready() -> void:
 	resized.connect(_on_resized)
 	_record.changed.connect(_on_record_changed)
+	_record.written.connect(_write_note)
 	UiService.current().input_changed.connect(_marks.queue_redraw)
 	if not is_usable:
 		focus_mode = Control.FOCUS_NONE
@@ -72,7 +75,15 @@ func _ready() -> void:
 	_place()
 
 
+func _write_note(note: Dictionary) -> void:
+	_fresh = note
+	_stroke = 1. if UiMotion.quiet() else 0.
+
+
 func _process(delta: float) -> void:
+	if _stroke < 1.:
+		_stroke = 1. if UiMotion.quiet() else minf(_stroke + delta / .26, 1.)
+		_marks.queue_redraw()
 	if not is_usable or not has_focus():
 		return
 	var push: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
@@ -218,6 +229,19 @@ func _draw_marks() -> void:
 	_draw_known()
 	for note: Dictionary in _record.notes:
 		var at: Vector2 = to_view(note["cell"] as Vector2)
+		# The label and stamp are readable immediately. The pencil
+		# circles the new mark without delaying input.
+		if is_same(note, _fresh) and _stroke < 1.:
+			_marks.draw_arc(
+				at,
+				21.,
+				-2.,
+				-2. + TAU * _stroke,
+				28,
+				Color(_colour(&"pencil"), 1. - smoothstep(.72, 1., _stroke)),
+				2.5,
+				true
+			)
 		draw_stamp(_marks, note["stamp"] as StringName, at, STAMP_RADIUS, _colour(&"pencil"))
 		var text_at: Vector2 = at + Vector2(STAMP_RADIUS + 7.0, 9.0)
 		_write(note["text"] as String, text_at, &"hand", _colour(&"pencil"), false)
@@ -242,6 +266,8 @@ func _draw_name(place: RegionPlace) -> void:
 	var at: Vector2 = to_view(Vector2(area.get_center().x, area.position.y)) - Vector2(0, 8)
 	var text: String = tr(place.info().name_key)
 	if is_printed:
+		var symbol := at - Vector2(_width(text.to_upper(), &"print") * .5 + 16, 9)
+		_place_stamp(place.location_id, symbol)
 		_write(text.to_upper(), at, &"print", _colour(&"print"), true)
 	if _record.visited.has(place.location_id):
 		if is_printed:
@@ -392,3 +418,23 @@ static func draw_stamp(
 			var stem: Vector2 = bow + Vector2(0, radius * 0.5)
 			canvas.draw_line(stem, stem + Vector2(0, radius * 0.4), ink, line, true)
 			canvas.draw_circle(at + Vector2(0, radius * 0.85), line * 0.7, ink)
+
+
+## Only printed names get a roadside sign. Never mark a hidden place.
+func _place_stamp(id: StringName, at: Vector2) -> void:
+	var ink := _colour(&"ink")
+	var location := String(id)
+	_marks.draw_circle(at, 12, _colour(&"paper"))
+	if "clinic" in location or "hospital" in location:
+		_marks.draw_rect(Rect2(at - Vector2(3, 10), Vector2(6, 20)), ink)
+		_marks.draw_rect(Rect2(at - Vector2(10, 3), Vector2(20, 6)), ink)
+	elif "station" in location or "depot" in location:
+		for side: int in [-1, 1]:
+			_marks.draw_line(at + Vector2(4 * side, -10), at + Vector2(7 * side, 10), ink, 2, true)
+		for y: int in [-6, 0, 6]:
+			_marks.draw_line(at + Vector2(-9, y), at + Vector2(9, y), ink, 2, true)
+	else:
+		_marks.draw_line(at + Vector2(-5, 11), at + Vector2(-5, -10), ink, 2, true)
+		_marks.draw_colored_polygon(
+			[at + Vector2(-5, -10), at + Vector2(10, -6), at + Vector2(-5, 0)], ink
+		)

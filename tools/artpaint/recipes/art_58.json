@@ -1,0 +1,270 @@
+[
+  {
+    "id": "sprite.plates.clipping",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One horizontal 3:2 unmarked letter sheet torn from a small warm tan writing pad, faded sepia edges, rough torn perforated short edge on the left, single dogeared upper right corner and tiny rusty paperclip right up against top right edge. Clean pale buff blank paper for writing on. No lines, no graphics. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      34,
+      19,
+      1510,
+      1000
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/clipping.png": "793e5b625682540bf368c97b83635d74228348c899a9d5565940e8e90f23bba7"
+    }
+  },
+  {
+    "id": "sprite.plates.cork",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One long wide 2:1 pinboard, coarse crumbly warm brown cork with many tiny dark pin pricks, a very narrow dark wood frame with brass corners. Completely empty brown cork surface. Nothing attached. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      24,
+      109,
+      1749,
+      779
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/cork.png": "dddbebe270d55a6613dadc499570c270c2d94a6b6f6a5e8e0a487378950682fc"
+    }
+  },
+  {
+    "id": "sprite.plates.folds",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One landscape 3:2 large old blank paper map sheet, tobacco stains, a faint water ring at one corner, cream buff faded newsprint with espresso distressed edges, clearly visible intersecting fold creases dividing the blank page into 4 columns by 3 rows. Keep centre light and clean, no graphics or drawings, truly blank. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      46,
+      49,
+      1490,
+      973
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/folds.png": "c052d12d3a4d67a527e42585f8f1c96b95166f5da854969722088619e8275b0e"
+    }
+  },
+  {
+    "id": "sprite.plates.lock",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One extremely wide horizontal landscape 3:1 cutaway of an old inset brass door lock mechanism. Flat technical side section. Chipped burnished brass and blackened steel, worn patina brass, two flathead screws at far right, large round keyhole on far left. ENTIRE CENTRAL TWO THIRDS of this mechanism is ONE long EMPTY dark rectangular slot, a black empty cavity spanning nearly the entire height, with thin brass frame above and below it. No pins, no springs or other contents in slot. Pins will be added by code. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/public.jpg",
+      "assets/generated/painted/icon/own/bridge_key.png"
+    ],
+    "allow": [],
+    "crop": [
+      21,
+      86,
+      2151,
+      624
+    ],
+    "before_fit": [
+      "-modulate",
+      "100,82,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "3%",
+      "-evaluate",
+      "min",
+      "76%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/lock.png": "94be92c86e91ed5f5b95f63b27e74a82dc88b338dc8dbfc493dd83212f4c51ed"
+    }
+  },
+  {
+    "id": "sprite.plates.logbook",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. One very wide 2:1 opened battered field logbook lying completely flat. One double-page spread of deep charcoal graphite dark grey paper, extremely faint horizontal graphite ruling, thread stitches at the spine and a scuffed narrow oiled brown leather cover just visible around it, tiny brass corner protectors and one muted ochre fabric tab at far right. Interior both pages nearly BLACK, fully blank, only subtle textural detail. No writing or objects. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      29,
+      48,
+      1763,
+      844
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/logbook.png": "52a3bc06e42b41e33dde0da240873b9727f28fa0e927a98015843fed05a02719"
+    }
+  },
+  {
+    "id": "sprite.plates.air.photo",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single square photographic print lying flat under the camera, faded warm sepia black-and-white gouache print on worn buff paper, thin warm cream margin on three sides with extra-wide plain margin under the print, chipped dog-eared corners. Close cropped, bold dark silhouette of one abandoned medium medical evacuation helicopter on an overgrown airfield. Clearly a helicopter with turbine engines, top rotor blades and tail rotor. No symbols or markings. No planes. No people. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      45,
+      15,
+      1403,
+      1071
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/air/photo.png": "d787e63bbb94ea5da65ad1a879390727c59045290aa96fce1283064a58df8960"
+    }
+  },
+  {
+    "id": "sprite.plates.samples.culvert.photo",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single square photographic print lying flat under the camera, faded warm sepia black-and-white gouache print on worn buff paper, thin warm cream margin on three sides with extra-wide plain margin under the print, chipped dog-eared corners. Close cropped, bold dark silhouette of a gaping round storm drain pipe in concrete below a chain link fence, no people. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      30,
+      28,
+      1155,
+      1302
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/samples/culvert/photo.png": "ce6d5d43bc0805851abd629d846104e1d54a08be0ad28f124e8957d3429ab31f"
+    }
+  },
+  {
+    "id": "sprite.plates.paper.photo",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single square photographic print lying flat under the camera, faded warm sepia black-and-white gouache print on worn buff paper, thin warm cream margin on three sides with extra-wide plain margin under the print, chipped dog-eared corners. Close cropped, bold dark silhouette of a striped checkpoint boom barrier and a guard booth by a chain link fence, no people. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      26,
+      25,
+      1237,
+      1224
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/paper/photo.png": "6377ad988366cb42e2aa6599d80876f0e79ef74f92f366ebc208f3f012efea02"
+    }
+  },
+  {
+    "id": "sprite.plates.river.photo",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single square photographic print lying flat under the camera, faded warm sepia black-and-white gouache print on worn buff paper, thin warm cream margin on three sides with extra-wide plain margin under the print, chipped dog-eared corners. Close cropped, bold dark silhouette of a small worn shallow draft flat-bottom motor launch, tiller and outboard engine, in tall river reeds under a dark bridge, no people. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      19,
+      15,
+      1242,
+      1232
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/river/photo.png": "47b59fb03e99a2cdb74e9132727a218dfdf71bf55d5565a9d2427ac9678c1734"
+    }
+  },
+  {
+    "id": "sprite.plates.under.photo",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single square photographic print lying flat under the camera, faded warm sepia black-and-white gouache print on worn buff paper, thin warm cream margin on three sides with extra-wide plain margin under the print, chipped dog-eared corners. Close cropped, bold dark silhouette of a ruined deep coal mine tunnel, rough rock arched ceiling supported by split wooden pit props, narrow gauge rails going into darkness and rubble fall, no people. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      83,
+      38,
+      1159,
+      1221
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/under/photo.png": "7a533a02cfedcf4ae9eff58beecdcbec5253345b09bd6b790758297e21dd1b10"
+    }
+  },
+  {
+    "id": "sprite.plates.signal.photo",
+    "kind": "picture",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. A single square photographic print lying flat under the camera, faded warm sepia black-and-white gouache print on worn buff paper, thin warm cream margin on three sides with extra-wide plain margin under the print, chipped dog-eared corners. Close cropped, bold dark silhouette of a tall very narrow steel triangular-lattice broadcast mast, large parabolic dish antennas up the sides and long slim aerial at tip. Top of an old television station rooftop, no electric lines, no pylons. No people. Paint only this single flat rectangle, all four edges perfectly horizontal and vertical, unrotated. Full image, tiny transparent margin around edges, high resolution. Painterly dry brush, subtle dappled grit, frayed edge highlights. No text, numbers, logos or insignia anywhere. Avoid white, red and purple. No cast shadow. The references give the style only, do not include any reference props.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "docs/art/reference/millrace.jpg",
+      "assets/generated/painted/icon/own/map_case.png"
+    ],
+    "allow": [],
+    "crop": [
+      24,
+      27,
+      1075,
+      1405
+    ],
+    "before_fit": [
+      "-modulate",
+      "100,58,100",
+      "-channel",
+      "RGB",
+      "-evaluate",
+      "add",
+      "9%",
+      "-evaluate",
+      "min",
+      "74%",
+      "+channel"
+    ],
+    "sha256": {
+      "assets/generated/painted/sprite/plates/signal/photo.png": "8739f29721a5f268a9608b2d6b6f9ba93ed39bf49a70361886e72f3520e831f9"
+    }
+  }
+]
