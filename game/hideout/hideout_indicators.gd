@@ -4,6 +4,8 @@ extends Node2D
 
 enum Kind { ENGINE, TUBE, STOVE, COIL }
 
+const RESERVE: float = .1
+
 var kind: Kind
 var running: bool
 var fuel: float
@@ -64,7 +66,7 @@ func _draw() -> void:
 
 
 func _motor() -> void:
-	var low: bool = fuel <= .1
+	var low: bool = fuel <= RESERVE
 	var amber := Color("ffb640")
 	draw_rect(Rect2(-11, 3, 10, 2.4), Color(.08, .07, .05, .8))
 	if fuel > 0:

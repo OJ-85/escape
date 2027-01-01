@@ -6,23 +6,31 @@ Whoever signs the survey answers for it, so read both drafts and correct them fi
 
 Steam asks about generated content that ships with the game or its marketing and that players see or hear. It separates content made during development from content made while the game runs. Tools that only help with the work, such as code, are not what it asks about.
 
-**Made during development: yes.** Draft for the public text on the page:
+### Made during development
 
-> The pictures, sounds, music and texts of this game were created with the help of generative AI. An AI model (Claude, by Anthropic) wrote the story, the dialogue and the store texts, and wrote the programs that draw the art and synthesize the sounds and music. No artwork, music or sound was made by a human artist. The trailer and store pictures are recordings of the game. [Name] directed the work and decided what is in the game.
+**Yes.** Draft public wording for the store page
 
-**Made while the game runs: no.** The game contains no AI model and does not connect to one. Towns, loot and nights are dealt by ordinary rules and a random seed.
+> Escape uses artwork created with OpenAI image generation, including scenery, portraits, inventory icons and menu illustrations. Other pictures and animations were made with AI-assisted drawing programs and scripted models rendered in Blender. We used generative AI to write the story, dialogue, interface and store copy, and to write the programs that synthesize the music and sound effects. We selected and checked these assets during development. The game uses open-licence fonts.
 
-Olli decided on 2026-12-30 that all art and sound stays generated. What the statement rests on, as of that day:
+### Made while the game runs
 
-| Part | How it was made | Where |
+**No.** The game contains no AI model and does not connect to one. Ordinary game rules and a random seed determine the layout, loot and events of each run.
+
+### Basis for the draft
+
+The first-act review on 2027-01-01 covers the demo and the work included in the full game so far. The earlier account of Claude's work predates the image generation and rendering work with Codex.
+
+| Part | How it was made | Where to check |
 | --- | --- | --- |
-| Art | drawn by programs that an AI model wrote; no image model was used | `tools/artgen/`, `assets/generated/sprites/` |
-| Sound and music | synthesised by programs that an AI model wrote; no recordings, no audio model | `tools/sfxgen/`, `assets/generated/audio/` |
-| Story, dialogue, interface | written by an AI model | `content/text/` |
-| Store texts, trailer, capsules | written by an AI model; pictures from the game | `docs/store/`, `tools/release/demo/` |
-| Fonts | made by people, open licence | `assets/licensed/`, `assets/ledger/` |
+| Scenery, icons, portraits, effects and screen pictures | OpenAI image generation in Codex, with reference sheets, selection, cropping, palette adjustment and generated lighting maps where used | `docs/art/reference/`, `tools/artpaint/recipes/`, `assets/generated/painted/` |
+| Bodies, moving objects and clothing | Scripted models and animation, Blender renders and jointed sprites. Some icons and held items also use the Blender fallback documented in the recipes. | `tools/artrender/`, `tools/artpaint/recipes/`, `content/rigs/`, `assets/generated/rendered/` |
+| Other artwork and visual effects | Drawing programs and game shaders written with AI assistance | `tools/artgen/`, `assets/generated/sprites/`, `game/art/` |
+| Sound and music | Synthesized by programs written with AI assistance | `tools/sfxgen/`, `assets/generated/audio/` |
+| Story, dialogue, interface and store copy | Written with generative AI | `content/text/`, `docs/store/` |
+| Store pictures and trailer | Game captures can contain the generated material listed above | `tools/release/demo/` |
+| Fonts | Barlow, Barlow Condensed and Patrick Hand, by their credited human authors under open licences | `assets/licensed/`, `assets/ledger/` |
 
-The fonts are the only part made by people. Change the text if that ever changes.
+Before submitting the survey, check the actual build and marketing files against this list and revise the wording for any later additions.
 
 ## Mature content
 

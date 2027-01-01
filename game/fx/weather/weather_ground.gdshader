@@ -60,7 +60,11 @@ void fragment() {
 		lies = over(lies,vec3(0.71,0.65,0.56),settled*drift*(1.0-smoothstep(0.03,0.21,size))*0.6);
 	}
 	lies = over(lies, vec3(0.02, 0.025, 0.03), wetness * 0.30);
-	float hollow = texture(noise, world / 11.0 + 0.63).r * 0.86 + fine * 0.14;
+	// Bend the repeated hollows by the local slope. Use the same world samples
+	// at all levels of rain so a pool fills and recedes without moving.
+	vec2 basin = world + (vec2(middle, broad) - 0.5) * vec2(4.0, 5.0);
+	float hollow = texture(noise, basin / 11.0 + 0.63).r * 0.67 +
+		middle * 0.20 + fine * 0.13;
 	hollow -= 0.5 * drained(world + (vec2(fine, middle) - 0.5) * 1.6);
 	float edge = 0.79 - 0.08 * wetness;
 	// Shallow at the bank, so that the ground shows through and there is no hard edge.
