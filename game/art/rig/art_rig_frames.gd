@@ -5,13 +5,18 @@ extends RefCounted
 
 const PARTS: Array[String] = ["legs", "body", "head"]
 const FADE: float = 0.1
-var half: bool = OS.has_feature("web")
+var half: bool = OS.has_feature("web"):
+	set(value):
+		if half != value:
+			half = value
+			_forget_sheets()
 var active: bool = false
 var _body: Node2D
 var _def: ArtRigDef
 var _puppet: Array[Sprite2D] = []
 var _original: Dictionary[Sprite2D, Color] = {}
 var _layers: Array[Sprite2D] = []
+var _sheets: Array[StringName] = [&"", &"", &""]
 var _ghosts: Array[Sprite2D] = []
 var _looks: Dictionary = {}
 var _textures: Dictionary[StringName, Texture2D] = {}
@@ -60,8 +65,14 @@ func dress(looks: Dictionary, lighting: ShaderMaterial = null) -> void:
 			var cloth := _def.wardrobe.material(look, lighting)
 			_layers[i].material = cloth
 			_ghosts[i].material = cloth
+	_forget_sheets()
+
+
+func _forget_sheets() -> void:
 	_textures.clear()
+	_sheets.fill(&"")
 	_index = -1
+	_leg_index = -1
 
 
 func puppet() -> void:
@@ -113,17 +124,22 @@ func _place(key: StringName, node: Node2D) -> void:
 func _set_layer(index: int, clip: StringName, frame: Dictionary) -> void:
 	var sprite: Sprite2D = _layers[index]
 	var part: String = PARTS[index]
-	sprite.visible = frame.has(part)
-	if not sprite.visible:
+	if not frame.has(part):
+		sprite.hide()
 		return
-	var id := _def.sheet_id(clip, part, _looks.get(part, "") as String, half)
-	if not _textures.has(id):
-		_textures[id] = Assets.texture(id)
-	var cell: Array = frame[part]
+	if not sprite.visible:
+		sprite.show()
 	var k: float = 0.5 if half else 1.0
-	if sprite.texture != _textures[id]:
+	# All cells in one layer of a clip share their atlas. Resolve the outfit
+	# and texture only on a cut, a wardrobe change or a change of resolution.
+	if _sheets[index] != clip:
+		var id := _def.sheet_id(clip, part, _looks.get(part, "") as String, half)
+		if not _textures.has(id):
+			_textures[id] = Assets.texture(id)
 		sprite.texture = _textures[id]
-	sprite.scale = Vector2.ONE * Units.ART_SCALE / k
+		sprite.scale = Vector2.ONE * Units.ART_SCALE / k
+		_sheets[index] = clip
+	var cell: Array = frame[part]
 	sprite.region_rect = Rect2(Vector2(cell[0], cell[1]) * k, Vector2(cell[2], cell[3]) * k)
 	sprite.offset = Vector2(cell[4], cell[5]) * k
 
@@ -183,7 +199,7 @@ func display(
 	var top: Dictionary = _def.baked[upper]
 	var bottom: Dictionary = _def.baked[lower]
 	var a := sample(top, time)
-	var b := sample(bottom, phase)
+	var b := a if upper == lower and time == phase else sample(bottom, phase)
 	if _weight < 1.0:
 		# A cut can land anywhere between two draws. Sample the first interval at
 		# its midpoint and ease both ends so the sockets do not snap on the cut.
@@ -197,12 +213,13 @@ func display(
 				_ghosts[i].hide()
 	elif not change and a == _index and b == _leg_index and _heading == heading and _push == push:
 		return
-	if change or a != _index or b != _leg_index:
-		_index = a
+	if change or b != _leg_index:
 		_leg_index = b
-		_upper = top["sockets"][a]
 		_lower = bottom["sockets"][b]
 		_set_layer(0, lower, bottom["frames"][b])
+	if change or a != _index:
+		_index = a
+		_upper = top["sockets"][a]
 		_set_layer(1, upper, top["frames"][a])
 		_set_layer(2, upper, top["frames"][a])
 	_heading = heading

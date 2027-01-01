@@ -4,7 +4,10 @@ extends GutTest
 class Sample:
 	extends ArtRigDef
 
+	var resolutions: int = 0
+
 	func sheet_id(_clip: StringName, _layer: String, look: String, _half: bool) -> StringName:
+		resolutions += 1
 		return &"sprite.player.torso" if look == "" else &"sprite.player.leg"
 
 
@@ -173,3 +176,24 @@ func test_culled_swing_keeps_contact_time_when_sampling_the_hand() -> void:
 		rig._process(1.0 / 60)
 		rig.advance(0.0)
 	assert_almost_eq(hand.position.x, Units.m(.5), .01)
+
+
+func test_resolve_only_the_sheets_that_change_and_refresh_on_resize() -> void:
+	var rig := _rig()
+	var fixture := rig.def as Sample
+	var film := rig._film
+	var body := film._layers[1]
+	var first := body.region_rect
+	fixture.resolutions = 0
+	film.display(&"idle", .33, &"idle", .33, 0., Vector2.ZERO, .2)
+	assert_ne(body.region_rect, first)
+	assert_eq(fixture.resolutions, 0)
+	film.display(&"aim", .33, &"idle", .33, 0., Vector2.ZERO, .2)
+	assert_eq(fixture.resolutions, 2)
+	film.display(&"aim", .33, &"walk", .33, 0., Vector2.ZERO, .2)
+	assert_eq(fixture.resolutions, 3)
+	var before := body.region_rect
+	film.half = true
+	film.display(&"aim", .33, &"walk", .33, 0., Vector2.ZERO, .2)
+	assert_eq(body.region_rect.size, before.size * .5)
+	assert_eq(fixture.resolutions, 6)
