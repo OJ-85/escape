@@ -277,6 +277,12 @@ tile.joins.tufts,ART-31,new,256,256,0,0,transition material
 sprite.millrace.gravestone,ART-32,existing,112,160,56,80,
 sprite.millrace.pew,ART-32,existing,272,72,136,36,
 sprite.millrace.pump,ART-32,existing,432,144,216,72,
+sprite.millrace.hopscotch,ART-32,new,480,180,240,90,school ground mark
+sprite.millrace.platform,ART-32,new,480,152,240,76,station ground mark
+sprite.millrace.rose,ART-32,new,360,360,180,180,church ground mark
+sprite.millrace.sunburst,ART-32,new,478,478,239,239,strip_mall ground mark
+sprite.millrace.toll,ART-32,new,432,224,216,112,river_bridge ground mark
+sprite.millrace.triage,ART-32,new,344,344,172,172,clinic ground mark
 tile.millrace.asphalt,ART-32,existing,512,512,0,0,
 tile.millrace.concrete,ART-32,existing,512,512,0,0,
 tile.millrace.dirt,ART-32,existing,512,512,0,0,

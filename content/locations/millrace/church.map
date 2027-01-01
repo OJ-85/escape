@@ -6,6 +6,7 @@
 @tags landmark holdouts trader
 
 @legend
+Ω prop asset=sprite.millrace.rose
 g tile asset=tile.world.grass
 c tile asset=tile.world.concrete
 w tile asset=tile.world.floor_wood
@@ -73,7 +74,7 @@ gggggg#wwwwwwwwwwwww#sllllllllll#gggMg
 gggggg=wtTtwwwwwtTtw#llllkIkIkll#gJgMg
 gggygg#wwwwwwwwwwwww+l0lllllllll#gggeg
 gggggg#wtTtwwwwwtTtw#lllllllllGl#gggMg
-gUgggg#wwwwwwwwwwwww#lHll3llllll+gggMg
+gUgggg#wwwwwwΩwwwwww#lHll3llllll+gggMg
 gggygg=wtTtwwwwwtTtw#lpoqllFllll#gggMg
 gggggg#wwwwwwwwwwwww#llllllll4lr#gggeg
 gggggg#wtTtwwwwwtTtw########=####gggMg

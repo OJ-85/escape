@@ -100,7 +100,6 @@ def millrace_grass(c):
     c.finish()
 
 
-@tile("millrace.dirt")
 def millrace_dirt(c):
     soil(c, rgb("64503a"), rgb("857660"), 0.75)
     _leaves(c, 16.0, 0.92, LEAVES)
