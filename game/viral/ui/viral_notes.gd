@@ -24,6 +24,8 @@ func _ready() -> void:
 		var is_here: bool = viral != null and viral.is_at_least(state)
 		var line: String = Localization.text(StringName("viral.notes." + state), {"percent": from})
 		_add(line, UiKit.STRONG if is_here else &"")
+		if viral != null and viral.mutations.has(state):
+			_chosen(ViralMutationDef.find(viral.mutations[state]), is_here)
 	add_child(UiKit.label("viral.notes.cure_title", UiKit.SECTION))
 	_add_text(
 		&"viral.notes.cure",
@@ -39,3 +41,18 @@ func _add(text: String, kind: StringName) -> void:
 	var label: Label = UiKit.plain_label(text, kind)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	add_child(label)
+
+
+func _chosen(mutation: ViralMutationDef, active: bool) -> void:
+	var row := UiKit.row(GAP)
+	var hand := ViralChoiceScreen.stamp(mutation.id, 64)
+	hand.modulate.a = 1.0 if active else .55
+	row.add_child(hand)
+	var words := UiKit.column(3)
+	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	words.add_child(UiKit.label(mutation.name_key, UiKit.STRONG))
+	var description := UiKit.label(mutation.desc_key, UiKit.CAPTION)
+	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.add_child(description)
+	row.add_child(words)
+	add_child(row)

@@ -1,0 +1,1170 @@
+[
+  {
+    "id": "icon.factions.choir",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE rough torn faded black canvas patch. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a closed pair of lips below three scalloped gills of a fan shaped shelf fungus growing up like a crown stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/factions/holdouts.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/factions/choir.png": "f4dbccc166cc0b25343450167f7215a1b60e226c80402d5cd12ee05636e27387"
+    }
+  },
+  {
+    "id": "icon.factions.fca",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE rough torn faded black canvas patch. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a watchtower with a beam of light over a solid horizontal barrier line, fictional insignia stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/factions/holdouts.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/factions/fca.png": "a3f09ad9b4ded8fc091e1db694af8511bb4082d59c7f321effff502d03e5307c"
+    }
+  },
+  {
+    "id": "icon.factions.ferrymen",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE rough torn faded black canvas patch. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a small river boat with two crossed oars on a wave stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/factions/holdouts.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/factions/ferrymen.png": "4dd042a7a5276286fd4427be3782e45d2a96abd894d75fb1bf30dbe4703f90b2"
+    }
+  },
+  {
+    "id": "icon.factions.holdouts",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE rough torn faded black canvas patch. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a bus seen from the front with a barricade of two crossing timber boards across it, invented local survivors' insignia stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. The second reference shows just the ink technique, do not draw the paper or the vest. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/own/blueprint_armour.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/factions/holdouts.png": "e6ce0518c7b58bc69ee37f90633b01e5fcb2bf395d5030195bdd31ba3e4bb417"
+    }
+  },
+  {
+    "id": "icon.mutations.ash_skin",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a five fingered open hand with cracked surface and flakes of ash drifting away stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/mutations/long_sense.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/ash_skin.png": "88328543f36b06491f573d73e60869f3ce64ce7f8cd14f8eb6c20d80875d2d9c"
+    }
+  },
+  {
+    "id": "icon.mutations.cold_stride",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of an open cold hand with exactly five digits, frost crystal snowflake growing in palm stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/mutations/long_sense.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/cold_stride.png": "536ae1a24d78be608f623171667ed188fbb3b71d7ed41e1c60d2e9d65a4a1362"
+    }
+  },
+  {
+    "id": "icon.mutations.knitting_flesh",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a raised open hand with exactly five digits, with a large stitched seam across the palm stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/mutations/long_sense.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/knitting_flesh.png": "30d660f0e0641d0c58d12971666472f58344192ed0d628e60abafe7997effb7d"
+    }
+  },
+  {
+    "id": "icon.mutations.long_sense",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of an open palm, exactly five fingers, with echo arcs emanating outwards from the centre of the palm stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. The second reference shows just the ink technique, do not draw the paper or the vest. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/own/blueprint_armour.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/long_sense.png": "0572340412f8a045dcf474f6a58eeada0ebf2c573c8684d02cb51eadecae3678"
+    }
+  },
+  {
+    "id": "icon.mutations.one_of_them",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a raised hand with exactly five digits with fungus growing in shelf-like scallops on the wrist stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/mutations/long_sense.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/one_of_them.png": "99023e197b72d698b8ef47d1457e473e5cd819fcee569fd9be031dafdb71c590"
+    }
+  },
+  {
+    "id": "icon.mutations.pale_carapace",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of an armoured gauntlet with overlapping shell plates, five fingers stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/mutations/long_sense.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/pale_carapace.png": "b3169ccd7e1e3d593795d41353ef528fce57d6beca061294458463d605dc761e"
+    }
+  },
+  {
+    "id": "icon.mutations.red_hunger",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of an open hand with five digits, a large droplet in the centre of its palm stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/mutations/long_sense.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/red_hunger.png": "3eb0332c4dafb7279ce340c9fe17ad9fefe4e837fff5f1b3845bbe36dfe662e7"
+    }
+  },
+  {
+    "id": "icon.mutations.rending_hands",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of one raised mutated five fingered hand with long sharply pointed claw tips stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/mutations/long_sense.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/rending_hands.png": "633df0d2842ba0b659930b11715e4b837ddc5232fa72e2be29aefe473c3c772e"
+    }
+  },
+  {
+    "id": "icon.mutations.shaded_eyes",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE vertical egg-shaped dark slate metal tag. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of an open hand with five digits with a single hooded eye in the palm stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/mutations/long_sense.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/mutations/shaded_eyes.png": "c1483e826b91a8bf0790ccd0151a094c7f48eeb5094e52a5164ed7be2d00e907"
+    }
+  },
+  {
+    "id": "icon.perks.adrenaline",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a lightning bolt inside a heart outline stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/adrenaline.png": "650be568b478e248e148bd47685b60c14357f196fda36a1b347c56fa3aab9eff"
+    }
+  },
+  {
+    "id": "icon.perks.blur",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of three staggered forward chevrons trailing motion lines stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/blur.png": "e29d3a5bd6b9f45c9d1a9914fe15f4ef7c51e6799a91b9fea2f2d54fc94915fb"
+    }
+  },
+  {
+    "id": "icon.perks.braced",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a shield flanked by two curved arrows that bounce off stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/braced.png": "e860f67d3ce3f68e5cec166db3eaa896c51f53fcea30b1e774976cf0efb4e9bd"
+    }
+  },
+  {
+    "id": "icon.perks.breakaway",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a snapped chain with two broken links stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/breakaway.png": "442e2e109c8fc47fd160b4e3551c23c8d0d9bbd46f2925c282f965263d077a64"
+    }
+  },
+  {
+    "id": "icon.perks.caretaker",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of crossed wrench and screwdriver stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/caretaker.png": "89afe454e07684a0a44dba39159924a85981d15b2538e69717d9d7d13a8b9cd6"
+    }
+  },
+  {
+    "id": "icon.perks.carpenter",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a claw hammer striking a nail stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/carpenter.png": "89d64fe06183753c1715a6796367fa5d3787108ec53b3bca97579361c1b05401"
+    }
+  },
+  {
+    "id": "icon.perks.catch_your_breath",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a side profile exhaling a puff of air stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 4,
+    "sha256": {
+      "assets/generated/painted/icon/perks/catch_your_breath.png": "f29e53858d940035f65191f45a066dd3bbef892506f40d891af481accbc2e680"
+    }
+  },
+  {
+    "id": "icon.perks.clean_air",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a respirator mask with two filters stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/clean_air.png": "1ab4d70a1c36b2edd04d1abab7c81cd35a0511a5d78c075f792cc8c225261afc"
+    }
+  },
+  {
+    "id": "icon.perks.cornered",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a snarling wolf face seen from the front stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/cornered.png": "2bef6b24d77442151309e67b0679082c87c99da4e1186b38c321ddec7b3a7a94"
+    }
+  },
+  {
+    "id": "icon.perks.death_from_above",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a massive boot descending with a down arrow stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/death_from_above.png": "43efc6c3b351d7789c3a44e2add4a8c12a6e2a6846138e2b99cc1b6b8138472d"
+    }
+  },
+  {
+    "id": "icon.perks.deep_cuts",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of two diagonal slash marks over a single falling droplet stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 8,
+    "sha256": {
+      "assets/generated/painted/icon/perks/deep_cuts.png": "d1e8fc77bfee67df5b6e4a6cac9583008a2c2d574d2b15cc94e269068a4d74e4"
+    }
+  },
+  {
+    "id": "icon.perks.deep_lungs",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a pair of lungs stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/deep_lungs.png": "e509353c9e7256e4fead3b2f0c185b90bfa4000bdb068776dbb3f13bfbaf4878"
+    }
+  },
+  {
+    "id": "icon.perks.deep_pockets",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a very deep pouch with one flap and round clasp stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. The second reference shows just the ink technique, do not draw the paper or the vest. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/own/blueprint_armour.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/deep_pockets.png": "055b38b7176e4a3779b9b9a6814c2ec64f429b2e7dace6046368bbb321502043"
+    }
+  },
+  {
+    "id": "icon.perks.easy_on_the_tools",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a hammer inside a shield stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/easy_on_the_tools.png": "f489eb391866dd53a119204b023b91d864d1cbf392540512f3dd76eb42225cf7"
+    }
+  },
+  {
+    "id": "icon.perks.field_medic",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a first aid satchel with an ivory medical plus stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/field_medic.png": "6906872276ee09541727d9d8ece9b1994b09d283698d9eb69a3bf0971b79f02c"
+    }
+  },
+  {
+    "id": "icon.perks.finisher",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of three vertical strike marks, third one twice as thick and taller than the others stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/finisher.png": "32329f9f1d4707c3378c3a15cf0728a2a8e39be10df972fc5af6f998197866df"
+    }
+  },
+  {
+    "id": "icon.perks.free_climber",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a hand gripping a horizontal ledge from below stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/free_climber.png": "72b4281ebf5cd31b937d7b66f3f65cb49bf3a66e0b8a418f942454247d11fb80"
+    }
+  },
+  {
+    "id": "icon.perks.frenzy",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of three jagged lightning bolts fanning out stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/frenzy.png": "e52e42244e8f0f5e56696357c66deb74b3fe5379c953a746bb6542e69a986059"
+    }
+  },
+  {
+    "id": "icon.perks.ghost",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a drifting simple ghost silhouette with two hollow eyes stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/ghost.png": "3795b4bd0bdca228811037f01a164e779d25051ae4627d3215024feac57a47af"
+    }
+  },
+  {
+    "id": "icon.perks.grey_man",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a shadowy hat and upturned coat collar stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/grey_man.png": "8449f80eec668c7e2abb43acb0f3631aff80219f109c4ef14c6a0f7e5979c63f"
+    }
+  },
+  {
+    "id": "icon.perks.grim_harvest",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a curved sickle and a small heart stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/grim_harvest.png": "91634a754a743422e6c19a20f99f32b5c815e3bd43f0227e98c3ac5487d7de91"
+    }
+  },
+  {
+    "id": "icon.perks.haggler",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of two hands shaking stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/haggler.png": "729e0782f71a18f9f5bbb1dce7ca306263774fc3fa3b421941417f5d22908dd5"
+    }
+  },
+  {
+    "id": "icon.perks.hardened_blood",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a single droplet inside a shield stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/hardened_blood.png": "7ce8004521a2533c4c0b7e5c2595042de5b668647455d6cc284318ed2d28b9f0"
+    }
+  },
+  {
+    "id": "icon.perks.haymaker",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a boxing glove swinging in a swooping curve stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/haymaker.png": "5261d64f6de2458d1a3e8900369f8a82f055847fa8f9d47199b8ed77d9ae5396"
+    }
+  },
+  {
+    "id": "icon.perks.heavy_hands",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a single clenched fist seen from front with thumb tucked across stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. The second reference shows just the ink technique, do not draw the paper or the vest. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/own/blueprint_armour.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/heavy_hands.png": "238f42c3704eb0b3436bd1d525a2654d19e9963bf59cc6613228d8dc19a488cc"
+    }
+  },
+  {
+    "id": "icon.perks.hurdler",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a running stick figure jumping over a hurdle stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/hurdler.png": "c9c711b95f4ba99282a0aa363dd752c191bbcc7a41543301914813484011fe4a"
+    }
+  },
+  {
+    "id": "icon.perks.in_the_flow",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of two flowing waves on top of each other stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/in_the_flow.png": "df775ccd48d58546e54915d033d1e086588163a91d934c7d26400c7a3e2285ae"
+    }
+  },
+  {
+    "id": "icon.perks.iron_guard",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a heater shield with four rivets and a wide vertical stripe stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/iron_guard.png": "1423b0c5841a3ea6b460988c5083a71a108e49064f5b23e8c6e8959e3d5d9e1e"
+    }
+  },
+  {
+    "id": "icon.perks.keen_eye",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a magnifying glass with an eye inside stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/keen_eye.png": "6ac8742c91b5cdcc7a96981bbeef36972b0385a36b8fdfd0b6d410a1a0f083d1"
+    }
+  },
+  {
+    "id": "icon.perks.long_jump",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a broad arched arrow spanning two separated ledges stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/long_jump.png": "da2a3b63b4c5e05d15c98eaa5c4cd6df885a94bf523dc55a99ab5268912fba56"
+    }
+  },
+  {
+    "id": "icon.perks.long_wind",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of three horizontal gusts of wind with curled ends stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/long_wind.png": "d4c8286fb7a18484cb8f652993ff55183823d5e01dd01ce738e6429ca7f199d0"
+    }
+  },
+  {
+    "id": "icon.perks.lookout",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of binoculars facing forward stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/lookout.png": "c6aed32ad9cef494256f7148d7fd3b2321e886eb73ca0b81d17b71f524852ed3"
+    }
+  },
+  {
+    "id": "icon.perks.low_profile",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a crouching figure beneath a horizontal line stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/low_profile.png": "acfd211b13d776080ca66ca41bf03b613324f786b17a1a145cd1667694c1d08d"
+    }
+  },
+  {
+    "id": "icon.perks.marathon",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a finish flag with big checks stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/marathon.png": "0b41bf8ee53807f1941385f2268cf6176babac4caca32edc59f5f39aa75d34c7"
+    }
+  },
+  {
+    "id": "icon.perks.marksman",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a dart embedded in a round bullseye target stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 5,
+    "sha256": {
+      "assets/generated/painted/icon/perks/marksman.png": "be6dfe435459e60e129f4f0691567547ae319db72c3bceb7fd0027ae59d943ce"
+    }
+  },
+  {
+    "id": "icon.perks.mechanic",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a cogwheel enclosing a fuel drop stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/mechanic.png": "9fd3a710523c45aac3a623d4f11e8aad236100ae27d3ea011af9e94f05e7bcbd"
+    }
+  },
+  {
+    "id": "icon.perks.night_eyes",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of one wide open eye with a crescent moon pupil stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/night_eyes.png": "4c8d96742464056ae4fd19521bca4a2be9ae4138304a50a3d0efe64d6dacf7ef"
+    }
+  },
+  {
+    "id": "icon.perks.no_mercy",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a lightning bolt breaking through a cracked shield stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/no_mercy.png": "eba7d0407a4e7825ebd629a6499d22fb27e53f09a89696db5a290eb0c7005d2b"
+    }
+  },
+  {
+    "id": "icon.perks.not_today",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a half sun rising over a heart stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/not_today.png": "9a1076d69b2c3ac3416947d44691a99250512b6c431774fab76c9857486fcc1a"
+    }
+  },
+  {
+    "id": "icon.perks.quick_feet",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of winged boot with speed lines stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/quick_feet.png": "c85bcd92c6f0f14950d3200e10bc247ccd4be48a54f6b0f43bf165de1a8904d7"
+    }
+  },
+  {
+    "id": "icon.perks.quick_kill",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a stopwatch with a lightning bolt inside stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/quick_kill.png": "cb276a63cf2ffcc65dd97b3988e3b49a5f0ff0e3348c9c18ac2f4e50ef2d9370"
+    }
+  },
+  {
+    "id": "icon.perks.quick_search",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of open crate with two short speed lines stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/quick_search.png": "e77dd3cf5d6cea6a4d6312eb5919efc67a525732b0de9e41ec1ecb1a1aad923d"
+    }
+  },
+  {
+    "id": "icon.perks.quiet_house",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of small house outline with a feather inside stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/quiet_house.png": "4bbbead5f9c023ddf2c221346d84ae8bb2bf97cb5db242208b1828c82610ad92"
+    }
+  },
+  {
+    "id": "icon.perks.rooftop_ghost",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a single footprint on top of a pointed roof stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/rooftop_ghost.png": "d509dc9c0db1029a5591fdb35e84286b9dc1f4567f0e440ce1ae063f8c3e9ca1"
+    }
+  },
+  {
+    "id": "icon.perks.rooted",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a thick tree trunk with spreading roots stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/rooted.png": "a066f709f6d92f14cfa4d3cb316fb251861b5e07a1e490909ff181eb30f81ecf"
+    }
+  },
+  {
+    "id": "icon.perks.scar_tissue",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a thick diagonal scar with three crossing stitches stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/scar_tissue.png": "77ddc059440f9258a2c857f372ed5566f3db96fcc112d17e045e9f249d1cfda2"
+    }
+  },
+  {
+    "id": "icon.perks.second_nature",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a leaf inside a curved return arrow stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/second_nature.png": "63a55fee3e4cc34696109ab1918b5d49119df05153aadc8726e86820de934440"
+    }
+  },
+  {
+    "id": "icon.perks.second_wind",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of wind gust inside a circular returning arrow stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/second_wind.png": "680b2885a9968a179dcaafcee23125f25a451b9ec38dfd0ff3dcac224e0302ed"
+    }
+  },
+  {
+    "id": "icon.perks.sidestep",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of two shoe soles with an arrow sideways between stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/sidestep.png": "0b95ce1fa877ff625ff208118fb6e1c878f694d50661e5bc6e925d89eb94a03d"
+    }
+  },
+  {
+    "id": "icon.perks.sixth_sense",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of an eye with three concentric rings of radar waves above it stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/sixth_sense.png": "506341601fa0fd20017af65c019c299c569175d7643ed1e13546a658ee115cbb"
+    }
+  },
+  {
+    "id": "icon.perks.soft_steps",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a paw print with three toes above a feather stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. The second reference shows just the ink technique, do not draw the paper or the vest. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/own/blueprint_armour.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/soft_steps.png": "a92e988ba5b91c1265086aad61066e8275b06acb79c470dbad07726f93459c5e"
+    }
+  },
+  {
+    "id": "icon.perks.sprinter",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a sprinting stick figure leaning forward with a short trail of speed lines stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/sprinter.png": "e5dad5244377b517f43e7528011f00d7b6c33abd91c63d895aad505cb588ffce"
+    }
+  },
+  {
+    "id": "icon.perks.steady_aim",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a crosshair reticle over a steady horizontal line stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/steady_aim.png": "65625da017a1a4c16d69e9111216f7ebe503d06ff4f8ecd344b0a3a2f38c15de"
+    }
+  },
+  {
+    "id": "icon.perks.steady_hands",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of an open padlock with one keyhole stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/steady_hands.png": "f50ef32f6f1ead72e7cbd910a7ab7467defe76d06a8635d839a742448b505346"
+    }
+  },
+  {
+    "id": "icon.perks.thick_skin",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a turtle shell with a large central hexagon stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/thick_skin.png": "7e8fda8de068777534b9fcf053e89205637dbbb97ad80cbf16034a79af1578f4"
+    }
+  },
+  {
+    "id": "icon.perks.throwing_arm",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a raised bent arm tossing a small round ball stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/throwing_arm.png": "d0c948f89d930c859610861b899215008e0c74cac5e9b913488f7ddac891b227"
+    }
+  },
+  {
+    "id": "icon.perks.trapper",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a semicircular animal trap open with teeth stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/trapper.png": "ba6dcf647f85c56a190ca29c06d6a668b30169fcda2e88c3ddcb4fa3b4dcf5f1"
+    }
+  },
+  {
+    "id": "icon.perks.tuck_and_roll",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE circular dark teal disc. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a simplified curled acrobat rolling inside one curved arrow stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/soft_steps.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/tuck_and_roll.png": "e2e8bc0bca5564817998142cf33dd8729d5eb244068ebbf9aff0526a29e64daa"
+    }
+  },
+  {
+    "id": "icon.perks.wide_swing",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE square rusty umber plate with clipped corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of a wide crescent shaped sweep with an arrowhead at one end stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/heavy_hands.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/wide_swing.png": "643c1f945b66ce8f583a660f0db7ccf046c05a0f0d8d180f6956a3a9ca454b56"
+    }
+  },
+  {
+    "id": "icon.perks.workhorse",
+    "kind": "icon",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Single inventory icon. ONE diamond shaped (square rotated 45 degrees) dark olive green plate with slightly blunted corners. Thin worn dull silver rim with worn paint. A bold SINGLE simple symbol of profile of a work horse's head stamped flat in opaque warm ivory paint on the plate. Very bold graphic with thick strokes and a clean silhouette occupying almost the entire face. Simple old industrial pictogram, minimal internal detail, high contrast, no fine lines. Match the first reference's distressed texture subtly at edges. Match the plate in the second reference precisely, replacing its central symbol completely. No background or drop shadow, labels, letters, logos, numbers, vivid red or violet. Transparent square PNG. Fill the canvas with the entire plate.",
+    "references": [
+      "docs/art/reference/materials.jpg",
+      "assets/generated/painted/icon/perks/deep_pockets.png"
+    ],
+    "allow": [],
+    "margin": 3,
+    "sha256": {
+      "assets/generated/painted/icon/perks/workhorse.png": "f4299fed190b88c0f3258197a42ee6df3cc64426aee01e96429fe8400968f736"
+    }
+  }
+]
