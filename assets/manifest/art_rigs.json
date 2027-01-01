@@ -3,7 +3,6 @@
   {"id": "icon.items.kitchen_knife", "type": "sprite", "path": "assets/generated/sprites/icons/items/kitchen_knife.png", "size": [128, 128], "pivot": [64, 64], "origin": "generated", "licence": "project"},
   {"id": "icon.items.pipe_wrench", "type": "sprite", "path": "assets/generated/sprites/icons/items/pipe_wrench.png", "size": [128, 128], "pivot": [64, 64], "origin": "generated", "licence": "project"},
   {"id": "icon.items.torch", "type": "sprite", "path": "assets/generated/sprites/icons/items/torch.png", "size": [128, 128], "pivot": [64, 64], "origin": "generated", "licence": "project"},
-  {"id": "sprite.fx.shadow_body", "type": "sprite", "path": "assets/generated/sprites/fx/shadow_body.png", "size": [128, 128], "pivot": [64, 64], "origin": "generated", "licence": "project"},
   {"id": "sprite.infected.husk_arm_lower", "type": "sprite", "path": "assets/generated/sprites/infected/husk_arm_lower.tres", "size": [72, 40], "pivot": [14, 20], "origin": "generated", "licence": "project"},
   {"id": "other.infected.husk_arm_lower.colour", "type": "other", "path": "assets/generated/sprites/infected/husk_arm_lower.png", "origin": "generated", "licence": "project"},
   {"id": "normal.infected.husk_arm_lower", "type": "normal", "path": "assets/generated/sprites/infected/husk_arm_lower_n.png", "origin": "generated", "licence": "project"},

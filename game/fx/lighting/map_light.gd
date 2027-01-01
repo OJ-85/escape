@@ -30,8 +30,9 @@ func _ready() -> void:
 	_light.radius_m = marker.props.get("radius_m", _light.radius_m) as float
 	_light.uv = 1.0 if (marker.props.get("uv", false) as bool) else 0.0
 	_light.flicker = marker.props.get("flicker", 0.0) as float
-	_light.refresh()
 	_is_outside = _light.uv <= 0.0 and is_under_the_sky(marker)
+	_light.fixture = pattern(marker, _is_outside)
+	_light.refresh()
 	_turn = (hash(marker.save_id) % 1000) / 1000.0
 	set_process(_is_outside)
 	_switch()
@@ -39,6 +40,21 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	_switch()
+
+
+## Below ground or in a windowless room the bulb has a wire guard. The two
+## window patterns stay put when the same room streams back in.
+static func pattern(lamp: MapMarker, outside: bool) -> StringName:
+	if not outside and lamp.level != Layers.Level.BELOW:
+		var reach: float = lamp.props.get("radius_m", 6.)
+		for pane: MapMarker in lamp.location.markers(&"window"):
+			if pane.level == lamp.level and pane.cell.distance_to(lamp.cell) <= reach:
+				return (
+					&"sprite.fx.light_slats"
+					if hash(lamp.save_id) & 1
+					else &"sprite.fx.light_window"
+				)
+	return &"sprite.fx.light_cage"
 
 
 ## Whether a lamp burns at an hour. `turn` is its place in the row, from 0 to 1.

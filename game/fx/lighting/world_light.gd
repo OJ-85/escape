@@ -22,6 +22,9 @@ const HEIGHT: float = 110.0
 var carrier: Node = null
 var carrier_exposure: float = 0.0
 
+## Optional fixture mask. The rules still read the exact falloff and cone below.
+var fixture: StringName = &""
+
 var _reach_squared: float = 0.0
 var _flicker_time: float = randf() * 100.0
 
@@ -58,8 +61,11 @@ func _process(delta: float) -> void:
 
 ## Call after changing the exported values at run time.
 func refresh() -> void:
-	texture = LightShape.texture(_half_angle(), deg_to_rad(edge_degrees))
-	texture_scale = Units.m(radius_m) * 2.0 / LightShape.TEXTURE_SIZE
+	if fixture != &"":
+		texture = Assets.texture(fixture)
+	else:
+		texture = LightShape.texture(_half_angle(), deg_to_rad(edge_degrees))
+	texture_scale = Units.m(radius_m) * 2.0 / texture.get_width()
 	energy = brightness
 	_reach_squared = Units.m(radius_m) ** 2
 

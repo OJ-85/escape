@@ -164,12 +164,6 @@ def sprinter_head(c):
 # --- Shared
 
 
-@sprite("fx.shadow_body", 128, 128, lit=False)
-def shadow_body(c):
-    """The soft shadow under every character."""
-    c.colour[:] = 0.0
-    c.alpha = smooth(np.clip(1.0 - np.sqrt(c.x**2 + c.y**2) / 60, 0.0, 1.0)) * 0.75
-
 
 @sprite("weapons.pipe", 128, 24, pivot=(22, 12))
 def pipe(c):

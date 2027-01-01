@@ -204,15 +204,16 @@ func _light() -> void:
 		sun.shadow_enabled = false
 		_lights.add_child(sun)
 		return
+	# Keep pavement detail where the three stronger beams meet.
 	# Torch, headlights, street lamp, ultraviolet lamp, and a moon that only hints at shapes.
 	var beam: Vector2 = _player.position + Vector2(12.0, -6.0).rotated(_player.rotation)
-	_add_light(&"sprite.fx.light_cone", beam, 30.0, Color(1.0, 0.93, 0.78), 3.2, -20.0)
+	_add_light(&"sprite.fx.light_cone", beam, 30.0, Color(1.0, 0.93, 0.78), 1.55, -20.0)
 	for side: float in [-0.58, 0.58]:
 		var lamp: Vector2 = (
 			_m(-5.6, 5.3) + Units.m(1.0) * Vector2(2.3, side).rotated(deg_to_rad(-21.0))
 		)
 		_add_light(
-			&"sprite.fx.light_cone", lamp, 13.0, Color(1.0, 0.86, 0.62), 1.3, -21.0 + side * 8.0
+			&"sprite.fx.light_cone", lamp, 13.0, Color(1.0, 0.86, 0.62), 0.72, -21.0 + side * 8.0
 		)
 	_add_light(&"sprite.fx.light_round", _m(-9.6, 3.6), 15.0, Color(1.0, 0.62, 0.27), 1.7)
 	_add_light(&"sprite.fx.light_round", _m(4.3, -2.3), 13.0, Color(0.52, 0.36, 1.0), 1.9)
