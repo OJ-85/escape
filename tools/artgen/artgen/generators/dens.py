@@ -62,7 +62,6 @@ def _around(count, random):
         yield float(x), float(y)
 
 
-@sprite("dens.heart_veins", 768, 768)
 def heart_veins(c):
     """Lies under the heart and does not beat. It grips the floor."""
     stain = c.rough(circle(c.x, c.y, 0, 0, 215), 90, 120)
@@ -116,7 +115,6 @@ def _ribs(c, inside, open_by=0.0):
             c.paint(c.rough(rib, 1.0, 9), p.BONE, lift=9, bevel=6, grain=0.22, shine=0.5, cover=inside)
 
 
-@sprite("dens.heart", 320, 320)
 def heart(c):
     random = c.random()
     roots = _Vessels(c, random)
@@ -141,7 +139,6 @@ def heart(c):
     c.finish(outline=0.75, shadow=0.85, reach=12)
 
 
-@sprite("dens.heart_cut", 320, 320)
 def heart_cut(c):
     """Cut open and emptied. What it held in is on the floor."""
     pool = c.rough(ellipse(c.x, c.y, 10, 16, 124, 104), 26, 46)
@@ -159,7 +156,6 @@ def heart_cut(c):
     c.finish(outline=0.75, shadow=0.8, reach=12)
 
 
-@sprite("dens.entrance", 256, 192)
 def entrance(c):
     """Two steel leaves over a cellar stair. One is open, and something has used it."""
     c.paint(box(c.x, c.y, 0, 0, 226, 160, 5), p.CONCRETE, lift=8, bevel=5, grain=0.3)
@@ -204,17 +200,14 @@ def _cabinet(c, live):
     c.finish(outline=0.65, shadow=0.7)
 
 
-@sprite("dens.breaker_off", 128, 128)
 def breaker_off(c):
     _cabinet(c, False)
 
 
-@sprite("dens.breaker_on", 128, 128)
 def breaker_on(c):
     _cabinet(c, True)
 
 
-@sprite("dens.lamp", 128, 64)
 def lamp(c):
     """A tube light in a cage. The rust shows how long it has hung there."""
     c.paint(box(c.x, c.y, 0, 0, 108, 42, 7), p.STEEL_DARK, lift=9, bevel=5, grain=0.3, shine=0.4)

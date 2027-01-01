@@ -144,8 +144,6 @@ def _threads(c, count: int, start: float, reach: float, thick: float):
             x, y = x + dx * length, y + dy * length
 
 
-@sprite("world.den_threads", 512, 512, count=17)
-@sprite("world.den_threads_thin", 512, 512, count=9)
 def den_threads(c, count):
     """The mat that spreads over the floor of a den."""
     stain = smooth(1.25 - np.sqrt(c.x**2 + c.y**2) / 170 + (c.noise(70, 4) - 0.5) * 1.6)
@@ -156,8 +154,6 @@ def den_threads(c, count):
     c.finish(outline=0.35, shadow=0.4, reach=4)
 
 
-@sprite("world.den_bloom", 256, 256, picked=False)
-@sprite("world.den_bloom_picked", 256, 256, picked=True)
 def den_bloom(c, picked):
     """Folded plates like a fungus. The picked one is only the stump."""
     _threads(c, 9, 20, 104, 6)
@@ -175,7 +171,6 @@ def den_bloom(c, picked):
     c.finish(shadow=0.7, reach=6)
 
 
-@sprite("world.den_cocoon", 160, 288)
 def den_cocoon(c):
     """Somebody, wound in. A hand is still out."""
     c.paint(segment(c.x, c.y, 34, 22, 58, 44, 8, 6), p.SKIN, lift=7, bevel=6, grain=0.2)
@@ -191,7 +186,6 @@ def den_cocoon(c):
     c.finish(shadow=0.8, reach=7)
 
 
-@sprite("world.den_wall_growth", 512, 160)
 def den_wall_growth(c):
     """Grows out of a wall along the top edge. Four metres that join end to end."""
     depth = 26 + c.noise(64, 3) * 62
