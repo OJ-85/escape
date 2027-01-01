@@ -10,6 +10,7 @@ func _ready() -> void:
 	var screen: FlowScreen = FlowScreen.new()
 	add_child(screen)
 	screen.build(&"flow.death.title", OPACITY)
+	screen.add_child(UiBackdrop.loss())
 	screen.add_button(&"flow.death.load", _load)
 	screen.add_button(&"flow.to_menu", _leave)
 

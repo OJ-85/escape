@@ -1,0 +1,122 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.screens.logo",
+    "path": "assets/generated/painted/sprite/screens/logo.png",
+    "size": [
+      2048,
+      768
+    ],
+    "pivot": [
+      1024,
+      384
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.screens.death",
+    "path": "assets/generated/painted/sprite/screens/death.png",
+    "size": [
+      3840,
+      2160
+    ],
+    "pivot": [
+      1920,
+      1080
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.screens.main_menu",
+    "path": "assets/generated/painted/sprite/screens/main_menu.png",
+    "size": [
+      3840,
+      2160
+    ],
+    "pivot": [
+      1920,
+      1080
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.screens.loading_millrace",
+    "path": "assets/generated/painted/sprite/screens/loading_millrace.png",
+    "size": [
+      3840,
+      2160
+    ],
+    "pivot": [
+      1920,
+      1080
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.screens.loading_brennock",
+    "path": "assets/generated/painted/sprite/screens/loading_brennock.png",
+    "size": [
+      3840,
+      2160
+    ],
+    "pivot": [
+      1920,
+      1080
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.screens.loading_coldwater",
+    "path": "assets/generated/painted/sprite/screens/loading_coldwater.png",
+    "size": [
+      3840,
+      2160
+    ],
+    "pivot": [
+      1920,
+      1080
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.screens.loading_stacks",
+    "path": "assets/generated/painted/sprite/screens/loading_stacks.png",
+    "size": [
+      3840,
+      2160
+    ],
+    "pivot": [
+      1920,
+      1080
+    ],
+    "type": "sprite"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "sprite.screens.loading_buffer",
+    "path": "assets/generated/painted/sprite/screens/loading_buffer.png",
+    "size": [
+      3840,
+      2160
+    ],
+    "pivot": [
+      1920,
+      1080
+    ],
+    "type": "sprite"
+  }
+]

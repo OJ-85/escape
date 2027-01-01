@@ -19,6 +19,7 @@ func _ready() -> void:
 	_shade.color = Color(0.03, 0.033, 0.036, DIM)
 	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.add_child(_shade)
+	_screen.content.add_child(UiBackdrop.loss())
 	_screen.screen_id = &"death"
 	_screen.can_go_back = false
 	_fill()
