@@ -26,3 +26,13 @@ The hideout still uses `sprite.world.bed` for ART-37. The objects on the furnitu
 ![Dusk, point lights and a desaturated capture](../../tools/artpaint/homes_light.jpg)
 
 The top two rows use larger shapes to carry the distinction at a distance. The glasses and thimble on the bedside tables are details for closer views. The two rugs have shallow relief and low shine. The chipped bath, hob and broken television pick up the beam more strongly. The three reference pieces at the bottom are outside the lamp test.
+
+## Millrace homes
+
+![Both duplex units before and after placement, viewed at noon](../../tools/artpaint/duplex.jpg)
+
+At 40 A the resident left a book open on the bed and another on the sofa. At 40 B there is fabric on the shelf, a patchwork quilt and a half-cut piece of cloth where the breakfast plate would be next door. The two rugs used to cover most of each sofa. Both now sit in the open floor space between the bed and sofa. The comparison uses the street layer at (17.5, 12.5) metres and zoom 1.
+
+Alder Lane has two tables. Breakfast stays in the kitchen while the sewing work occupies the table by the chair in the next room. Birch Street pairs the two bedrooms with a broken television in the living room. Cedar Court has a worktable in the kitchen and yarn on the chair. Its blue rug moved one metre east to clear the sofa. Dogwood Drive keeps books in the locked study and the west bedroom, with a quilt in the east bedroom.
+
+These five maps use all nine new choices. Only the three rugs moved. They have no physics. Every obstacle, search point, spawn and doorway remains in place.

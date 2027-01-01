@@ -10,7 +10,7 @@ w tile asset=tile.world.floor_wood
 l tile asset=tile.world.floor_lino
 R room size=9x16 daylight=0.25
 A room size=7x8 daylight=0.3
-t prop asset=sprite.world.bed physics=low
+t prop asset=sprite.world.bed_sewing physics=low
 C container kind=locker loot=loot.common.bedroom
 K container kind=shelf loot=loot.common.bathroom
 k prop asset=sprite.world.sofa physics=low
@@ -20,7 +20,7 @@ b prop asset=sprite.world.barricade physics=low
 J container kind=crate loot=loot.common.hardware
 U container kind=fridge loot=loot.common.kitchen
 V container kind=shelf loot=loot.common.kitchen
-o prop asset=sprite.world.table_kitchen physics=low
+o prop asset=sprite.world.table_kitchen_sewing physics=low
 L light colour=#ffd9a0 radius_m=6
 z spawn enemy=enemy.husk state=dormant
 ^ link to=below kind=stairs
@@ -49,9 +49,9 @@ D prop asset=sprite.world.pallet_boxes physics=low
 G prop asset=sprite.world.mattress angle=4
 H prop asset=sprite.world.rug
 S prop asset=sprite.world.wardrobe physics=low
-X prop asset=sprite.world.nightstand physics=low
-Z prop asset=sprite.world.armchair physics=low angle=90
-a prop asset=sprite.world.sink physics=low
+X prop asset=sprite.world.nightstand_sewing physics=low
+Z prop asset=sprite.world.armchair_sewing physics=low angle=90
+a prop asset=sprite.world.sink_sewing physics=low
 d prop asset=sprite.world.rug_blue
 j prop asset=sprite.world.swing_set physics=low
 u prop asset=sprite.world.picnic_table physics=low
@@ -106,7 +106,7 @@ ggIggg#wwwwwwwww#########ggggg
 ggIggg#wwwwwbTbw#AUlVlll#ggggg
 ggIgQg#wwwwwwwww#allllll#ggggg
 ggqggg#wwkwwwwZw#lllllLl#ggggg
-ggIggg=wwwwdwwww#lllllll#ggggg
+ggIggg=wwwwwdwww#lllllll#ggggg
 ggIggg#wwwwzwwww+lllolll=ggggg
 ggIgsg#wwwwww^ww#lllllll#ggggg
 ggqggg#wwwwwwwww#lllllll#ggggg
