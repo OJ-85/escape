@@ -15,3 +15,11 @@ The bus, carriage and water tank use [repeated panels](art_paint.md#large-roofs)
 ![The same set at dusk, with point lights and as a grey proof](../../tools/artpaint/street_light.jpg)
 
 The player on either side of the car rows gives the scale. The smallest props, including the hydrant and cone, each occupy a 16 × 16 pixel canvas at this zoom. The metal fence is a thin line here. Post caps break it up, while the little pale square ends distinguish a picket fence. The last row shows the same track section again beside the loose tyre. The grey proof is a desaturated Godot capture.
+
+## Millrace placements
+
+![Same station, school and plaza cameras before and after placement](../../tools/artpaint/placement.jpg)
+
+The school has the teal pair and the cream wreck. The plaza has the olive pair. Both maps reuse the original positions and angles. The three cameras use the street level at (58.5, 7.5), (18.5, 55.5) and (46.5, 28.5) metres respectively, at zoom 1.
+
+The track just east of the carriage used to belong to the next chunk. When that chunk loaded last, its leftmost rail covered the right end of the carriage. At column 63, row 6, the map now draws the rail in the same chunk as the carriage, one row earlier. The local ID `sprite.millrace.rail_end` uses the full ART-33 painting with 128 extra transparent pixels at the left. The pivot at (0, 128) sits three metres to the left of the visible centre. Its centre is still at column 66. Both original cells keep the same ballast and physics. The rail now streams with the carriage.

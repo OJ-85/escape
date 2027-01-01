@@ -352,5 +352,32 @@
       "assets/generated/painted/sprite/millrace/toll_s.png": "5ff6eedebfe4a67b1d60acff77ca08fdb4762511f22d8b7263a35218b6875719",
       "assets/generated/painted/sprite/millrace/toll.tres": "4caf3826021dca88efa709659b9890f48779524c0dd5ef7be41d217af767e095"
     }
+  },
+  {
+    "id": "sprite.millrace.rail_end",
+    "kind": "prop",
+    "tool": "Codex image generation",
+    "date": "2027-01-01",
+    "prompt": "Orthographic view from exactly straight above, as on a map. No perspective, no visible sides, no horizon. Hand-painted 2D game sprite, muted and dirty, worn by weather and two months of abandonment. Dark uneven outline, readable at 45 pixels. Even, shadowless noon light. Centred, facing right, on a transparent background. No text. Landscape format. A SHORT broad segment of rail track, horizontal. Four very long chunky wooden railroad ties stand vertically across the image from very top to very bottom, spikes hammered into old wood. Two separate rusted metal train rails, one across the very top and another across the very bottom, running horizontally left to right, perfectly parallel. Transparent gaps. The two rails must be as widely separated as possible. Total silhouette forms a wide ladder shape filling the picture, with the rails separated by 70% of picture height. Only this one object. Strict vertical plan view. Even diffuse light, absolutely no cast shadows. No numbers, lettering, branding, people or logos, no saturated red or violet. Use hand-brushed grain from the first reference and match the last reference in style only unless directed otherwise. Do not copy other objects. Transparent PNG with real alpha.",
+    "references": [
+      "docs/art/reference/street.jpg",
+      "assets/generated/painted/sprite/world/dumpster.png"
+    ],
+    "allow": [],
+    "shine": 0.23,
+    "cutoff": 70,
+    "offset": [
+      130,
+      7
+    ],
+    "margin": 7,
+    "lift": 3,
+    "grain": 4,
+    "sha256": {
+      "assets/generated/painted/sprite/millrace/rail_end.png": "d8f48d4f27f607f87d7e29673ae3a077a14cd90e145a64eae6ff991f48c7baec",
+      "assets/generated/painted/sprite/millrace/rail_end_n.png": "3d6290fc57ba7838d4d0449246d65326fbc58a9b3b08446b4a12e12c8388d683",
+      "assets/generated/painted/sprite/millrace/rail_end_s.png": "4f58f823d739b3ff42468138620715883a2c34866438384039b1c40d904044ce",
+      "assets/generated/painted/sprite/millrace/rail_end.tres": "2d861815d8f47db72be88931ee66af2b5b3383a8f774bac80bae7ec29ea1cf01"
+    }
   }
 ]
