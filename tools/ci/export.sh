@@ -19,6 +19,10 @@ mkdir -p "$(dirname "$out")"
 godot_strict "export-$1" --headless --path . --export-release "$preset" "$out"
 [[ -s "$out" ]] || { echo "Export produced no file at $out" >&2; exit 1; }
 
+if [[ "$1" == web ]]; then
+	python3 tools/artpaint/web_scenery.py "${out%.*}.pck"
+fi
+
 # The export converts what it packs, so look at the packed locations and not at the project's.
 # Runs in an empty folder, where nothing but the pack can be loaded.
 mkdir -p "$BUILD/empty"
