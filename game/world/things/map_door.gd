@@ -6,6 +6,9 @@ var is_open: bool = false
 var is_locked: bool = false
 var is_broken: bool = false
 
+var _look: DoorLook = DoorLook.new()
+var _along: float = 0.0
+
 @onready var _shape: CollisionShape2D = $Shape
 @onready var _shadow: LightOccluder2D = $Shadow
 @onready var _way: NavigationRegion2D = $Way
@@ -24,8 +27,10 @@ func _ready() -> void:
 	_health.died.connect(func(_info: DamageInfo) -> void: break_down())
 	_health.modifiers.append(_hold_against_hands)
 	if marker != null and marker.text("axis") == "y":
+		_along = PI / 2.0
 		for part: Node2D in [_shape, _shadow, $Hurtbox as Node2D]:
 			part.rotation = PI / 2.0
+	_health.damaged.connect(_on_hit)
 	_add_way()
 	super()
 
@@ -80,6 +85,7 @@ func break_down() -> void:
 	is_locked = false
 	_noise.emit_noise(&"noise.world.door_break")
 	_refresh()
+	_look.burst(self)
 	world_events().door_broken.emit(self)
 	if not is_open:
 		is_open = true
@@ -111,10 +117,16 @@ func _hold_against_hands(info: DamageInfo) -> void:
 		info.amount *= tuning().number("door.claw_share")
 
 
+func _on_hit(info: DamageInfo) -> void:
+	_look.hit(info, self, _health)
+
+
 func _set_open(value: bool) -> void:
+	var start: float = visual.rotation
 	is_open = value
 	_noise.emit_noise(&"noise.world.door")
 	_refresh()
+	_look.swing(visual, start)
 	Events.world.door_changed.emit(self, is_open)
 
 
@@ -135,11 +147,7 @@ func _refresh() -> void:
 		interactable.prompt_key = &"world.door.locked"
 	else:
 		interactable.prompt_key = &"world.door.close" if is_open else &"world.door.open"
-	show_sprite(&"sprite.world.door_broken" if is_broken else &"sprite.world.door")
-	# The hinge is at the left end of the closed door, or at the top end in an upright wall.
-	var along: float = PI / 2.0 if marker != null and marker.text("axis") == "y" else 0.0
-	visual.position = Vector2(-Units.PER_METRE / 2.0, 0.0).rotated(along)
-	visual.rotation = along - (PI / 2.0 if is_open and not is_broken else 0.0)
+	_look.pose(self, _health, _along)
 	var cost: String = "path_cost_locked_m" if is_locked else "path_cost_closed_m"
 	_way.enter_cost = Units.m(tuning().number("door." + cost)) if is_shut else 0.0
 
