@@ -47,6 +47,37 @@ def pull(rgb: np.ndarray, allow: list[str]) -> np.ndarray:
     return result.clip(0, 255)
 
 
+def panels(im: Image.Image, recipe: Recipe) -> Image.Image:
+    """Repeat painted metalwork at source scale, before fitting or lighting."""
+    if "panel" in recipe and "sector" in recipe:
+        raise ValueError("use either a panel or a sector")
+    if "panel" in recipe:
+        left, right, count = recipe["panel"]
+        if not (0 <= left < right <= im.width and 2 <= count <= 32):
+            raise ValueError("invalid panel bounds or count")
+        strip = im.crop((left, 0, right, im.height))
+        extra = (count - 1) * strip.width
+        out = Image.new("RGBA", (im.width + extra, im.height))
+        out.paste(im, (0, 0))
+        for i in range(1, count):
+            out.paste(strip, (left + i * strip.width, 0))
+        out.paste(im.crop((right, 0, im.width, im.height)), (right + extra, 0))
+        return out
+    if "sector" in recipe:
+        x, y, count = recipe["sector"]
+        if not (0 <= x < im.width and 0 <= y < im.height and 2 <= count <= 32):
+            raise ValueError("invalid sector pivot or count")
+        # Keep the farthest corner inside the canvas at every angle.
+        radius = int(np.ceil(np.hypot(max(x, im.width - x), max(y, im.height - y))))
+        wedge = Image.new("RGBA", (2 * radius, 2 * radius))
+        wedge.paste(im, (radius - x, radius - y))
+        out = wedge.copy()
+        for i in range(1, count):
+            out.alpha_composite(wedge.rotate(i * 360 / count, Image.Resampling.BICUBIC))
+        return out
+    return im
+
+
 def crop(source: Image.Image, recipe: Recipe, size: tuple[int, int]) -> Image.Image:
     im = source.convert("RGBA")
     if "crop" in recipe:
@@ -64,6 +95,7 @@ def crop(source: Image.Image, recipe: Recipe, size: tuple[int, int]) -> Image.Im
             im = Image.fromarray(rgba.clip(0, 255).astype(np.uint8))
         alpha = im.getchannel("A").filter(ImageFilter.MedianFilter(3))
         im.putalpha(alpha.point(lambda v: 0 if v < recipe.get("cutoff", 12) else v))
+        im = panels(im, recipe)
     if recipe["kind"] in ("prop", "icon") or (recipe["kind"] == "portrait" and "margin" in recipe):
         if im.getchannel("A").getextrema()[0] != 0 or not im.getbbox():
             raise ValueError("cutout needs a transparent background and visible paint")

@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from paint import FOLDER, MANIFEST, RECIPES, ROOT, check, inspect_image, install, settings
-from surface import crop, maps, repeat
+from surface import crop, maps, panels, repeat
 
 
 class PaintTest(unittest.TestCase):
@@ -32,6 +32,36 @@ class PaintTest(unittest.TestCase):
         ImageDraw.Draw(im).rounded_rectangle((20, 20, 235, 299), 28, (88, 85, 79, 255))
         im.save(self.source)
         install(self.root, "art_33", self.source, self.recipe)
+
+    def test_panel_repeats_between_unchanged_ends(self) -> None:
+        source = Image.new("RGBA", (4, 8))
+        for x in range(4):
+            source.putpixel((x, 5), (x, 40, 60, 255))
+        out = panels(source, dict(panel=[1, 3, 3]))
+        self.assertEqual(out.size, (8, 8))
+        self.assertEqual([out.getpixel((x, 5))[0] for x in range(8)], [0, 1, 2, 1, 2, 1, 2, 3])
+        self.assertEqual(out.getbbox(), (0, 5, 8, 6))
+
+    def test_sector_overlaps_at_the_pivot_without_cutting_the_rim(self) -> None:
+        im = Image.new("RGBA", (120, 120))
+        ImageDraw.Draw(im).ellipse((-110, -110, 110, 110), (64, 86, 97, 255))
+        roof = panels(im, dict(sector=[0, 0, 4]))
+        roof = roof.crop(roof.getbbox())
+        self.assertEqual(roof.size, (222, 222))
+        self.assertEqual(roof.getchannel("A").crop((41, 41, 181, 181)).getextrema(), (255, 255))
+
+    def test_assembly_still_requires_two_samples_per_output_pixel(self) -> None:
+        with Image.open(self.source) as im:
+            recipe = dict(kind="prop", panel=[84, 172, 2])
+            self.assertEqual(crop(im, recipe, (160, 160)).size, (160, 160))
+            with self.assertRaisesRegex(ValueError, "double resolution"):
+                crop(im, recipe, (320, 320))
+
+    def test_reject_invalid_sections(self) -> None:
+        for recipe in (dict(panel=[0, 9, 2]), dict(panel=[4, 4, 2]), dict(sector=[0, 8, 2]),
+                       dict(sector=[1, 2, 0]), dict(panel=[0, 1, 2], sector=[0, 0, 4])):
+            with self.assertRaises(ValueError):
+                panels(Image.new("RGBA", (8, 8)), recipe)
 
     def test_portrait_with_space_for_dialogue_frame(self) -> None:
         with Image.open(self.source) as im:
