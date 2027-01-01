@@ -1,0 +1,2558 @@
+[
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.asphalt",
+    "path": "assets/generated/painted/tile/world/asphalt.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.asphalt.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/asphalt.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.asphalt.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/asphalt_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.asphalt.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/asphalt_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.asphalt_b",
+    "path": "assets/generated/painted/tile/world/asphalt_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.asphalt_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/asphalt_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.asphalt_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/asphalt_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.asphalt_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/asphalt_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.concrete",
+    "path": "assets/generated/painted/tile/world/concrete.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.concrete.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/concrete.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.concrete.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/concrete_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.concrete.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/concrete_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.concrete_b",
+    "path": "assets/generated/painted/tile/world/concrete_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.concrete_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/concrete_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.concrete_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/concrete_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.concrete_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/concrete_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.dirt",
+    "path": "assets/generated/painted/tile/world/dirt.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.dirt.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/dirt.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.dirt.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/dirt_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.dirt.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/dirt_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.dirt_b",
+    "path": "assets/generated/painted/tile/world/dirt_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.dirt_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/dirt_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.dirt_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/dirt_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.dirt_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/dirt_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.edge",
+    "path": "assets/generated/painted/tile/world/edge.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.edge.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/edge.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.edge.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/edge_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.edge.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/edge_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.edge_b",
+    "path": "assets/generated/painted/tile/world/edge_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.edge_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/edge_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.edge_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/edge_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.edge_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/edge_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor",
+    "path": "assets/generated/painted/tile/world/floor.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_b",
+    "path": "assets/generated/painted/tile/world/floor_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_carpet",
+    "path": "assets/generated/painted/tile/world/floor_carpet.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_carpet.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_carpet.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_carpet.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_carpet_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_carpet.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_carpet_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_carpet_b",
+    "path": "assets/generated/painted/tile/world/floor_carpet_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_carpet_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_carpet_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_carpet_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_carpet_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_carpet_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_carpet_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_carpet_green",
+    "path": "assets/generated/painted/tile/world/floor_carpet_green.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_carpet_green.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_carpet_green.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_carpet_green.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_carpet_green_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_carpet_green.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_carpet_green_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_carpet_green_b",
+    "path": "assets/generated/painted/tile/world/floor_carpet_green_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_carpet_green_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_carpet_green_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_carpet_green_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_carpet_green_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_carpet_green_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_carpet_green_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_clinic",
+    "path": "assets/generated/painted/tile/world/floor_clinic.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_clinic.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_clinic.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_clinic.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_clinic_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_clinic.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_clinic_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_clinic_b",
+    "path": "assets/generated/painted/tile/world/floor_clinic_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_clinic_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_clinic_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_clinic_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_clinic_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_clinic_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_clinic_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_gym",
+    "path": "assets/generated/painted/tile/world/floor_gym.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_gym.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_gym.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_gym.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_gym_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_gym.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_gym_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_gym_b",
+    "path": "assets/generated/painted/tile/world/floor_gym_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_gym_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_gym_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_gym_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_gym_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_gym_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_gym_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_lino",
+    "path": "assets/generated/painted/tile/world/floor_lino.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_lino.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_lino.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_lino.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_lino_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_lino.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_lino_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_lino_b",
+    "path": "assets/generated/painted/tile/world/floor_lino_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_lino_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_lino_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_lino_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_lino_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_lino_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_lino_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_school",
+    "path": "assets/generated/painted/tile/world/floor_school.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_school.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_school.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_school.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_school_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_school.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_school_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_school_b",
+    "path": "assets/generated/painted/tile/world/floor_school_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_school_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_school_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_school_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_school_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_school_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_school_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_wood",
+    "path": "assets/generated/painted/tile/world/floor_wood.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_wood.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_wood.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_wood.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_wood_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_wood.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_wood_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_wood_b",
+    "path": "assets/generated/painted/tile/world/floor_wood_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_wood_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_wood_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_wood_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_wood_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_wood_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_wood_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.gravel",
+    "path": "assets/generated/painted/tile/world/gravel.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.gravel.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/gravel.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.gravel.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/gravel_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.gravel.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/gravel_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.gravel_b",
+    "path": "assets/generated/painted/tile/world/gravel_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.gravel_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/gravel_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.gravel_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/gravel_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.gravel_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/gravel_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.obstacle",
+    "path": "assets/generated/painted/tile/world/obstacle.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.obstacle.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/obstacle.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.obstacle.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/obstacle_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.obstacle.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/obstacle_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.obstacle_b",
+    "path": "assets/generated/painted/tile/world/obstacle_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.obstacle_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/obstacle_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.obstacle_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/obstacle_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.obstacle_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/obstacle_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.parking",
+    "path": "assets/generated/painted/tile/world/parking.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.parking.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/parking.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.parking.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/parking_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.parking.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/parking_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.parking_b",
+    "path": "assets/generated/painted/tile/world/parking_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.parking_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/parking_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.parking_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/parking_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.parking_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/parking_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.parking_c",
+    "path": "assets/generated/painted/tile/world/parking_c.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.parking_c.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/parking_c.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.parking_c.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/parking_c_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.parking_c.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/parking_c_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.roof",
+    "path": "assets/generated/painted/tile/world/roof.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.roof.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/roof_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.roof_b",
+    "path": "assets/generated/painted/tile/world/roof_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.roof_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/roof_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.roof_metal",
+    "path": "assets/generated/painted/tile/world/roof_metal.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_metal.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_metal.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.roof_metal.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/roof_metal_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_metal.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_metal_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.roof_metal_b",
+    "path": "assets/generated/painted/tile/world/roof_metal_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_metal_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_metal_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.roof_metal_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/roof_metal_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_metal_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_metal_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.roof_shingle",
+    "path": "assets/generated/painted/tile/world/roof_shingle.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_shingle.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_shingle.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.roof_shingle.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/roof_shingle_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_shingle.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_shingle_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.roof_shingle_b",
+    "path": "assets/generated/painted/tile/world/roof_shingle_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_shingle_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_shingle_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.roof_shingle_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/roof_shingle_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_shingle_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_shingle_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.roof_tar",
+    "path": "assets/generated/painted/tile/world/roof_tar.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_tar.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_tar.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.roof_tar.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/roof_tar_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_tar.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_tar_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.roof_tar_b",
+    "path": "assets/generated/painted/tile/world/roof_tar_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_tar_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_tar_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.roof_tar_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/roof_tar_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.roof_tar_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/roof_tar_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall",
+    "path": "assets/generated/painted/tile/world/wall.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_b",
+    "path": "assets/generated/painted/tile/world/wall_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_block",
+    "path": "assets/generated/painted/tile/world/wall_block.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_block.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_block.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_block.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_block_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_block.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_block_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_block_b",
+    "path": "assets/generated/painted/tile/world/wall_block_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_block_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_block_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_block_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_block_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_block_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_block_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_brick",
+    "path": "assets/generated/painted/tile/world/wall_brick.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_brick.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_brick.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_brick.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_brick_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_brick.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_brick_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_brick_b",
+    "path": "assets/generated/painted/tile/world/wall_brick_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_brick_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_brick_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_brick_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_brick_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_brick_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_brick_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_metal",
+    "path": "assets/generated/painted/tile/world/wall_metal.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_metal.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_metal.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_metal.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_metal_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_metal.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_metal_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_metal_b",
+    "path": "assets/generated/painted/tile/world/wall_metal_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_metal_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_metal_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_metal_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_metal_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_metal_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_metal_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_plaster",
+    "path": "assets/generated/painted/tile/world/wall_plaster.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_plaster.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_plaster.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_plaster.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_plaster_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_plaster.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_plaster_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_plaster_b",
+    "path": "assets/generated/painted/tile/world/wall_plaster_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_plaster_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_plaster_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_plaster_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_plaster_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_plaster_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_plaster_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_wood",
+    "path": "assets/generated/painted/tile/world/wall_wood.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_wood.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_wood.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_wood.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_wood_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_wood.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_wood_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.wall_wood_b",
+    "path": "assets/generated/painted/tile/world/wall_wood_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_wood_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_wood_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.wall_wood_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/wall_wood_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.wall_wood_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/wall_wood_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.worldgen.floor",
+    "path": "assets/generated/painted/tile/worldgen/floor.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.floor.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/floor.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.worldgen.floor.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/worldgen/floor_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.floor.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/floor_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.worldgen.floor_b",
+    "path": "assets/generated/painted/tile/worldgen/floor_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.floor_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/floor_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.worldgen.floor_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/worldgen/floor_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.floor_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/floor_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.worldgen.roof",
+    "path": "assets/generated/painted/tile/worldgen/roof.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.roof.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/roof.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.worldgen.roof.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/worldgen/roof_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.roof.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/roof_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.worldgen.roof_b",
+    "path": "assets/generated/painted/tile/worldgen/roof_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.roof_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/roof_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.worldgen.roof_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/worldgen/roof_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.roof_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/roof_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.worldgen.wall",
+    "path": "assets/generated/painted/tile/worldgen/wall.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.wall.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/wall.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.worldgen.wall.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/worldgen/wall_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.wall.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/wall_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.worldgen.wall_b",
+    "path": "assets/generated/painted/tile/worldgen/wall_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.wall_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/wall_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.worldgen.wall_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/worldgen/wall_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.worldgen.wall_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/worldgen/wall_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.ballast",
+    "path": "assets/generated/painted/tile/world/ballast.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.ballast.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/ballast.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.ballast.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/ballast_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.ballast.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/ballast_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.ballast_b",
+    "path": "assets/generated/painted/tile/world/ballast_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.ballast_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/ballast_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.ballast_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/ballast_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.ballast_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/ballast_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_grate",
+    "path": "assets/generated/painted/tile/world/floor_grate.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_grate.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_grate.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_grate.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_grate_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_grate.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_grate_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.floor_grate_b",
+    "path": "assets/generated/painted/tile/world/floor_grate_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_grate_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_grate_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.floor_grate_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/floor_grate_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.floor_grate_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/floor_grate_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.forest",
+    "path": "assets/generated/painted/tile/world/forest.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.forest.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/forest.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.forest.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/forest_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.forest.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/forest_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.forest_b",
+    "path": "assets/generated/painted/tile/world/forest_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.forest_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/forest_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.forest_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/forest_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.forest_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/forest_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.grass",
+    "path": "assets/generated/painted/tile/world/grass.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.grass.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/grass.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.grass.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/grass_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.grass.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/grass_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.grass_b",
+    "path": "assets/generated/painted/tile/world/grass_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.grass_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/grass_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.grass_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/grass_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.grass_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/grass_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.growth",
+    "path": "assets/generated/painted/tile/world/growth.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.growth.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/growth.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.growth.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/growth_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.growth.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/growth_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.growth_b",
+    "path": "assets/generated/painted/tile/world/growth_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.growth_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/growth_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.growth_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/growth_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.growth_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/growth_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.mud",
+    "path": "assets/generated/painted/tile/world/mud.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.mud.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/mud.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.mud.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/mud_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.mud.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/mud_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.mud_b",
+    "path": "assets/generated/painted/tile/world/mud_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.mud_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/mud_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.mud_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/mud_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.mud_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/mud_b_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.tunnel",
+    "path": "assets/generated/painted/tile/world/tunnel.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.tunnel.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/tunnel.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.tunnel.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/tunnel_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.tunnel.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/tunnel_s.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "tile.world.tunnel_b",
+    "path": "assets/generated/painted/tile/world/tunnel_b.tres",
+    "size": [
+      512,
+      512
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "type": "tile"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.tunnel_b.colour",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/tunnel_b.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "normal.painted.tile.world.tunnel_b.normal",
+    "type": "normal",
+    "path": "assets/generated/painted/tile/world/tunnel_b_n.png"
+  },
+  {
+    "origin": "generated",
+    "licence": "project",
+    "id": "other.painted.tile.world.tunnel_b.shine",
+    "type": "other",
+    "path": "assets/generated/painted/tile/world/tunnel_b_s.png"
+  }
+]

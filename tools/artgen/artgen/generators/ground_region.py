@@ -5,7 +5,6 @@ import numpy as np
 from .. import palette as p
 from ..noise import smooth
 from ..palette import rgb
-from ..registry import tile
 from ..shapes import box
 from .ground import _base, _cracks, _hollow
 
@@ -19,7 +18,6 @@ def _gap(distance, width: float):
     return np.clip(distance + width, 0.0, width * 1.4) / (width * 1.4)
 
 
-@tile("world.floor")
 def floor(c):
     """Bare screed: what is left where nobody chose a floor."""
     _base(c, p.CONCRETE, 0.30)
@@ -37,7 +35,6 @@ def floor(c):
     c.finish()
 
 
-@tile("world.tunnel")
 def tunnel(c):
     """Setts under silt and standing water."""
     _base(c, p.STEEL_DARK, 0.35)
@@ -56,7 +53,6 @@ def tunnel(c):
     c.finish()
 
 
-@tile("world.roof")
 def roof(c):
     """Pebbles in tar, worn through in places."""
     _base(c, p.TAR, 0.3)
@@ -71,8 +67,6 @@ def roof(c):
     c.finish()
 
 
-@tile("world.wall", colour=p.CONCRETE, dark=0.52)
-@tile("world.wall_plaster", colour=p.LINEN, dark=0.46)
 def wall_cast(c, colour, dark):
     """The cut top of a cast or plastered wall. Dark, as every wall top is."""
     _base(c, colour, 0.42)
@@ -87,7 +81,6 @@ def wall_cast(c, colour, dark):
     c.finish()
 
 
-@tile("world.wall_wood")
 def wall_wood(c):
     """The top of a timber wall: boards on edge, with studs between them."""
     _base(c, p.WOOD, 0.3)
@@ -102,7 +95,6 @@ def wall_wood(c):
     c.finish()
 
 
-@tile("world.wall_metal")
 def wall_metal(c):
     """Sheet metal over a frame: sheds, containers, the station."""
     _base(c, p.STEEL, 0.25)
@@ -116,7 +108,6 @@ def wall_metal(c):
     c.finish()
 
 
-@tile("world.edge")
 def edge(c):
     """Coping stones on the parapet of a roof. Paler than the roof, so that the drop is seen."""
     _base(c, p.CONCRETE, 0.25)
@@ -131,7 +122,6 @@ def edge(c):
     c.finish()
 
 
-@tile("world.obstacle")
 def obstacle(c):
     """Sandbags, laid like bricks. They run on in every direction."""
     _base(c, p.DIRT, 0.3)
@@ -149,7 +139,6 @@ def obstacle(c):
     c.finish()
 
 
-@tile("world.growth")
 def growth(c):
     """Weeds as high as a person. They hide whoever stands in them."""
     _base(c, p.DIRT, 0.4)
@@ -173,7 +162,6 @@ def growth(c):
     c.finish()
 
 
-@tile("world.mud")
 def mud(c):
     _base(c, p.DIRT, 0.5)
     c.shade(np.full(c.alpha.shape, 0.66))
@@ -185,7 +173,6 @@ def mud(c):
     c.finish()
 
 
-@tile("world.forest")
 def forest(c):
     """Needles and fallen leaves."""
     _base(c, p.DIRT, 0.45)
@@ -200,7 +187,6 @@ def forest(c):
     c.finish()
 
 
-@tile("world.ballast")
 def ballast(c):
     """Broken stone under the rails, brown from iron and oil."""
     _base(c, p.GRAVEL, 0.3)
@@ -213,8 +199,6 @@ def ballast(c):
     c.finish()
 
 
-@tile("world.floor_carpet", colour=CARPET, stain=p.INK)
-@tile("world.floor_carpet_green", colour=p.CLOTH_GREEN, stain=p.DIRT)
 def carpet(c, colour, stain):
     _base(c, colour, 0.22)
     pile = c.noise(3, 2)
@@ -228,8 +212,6 @@ def carpet(c, colour, stain):
     c.finish()
 
 
-@tile("world.floor_school", colour=TILE_GREEN, second=p.LINO)
-@tile("world.floor_clinic", colour=p.LINEN, second=p.LINEN)
 def floor_tiles(c, colour, second):
     """Tiles of half a metre, polished once. Every so often one is of the second colour."""
     _base(c, colour, 0.14)
@@ -247,7 +229,6 @@ def floor_tiles(c, colour, second):
     c.finish()
 
 
-@tile("world.floor_gym")
 def floor_gym(c):
     """Narrow varnished boards."""
     _base(c, p.WOOD_PALE, 0.16)
@@ -262,7 +243,6 @@ def floor_gym(c):
     c.finish()
 
 
-@tile("world.floor_grate")
 def floor_grate(c):
     """A walkway one can see through. Below it is only darkness."""
     _base(c, p.INK, 0.1)
@@ -280,7 +260,6 @@ def floor_grate(c):
     c.finish()
 
 
-@tile("world.roof_metal")
 def roof_metal(c):
     """Standing seams every half metre."""
     _base(c, p.STEEL, 0.2)
@@ -293,7 +272,6 @@ def roof_metal(c):
     c.finish()
 
 
-@tile("world.roof_shingle")
 def roof_shingle(c):
     _base(c, SHINGLE, 0.25)
     x, y, tag = _hollow(c, 64, 32, 32)
@@ -308,7 +286,6 @@ def roof_shingle(c):
     c.finish()
 
 
-@tile("world.parking")
 def parking(c):
     """Old asphalt, sealed with lines of tar."""
     _base(c, p.ASPHALT, 0.28)
