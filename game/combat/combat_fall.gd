@@ -22,7 +22,7 @@ var _wounds: CombatMarks
 
 
 static func start(rig: ArtRig, info: DamageInfo) -> CombatFall:
-	if rig == null or not rig.has_animation(&"dead"):
+	if rig == null or not rig.has_animation(&"dead") or rig.has_animation(&"death_scene"):
 		return null
 	var fall := CombatFall.new()
 	fall._rig = rig

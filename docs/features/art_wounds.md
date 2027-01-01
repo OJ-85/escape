@@ -12,7 +12,7 @@ A broken arm trails the shoulder. Broken legs use the existing crawl or trail be
 
 ## Falling and resting
 
-The incoming direction selects front or rear. Shots fall faster and a heavy swing, strong push or explosion can throw the body around. Rigs with a separate jointed blast fall use it when there is no directional sheet. Five successive finishes vary timing, turn and hip angle on rendered layers or elbow, head and knee positions on jointed figures. The sequence uses no gameplay randomness and adds no sheets to the approved pack.
+Scripted death scenes such as the Den Mother retain their own choreography. For ordinary deaths the incoming direction selects front or rear. Shots fall faster and a heavy swing, strong push or explosion can throw the body around. Rigs with a separate jointed blast fall use it when there is no directional sheet. Five successive finishes vary timing, turn and hip angle on rendered layers or elbow, head and knee positions on jointed figures. The sequence uses no gameplay randomness and adds no sheets to the approved pack.
 
 After the initial push, a capsule tests eight directions against walls, low obstacles and gaps on this floor. It turns only the drawing. Outstretched hands can still overlap scenery, and if no direction fits, the natural fall wins.
 
